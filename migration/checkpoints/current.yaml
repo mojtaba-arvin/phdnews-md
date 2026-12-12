@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261212-003
+run_id: phdnews-migration-20261212-004
 state: inventory_and_structural_scan_in_progress
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -29,6 +29,7 @@ completed:
   - deterministic_page_data_extractor_added
   - page_data_extractor_runbook_added
   - page_data_extractor_tests_added_not_executed
+  - all_14_ad_component_files_semantically_classified_at_static_source_level
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -45,7 +46,7 @@ blocked:
 incomplete:
   - remaining_page_data_structural_scan_132_files
   - complete_semantic_source_inventory
-  - all_14_ad_implementations_semantic_mapping
+  - ad_component_call_site_and_runtime_placement_reconciliation
   - complete_navigation_and_footer_mapping
   - runtime_behavior_observation
   - asset_usage_mapping
