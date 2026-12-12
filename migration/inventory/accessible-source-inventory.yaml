@@ -31,17 +31,17 @@ sources:
       entries: 2798
       directories: 906
       files: 1892
+      json_files: 435
       page_data_json_files: 432
       html_files: 423
       xml_files: 930
-      other_files: 107
+      other_files: 104
     other_source:
       static_assets_files: 18
       utility_files: 5
       plugin_files: 88
   evidence_samples:
     - source_path: gatsby-site/package.json
-      git_blob_sha: "retrieved-at-pinned-source-commit"
       finding: "Gatsby 3.14.x / WordPress source plugin; app has no package lockfile; test script intentionally exits 1."
     - source_path: gatsby-site/gatsby-config.js
       finding: "WordPress GraphQL URL uses WPGRAPHQL_URL or private endpoint http://192.168.1.3:8080/graphql; site metadata and RSS serializers are code-defined."
