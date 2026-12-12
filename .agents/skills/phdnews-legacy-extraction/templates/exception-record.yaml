@@ -1,0 +1,23 @@
+exception_version: "1"
+exception_id: "EX-000001"
+run_id: "replace-with-run-id"
+source_id: "legacy-db"
+source_locator: "table.column or repository/path or route"
+target_candidate: null
+category: "unavailable" # loss | conflict | inaccessible | unsupported | rights | behavior_gap | reference_integrity | unavailable | exclusion
+severity: "high" # critical | high | medium | low
+state: "open" # open | investigating | accepted_risk | resolved | rejected
+evidence_refs: []
+impact: "Describe exactly what cannot be migrated or verified."
+proposed_disposition: null
+owner: "unassigned"
+approval:
+  required: true
+  approver: null
+  decision: null
+  evidence_ref: null
+blocks_gate: "R"
+resolution:
+  rule_or_action: null
+  evidence_refs: []
+  resolved_at: null

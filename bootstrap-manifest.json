@@ -519,6 +519,24 @@
         "owner": "bootstrap-managed",
         "source_path": ".agents/skills/ci-optimization/references/learning-log.md",
         "sha256": "447112a1c207ef250b32751faac4f841897f5d332d62dca56cb84c19a26d885f"
+      },
+      ".agents/skills/phdnews-legacy-extraction/SKILL.md": {
+        "owner": "repository-owned"
+      },
+      ".agents/skills/phdnews-legacy-extraction/references/execution-playbook.md": {
+        "owner": "repository-owned"
+      },
+      ".agents/skills/phdnews-legacy-extraction/templates/source-inventory.yaml": {
+        "owner": "repository-owned"
+      },
+      ".agents/skills/phdnews-legacy-extraction/templates/field-mapping.csv": {
+        "owner": "repository-owned"
+      },
+      ".agents/skills/phdnews-legacy-extraction/templates/exception-record.yaml": {
+        "owner": "repository-owned"
+      },
+      ".agents/skills/phdnews-legacy-extraction/templates/extraction-run.yaml": {
+        "owner": "repository-owned"
       }
     }
   },

@@ -1,0 +1,32 @@
+inventory_version: "1"
+run_id: "replace-with-run-id"
+sources:
+  - source_id: "legacy-gitlab"
+    source_type: "git_repository"
+    locator: "https://gitlab.com/p1458/phdnews"
+    ref: "main"
+    commit_sha: null
+    snapshot_digest: null
+    availability: "pending" # available | partial | inaccessible | not_applicable
+    access_classification: "restricted"
+    acquired_at: null
+    acquisition_method: null
+    notes: null
+items:
+  - inventory_id: "src-000001"
+    source_id: "legacy-gitlab"
+    item_type: "file" # table | column | row_partition | file | component | template | query | route | asset | behavior | setting
+    locator: "gatsby-site/src/components/example.js"
+    fingerprint: null
+    classification: "presentation"
+    dependencies: []
+    target_candidate: null
+    disposition: "pending" # pending | extracted | mapped | retained_raw | excluded_approved | unavailable | ambiguous
+    evidence_refs: []
+    notes: null
+enumeration_proof:
+  method: null
+  expected_count: null
+  observed_count: null
+  terminal_cursor_or_boundary: null
+  complete: false
