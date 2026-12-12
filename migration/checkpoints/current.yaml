@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261212-002
+run_id: phdnews-migration-20261212-003
 state: inventory_and_structural_scan_in_progress
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -25,7 +25,7 @@ completed:
   - gatsby_source_semantic_inventory_partial
   - template_graphql_operation_inventory
   - public_page_data_manifest
-  - page_data_structural_scan_batches_001_to_025
+  - page_data_structural_scan_batches_001_to_030
   - deterministic_page_data_extractor_added
   - page_data_extractor_runbook_added
   - page_data_extractor_tests_added_not_executed
@@ -34,8 +34,8 @@ progress:
   gatsby_source_files: 160
   public_build_files: 1892
   page_data_json_files: 432
-  page_data_structurally_scanned: 250
-  page_data_batches_completed: 25
+  page_data_structurally_scanned: 300
+  page_data_batches_completed: 30
   page_data_json_parse_errors: 0
   page_data_payload_values_committed: false
   page_data_entity_migration_completed: false
@@ -43,7 +43,7 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - remaining_page_data_structural_scan_182_files
+  - remaining_page_data_structural_scan_132_files
   - complete_semantic_source_inventory
   - all_14_ad_implementations_semantic_mapping
   - complete_navigation_and_footer_mapping
