@@ -87,6 +87,24 @@
           "path": ".agents/skills/issue-naming/SKILL.md"
         },
         {
+          "path": ".agents/skills/phdnews-legacy-extraction/references/execution-playbook.md"
+        },
+        {
+          "path": ".agents/skills/phdnews-legacy-extraction/SKILL.md"
+        },
+        {
+          "path": ".agents/skills/phdnews-legacy-extraction/templates/exception-record.yaml"
+        },
+        {
+          "path": ".agents/skills/phdnews-legacy-extraction/templates/extraction-run.yaml"
+        },
+        {
+          "path": ".agents/skills/phdnews-legacy-extraction/templates/field-mapping.csv"
+        },
+        {
+          "path": ".agents/skills/phdnews-legacy-extraction/templates/source-inventory.yaml"
+        },
+        {
           "path": ".agents/skills/prebuilt-image-external-acceptance/ACCEPTANCE-PLAN-TEMPLATE.md"
         },
         {
@@ -105,6 +123,9 @@
           "path": ".agents/skills/README.md"
         },
         {
+          "path": ".agents/skills/README.md"
+        },
+        {
           "path": ".agents/skills/repository-engineering-governance/references/baseline-adoption.md"
         },
         {
@@ -112,6 +133,15 @@
         },
         {
           "path": ".agents/skills/repository-engineering-governance/SKILL.md"
+        },
+        {
+          "path": "docs/phdnews/architecture/migration-and-evidence.md"
+        },
+        {
+          "path": "docs/phdnews/migration/extraction-model.md"
+        },
+        {
+          "path": "docs/phdnews/README.md"
         }
       ],
       "dependencies": [

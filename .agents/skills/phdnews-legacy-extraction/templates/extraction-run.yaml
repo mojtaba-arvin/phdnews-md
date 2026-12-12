@@ -1,0 +1,53 @@
+run_manifest_version: "1"
+run_id: "phdnews-migration-YYYYMMDD-001"
+target:
+  repository: "mojtaba-arvin/phdnews-md"
+  commit_sha: null
+  schema_version: null
+sources:
+  - source_id: "legacy-gitlab"
+    source_type: "git_repository"
+    locator: "https://gitlab.com/p1458/phdnews"
+    ref: "main"
+    commit_sha: null
+    snapshot_digest: null
+    availability: "pending"
+  - source_id: "legacy-database"
+    source_type: "relational_database"
+    snapshot_id: null
+    schema_version: null
+    snapshot_digest: null
+    availability: "pending"
+  - source_id: "legacy-build"
+    source_type: "gatsby_build"
+    build_commit: null
+    build_id: null
+    artifact_digest: null
+    availability: "pending"
+execution:
+  protocol_version: "1.0"
+  extractor_version: null
+  ir_version: "1"
+  mapping_version: "1"
+  started_at: null
+  completed_at: null
+  scope: []
+  exclusions: []
+  checkpoints: []
+  outputs: []
+  counts: {}
+  gates:
+    discovery: "blocked"
+    inventory: "blocked"
+    extraction: "blocked"
+    normalization: "blocked"
+    generation: "blocked"
+    reconciliation: "blocked"
+    acceptance: "blocked"
+  exceptions:
+    total: 0
+    critical: 0
+    high: 0
+    medium: 0
+    low: 0
+  notes: []

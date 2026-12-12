@@ -1,0 +1,2 @@
+mapping_version,source_id,source_locator,source_type,target_entity,target_field,disposition,rule_id,rule_version,null_empty_policy,lossiness,fixture_ref,precedence,reviewer,status,notes
+1,legacy-db,wp_posts.post_title,string,article,title,transformed,article-title,1,preserve-distinction,false,fixtures/article-title.json,field-specific,unassigned,pending,

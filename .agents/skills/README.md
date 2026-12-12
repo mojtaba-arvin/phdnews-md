@@ -76,6 +76,12 @@ Repository guidance contains the minimum always-on GitHub routing invariants. Th
 |---|---|---|
 | [Bootstrap Adoption](bootstrap-adoption/SKILL.md) | Add Bootstrap-managed capabilities to an existing repository through read-only Preview and a reviewed PR. | New template creation, schema-v2 routine updates, or standalone Skill installation. |
 
+## PhDNews migration
+
+| Skill | Trigger | Non-trigger |
+|---|---|---|
+| [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) | Discover and migrate legacy PhDNews database, source code, GraphQL, build, assets, and runtime behavior into the Markdown database with provenance and reconciliation gates. | New-content authoring or generic data import unrelated to the legacy PhDNews migration. |
+
 ## Invocation, composition, and authority
 
 - Select Skills from their explicit task trigger, not keyword coincidence or catalog category.
