@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261212-006
+run_id: phdnews-migration-20261212-007
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -58,7 +58,12 @@ incomplete:
   - reverse_validation_and_rendering_comparison
   - extractor_unit_test_execution
 ci:
-  pull_request_policy_jobs: failed_without_steps_or_logs
+  pull_request_policy_jobs: failed_before_any_steps_started
+  latest_observed_run_id: 49013227432
+  latest_head_sha: 9810946d388261e60aac7f3aaa680806af16c4d1
+  failed_jobs: 5
+  runner_id: 0
+  job_steps: []
   cause: undetermined
   bypassed_or_weakened: false
 next_step: continue_page_data_structural_scan_from_manifest_entry_251_then_expand_semantic_inventory
