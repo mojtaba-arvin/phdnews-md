@@ -155,6 +155,23 @@ class PublicAgentSkillTests(unittest.TestCase):
                         self.assertEqual(entry["owner"], "repository-owned")
                         self.assertNotIn("sha256", entry)
 
+    def test_phdnews_extraction_skill_is_repository_owned(self):
+        paths = [
+            ".agents/skills/phdnews-legacy-extraction/SKILL.md",
+            ".agents/skills/phdnews-legacy-extraction/references/execution-playbook.md",
+            ".agents/skills/phdnews-legacy-extraction/templates/source-inventory.yaml",
+            ".agents/skills/phdnews-legacy-extraction/templates/field-mapping.csv",
+            ".agents/skills/phdnews-legacy-extraction/templates/exception-record.yaml",
+            ".agents/skills/phdnews-legacy-extraction/templates/extraction-run.yaml",
+        ]
+        managed = MANIFEST["desired_state"]["managed_paths"]
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertEqual(managed[path]["owner"], "repository-owned")
+                self.assertNotIn("sha256", managed[path])
+        self.assertIn("Repository-owned domain Skills", CATALOG)
+        self.assertIn("must preserve their content", CATALOG)
+
     def test_manifest_has_no_retired_or_duplicate_skill_sources(self):
         managed = MANIFEST["desired_state"]["managed_paths"]
         paths = [p for p in managed if p.startswith(".agents/skills/")]

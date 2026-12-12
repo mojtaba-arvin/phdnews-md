@@ -1,6 +1,6 @@
 # Public Agent Skills
 
-This catalog is the discovery index for the portable Skills maintained by GitHub Repository Bootstrap. The canonical packages live in .agents/skills/<skill-id>/, using the open Agent Skills folder format. This path is natively discovered by OpenAI Codex and is supported by documented Copilot surfaces. Host-specific paths and limitations are in [the host compatibility guide](https://github.com/mojtaba-arvin/github-repository-bootstrap/blob/v0.1.0-dev.11/docs/architecture/agent-skill-host-compatibility.md).
+This catalog indexes two ownership classes: Bootstrap-managed portable Skills and repository-owned domain Skills. All canonical packages live in .agents/skills/<skill-id>/, using the open Agent Skills folder format. This path is natively discovered by OpenAI Codex and is supported by documented Copilot surfaces. Host-specific paths and limitations are in [the host compatibility guide](https://github.com/mojtaba-arvin/github-repository-bootstrap/blob/v0.1.0-dev.11/docs/architecture/agent-skill-host-compatibility.md). Package membership is tracked in package-integrity.json; bootstrap-manifest.json separately determines update ownership. Repository-owned domain Skills must survive Bootstrap updates unchanged.
 
 A catalog entry is a selection aid, not a request to execute every Skill. Load only a matching Skill. Each Skill is independently invocable and defines its trigger, non-trigger, authority, inputs, outputs, workflow, verification, failure behavior, and owner-action boundary.
 
@@ -93,8 +93,10 @@ Repository guidance contains the minimum always-on GitHub routing invariants. Th
 
 ## Versioning and updates
 
-- The public Skill library and catalog are part of the Bootstrap repository's immutable snapshot. Consumers pin the full lowercase 40-character Bootstrap source commit and verify per-file SHA-256 digests in bootstrap-manifest.json.
-- The Bootstrap template updater carries canonical Skill package changes through a reviewed destination PR; no floating main URL is a production version pin.
+- Bootstrap-managed Skills and their catalog changes are pinned to a full lowercase 40-character Bootstrap source commit; their per-file SHA-256 digests are verified through bootstrap-manifest.json.
+- Repository-owned domain Skills are versioned with the target repository and marked repository-owned in bootstrap-manifest.json. Bootstrap adoption/update must preserve their content and must not overwrite, delete, or reclassify them.
+- package-integrity.json records package membership independently of ownership; every member path must be unique and resolve to a file.
+- The Bootstrap template updater carries only Bootstrap-managed package changes through a reviewed destination PR; no floating main URL is a production version pin.
 - Codex consumers receive native project discovery from .agents/skills/. Other hosts can use their native install path; see the host compatibility guide. Do not copy the same Skill into multiple paths recognized by the same host unless precedence is understood.
 - gh skill can optionally install and update individual Skills with provenance and SHA pinning. It is public preview and is not required for Bootstrap or template updates.
 
