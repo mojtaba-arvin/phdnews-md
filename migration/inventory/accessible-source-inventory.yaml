@@ -6,7 +6,7 @@ target:
   base_commit: 09026b41714c4ef2507a3535bea40384562188ff
   working_branch: migration/phase-1-accessible-inventory
   pull_request: 4
-  latest_branch_commit: cf07704c9d955ecab159144d043d2ec3429fc597
+  latest_branch_commit: d747d426ed9a76adda20c3d24c9459ab6bfee05a
 sources:
   legacy:
     repository: p1458/phdnews
@@ -69,6 +69,12 @@ coverage:
   page_data_json_extraction: not_started
   page_data_extractor_implementation: complete
   extractor_syntax_check: passed
+  destination_ci:
+    workflow_run_id: 49011015782
+    head_sha: d747d426ed9a76adda20c3d24c9459ab6bfee05a
+    checks: {total: 5, failed: 5, queued_or_pending: 0}
+    log_retrieval: unavailable_blob_not_found
+    root_cause: undetermined
   extractor_end_to_end_test: not_run
   database_schema_and_rows: blocked_access
   field_mapping: not_started
@@ -89,4 +95,5 @@ notes:
   - "The 432-entry page-data manifest contains only paths and Git blob IDs, not payload data."
   - "The extractor is syntax-checked but not executed end-to-end because the pinned source snapshot is not mounted in the execution workspace."
   - "The source semantics report distinguishes inspected source behavior from browser-observed runtime behavior."
+  - "The destination GitHub Actions run 49011015782 reports five failed checks; fetching the job logs returned BlobNotFound, so the failure cause is undetermined and has not been attributed to quota or code."
   - "Tree counts and path coverage do not prove complete coverage of remote database content or runtime behavior."
