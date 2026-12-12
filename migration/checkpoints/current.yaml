@@ -1,12 +1,16 @@
-checkpoint_version: "1"
-run_id: phdnews-preflight-20261212-001
-state: preflight_recorded
-target_base:
+checkpoint_version: "2"
+run_id: phdnews-migration-20261212-002
+state: inventory_and_structural_scan_in_progress
+destination:
   repository: mojtaba-arvin/phdnews-md
-  branch: main
-  commit_sha: f821ab4f761f78944ba4097865f969577102c40c
+  base_branch: main
+  base_commit: 09026b41714c4ef2507a3535bea40384562188ff
+  working_branch: docs/issue-5-pinned-legacy-source-inventory
+  pull_request: 6
+  pull_request_url: https://github.com/mojtaba-arvin/phdnews-md/pull/6
 source_pins:
   legacy_repository: p1458/phdnews
+  project_id: 32649120
   source_ref: main
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   build_ref: master
@@ -17,17 +21,44 @@ completed:
   - legacy_source_recursive_tree_enumeration
   - public_build_recursive_tree_enumeration
   - source_and_build_tree_parity_check
-  - extraction_protocol_and_skill_presence_check
+  - gatsby_source_file_manifest
+  - gatsby_source_semantic_inventory_partial
+  - template_graphql_operation_inventory
+  - public_page_data_manifest
+  - page_data_structural_scan_batches_001_to_025
+  - deterministic_page_data_extractor_added
+  - page_data_extractor_runbook_added
+  - page_data_extractor_tests_added_not_executed
+progress:
+  legacy_tree_entries: 3122
+  gatsby_source_files: 160
+  public_build_files: 1892
+  page_data_json_files: 432
+  page_data_structurally_scanned: 250
+  page_data_batches_completed: 25
+  page_data_json_parse_errors: 0
+  page_data_payload_values_committed: false
+  page_data_entity_migration_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
-not_started:
-  - semantic_source_inventory
-  - raw_data_extraction
-  - intermediate_representation
-  - field_mapping
-  - relationship_ledger
+incomplete:
+  - remaining_page_data_structural_scan_182_files
+  - complete_semantic_source_inventory
+  - all_14_ad_implementations_semantic_mapping
+  - complete_navigation_and_footer_mapping
+  - runtime_behavior_observation
+  - asset_usage_mapping
+  - intermediate_representation_generation
+  - field_mapping_and_exceptions
+  - relationship_ledger_and_integrity_checks
   - canonical_markdown_generation
-  - reverse_validation
-next_step: obtain_consistent_database_export_or_authorized_reachable_wordpress_endpoint
+  - content_reconciliation
+  - reverse_validation_and_rendering_comparison
+  - extractor_unit_test_execution
+ci:
+  pull_request_policy_jobs: failed_without_steps_or_logs
+  cause: undetermined
+  bypassed_or_weakened: false
+next_step: continue_page_data_structural_scan_from_manifest_entry_251_then_expand_semantic_inventory
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
