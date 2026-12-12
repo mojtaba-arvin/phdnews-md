@@ -1,0 +1,72 @@
+run_id: phdnews-preflight-20261212-001
+protocol_version: "1.0"
+captured_at: "2026-12-12"
+target:
+  repository: mojtaba-arvin/phdnews-md
+  ref: main
+  commit_sha: f821ab4f761f78944ba4097865f969577102c40c
+legacy:
+  repository: p1458/phdnews
+  gitlab_project_id: 32649120
+  visibility: private
+  source:
+    ref: main
+    commit_sha: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+    tree_entries: 3122
+    tree_directories: 947
+    tree_blobs: 2175
+    recursive_enumeration: complete
+  build:
+    path: gatsby-site/public
+    ref: master
+    commit_sha: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+    git_tree_sha: e1a749add4120ffbee1d12fadfdf81b75d344d9a
+    tree_entries: 2798
+    tree_directories: 906
+    tree_blobs: 1892
+    recursive_enumeration: complete
+    main_master_path_and_object_parity: true
+  source_code:
+    path: gatsby-site/src
+    tree_entries: 170
+    tree_directories: 10
+    tree_blobs: 160
+    javascript_files: 128
+    scss_files: 32
+    component_files: 88
+    template_files: 13
+    advertising_implementation_files: 14
+  database:
+    availability: inaccessible
+    configured_endpoint: http://192.168.1.3:8080/graphql
+    endpoint_override_variable: WPGRAPHQL_URL
+    export_found_in_repository: false
+    server_liveness_tested: false
+    note: "Private-network endpoint is not reachable through the current connector context; request an authorized export or reachable endpoint."
+  graphql:
+    availability: partial
+    standalone_schema_or_operation_files_found: false
+    inline_search_hits: 28
+    operation_inventory_complete: false
+    remote_schema_acquired: false
+  runtime:
+    availability: not_observed
+    controlled_observations_complete: false
+  dependency_locking:
+    gatsby_app_lockfile_found: false
+    only_lockfile_found: gatsby-site/plugins/gatsby-plugin-readable-sitemap/yarn.lock
+    exact_app_dependency_resolution_pinned: false
+security:
+  raw_database_exports_in_git_or_ci: prohibited
+  credentials_and_secret_values_in_manifests: prohibited
+  raw_personal_data_in_git_or_ci: prohibited
+status:
+  preflight: recorded
+  source_tree_enumeration: complete
+  build_tree_enumeration: complete
+  semantic_inventory: pending
+  database_extraction: blocked_on_access
+  graphql_extraction: pending_schema_access
+  ir_generation: not_started
+  markdown_generation: not_started
+  acceptance: not_started
