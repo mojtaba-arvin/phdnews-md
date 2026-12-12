@@ -6,7 +6,7 @@ target:
   base_commit: 09026b41714c4ef2507a3535bea40384562188ff
   working_branch: migration/phase-1-accessible-inventory
   pull_request: 4
-  latest_branch_commit: 4194340eafcfa2a841f649ab34e4ecac2e6336e6
+  latest_branch_commit: cf07704c9d955ecab159144d043d2ec3429fc597
 sources:
   legacy:
     repository: p1458/phdnews
@@ -28,6 +28,9 @@ sources:
         static_routes: 1
       manifest: migration/inventory/gatsby-src-file-manifest.yaml
       semantics_report: migration/inventory/gatsby-source-semantics.md
+      graphql_template_manifest: migration/inventory/graphql-template-operation-manifest.yaml
+      graphql_template_count: 13
+      graphql_documents: 13
       status: enumerated_and_partially_inspected
     public_build:
       commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
@@ -59,6 +62,8 @@ coverage:
   page_data_path_and_blob_manifest: complete
   gatsby_src_file_manifest: complete
   gatsby_route_generation_inventory: partial
+  template_graphql_operation_inventory: complete_for_13_templates
+  graphql_schema_and_field_mapping: partial
   navigation_and_layout_behavior_inventory: partial
   ad_component_semantics: not_started
   page_data_json_extraction: not_started
@@ -71,7 +76,7 @@ coverage:
   asset_usage_mapping: not_started
 next:
   - "Obtain or mount the exact pinned legacy source snapshot in a protected workspace and run the extractor; validate all 432 JSON paths and Git blob IDs."
-  - "Complete the GraphQL query and schema catalog from source and extract field-level mappings from the page-data IR."
+  - "Complete the GraphQL query and schema catalog from source and extract field-level mappings from the page-data IR; the 13 template documents are inventoried, but nested component queries and full field traversal remain."
   - "Extract all 14 ad component contracts, targeting/visibility rules, and complete hardcoded menu/footer content."
   - "Enumerate all asset usages, fonts, icon classes, and design tokens."
   - "Acquire an authorized consistent WordPress database export or reachable read-only GraphQL endpoint."
