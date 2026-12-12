@@ -1,0 +1,33 @@
+checkpoint_version: "1"
+run_id: phdnews-preflight-20261212-001
+state: preflight_recorded
+target_base:
+  repository: mojtaba-arvin/phdnews-md
+  branch: main
+  commit_sha: f821ab4f761f78944ba4097865f969577102c40c
+source_pins:
+  legacy_repository: p1458/phdnews
+  source_ref: main
+  source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+  build_ref: master
+  build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+completed:
+  - destination_state_audit
+  - legacy_project_access_check
+  - legacy_source_recursive_tree_enumeration
+  - public_build_recursive_tree_enumeration
+  - source_and_build_tree_parity_check
+  - extraction_protocol_and_skill_presence_check
+blocked:
+  - database_snapshot_and_schema_access
+  - remote_graphql_schema_and_result_access
+not_started:
+  - semantic_source_inventory
+  - raw_data_extraction
+  - intermediate_representation
+  - field_mapping
+  - relationship_ledger
+  - canonical_markdown_generation
+  - reverse_validation
+next_step: obtain_consistent_database_export_or_authorized_reachable_wordpress_endpoint
+resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
