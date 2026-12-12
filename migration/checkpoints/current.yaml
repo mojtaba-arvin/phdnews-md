@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261212-007
+run_id: phdnews-migration-20261212-008
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -66,5 +66,5 @@ ci:
   job_steps: []
   cause: undetermined
   bypassed_or_weakened: false
-next_step: continue_page_data_structural_scan_from_manifest_entry_251_then_expand_semantic_inventory
+next_step: reconcile_ad_component_call_sites_and_navigation_then_execute_extractor_tests_and_prepare_protected_full_payload_extraction
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
