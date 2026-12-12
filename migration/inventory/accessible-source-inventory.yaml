@@ -4,66 +4,63 @@ target:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
   base_commit: 09026b41714c4ef2507a3535bea40384562188ff
+  working_branch: migration/phase-1-accessible-inventory
+  pull_request: 4
+  latest_branch_commit: 1e0ba7188b210de93cccacffd1ae78e578108564
 sources:
   legacy:
     repository: p1458/phdnews
     project_id: 32649120
-    commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
-    recursive_tree:
-      expected_entries: 3122
-      enumerated_entries: 3122
-      directories: 947
-      files: 2175
-      pagination: {per_page: 100, pages: 32, final_page_entries: 22}
-    gatsby_source:
-      path: gatsby-site/src
-      entries: 170
-      directories: 10
-      files: 160
-      javascript_files: 128
-      scss_files: 32
-      component_files: 88
-      template_files: 13
-      advertising_implementations: 14
+    source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+    recursive_tree: {entries: 3122, directories: 947, files: 2175, pages: 32, status: complete}
+    gatsby_source: {path: gatsby-site/src, entries: 170, directories: 10, files: 160, javascript: 128, scss: 32, status: enumerated}
     public_build:
-      path: gatsby-site/public
       commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
-      entries: 2798
-      directories: 906
-      files: 1892
-      json_files: 435
-      page_data_json_files: 432
-      html_files: 423
-      xml_files: 930
-      other_files: 104
-    other_source:
-      static_assets_files: 18
-      utility_files: 5
-      plugin_files: 88
-  evidence_samples:
-    - source_path: gatsby-site/package.json
-      finding: "Gatsby 3.14.x / WordPress source plugin; app has no package lockfile; test script intentionally exits 1."
-    - source_path: gatsby-site/gatsby-config.js
-      finding: "WordPress GraphQL URL uses WPGRAPHQL_URL or private endpoint http://192.168.1.3:8080/graphql; site metadata and RSS serializers are code-defined."
-    - source_path: gatsby-site/public/page-data/shared/1982/page-data.json
-      finding: "Published page-data includes route, SEO fields, canonical URL, schema.org JSON-LD, dates, author reference and content payload."
-  coverage:
-    source_tree_enumeration: complete
-    public_build_tree_enumeration: complete
-    source_file_semantic_classification: partial
-    page_data_record_extraction: not_started
-    database_schema_and_rows: blocked_access
-    remote_graphql_schema: blocked_access
-    runtime_behavior_observation: not_started
-    asset_usage_mapping: not_started
-  security:
-    raw_database_exports_in_git: prohibited
-    credentials_in_git: prohibited
-    personal_data_in_git: prohibited
+      recursive_tree: {entries: 2798, directories: 906, files: 1892, status: complete}
+      page_data:
+        recursive_tree: {entries: 883, directories: 451, json_files: 432, status: complete}
+        path_manifest: migration/inventory/public-page-data-manifest.yaml
+        manifest_entries: 432
+        route_kinds:
+          channel_route: 30
+          hashtag_route: 268
+          article_route: 66
+          discussion_route: 45
+          topics_index: 8
+          error_route: 2
+          runtime_app_metadata: 1
+          other: 12
+        extraction_status: not_run
+        extractor: tools/migration/extract_page_data.py
+        runbook: docs/phdnews/migration/page-data-extraction-runbook.md
+  database:
+    schema_and_rows: blocked_access
+    graph_ql_endpoint: blocked_access
+  runtime:
+    observed_behaviors: not_started
+coverage:
+  source_tree_enumeration: complete
+  public_build_tree_enumeration: complete
+  page_data_path_and_blob_manifest: complete
+  page_data_json_extraction: not_started
+  page_data_extractor_implementation: complete
+  extractor_syntax_check: passed
+  extractor_end_to_end_test: not_run
+  database_schema_and_rows: blocked_access
+  field_mapping: not_started
+  relationship_ledger: not_started
+  asset_usage_mapping: not_started
 next:
-  - "Build a deterministic path-level inventory for source, build, assets, routes and code symbols."
-  - "Extract and reconcile all 432 page-data JSON objects into protected raw staging and versioned IR."
+  - "Run the extractor against a local checkout of the exact pinned legacy commit in a protected workspace; validate 432/432 paths and blob hashes."
+  - "Inspect normalized page-data payload schemas and build per-entity field mappings without discarding unknown fields."
+  - "Continue Gatsby source, GraphQL schema/query, static asset and presentation inventories."
   - "Acquire an authorized consistent WordPress database export or reachable GraphQL endpoint before claiming database coverage."
+security:
+  raw_database_exports_in_git: prohibited
+  generated_page_data_ir_in_git: prohibited
+  credentials_in_git: prohibited
+  personal_data_in_git: prohibited
 notes:
-  - "Tree counts are enumeration evidence, not proof that all runtime or remote data sources are represented."
-  - "The 432 page-data count is an existing pinned-build inventory figure; re-count from the complete manifest during extractor implementation."
+  - "No legacy page-data payloads have been committed; the manifest contains only paths and Git blob IDs."
+  - "The extractor was syntax-checked, but not executed end-to-end because the pinned source snapshot is not mounted in the execution workspace."
+  - "Tree counts and page-data path coverage do not prove complete coverage of remote database content or runtime behavior."
