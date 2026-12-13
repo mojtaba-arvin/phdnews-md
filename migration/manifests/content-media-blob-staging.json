@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 248,
+  "created_blob_count": 256,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -2203,16 +2203,15 @@
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
       "occurrences": 14,
       "destination_blob_sha": "7be7f13edbf2c3310114ba8932ad97a373102bae"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "source_blob_sha": "67dd6f098506bbc7751e6d840d35c7eb136625f3",
       "size_bytes": 93958,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "67dd6f098506bbc7751e6d840d35c7eb136625f3"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -2220,7 +2219,8 @@
       "source_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
       "size_bytes": 61044,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "5a301c20af799682739179135ce816b92a272d85"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -2228,7 +2228,8 @@
       "source_blob_sha": "cac2f76ec2fcd71ce7b0f9d2380540bcc14d8d67",
       "size_bytes": 65859,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "cac2f76ec2fcd71ce7b0f9d2380540bcc14d8d67"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -2236,7 +2237,8 @@
       "source_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
       "size_bytes": 61044,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "5a301c20af799682739179135ce816b92a272d85"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -2244,7 +2246,8 @@
       "source_blob_sha": "3714f96337e08ec5d1824e868602a056347bfb9b",
       "size_bytes": 31343,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "3714f96337e08ec5d1824e868602a056347bfb9b"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -2252,7 +2255,8 @@
       "source_blob_sha": "f57781a10487f597dc64fdd6e869eaaf7ae4152f",
       "size_bytes": 20688,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "f57781a10487f597dc64fdd6e869eaaf7ae4152f"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -2260,7 +2264,8 @@
       "source_blob_sha": "4439c75e914064869f5f1957cbcfb5cbcb747280",
       "size_bytes": 30972,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "4439c75e914064869f5f1957cbcfb5cbcb747280"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -2268,8 +2273,11 @@
       "source_blob_sha": "6b9804ed5fc02bb8a60b9f83e617d110bb6238a7",
       "size_bytes": 18684,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 18
-    },
+      "occurrences": 18,
+      "destination_blob_sha": "6b9804ed5fc02bb8a60b9f83e617d110bb6238a7"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",

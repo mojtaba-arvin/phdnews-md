@@ -1,0 +1,71 @@
+{
+  "batch": 32,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 383592,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "source_blob_sha": "67dd6f098506bbc7751e6d840d35c7eb136625f3",
+      "destination_blob_sha": "67dd6f098506bbc7751e6d840d35c7eb136625f3",
+      "size_bytes": 93958
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "source_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
+      "destination_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
+      "size_bytes": 61044
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "source_blob_sha": "cac2f76ec2fcd71ce7b0f9d2380540bcc14d8d67",
+      "destination_blob_sha": "cac2f76ec2fcd71ce7b0f9d2380540bcc14d8d67",
+      "size_bytes": 65859
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "source_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
+      "destination_blob_sha": "5a301c20af799682739179135ce816b92a272d85",
+      "size_bytes": 61044
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "source_blob_sha": "3714f96337e08ec5d1824e868602a056347bfb9b",
+      "destination_blob_sha": "3714f96337e08ec5d1824e868602a056347bfb9b",
+      "size_bytes": 31343
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "source_blob_sha": "f57781a10487f597dc64fdd6e869eaaf7ae4152f",
+      "destination_blob_sha": "f57781a10487f597dc64fdd6e869eaaf7ae4152f",
+      "size_bytes": 20688
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+      "source_blob_sha": "4439c75e914064869f5f1957cbcfb5cbcb747280",
+      "destination_blob_sha": "4439c75e914064869f5f1957cbcfb5cbcb747280",
+      "size_bytes": 30972
+    },
+    {
+      "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+      "source_blob_sha": "6b9804ed5fc02bb8a60b9f83e617d110bb6238a7",
+      "destination_blob_sha": "6b9804ed5fc02bb8a60b9f83e617d110bb6238a7",
+      "size_bytes": 18684
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
