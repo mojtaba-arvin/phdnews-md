@@ -28,3 +28,16 @@ The raw JSON preserves content HTML, date aliases, SEO raw/schema/breadcrumb dat
 This is a Build-derived article IR snapshot, not a database extraction. The WordPress database ID, full author IDs, hidden/unselected GraphQL fields, and source DB constraints are not present in this Build projection. No final field disposition or canonical Markdown schema is asserted. The special `topics` discussion-container post is separate and remains DB-unverified.
 
 Machine-readable records: `migration/intermediate/build-article-records.json`.
+
+
+## Provisional Markdown projection
+
+- 33/33 article records rendered into one Markdown draft per `permalinkKey`.
+- All 33 generated files were compared byte-for-byte against the deterministic renderer output; mismatches: 0.
+- The HTML body remains unchanged.
+- All non-body GraphQL fields are preserved in `raw_non_body_projection_json`.
+- Date aliases `dt`, `ud`, and `hm` remain separate projections; the exact source formatting arguments are documented in the semantic entity model and field map.
+- Drafts remain under `migration/intermediate/markdown-drafts/articles/`; they are not yet canonical production content.
+
+Renderer: `tools/migration/render_build_article_markdown.py`.
+Unit tests: `tests/test_render_build_article_markdown.py` — 5 passed locally.
