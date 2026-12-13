@@ -52,6 +52,7 @@ completed:
   - all_13_template_graphql_operations_retrieved_from_pinned_legacy_commit
   - four_named_fragment_names_registered_across_six_definition_sites
   - duplicate_termSeoFields_and_postSeoFields_declaration_sites_flagged_for_compiler_validation
+  - duplicate_fragment_body_pairs_compared_and_found_identical_after_whitespace_normalization
   - post_summary_and_comment_fragment_nested_selections_inventoried_with_aliases
   - graphql_template_selection_inventory_report_added_in_pr_10
 progress:
@@ -68,6 +69,7 @@ progress:
   graphql_fragment_definitions_registered: 4
   graphql_fragment_definition_sites: 6
   duplicate_fragment_definition_names: 2
+  duplicate_fragment_body_pairs_identical_after_whitespace_normalization: 2
   graphql_query_literal_characters_inspected: 20351
   graphql_parser_generated_ir_completed: false
   page_data_full_payload_extraction_completed: false
