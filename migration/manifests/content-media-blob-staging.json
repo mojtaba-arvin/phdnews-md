@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 176,
+  "created_blob_count": 184,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1555,16 +1555,15 @@
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
       "occurrences": 21,
       "destination_blob_sha": "c983456a9a6aee4d9863ec55b4ea697f884670e5"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
       "source_blob_sha": "586c2cf961cb620482b2a123e69df9670ee11c6a",
       "size_bytes": 37808,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "586c2cf961cb620482b2a123e69df9670ee11c6a"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -1572,7 +1571,8 @@
       "source_blob_sha": "ff5626b14973d97aa43b6556fb58ab8974472a29",
       "size_bytes": 31993,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "ff5626b14973d97aa43b6556fb58ab8974472a29"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -1580,7 +1580,8 @@
       "source_blob_sha": "a5faf12e5f2c811fddb28ebb1b93daacb950c0e2",
       "size_bytes": 17302,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "a5faf12e5f2c811fddb28ebb1b93daacb950c0e2"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -1588,7 +1589,8 @@
       "source_blob_sha": "7f58b307b1aea43e28ae77867969be10cd827290",
       "size_bytes": 29071,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "7f58b307b1aea43e28ae77867969be10cd827290"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -1596,7 +1598,8 @@
       "source_blob_sha": "4cc7b0c578832da956251c99962ad893162770e7",
       "size_bytes": 17196,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "4cc7b0c578832da956251c99962ad893162770e7"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
@@ -1604,7 +1607,8 @@
       "source_blob_sha": "6926cf173434a24ee506c9d535835beb61c8a21b",
       "size_bytes": 35484,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "6926cf173434a24ee506c9d535835beb61c8a21b"
     },
     {
       "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -1612,7 +1616,8 @@
       "source_blob_sha": "84c09501f71deb24fd0f471233a521396789cdce",
       "size_bytes": 21134,
       "url": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 21
+      "occurrences": 21,
+      "destination_blob_sha": "84c09501f71deb24fd0f471233a521396789cdce"
     },
     {
       "source_path": "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.jpg",
@@ -1620,8 +1625,11 @@
       "source_blob_sha": "0ea4c5241507e67fa3b784e8ab8b492a97315c6b",
       "size_bytes": 89233,
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
-      "occurrences": 9
-    },
+      "occurrences": 9,
+      "destination_blob_sha": "0ea4c5241507e67fa3b784e8ab8b492a97315c6b"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.webp",
