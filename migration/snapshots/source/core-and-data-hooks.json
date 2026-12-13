@@ -1,0 +1,45 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "files": [
+    {
+      "path": "gatsby-site/src/core/constants.js",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitLabGoldenSchemaApiError: get_repository_file_raw returned HTTP 404: 404 File Not Found"
+    },
+    {
+      "path": "gatsby-site/src/core/functions.js",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitLabGoldenSchemaApiError: get_repository_file_raw returned HTTP 404: 404 File Not Found"
+    },
+    {
+      "path": "gatsby-site/src/core/links.js",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitLabGoldenSchemaApiError: get_repository_file_raw returned HTTP 404: 404 File Not Found"
+    },
+    {
+      "path": "gatsby-site/src/core/media.js",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitLabGoldenSchemaApiError: get_repository_file_raw returned HTTP 404: 404 File Not Found"
+    },
+    {
+      "path": "gatsby-site/src/core/seo.js",
+      "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitLabGoldenSchemaApiError: get_repository_file_raw returned HTTP 404: 404 File Not Found"
+    },
+    {
+      "path": "gatsby-site/src/hooks/use-site-metadata.js",
+      "content": "import { useStaticQuery, graphql } from \"gatsby\"\n\nexport const useSiteMetadata = () => {\n  const { site } = useStaticQuery(\n    graphql`\n      query SITE_METADATA {\n        site {\n          siteMetadata {\n            siteUrl\n            domain\n            siteName\n            siteImage\n            headLine\n            linkTitle\n            h1Span\n\n            #\n            splitChar\n            titleLen\n            descLen\n\n            # twitter\n            twitterSite\n            twitterTextLen\n            \n            instagram,\n\n            # users\n            # mojtabaAvatarWebp\n\n            # archive\n            # tagPostsPerPages\n\n            #\n            commentApi\n            # cdnUrl\n            rssOutput\n            newsRssOutput\n            topicsRssOutput\n            repliesRssOutput\n          }\n        }\n      }\n    `\n  )\n  return site.siteMetadata\n}"
+    },
+    {
+      "path": "gatsby-site/src/hooks/use-featured-news.js",
+      "content": "import { useStaticQuery, graphql } from \"gatsby\"\n\nexport const useFeaturedNews = () => {\n  const { allFeaturedNews } = useStaticQuery(\n    graphql`\n    query FEATURED_NEWS {\n      allFeaturedNews : allWpPost(\n        sort: { fields: [date], order: DESC }\n        limit: 4\n        filter: {\n            slug: {ne: \"topics\"},\n            verticalSources: {src500x889Jpg: {ne: null}},\n            categories: {nodes: {elemMatch: {slug: { in: [\"news\"] }}}}\n        }\n      ) {\n        featuredNews : nodes {\n\n          seo {\n            title\n            rt: readingTime\n          }\n          ... PostSummaryFields\n\n        }\n      }\n    }\n    `\n  )\n  return allFeaturedNews\n}"
+    },
+    {
+      "path": "gatsby-site/src/hooks/use-latest-news.js",
+      "content": "import { useStaticQuery, graphql } from \"gatsby\"\n\nexport const useLatestNews = () => {\n  const { allLatestNews } = useStaticQuery(\n    graphql`\n    query LATEST_NEWS {\n      allLatestNews : allWpPost(\n          sort: { fields: [date], order: DESC }\n          limit: 10\n          filter: {\n              slug: {ne: \"topics\"},\n              categories: {nodes: {elemMatch: {slug: { in: [\"news\"] }}}}\n          }\n      ) {\n        latestNews : nodes {\n\n          seo {\n            title\n            rt: readingTime\n          }\n          ... PostSummaryFields\n          \n        }\n      }\n    }\n    `\n  )\n  return allLatestNews\n}"
+    },
+    {
+      "path": "gatsby-site/src/hooks/use-topics-metadata.js",
+      "content": "import { useStaticQuery, graphql } from \"gatsby\"\n\nexport const useTopicsMetadata = () => {\n  const { topics } = useStaticQuery(\n    graphql`\n      query TOPICS_METADATA {\n        topics: wpPost(slug: { eq: \"topics\" }) {\n      \n          pk: permalinkKey\n          title\n          content\n          sb: subscription {\n            st: subscriptionTitle\n          }\n          it: imgText {\n            alt\n          }\n          hs: horizontalSources {\n              s0: src640x360Jpg\n              s1: src640x360Webp\n          }\n          fb: faqBlock {\n            fg: faqGroup {\n              atb: addToBody\n              ah: answerHtml\n              qt: questionText\n            }\n          }\n          seo {\n            title\n            md: metaDesc\n            ot: opengraphTitle\n            od: opengraphDescription\n            oi: opengraphImage {\n                at: altText\n                su: sourceUrl\n                # ss: srcSet\n            }\n            tt: twitterTitle\n            td: twitterDescription\n            ti: twitterImage {\n                at: altText\n                su: sourceUrl\n                # ss: srcSet\n            }\n          }\n        }\n      }\n    `\n  )\n  return topics\n}"
+    },
+    {
+      "path": "gatsby-site/src/hooks/use-phdtestnews-cat.js",
+      "content": "\nimport { useStaticQuery, graphql } from \"gatsby\";\n\nexport const usePhdTestNewsCatMetadata = () => {\n    // TODO add hs.s0 , it.alt , sb.st to cat\n    const { cat } = useStaticQuery(\n        graphql`\n        query PHDTESTNEWS_CAT_METADATA {\n            cat: wpCategory(slug: {eq: \"phd-test\"}) {\n                cn: name\n                pc: count\n                des: description\n                sl: slug\n                uri\n                seo {\n                    title\n                    md: metaDesc\n                    # focuskw\n                    # metaKeywords\n                    # metaRobotsNoindex\n                    # metaRobotsNofollow\n                    ot: opengraphTitle\n                    od: opengraphDescription\n                    oi: opengraphImage {\n                        at: altText\n                        su: sourceUrl\n                        # ss: srcSet\n                    }\n                    tt: twitterTitle\n                    td: twitterDescription\n                    ti: twitterImage {\n                        at: altText\n                        su: sourceUrl\n                        # ss: srcSet\n                    }\n                    ca: canonical\n                    # cornerstone\n                    sc: schema {\n                        # articleType\n                        # pageType\n                        raw\n                    }\n                    bc: breadcrumbs {\n                        text\n                        url\n                    }\n                }\n            }\n        }\n        `\n    )\n    return cat\n}"
+    }
+  ]
+}
