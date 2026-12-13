@@ -130,3 +130,12 @@ The exact Build artifact `gatsby-site/public/sw.js` is preserved in `migration/s
 - The browser entrypoint registers `/sw.js` and requests an update on route changes.
 
 The PWA manifest, robots.txt, font CSS and Android asset-links file are preserved alongside the service worker. This is generated Build evidence, not proof of current production cache state.
+
+
+### Icon font and component dependency graph
+
+- The custom `ico` font stylesheet maps 154 icon classes to code points. `migration/inventory/assets/icon-font-glyph-map.csv` records the class, code point, glyph preview and occurrence count in the preserved source snapshots.
+- 68 distinct custom icon classes are used in the reviewed source snapshots; all 68 resolve to a declared code point. The font binary is externally hosted at the pinned URL in the remote URL inventory, so semantic icon names/visual artwork are not yet proven from the font file itself.
+- The component dependency graph covers 87 component JavaScript files, 272 local component import edges and 131 external imports.
+- The combined template/component graph adds 13 template nodes and 97 template import edges. Four legacy imports to per-component SCSS modules are commented out; active imports resolve to the shared `all.module.scss`. There are zero unresolved active local imports in this graph.
+- These are static import edges, not a complete runtime render/call graph; conditional rendering and dynamic component selection still require separate reconciliation.
