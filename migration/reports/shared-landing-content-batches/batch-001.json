@@ -1,0 +1,909 @@
+{
+  "batch": 1,
+  "start": 0,
+  "end": 6,
+  "files": 6,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/shared/01e9/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": "ممکنه از آخرین اخبار اعلام نتایج دکتری1401 و زمان انتخاب رشته، بی خبر بمونی؟"
+            },
+            "seo": {
+              "title": "نتایج دکتری ۱۴۰۱ را چطور پیگیری کنم؟ - پی اچ دی نیوز",
+              "md": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز",
+              "ot": "از زمان اعلام نتایج دکتری 1401 و دریافت کارنامه اولیه آزمون دکتری برای انتخاب رشته، باخبر شوید.",
+              "od": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/#webpage\",\"url\":\"https://phdnews.ir/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/\",\"name\":\"\\u0646\\u062a\\u0627\\u06cc\\u062c \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0631\\u0627 \\u0686\\u0637\\u0648\\u0631 \\u067e\\u06cc\\u06af\\u06cc\\u0631\\u06cc \\u06a9\\u0646\\u0645\\u061f - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2022-01-15T13:55:14+00:00\",\"dateModified\":\"2022-04-11T12:43:18+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u0632\\u0645\\u0627\\u0646 \\u0627\\u0639\\u0644\\u0627\\u0645 \\u0646\\u062a\\u0627\\u06cc\\u062c \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401 \\u0633\\u0627\\u0632\\u0645\\u0627\\u0646 \\u0633\\u0646\\u062c\\u0634 \\u0648 \\u0627\\u0646\\u062a\\u0634\\u0627\\u0631 \\u06a9\\u0627\\u0631\\u0646\\u0627\\u0645\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u0627\\u06cc \\u062a\\u062e\\u0635\\u0635\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0631\\u0627 \\u062f\\u0631 \\u0627\\u06cc\\u0646 \\u062e\\u0628\\u0631 \\u0628\\u062e\\u0648\\u0627\\u0646\\u06cc\\u062f/ \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062a\\u062e\\u0635\\u0635\\u06cc PhD\",\"item\":\"https://phdnews.ir/channels/phd-test/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0627\\u0632 \\u0632\\u0645\\u0627\\u0646 \\u0627\\u0639\\u0644\\u0627\\u0645 \\u0646\\u062a\\u0627\\u06cc\\u062c \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401 \\u0648 \\u062f\\u0631\\u06cc\\u0627\\u0641\\u062a \\u06a9\\u0627\\u0631\\u0646\\u0627\\u0645\\u0647 \\u0627\\u0648\\u0644\\u06cc\\u0647 \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0628\\u0631\\u0627\\u06cc \\u0627\\u0646\\u062a\\u062e\\u0627\\u0628 \\u0631\\u0634\\u062a\\u0647\\u060c \\u0628\\u0627\\u062e\\u0628\\u0631 \\u0634\\u0648\\u06cc\\u062f.\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "آزمون دکتری تخصصی PhD",
+                  "url": "/channels/phd-test/"
+                },
+                {
+                  "text": "از زمان اعلام نتایج دکتری 1401 و دریافت کارنامه اولیه آزمون دکتری برای انتخاب رشته، باخبر شوید.",
+                  "url": "/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/"
+                }
+              ],
+              "rt": 2
+            },
+            "cc": null,
+            "uri": "/shared/01e9/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+            "sl": "%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+            "pk": "01e9",
+            "dt": "2022-01-SaT17:20:58+00:00",
+            "ud": "2022-01-15",
+            "hm": "17:20",
+            "jd": "25 دی 1400",
+            "title": "از زمان اعلام نتایج دکتری 1401 و دریافت کارنامه اولیه آزمون دکتری برای انتخاب رشته، باخبر شوید.",
+            "qt": {
+              "text": "از نظر شما بهترین کار تا زمان اعلام نتایج دکتری چیست؟"
+            },
+            "it": {
+              "alt": "نتایج دکتری 1401 سنجش",
+              "fc": null,
+              "bc": "#596570"
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
+              "s1": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
+              "s1": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
+              "s2": null,
+              "s3": null
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
+              "s1": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
+              "s2": null,
+              "s3": null
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "اعلام نتایج آزمون دکتری 1401",
+                  "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 3,
+                  "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "اعلام نتایج دکتری آزاد 1401",
+                  "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+                  "tu": 2,
+                  "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+                },
+                {
+                  "tn": "دریافت کارنامه دکتری در سایت سنجش",
+                  "uri": "/hashtags/%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%b3%d8%a7%db%8c%d8%aa_%d8%b3%d9%86%d8%ac%d8%b4/",
+                  "tu": 1,
+                  "sl": "%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%b3%d8%a7%db%8c%d8%aa_%d8%b3%d9%86%d8%ac%d8%b4"
+                },
+                {
+                  "tn": "زمان اعلام نتایج دکتری 1401",
+                  "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 3,
+                  "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "زمان انتخاب رشته دکتری 1401",
+                  "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 6,
+                  "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "کارنامه اولیه آزمون دکتری 1401",
+                  "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 1,
+                  "sl": "%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "مهلت انتخاب رشته دکتری 1401",
+                  "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 6,
+                  "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "نتایج دکتری 1401 کی میاد",
+                  "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401_%da%a9%db%8c_%d9%85%db%8c%d8%a7%d8%af/",
+                  "tu": 2,
+                  "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401_%da%a9%db%8c_%d9%85%db%8c%d8%a7%d8%af"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "مجتبی",
+                "pf": {
+                  "pn": "مجتبی",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": null,
+                  "ac": "u-moj",
+                  "ir": null,
+                  "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                  "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                  "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                  "tw": "mojtaba_arvin",
+                  "in": "mojtabaarvin"
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDo3OTM="
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/1982/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": "از آخرین اخبار دوره های پسادکتری بی خبر نمونی!"
+            },
+            "seo": {
+              "title": "پسادکتری چیست؟ - 5 مزیت دوره پسادکترا - امریه پسا دکتری چیه؟",
+              "md": "پسادکتری چیست - اخبار فوق دکتری: امریه پسادکترا برای فارغ التحصیلان دکتری و حذف سربازی چگونه است؟ دوره پسادکتری یعنی چه وثبت نام فراخوان دوره پسادکتری در ایران",
+              "ot": "پسادکتری چیست؛ چطور فوق دکتری بگیرید و 5 مزیت پسادکتری!",
+              "od": "پسادکتری چیست - اخبار فوق دکتری: امریه پسادکترا برای فارغ التحصیلان دکتری و حذف سربازی چگونه است؟ دوره پسادکتری یعنی چه وثبت نام فراخوان دوره پسادکتری در ایران",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/#webpage\",\"url\":\"https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/\",\"name\":\"\\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0686\\u06cc\\u0633\\u062a\\u061f - 5 \\u0645\\u0632\\u06cc\\u062a \\u062f\\u0648\\u0631\\u0647 \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u0627 - \\u0627\\u0645\\u0631\\u06cc\\u0647 \\u067e\\u0633\\u0627 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0686\\u06cc\\u0647\\u061f\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2022-01-28T09:20:28+00:00\",\"dateModified\":\"2022-04-14T13:07:08+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/dbae38256f7b261d2d4b7fdb598b5a4b\"},\"description\":\"\\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0686\\u06cc\\u0633\\u062a - \\u0627\\u062e\\u0628\\u0627\\u0631 \\u0641\\u0648\\u0642 \\u062f\\u06a9\\u062a\\u0631\\u06cc: \\u0627\\u0645\\u0631\\u06cc\\u0647 \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u0627 \\u0628\\u0631\\u0627\\u06cc \\u0641\\u0627\\u0631\\u063a \\u0627\\u0644\\u062a\\u062d\\u0635\\u06cc\\u0644\\u0627\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0648 \\u062d\\u0630\\u0641 \\u0633\\u0631\\u0628\\u0627\\u0632\\u06cc \\u0686\\u06af\\u0648\\u0646\\u0647 \\u0627\\u0633\\u062a\\u061f \\u062f\\u0648\\u0631\\u0647 \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06cc\\u0639\\u0646\\u06cc \\u0686\\u0647 \\u0648\\u062b\\u0628\\u062a \\u0646\\u0627\\u0645 \\u0641\\u0631\\u0627\\u062e\\u0648\\u0627\\u0646 \\u062f\\u0648\\u0631\\u0647 \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0631 \\u0627\\u06cc\\u0631\\u0627\\u0646\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0641\\u0648\\u0642 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u0627\\u062e\\u0628\\u0627\\u0631 \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u0627 \\u0628\\u0631\\u0627\\u06cc \\u062d\\u0630\\u0641 \\u0633\\u0631\\u0628\\u0627\\u0632\\u06cc \\u0627\\u0632 \\u0637\\u0631\\u06cc\\u0642 \\u0637\\u0631\\u062d \\u0627\\u0645\\u0631\\u06cc\\u0647 \\u067e\\u0633\\u062a \\u062f\\u0627\\u06a9\",\"item\":\"https://phdnews.ir/channels/postdoctoral-research/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0686\\u06cc\\u0633\\u062a\\u061b \\u0686\\u0637\\u0648\\u0631 \\u0641\\u0648\\u0642 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0628\\u06af\\u06cc\\u0631\\u06cc\\u062f \\u0648 5 \\u0645\\u0632\\u06cc\\u062a \\u067e\\u0633\\u0627\\u062f\\u06a9\\u062a\\u0631\\u06cc!\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/dbae38256f7b261d2d4b7fdb598b5a4b\",\"name\":\"\\u0645\\u06cc\\u062b\\u0645\"}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "فوق دکتری چیست و اخبار پسادکترا برای حذف سربازی از طریق طرح امریه پست داک",
+                  "url": "/channels/postdoctoral-research/"
+                },
+                {
+                  "text": "پسادکتری چیست؛ چطور فوق دکتری بگیرید و 5 مزیت پسادکتری!",
+                  "url": "/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/"
+                }
+              ],
+              "rt": 6
+            },
+            "cc": null,
+            "uri": "/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/",
+            "sl": "what-is-postdoc-and-5-postdoctoral-advantages",
+            "pk": "1982",
+            "dt": "2022-01-FrT12:46:12+00:00",
+            "ud": "2022-01-28",
+            "hm": "12:46",
+            "jd": "8 بهمن 1400",
+            "title": "پسادکتری چیست؛ چطور فوق دکتری بگیرید و 5 مزیت پسادکتری!",
+            "qt": {
+              "text": null
+            },
+            "it": {
+              "alt": "پسادکتری چیست",
+              "fc": null,
+              "bc": null
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.jpg",
+              "s1": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.jpg",
+              "s1": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.webp",
+              "s2": null,
+              "s3": null
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.jpg",
+              "s1": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.webp",
+              "s2": null,
+              "s3": null
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "امریه سربازی پسادکتری",
+                  "uri": "/hashtags/%d8%a7%d9%85%d8%b1%db%8c%d9%87_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 3,
+                  "sl": "%d8%a7%d9%85%d8%b1%db%8c%d9%87_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "پسادکتری به جای سربازی",
+                  "uri": "/hashtags/%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d9%87_%d8%ac%d8%a7%db%8c_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c/",
+                  "tu": 1,
+                  "sl": "%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d9%87_%d8%ac%d8%a7%db%8c_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c"
+                },
+                {
+                  "tn": "پسادکتری یعنی چه",
+                  "uri": "/hashtags/%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%8c%d8%b9%d9%86%db%8c_%da%86%d9%87/",
+                  "tu": 1,
+                  "sl": "%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%8c%d8%b9%d9%86%db%8c_%da%86%d9%87"
+                },
+                {
+                  "tn": "حذف سربازی برای دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%b0%d9%81_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 3,
+                  "sl": "%d8%ad%d8%b0%d9%81_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "دوره پسادکتری در ایران",
+                  "uri": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%a7%db%8c%d8%b1%d8%a7%d9%86/",
+                  "tu": 1,
+                  "sl": "%d8%af%d9%88%d8%b1%d9%87_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%a7%db%8c%d8%b1%d8%a7%d9%86"
+                },
+                {
+                  "tn": "صندوق حمایت از پژوهشگران پسادکترا",
+                  "uri": "/hashtags/%d8%b5%d9%86%d8%af%d9%88%d9%82_%d8%ad%d9%85%d8%a7%db%8c%d8%aa_%d8%a7%d8%b2_%d9%be%da%98%d9%88%d9%87%d8%b4%da%af%d8%b1%d8%a7%d9%86_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%d8%a7/",
+                  "tu": 1,
+                  "sl": "%d8%b5%d9%86%d8%af%d9%88%d9%82_%d8%ad%d9%85%d8%a7%db%8c%d8%aa_%d8%a7%d8%b2_%d9%be%da%98%d9%88%d9%87%d8%b4%da%af%d8%b1%d8%a7%d9%86_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%d8%a7"
+                },
+                {
+                  "tn": "طرح پسا دکتری سربازی",
+                  "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%be%d8%b3%d8%a7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%b7%d8%b1%d8%ad_%d9%be%d8%b3%d8%a7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c"
+                },
+                {
+                  "tn": "طرح تحقیقاتی پسادکتری",
+                  "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa%db%8c_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%b7%d8%b1%d8%ad_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa%db%8c_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "نحوه ثبت نام پسادکتری",
+                  "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d9%86%d8%ad%d9%88%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "میثم",
+                "pf": {
+                  "pn": "میثم",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": null,
+                  "ac": null,
+                  "ir": null,
+                  "sj": "https://phdnews.github.io/m/u/48-meysam.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-meysam.webp",
+                  "sj1": null,
+                  "sw1": null,
+                  "tw": null,
+                  "in": null
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDoxMDE0"
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/2ef6/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": "اخبار دکتری را از سایت پی اچ دی نیوز پیگیری کنید!"
+            },
+            "seo": {
+              "title": "جوایز رتبه های تک رقمی دکتری ۱۴۰۱ چیست؟ - پی‌اچ‌دی نیوز",
+              "md": "جایزه رتبه های برتر دکتری ۱۴۰۱ بصورت جدول را در این خبر بخوانید. جوایز رتبه های برتر کنکور دکتری در دانشگاه ها متفاوت است. معرفی رتبه های تک رقمی دکتری ۱۴۰۱",
+              "ot": "جوایز رتبه های تک رقمی کنکور دکتری 1401 چیست؟",
+              "od": "جایزه رتبه های برتر دکتری ۱۴۰۱ بصورت جدول را در این خبر بخوانید. جوایز رتبه های برتر کنکور دکتری در دانشگاه ها متفاوت است. معرفی رتبه های تک رقمی دکتری ۱۴۰۱",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/#webpage\",\"url\":\"https://phdnews.ir/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/\",\"name\":\"\\u062c\\u0648\\u0627\\u06cc\\u0632 \\u0631\\u062a\\u0628\\u0647 \\u0647\\u0627\\u06cc \\u062a\\u06a9 \\u0631\\u0642\\u0645\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a\\u061f - \\u067e\\u06cc\\u200c\\u0627\\u0686\\u200c\\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2022-03-10T13:27:37+00:00\",\"dateModified\":\"2022-04-06T12:10:37+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062c\\u0627\\u06cc\\u0632\\u0647 \\u0631\\u062a\\u0628\\u0647 \\u0647\\u0627\\u06cc \\u0628\\u0631\\u062a\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0628\\u0635\\u0648\\u0631\\u062a \\u062c\\u062f\\u0648\\u0644 \\u0631\\u0627 \\u062f\\u0631 \\u0627\\u06cc\\u0646 \\u062e\\u0628\\u0631 \\u0628\\u062e\\u0648\\u0627\\u0646\\u06cc\\u062f. \\u062c\\u0648\\u0627\\u06cc\\u0632 \\u0631\\u062a\\u0628\\u0647 \\u0647\\u0627\\u06cc \\u0628\\u0631\\u062a\\u0631 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0631 \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0647\\u0627 \\u0645\\u062a\\u0641\\u0627\\u0648\\u062a \\u0627\\u0633\\u062a. \\u0645\\u0639\\u0631\\u0641\\u06cc \\u0631\\u062a\\u0628\\u0647 \\u0647\\u0627\\u06cc \\u062a\\u06a9 \\u0631\\u0642\\u0645\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062a\\u062e\\u0635\\u0635\\u06cc PhD\",\"item\":\"https://phdnews.ir/channels/phd-test/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u062c\\u0648\\u0627\\u06cc\\u0632 \\u0631\\u062a\\u0628\\u0647 \\u0647\\u0627\\u06cc \\u062a\\u06a9 \\u0631\\u0642\\u0645\\u06cc \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401 \\u0686\\u06cc\\u0633\\u062a\\u061f\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "آزمون دکتری تخصصی PhD",
+                  "url": "/channels/phd-test/"
+                },
+                {
+                  "text": "جوایز رتبه های تک رقمی کنکور دکتری 1401 چیست؟",
+                  "url": "/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/"
+                }
+              ],
+              "rt": 10
+            },
+            "cc": null,
+            "uri": "/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/",
+            "sl": "%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116",
+            "pk": "2ef6",
+            "dt": "2022-03-ThT16:53:21+00:00",
+            "ud": "2022-03-10",
+            "hm": "16:53",
+            "jd": "19 اسفند 1400",
+            "title": "جوایز رتبه های تک رقمی کنکور دکتری 1401 چیست؟",
+            "qt": {
+              "text": null
+            },
+            "it": {
+              "alt": "رتبه های تک رقمی دکتری ۱۴۰۱",
+              "fc": "یک دانشجو دکتری با کوله پشتی که برای تحصیل به خارج از کشور اعزام شده است.",
+              "bc": "#bcd7eb"
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+              "s1": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+              "s1": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
+              "s2": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+              "s3": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp"
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+              "s1": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
+              "s2": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+              "s3": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp"
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+                  "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 2,
+                  "sl": "%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1"
+                },
+                {
+                  "tn": "امتیاز رتبه های تک رقمی کنکور دکتری",
+                  "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "رتبه برتر دکتری روانشناسی بالینی",
+                  "uri": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%a8%d8%a7%d9%84%db%8c%d9%86%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%a8%d8%a7%d9%84%db%8c%d9%86%db%8c"
+                },
+                {
+                  "tn": "رتبه های برتر دکتری مدیریت بازرگانی",
+                  "uri": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa_%d8%a8%d8%a7%d8%b2%d8%b1%da%af%d8%a7%d9%86%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa_%d8%a8%d8%a7%d8%b2%d8%b1%da%af%d8%a7%d9%86%db%8c"
+                },
+                {
+                  "tn": "رتبه های تک رقمی کنکور دکتری 1401",
+                  "uri": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 1,
+                  "sl": "%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "کارنامه رتبه برتر دکتری 1401",
+                  "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 1,
+                  "sl": "%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "مصاحبه با رتبه های تک رقمی کنکور دکتری",
+                  "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%a8%d8%a7_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%a8%d8%a7_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "مجتبی",
+                "pf": {
+                  "pn": "مجتبی",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": null,
+                  "ac": "u-moj",
+                  "ir": null,
+                  "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                  "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                  "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                  "tw": "mojtaba_arvin",
+                  "in": "mojtabaarvin"
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDoxNDg5"
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/3312/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": null
+            },
+            "seo": {
+              "title": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401 - پی اچ دی نیوز",
+              "md": "حد نصاب نمره زبان برای دکتری دانشگاه اصفهان اعلام شد. برای مشاهده حداقل نمره زبان به تفکیک نوع مدرک می توانید جدول حدنصاب نمره زبان را مشاهده کنید.",
+              "ot": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+              "od": "حد نصاب نمره زبان برای دکتری دانشگاه اصفهان اعلام شد. برای مشاهده حداقل نمره زبان به تفکیک نوع مدرک می توانید جدول حدنصاب نمره زبان را مشاهده کنید.",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/3312/حد-نصاب-نمره-زبان-دکتری-دانشگاه-اصفهان-1401/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/#webpage\",\"url\":\"https://phdnews.ir/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/\",\"name\":\"\\u062d\\u062f \\u0646\\u0635\\u0627\\u0628 \\u0646\\u0645\\u0631\\u0647 \\u0632\\u0628\\u0627\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0627\\u0635\\u0641\\u0647\\u0627\\u0646 1401 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2022-02-22T10:22:57+00:00\",\"dateModified\":\"2022-03-29T04:36:42+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/dbae38256f7b261d2d4b7fdb598b5a4b\"},\"description\":\"\\u062d\\u062f \\u0646\\u0635\\u0627\\u0628 \\u0646\\u0645\\u0631\\u0647 \\u0632\\u0628\\u0627\\u0646 \\u0628\\u0631\\u0627\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0627\\u0635\\u0641\\u0647\\u0627\\u0646 \\u0627\\u0639\\u0644\\u0627\\u0645 \\u0634\\u062f. \\u0628\\u0631\\u0627\\u06cc \\u0645\\u0634\\u0627\\u0647\\u062f\\u0647 \\u062d\\u062f\\u0627\\u0642\\u0644 \\u0646\\u0645\\u0631\\u0647 \\u0632\\u0628\\u0627\\u0646 \\u0628\\u0647 \\u062a\\u0641\\u06a9\\u06cc\\u06a9 \\u0646\\u0648\\u0639 \\u0645\\u062f\\u0631\\u06a9 \\u0645\\u06cc \\u062a\\u0648\\u0627\\u0646\\u06cc\\u062f \\u062c\\u062f\\u0648\\u0644 \\u062d\\u062f\\u0646\\u0635\\u0627\\u0628 \\u0646\\u0645\\u0631\\u0647 \\u0632\\u0628\\u0627\\u0646 \\u0631\\u0627 \\u0645\\u0634\\u0627\\u0647\\u062f\\u0647 \\u06a9\\u0646\\u06cc\\u062f.\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0632\\u0628\\u0627\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc\",\"item\":\"https://phdnews.ir/channels/english-language-test/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u062d\\u062f \\u0646\\u0635\\u0627\\u0628 \\u0646\\u0645\\u0631\\u0647 \\u0632\\u0628\\u0627\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0627\\u0635\\u0641\\u0647\\u0627\\u0646 1401\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/dbae38256f7b261d2d4b7fdb598b5a4b\",\"name\":\"\\u0645\\u06cc\\u062b\\u0645\"}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "زبان دکتری",
+                  "url": "/channels/english-language-test/"
+                },
+                {
+                  "text": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+                  "url": "/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/"
+                }
+              ],
+              "rt": 2
+            },
+            "cc": null,
+            "uri": "/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/",
+            "sl": "%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401",
+            "pk": "3312",
+            "dt": "2022-02-TuT13:48:41+00:00",
+            "ud": "2022-02-22",
+            "hm": "13:48",
+            "jd": "3 اسفند 1400",
+            "title": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+            "qt": {
+              "text": null
+            },
+            "it": {
+              "alt": "حدنصاب زبان دکتری",
+              "fc": "یک مداد نارنجی بر روی کتاب سوالات زبان انگلیسی تافل TOEFL قرار گرفته است.",
+              "bc": "#8e8d8b"
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+              "s2": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s3": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp"
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+              "s2": null,
+              "s3": null
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "حداقل نمره زبان برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "حداقل نمره مدرک تافل دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2,
+                  "sl": "%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "حدنصاب نمره زبان دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1,
+                  "sl": "%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "حدنصاب نمره زبان دکتری دانشگاه اصفهان",
+                  "uri": "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86/",
+                  "tu": 1,
+                  "sl": "%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "میثم",
+                "pf": {
+                  "pn": "میثم",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": null,
+                  "ac": null,
+                  "ir": null,
+                  "sj": "https://phdnews.github.io/m/u/48-meysam.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-meysam.webp",
+                  "sj1": null,
+                  "sw1": null,
+                  "tw": null,
+                  "in": null
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDoxMzI0"
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/38f1/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": null
+            },
+            "seo": {
+              "title": "سایت انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ - پی‌اچ‌دی نیوز",
+              "md": "ورود به سامانه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ : سایت انتخاب رشته دکتری دانشگاه آزاد با آدرس azmoon.iau.ac.ir و azmoon.org در دسترس است.",
+              "ot": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟",
+              "od": "ورود به سامانه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ : سایت انتخاب رشته دکتری دانشگاه آزاد با آدرس azmoon.iau.ac.ir و azmoon.org در دسترس است.",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/38f1/سایت-انتخاب-رشته-دکتری-دانشگاه-آزاد-چیست-1647072494815/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/#webpage\",\"url\":\"https://phdnews.ir/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/\",\"name\":\"\\u0633\\u0627\\u06cc\\u062a \\u0627\\u0646\\u062a\\u062e\\u0627\\u0628 \\u0631\\u0634\\u062a\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0622\\u0632\\u0627\\u062f \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a\\u061f - \\u067e\\u06cc\\u200c\\u0627\\u0686\\u200c\\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2022-03-13T12:07:36+00:00\",\"dateModified\":\"2022-04-14T20:45:51+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u0648\\u0631\\u0648\\u062f \\u0628\\u0647 \\u0633\\u0627\\u0645\\u0627\\u0646\\u0647 \\u0627\\u0646\\u062a\\u062e\\u0627\\u0628 \\u0631\\u0634\\u062a\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0622\\u0632\\u0627\\u062f \\u06f1\\u06f4\\u06f0\\u06f1 : \\u0633\\u0627\\u06cc\\u062a \\u0627\\u0646\\u062a\\u062e\\u0627\\u0628 \\u0631\\u0634\\u062a\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0622\\u0632\\u0627\\u062f \\u0628\\u0627 \\u0622\\u062f\\u0631\\u0633 azmoon.iau.ac.ir \\u0648 azmoon.org \\u062f\\u0631 \\u062f\\u0633\\u062a\\u0631\\u0633 \\u0627\\u0633\\u062a.\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0627\\u062e\\u0628\\u0627\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0622\\u0632\\u0627\\u062f \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u062f\\u0631\\u0628\\u0627\\u0631\\u0647 \\u0622\\u0632\\u0645\\u0648\\u0646 \\u0648 \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u0627\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0622\\u0632\\u0627\\u062f\\u0627\\u0633\\u0644\\u0627\\u0645\\u06cc\",\"item\":\"https://phdnews.ir/channels/azad-university-phdtest/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0633\\u0627\\u06cc\\u062a \\u0627\\u0646\\u062a\\u062e\\u0627\\u0628 \\u0631\\u0634\\u062a\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u062f\\u0627\\u0646\\u0634\\u06af\\u0627\\u0647 \\u0622\\u0632\\u0627\\u062f 1401 \\u0686\\u06cc\\u0633\\u062a\\u061f\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "اخبار دکتری آزاد و تبادل نظر پی اچ دی نیوز درباره آزمون و مصاحبه دکترای دانشگاه آزاداسلامی",
+                  "url": "/channels/azad-university-phdtest/"
+                },
+                {
+                  "text": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟",
+                  "url": "/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/"
+                }
+              ],
+              "rt": 5
+            },
+            "cc": null,
+            "uri": "/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/",
+            "sl": "%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815",
+            "pk": "38f1",
+            "dt": "2022-03-SuT15:33:20+00:00",
+            "ud": "2022-03-13",
+            "hm": "15:33",
+            "jd": "22 اسفند 1400",
+            "title": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟",
+            "qt": {
+              "text": null
+            },
+            "it": {
+              "alt": "انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+              "fc": "یک دختر در حال تایپ کردن با لپ تاب",
+              "bc": "#b59456"
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
+              "s1": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
+              "s1": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
+              "s2": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
+              "s3": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp"
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
+              "s1": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
+              "s2": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
+              "s3": "https://phdnews.github.io/m/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp"
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "انتخاب رشته دکتری آزاد 1401",
+                  "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+                  "tu": 2,
+                  "sl": "%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+                },
+                {
+                  "tn": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+                  "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+                  "tu": 4,
+                  "sl": "%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+                },
+                {
+                  "tn": "دفترچه انتخاب رشته دکتری آزاد 1401",
+                  "uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+                  "tu": 3,
+                  "sl": "%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+                },
+                {
+                  "tn": "زمان انتخاب رشته دکتری 1401",
+                  "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 6,
+                  "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+                  "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 4,
+                  "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+                },
+                {
+                  "tn": "سایت انتخاب رشته دکتری دانشگاه آزاد",
+                  "uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+                  "tu": 5,
+                  "sl": "%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+                },
+                {
+                  "tn": "کد دسترسی انتخاب رشته دکتری آزاد",
+                  "uri": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+                  "tu": 4,
+                  "sl": "%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+                },
+                {
+                  "tn": "کد شناسه انتخاب رشته دکتری",
+                  "uri": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 5,
+                  "sl": "%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "مشاوره انتخاب رشته دکتری دانشگاه آزاد",
+                  "uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+                  "tu": 4,
+                  "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+                },
+                {
+                  "tn": "مهلت انتخاب رشته دکتری 1401",
+                  "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+                  "tu": 6,
+                  "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+                },
+                {
+                  "tn": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+                  "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+                  "tu": 4,
+                  "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+                },
+                {
+                  "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+                  "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 6,
+                  "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+                  "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 5,
+                  "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+                },
+                {
+                  "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+                  "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 6,
+                  "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+                },
+                {
+                  "tn": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+                  "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+                  "tu": 5,
+                  "sl": "%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "مجتبی",
+                "pf": {
+                  "pn": "مجتبی",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": null,
+                  "ac": "u-moj",
+                  "ir": null,
+                  "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                  "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                  "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                  "tw": "mojtaba_arvin",
+                  "in": "mojtabaarvin"
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDoxNzI4"
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/3cc0/page-data.json",
+      "payload": {
+        "data": {
+          "post": {
+            "sb": {
+              "st": null
+            },
+            "seo": {
+              "title": "مشکل نداشتن مقاله در مصاحبه دکتری را چطور حل کنیم؟",
+              "md": "داشتن مقاله یکی از موارد مهم در مصاحبه دکتری است. اگر برای مصاحبه دکتری، زمان کافی برای پذیرش مقاله در ژورنال ها را نداشته باشید راه حل چیست؟",
+              "ot": "نداشتن مقاله برای مصاحبه دکتری را با کنفرانس بین المللی ICEET 2022 جبران کنید",
+              "od": "داشتن مقاله یکی از موارد مهم در مصاحبه دکتری است. اگر برای مصاحبه دکتری، زمان کافی برای پذیرش مقاله در ژورنال ها را نداشته باشید راه حل چیست؟",
+              "oi": null,
+              "tt": "",
+              "td": "",
+              "ti": null,
+              "ca": "https://phdnews.ir/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
+              "sc": {
+                "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/#webpage\",\"url\":\"https://phdnews.ir/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/\",\"name\":\"\\u0645\\u0634\\u06a9\\u0644 \\u0646\\u062f\\u0627\\u0634\\u062a\\u0646 \\u0645\\u0642\\u0627\\u0644\\u0647 \\u062f\\u0631 \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0631\\u0627 \\u0686\\u0637\\u0648\\u0631 \\u062d\\u0644 \\u06a9\\u0646\\u06cc\\u0645\\u061f\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-12-20T11:31:06+00:00\",\"dateModified\":\"2022-03-29T05:38:35+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/2a5943e4bf2b1c914d5ff2fc7549eb3f\"},\"description\":\"\\u062f\\u0627\\u0634\\u062a\\u0646 \\u0645\\u0642\\u0627\\u0644\\u0647 \\u06cc\\u06a9\\u06cc \\u0627\\u0632 \\u0645\\u0648\\u0627\\u0631\\u062f \\u0645\\u0647\\u0645 \\u062f\\u0631 \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0627\\u0633\\u062a. \\u0627\\u06af\\u0631 \\u0628\\u0631\\u0627\\u06cc \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc\\u060c \\u0632\\u0645\\u0627\\u0646 \\u06a9\\u0627\\u0641\\u06cc \\u0628\\u0631\\u0627\\u06cc \\u067e\\u0630\\u06cc\\u0631\\u0634 \\u0645\\u0642\\u0627\\u0644\\u0647 \\u062f\\u0631 \\u0698\\u0648\\u0631\\u0646\\u0627\\u0644 \\u0647\\u0627 \\u0631\\u0627 \\u0646\\u062f\\u0627\\u0634\\u062a\\u0647 \\u0628\\u0627\\u0634\\u06cc\\u062f \\u0631\\u0627\\u0647 \\u062d\\u0644 \\u0686\\u06cc\\u0633\\u062a\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc\",\"item\":\"https://phdnews.ir/channels/phd-interview/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0646\\u062f\\u0627\\u0634\\u062a\\u0646 \\u0645\\u0642\\u0627\\u0644\\u0647 \\u0628\\u0631\\u0627\\u06cc \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0631\\u0627 \\u0628\\u0627 \\u06a9\\u0646\\u0641\\u0631\\u0627\\u0646\\u0633 \\u0628\\u06cc\\u0646 \\u0627\\u0644\\u0645\\u0644\\u0644\\u06cc ICEET 2022 \\u062c\\u0628\\u0631\\u0627\\u0646 \\u06a9\\u0646\\u06cc\\u062f\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/2a5943e4bf2b1c914d5ff2fc7549eb3f\",\"name\":\"\\u062f\\u06a9\\u062a\\u0631 \\u0628\\u0627\\u0628\\u06a9 \\u0631\\u0636\\u0627\\u06cc\\u06cc \\u0627\\u0641\\u0634\\u0627\\u0631\",\"sameAs\":[\"dr.babakafshar\"]}]}"
+              },
+              "bc": [
+                {
+                  "text": "پی اچ دی نیوز",
+                  "url": "/"
+                },
+                {
+                  "text": "مصاحبه دکتری",
+                  "url": "/channels/phd-interview/"
+                },
+                {
+                  "text": "نداشتن مقاله برای مصاحبه دکتری را با کنفرانس بین المللی ICEET 2022 جبران کنید",
+                  "url": "/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+                }
+              ],
+              "rt": 2
+            },
+            "cc": null,
+            "uri": "/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "sl": "%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+            "pk": "3cc0",
+            "dt": "2021-12-MoT14:56:50+00:00",
+            "ud": "2021-12-20",
+            "hm": "14:56",
+            "jd": "29 آذر 1400",
+            "title": "نداشتن مقاله برای مصاحبه دکتری را با کنفرانس بین المللی ICEET 2022 جبران کنید",
+            "qt": {
+              "text": null
+            },
+            "it": {
+              "alt": "نداشتن مقاله برای مصاحبه دکتری",
+              "fc": null,
+              "bc": "#776d95"
+            },
+            "vs": {
+              "s0": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp"
+            },
+            "hs": {
+              "s0": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+              "s2": null,
+              "s3": null
+            },
+            "ss": {
+              "s0": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+              "s1": "https://phdnews.github.io/m/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/%D9%85%D9%82%D8%A7%D9%84%D9%87-%DA%A9%D9%86%D9%81%D8%B1%D8%A7%D9%86%D8%B3%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+              "s2": null,
+              "s3": null
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "امتیاز مقاله برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2,
+                  "sl": "%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "تقویت رزومه مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 3,
+                  "sl": "%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                },
+                {
+                  "tn": "چاپ رایگان مقالات در ISI",
+                  "uri": "/hashtags/%da%86%d8%a7%d9%be_%d8%b1%d8%a7%db%8c%da%af%d8%a7%d9%86_%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%d8%b1_isi/",
+                  "tu": 1,
+                  "sl": "%da%86%d8%a7%d9%be_%d8%b1%d8%a7%db%8c%da%af%d8%a7%d9%86_%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%d8%b1_isi"
+                },
+                {
+                  "tn": "مقاله کنفرانسی چیست",
+                  "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+                  "tu": 3,
+                  "sl": "%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa"
+                },
+                {
+                  "tn": "نداشتن مقاله در مصاحبه دکتری",
+                  "uri": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2,
+                  "sl": "%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+                }
+              ]
+            },
+            "usr": {
+              "node": {
+                "fn": "دکتر بابک رضایی افشار",
+                "pf": {
+                  "pn": "دکتر بابک رضایی افشار",
+                  "hl": "کاربر ویژه",
+                  "ic": null,
+                  "ac": null,
+                  "ir": true,
+                  "sj": "https://phdnews.github.io/m/u/48-afshar.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-afshar.webp",
+                  "sj1": "https://phdnews.github.io/m/u/320-afshar.jpg",
+                  "sw1": "https://phdnews.github.io/m/u/320-afshar.webp",
+                  "tw": null,
+                  "in": "dr.babakafshar"
+                }
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "cG9zdDo2MDI="
+        }
+      }
+    }
+  ],
+  "errors": []
+}
