@@ -82,7 +82,7 @@ These are route-generation rules, not merely presentation hints. The underlying 
 | Navigation item behavior | Inspected |
 | Layout sticky-scroll behavior | Inspected |
 | Footer and top-nav hardcoded content | Partial; full extraction pending |
-| All 14 ad component contracts and targeting rules | Inventory count known; semantic extraction pending |
+| All 14 ad component static semantics | Individually classified in `migration/reports/ad-implementation-semantic-inventory.md`; runtime placements/call sites remain pending |
 | Full GraphQL field/query catalog | Pending |
 | Complete menu tree and conditions | Pending |
 | SCSS token extraction and icon class map | Partial |
