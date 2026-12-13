@@ -9,8 +9,8 @@ destination:
   pull_request: 10
   merged_pull_request: 8
   merge_commit: 676c11b89d91d33376834b2856becc67e73b747e
-  next_issue: 9
-  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/9
+  next_issue: 11
+  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/11
   pull_request_url: https://github.com/mojtaba-arvin/phdnews-md/pull/10
 source_pins:
   legacy_repository: p1458/phdnews
@@ -99,5 +99,5 @@ ci:
   reason: private_repository_on_free_plan
   validation_policy: local_unit_tests_and_reproducible_reports
   no_checks_bypassed_or_weakened: true
-next_step: implement_and_locally_validate_a_graphql_aware_selection_parser_then_emit_complete_nested_field_paths_aliases_arguments_inline_type_conditions_and_fragment_spread_closure_for_all_13_operations
+next_step: execute_issue_11_implement_and_locally_validate_a_graphql_aware_selection_parser_then_emit_complete_nested_field_paths_aliases_arguments_inline_type_conditions_and_fragment_spread_closure_for_all_13_operations
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
