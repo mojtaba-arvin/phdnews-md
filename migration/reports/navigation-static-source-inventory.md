@@ -29,7 +29,7 @@ Three candidates in the same menu block are commented out and not active: Englis
 - LinkedIn: `https://www.linkedin.com/company/phdnews/`; Instagram: `https://www.instagram.com/phdnews.ir/`.
 - Back control appears only when `location.state.key.length` is truthy and calls `navigate(-1)`.
 - Refresh control appears after polling `document.getElementById('___gatsby').dataset.updateAvailable` every second; it reloads the page when the marker is `true`.
-- The options panel includes share/copy actions; `shareUrl` is `siteUrl` plus either explicit `sharePath` or decoded `currentPath`. The complete panel's exact action contracts should be extracted with the component imports before porting.
+- The options panel contains `TwitterShare` with `shareUrl`, and `CopyText` with the same value, initial text “کپی کردن لینک”, success text “با موفقیت کپی شد!”, `noChangeText`, and icon class `i-lk`. `shareUrl` is `siteUrl` plus either explicit `sharePath` or decoded `currentPath`.
 - The navigation uses fixed/absolute positioning based on `fixNav`, and the CSS module contains responsive hiding/width classes at 1300, 666 and 436 px breakpoints.
 
 ## Footer
