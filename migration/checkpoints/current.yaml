@@ -73,7 +73,9 @@ ci:
   pull_request_policy_jobs: failed_before_any_steps_started
   latest_observed_run_id: 49013227432
   last_known_failed_head_sha: 9810946d388261e60aac7f3aaa680806af16c4d1
-  last_checked_head_sha: 335c0a58158303ef83a66e828c54072f8a6c5cc0
+  last_checked_head_sha: 781b3f3ed8192dc59898eaafcc75b73786a1e049
+  last_checked_workflow_runs: 0
+  last_checked_check_runs: 0
   current_head_check_runs: 0
   current_head_combined_status: pending
   failed_jobs: 5
