@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-004
+run_id: phdnews-migration-20261213-005
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -24,6 +24,7 @@ completed:
   - gatsby_source_file_manifest
   - gatsby_source_semantic_inventory_partial
   - template_graphql_operation_inventory
+  - preliminary_lexical_field_and_alias_inventory_for_all_13_template_queries
   - public_page_data_manifest
   - page_data_structural_scan_batches_001_to_043
   - deterministic_page_data_extractor_added
@@ -52,6 +53,7 @@ progress:
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
+  - nested_graphql_field_paths_fragment_closure_and_schema_types
 incomplete:
   - complete_semantic_source_inventory
   - nested_component_runtime_visibility_and_placement_verification
