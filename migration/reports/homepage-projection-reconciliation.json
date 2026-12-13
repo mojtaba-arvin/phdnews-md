@@ -1,0 +1,117 @@
+{
+  "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "home_payload_path": "gatsby-site/public/page-data/index/page-data.json",
+  "home_page_context": {
+    "offset": 0,
+    "postsPerPage": 3,
+    "topicsPerPage": 4,
+    "repliesPerPage": 4,
+    "nextPagePath": "/page/2/",
+    "previousPagePath": null
+  },
+  "home_post_projection_count": 3,
+  "home_topic_projection_count": 2,
+  "posts": [
+    {
+      "permalink_key": "9bbe",
+      "found": true,
+      "source_payload_path": "gatsby-site/public/page-data/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/page-data.json",
+      "fields": [
+        "seo",
+        "cc",
+        "uri",
+        "sl",
+        "pk",
+        "dt",
+        "ud",
+        "hm",
+        "jd",
+        "title",
+        "qt",
+        "it",
+        "vs",
+        "hs",
+        "ss",
+        "tags",
+        "usr"
+      ],
+      "mismatches": [],
+      "seo": {
+        "title": "نتایج دکتری 1401 | سازمان سنجش اعلام نتایج دکترا ۱۴۰۱/۱/۲۳",
+        "rt": 6
+      }
+    },
+    {
+      "permalink_key": "93cf",
+      "found": true,
+      "source_payload_path": "gatsby-site/public/page-data/shared/93cf/نتایج-دکتری-امسال-اعلام-شد-1649169688009/page-data.json",
+      "fields": [
+        "seo",
+        "cc",
+        "uri",
+        "sl",
+        "pk",
+        "dt",
+        "ud",
+        "hm",
+        "jd",
+        "title",
+        "qt",
+        "it",
+        "vs",
+        "hs",
+        "ss",
+        "tags",
+        "usr"
+      ],
+      "mismatches": [],
+      "seo": {
+        "title": "نتایج دکتری ۱۴۰۱ اعلام شد - مهلت انتخاب رشته - پی اچ دی نیوز",
+        "rt": 8
+      }
+    },
+    {
+      "permalink_key": "bef4",
+      "found": true,
+      "source_payload_path": "gatsby-site/public/page-data/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/page-data.json",
+      "fields": [
+        "seo",
+        "cc",
+        "uri",
+        "sl",
+        "pk",
+        "dt",
+        "ud",
+        "hm",
+        "jd",
+        "title",
+        "qt",
+        "it",
+        "vs",
+        "hs",
+        "ss",
+        "tags",
+        "usr"
+      ],
+      "mismatches": [],
+      "seo": {
+        "title": "دکتری مدیریت بازاریابی بهترین گرایش دکترای بازرگانی است؟",
+        "rt": 6
+      }
+    }
+  ],
+  "topics": [
+    {
+      "permalink_key": "738649",
+      "found": true,
+      "mismatches": []
+    },
+    {
+      "permalink_key": "cc3795",
+      "found": true,
+      "mismatches": []
+    }
+  ],
+  "all_posts_match_full_article_build_ir": true,
+  "all_topics_match_discussion_ir": true
+}
