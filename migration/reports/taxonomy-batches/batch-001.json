@@ -1,0 +1,1523 @@
+{
+  "batch": 1,
+  "start": 0,
+  "end": 17,
+  "files": 17,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "azad-university-phdtest",
+        "uri": "/channels/azad-university-phdtest/",
+        "ps": {
+          "sTitle": "دکتری آزاد"
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/azad-university-phdtest/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "38f1",
+          "sl": "%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815",
+          "uri": "/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/",
+          "title": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟",
+          "dt": "2022-03-SuT15:33:20+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "6af2",
+          "sl": "%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765",
+          "uri": "/shared/6af2/%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765/",
+          "title": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟",
+          "dt": "2022-03-SuT15:31:36+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "ca00",
+          "sl": "%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1647172184621",
+          "uri": "/shared/ca00/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1647172184621/",
+          "title": "در دفترچه  انتخاب رشته دکتری دانشگاه آزاد 1401 چه نکاتی وجود دارد؟",
+          "dt": "2022-03-SuT15:21:45+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "azad-university-phdtest",
+        "uri": "/channels/azad-university-phdtest/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/azad-university-phdtest/",
+        "offset": 3,
+        "pageNumber": 2,
+        "nextPagePath": "/channels/azad-university-phdtest/page/3/",
+        "previousPagePath": "/channels/azad-university-phdtest/",
+        "totalPages": 3,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "8f90",
+          "sl": "%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241",
+          "uri": "/shared/8f90/%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241/",
+          "title": "نحوه انتخاب رشته دکتری دانشگاه آزاد 1401 چگونه است؟",
+          "dt": "2022-03-SuT14:52:50+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "ed5f",
+          "sl": "%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1402-%da%86%da%af%d9%88%d9%86%d9%87-%d8%a7%d8%b3%d8%aa-1646745881867",
+          "uri": "/shared/ed5f/%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1402-%da%86%da%af%d9%88%d9%86%d9%87-%d8%a7%d8%b3%d8%aa-1646745881867/",
+          "title": "ثبت نام دکتری دانشگاه آزاد 1402 چگونه است؟",
+          "dt": "2022-03-TuT17:21:42+00:00",
+          "jd": "17 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+            "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+            "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%88%d8%b2%d8%a7%d8%b1%d8%aa_%d8%a8%d9%87%d8%af%d8%a7%d8%b4%d8%aa_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+            "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%ad%d8%b0%d9%81_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        },
+        {
+          "pk": "56a4",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744",
+          "uri": "/shared/56a4/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744/",
+          "title": "نتایج دکتری 1401 چه زمانی اعلام می شود؟",
+          "dt": "2022-03-SuT14:32:41+00:00",
+          "jd": "15 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page/3/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "azad-university-phdtest",
+        "uri": "/channels/azad-university-phdtest/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/azad-university-phdtest/",
+        "offset": 6,
+        "pageNumber": 3,
+        "nextPagePath": null,
+        "previousPagePath": "/channels/azad-university-phdtest/page/2/",
+        "totalPages": 3,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "b058",
+          "sl": "%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+          "uri": "/shared/b058/%d8%b2%d9%85%d8%a7%d9%86-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+          "title": "زمان انتخاب رشته دکتری 1401 چه موقع است + دانلود دفترچه انتخاب رشته دکتری آزاد و سراسری",
+          "dt": "2022-01-FrT00:22:37+00:00",
+          "jd": "8 بهمن 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+            "/hashtags/%d8%ad%d8%af%d8%a7%da%a9%d8%ab%d8%b1_%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "d657",
+          "sl": "%d8%b4%d9%87%d8%b1%db%8c%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1402",
+          "uri": "/shared/d657/%d8%b4%d9%87%d8%b1%db%8c%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1402/",
+          "title": "شهریه دکتری آزاد 1401 برای رشته‌های فنی از 22 میلیون تومان و رشته‌های انسانی از 18 میلیون تومان خواهد بود.",
+          "dt": "2022-01-TuT14:56:57+00:00",
+          "jd": "5 بهمن 1400",
+          "tag_uris": [
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d9%88%d8%a7%d8%ad%d8%af_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/english-language-test/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "english-language-test",
+        "uri": "/channels/english-language-test/",
+        "ps": {
+          "sTitle": null
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/english-language-test/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "41a0",
+          "sl": "%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/41a0/%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "کلید استعداد تحصیلی دکتری  1401 منتشر شد.",
+          "dt": "2022-02-SuT16:02:17+00:00",
+          "jd": "8 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+          ]
+        },
+        {
+          "pk": "3312",
+          "sl": "%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401",
+          "uri": "/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/",
+          "title": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+          "dt": "2022-02-TuT13:48:41+00:00",
+          "jd": "3 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86/"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "pk": "93cb89",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "325255",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "326151",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "8f4e21",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/english-language-test/topics/page/2/page-data.json",
+      "route_family": "category_topic_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "english-language-test",
+        "uri": "/channels/english-language-test/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/english-language-test/",
+        "offset": 4,
+        "pageNumber": 2,
+        "nextPagePath": null,
+        "previousPagePath": "/channels/english-language-test/",
+        "totalPages": 2,
+        "topicsPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "a1c50d",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "2b41be",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "6d4eae",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "b09298",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-academic-aptitude",
+        "uri": "/channels/phd-academic-aptitude/",
+        "ps": {
+          "sTitle": null
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-academic-aptitude/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "f531",
+          "sl": "%d9%85%d9%86%d8%b8%d9%88%d8%b1-%d8%a7%d8%b2-%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af-%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c-%d8%af%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%da%86%db%8c%d8%b3%d8%aa-1646928982376",
+          "uri": "/shared/f531/%d9%85%d9%86%d8%b8%d9%88%d8%b1-%d8%a7%d8%b2-%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af-%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c-%d8%af%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%da%86%db%8c%d8%b3%d8%aa-1646928982376/",
+          "title": "منظور از استعداد تحصیلی در آزمون دکتری ۱۴۰۲ – ۱۴۰۳ چیست؟",
+          "dt": "2022-03-SaT19:06:45+00:00",
+          "jd": "28 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+            "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%a7%d9%84/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%aa%d8%ae%d8%b5%d8%b5%db%8c_%d8%b3%d9%86%d8%ac%d8%b4_%d9%be%d8%b2%d8%b4%da%a9%db%8c_sanjeshp/",
+            "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%be%db%8c_%d8%a7%da%86_%d8%af%db%8c_%d9%86%db%8c%d9%88%d8%b2_%d8%b3%d8%a7%d9%84/",
+            "/hashtags/%d9%86%da%a9%d8%a7%d8%aa_%da%a9%d9%84%db%8c%d8%af%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%85%d8%ac%db%8c%d8%af_%d8%b1%d8%b6%d8%a7%db%8c%db%8c/"
+          ]
+        },
+        {
+          "pk": "41a0",
+          "sl": "%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/41a0/%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "کلید استعداد تحصیلی دکتری  1401 منتشر شد.",
+          "dt": "2022-02-SuT16:02:17+00:00",
+          "jd": "8 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "pk": "8585b7",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "a6559f",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "8f683e",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "ae4527",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-in-business-administration",
+        "uri": "/channels/phd-in-business-administration/",
+        "ps": {
+          "sTitle": "دکتری مدیریت بازرگانی و راهبردی"
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-in-business-administration/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "bef4",
+          "sl": "%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258",
+          "uri": "/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/",
+          "title": "آیا دکتری مدیریت بازاریابی می‌تواند بهترین گرایش دکترای مدیریت، از نظر بازار کار باشد؟",
+          "dt": "2022-04-MoT19:11:58+00:00",
+          "jd": "15 فروردین 1401",
+          "tag_uris": [
+            "/hashtags/%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa_%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c_%d9%be%db%8c%d8%b4%d8%b1%d9%81%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-interview",
+        "uri": "/channels/phd-interview/",
+        "ps": {
+          "sTitle": "مصاحبه دکتری"
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-interview/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "9bbe",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414",
+          "uri": "/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/",
+          "title": "نتایج دکتری ۱۴۰۱ – تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟",
+          "dt": "2022-04-TuT21:54:07+00:00",
+          "jd": "23 فروردین 1401",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/"
+          ]
+        },
+        {
+          "pk": "647f",
+          "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892",
+          "uri": "/shared/647f/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892/",
+          "title": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟",
+          "dt": "2022-03-MoT17:54:37+00:00",
+          "jd": "8 فروردین 1401",
+          "tag_uris": [
+            "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+            "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/"
+          ]
+        },
+        {
+          "pk": "6af2",
+          "sl": "%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765",
+          "uri": "/shared/6af2/%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765/",
+          "title": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟",
+          "dt": "2022-03-SuT15:31:36+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "pk": "cc3795",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "58f8ed",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "7a014f",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "db92f7",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-interview",
+        "uri": "/channels/phd-interview/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-interview/",
+        "offset": 3,
+        "pageNumber": 2,
+        "nextPagePath": "/channels/phd-interview/page/3/",
+        "previousPagePath": "/channels/phd-interview/",
+        "totalPages": 3,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "8f90",
+          "sl": "%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241",
+          "uri": "/shared/8f90/%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241/",
+          "title": "نحوه انتخاب رشته دکتری دانشگاه آزاد 1401 چگونه است؟",
+          "dt": "2022-03-SuT14:52:50+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "3312",
+          "sl": "%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401",
+          "uri": "/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/",
+          "title": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+          "dt": "2022-02-TuT13:48:41+00:00",
+          "jd": "3 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86/"
+          ]
+        },
+        {
+          "pk": "dc05",
+          "sl": "%da%a9%d8%a8%da%af%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%aa%d8%ba%db%8c%db%8c%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402-%d9%85%d8%b3%d8%a6%d9%84%d9%87-%d9%85%d9%87%d9%85%db%8c-%d8%a7%d8%b3%d8%aa-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%a7-%d8%a7%d8%b2-%d9%86%d8%ad%d9%88%d9%87-%d9%be%d8%b0%db%8c%d8%b1%d8%b4-%d9%86%d8%a7%d8%b1%d8%a7%d8%b6%db%8c-%d9%87%d8%b3%d8%aa%d9%86%d8%af",
+          "uri": "/shared/dc05/%da%a9%d8%a8%da%af%d8%a7%d9%86%db%8c%d8%a7%d9%86-%d8%aa%d8%ba%db%8c%db%8c%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402-%d9%85%d8%b3%d8%a6%d9%84%d9%87-%d9%85%d9%87%d9%85%db%8c-%d8%a7%d8%b3%d8%aa-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%a7-%d8%a7%d8%b2-%d9%86%d8%ad%d9%88%d9%87-%d9%be%d8%b0%db%8c%d8%b1%d8%b4-%d9%86%d8%a7%d8%b1%d8%a7%d8%b6%db%8c-%d9%87%d8%b3%d8%aa%d9%86%d8%af/",
+          "title": "کبگانیان: تغییر آزمون دکتری 1402 مسئله مهمی است؛ دانشگاه ها از نحوه پذیرش ناراضی هستند.",
+          "dt": "2022-01-SuT15:00:00+00:00",
+          "jd": "19 دی 1400",
+          "tag_uris": [
+            "/hashtags/%d8%aa%d8%ba%db%8c%db%8c%d8%b1%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+            "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%d8%b9%d9%88%d8%aa_%d8%a8%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%b4%da%a9%d8%a7%db%8c%d8%aa_%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%ad%d8%b0%d9%81_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%82%d8%a7%d9%86%d9%88%d9%86_%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%85%d8%b1%d8%ad%d9%84%d9%87_%d8%af%d9%88%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d9%85%d8%b1%d8%ad%d9%84%d9%87_%d8%af%d9%88%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87_%d9%86%d9%85%d8%b1%d9%87_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87_%d9%86%d9%85%d8%b1%d9%87_%d9%86%d9%87%d8%a7%db%8c%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d8%b9%db%8c%db%8c%d9%86_%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-interview",
+        "uri": "/channels/phd-interview/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-interview/",
+        "offset": 6,
+        "pageNumber": 3,
+        "nextPagePath": null,
+        "previousPagePath": "/channels/phd-interview/page/2/",
+        "totalPages": 3,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "cf56",
+          "sl": "%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2-%d8%aa%d8%b1%d8%ac%d9%85%d9%87-%da%a9%d8%aa%d8%a7%d8%a8-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/cf56/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2-%d8%aa%d8%b1%d8%ac%d9%85%d9%87-%da%a9%d8%aa%d8%a7%d8%a8-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "منتظر مصاحبه دکتری با رزومه سفید نباشید؛ مشاوره چاپ کتاب ترجمه و تالیفی",
+          "dt": "2021-12-SaT12:09:03+00:00",
+          "jd": "4 دی 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d8%aa%d8%b1%d8%ac%d9%85%d9%87_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a8%d8%b1%d8%a7%db%8c_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%b1%d8%ac%d9%85%d9%87_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+            "/hashtags/%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%d9%85%d9%82%d8%a7%d9%84%d9%87/",
+            "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%aa%d8%a7%d9%84%db%8c%d9%81%db%8c_%d9%88_%da%a9%d8%aa%d8%a7%d8%a8_%d8%aa%d8%b1%d8%ac%d9%85%d9%87/",
+            "/hashtags/%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b2_%d8%b1%d9%88%db%8c_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a7%d8%b1%d8%b4%d8%af/",
+            "/hashtags/%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a8%d8%b1%d8%a7%db%8c_%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d9%85%d9%88%d9%86%d9%87_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d8%b4%d8%af%d9%87_%d8%a8%d9%87_%da%a9%d8%aa%d8%a7%d8%a8/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%da%a9%d8%aa%d8%a7%d8%a8/"
+          ]
+        },
+        {
+          "pk": "7d13",
+          "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/7d13/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "امتیاز ثبت اختراع در مصاحبه دکتری را از دست ندهید؛ مشاوره ثبت اختراع برای تقویت رزومه دکتری",
+          "dt": "2021-12-ThT14:40:29+00:00",
+          "jd": "2 دی 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        },
+        {
+          "pk": "3cc0",
+          "sl": "%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/3cc0/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86-%d9%85%d9%82%d8%a7%d9%84%d9%87-%d8%af%d8%b1-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "نداشتن مقاله برای مصاحبه دکتری را با کنفرانس بین المللی ICEET 2022 جبران کنید",
+          "dt": "2021-12-MoT14:56:50+00:00",
+          "jd": "29 آذر 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%da%86%d8%a7%d9%be_%d8%b1%d8%a7%db%8c%da%af%d8%a7%d9%86_%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%d8%b1_isi/",
+            "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+            "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-interview/topics/page/2/page-data.json",
+      "route_family": "category_topic_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-interview",
+        "uri": "/channels/phd-interview/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-interview/",
+        "offset": 4,
+        "pageNumber": 2,
+        "nextPagePath": "/channels/phd-interview/topics/page/3/",
+        "previousPagePath": "/channels/phd-interview/",
+        "totalPages": 3,
+        "topicsPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "52483e",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "179747",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "2c502f",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "c3c75c",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-interview/topics/page/3/page-data.json",
+      "route_family": "category_topic_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-interview",
+        "uri": "/channels/phd-interview/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-interview/",
+        "offset": 8,
+        "pageNumber": 3,
+        "nextPagePath": null,
+        "previousPagePath": "/channels/phd-interview/topics/page/2/",
+        "totalPages": 3,
+        "topicsPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "92f01a",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "37bb1e",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        },
+        {
+          "pk": "563ff1",
+          "prk": null,
+          "hasParent": false,
+          "ct": "topic",
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-study-abroad/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-study-abroad",
+        "uri": "/channels/phd-study-abroad/",
+        "ps": {
+          "sTitle": null
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-study-abroad/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "981b",
+          "sl": "%d9%81%d8%b1%d9%88%d8%b4-%d9%85%d8%af%d8%b1%da%a9-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%ac%d8%b9%d9%84%db%8c-480",
+          "uri": "/shared/981b/%d9%81%d8%b1%d9%88%d8%b4-%d9%85%d8%af%d8%b1%da%a9-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%ac%d8%b9%d9%84%db%8c-480/",
+          "title": "فروش مدرک دکتری به ۴۸۰ مدیر قبل از تغییر شغل به متخصص مهاجرت",
+          "dt": "2022-01-WeT23:36:15+00:00",
+          "jd": "6 بهمن 1400",
+          "tag_uris": [
+            "/hashtags/%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d8%aa_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d8%aa_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%d8%b1_%d9%85%d9%82%d8%b7%d8%b9_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d8%aa_%da%a9%d8%a7%d8%b1%db%8c_%d8%a8%d8%a7_%d9%85%d8%af%d8%b1%da%a9_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-test/page-data.json",
+      "route_family": "category_index",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-test",
+        "uri": "/channels/phd-test/",
+        "ps": {
+          "sTitle": null
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-test/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "9bbe",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414",
+          "uri": "/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/",
+          "title": "نتایج دکتری ۱۴۰۱ – تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟",
+          "dt": "2022-04-TuT21:54:07+00:00",
+          "jd": "23 فروردین 1401",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/"
+          ]
+        },
+        {
+          "pk": "93cf",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a7%d9%85%d8%b3%d8%a7%d9%84-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d8%b4%d8%af-1649169688009",
+          "uri": "/shared/93cf/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a7%d9%85%d8%b3%d8%a7%d9%84-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d8%b4%d8%af-1649169688009/",
+          "title": "نتایج دکتری ۱۴۰۱ اعلام شد، چطور اعتراض کنم؟",
+          "dt": "2022-04-TuT08:06:00+00:00",
+          "jd": "23 فروردین 1401",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401_%da%a9%db%8c_%d9%85%db%8c%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+          ]
+        },
+        {
+          "pk": "f531",
+          "sl": "%d9%85%d9%86%d8%b8%d9%88%d8%b1-%d8%a7%d8%b2-%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af-%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c-%d8%af%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%da%86%db%8c%d8%b3%d8%aa-1646928982376",
+          "uri": "/shared/f531/%d9%85%d9%86%d8%b8%d9%88%d8%b1-%d8%a7%d8%b2-%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af-%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c-%d8%af%d8%b1-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%da%86%db%8c%d8%b3%d8%aa-1646928982376/",
+          "title": "منظور از استعداد تحصیلی در آزمون دکتری ۱۴۰۲ – ۱۴۰۳ چیست؟",
+          "dt": "2022-03-SaT19:06:45+00:00",
+          "jd": "28 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+            "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%a7%d9%84/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%aa%d8%ae%d8%b5%d8%b5%db%8c_%d8%b3%d9%86%d8%ac%d8%b4_%d9%be%d8%b2%d8%b4%da%a9%db%8c_sanjeshp/",
+            "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%be%db%8c_%d8%a7%da%86_%d8%af%db%8c_%d9%86%db%8c%d9%88%d8%b2_%d8%b3%d8%a7%d9%84/",
+            "/hashtags/%d9%86%da%a9%d8%a7%d8%aa_%da%a9%d9%84%db%8c%d8%af%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%85%d8%ac%db%8c%d8%af_%d8%b1%d8%b6%d8%a7%db%8c%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-test",
+        "uri": "/channels/phd-test/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-test/",
+        "offset": 3,
+        "pageNumber": 2,
+        "nextPagePath": "/channels/phd-test/page/3/",
+        "previousPagePath": "/channels/phd-test/",
+        "totalPages": 7,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "38f1",
+          "sl": "%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815",
+          "uri": "/shared/38f1/%d8%b3%d8%a7%db%8c%d8%aa-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-%da%86%db%8c%d8%b3%d8%aa-1647072494815/",
+          "title": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟",
+          "dt": "2022-03-SuT15:33:20+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "6af2",
+          "sl": "%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765",
+          "uri": "/shared/6af2/%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765/",
+          "title": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟",
+          "dt": "2022-03-SuT15:31:36+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "ca00",
+          "sl": "%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1647172184621",
+          "uri": "/shared/ca00/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1647172184621/",
+          "title": "در دفترچه  انتخاب رشته دکتری دانشگاه آزاد 1401 چه نکاتی وجود دارد؟",
+          "dt": "2022-03-SuT15:21:45+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-test",
+        "uri": "/channels/phd-test/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-test/",
+        "offset": 6,
+        "pageNumber": 3,
+        "nextPagePath": "/channels/phd-test/page/4/",
+        "previousPagePath": "/channels/phd-test/page/2/",
+        "totalPages": 7,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "8f90",
+          "sl": "%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241",
+          "uri": "/shared/8f90/%d9%86%d8%ad%d9%88%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647170809241/",
+          "title": "نحوه انتخاب رشته دکتری دانشگاه آزاد 1401 چگونه است؟",
+          "dt": "2022-03-SuT14:52:50+00:00",
+          "jd": "22 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+          ]
+        },
+        {
+          "pk": "2ef6",
+          "sl": "%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116",
+          "uri": "/shared/2ef6/%d8%ac%d9%88%d8%a7%db%8c%d8%b2-%d8%b1%d8%aa%d8%a8%d9%87-%d9%87%d8%a7%db%8c-%d8%aa%da%a9-%d8%b1%d9%82%d9%85%db%8c-%da%a9%d9%86%da%a9%d9%88%d8%b1-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%db%8c%d8%b3%d8%aa-1646904983116/",
+          "title": "جوایز رتبه های تک رقمی کنکور دکتری 1401 چیست؟",
+          "dt": "2022-03-ThT16:53:21+00:00",
+          "jd": "19 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+            "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%a8%d8%a7%d9%84%db%8c%d9%86%db%8c/",
+            "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa_%d8%a8%d8%a7%d8%b2%d8%b1%da%af%d8%a7%d9%86%db%8c/",
+            "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%a8%d8%a7_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        },
+        {
+          "pk": "ed5f",
+          "sl": "%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1402-%da%86%da%af%d9%88%d9%86%d9%87-%d8%a7%d8%b3%d8%aa-1646745881867",
+          "uri": "/shared/ed5f/%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1402-%da%86%da%af%d9%88%d9%86%d9%87-%d8%a7%d8%b3%d8%aa-1646745881867/",
+          "title": "ثبت نام دکتری دانشگاه آزاد 1402 چگونه است؟",
+          "dt": "2022-03-TuT17:21:42+00:00",
+          "jd": "17 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+            "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+            "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%88%d8%b2%d8%a7%d8%b1%d8%aa_%d8%a8%d9%87%d8%af%d8%a7%d8%b4%d8%aa_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+            "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%ad%d8%b0%d9%81_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json",
+      "route_family": "category_post_pagination",
+      "term_type": "category",
+      "term": {
+        "sl": "phd-test",
+        "uri": "/channels/phd-test/"
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/channels/phd-test/",
+        "offset": 9,
+        "pageNumber": 4,
+        "nextPagePath": "/channels/phd-test/page/5/",
+        "previousPagePath": "/channels/phd-test/page/3/",
+        "totalPages": 7,
+        "postsPerPage": 3
+      },
+      "posts": [
+        {
+          "pk": "56a4",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744",
+          "uri": "/shared/56a4/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744/",
+          "title": "نتایج دکتری 1401 چه زمانی اعلام می شود؟",
+          "dt": "2022-03-SuT14:32:41+00:00",
+          "jd": "15 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+            "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+            "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+          ]
+        },
+        {
+          "pk": "41a0",
+          "sl": "%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/41a0/%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "کلید استعداد تحصیلی دکتری  1401 منتشر شد.",
+          "dt": "2022-02-SuT16:02:17+00:00",
+          "jd": "8 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+          ]
+        },
+        {
+          "pk": "3312",
+          "sl": "%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401",
+          "uri": "/shared/3312/%d8%ad%d8%af-%d9%86%d8%b5%d8%a7%d8%a8-%d9%86%d9%85%d8%b1%d9%87-%d8%b2%d8%a8%d8%a7%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86-1401/",
+          "title": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401",
+          "dt": "2022-02-TuT13:48:41+00:00",
+          "jd": "3 اسفند 1400",
+          "tag_uris": [
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+            "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86/"
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    }
+  ],
+  "errors": []
+}
