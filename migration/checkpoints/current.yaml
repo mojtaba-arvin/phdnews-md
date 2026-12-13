@@ -1,17 +1,14 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-006
-state: pinned_source_structural_scan_complete_other_migration_work_incomplete
+run_id: phdnews-migration-20261213-007
+state: pinned_source_manifest_reconciled_payload_extraction_and_semantic_migration_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 744640e37bd54c888c86e13b86383827e3df1535
-  working_branch: feat/issue-7-page-data-ir-field-mapping
-  pull_request: 6
-  merged_pull_request: 6
-  merge_commit: 744640e37bd54c888c86e13b86383827e3df1535
-  next_issue: 7
-  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/7
-  pull_request_url: https://github.com/mojtaba-arvin/phdnews-md/pull/6
+  base_commit: 676c11b89d91d33376834b2856becc67e73b747e
+  working_branch: docs/issue-7-page-data-manifest-reconciliation
+  merged_pull_requests: [6, 8]
+  latest_merge_commit: 676c11b89d91d33376834b2856becc67e73b747e
+  current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -34,20 +31,14 @@ completed:
   - deterministic_page_data_extractor_added
   - page_data_extractor_runbook_added
   - page_data_extractor_tests_passed_locally_four_cases
-  - page_data_extractor_manifest_reconciliation_added
-  - page_data_route_classification_fixed_for_root_relative_paths
-  - extractor_report_machine_path_removed_for_reproducibility
   - all_14_ad_component_files_semantically_classified_at_static_source_level
   - direct_ad_component_call_sites_mapped_across_templates_and_nested_components
-  - top_navigation_active_menu_items_and_inactive_candidates_identified
-  - top_navigation_twitter_share_and_copy_link_actions_inventoried
-  - nav_item_exact_path_anchor_scroll_and_active_state_rules_recorded
-  - footer_active_content_groups_and_interaction_controls_inventoried
-  - direct_ad_call_sites_and_parent_conditions_documented
-  - pr_6_merged_squash
-  - issue_7_created_for_ir_reconciliation_and_graphql_field_mapping
+  - top_navigation_and_footer_static_inventory_partial
   - representative_page_data_nested_field_paths_inspected_from_pinned_gitlab_build
   - sample_article_status_and_topics_relationship_evidence_documented
+  - pr_6_merged_squash
+  - pr_8_merged_squash
+  - pinned_page_data_manifest_reconciled_against_gitlab_recursive_tree
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -56,17 +47,26 @@ progress:
   page_data_structurally_scanned: 432
   page_data_batches_completed: 43
   page_data_json_parse_errors: 0
-  page_data_structural_scan_complete: true
-  page_data_sample_documents_inspected: 4
+  page_data_manifest_entries: 432
+  page_data_source_tree_blob_entries: 432
+  page_data_exact_path_matches: 432
+  page_data_exact_git_blob_sha_matches: 432
+  page_data_missing_paths: 0
+  page_data_unexpected_paths: 0
+  page_data_blob_sha_mismatches: 0
+  page_data_manifest_reconciliation: complete_at_git_object_level
   page_data_full_payload_extraction_completed: false
+  page_data_sample_documents_inspected: 4
   nested_field_path_inventory: representative_samples_only
   page_data_payload_values_committed: false
   page_data_entity_migration_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
-  - nested_graphql_field_paths_fragment_closure_and_schema_types
 incomplete:
+  - protected_workspace_full_payload_extraction_and_json_reconciliation
+  - nested_graphql_field_paths_fragment_closure_and_schema_types
+  - field_mapping_and_exceptions_for_all_source_fields
   - complete_semantic_source_inventory
   - nested_component_runtime_visibility_and_placement_verification
   - complete_navigation_and_footer_mapping
@@ -74,16 +74,14 @@ incomplete:
   - runtime_behavior_observation
   - asset_usage_mapping
   - intermediate_representation_generation
-  - field_mapping_and_exceptions
   - relationship_ledger_and_integrity_checks
   - canonical_markdown_generation
   - content_reconciliation
   - reverse_validation_and_rendering_comparison
-  - full_extractor_run_and_manifest_reconciliation
 ci:
   github_actions: disabled_by_repository_owner
   reason: private_repository_on_free_plan
   validation_policy: local_unit_tests_and_reproducible_reports
   no_checks_bypassed_or_weakened: true
-next_step: obtain_or_materialize_exact_pinned_public_build_snapshot_in_protected_workspace_then_run_extractor_and_reconcile_all_432_paths_and_git_blob_hashes; expand_nested_graphql_field_paths_and_field_dispositions
+next_step: expand_all_13_graphql_operations_and_fragment_closure_into_field_paths_then_map_query_fields_against_page_data_template_families; obtain_protected_workspace_for_full_payload_extraction
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
