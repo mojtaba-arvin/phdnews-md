@@ -1,0 +1,1187 @@
+{
+  "batch": 5,
+  "start": 20,
+  "end": 25,
+  "files": 5,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/status/58f8ed/page-data.json",
+      "payload": {
+        "data": {
+          "status": {
+            "pk": "58f8ed",
+            "content": "<p>مصاحبه دکتری چند درصد در قبولی تاثیر دارد؟</p>\n",
+            "dt": "2022-01-SuT14:48:22+00:00",
+            "hm": "14:48",
+            "jd": "19 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 1,
+            "cc": 1,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "درصد تاثیر مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "قبولی در آزمون دکتری 1402",
+                  "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+                  "tu": 1
+                },
+                {
+                  "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+                  "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+                  "tu": 1
+                },
+                {
+                  "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+                  "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "parent": null,
+            "co": {
+              "node": {
+                "sb": {
+                  "st": null
+                },
+                "seo": {
+                  "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                  "md": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "ot": "بحث و تبادل نظر دکتری ۱۴۰۱ - ۱۴۰۲",
+                  "od": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "oi": null,
+                  "tt": "",
+                  "td": "",
+                  "ti": null,
+                  "ca": "https://phdnews.ir/shared/964e/topics/",
+                  "sc": {
+                    "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#webpage\",\"url\":\"https://phdnews.ir/shared/964e/topics/\",\"name\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0648 \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-11-18T10:04:40+00:00\",\"dateModified\":\"2022-04-14T20:12:05+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0628\\u0627 \\u0627\\u0633\\u062a\\u0641\\u0627\\u062f\\u0647 \\u0627\\u0632 \\u0627\\u06cc\\u062c\\u0627\\u062f \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u0627\\u0645\\u06a9\\u0627\\u0646 \\u067e\\u0630\\u06cc\\u0631\\u0627\\u0633\\u062a. \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u062f\\u0627\\u0648\\u0637\\u0644\\u0628\\u0627\\u0646 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0686\\u0647 \\u0633\\u0648\\u0627\\u0644\\u06cc \\u062f\\u0627\\u0631\\u0646\\u062f\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/964e/topics/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0628\\u062d\\u062b \\u0647\\u0627\\u06cc \\u0622\\u0632\\u0627\\u062f\",\"item\":\"https://phdnews.ir/channels/topics/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0628\\u062d\\u062b \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 &#8211; \\u06f1\\u06f4\\u06f0\\u06f2\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+                  },
+                  "bc": [
+                    {
+                      "text": "پی اچ دی نیوز",
+                      "url": "/"
+                    },
+                    {
+                      "text": "بحث های آزاد",
+                      "url": "/channels/topics/"
+                    },
+                    {
+                      "text": "بحث و تبادل نظر دکتری ۱۴۰۱ &#8211; ۱۴۰۲",
+                      "url": "/shared/964e/topics/"
+                    }
+                  ],
+                  "rt": 2
+                },
+                "cc": 45,
+                "uri": "/shared/964e/topics/",
+                "sl": "topics",
+                "pk": "964e",
+                "dt": "2021-11-ThT13:30:24+00:00",
+                "ud": "2021-11-18",
+                "hm": "13:30",
+                "jd": "27 آبان 1400",
+                "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+                "qt": {
+                  "text": null
+                },
+                "it": {
+                  "alt": null,
+                  "fc": null,
+                  "bc": null
+                },
+                "vs": {
+                  "s0": null,
+                  "s1": null
+                },
+                "hs": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "ss": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "tags": {
+                  "nodes": []
+                },
+                "usr": {
+                  "node": {
+                    "fn": "مجتبی",
+                    "pf": {
+                      "pn": "مجتبی",
+                      "hl": "پی اچ دی نیوز",
+                      "ic": null,
+                      "ac": "u-moj",
+                      "ir": null,
+                      "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                      "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                      "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                      "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                      "tw": "mojtaba_arvin",
+                      "in": "mojtabaarvin"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "topic": {
+            "pk": "58f8ed",
+            "content": "<p>مصاحبه دکتری چند درصد در قبولی تاثیر دارد؟</p>\n",
+            "dt": "2022-01-SuT14:48:22+00:00",
+            "hm": "14:48",
+            "jd": "19 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 1,
+            "cc": 1,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "درصد تاثیر مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "قبولی در آزمون دکتری 1402",
+                  "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+                  "tu": 1
+                },
+                {
+                  "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+                  "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+                  "tu": 1
+                },
+                {
+                  "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+                  "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "co": {
+              "node": {
+                "pk": "964e"
+              }
+            }
+          },
+          "allComments": {
+            "comments": [
+              {
+                "pk": "8b8813",
+                "content": "<p>بر اساس اعلام سازمان سنجش آموزش کشور، تأثیر مصاحبه در پذیرش دکتری 1401، 50 درصد خواهد بود. بدین صورت که پس از برگزاری مصاحبه دکتری از سوی دانشگاه‌ها، نمره مصاحبه داوطلب با نمره‌تراز کسب‌شده در آزمون کتبی میانگین گرفته می‌شود و نمره کل داوطلب محاسبه می‌شود.</p>\n",
+                "dt": "2022-02-MoT13:35:11+00:00",
+                "hm": "13:35",
+                "jd": "18 بهمن 1400",
+                "prk": "58f8ed",
+                "hasParent": true,
+                "rc": 0,
+                "cc": null,
+                "ct": "comment",
+                "usr": {
+                  "node": {
+                    "fn": null
+                  }
+                },
+                "tags": {
+                  "nodes": null
+                },
+                "pf": {
+                  "pn": null,
+                  "hl": null,
+                  "ic": null,
+                  "ac": null,
+                  "ir": null,
+                  "sj": null,
+                  "sw": null,
+                  "sj1": null,
+                  "sw1": null,
+                  "tw": null,
+                  "in": null
+                },
+                "replies": {
+                  "comments": []
+                }
+              }
+            ]
+          }
+        },
+        "pageContext": {
+          "id": "Y29tbWVudDoxNw==",
+          "permalinkKey": "58f8ed",
+          "rootKey": "58f8ed",
+          "postId": "cG9zdDoyMDQ="
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/6d4eae/page-data.json",
+      "payload": {
+        "data": {
+          "status": {
+            "pk": "6d4eae",
+            "content": "<p>حداقل نمره مدرک آیلتس و تافل برای ثبت نام در آزمون دکتری آزاد چقدره؟</p>\n",
+            "dt": "2022-01-SaT10:19:54+00:00",
+            "hm": "10:19",
+            "jd": "18 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 0,
+            "cc": 0,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "حداقل نمره مدرک آیلتس دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "ثبت نام آزمون زبان آیلتس",
+                  "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+                  "tu": 1
+                },
+                {
+                  "tn": "مدرک زبان آیلتس مصاحبه دکتری",
+                  "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "حداقل نمره مدرک تافل دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "parent": null,
+            "co": {
+              "node": {
+                "sb": {
+                  "st": null
+                },
+                "seo": {
+                  "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                  "md": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "ot": "بحث و تبادل نظر دکتری ۱۴۰۱ - ۱۴۰۲",
+                  "od": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "oi": null,
+                  "tt": "",
+                  "td": "",
+                  "ti": null,
+                  "ca": "https://phdnews.ir/shared/964e/topics/",
+                  "sc": {
+                    "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#webpage\",\"url\":\"https://phdnews.ir/shared/964e/topics/\",\"name\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0648 \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-11-18T10:04:40+00:00\",\"dateModified\":\"2022-04-14T20:12:05+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0628\\u0627 \\u0627\\u0633\\u062a\\u0641\\u0627\\u062f\\u0647 \\u0627\\u0632 \\u0627\\u06cc\\u062c\\u0627\\u062f \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u0627\\u0645\\u06a9\\u0627\\u0646 \\u067e\\u0630\\u06cc\\u0631\\u0627\\u0633\\u062a. \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u062f\\u0627\\u0648\\u0637\\u0644\\u0628\\u0627\\u0646 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0686\\u0647 \\u0633\\u0648\\u0627\\u0644\\u06cc \\u062f\\u0627\\u0631\\u0646\\u062f\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/964e/topics/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0628\\u062d\\u062b \\u0647\\u0627\\u06cc \\u0622\\u0632\\u0627\\u062f\",\"item\":\"https://phdnews.ir/channels/topics/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0628\\u062d\\u062b \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 &#8211; \\u06f1\\u06f4\\u06f0\\u06f2\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+                  },
+                  "bc": [
+                    {
+                      "text": "پی اچ دی نیوز",
+                      "url": "/"
+                    },
+                    {
+                      "text": "بحث های آزاد",
+                      "url": "/channels/topics/"
+                    },
+                    {
+                      "text": "بحث و تبادل نظر دکتری ۱۴۰۱ &#8211; ۱۴۰۲",
+                      "url": "/shared/964e/topics/"
+                    }
+                  ],
+                  "rt": 2
+                },
+                "cc": 45,
+                "uri": "/shared/964e/topics/",
+                "sl": "topics",
+                "pk": "964e",
+                "dt": "2021-11-ThT13:30:24+00:00",
+                "ud": "2021-11-18",
+                "hm": "13:30",
+                "jd": "27 آبان 1400",
+                "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+                "qt": {
+                  "text": null
+                },
+                "it": {
+                  "alt": null,
+                  "fc": null,
+                  "bc": null
+                },
+                "vs": {
+                  "s0": null,
+                  "s1": null
+                },
+                "hs": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "ss": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "tags": {
+                  "nodes": []
+                },
+                "usr": {
+                  "node": {
+                    "fn": "مجتبی",
+                    "pf": {
+                      "pn": "مجتبی",
+                      "hl": "پی اچ دی نیوز",
+                      "ic": null,
+                      "ac": "u-moj",
+                      "ir": null,
+                      "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                      "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                      "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                      "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                      "tw": "mojtaba_arvin",
+                      "in": "mojtabaarvin"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "topic": {
+            "pk": "6d4eae",
+            "content": "<p>حداقل نمره مدرک آیلتس و تافل برای ثبت نام در آزمون دکتری آزاد چقدره؟</p>\n",
+            "dt": "2022-01-SaT10:19:54+00:00",
+            "hm": "10:19",
+            "jd": "18 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 0,
+            "cc": 0,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "حداقل نمره مدرک آیلتس دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "ثبت نام آزمون زبان آیلتس",
+                  "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+                  "tu": 1
+                },
+                {
+                  "tn": "مدرک زبان آیلتس مصاحبه دکتری",
+                  "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                },
+                {
+                  "tn": "حداقل نمره مدرک تافل دکتری",
+                  "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "co": {
+              "node": {
+                "pk": "964e"
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "Y29tbWVudDoyOQ==",
+          "permalinkKey": "6d4eae",
+          "rootKey": "6d4eae",
+          "postId": "cG9zdDoyMDQ="
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/738649/page-data.json",
+      "payload": {
+        "data": {
+          "status": {
+            "pk": "738649",
+            "content": "<p>سلام سازمان سنجش اسامی رتبه های برتر را اعلام میکند؟</p>\n",
+            "dt": "2022-04-WeT05:23:55+00:00",
+            "hm": "05:23",
+            "jd": "24 فروردین 1401",
+            "prk": null,
+            "hasParent": false,
+            "rc": 1,
+            "cc": 1,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+                  "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 2
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "parent": null,
+            "co": {
+              "node": {
+                "sb": {
+                  "st": null
+                },
+                "seo": {
+                  "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                  "md": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "ot": "بحث و تبادل نظر دکتری ۱۴۰۱ - ۱۴۰۲",
+                  "od": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "oi": null,
+                  "tt": "",
+                  "td": "",
+                  "ti": null,
+                  "ca": "https://phdnews.ir/shared/964e/topics/",
+                  "sc": {
+                    "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#webpage\",\"url\":\"https://phdnews.ir/shared/964e/topics/\",\"name\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0648 \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-11-18T10:04:40+00:00\",\"dateModified\":\"2022-04-14T20:12:05+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0628\\u0627 \\u0627\\u0633\\u062a\\u0641\\u0627\\u062f\\u0647 \\u0627\\u0632 \\u0627\\u06cc\\u062c\\u0627\\u062f \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u0627\\u0645\\u06a9\\u0627\\u0646 \\u067e\\u0630\\u06cc\\u0631\\u0627\\u0633\\u062a. \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u062f\\u0627\\u0648\\u0637\\u0644\\u0628\\u0627\\u0646 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0686\\u0647 \\u0633\\u0648\\u0627\\u0644\\u06cc \\u062f\\u0627\\u0631\\u0646\\u062f\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/964e/topics/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0628\\u062d\\u062b \\u0647\\u0627\\u06cc \\u0622\\u0632\\u0627\\u062f\",\"item\":\"https://phdnews.ir/channels/topics/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0628\\u062d\\u062b \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 &#8211; \\u06f1\\u06f4\\u06f0\\u06f2\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+                  },
+                  "bc": [
+                    {
+                      "text": "پی اچ دی نیوز",
+                      "url": "/"
+                    },
+                    {
+                      "text": "بحث های آزاد",
+                      "url": "/channels/topics/"
+                    },
+                    {
+                      "text": "بحث و تبادل نظر دکتری ۱۴۰۱ &#8211; ۱۴۰۲",
+                      "url": "/shared/964e/topics/"
+                    }
+                  ],
+                  "rt": 2
+                },
+                "cc": 45,
+                "uri": "/shared/964e/topics/",
+                "sl": "topics",
+                "pk": "964e",
+                "dt": "2021-11-ThT13:30:24+00:00",
+                "ud": "2021-11-18",
+                "hm": "13:30",
+                "jd": "27 آبان 1400",
+                "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+                "qt": {
+                  "text": null
+                },
+                "it": {
+                  "alt": null,
+                  "fc": null,
+                  "bc": null
+                },
+                "vs": {
+                  "s0": null,
+                  "s1": null
+                },
+                "hs": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "ss": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "tags": {
+                  "nodes": []
+                },
+                "usr": {
+                  "node": {
+                    "fn": "مجتبی",
+                    "pf": {
+                      "pn": "مجتبی",
+                      "hl": "پی اچ دی نیوز",
+                      "ic": null,
+                      "ac": "u-moj",
+                      "ir": null,
+                      "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                      "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                      "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                      "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                      "tw": "mojtaba_arvin",
+                      "in": "mojtabaarvin"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "topic": {
+            "pk": "738649",
+            "content": "<p>سلام سازمان سنجش اسامی رتبه های برتر را اعلام میکند؟</p>\n",
+            "dt": "2022-04-WeT05:23:55+00:00",
+            "hm": "05:23",
+            "jd": "24 فروردین 1401",
+            "prk": null,
+            "hasParent": false,
+            "rc": 1,
+            "cc": 1,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+                  "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+                  "tu": 2
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "co": {
+              "node": {
+                "pk": "964e"
+              }
+            }
+          },
+          "allComments": {
+            "comments": [
+              {
+                "pk": "f17e3b",
+                "content": "<p>سلام. خیر، اسامی رتبه های برتر کنکور دکتری توسط سازمان سنجش اعلام نمی شود.<br />\nپی اچ دی نیوز تلاش می کند با نفرات برتر آزمون دکتری ۱۴۰۱ مصاحبه کند و به مرور اسامی را به تفکیک رشته در سایت و <a href=\"https://www.instagram.com/phdnews.ir/\" target=\"_blank\" rel=\"noopener ugc nofollow\">اینستاگرام</a> به آدرس دقیق phdnews.ir منتشر کند.<br />\nموفق باشید.</p>\n",
+                "dt": "2022-04-ThT16:40:38+00:00",
+                "hm": "16:40",
+                "jd": "25 فروردین 1401",
+                "prk": "738649",
+                "hasParent": true,
+                "rc": 0,
+                "cc": null,
+                "ct": "comment",
+                "usr": {
+                  "node": {
+                    "fn": "میثم"
+                  }
+                },
+                "tags": {
+                  "nodes": null
+                },
+                "pf": {
+                  "pn": "میثم",
+                  "hl": "پی اچ دی نیوز",
+                  "ic": "",
+                  "ac": "",
+                  "ir": false,
+                  "sj": "https://phdnews.github.io/m/u/48-meysam.jpg",
+                  "sw": "https://phdnews.github.io/m/u/48-meysam.webp",
+                  "sj1": "",
+                  "sw1": "",
+                  "tw": "",
+                  "in": ""
+                },
+                "replies": {
+                  "comments": []
+                }
+              }
+            ]
+          }
+        },
+        "pageContext": {
+          "id": "Y29tbWVudDo3NA==",
+          "permalinkKey": "738649",
+          "rootKey": "738649",
+          "postId": "cG9zdDoyMDQ="
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/7a014f/page-data.json",
+      "payload": {
+        "data": {
+          "status": {
+            "pk": "7a014f",
+            "content": "<p>ارزش مقاله کنفرانسی چقدره و آیا تاثیری برای تقویت رزومه دکتری دارد؟</p>\n",
+            "dt": "2022-01-SuT14:44:11+00:00",
+            "hm": "14:44",
+            "jd": "19 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 0,
+            "cc": 0,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "مقاله کنفرانسی چیست",
+                  "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+                  "tu": 3
+                },
+                {
+                  "tn": "تقویت رزومه مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 3
+                },
+                {
+                  "tn": "امتیاز مقاله برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2
+                },
+                {
+                  "tn": "ارزش مقاله کنفرانسی برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "parent": null,
+            "co": {
+              "node": {
+                "sb": {
+                  "st": null
+                },
+                "seo": {
+                  "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                  "md": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "ot": "بحث و تبادل نظر دکتری ۱۴۰۱ - ۱۴۰۲",
+                  "od": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "oi": null,
+                  "tt": "",
+                  "td": "",
+                  "ti": null,
+                  "ca": "https://phdnews.ir/shared/964e/topics/",
+                  "sc": {
+                    "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#webpage\",\"url\":\"https://phdnews.ir/shared/964e/topics/\",\"name\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0648 \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-11-18T10:04:40+00:00\",\"dateModified\":\"2022-04-14T20:12:05+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0628\\u0627 \\u0627\\u0633\\u062a\\u0641\\u0627\\u062f\\u0647 \\u0627\\u0632 \\u0627\\u06cc\\u062c\\u0627\\u062f \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u0627\\u0645\\u06a9\\u0627\\u0646 \\u067e\\u0630\\u06cc\\u0631\\u0627\\u0633\\u062a. \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u062f\\u0627\\u0648\\u0637\\u0644\\u0628\\u0627\\u0646 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0686\\u0647 \\u0633\\u0648\\u0627\\u0644\\u06cc \\u062f\\u0627\\u0631\\u0646\\u062f\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/964e/topics/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0628\\u062d\\u062b \\u0647\\u0627\\u06cc \\u0622\\u0632\\u0627\\u062f\",\"item\":\"https://phdnews.ir/channels/topics/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0628\\u062d\\u062b \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 &#8211; \\u06f1\\u06f4\\u06f0\\u06f2\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+                  },
+                  "bc": [
+                    {
+                      "text": "پی اچ دی نیوز",
+                      "url": "/"
+                    },
+                    {
+                      "text": "بحث های آزاد",
+                      "url": "/channels/topics/"
+                    },
+                    {
+                      "text": "بحث و تبادل نظر دکتری ۱۴۰۱ &#8211; ۱۴۰۲",
+                      "url": "/shared/964e/topics/"
+                    }
+                  ],
+                  "rt": 2
+                },
+                "cc": 45,
+                "uri": "/shared/964e/topics/",
+                "sl": "topics",
+                "pk": "964e",
+                "dt": "2021-11-ThT13:30:24+00:00",
+                "ud": "2021-11-18",
+                "hm": "13:30",
+                "jd": "27 آبان 1400",
+                "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+                "qt": {
+                  "text": null
+                },
+                "it": {
+                  "alt": null,
+                  "fc": null,
+                  "bc": null
+                },
+                "vs": {
+                  "s0": null,
+                  "s1": null
+                },
+                "hs": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "ss": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "tags": {
+                  "nodes": []
+                },
+                "usr": {
+                  "node": {
+                    "fn": "مجتبی",
+                    "pf": {
+                      "pn": "مجتبی",
+                      "hl": "پی اچ دی نیوز",
+                      "ic": null,
+                      "ac": "u-moj",
+                      "ir": null,
+                      "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                      "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                      "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                      "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                      "tw": "mojtaba_arvin",
+                      "in": "mojtabaarvin"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "topic": {
+            "pk": "7a014f",
+            "content": "<p>ارزش مقاله کنفرانسی چقدره و آیا تاثیری برای تقویت رزومه دکتری دارد؟</p>\n",
+            "dt": "2022-01-SuT14:44:11+00:00",
+            "hm": "14:44",
+            "jd": "19 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 0,
+            "cc": 0,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "مقاله کنفرانسی چیست",
+                  "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+                  "tu": 3
+                },
+                {
+                  "tn": "تقویت رزومه مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 3
+                },
+                {
+                  "tn": "امتیاز مقاله برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 2
+                },
+                {
+                  "tn": "ارزش مقاله کنفرانسی برای مصاحبه دکتری",
+                  "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                  "tu": 1
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "co": {
+              "node": {
+                "pk": "964e"
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "Y29tbWVudDo0Nw==",
+          "permalinkKey": "7a014f",
+          "rootKey": "7a014f",
+          "postId": "cG9zdDoyMDQ="
+        }
+      }
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/7d67c0/page-data.json",
+      "payload": {
+        "data": {
+          "status": {
+            "pk": "7d67c0",
+            "content": "<p>سلام.<br />\nجدول شهریه دکتری دانشگاه آزاد 1401 بر روی سایت قرار گرفت، با درنظر گرفتن اینکه میزان شهریه دانشگاه آزاد هر سال بین 10 الی 15 درصد افزایش می یابد، امکان پیش بینی شهریه سال های آینده وجود دارد.<br />\nمشاهده خبر: <a title=\"جدول شهریه دکتری آزاد ۱۴۰۱-۱۴۰۲\" href=\"/shared/d657/%d8%b4%d9%87%d8%b1%db%8c%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1402/#id-2\" rel=\"nofollow ugc\">جدول شهریه دکتری آزاد ۱۴۰۱-۱۴۰۲<br />\n</a><br />\nشهریه دکتری آزاد ۱۴۰۱ برای رشته‌های فنی از ۲۲ میلیون تومان و رشته‌های انسانی از ۱۸ میلیون تومان خواهد بود. همچنین شهریه دکتری استعدادهای درخشان تفاوتی با شهریه قبول شدگان آزمون دکتری ندارد.<br />\nموفق باشید.</p>\n",
+            "dt": "2022-01-TuT15:32:32+00:00",
+            "hm": "15:32",
+            "jd": "5 بهمن 1400",
+            "prk": "c960f1",
+            "hasParent": true,
+            "rc": 0,
+            "cc": null,
+            "ct": "comment",
+            "usr": {
+              "node": {
+                "fn": "مجتبی"
+              }
+            },
+            "tags": {
+              "nodes": null
+            },
+            "pf": {
+              "pn": "مجتبی",
+              "hl": "پی اچ دی نیوز",
+              "ic": "",
+              "ac": "u-moj",
+              "ir": false,
+              "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+              "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+              "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+              "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+              "tw": "mojtaba_arvin",
+              "in": "mojtabaarvin"
+            },
+            "parent": {
+              "node": {
+                "pk": "c960f1",
+                "content": "<p>شهریه دکتری آزاد به تفکیک شهریه ثابت و متغیر برای سال 1402 چقدره؟</p>\n",
+                "dt": "2022-01-SaT23:12:34+00:00",
+                "hm": "23:12",
+                "jd": "18 دی 1400",
+                "prk": null,
+                "hasParent": false,
+                "rc": 1,
+                "cc": 1,
+                "ct": "topic",
+                "usr": {
+                  "node": {
+                    "fn": null
+                  }
+                },
+                "tags": {
+                  "nodes": [
+                    {
+                      "tn": "شهریه متغیر دکتری آزاد 1402",
+                      "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+                      "tu": 3
+                    },
+                    {
+                      "tn": "شهریه دکتری آزاد سال 1402",
+                      "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+                      "tu": 2
+                    },
+                    {
+                      "tn": "هزینه دکتری آزاد علوم تحقیقات",
+                      "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+                      "tu": 1
+                    },
+                    {
+                      "tn": "شهریه دکتری دانشگاه آزاد تهران مرکز",
+                      "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+                      "tu": 3
+                    }
+                  ]
+                },
+                "pf": {
+                  "pn": null,
+                  "hl": null,
+                  "ic": null,
+                  "ac": null,
+                  "ir": null,
+                  "sj": null,
+                  "sw": null,
+                  "sj1": null,
+                  "sw1": null,
+                  "tw": null,
+                  "in": null
+                }
+              }
+            },
+            "co": {
+              "node": {
+                "sb": {
+                  "st": null
+                },
+                "seo": {
+                  "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                  "md": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "ot": "بحث و تبادل نظر دکتری ۱۴۰۱ - ۱۴۰۲",
+                  "od": "تبادل نظر دکتری ۱۴۰۲ با استفاده از ایجاد بحث جدید در پی اچ دی نیوز امکان پذیراست. سوالات مصاحبه دکتری ۱۴۰۱ چیست و داوطلبان کنکور دکتری ۱۴۰۲ چه سوالی دارند؟",
+                  "oi": null,
+                  "tt": "",
+                  "td": "",
+                  "ti": null,
+                  "ca": "https://phdnews.ir/shared/964e/topics/",
+                  "sc": {
+                    "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"WebPage\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#webpage\",\"url\":\"https://phdnews.ir/shared/964e/topics/\",\"name\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0648 \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"datePublished\":\"2021-11-18T10:04:40+00:00\",\"dateModified\":\"2022-04-14T20:12:05+00:00\",\"author\":{\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\"},\"description\":\"\\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0628\\u0627 \\u0627\\u0633\\u062a\\u0641\\u0627\\u062f\\u0647 \\u0627\\u0632 \\u0627\\u06cc\\u062c\\u0627\\u062f \\u0628\\u062d\\u062b \\u062c\\u062f\\u06cc\\u062f \\u062f\\u0631 \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 \\u0627\\u0645\\u06a9\\u0627\\u0646 \\u067e\\u0630\\u06cc\\u0631\\u0627\\u0633\\u062a. \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 \\u0686\\u06cc\\u0633\\u062a \\u0648 \\u062f\\u0627\\u0648\\u0637\\u0644\\u0628\\u0627\\u0646 \\u06a9\\u0646\\u06a9\\u0648\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f2 \\u0686\\u0647 \\u0633\\u0648\\u0627\\u0644\\u06cc \\u062f\\u0627\\u0631\\u0646\\u062f\\u061f\",\"breadcrumb\":{\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/shared/964e/topics/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/shared/964e/topics/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u0628\\u062d\\u062b \\u0647\\u0627\\u06cc \\u0622\\u0632\\u0627\\u062f\",\"item\":\"https://phdnews.ir/channels/topics/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"\\u0628\\u062d\\u062b \\u0648 \\u062a\\u0628\\u0627\\u062f\\u0644 \\u0646\\u0638\\u0631 \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u06f1\\u06f4\\u06f0\\u06f1 &#8211; \\u06f1\\u06f4\\u06f0\\u06f2\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"},{\"@type\":\"Person\",\"@id\":\"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac\",\"name\":\"\\u0645\\u062c\\u062a\\u0628\\u06cc\",\"sameAs\":[\"mojtabaarvin\",\"https://twitter.com/mojtaba_arvin\"]}]}"
+                  },
+                  "bc": [
+                    {
+                      "text": "پی اچ دی نیوز",
+                      "url": "/"
+                    },
+                    {
+                      "text": "بحث های آزاد",
+                      "url": "/channels/topics/"
+                    },
+                    {
+                      "text": "بحث و تبادل نظر دکتری ۱۴۰۱ &#8211; ۱۴۰۲",
+                      "url": "/shared/964e/topics/"
+                    }
+                  ],
+                  "rt": 2
+                },
+                "cc": 45,
+                "uri": "/shared/964e/topics/",
+                "sl": "topics",
+                "pk": "964e",
+                "dt": "2021-11-ThT13:30:24+00:00",
+                "ud": "2021-11-18",
+                "hm": "13:30",
+                "jd": "27 آبان 1400",
+                "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+                "qt": {
+                  "text": null
+                },
+                "it": {
+                  "alt": null,
+                  "fc": null,
+                  "bc": null
+                },
+                "vs": {
+                  "s0": null,
+                  "s1": null
+                },
+                "hs": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "ss": {
+                  "s0": null,
+                  "s1": null,
+                  "s2": null,
+                  "s3": null
+                },
+                "tags": {
+                  "nodes": []
+                },
+                "usr": {
+                  "node": {
+                    "fn": "مجتبی",
+                    "pf": {
+                      "pn": "مجتبی",
+                      "hl": "پی اچ دی نیوز",
+                      "ic": null,
+                      "ac": "u-moj",
+                      "ir": null,
+                      "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                      "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                      "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                      "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                      "tw": "mojtaba_arvin",
+                      "in": "mojtabaarvin"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "topic": {
+            "pk": "c960f1",
+            "content": "<p>شهریه دکتری آزاد به تفکیک شهریه ثابت و متغیر برای سال 1402 چقدره؟</p>\n",
+            "dt": "2022-01-SaT23:12:34+00:00",
+            "hm": "23:12",
+            "jd": "18 دی 1400",
+            "prk": null,
+            "hasParent": false,
+            "rc": 1,
+            "cc": 1,
+            "ct": "topic",
+            "usr": {
+              "node": {
+                "fn": null
+              }
+            },
+            "tags": {
+              "nodes": [
+                {
+                  "tn": "شهریه متغیر دکتری آزاد 1402",
+                  "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+                  "tu": 3
+                },
+                {
+                  "tn": "شهریه دکتری آزاد سال 1402",
+                  "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+                  "tu": 2
+                },
+                {
+                  "tn": "هزینه دکتری آزاد علوم تحقیقات",
+                  "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+                  "tu": 1
+                },
+                {
+                  "tn": "شهریه دکتری دانشگاه آزاد تهران مرکز",
+                  "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+                  "tu": 3
+                }
+              ]
+            },
+            "pf": {
+              "pn": null,
+              "hl": null,
+              "ic": null,
+              "ac": null,
+              "ir": null,
+              "sj": null,
+              "sw": null,
+              "sj1": null,
+              "sw1": null,
+              "tw": null,
+              "in": null
+            },
+            "co": {
+              "node": {
+                "pk": "964e"
+              }
+            }
+          },
+          "allComments": {
+            "comments": []
+          }
+        },
+        "pageContext": {
+          "id": "Y29tbWVudDo2MQ==",
+          "permalinkKey": "7d67c0",
+          "rootKey": "c960f1",
+          "postId": "cG9zdDoyMDQ="
+        }
+      }
+    }
+  ],
+  "errors": []
+}

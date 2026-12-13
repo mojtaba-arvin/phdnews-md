@@ -1,0 +1,233 @@
+from,to,relation,tag_name,total_used
+017110,47821e,parent,,
+1779d1,b09298,parent,,
+91cf4c,1d3b0d,parent,,
+22afcb,563ff1,parent,,
+237fe6,325255,parent,,
+248b90,8f683e,parent,,
+30601f,cc3795,parent,,
+4bbab5,30601f,parent,,
+4b7ce3,8585b7,parent,,
+8b8813,58f8ed,parent,,
+f17e3b,738649,parent,,
+7d67c0,c960f1,parent,,
+924b76,93cb89,parent,,
+e9832a,ae4527,parent,,
+017110,47821e,thread_root,,
+47821e,47821e,thread_root,,
+07cf6f,07cf6f,thread_root,,
+1779d1,b09298,thread_root,,
+b09298,b09298,thread_root,,
+179747,179747,thread_root,,
+1d3b0d,1d3b0d,thread_root,,
+91cf4c,1d3b0d,thread_root,,
+22afcb,563ff1,thread_root,,
+563ff1,563ff1,thread_root,,
+23275d,23275d,thread_root,,
+237fe6,325255,thread_root,,
+325255,325255,thread_root,,
+248b90,8f683e,thread_root,,
+8f683e,8f683e,thread_root,,
+2b41be,2b41be,thread_root,,
+2c502f,2c502f,thread_root,,
+30601f,cc3795,thread_root,,
+cc3795,cc3795,thread_root,,
+4bbab5,30601f,thread_root,,
+326151,326151,thread_root,,
+37bb1e,37bb1e,thread_root,,
+4b7ce3,8585b7,thread_root,,
+8585b7,8585b7,thread_root,,
+52483e,52483e,thread_root,,
+58f8ed,58f8ed,thread_root,,
+8b8813,58f8ed,thread_root,,
+6d4eae,6d4eae,thread_root,,
+738649,738649,thread_root,,
+f17e3b,738649,thread_root,,
+7a014f,7a014f,thread_root,,
+7d67c0,c960f1,thread_root,,
+c960f1,c960f1,thread_root,,
+8f4e21,8f4e21,thread_root,,
+924b76,93cb89,thread_root,,
+93cb89,93cb89,thread_root,,
+92f01a,92f01a,thread_root,,
+a1c50d,a1c50d,thread_root,,
+a6559f,a6559f,thread_root,,
+ae4527,ae4527,thread_root,,
+e9832a,ae4527,thread_root,,
+c3c75c,c3c75c,thread_root,,
+db92f7,db92f7,thread_root,,
+e47650,e47650,thread_root,,
+f88c46,f88c46,thread_root,,
+017110,964e,commented_on,,
+47821e,964e,commented_on,,
+07cf6f,964e,commented_on,,
+1779d1,964e,commented_on,,
+b09298,964e,commented_on,,
+179747,964e,commented_on,,
+1d3b0d,964e,commented_on,,
+91cf4c,964e,commented_on,,
+22afcb,964e,commented_on,,
+563ff1,964e,commented_on,,
+23275d,964e,commented_on,,
+237fe6,964e,commented_on,,
+325255,964e,commented_on,,
+248b90,964e,commented_on,,
+8f683e,964e,commented_on,,
+2b41be,964e,commented_on,,
+2c502f,964e,commented_on,,
+30601f,964e,commented_on,,
+cc3795,964e,commented_on,,
+4bbab5,964e,commented_on,,
+326151,964e,commented_on,,
+37bb1e,964e,commented_on,,
+4b7ce3,964e,commented_on,,
+8585b7,964e,commented_on,,
+52483e,964e,commented_on,,
+58f8ed,964e,commented_on,,
+8b8813,964e,commented_on,,
+6d4eae,964e,commented_on,,
+738649,964e,commented_on,,
+f17e3b,964e,commented_on,,
+7a014f,964e,commented_on,,
+7d67c0,964e,commented_on,,
+c960f1,964e,commented_on,,
+8f4e21,964e,commented_on,,
+924b76,964e,commented_on,,
+93cb89,964e,commented_on,,
+92f01a,964e,commented_on,,
+a1c50d,964e,commented_on,,
+a6559f,964e,commented_on,,
+ae4527,964e,commented_on,,
+e9832a,964e,commented_on,,
+c3c75c,964e,commented_on,,
+db92f7,964e,commented_on,,
+e47650,964e,commented_on,,
+f88c46,964e,commented_on,,
+47821e,/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,نحوه تهیه طرح واره دکتری پژوهش محور,1
+47821e,/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,طرح واره دکتری چیست,1
+47821e,/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,طرح اولیه رساله دکتری,2
+47821e,/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,طرح واره دکتری پژوهش محور,3
+07cf6f,/hashtags/%d9%85%d8%b9%d8%a7%db%8c%d8%a8_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,معایب دکتری پژوهش محور,1
+07cf6f,/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,ثبت نام دکتری پژوهش محور,1
+07cf6f,/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%d9%85%d8%b4%da%a9%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,تجربه مشکلات دکتری پژوهش محور,1
+07cf6f,/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,ارزش دکتری پژوهش محور,1
+1779d1,/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,سوالات زبان آزمون دکتری,1
+1779d1,/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/,tag_reference,قبولی در آزمون آیلتس,1
+1779d1,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%aa%d8%a7%d9%81%d9%84/,tag_reference,شهریه کلاس آزمون تافل,1
+b09298,/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%82%d8%b3%d8%b7%db%8c/,tag_reference,دوره زبان دکتری بصورت قسطی,1
+b09298,/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%85%d9%88%d8%b2%d8%b4%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,هزینه دوره آموزشی زبان آزمون دکتری,1
+b09298,/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,قیمت کلاس زبان آزمون دکتری,1
+b09298,/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,معرفی کلاس زبان آزمون دکتری,1
+179747,/hashtags/%d9%be%d8%b1%d8%af%d8%a7%d8%ae%d8%aa_%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,پرداخت هزینه مصاحبه دکتری 1402,1
+179747,/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,هزینه ثبت نام مصاحبه دکتری 1402,1
+179747,/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%af%d9%88%d9%84%d8%aa%db%8c/,tag_reference,هزینه مصاحبه دکتری دانشگاه دولتی,1
+179747,/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/,tag_reference,هزینه مصاحبه دکتری دانشگاه تهران,1
+1d3b0d,/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,طرح اولیه رساله دکتری,2
+1d3b0d,/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,طرح واره دکتری پژوهش محور,3
+1d3b0d,/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/,tag_reference,قبولی در آزمون دکتری پژوهش محور,1
+1d3b0d,/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/,tag_reference,تاثیر طرح واره دکتری برای قبولی,1
+22afcb,/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,نحوه مصاحبه مجازی دکتری,1
+22afcb,/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/,tag_reference,مصاحبه مجازی دکتری دانشگاه تهران,1
+563ff1,/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/,tag_reference,امکان مصاحبه دکتری بصورت مجازی,1
+563ff1,/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,مصاحبه مجازی دکتری 1402,1
+563ff1,/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/,tag_reference,تجربیات از مصاحبه دکتری مجازی,1
+23275d,/hashtags/%d8%aa%d8%ad%d8%b5%db%8c%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/,tag_reference,تحصیل دکتری پیام نور امارات,1
+23275d,/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/,tag_reference,دکتری بدون آزمون پیام نور,1
+23275d,/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/,tag_reference,شرایط دکتری بدون آزمون پیام نور,1
+23275d,/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/,tag_reference,ثبت نام دکتری بدون آزمون پیام نور,2
+23275d,/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/,tag_reference,گرفتن ویزای دکتری امارات,1
+325255,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_utept/,tag_reference,آزمون زبان دانشگاه تهران UTEPT,1
+325255,/hashtags/%d9%85%d8%af%d8%b1%da%a9_-%d8%b2%d8%a8%d8%a7%d9%86_utept_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,مدرک  زبان utept مصاحبه دکتری,1
+325255,/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/,tag_reference,مدرک آزمون زبان دانشگاه تهران,1
+325255,/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d9%85%d8%b9%d8%aa%d8%a8%d8%b1_%d8%b2%d8%a8%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,مدرک معتبر زبان مصاحبه دکتری,1
+8f683e,/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/,tag_reference,پیشنهاد منابع استعداد تحصیلی 1402,1
+8f683e,/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,منابع آزمون دکتری چیست,2
+8f683e,/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,استعداد تحصیلی آزمون دکتری 1402,2
+8f683e,/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,معرفی کتاب استعداد تحصیلی دکتری,1
+2b41be,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,آزمون زبان تولیمو چیست,1
+2b41be,/hashtags/%d9%82%db%8c%d9%85%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88/,tag_reference,قیمت آزمون زبان تولیمو,1
+2b41be,/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88/,tag_reference,ثبت نام آزمون زبان تولیمو,1
+2b41be,/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,مدرک زبان تولیمو مصاحبه دکتری,1
+2c502f,/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,سوالات مصاحبه دکتری آزاد,1
+2c502f,/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c/,tag_reference,سوالات مصاحبه دکتری زبان انگلیسی,1
+2c502f,/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%ad%d8%b3%d8%a7%d8%a8%d8%af%d8%a7%d8%b1%db%8c/,tag_reference,سوالات مصاحبه دکتری حسابداری,1
+2c502f,/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa/,tag_reference,سوالات مصاحبه دکتری مدیریت,1
+cc3795,/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,امتیاز تدریس مصاحبه دکتری,1
+cc3795,/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,کسب امتیاز از مصاحبه دکتری,1
+cc3795,/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%af%d9%87%db%8c_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,نحوه امتیاز دهی در مصاحبه دکتری,1
+cc3795,/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b3%d8%a7%d8%a8%d9%82%d9%87_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,تاثیر سابقه تدریس در آزمون دکتری,1
+326151,/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d8%a7%d9%81%d9%84_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,مدرک زبان تافل مصاحبه دکتری,1
+326151,/hashtags/%d9%81%d8%b1%d9%82_%d9%85%d8%af%d8%b1%da%a9_ibt_%d8%a8%d8%a7_paper_base/,tag_reference,فرق مدرک ibt با paper base,1
+326151,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%aa%d8%a7%d9%81%d9%84_tofel/,tag_reference,آزمون زبان انگلیسی تافل TOFEL,1
+326151,/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,پیشنهاد مدرک زبان مصاحبه دکتری,1
+37bb1e,/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,امتیاز مدرک زبان برای مصاحبه دکتری,1
+37bb1e,/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,نداشتن مقاله در مصاحبه دکتری,2
+37bb1e,/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,امتیاز مصاحبه دکتری 1402,1
+37bb1e,/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,بیشترین امتیاز مصاحبه دکتری چیست,1
+8585b7,/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,جزوه استعداد تحصیلی دکتری,1
+8585b7,/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,جزوه استاد استعداد تحصیلی,1
+8585b7,/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,معرفی استاد استعداد تحصیلی,1
+8585b7,/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,استعداد تحصیلی آزمون دکتری 1402,2
+52483e,/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,مقاله کنفرانسی چیست,3
+52483e,/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/,tag_reference,تفاوت مقاله ژورنال با کنفرانس,1
+52483e,/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/,tag_reference,تشخیص مقاله ژورنال از کنفرانس,1
+52483e,/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,مقاله ژورنالی چیست,1
+58f8ed,/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,درصد تاثیر مصاحبه دکتری,1
+58f8ed,/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,قبولی در آزمون دکتری 1402,1
+58f8ed,/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,تاثیر مصاحبه در آزمون دکتری 1402,1
+58f8ed,/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,تاثیر نمره مصاحبه در قبولی دکتری,1
+6d4eae,/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,حداقل نمره مدرک آیلتس دکتری,1
+6d4eae,/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/,tag_reference,ثبت نام آزمون زبان آیلتس,1
+6d4eae,/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,مدرک زبان آیلتس مصاحبه دکتری,1
+6d4eae,/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,حداقل نمره مدرک تافل دکتری,2
+738649,/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/,tag_reference,اسامی نفرات برتر دکتری ۱۴۰۱,2
+7a014f,/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,مقاله کنفرانسی چیست,3
+7a014f,/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,تقویت رزومه مصاحبه دکتری,3
+7a014f,/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,امتیاز مقاله برای مصاحبه دکتری,2
+7a014f,/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,ارزش مقاله کنفرانسی برای مصاحبه دکتری,1
+c960f1,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/,tag_reference,شهریه متغیر دکتری آزاد 1402,3
+c960f1,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/,tag_reference,شهریه دکتری آزاد سال 1402,2
+c960f1,/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/,tag_reference,هزینه دکتری آزاد علوم تحقیقات,1
+c960f1,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/,tag_reference,شهریه دکتری دانشگاه آزاد تهران مرکز,3
+8f4e21,/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,قیمت کتاب زبان دکتری,1
+8f4e21,/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,پرفروش ترین کتاب زبان دکتری,1
+8f4e21,/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,معرفی کتاب زبان دکتری 1402,1
+8f4e21,/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,بهترین کتاب زبان دکتری,1
+93cb89,/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,بهترین منابع زبان دکتری,1
+93cb89,/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1400/,tag_reference,منابع زبان دکتری 1400,1
+93cb89,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,آزمون زبان انگلیسی دکتری,2
+93cb89,/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,منابع آزمون دکتری چیست,2
+92f01a,/hashtags/%d9%86%d8%b1%d9%85-%d8%a7%d9%81%d8%b2%d8%a7%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,نرم افزار مصاحبه مجازی دکتری 1402,1
+92f01a,/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/,tag_reference,تجربیات مصاحبه دکتری مجازی,1
+a1c50d,/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_ept_1402/,tag_reference,ثبت نام آزمون ept 1402,1
+a1c50d,/hashtags/%d9%86%d9%85%d8%b1%d9%87_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_ept/,tag_reference,نمره قبولی آزمون ept,1
+a1c50d,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_ept/,tag_reference,آزمون زبان دانشگاه آزاد ept,1
+a1c50d,/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,آزمون زبان انگلیسی دکتری,2
+a6559f,/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,قیمت کارگاه استعداد تحصیلی,1
+a6559f,/hashtags/%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,استاد استعداد تحصیلی دکتری,1
+a6559f,/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,قیمت کلاس استعداد تحصیلی,1
+a6559f,/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,استعداد تحصیلی آزمون دکتری,2
+ae4527,/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,کلاس آنلاین استعداد تحصیلی,1
+ae4527,/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,کلاس مجازی استعداد تحصیلی,1
+ae4527,/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/,tag_reference,کلاس استعداد تحصیلی جمعه ها,1
+ae4527,/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,کلاس استعداد تحصیلی دکتری,1
+e9832a,/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,کلاس ضبط شده استعداد تحصیلی,1
+e9832a,/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%81%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,دوره آفلاین استعداد تحصیلی,1
+e9832a,/hashtags/%d8%aa%d9%87%db%8c%d9%87_%d9%88%db%8c%d8%af%db%8c%d9%88%d9%87%d8%a7%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/,tag_reference,تهیه ویدیوهای استعداد تحصیلی,1
+e9832a,/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,پیشنهاد کلاس استعداد تحصیلی دکتری,1
+c3c75c,/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,نحوه برگزاری مصاحبه دکتری آزاد,1
+c3c75c,/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,مصاحبه مجازی دکتری آزاد,1
+c3c75c,/hashtags/%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,برگزاری مصاحبه مجازی دکتری آزاد,1
+c3c75c,/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/,tag_reference,مصاحبه دکتری مجازی آزاد 1402,1
+db92f7,/hashtags/%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,چاپ کتاب مرجع برای مصاحبه دکتری,1
+db92f7,/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,امتیاز کتاب مرجع در مصاحبه دکتری,1
+db92f7,/hashtags/%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/,tag_reference,کتاب مرجع در مصاحبه دکتری چیست,1
+db92f7,/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,تجربه چاپ کتاب مرجع برای دکتری,1
+e47650,/hashtags/%d8%aa%d9%82%d8%b3%db%8c%d8%b7_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/,tag_reference,تقسیط شهریه دکتری آزاد 1402,1
+e47650,/hashtags/%d9%82%d8%b3%d8%b7_%d8%a8%d9%86%d8%af%db%8c_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,قسط بندی شهریه دکتری آزاد,1
+e47650,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/,tag_reference,شهریه متغیر دکتری آزاد 1402,3
+e47650,/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d9%88%d8%a7%d8%ad%d8%af_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,شهریه انتخاب واحد دکتری آزاد,2
+f88c46,/hashtags/%d9%88%d8%a7%d9%85_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/,tag_reference,وام شهریه دکتری 1402,1
+f88c46,/hashtags/%d9%88%d8%a7%d9%85_%d8%b5%d9%86%d8%af%d9%88%d9%82_%d8%b1%d9%81%d8%a7%d9%87_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/,tag_reference,وام صندوق رفاه دانشجویان دکتری,1
+f88c46,/hashtags/%d9%88%d8%a7%d9%85_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%a7%d9%86%da%a9_%d9%85%d9%84%db%8c/,tag_reference,وام دانشجویان دکتری بانک ملی,1
+f88c46,/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%d9%88%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/,tag_reference,نحوه دریافت وام دکتری آزاد,1

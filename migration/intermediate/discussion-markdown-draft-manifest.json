@@ -1,0 +1,324 @@
+{
+  "schema": "phdnews-build-discussion-markdown-drafts/v1",
+  "status": "provisional_build_projection",
+  "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "count": 45,
+  "records": [
+    {
+      "permalink_key": "017110",
+      "role": "reply",
+      "content_characters": 218,
+      "source_payload_path": "gatsby-site/public/page-data/status/017110/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/017110.md"
+    },
+    {
+      "permalink_key": "47821e",
+      "role": "topic",
+      "content_characters": 92,
+      "source_payload_path": "gatsby-site/public/page-data/status/47821e/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/47821e.md"
+    },
+    {
+      "permalink_key": "07cf6f",
+      "role": "topic",
+      "content_characters": 116,
+      "source_payload_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/07cf6f.md"
+    },
+    {
+      "permalink_key": "1779d1",
+      "role": "reply",
+      "content_characters": 773,
+      "source_payload_path": "gatsby-site/public/page-data/status/1779d1/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/1779d1.md"
+    },
+    {
+      "permalink_key": "b09298",
+      "role": "topic",
+      "content_characters": 90,
+      "source_payload_path": "gatsby-site/public/page-data/status/b09298/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/b09298.md"
+    },
+    {
+      "permalink_key": "179747",
+      "role": "topic",
+      "content_characters": 56,
+      "source_payload_path": "gatsby-site/public/page-data/status/179747/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/179747.md"
+    },
+    {
+      "permalink_key": "1d3b0d",
+      "role": "topic",
+      "content_characters": 65,
+      "source_payload_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/1d3b0d.md"
+    },
+    {
+      "permalink_key": "91cf4c",
+      "role": "reply",
+      "content_characters": 257,
+      "source_payload_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/91cf4c.md"
+    },
+    {
+      "permalink_key": "22afcb",
+      "role": "reply",
+      "content_characters": 602,
+      "source_payload_path": "gatsby-site/public/page-data/status/22afcb/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/22afcb.md"
+    },
+    {
+      "permalink_key": "563ff1",
+      "role": "topic",
+      "content_characters": 88,
+      "source_payload_path": "gatsby-site/public/page-data/status/563ff1/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/563ff1.md"
+    },
+    {
+      "permalink_key": "23275d",
+      "role": "topic",
+      "content_characters": 96,
+      "source_payload_path": "gatsby-site/public/page-data/status/23275d/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/23275d.md"
+    },
+    {
+      "permalink_key": "237fe6",
+      "role": "reply",
+      "content_characters": 525,
+      "source_payload_path": "gatsby-site/public/page-data/status/237fe6/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/237fe6.md"
+    },
+    {
+      "permalink_key": "325255",
+      "role": "topic",
+      "content_characters": 82,
+      "source_payload_path": "gatsby-site/public/page-data/status/325255/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/325255.md"
+    },
+    {
+      "permalink_key": "248b90",
+      "role": "reply",
+      "content_characters": 1190,
+      "source_payload_path": "gatsby-site/public/page-data/status/248b90/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/248b90.md"
+    },
+    {
+      "permalink_key": "8f683e",
+      "role": "topic",
+      "content_characters": 48,
+      "source_payload_path": "gatsby-site/public/page-data/status/8f683e/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/8f683e.md"
+    },
+    {
+      "permalink_key": "2b41be",
+      "role": "topic",
+      "content_characters": 93,
+      "source_payload_path": "gatsby-site/public/page-data/status/2b41be/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/2b41be.md"
+    },
+    {
+      "permalink_key": "2c502f",
+      "role": "topic",
+      "content_characters": 50,
+      "source_payload_path": "gatsby-site/public/page-data/status/2c502f/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/2c502f.md"
+    },
+    {
+      "permalink_key": "30601f",
+      "role": "reply",
+      "content_characters": 368,
+      "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/30601f.md"
+    },
+    {
+      "permalink_key": "cc3795",
+      "role": "topic",
+      "content_characters": 75,
+      "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/cc3795.md"
+    },
+    {
+      "permalink_key": "4bbab5",
+      "role": "reply",
+      "content_characters": 190,
+      "source_payload_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/4bbab5.md"
+    },
+    {
+      "permalink_key": "326151",
+      "role": "topic",
+      "content_characters": 93,
+      "source_payload_path": "gatsby-site/public/page-data/status/326151/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/326151.md"
+    },
+    {
+      "permalink_key": "37bb1e",
+      "role": "topic",
+      "content_characters": 57,
+      "source_payload_path": "gatsby-site/public/page-data/status/37bb1e/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/37bb1e.md"
+    },
+    {
+      "permalink_key": "4b7ce3",
+      "role": "reply",
+      "content_characters": 53,
+      "source_payload_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/4b7ce3.md"
+    },
+    {
+      "permalink_key": "8585b7",
+      "role": "topic",
+      "content_characters": 43,
+      "source_payload_path": "gatsby-site/public/page-data/status/8585b7/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/8585b7.md"
+    },
+    {
+      "permalink_key": "52483e",
+      "role": "topic",
+      "content_characters": 50,
+      "source_payload_path": "gatsby-site/public/page-data/status/52483e/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/52483e.md"
+    },
+    {
+      "permalink_key": "58f8ed",
+      "role": "topic",
+      "content_characters": 50,
+      "source_payload_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/58f8ed.md"
+    },
+    {
+      "permalink_key": "8b8813",
+      "role": "reply",
+      "content_characters": 264,
+      "source_payload_path": "gatsby-site/public/page-data/status/8b8813/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/8b8813.md"
+    },
+    {
+      "permalink_key": "6d4eae",
+      "role": "topic",
+      "content_characters": 76,
+      "source_payload_path": "gatsby-site/public/page-data/status/6d4eae/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/6d4eae.md"
+    },
+    {
+      "permalink_key": "738649",
+      "role": "topic",
+      "content_characters": 60,
+      "source_payload_path": "gatsby-site/public/page-data/status/738649/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/738649.md"
+    },
+    {
+      "permalink_key": "f17e3b",
+      "role": "reply",
+      "content_characters": 359,
+      "source_payload_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/f17e3b.md"
+    },
+    {
+      "permalink_key": "7a014f",
+      "role": "topic",
+      "content_characters": 75,
+      "source_payload_path": "gatsby-site/public/page-data/status/7a014f/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/7a014f.md"
+    },
+    {
+      "permalink_key": "7d67c0",
+      "role": "reply",
+      "content_characters": 671,
+      "source_payload_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/7d67c0.md"
+    },
+    {
+      "permalink_key": "c960f1",
+      "role": "topic",
+      "content_characters": 73,
+      "source_payload_path": "gatsby-site/public/page-data/status/c960f1/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/c960f1.md"
+    },
+    {
+      "permalink_key": "8f4e21",
+      "role": "topic",
+      "content_characters": 82,
+      "source_payload_path": "gatsby-site/public/page-data/status/8f4e21/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/8f4e21.md"
+    },
+    {
+      "permalink_key": "924b76",
+      "role": "reply",
+      "content_characters": 329,
+      "source_payload_path": "gatsby-site/public/page-data/status/924b76/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/924b76.md"
+    },
+    {
+      "permalink_key": "93cb89",
+      "role": "topic",
+      "content_characters": 48,
+      "source_payload_path": "gatsby-site/public/page-data/status/93cb89/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/93cb89.md"
+    },
+    {
+      "permalink_key": "92f01a",
+      "role": "topic",
+      "content_characters": 46,
+      "source_payload_path": "gatsby-site/public/page-data/status/92f01a/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/92f01a.md"
+    },
+    {
+      "permalink_key": "a1c50d",
+      "role": "topic",
+      "content_characters": 96,
+      "source_payload_path": "gatsby-site/public/page-data/status/a1c50d/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/a1c50d.md"
+    },
+    {
+      "permalink_key": "a6559f",
+      "role": "topic",
+      "content_characters": 62,
+      "source_payload_path": "gatsby-site/public/page-data/status/a6559f/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/a6559f.md"
+    },
+    {
+      "permalink_key": "ae4527",
+      "role": "topic",
+      "content_characters": 56,
+      "source_payload_path": "gatsby-site/public/page-data/status/ae4527/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/ae4527.md"
+    },
+    {
+      "permalink_key": "e9832a",
+      "role": "reply",
+      "content_characters": 505,
+      "source_payload_path": "gatsby-site/public/page-data/status/e9832a/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/e9832a.md"
+    },
+    {
+      "permalink_key": "c3c75c",
+      "role": "topic",
+      "content_characters": 47,
+      "source_payload_path": "gatsby-site/public/page-data/status/c3c75c/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/c3c75c.md"
+    },
+    {
+      "permalink_key": "db92f7",
+      "role": "topic",
+      "content_characters": 131,
+      "source_payload_path": "gatsby-site/public/page-data/status/db92f7/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/db92f7.md"
+    },
+    {
+      "permalink_key": "e47650",
+      "role": "topic",
+      "content_characters": 81,
+      "source_payload_path": "gatsby-site/public/page-data/status/e47650/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/e47650.md"
+    },
+    {
+      "permalink_key": "f88c46",
+      "role": "topic",
+      "content_characters": 73,
+      "source_payload_path": "gatsby-site/public/page-data/status/f88c46/page-data.json",
+      "markdown_path": "migration/intermediate/markdown-drafts/discussions/f88c46.md"
+    }
+  ]
+}
