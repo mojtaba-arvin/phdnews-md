@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 64,
+  "created_blob_count": 72,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -579,6 +579,78 @@
       "size_bytes": 27338,
       "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
       "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "source_blob_sha": "54895f5241921b014441e94b1bffb90e52ccd39c",
+      "destination_blob_sha": "54895f5241921b014441e94b1bffb90e52ccd39c",
+      "size_bytes": 55385,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.webp",
+      "source_blob_sha": "ca7e130ad871799ffb46d4d2418c8589d9d21cb9",
+      "destination_blob_sha": "ca7e130ad871799ffb46d4d2418c8589d9d21cb9",
+      "size_bytes": 35738,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "source_blob_sha": "6200d26abb4dad32b21c01a542f16b0cb5063a7e",
+      "destination_blob_sha": "6200d26abb4dad32b21c01a542f16b0cb5063a7e",
+      "size_bytes": 37775,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.webp",
+      "source_blob_sha": "baab291dfd0e70d1034ddc5d3e1bc4917d66817c",
+      "destination_blob_sha": "baab291dfd0e70d1034ddc5d3e1bc4917d66817c",
+      "size_bytes": 24860,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "source_blob_sha": "4fecc3efd54bb40d0af7a7f7c81a71660cd900eb",
+      "destination_blob_sha": "4fecc3efd54bb40d0af7a7f7c81a71660cd900eb",
+      "size_bytes": 29589,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.webp",
+      "source_blob_sha": "c5b350ac522c179a4eb096e2f759fdb51bd3cc42",
+      "destination_blob_sha": "c5b350ac522c179a4eb096e2f759fdb51bd3cc42",
+      "size_bytes": 20138,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.jpg",
+      "source_blob_sha": "bcbdfa812493ef19760e58244dd8900e5e03e2b2",
+      "destination_blob_sha": "bcbdfa812493ef19760e58244dd8900e5e03e2b2",
+      "size_bytes": 40324,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.webp",
+      "source_blob_sha": "b09be5c451da473f1c7750e6abec570cc07947ad",
+      "destination_blob_sha": "b09be5c451da473f1c7750e6abec570cc07947ad",
+      "size_bytes": 27500,
+      "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp",
+      "occurrences": 10
     }
   ],
   "planned_assets": [
