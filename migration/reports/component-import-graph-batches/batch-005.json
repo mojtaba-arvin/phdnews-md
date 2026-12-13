@@ -1,0 +1,160 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 5,
+  "start": 48,
+  "end": 60,
+  "file_count": 12,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/picture.js",
+      "blob": "d2f819a4b85952ff5e2d587f4ad9aee7b78f9325",
+      "imports": [
+        "react",
+        "../core/webp-cheack"
+      ],
+      "bytes": 2183
+    },
+    {
+      "path": "gatsby-site/src/components/post-card.js",
+      "blob": "7521028baed4eeb06dd23bccd568bbc9219b7aba",
+      "imports": [
+        "react",
+        "gatsby",
+        "html-react-parser",
+        "./post-picture",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 1879
+    },
+    {
+      "path": "gatsby-site/src/components/post-entry.js",
+      "blob": "2a951eae36bde1fb33c568ef11bb8b2cf9845b27",
+      "imports": [
+        "react",
+        "gatsby",
+        "html-react-parser",
+        "react-modal",
+        "@n8tb1t/use-scroll-position",
+        "../hooks/use-headings-observe",
+        "../hooks/use-latest-news",
+        "../core/get-ref-offset",
+        "./table-of-contents",
+        "./post-tags",
+        "./status-summary",
+        "./compose-model-form",
+        "./compose-reply-form",
+        "./avatar",
+        "./author",
+        "./comment-actions",
+        "./post-card",
+        "./figcaption",
+        "./content-aside",
+        "./fixed-toc",
+        "./id-offset",
+        "./relative-container",
+        "./sticky-box",
+        "./ad/ad-6",
+        "./ad/ad-2",
+        "./ad/ad-8",
+        "./ad/ad-11",
+        "./ad/ad-12",
+        "./ad/ad-14",
+        "./ad-container",
+        "./primary-col",
+        "../components/auto-row",
+        "../components/content-footer",
+        "../components/ol",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 25742
+    },
+    {
+      "path": "gatsby-site/src/components/post-footer-meta.js",
+      "blob": "b1f93a83f4b11aea0003b120669ecbb3fef0e618",
+      "imports": [],
+      "bytes": 698
+    },
+    {
+      "path": "gatsby-site/src/components/post-picture.js",
+      "blob": "4f7262891c4e0e8152731903556ba441b5ff5868",
+      "imports": [
+        "react",
+        "../core/webp-cheack"
+      ],
+      "bytes": 3581
+    },
+    {
+      "path": "gatsby-site/src/components/post-summary.js",
+      "blob": "a5b35177ab1eae6edd74f33d85f4d3d8c061c2ae",
+      "imports": [
+        "react",
+        "gatsby",
+        "html-react-parser",
+        "./compose-model-form",
+        "./avatar",
+        "./author",
+        "./comment-actions",
+        "./post-card",
+        "./figcaption",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 8024
+    },
+    {
+      "path": "gatsby-site/src/components/post-tags.js",
+      "blob": "760d6130024dbef14d1217a9f64aae304647a4e8",
+      "imports": [
+        "react",
+        "gatsby",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 4342
+    },
+    {
+      "path": "gatsby-site/src/components/posts.js",
+      "blob": "3970af8df9ac4ba8cf7d311822ff36923e342e16",
+      "imports": [
+        "react",
+        "../components/post-summary"
+      ],
+      "bytes": 661
+    },
+    {
+      "path": "gatsby-site/src/components/primary-col.js",
+      "blob": "4ea34ac57a165afb5782e5fa4bcc79056efb0a6f",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 537
+    },
+    {
+      "path": "gatsby-site/src/components/pwa-help.js",
+      "blob": "2cabc343a0bd0b0e59a48afb8a9cd230c50ff1a6",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 6787
+    },
+    {
+      "path": "gatsby-site/src/components/quick-access.js",
+      "blob": "a23277adc30c1a1b01d165c1093982365db293c0",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 532
+    },
+    {
+      "path": "gatsby-site/src/components/relative-container.js",
+      "blob": "ff596b4d409cefdf9f84125082d6f523335b1f5c",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 526
+    }
+  ]
+}

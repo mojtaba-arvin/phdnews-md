@@ -1,0 +1,147 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 3,
+  "start": 24,
+  "end": 36,
+  "file_count": 12,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/circle-progress.js",
+      "blob": "7d109e2a1b59354d5e9040c6a0a3956ba6e7047f",
+      "imports": [
+        "react"
+      ],
+      "bytes": 4136
+    },
+    {
+      "path": "gatsby-site/src/components/comment-actions.js",
+      "blob": "0ac68a38b626b32a4e90d30a2f40cdc18d7860bc",
+      "imports": [
+        "react",
+        "react-modal",
+        "./toggle-post-action",
+        "./twitter-share",
+        "./copy-text",
+        "./download-image",
+        "../hooks/use-site-metadata",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 5812
+    },
+    {
+      "path": "gatsby-site/src/components/comment.js",
+      "blob": "04739500c9c526c13628816bd6932038c39a050e",
+      "imports": [],
+      "bytes": 7818
+    },
+    {
+      "path": "gatsby-site/src/components/compose-model-form.js",
+      "blob": "d9919f2c6c48844d9c789fe88e780a191fa58000",
+      "imports": [
+        "react",
+        "gatsby",
+        "react-modal",
+        "../components/status-summary",
+        "../components/compose-reply-form",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3756
+    },
+    {
+      "path": "gatsby-site/src/components/compose-reply-form.js",
+      "blob": "ccdc14fd3b9b423faf74ce2820dae6345d7f90ec",
+      "imports": [
+        "react",
+        "axios",
+        "./circle-progress",
+        "./avatar",
+        "../hooks/use-site-metadata",
+        "./style-modules/compose-reply-form.module.scss"
+      ],
+      "bytes": 13190
+    },
+    {
+      "path": "gatsby-site/src/components/content-aside.js",
+      "blob": "afed5f83bc41769fe65eaca519160f02812b65e1",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 912
+    },
+    {
+      "path": "gatsby-site/src/components/content-footer.js",
+      "blob": "f9e50cdc64db7ebeb3b5f911052dc8962d2edc27",
+      "imports": [
+        "react",
+        "../hooks/use-featured-news",
+        "../components/top-latest",
+        "../components/subscription",
+        "../components/relative-container",
+        "../components/primary-col",
+        "../components/auto-row",
+        "../components/sticky-box",
+        "../components/big-aside",
+        "../components/ad/ad-2",
+        "../components/ad/ad-6",
+        "../components/ad/ad-4",
+        "../components/topics-widget",
+        "../components/latest-topics",
+        "../components/sidebar-widget-title",
+        "../components/ad-container",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 5396
+    },
+    {
+      "path": "gatsby-site/src/components/copy-text.js",
+      "blob": "99fbfda3215c739b14ae5e0759f5fbab9162f33c",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 2239
+    },
+    {
+      "path": "gatsby-site/src/components/custom-widget.js",
+      "blob": "aa414fa70dccc74c6827eb07139994a1e612e7db",
+      "imports": [
+        "react",
+        "gatsby",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3588
+    },
+    {
+      "path": "gatsby-site/src/components/download-image.js",
+      "blob": "53e9a14bad598d54635cc4a9df6847e0b9c8eb2e",
+      "imports": [
+        "react",
+        "file-saver",
+        "axios",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 1451
+    },
+    {
+      "path": "gatsby-site/src/components/figcaption.js",
+      "blob": "f998c54ea3aef12ac3bc152561776429bcf2e5c5",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 639
+    },
+    {
+      "path": "gatsby-site/src/components/fixed-toc.js",
+      "blob": "112ebb96e9aff99e3ecf72ee98d467e4c879e63f",
+      "imports": [
+        "react",
+        "./tab-item",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 4366
+    }
+  ]
+}

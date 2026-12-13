@@ -1,0 +1,39 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 8,
+  "start": 84,
+  "end": 87,
+  "file_count": 3,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/twitter-share.js",
+      "blob": "f8002e5743cce17f2b726e9a01dee0b3f8357fa5",
+      "imports": [
+        "react",
+        "../hooks/use-site-metadata",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 1466
+    },
+    {
+      "path": "gatsby-site/src/components/v-download-help.js",
+      "blob": "79d15a653ed1eaab13cdd48b9ac33cab16325996",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3097
+    },
+    {
+      "path": "gatsby-site/src/components/wide-btn.js",
+      "blob": "0b5fed422498d4055ae3b61d1bd3cad00cb4c1c8",
+      "imports": [
+        "react",
+        "gatsby",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 1076
+    }
+  ]
+}

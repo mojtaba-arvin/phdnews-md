@@ -1,0 +1,200 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 7,
+  "start": 72,
+  "end": 84,
+  "file_count": 12,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/term-entry.js",
+      "blob": "1662db3bfb23ca8d21691163d29a50b5ec4a28ff",
+      "imports": [
+        "react",
+        "gatsby",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 1854
+    },
+    {
+      "path": "gatsby-site/src/components/term-index.js",
+      "blob": "53cefa58c0595c40ee1472d3da6a922f0287160e",
+      "imports": [
+        "react",
+        "gatsby",
+        "html-react-parser",
+        "../hooks/use-scroll-to-section",
+        "@n8tb1t/use-scroll-position",
+        "../core/get-ref-offset",
+        "../core/term-data",
+        "../components/seo",
+        "../components/layout",
+        "../components/term-entry",
+        "../components/compose-reply-form",
+        "../components/topics",
+        "../components/replies",
+        "../components/relative-container",
+        "../components/primary-col",
+        "../components/id-offset",
+        "../components/tab-item",
+        "../components/ol",
+        "../components/posts",
+        "../components/wide-btn",
+        "../components/auto-row",
+        "../components/sticky-box",
+        "../components/news-widget",
+        "../components/big-aside",
+        "../components/ad/ad-6",
+        "../components/ad/ad-14",
+        "../components/sidebar-tags",
+        "../components/content-footer",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 24093
+    },
+    {
+      "path": "gatsby-site/src/components/term-posts.js",
+      "blob": "c8cc87f7a9b2e2fd07643105dcb8763b1ca9903f",
+      "imports": [
+        "react",
+        "../hooks/use-scroll-to-section",
+        "../core/term-data",
+        "../components/seo",
+        "../components/layout",
+        "../components/pagination",
+        "../components/term-entry",
+        "../components/relative-container",
+        "../components/primary-col",
+        "../components/ol",
+        "../components/posts",
+        "../components/auto-row",
+        "../components/sticky-box",
+        "../components/news-widget",
+        "../components/big-aside",
+        "../components/sidebar-tags",
+        "../components/content-footer",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 5957
+    },
+    {
+      "path": "gatsby-site/src/components/term-replies.js",
+      "blob": "75de1de90fa4f3dcc9dd11c38576a1aa3f6f073e",
+      "imports": [
+        "react",
+        "../hooks/use-scroll-to-section",
+        "../core/term-data",
+        "../components/seo",
+        "../components/layout",
+        "../components/pagination",
+        "../components/term-entry",
+        "../components/ol",
+        "../components/replies",
+        "../components/ad/ad-6",
+        "../components/sidebar-tags",
+        "../components/content-footer",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 3693
+    },
+    {
+      "path": "gatsby-site/src/components/term-topics.js",
+      "blob": "bc1889904ee5dc6939cc32c4e4ae6119b3d7ffc7",
+      "imports": [
+        "react",
+        "../hooks/use-scroll-to-section",
+        "../core/term-data",
+        "../components/seo",
+        "../components/layout",
+        "../components/pagination",
+        "../components/term-entry",
+        "../components/ol",
+        "../components/topics",
+        "../components/ad/ad-6",
+        "../components/sidebar-tags",
+        "../components/content-footer",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 3809
+    },
+    {
+      "path": "gatsby-site/src/components/toggle-post-action.js",
+      "blob": "8e54aead37a8ae322eb3b59bb53b1ff9ce3e18dd",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 2362
+    },
+    {
+      "path": "gatsby-site/src/components/top-latest.js",
+      "blob": "d8fefae6054e21798a0d51fdc5afef17aab2e743",
+      "imports": [
+        "react",
+        "gatsby",
+        "./picture",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3884
+    },
+    {
+      "path": "gatsby-site/src/components/top-nav.js",
+      "blob": "7691a24412bba153fac680353c2eb9f8c67bfea6",
+      "imports": [
+        "react",
+        "gatsby",
+        "../hooks/use-site-metadata",
+        "../core/sharp-navigate",
+        "./twitter-share",
+        "./copy-text",
+        "./nav-item",
+        "./logo",
+        "./toggle-post-action",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 19580
+    },
+    {
+      "path": "gatsby-site/src/components/topic-widget.js",
+      "blob": "80a8c460d992a8b6c4f6ebc353fbf8a0feb058db",
+      "imports": [
+        "react",
+        "gatsby",
+        "../components/sidebar-widget-title",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3614
+    },
+    {
+      "path": "gatsby-site/src/components/topics-help.js",
+      "blob": "94d1ac16fa4b3bce83e0fdb4e053c6f1d662645a",
+      "imports": [
+        "react",
+        "../hooks/use-site-metadata",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 2047
+    },
+    {
+      "path": "gatsby-site/src/components/topics-widget.js",
+      "blob": "5e170401099c86ae3bf4680714fcc176f6f4c246",
+      "imports": [
+        "react",
+        "../components/ad-container",
+        "../components/ad/ad-1",
+        "../components/ad/ad-3",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 1469
+    },
+    {
+      "path": "gatsby-site/src/components/topics.js",
+      "blob": "a9a7360dc7543561ffe2020db6be9d86f4d75a6d",
+      "imports": [
+        "react",
+        "../components/status-summary"
+      ],
+      "bytes": 543
+    }
+  ]
+}

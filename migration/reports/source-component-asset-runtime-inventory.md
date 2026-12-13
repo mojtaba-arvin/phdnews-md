@@ -99,3 +99,43 @@ Templates: `index.js`, `post.js`, `shared.js`, `status.js`, `topics-archive.js`,
 Completed here: pinned path/blob inventory for all 160 source files; full snapshots of the listed source subsets; all 14 ad implementation snapshots; all 32 SCSS snapshots; static/public path/blob inventory; confirmed page-generation, form, download, PWA, navigation, SEO, analytics and image-format contracts.
 
 Not completed: semantic review of every one of the 71 general components and 17 hooks; all asset bytes and hashes for remote media; full menu and ad-placement extraction with conditions/order; service-worker internals; provider/API contract validation; final component-to-page call graph; field dispositions; canonical Markdown database generation; renderer and reverse validation.
+
+
+## Follow-up: structured navigation, ad call sites and PWA runtime
+
+### Navigation
+
+The active `NavItem` configuration has been extracted from `top-nav.js` and `footer.js` into `migration/inventory/runtime-behaviors/navigation-item-inventory.csv`:
+- 24 active call sites: 6 in top navigation and 18 in footer content.
+- Each row preserves source order/line, item title, item path, anchor target ID, hover title, icon class and styling context.
+- A separate link-call-site CSV records 14 literal/dynamic HTML or Gatsby link instances.
+- These are not all equivalent to a global menu: footer entries include contextual inline editorial links and details sections. Preserve placement/context rather than flattening every link into one navigation list.
+
+### Advertising
+
+- 29 active `Ad1`–`Ad14` component call sites were extracted across homepage, article, category and topic archive components.
+- 13 of the 14 ad implementations have active call sites in the reviewed templates/components.
+- `Ad13` is preserved as source but its import and JSX usage are commented out in the homepage template; it must not be silently treated as a live placement.
+- The call-site ledger records component, file, line, nearest ad-container title and local conditional context. It remains necessary to map all creative-level links/media/tracking and confirm any runtime condition in every call site.
+
+### Generated PWA service worker
+
+The exact Build artifact `gatsby-site/public/sw.js` is preserved in `migration/snapshots/build/pwa-runtime-artifacts.json`. It confirms:
+- Workbox 4.3.1; `skipWaiting` and `clientsClaim`.
+- Initial precache entries include the webpack/runtime/framework/style/app bundles, offline app-shell fallback and manifest; generated precache manifest is concatenated.
+- Cache-first strategy for JS, CSS and static resources.
+- Stale-while-revalidate for Gatsby page-data JSON, image/font/JS/JSON/CSS extensions and Google Fonts CSS.
+- IndexedDB-backed per-path resource lists; navigation uses the offline app shell only when the app bundle and all path resources are cached, otherwise it falls back to network.
+- Message API supports setting/clearing path resources and enabling/disabling the offline shell.
+- The browser entrypoint registers `/sw.js` and requests an update on route changes.
+
+The PWA manifest, robots.txt, font CSS and Android asset-links file are preserved alongside the service worker. This is generated Build evidence, not proof of current production cache state.
+
+
+### Icon font and component dependency graph
+
+- The custom `ico` font stylesheet maps 154 icon classes to code points. `migration/inventory/assets/icon-font-glyph-map.csv` records the class, code point, glyph preview and occurrence count in the preserved source snapshots.
+- 68 distinct custom icon classes are used in the reviewed source snapshots; all 68 resolve to a declared code point. The font binary is externally hosted at the pinned URL in the remote URL inventory, so semantic icon names/visual artwork are not yet proven from the font file itself.
+- The component dependency graph covers 87 component JavaScript files, 272 local component import edges and 131 external imports.
+- The combined template/component graph adds 13 template nodes and 97 template import edges. Four legacy imports to per-component SCSS modules are commented out; active imports resolve to the shared `all.module.scss`. There are zero unresolved active local imports in this graph.
+- These are static import edges, not a complete runtime render/call graph; conditional rendering and dynamic component selection still require separate reconciliation.

@@ -1,0 +1,140 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 6,
+  "start": 60,
+  "end": 72,
+  "file_count": 12,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/replies.js",
+      "blob": "6d79144212b67f24140aa631d7d61df8d7e3e70a",
+      "imports": [
+        "react",
+        "../components/status-summary"
+      ],
+      "bytes": 621
+    },
+    {
+      "path": "gatsby-site/src/components/second-aside.js",
+      "blob": "b4aee7dccc6cf448b461b9e25ffe5792bf4f78e3",
+      "imports": [],
+      "bytes": 1408
+    },
+    {
+      "path": "gatsby-site/src/components/seo.js",
+      "blob": "f71da00af9753607a88b5341296fac750460fd17",
+      "imports": [
+        "react",
+        "react-helmet",
+        "../hooks/use-site-metadata"
+      ],
+      "bytes": 7921
+    },
+    {
+      "path": "gatsby-site/src/components/sidebar-tags.js",
+      "blob": "abab5fe1314b45b84d744de073d4e9e570823446",
+      "imports": [
+        "react",
+        "../components/post-tags",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 1321
+    },
+    {
+      "path": "gatsby-site/src/components/sidebar-widget-title.js",
+      "blob": "11d309b21c15fa56b2f2708350e88e458285dc23",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 531
+    },
+    {
+      "path": "gatsby-site/src/components/status-entry.js",
+      "blob": "07b4dd1c73c4e307bbc41863fbca331e8c4f09ce",
+      "imports": [
+        "react",
+        "gatsby",
+        "html-react-parser",
+        "react-modal",
+        "./status-summary",
+        "./compose-reply-form",
+        "./comment-actions",
+        "./avatar",
+        "./author",
+        "../components/ol",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 7482
+    },
+    {
+      "path": "gatsby-site/src/components/status-summary.js",
+      "blob": "e953df238daff0697665bd7dd8b126a2e512f9e8",
+      "imports": [
+        "react",
+        "html-react-parser",
+        "./compose-model-form",
+        "./avatar",
+        "./author",
+        "gatsby",
+        "./comment-actions",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 11455
+    },
+    {
+      "path": "gatsby-site/src/components/sticky-box.js",
+      "blob": "63c0dca782ad85769762b2c865e3171cf235adc1",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 484
+    },
+    {
+      "path": "gatsby-site/src/components/subscribe-model-form.js",
+      "blob": "e6244c826e3a5eb87032f74a36d5e47c896ac4be",
+      "imports": [
+        "react",
+        "react-modal",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 4548
+    },
+    {
+      "path": "gatsby-site/src/components/subscription.js",
+      "blob": "4d3d6ed0a8b0897b364dd4b5be81f0c9dcd5f1d6",
+      "imports": [
+        "react",
+        "../hooks/use-site-metadata",
+        "../core/sharp-navigate",
+        "../core/webp-cheack",
+        "../components/picture",
+        "../components/subscribe-model-form",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 13731
+    },
+    {
+      "path": "gatsby-site/src/components/tab-item.js",
+      "blob": "92280d8dc08e618891def6ce7149c4624148d9fa",
+      "imports": [
+        "react",
+        "../core/sharp-navigate",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 2629
+    },
+    {
+      "path": "gatsby-site/src/components/table-of-contents.js",
+      "blob": "468a7d477bedfc649861641c7d8e75341da30f27",
+      "imports": [
+        "react",
+        "../core/sharp-navigate",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 3609
+    }
+  ]
+}

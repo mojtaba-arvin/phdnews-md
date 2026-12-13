@@ -1,0 +1,3049 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "template_nodes": [
+    {
+      "path": "gatsby-site/src/templates/cat-index.js",
+      "blob": "a12e4524545a12599dc0ea288a7e77d80e02fff9",
+      "bytes": 3370
+    },
+    {
+      "path": "gatsby-site/src/templates/cat-posts.js",
+      "blob": "ff737d8f46f732f5aa9df5bfbd013dfc425451bd",
+      "bytes": 1519
+    },
+    {
+      "path": "gatsby-site/src/templates/cat-replies.js",
+      "blob": "e86caa586c8585a3a6e5da9e7ec29dac13726cd4",
+      "bytes": 1787
+    },
+    {
+      "path": "gatsby-site/src/templates/cat-topics.js",
+      "blob": "74aaf3c335addff9e6a8246e958c558c7acb8682",
+      "bytes": 1747
+    },
+    {
+      "path": "gatsby-site/src/templates/index.js",
+      "blob": "0f46c3fe483d8bced998aecbe22f1b09f34fb782",
+      "bytes": 55629
+    },
+    {
+      "path": "gatsby-site/src/templates/post.js",
+      "blob": "ab1300b29d18aad50b5b2366232a15f48bfb3be7",
+      "bytes": 7070
+    },
+    {
+      "path": "gatsby-site/src/templates/shared.js",
+      "blob": "65aba473b56f4391a89e0fc7e799e3f6c69eda65",
+      "bytes": 9955
+    },
+    {
+      "path": "gatsby-site/src/templates/status.js",
+      "blob": "68a236a3c272c04597ed83e047f0b1415dae0b16",
+      "bytes": 4575
+    },
+    {
+      "path": "gatsby-site/src/templates/tag-index.js",
+      "blob": "3e0f9f1ed5526379673478edf5d043cc2ed5b090",
+      "bytes": 3427
+    },
+    {
+      "path": "gatsby-site/src/templates/tag-posts.js",
+      "blob": "d574de92e2047fe812bece27920c40c5e8d77ea8",
+      "bytes": 1533
+    },
+    {
+      "path": "gatsby-site/src/templates/tag-replies.js",
+      "blob": "bfc1be1ceb43bb6f6c20415b3c2d887c98da3d29",
+      "bytes": 1794
+    },
+    {
+      "path": "gatsby-site/src/templates/tag-topics.js",
+      "blob": "a6d8eb2efbd54bcf862055367f84b47c1f677725",
+      "bytes": 1735
+    },
+    {
+      "path": "gatsby-site/src/templates/topics-archive.js",
+      "blob": "7f5016b6072130244d9cc57d12939e9c7cadc54f",
+      "bytes": 9251
+    }
+  ],
+  "component_nodes": [
+    {
+      "path": "gatsby-site/src/components/absolate-row.js",
+      "blob": "afa968f0537b3912e931960b31e557367956bfb9",
+      "bytes": 495
+    },
+    {
+      "path": "gatsby-site/src/components/ad-container.js",
+      "blob": "b51d446b02677cc3027bf6f96c7bb6f6b2270a69",
+      "bytes": 605
+    },
+    {
+      "path": "gatsby-site/src/components/ad-item.js",
+      "blob": "e9e93a3d375d96ed6b9a957fcb3d5a500f521072",
+      "bytes": 1527
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-1.js",
+      "blob": "df46145ad1a3a409e300515c5bf6a9eb05abce3f",
+      "bytes": 3669
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-10.js",
+      "blob": "38cc5e542ed609c42a686b7a28ac08a9de6519ee",
+      "bytes": 2931
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-11.js",
+      "blob": "7b50ab115a4957bf03d66e69e94ec980cb3bdd59",
+      "bytes": 2142
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-12.js",
+      "blob": "106de09cc4be46212006919173a49ccb964069c7",
+      "bytes": 1857
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-13.js",
+      "blob": "901a81ac56768f88d22b59324bd2ed7b86fd24ca",
+      "bytes": 1760
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-14.js",
+      "blob": "552464ccd1a748dbbaf127d6706f36137976ab58",
+      "bytes": 5263
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-2.js",
+      "blob": "115308dd902e41ee83ca00340502be8fba1ec397",
+      "bytes": 2935
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-3.js",
+      "blob": "e7ee8141a1ea1851c939cc9ca89f4ecac95dcd85",
+      "bytes": 3524
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-4.js",
+      "blob": "9c96404edc29eb9d3816dd857a6ae521a9fdf03c",
+      "bytes": 1369
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-5.js",
+      "blob": "da049e0934a2644c277399e9ffcbe40c2bd5cbc2",
+      "bytes": 10408
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-6.js",
+      "blob": "31eb834bca95b14f41f882e38ac7a1c8939f739b",
+      "bytes": 2720
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-7.js",
+      "blob": "28dc4fe77b848c4f736f9b21e7744316195f57d6",
+      "bytes": 1860
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-8.js",
+      "blob": "c2b0f7469696847296ed8b64c71efb113edb4cdc",
+      "bytes": 7159
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-9.js",
+      "blob": "67bf9577779474e32208c3c54c917df1cae65f27",
+      "bytes": 2431
+    },
+    {
+      "path": "gatsby-site/src/components/advanced-link.js",
+      "blob": "5b8e38d29a6efa141dc42f9547de018857fa72bf",
+      "bytes": 643
+    },
+    {
+      "path": "gatsby-site/src/components/author.js",
+      "blob": "9f8cf36501df68d399b2d0884a11aa15153879b1",
+      "bytes": 800
+    },
+    {
+      "path": "gatsby-site/src/components/auto-row.js",
+      "blob": "a4bc78898592980a690377a3408e7d1d8c936e22",
+      "bytes": 582
+    },
+    {
+      "path": "gatsby-site/src/components/avatar.js",
+      "blob": "6b00e4f103bd1007894fa69d93a490cfe16ff02c",
+      "bytes": 3765
+    },
+    {
+      "path": "gatsby-site/src/components/big-aside.js",
+      "blob": "4836241a490e18c383652c33ef29ca854655d563",
+      "bytes": 430
+    },
+    {
+      "path": "gatsby-site/src/components/breadcrumb.js",
+      "blob": "b303a0d7923ec26c74137616b1de205708b760a8",
+      "bytes": 2922
+    },
+    {
+      "path": "gatsby-site/src/components/breaking.js",
+      "blob": "57b31cf06a513ef934be45f37748c0265956d2f0",
+      "bytes": 1945
+    },
+    {
+      "path": "gatsby-site/src/components/circle-progress.js",
+      "blob": "7d109e2a1b59354d5e9040c6a0a3956ba6e7047f",
+      "bytes": 4136
+    },
+    {
+      "path": "gatsby-site/src/components/comment-actions.js",
+      "blob": "0ac68a38b626b32a4e90d30a2f40cdc18d7860bc",
+      "bytes": 5812
+    },
+    {
+      "path": "gatsby-site/src/components/comment.js",
+      "blob": "04739500c9c526c13628816bd6932038c39a050e",
+      "bytes": 7818
+    },
+    {
+      "path": "gatsby-site/src/components/compose-model-form.js",
+      "blob": "d9919f2c6c48844d9c789fe88e780a191fa58000",
+      "bytes": 3756
+    },
+    {
+      "path": "gatsby-site/src/components/compose-reply-form.js",
+      "blob": "ccdc14fd3b9b423faf74ce2820dae6345d7f90ec",
+      "bytes": 13190
+    },
+    {
+      "path": "gatsby-site/src/components/content-aside.js",
+      "blob": "afed5f83bc41769fe65eaca519160f02812b65e1",
+      "bytes": 912
+    },
+    {
+      "path": "gatsby-site/src/components/content-footer.js",
+      "blob": "f9e50cdc64db7ebeb3b5f911052dc8962d2edc27",
+      "bytes": 5396
+    },
+    {
+      "path": "gatsby-site/src/components/copy-text.js",
+      "blob": "99fbfda3215c739b14ae5e0759f5fbab9162f33c",
+      "bytes": 2239
+    },
+    {
+      "path": "gatsby-site/src/components/custom-widget.js",
+      "blob": "aa414fa70dccc74c6827eb07139994a1e612e7db",
+      "bytes": 3588
+    },
+    {
+      "path": "gatsby-site/src/components/download-image.js",
+      "blob": "53e9a14bad598d54635cc4a9df6847e0b9c8eb2e",
+      "bytes": 1451
+    },
+    {
+      "path": "gatsby-site/src/components/figcaption.js",
+      "blob": "f998c54ea3aef12ac3bc152561776429bcf2e5c5",
+      "bytes": 639
+    },
+    {
+      "path": "gatsby-site/src/components/fixed-toc.js",
+      "blob": "112ebb96e9aff99e3ecf72ee98d467e4c879e63f",
+      "bytes": 4366
+    },
+    {
+      "path": "gatsby-site/src/components/footer.js",
+      "blob": "6ebee31a3d308c276115041c226fda30984fcf4d",
+      "bytes": 38942
+    },
+    {
+      "path": "gatsby-site/src/components/header.js",
+      "blob": "e1e0b5db6e2bb7e040008b54089c5b4d2dd6a134",
+      "bytes": 2004
+    },
+    {
+      "path": "gatsby-site/src/components/id-offset.js",
+      "blob": "5a559b9845999dfdc4c38bac8774969b9df22637",
+      "bytes": 393
+    },
+    {
+      "path": "gatsby-site/src/components/idle-until-urgent.js",
+      "blob": "3ad98cf3f4d6bd1bd95378fb236bdc4b5b00935e",
+      "bytes": 1263
+    },
+    {
+      "path": "gatsby-site/src/components/latest-topics.js",
+      "blob": "5441784c7c7005320382c4cff442320172a48dfc",
+      "bytes": 11655
+    },
+    {
+      "path": "gatsby-site/src/components/layout.js",
+      "blob": "e20b69483ef9dc5e15ec8d2e50abe13be2209f5f",
+      "bytes": 3872
+    },
+    {
+      "path": "gatsby-site/src/components/logo.js",
+      "blob": "a9387931fc307ef4d928643122014b955de00251",
+      "bytes": 5039
+    },
+    {
+      "path": "gatsby-site/src/components/nav-aside.js",
+      "blob": "76f6e4e8b18c0e45cfb486af71680946c9bbe506",
+      "bytes": 3870
+    },
+    {
+      "path": "gatsby-site/src/components/nav-item.js",
+      "blob": "14576df8b41fea8b3316d373eed2ae76aaaae23e",
+      "bytes": 2064
+    },
+    {
+      "path": "gatsby-site/src/components/news-widget.js",
+      "blob": "cf2e2958ed54eb0494e806279234f57585c8b6f4",
+      "bytes": 1091
+    },
+    {
+      "path": "gatsby-site/src/components/ol.js",
+      "blob": "4b8ce95ec56880ac49603cc39462928aa544acdd",
+      "bytes": 363
+    },
+    {
+      "path": "gatsby-site/src/components/pagination.js",
+      "blob": "9ee32df7089e5cfc7bc7f9234ce94a8f2b2155e7",
+      "bytes": 1135
+    },
+    {
+      "path": "gatsby-site/src/components/picture.js",
+      "blob": "d2f819a4b85952ff5e2d587f4ad9aee7b78f9325",
+      "bytes": 2183
+    },
+    {
+      "path": "gatsby-site/src/components/post-card.js",
+      "blob": "7521028baed4eeb06dd23bccd568bbc9219b7aba",
+      "bytes": 1879
+    },
+    {
+      "path": "gatsby-site/src/components/post-entry.js",
+      "blob": "2a951eae36bde1fb33c568ef11bb8b2cf9845b27",
+      "bytes": 25742
+    },
+    {
+      "path": "gatsby-site/src/components/post-footer-meta.js",
+      "blob": "b1f93a83f4b11aea0003b120669ecbb3fef0e618",
+      "bytes": 698
+    },
+    {
+      "path": "gatsby-site/src/components/post-picture.js",
+      "blob": "4f7262891c4e0e8152731903556ba441b5ff5868",
+      "bytes": 3581
+    },
+    {
+      "path": "gatsby-site/src/components/post-summary.js",
+      "blob": "a5b35177ab1eae6edd74f33d85f4d3d8c061c2ae",
+      "bytes": 8024
+    },
+    {
+      "path": "gatsby-site/src/components/post-tags.js",
+      "blob": "760d6130024dbef14d1217a9f64aae304647a4e8",
+      "bytes": 4342
+    },
+    {
+      "path": "gatsby-site/src/components/posts.js",
+      "blob": "3970af8df9ac4ba8cf7d311822ff36923e342e16",
+      "bytes": 661
+    },
+    {
+      "path": "gatsby-site/src/components/primary-col.js",
+      "blob": "4ea34ac57a165afb5782e5fa4bcc79056efb0a6f",
+      "bytes": 537
+    },
+    {
+      "path": "gatsby-site/src/components/pwa-help.js",
+      "blob": "2cabc343a0bd0b0e59a48afb8a9cd230c50ff1a6",
+      "bytes": 6787
+    },
+    {
+      "path": "gatsby-site/src/components/quick-access.js",
+      "blob": "a23277adc30c1a1b01d165c1093982365db293c0",
+      "bytes": 532
+    },
+    {
+      "path": "gatsby-site/src/components/relative-container.js",
+      "blob": "ff596b4d409cefdf9f84125082d6f523335b1f5c",
+      "bytes": 526
+    },
+    {
+      "path": "gatsby-site/src/components/replies.js",
+      "blob": "6d79144212b67f24140aa631d7d61df8d7e3e70a",
+      "bytes": 621
+    },
+    {
+      "path": "gatsby-site/src/components/second-aside.js",
+      "blob": "b4aee7dccc6cf448b461b9e25ffe5792bf4f78e3",
+      "bytes": 1408
+    },
+    {
+      "path": "gatsby-site/src/components/seo.js",
+      "blob": "f71da00af9753607a88b5341296fac750460fd17",
+      "bytes": 7921
+    },
+    {
+      "path": "gatsby-site/src/components/sidebar-tags.js",
+      "blob": "abab5fe1314b45b84d744de073d4e9e570823446",
+      "bytes": 1321
+    },
+    {
+      "path": "gatsby-site/src/components/sidebar-widget-title.js",
+      "blob": "11d309b21c15fa56b2f2708350e88e458285dc23",
+      "bytes": 531
+    },
+    {
+      "path": "gatsby-site/src/components/status-entry.js",
+      "blob": "07b4dd1c73c4e307bbc41863fbca331e8c4f09ce",
+      "bytes": 7482
+    },
+    {
+      "path": "gatsby-site/src/components/status-summary.js",
+      "blob": "e953df238daff0697665bd7dd8b126a2e512f9e8",
+      "bytes": 11455
+    },
+    {
+      "path": "gatsby-site/src/components/sticky-box.js",
+      "blob": "63c0dca782ad85769762b2c865e3171cf235adc1",
+      "bytes": 484
+    },
+    {
+      "path": "gatsby-site/src/components/subscribe-model-form.js",
+      "blob": "e6244c826e3a5eb87032f74a36d5e47c896ac4be",
+      "bytes": 4548
+    },
+    {
+      "path": "gatsby-site/src/components/subscription.js",
+      "blob": "4d3d6ed0a8b0897b364dd4b5be81f0c9dcd5f1d6",
+      "bytes": 13731
+    },
+    {
+      "path": "gatsby-site/src/components/tab-item.js",
+      "blob": "92280d8dc08e618891def6ce7149c4624148d9fa",
+      "bytes": 2629
+    },
+    {
+      "path": "gatsby-site/src/components/table-of-contents.js",
+      "blob": "468a7d477bedfc649861641c7d8e75341da30f27",
+      "bytes": 3609
+    },
+    {
+      "path": "gatsby-site/src/components/term-entry.js",
+      "blob": "1662db3bfb23ca8d21691163d29a50b5ec4a28ff",
+      "bytes": 1854
+    },
+    {
+      "path": "gatsby-site/src/components/term-index.js",
+      "blob": "53cefa58c0595c40ee1472d3da6a922f0287160e",
+      "bytes": 24093
+    },
+    {
+      "path": "gatsby-site/src/components/term-posts.js",
+      "blob": "c8cc87f7a9b2e2fd07643105dcb8763b1ca9903f",
+      "bytes": 5957
+    },
+    {
+      "path": "gatsby-site/src/components/term-replies.js",
+      "blob": "75de1de90fa4f3dcc9dd11c38576a1aa3f6f073e",
+      "bytes": 3693
+    },
+    {
+      "path": "gatsby-site/src/components/term-topics.js",
+      "blob": "bc1889904ee5dc6939cc32c4e4ae6119b3d7ffc7",
+      "bytes": 3809
+    },
+    {
+      "path": "gatsby-site/src/components/toggle-post-action.js",
+      "blob": "8e54aead37a8ae322eb3b59bb53b1ff9ce3e18dd",
+      "bytes": 2362
+    },
+    {
+      "path": "gatsby-site/src/components/top-latest.js",
+      "blob": "d8fefae6054e21798a0d51fdc5afef17aab2e743",
+      "bytes": 3884
+    },
+    {
+      "path": "gatsby-site/src/components/top-nav.js",
+      "blob": "7691a24412bba153fac680353c2eb9f8c67bfea6",
+      "bytes": 19580
+    },
+    {
+      "path": "gatsby-site/src/components/topic-widget.js",
+      "blob": "80a8c460d992a8b6c4f6ebc353fbf8a0feb058db",
+      "bytes": 3614
+    },
+    {
+      "path": "gatsby-site/src/components/topics-help.js",
+      "blob": "94d1ac16fa4b3bce83e0fdb4e053c6f1d662645a",
+      "bytes": 2047
+    },
+    {
+      "path": "gatsby-site/src/components/topics-widget.js",
+      "blob": "5e170401099c86ae3bf4680714fcc176f6f4c246",
+      "bytes": 1469
+    },
+    {
+      "path": "gatsby-site/src/components/topics.js",
+      "blob": "a9a7360dc7543561ffe2020db6be9d86f4d75a6d",
+      "bytes": 543
+    },
+    {
+      "path": "gatsby-site/src/components/twitter-share.js",
+      "blob": "f8002e5743cce17f2b726e9a01dee0b3f8357fa5",
+      "bytes": 1466
+    },
+    {
+      "path": "gatsby-site/src/components/v-download-help.js",
+      "blob": "79d15a653ed1eaab13cdd48b9ac33cab16325996",
+      "bytes": 3097
+    },
+    {
+      "path": "gatsby-site/src/components/wide-btn.js",
+      "blob": "0b5fed422498d4055ae3b61d1bd3cad00cb4c1c8",
+      "bytes": 1076
+    }
+  ],
+  "template_import_edges": [
+    {
+      "from": "gatsby-site/src/templates/cat-index.js",
+      "to": "gatsby-site/src/components/term-index.js",
+      "specifier": "../components/term-index"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-posts.js",
+      "to": "gatsby-site/src/components/term-posts.js",
+      "specifier": "../components/term-posts"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-replies.js",
+      "to": "gatsby-site/src/components/term-replies.js",
+      "specifier": "../components/term-replies"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-topics.js",
+      "to": "gatsby-site/src/components/term-topics.js",
+      "specifier": "../components/term-topics"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-home-metadata.js",
+      "specifier": "../hooks/use-home-metadata"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-featured-news.js",
+      "specifier": "../hooks/use-featured-news"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-azad-news.js",
+      "specifier": "../hooks/use-azad-news"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-phd-1402.js",
+      "specifier": "../hooks/use-phd-1402"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-phd-1401.js",
+      "specifier": "../hooks/use-phd-1401"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-phd-without-exam.js",
+      "specifier": "../hooks/use-phd-without-exam"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/core/get-ref-offset.js",
+      "specifier": "../core/get-ref-offset"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "../components/compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/top-latest.js",
+      "specifier": "../components/top-latest"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/content-aside.js",
+      "specifier": "../components/content-aside"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/tab-item.js",
+      "specifier": "../components/tab-item"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "../components/primary-col"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "../components/relative-container"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "../components/sticky-box"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/news-widget.js",
+      "specifier": "../components/news-widget"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/posts.js",
+      "specifier": "../components/posts"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/topics.js",
+      "specifier": "../components/topics"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/wide-btn.js",
+      "specifier": "../components/wide-btn"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/big-aside.js",
+      "specifier": "../components/big-aside"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad-container.js",
+      "specifier": "../components/ad-container"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-1.js",
+      "specifier": "../components/ad/ad-1"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "../components/ad/ad-2"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-3.js",
+      "specifier": "../components/ad/ad-3"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-5.js",
+      "specifier": "../components/ad/ad-5"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-7.js",
+      "specifier": "../components/ad/ad-7"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-8.js",
+      "specifier": "../components/ad/ad-8"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-9.js",
+      "specifier": "../components/ad/ad-9"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-10.js",
+      "specifier": "../components/ad/ad-10"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/ad/ad-12.js",
+      "specifier": "../components/ad/ad-12"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/id-offset.js",
+      "specifier": "../components/id-offset"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../components/picture"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "to": "gatsby-site/src/components/post-entry.js",
+      "specifier": "../components/post-entry"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/post-summary.js",
+      "specifier": "../components/post-summary"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "../components/compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "../components/status-summary"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/core/status-data.js",
+      "specifier": "../core/status-data"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/core/topic-data.js",
+      "specifier": "../core/topic-data"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/status-entry.js",
+      "specifier": "../components/status-entry"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/post-summary.js",
+      "specifier": "../components/post-summary"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "../components/status-summary"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-index.js",
+      "to": "gatsby-site/src/components/term-index.js",
+      "specifier": "../components/term-index"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-posts.js",
+      "to": "gatsby-site/src/components/term-posts.js",
+      "specifier": "../components/term-posts"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-replies.js",
+      "to": "gatsby-site/src/components/term-replies.js",
+      "specifier": "../components/term-replies"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-topics.js",
+      "to": "gatsby-site/src/components/term-topics.js",
+      "specifier": "../components/term-topics"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/core/topics-archive-data.js",
+      "specifier": "../core/topics-archive-data"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/hooks/use-topics-metadata.js",
+      "specifier": "../hooks/use-topics-metadata"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/pagination.js",
+      "specifier": "../components/pagination"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "../components/compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/topics.js",
+      "specifier": "../components/topics"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/wide-btn.js",
+      "specifier": "../components/wide-btn"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ad/ad-5.js",
+      "specifier": "../components/ad/ad-5"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ad/ad-8.js",
+      "specifier": "../components/ad/ad-8"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ad/ad-9.js",
+      "specifier": "../components/ad/ad-9"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/ad/ad-10.js",
+      "specifier": "../components/ad/ad-10"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    }
+  ],
+  "component_import_edges": [
+    {
+      "from": "gatsby-site/src/components/absolate-row.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad-container.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad-item.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "../avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../picture"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-10.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-11.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-12.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-13.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-14.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "../primary-col"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-14.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-2.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-2.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-3.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-3.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "../avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-3.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-4.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-4.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-5.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../picture"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-5.js",
+      "to": "gatsby-site/src/components/nav-item.js",
+      "specifier": "../nav-item"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-5.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-6.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "../avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-6.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../picture"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-6.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-7.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../picture"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-7.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-8.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-9.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/author.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/auto-row.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/avatar.js",
+      "to": "gatsby-site/src/core/webp-cheack.js",
+      "specifier": "../core/webp-cheack"
+    },
+    {
+      "from": "gatsby-site/src/components/avatar.js",
+      "to": "gatsby-site/src/core/get-ref-offset.js",
+      "specifier": "../core/get-ref-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/big-aside.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/breadcrumb.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/components/toggle-post-action.js",
+      "specifier": "./toggle-post-action"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/components/twitter-share.js",
+      "specifier": "./twitter-share"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/components/copy-text.js",
+      "specifier": "./copy-text"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/components/download-image.js",
+      "specifier": "./download-image"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "../components/status-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "../components/compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "to": "gatsby-site/src/components/circle-progress.js",
+      "specifier": "./circle-progress"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "./avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/content-aside.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/hooks/use-featured-news.js",
+      "specifier": "../hooks/use-featured-news"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/top-latest.js",
+      "specifier": "../components/top-latest"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/subscription.js",
+      "specifier": "../components/subscription"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "../components/relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "../components/primary-col"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "../components/sticky-box"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/big-aside.js",
+      "specifier": "../components/big-aside"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "../components/ad/ad-2"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/ad/ad-4.js",
+      "specifier": "../components/ad/ad-4"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/topics-widget.js",
+      "specifier": "../components/topics-widget"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/latest-topics.js",
+      "specifier": "../components/latest-topics"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/sidebar-widget-title.js",
+      "specifier": "../components/sidebar-widget-title"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/ad-container.js",
+      "specifier": "../components/ad-container"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/copy-text.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/custom-widget.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/download-image.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/figcaption.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/fixed-toc.js",
+      "to": "gatsby-site/src/components/tab-item.js",
+      "specifier": "./tab-item"
+    },
+    {
+      "from": "gatsby-site/src/components/fixed-toc.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/hooks/use-intersection-observe.js",
+      "specifier": "../hooks/use-intersection-observe"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "../components/relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/logo.js",
+      "specifier": "../components/logo"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/nav-item.js",
+      "specifier": "../components/nav-item"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/subscribe-model-form.js",
+      "specifier": "../components/subscribe-model-form"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../components/picture"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/pwa-help.js",
+      "specifier": "../components/pwa-help"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/id-offset.js",
+      "specifier": "../components/id-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/header.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/header.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "./auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/id-offset.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "to": "gatsby-site/src/components/custom-widget.js",
+      "specifier": "../components/custom-widget"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "to": "gatsby-site/src/components/sidebar-widget-title.js",
+      "specifier": "../components/sidebar-widget-title"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../components/picture"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/breadcrumb.js",
+      "specifier": "./breadcrumb"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/header.js",
+      "specifier": "./header"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/logo.js",
+      "specifier": "./logo"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/top-nav.js",
+      "specifier": "./top-nav"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/footer.js",
+      "specifier": "./footer"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "./relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "./auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/logo.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/news-widget.js",
+      "to": "gatsby-site/src/components/v-download-help.js",
+      "specifier": "./v-download-help"
+    },
+    {
+      "from": "gatsby-site/src/components/news-widget.js",
+      "to": "gatsby-site/src/components/ad-container.js",
+      "specifier": "../components/ad-container"
+    },
+    {
+      "from": "gatsby-site/src/components/news-widget.js",
+      "to": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "../components/ad/ad-2"
+    },
+    {
+      "from": "gatsby-site/src/components/ol.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/pagination.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/picture.js",
+      "to": "gatsby-site/src/core/webp-cheack.js",
+      "specifier": "../core/webp-cheack"
+    },
+    {
+      "from": "gatsby-site/src/components/post-card.js",
+      "to": "gatsby-site/src/components/post-picture.js",
+      "specifier": "./post-picture"
+    },
+    {
+      "from": "gatsby-site/src/components/post-card.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/hooks/use-headings-observe.js",
+      "specifier": "../hooks/use-headings-observe"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/hooks/use-latest-news.js",
+      "specifier": "../hooks/use-latest-news"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/core/get-ref-offset.js",
+      "specifier": "../core/get-ref-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/table-of-contents.js",
+      "specifier": "./table-of-contents"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/post-tags.js",
+      "specifier": "./post-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "./status-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "./compose-model-form"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "./compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "./avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/author.js",
+      "specifier": "./author"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "./comment-actions"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/post-card.js",
+      "specifier": "./post-card"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/figcaption.js",
+      "specifier": "./figcaption"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/content-aside.js",
+      "specifier": "./content-aside"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/fixed-toc.js",
+      "specifier": "./fixed-toc"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/id-offset.js",
+      "specifier": "./id-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "./relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "./sticky-box"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "./ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "./ad/ad-2"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-8.js",
+      "specifier": "./ad/ad-8"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-11.js",
+      "specifier": "./ad/ad-11"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-12.js",
+      "specifier": "./ad/ad-12"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad/ad-14.js",
+      "specifier": "./ad/ad-14"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ad-container.js",
+      "specifier": "./ad-container"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "./primary-col"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/post-picture.js",
+      "to": "gatsby-site/src/core/webp-cheack.js",
+      "specifier": "../core/webp-cheack"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "./compose-model-form"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "./avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/author.js",
+      "specifier": "./author"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "./comment-actions"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/post-card.js",
+      "specifier": "./post-card"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/figcaption.js",
+      "specifier": "./figcaption"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/post-tags.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/posts.js",
+      "to": "gatsby-site/src/components/post-summary.js",
+      "specifier": "../components/post-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/primary-col.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/pwa-help.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/quick-access.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/relative-container.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/replies.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "../components/status-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/seo.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/sidebar-tags.js",
+      "to": "gatsby-site/src/components/post-tags.js",
+      "specifier": "../components/post-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/sidebar-tags.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/sidebar-widget-title.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "./status-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "./compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "./comment-actions"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "./avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/author.js",
+      "specifier": "./author"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "to": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "./compose-model-form"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "to": "gatsby-site/src/components/avatar.js",
+      "specifier": "./avatar"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "to": "gatsby-site/src/components/author.js",
+      "specifier": "./author"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "to": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "./comment-actions"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/sticky-box.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/subscribe-model-form.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/core/webp-cheack.js",
+      "specifier": "../core/webp-cheack"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "../components/picture"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/components/subscribe-model-form.js",
+      "specifier": "../components/subscribe-model-form"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/tab-item.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/tab-item.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/table-of-contents.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/table-of-contents.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/term-entry.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/core/get-ref-offset.js",
+      "specifier": "../core/get-ref-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/core/term-data.js",
+      "specifier": "../core/term-data"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/term-entry.js",
+      "specifier": "../components/term-entry"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "../components/compose-reply-form"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/topics.js",
+      "specifier": "../components/topics"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/replies.js",
+      "specifier": "../components/replies"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "../components/relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "../components/primary-col"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/id-offset.js",
+      "specifier": "../components/id-offset"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/tab-item.js",
+      "specifier": "../components/tab-item"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/posts.js",
+      "specifier": "../components/posts"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/wide-btn.js",
+      "specifier": "../components/wide-btn"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "../components/sticky-box"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/news-widget.js",
+      "specifier": "../components/news-widget"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/big-aside.js",
+      "specifier": "../components/big-aside"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/ad/ad-14.js",
+      "specifier": "../components/ad/ad-14"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/core/term-data.js",
+      "specifier": "../core/term-data"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/pagination.js",
+      "specifier": "../components/pagination"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/term-entry.js",
+      "specifier": "../components/term-entry"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/relative-container.js",
+      "specifier": "../components/relative-container"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/primary-col.js",
+      "specifier": "../components/primary-col"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/posts.js",
+      "specifier": "../components/posts"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/auto-row.js",
+      "specifier": "../components/auto-row"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "../components/sticky-box"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/news-widget.js",
+      "specifier": "../components/news-widget"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/big-aside.js",
+      "specifier": "../components/big-aside"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/core/term-data.js",
+      "specifier": "../core/term-data"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/pagination.js",
+      "specifier": "../components/pagination"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/term-entry.js",
+      "specifier": "../components/term-entry"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/replies.js",
+      "specifier": "../components/replies"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/hooks/use-scroll-to-section.js",
+      "specifier": "../hooks/use-scroll-to-section"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/core/term-data.js",
+      "specifier": "../core/term-data"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/seo.js",
+      "specifier": "../components/seo"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/layout.js",
+      "specifier": "../components/layout"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/pagination.js",
+      "specifier": "../components/pagination"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/term-entry.js",
+      "specifier": "../components/term-entry"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/ol.js",
+      "specifier": "../components/ol"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/topics.js",
+      "specifier": "../components/topics"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "../components/ad/ad-6"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "../components/sidebar-tags"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/content-footer.js",
+      "specifier": "../components/content-footer"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/toggle-post-action.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/top-latest.js",
+      "to": "gatsby-site/src/components/picture.js",
+      "specifier": "./picture"
+    },
+    {
+      "from": "gatsby-site/src/components/top-latest.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/core/sharp-navigate.js",
+      "specifier": "../core/sharp-navigate"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/twitter-share.js",
+      "specifier": "./twitter-share"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/copy-text.js",
+      "specifier": "./copy-text"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/nav-item.js",
+      "specifier": "./nav-item"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/logo.js",
+      "specifier": "./logo"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/toggle-post-action.js",
+      "specifier": "./toggle-post-action"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/topic-widget.js",
+      "to": "gatsby-site/src/components/sidebar-widget-title.js",
+      "specifier": "../components/sidebar-widget-title"
+    },
+    {
+      "from": "gatsby-site/src/components/topic-widget.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-help.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-help.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-widget.js",
+      "to": "gatsby-site/src/components/ad-container.js",
+      "specifier": "../components/ad-container"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-widget.js",
+      "to": "gatsby-site/src/components/ad/ad-1.js",
+      "specifier": "../components/ad/ad-1"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-widget.js",
+      "to": "gatsby-site/src/components/ad/ad-3.js",
+      "specifier": "../components/ad/ad-3"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-widget.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/topics.js",
+      "to": "gatsby-site/src/components/status-summary.js",
+      "specifier": "../components/status-summary"
+    },
+    {
+      "from": "gatsby-site/src/components/twitter-share.js",
+      "to": "gatsby-site/src/hooks/use-site-metadata.js",
+      "specifier": "../hooks/use-site-metadata"
+    },
+    {
+      "from": "gatsby-site/src/components/twitter-share.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/v-download-help.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "./style-modules/all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/wide-btn.js",
+      "to": "gatsby-site/src/components/style-modules/all.module.scss",
+      "specifier": "../components/style-modules/all.module.scss"
+    }
+  ],
+  "external_imports": [
+    {
+      "from": "gatsby-site/src/components/absolate-row.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad-container.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad-item.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-1.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-10.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-10.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-11.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-11.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-12.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-13.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-14.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-14.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-2.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-3.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-3.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-4.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-5.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-5.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-6.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-7.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-8.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-8.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-9.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ad/ad-9.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/advanced-link.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/advanced-link.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/author.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/auto-row.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/avatar.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/big-aside.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/breadcrumb.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/breadcrumb.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/circle-progress.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/comment-actions.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-model-form.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "axios"
+    },
+    {
+      "from": "gatsby-site/src/components/content-aside.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/content-footer.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/copy-text.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/custom-widget.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/custom-widget.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/download-image.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/download-image.js",
+      "specifier": "file-saver"
+    },
+    {
+      "from": "gatsby-site/src/components/download-image.js",
+      "specifier": "axios"
+    },
+    {
+      "from": "gatsby-site/src/components/figcaption.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/fixed-toc.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/footer.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/header.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/id-offset.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/idle-until-urgent.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/idle-until-urgent.js",
+      "specifier": "detect-node"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/latest-topics.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/layout.js",
+      "specifier": "@n8tb1t/use-scroll-position"
+    },
+    {
+      "from": "gatsby-site/src/components/logo.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/nav-item.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/nav-item.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/news-widget.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/ol.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/pagination.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/pagination.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/picture.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-card.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-card.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/post-card.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/components/post-entry.js",
+      "specifier": "@n8tb1t/use-scroll-position"
+    },
+    {
+      "from": "gatsby-site/src/components/post-picture.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/post-summary.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/post-tags.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/post-tags.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/posts.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/primary-col.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/pwa-help.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/quick-access.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/relative-container.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/replies.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/seo.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/seo.js",
+      "specifier": "react-helmet"
+    },
+    {
+      "from": "gatsby-site/src/components/sidebar-tags.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/sidebar-widget-title.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/status-entry.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/status-summary.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/sticky-box.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/subscribe-model-form.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/subscribe-model-form.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/components/subscription.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/tab-item.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/table-of-contents.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/term-entry.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/term-entry.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "specifier": "html-react-parser"
+    },
+    {
+      "from": "gatsby-site/src/components/term-index.js",
+      "specifier": "@n8tb1t/use-scroll-position"
+    },
+    {
+      "from": "gatsby-site/src/components/term-posts.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/term-replies.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/term-topics.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/toggle-post-action.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/top-latest.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/top-latest.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/top-nav.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/topic-widget.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/topic-widget.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-help.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/topics-widget.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/topics.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/twitter-share.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/v-download-help.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/wide-btn.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/components/wide-btn.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-index.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-index.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-posts.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-posts.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-replies.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-replies.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-topics.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/cat-topics.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/index.js",
+      "specifier": "@n8tb1t/use-scroll-position"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/post.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/shared.js",
+      "specifier": "react-modal"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/status.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-index.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-index.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-posts.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-posts.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-replies.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-replies.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-topics.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/tag-topics.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "specifier": "react"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "specifier": "gatsby"
+    },
+    {
+      "from": "gatsby-site/src/templates/topics-archive.js",
+      "specifier": "html-react-parser"
+    }
+  ],
+  "commented_legacy_imports": [
+    {
+      "from": "gatsby-site/src/components/avatar.js",
+      "specifier": "./style-modules/avatar.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/avatar.module.scss",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.js",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.scss",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.json",
+        "gatsby-site/src/components/style-modules/avatar.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/breadcrumb.js",
+      "specifier": "./style-modules/breadcrumb.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "./style-modules/compose-reply-form.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.js",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.scss",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.json",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/header.js",
+      "specifier": "./style-modules/breadcrumb.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    }
+  ],
+  "unresolved_active_local_imports": []
+}
