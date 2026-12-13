@@ -1,0 +1,71 @@
+{
+  "batch": 30,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 293997,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
+      "source_blob_sha": "59c8cb192686ed5f9b15598084659df802692efa",
+      "destination_blob_sha": "59c8cb192686ed5f9b15598084659df802692efa",
+      "size_bytes": 23948
+    },
+    {
+      "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+      "source_blob_sha": "c7c0a657a607c7ad9298e5cff4b9499af202f253",
+      "destination_blob_sha": "c7c0a657a607c7ad9298e5cff4b9499af202f253",
+      "size_bytes": 41811
+    },
+    {
+      "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp",
+      "source_blob_sha": "e43416ba9ca093d51d48f762571a96788e054f84",
+      "destination_blob_sha": "e43416ba9ca093d51d48f762571a96788e054f84",
+      "size_bytes": 31380
+    },
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "source_blob_sha": "3da8649edb5c9efa0c37fe3b91d8589181eaa7d4",
+      "destination_blob_sha": "3da8649edb5c9efa0c37fe3b91d8589181eaa7d4",
+      "size_bytes": 53696
+    },
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
+      "source_blob_sha": "d9d5e5dea46b0f969d55b4c5a337da35c1f66c93",
+      "destination_blob_sha": "d9d5e5dea46b0f969d55b4c5a337da35c1f66c93",
+      "size_bytes": 28792
+    },
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "source_blob_sha": "4cf1f22867bc67b6872a514c25e5660d6aa19301",
+      "destination_blob_sha": "4cf1f22867bc67b6872a514c25e5660d6aa19301",
+      "size_bytes": 40265
+    },
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
+      "source_blob_sha": "94671002e5050b1b94ac64c0eea911269b394098",
+      "destination_blob_sha": "94671002e5050b1b94ac64c0eea911269b394098",
+      "size_bytes": 28312
+    },
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
+      "source_blob_sha": "baff9a44d30ce41490175672b61f69c9d4b2343f",
+      "destination_blob_sha": "baff9a44d30ce41490175672b61f69c9d4b2343f",
+      "size_bytes": 45793
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
