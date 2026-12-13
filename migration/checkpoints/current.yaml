@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-003
+run_id: phdnews-migration-20261213-004
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -35,6 +35,7 @@ completed:
   - all_14_ad_component_files_semantically_classified_at_static_source_level
   - direct_ad_component_call_sites_mapped_across_templates_and_nested_components
   - top_navigation_active_menu_items_and_inactive_candidates_identified
+  - top_navigation_twitter_share_and_copy_link_actions_inventoried
   - footer_active_content_groups_and_interaction_controls_inventoried
   - direct_ad_call_sites_and_parent_conditions_documented
 progress:
