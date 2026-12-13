@@ -50,7 +50,8 @@ completed:
   - representative_page_data_nested_field_paths_inspected_from_pinned_gitlab_build
   - sample_article_status_and_topics_relationship_evidence_documented
   - all_13_template_graphql_operations_retrieved_from_pinned_legacy_commit
-  - four_named_fragment_definitions_registered_with_type_conditions_source_paths_and_blob_shas
+  - four_named_fragment_names_registered_across_six_definition_sites
+  - duplicate_termSeoFields_and_postSeoFields_declaration_sites_flagged_for_compiler_validation
   - post_summary_and_comment_fragment_nested_selections_inventoried_with_aliases
   - graphql_template_selection_inventory_report_added_in_pr_10
 progress:
@@ -65,6 +66,8 @@ progress:
   page_data_sample_documents_inspected: 4
   graphql_template_operations_inventoried: 13
   graphql_fragment_definitions_registered: 4
+  graphql_fragment_definition_sites: 6
+  duplicate_fragment_definition_names: 2
   graphql_query_literal_characters_inspected: 20351
   graphql_parser_generated_ir_completed: false
   page_data_full_payload_extraction_completed: false
