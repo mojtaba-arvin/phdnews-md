@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 154,
+  "to_copy": 146,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -1829,7 +1829,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json\",\"gatsby-site/public/page-data/shared/647f/page-data.json\",\"gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].vs.s1\",\"result.data.pq.posts[0].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/500x889/امتیازات-دکتری-بدون-آزمون.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%D8%A7%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86.jpg",
@@ -1845,7 +1845,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json\",\"gatsby-site/public/page-data/shared/647f/page-data.json\",\"gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].hs.s0\",\"result.data.pq.posts[0].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%D8%A7%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86.webp",
@@ -1861,7 +1861,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json\",\"gatsby-site/public/page-data/shared/647f/page-data.json\",\"gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].hs.s1\",\"result.data.pq.posts[0].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%D8%A7%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86.jpg",
@@ -1877,7 +1877,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json\",\"gatsby-site/public/page-data/shared/647f/page-data.json\",\"gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s0\",\"result.data.pq.posts[0].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%D8%A7%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86.webp",
@@ -1893,7 +1893,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json\",\"gatsby-site/public/page-data/shared/647f/page-data.json\",\"gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s1\",\"result.data.pq.posts[0].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
@@ -1909,7 +1909,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_رتبه_برتر_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s2\",\"result.data.pq.posts[0].ss.s2\",\"result.data.post.ss.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
@@ -1925,7 +1925,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_رتبه_برتر_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s3\",\"result.data.pq.posts[0].ss.s3\",\"result.data.post.ss.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
@@ -1941,7 +1941,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_رتبه_برتر_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/page-data.json\",\"gatsby-site/public/page-data/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].hs.s2\",\"result.data.pq.posts[0].hs.s2\",\"result.data.post.hs.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 112,
-  "remaining_to_copy": 154
+  "copied": 120,
+  "remaining_to_copy": 146
 }
