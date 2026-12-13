@@ -51,8 +51,8 @@ class PageDataExtractorTests(unittest.TestCase):
             (source / "shared" / "valid.json").write_bytes(raw)
             manifest = root / "manifest.yaml"
             manifest.write_text(
-                '  - path: "gatsby-site/public/page-data/shared/valid.json"\\n'
-                f'    git_blob_sha: "{extractor.git_blob_sha(raw)}"\\n',
+                '  - path: "gatsby-site/public/page-data/shared/valid.json"\n'
+                f'    git_blob_sha: "{extractor.git_blob_sha(raw)}"\n',
                 encoding="utf-8",
             )
             argv = [
@@ -93,8 +93,8 @@ class PageDataExtractorTests(unittest.TestCase):
             (source / "app-data.json").write_text("{}", encoding="utf-8")
             manifest = root / "manifest.yaml"
             manifest.write_text(
-                '  - path: "gatsby-site/public/page-data/app-data.json"\\n'
-                f'    git_blob_sha: "{"0" * 40}"\\n',
+                '  - path: "gatsby-site/public/page-data/app-data.json"\n'
+                f'    git_blob_sha: "{"0" * 40}"\n',
                 encoding="utf-8",
             )
             argv = [
