@@ -92,3 +92,16 @@ There are 9,703 explicit null values across the 421 payloads. Frequent null path
 - The 432-file JSON inventory also includes one app-data file and ten static-query payloads; the ten static-query payloads were exhaustively reconciled separately.
 - The database snapshot/schema and live GraphQL schema remain unavailable. Database identity constraints, FK integrity, defaults and record counts cannot be asserted.
 - Runtime behavior, complete asset usage, final field dispositions, canonical IR generation, relationship ledger, Markdown generation and reverse validation remain incomplete.
+
+## Exact batch coverage validation
+
+The 25 batch reports were reconciled against the pinned route-path manifest:
+- Expected manifest paths: 421.
+- Processed path entries across batches: 421.
+- Unique processed paths: 421.
+- Duplicate paths: 0.
+- Missing manifest paths: 0.
+- Unexpected paths: 0.
+- Exact path-set match: true.
+
+Machine-readable evidence: `migration/reports/page-data-batches/coverage-validation.json`.
