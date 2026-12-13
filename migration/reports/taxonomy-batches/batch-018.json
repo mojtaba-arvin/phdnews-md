@@ -1,0 +1,1294 @@
+{
+  "batch": 18,
+  "start": 289,
+  "end": 298,
+  "files": 9,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "sl": "%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+        "des": null,
+        "tn": "کسب امتیاز از مصاحبه دکتری",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کسب امتیاز از مصاحبه دکتری - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کسب امتیاز از مصاحبه دکتری",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\",\"name\":\"\\u06a9\\u0633\\u0628 \\u0627\\u0645\\u062a\\u06cc\\u0627\\u0632 \\u0627\\u0632 \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0633\\u0628 \\u0627\\u0645\\u062a\\u06cc\\u0627\\u0632 \\u0627\\u0632 \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کسب امتیاز از مصاحبه دکتری",
+              "url": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "cc3795",
+          "content": "<p>داشتن سابقه تدریس برای مصاحبه دکتری مهم است؟ امتیاز تدریس چقدر است؟</p>\n",
+          "dt": "2022-03-MoT15:48:41+00:00",
+          "hm": "15:48",
+          "jd": "1 فروردین 1401",
+          "prk": null,
+          "hasParent": false,
+          "rc": 1,
+          "cc": 2,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "امتیاز تدریس مصاحبه دکتری",
+                "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کسب امتیاز از مصاحبه دکتری",
+                "uri": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "نحوه امتیاز دهی در مصاحبه دکتری",
+                "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%af%d9%87%db%8c_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "تاثیر سابقه تدریس در آزمون دکتری",
+                "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b3%d8%a7%d8%a8%d9%82%d9%87_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلاس_آنلاین_استعداد_تحصیلی/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "sl": "%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c",
+        "des": null,
+        "tn": "کلاس آنلاین استعداد تحصیلی",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلاس آنلاین استعداد تحصیلی - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلاس آنلاین استعداد تحصیلی",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\",\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0622\\u0646\\u0644\\u0627\\u06cc\\u0646 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0622\\u0646\\u0644\\u0627\\u06cc\\u0646 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلاس آنلاین استعداد تحصیلی",
+              "url": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "ae4527",
+          "content": "<p>کلاس آنلاین استعداد تحصیلی که جمعه ها برگزار بشه</p>\n",
+          "dt": "2022-01-FrT17:31:51+00:00",
+          "hm": "17:31",
+          "jd": "17 دی 1400",
+          "prk": null,
+          "hasParent": false,
+          "rc": 1,
+          "cc": 1,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "کلاس آنلاین استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس مجازی استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی جمعه ها",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی دکتری",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+        "sl": "%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7",
+        "des": null,
+        "tn": "کلاس استعداد تحصیلی جمعه ها",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلاس استعداد تحصیلی جمعه ها - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلاس استعداد تحصیلی جمعه ها",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/\",\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc \\u062c\\u0645\\u0639\\u0647 \\u0647\\u0627 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc \\u062c\\u0645\\u0639\\u0647 \\u0647\\u0627\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلاس استعداد تحصیلی جمعه ها",
+              "url": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "ae4527",
+          "content": "<p>کلاس آنلاین استعداد تحصیلی که جمعه ها برگزار بشه</p>\n",
+          "dt": "2022-01-FrT17:31:51+00:00",
+          "hm": "17:31",
+          "jd": "17 دی 1400",
+          "prk": null,
+          "hasParent": false,
+          "rc": 1,
+          "cc": 1,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "کلاس آنلاین استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس مجازی استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی جمعه ها",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی دکتری",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_دکتری/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "sl": "%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+        "des": null,
+        "tn": "کلاس استعداد تحصیلی دکتری",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلاس استعداد تحصیلی دکتری - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلاس استعداد تحصیلی دکتری",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\",\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلاس استعداد تحصیلی دکتری",
+              "url": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "ae4527",
+          "content": "<p>کلاس آنلاین استعداد تحصیلی که جمعه ها برگزار بشه</p>\n",
+          "dt": "2022-01-FrT17:31:51+00:00",
+          "hm": "17:31",
+          "jd": "17 دی 1400",
+          "prk": null,
+          "hasParent": false,
+          "rc": 1,
+          "cc": 1,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "کلاس آنلاین استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس مجازی استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی جمعه ها",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی دکتری",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "sl": "%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c",
+        "des": null,
+        "tn": "کلاس ضبط شده استعداد تحصیلی",
+        "pc": null,
+        "tc": 0,
+        "rc": 1,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلاس ضبط شده استعداد تحصیلی - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلاس ضبط شده استعداد تحصیلی",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\",\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0636\\u0628\\u0637 \\u0634\\u062f\\u0647 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0636\\u0628\\u0637 \\u0634\\u062f\\u0647 \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلاس ضبط شده استعداد تحصیلی",
+              "url": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [],
+      "replies": [
+        {
+          "pk": "e9832a",
+          "content": "<p>تجربه من از کلاس آنلاین استعداد تحصیلی اینه که همیشه مجبور بودم کلاس ضبط شده را دوباره گوش بدم چون یا برق می رفت یا اینترنت قطع و وصل می شد.<br />\nشما که دنبال کلاس آنلاین برای جمعه ها هستید، پیشنهادم اینه که به جاش ویدیوهای آموزشی تهیه کنید. اینجوری هر وقت که خودتون راحت هستید کلاس ها رو گوش می دید.<br />\nدر کلاس مجازی، سوال پرسیدن خیلی سخته مخصوصا اگر از میکروفون استفاده نکنید. چون مجبور هستید سوال را تایپ کنید و اگر استاد اون لحظه سوال رو نخونه، بعدا به سختی متوجه میشه که منظورتون چی بوده.</p>\n",
+          "dt": "2022-01-FrT18:54:58+00:00",
+          "hm": "18:54",
+          "jd": "24 دی 1400",
+          "prk": "ae4527",
+          "hasParent": true,
+          "rc": 0,
+          "cc": null,
+          "ct": "comment",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "کلاس ضبط شده استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%b6%d8%a8%d8%b7_%d8%b4%d8%af%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "دوره آفلاین استعداد تحصیلی",
+                "uri": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%81%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "تهیه ویدیوهای استعداد تحصیلی",
+                "uri": "/hashtags/%d8%aa%d9%87%db%8c%d9%87_%d9%88%db%8c%d8%af%db%8c%d9%88%d9%87%d8%a7%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "پیشنهاد کلاس استعداد تحصیلی دکتری",
+                "uri": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "seo": {
+                "title": "تبادل نظر دکتری ۱۴۰۱ و بحث جدید دکتری ۱۴۰۲ - پی اچ دی نیوز",
+                "rt": 2
+              },
+              "cc": 45,
+              "uri": "/shared/964e/topics/",
+              "sl": "topics",
+              "pk": "964e",
+              "dt": "2021-11-ThT13:30:24+00:00",
+              "ud": "2021-11-18",
+              "hm": "13:30",
+              "jd": "27 آبان 1400",
+              "title": "بحث و تبادل نظر دکتری ۱۴۰۱ – ۱۴۰۲",
+              "qt": {
+                "text": null
+              },
+              "it": {
+                "alt": null,
+                "fc": null,
+                "bc": null
+              },
+              "vs": {
+                "s0": null,
+                "s1": null
+              },
+              "hs": {
+                "s0": null,
+                "s1": null,
+                "s2": null,
+                "s3": null
+              },
+              "ss": {
+                "s0": null,
+                "s1": null,
+                "s2": null,
+                "s3": null
+              },
+              "tags": {
+                "nodes": []
+              },
+              "usr": {
+                "node": {
+                  "fn": "مجتبی",
+                  "pf": {
+                    "pn": "مجتبی",
+                    "hl": "پی اچ دی نیوز",
+                    "ic": null,
+                    "ac": "u-moj",
+                    "ir": null,
+                    "sj": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
+                    "sw": "https://phdnews.github.io/m/u/48-mojtaba.webp",
+                    "sj1": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
+                    "sw1": "https://phdnews.github.io/m/u/320-mojtaba.webp",
+                    "tw": "mojtaba_arvin",
+                    "in": "mojtabaarvin"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلاس_مجازی_استعداد_تحصیلی/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "sl": "%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c",
+        "des": null,
+        "tn": "کلاس مجازی استعداد تحصیلی",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلاس مجازی استعداد تحصیلی - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلاس مجازی استعداد تحصیلی",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\",\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0645\\u062c\\u0627\\u0632\\u06cc \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u0627\\u0633 \\u0645\\u062c\\u0627\\u0632\\u06cc \\u0627\\u0633\\u062a\\u0639\\u062f\\u0627\\u062f \\u062a\\u062d\\u0635\\u06cc\\u0644\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلاس مجازی استعداد تحصیلی",
+              "url": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "ae4527",
+          "content": "<p>کلاس آنلاین استعداد تحصیلی که جمعه ها برگزار بشه</p>\n",
+          "dt": "2022-01-FrT17:31:51+00:00",
+          "hm": "17:31",
+          "jd": "17 دی 1400",
+          "prk": null,
+          "hasParent": false,
+          "rc": 1,
+          "cc": 1,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "کلاس آنلاین استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس مجازی استعداد تحصیلی",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی جمعه ها",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+                "tu": 1
+              },
+              {
+                "tn": "کلاس استعداد تحصیلی دکتری",
+                "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+        "des": null,
+        "tn": "کلید اولیه سوالات آزمون دکتری",
+        "pc": 1,
+        "tc": 0,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلید اولیه سوالات آزمون دکتری - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلید اولیه سوالات آزمون دکتری",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\",\"name\":\"\\u06a9\\u0644\\u06cc\\u062f \\u0627\\u0648\\u0644\\u06cc\\u0647 \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u06cc\\u062f \\u0627\\u0648\\u0644\\u06cc\\u0647 \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلید اولیه سوالات آزمون دکتری",
+              "url": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "41a0",
+          "sl": "%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/41a0/%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "کلید استعداد تحصیلی دکتری  1401 منتشر شد.",
+          "dt": "2022-02-SuT16:02:17+00:00",
+          "jd": "8 اسفند 1400",
+          "tag_refs": [
+            {
+              "tn": "اعتراض به کلید سوالات دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "انتشار پاسخنامه سوالات دکتری",
+              "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "جواب سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کلید اولیه سوالات آزمون دکتری",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "کلید سوالات دکتری 1401",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            }
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/کلید_سوالات_دکتری_1401/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+        "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401",
+        "des": null,
+        "tn": "کلید سوالات دکتری 1401",
+        "pc": 2,
+        "tc": 0,
+        "rc": 0,
+        "tu": 2,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "کلید سوالات دکتری 1401 - پی اچ دی نیوز",
+          "md": "",
+          "ot": "کلید سوالات دکتری 1401",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/کلید_سوالات_دکتری_1401/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/\",\"name\":\"\\u06a9\\u0644\\u06cc\\u062f \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401 - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06a9\\u0644\\u06cc\\u062f \\u0633\\u0648\\u0627\\u0644\\u0627\\u062a \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "کلید سوالات دکتری 1401",
+              "url": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [
+        {
+          "pk": "56a4",
+          "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744",
+          "uri": "/shared/56a4/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744/",
+          "title": "نتایج دکتری 1401 چه زمانی اعلام می شود؟",
+          "dt": "2022-03-SuT14:32:41+00:00",
+          "jd": "15 اسفند 1400",
+          "tag_refs": [
+            {
+              "tn": "اعلام نتایج آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "اعلام نتایج دکتری سنجش",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4"
+            },
+            {
+              "tn": "زمان اعلام نتایج دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کلید سوالات دکتری 1401",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 2,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            }
+          ]
+        },
+        {
+          "pk": "41a0",
+          "sl": "%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/41a0/%da%a9%d9%84%db%8c%d8%af-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "کلید استعداد تحصیلی دکتری  1401 منتشر شد.",
+          "dt": "2022-02-SuT16:02:17+00:00",
+          "jd": "8 اسفند 1400",
+          "tag_refs": [
+            {
+              "tn": "اعتراض به کلید سوالات دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d8%b9%d8%aa%d8%b1%d8%a7%d8%b6_%d8%a8%d9%87_%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "انتشار پاسخنامه سوالات دکتری",
+              "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d9%86%d8%aa%d8%b4%d8%a7%d8%b1_%d9%be%d8%a7%d8%b3%d8%ae%d9%86%d8%a7%d9%85%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "جواب سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%ac%d9%88%d8%a7%d8%a8_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کلید اولیه سوالات آزمون دکتری",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "کلید سوالات دکتری 1401",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            }
+          ]
+        }
+      ],
+      "topics": [],
+      "replies": []
+    },
+    {
+      "path": "gatsby-site/public/page-data/hashtags/گرفتن_ویزای_دکتری_امارات/page-data.json",
+      "route_family": "hashtag_index",
+      "term_type": "hashtag",
+      "term_raw": {
+        "uri": "/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+        "sl": "%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa",
+        "des": null,
+        "tn": "گرفتن ویزای دکتری امارات",
+        "pc": null,
+        "tc": 1,
+        "rc": 0,
+        "tu": 1,
+        "sb": {
+          "st": null
+        },
+        "ps": {
+          "sTitle": null
+        },
+        "fb": {
+          "fg": null
+        },
+        "seo": {
+          "title": "گرفتن ویزای دکتری امارات - پی اچ دی نیوز",
+          "md": "",
+          "ot": "گرفتن ویزای دکتری امارات",
+          "od": "",
+          "oi": null,
+          "tt": "",
+          "td": "",
+          "ti": null,
+          "ca": "https://phdnews.ir/hashtags/گرفتن_ویزای_دکتری_امارات/",
+          "sc": {
+            "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://phdnews.ir/#website\",\"url\":\"https://phdnews.ir/\",\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"description\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632 (\\u0631\\u0633\\u0627\\u0646\\u0647 \\u062a\\u062e\\u0635\\u0635\\u06cc \\u0622\\u0645\\u0648\\u0632\\u0634 \\u0639\\u0627\\u0644\\u06cc) : \\u062a\\u063a\\u06cc\\u06cc\\u0631\\u0627\\u062a \\u0645\\u0635\\u0627\\u062d\\u0628\\u0647 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1402\\u200c\\u060c \\u0646\\u062a\\u0627\\u06cc\\u062c \\u0622\\u0632\\u0645\\u0648\\u0646 \\u062f\\u06a9\\u062a\\u0631\\u06cc 1401\",\"potentialAction\":[],\"inLanguage\":\"fa-IR\"},{\"@type\":\"CollectionPage\",\"@id\":\"https://phdnews.ir/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/#webpage\",\"url\":\"https://phdnews.ir/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/\",\"name\":\"\\u06af\\u0631\\u0641\\u062a\\u0646 \\u0648\\u06cc\\u0632\\u0627\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0627\\u0645\\u0627\\u0631\\u0627\\u062a - \\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"isPartOf\":{\"@id\":\"https://phdnews.ir/#website\"},\"breadcrumb\":{\"@id\":\"https://phdnews.ir/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/#breadcrumb\"},\"inLanguage\":\"fa-IR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://phdnews.ir/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://phdnews.ir/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"\\u067e\\u06cc \\u0627\\u0686 \\u062f\\u06cc \\u0646\\u06cc\\u0648\\u0632\",\"item\":\"https://phdnews.ir/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"\\u06af\\u0631\\u0641\\u062a\\u0646 \\u0648\\u06cc\\u0632\\u0627\\u06cc \\u062f\\u06a9\\u062a\\u0631\\u06cc \\u0627\\u0645\\u0627\\u0631\\u0627\\u062a\"}],\"name\":\"\\u0645\\u0633\\u06cc\\u0631 \\u0631\\u0627\\u0647\\u0646\\u0645\\u0627\"}]}"
+          },
+          "bc": [
+            {
+              "text": "پی اچ دی نیوز",
+              "url": "/"
+            },
+            {
+              "text": "گرفتن ویزای دکتری امارات",
+              "url": "/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/"
+            }
+          ]
+        }
+      },
+      "term_keys": [
+        "uri",
+        "sl",
+        "des",
+        "tn",
+        "pc",
+        "tc",
+        "rc",
+        "tu",
+        "sb",
+        "ps",
+        "fb",
+        "seo"
+      ],
+      "page_context": {
+        "uri": "/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+        "offset": 0,
+        "pageNumber": 1,
+        "postsPerPage": 3,
+        "topicsPerPage": 4,
+        "repliesPerPage": 4
+      },
+      "posts": [],
+      "topics": [
+        {
+          "pk": "23275d",
+          "content": "<p>کسی درباره دکتری بدون آزمون پیام نور امارات اطلاعات داره؟ گرفتن ویزای دکتری امارات سخته؟</p>\n",
+          "dt": "2022-01-SuT11:15:05+00:00",
+          "hm": "11:15",
+          "jd": "19 دی 1400",
+          "prk": null,
+          "hasParent": false,
+          "rc": 0,
+          "cc": 0,
+          "ct": "topic",
+          "usr": {
+            "node": {
+              "fn": null
+            }
+          },
+          "tags": {
+            "nodes": [
+              {
+                "tn": "تحصیل دکتری پیام نور امارات",
+                "uri": "/hashtags/%d8%aa%d8%ad%d8%b5%db%8c%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+                "tu": 1
+              },
+              {
+                "tn": "دکتری بدون آزمون پیام نور",
+                "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+                "tu": 1
+              },
+              {
+                "tn": "شرایط دکتری بدون آزمون پیام نور",
+                "uri": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+                "tu": 1
+              },
+              {
+                "tn": "ثبت نام دکتری بدون آزمون پیام نور",
+                "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+                "tu": 2
+              },
+              {
+                "tn": "گرفتن ویزای دکتری امارات",
+                "uri": "/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+                "tu": 1
+              }
+            ]
+          },
+          "pf": {
+            "pn": null,
+            "hl": null,
+            "ic": null,
+            "ac": null,
+            "ir": null,
+            "sj": null,
+            "sw": null,
+            "sj1": null,
+            "sw1": null,
+            "tw": null,
+            "in": null
+          },
+          "co": {
+            "node": {
+              "pk": "964e",
+              "sl": "topics"
+            }
+          }
+        }
+      ],
+      "replies": []
+    }
+  ],
+  "errors": []
+}
