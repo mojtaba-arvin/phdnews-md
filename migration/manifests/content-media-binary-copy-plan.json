@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 10,
+  "to_copy": 2,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -4229,7 +4229,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/6af2/page-data.json\",\"gatsby-site/public/page-data/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s0\",\"result.data.pq.posts[2].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
@@ -4245,7 +4245,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/6af2/page-data.json\",\"gatsby-site/public/page-data/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].ss.s1\",\"result.data.pq.posts[2].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/320-afshar.jpg",
@@ -4261,7 +4261,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ارزش_ترجمه_کتاب_برای_رزومه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_مقاله/page-data.json\",\"gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].usr.node.pf.sj1\",\"result.data.pq.posts[1].usr.node.pf.sj1\",\"result.data.pq.posts[2].usr.node.pf.sj1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/320-afshar.webp",
@@ -4277,7 +4277,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ارزش_ترجمه_کتاب_برای_رزومه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_مقاله/page-data.json\",\"gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].usr.node.pf.sw1\",\"result.data.pq.posts[1].usr.node.pf.sw1\",\"result.data.pq.posts[2].usr.node.pf.sw1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
@@ -4293,7 +4293,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json\",\"gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/azad-university-phdtest/page/3/page-data.json\",\"gatsby-site/public/page-data/channels/english-language-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-study-abroad/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/channels/phd-tuition/page-data.json\",\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/استعداد_تحصیلی_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعتراض_به_کلید_سوالات_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتشار_پاسخنامه_سوالات_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_برگزاری_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].usr.node.pf.sj1\",\"result.data.pq.posts[1].usr.node.pf.sj1\",\"result.data.pq.posts[2].usr.node.pf.sj1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/320-mojtaba.webp",
@@ -4309,7 +4309,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json\",\"gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/azad-university-phdtest/page/3/page-data.json\",\"gatsby-site/public/page-data/channels/english-language-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-study-abroad/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/channels/phd-tuition/page-data.json\",\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json\",\"gatsby-site/public/page-data/hashtags/استعداد_تحصیلی_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعتراض_به_کلید_سوالات_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/page-data.json\",\"gatsby-site/public/page-data/hashtags/انتشار_پاسخنامه_سوالات_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_برگزاری_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].usr.node.pf.sw1\",\"result.data.pq.posts[1].usr.node.pf.sw1\",\"result.data.pq.posts[2].usr.node.pf.sw1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/48-afshar.jpg",
@@ -4357,7 +4357,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/english-language-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].usr.node.pf.sj\",\"result.data.pq.posts[2].usr.node.pf.sj\",\"result.data.pq.posts[0].usr.node.pf.sj\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/48-meysam.webp",
@@ -4373,7 +4373,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/english-language-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[1].usr.node.pf.sw\",\"result.data.pq.posts[2].usr.node.pf.sw\",\"result.data.pq.posts[0].usr.node.pf.sw\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 256,
-  "remaining_to_copy": 10
+  "copied": 264,
+  "remaining_to_copy": 2
 }
