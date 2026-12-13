@@ -1,0 +1,902 @@
+{
+  "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "files": 306,
+  "parse_errors": [],
+  "total_chars": 3743530,
+  "root_keys": {
+    "componentChunkName": 306,
+    "path": 306,
+    "result": 306,
+    "staticQueryHashes": 306
+  },
+  "data_root_keys": {},
+  "page_context_keys": {},
+  "array_shapes": {
+    "$.staticQueryHashes": {
+      "instances": 306,
+      "total_items": 615,
+      "empty": 1,
+      "lengths": {
+        "0": 1,
+        "1": 2,
+        "2": 300,
+        "3": 2,
+        "7": 1
+      },
+      "item_types": {
+        "string": 615
+      },
+      "key_sets": {}
+    },
+    "$.result.data.cat.fb.fg": {
+      "instances": 9,
+      "total_items": 18,
+      "empty": 0,
+      "lengths": {
+        "1": 2,
+        "2": 5,
+        "3": 2
+      },
+      "item_types": {
+        "object": 18
+      },
+      "key_sets": {
+        "ah|atb|qt": 18
+      }
+    },
+    "$.result.data.cat.seo.bc": {
+      "instances": 30,
+      "total_items": 60,
+      "empty": 0,
+      "lengths": {
+        "2": 30
+      },
+      "item_types": {
+        "object": 60
+      },
+      "key_sets": {
+        "text|url": 60
+      }
+    },
+    "$.result.data.tp.topics": {
+      "instances": 272,
+      "total_items": 151,
+      "empty": 150,
+      "lengths": {
+        "0": 150,
+        "1": 106,
+        "2": 8,
+        "3": 3,
+        "4": 5
+      },
+      "item_types": {
+        "object": 151
+      },
+      "key_sets": {
+        "cc|co|content|ct|dt|hasParent|hm|jd|pf|pk|prk|rc|tags|usr": 151
+      }
+    },
+    "$.result.data.rp.replies": {
+      "instances": 268,
+      "total_items": 9,
+      "empty": 259,
+      "lengths": {
+        "0": 259,
+        "1": 9
+      },
+      "item_types": {
+        "object": 9
+      },
+      "key_sets": {
+        "cc|co|content|ct|dt|hasParent|hm|jd|pf|pk|prk|rc|tags|usr": 9
+      }
+    },
+    "$.result.data.pq.posts": {
+      "instances": 296,
+      "total_items": 301,
+      "empty": 109,
+      "lengths": {
+        "0": 109,
+        "1": 117,
+        "2": 26,
+        "3": 44
+      },
+      "item_types": {
+        "object": 301
+      },
+      "key_sets": {
+        "cc|dt|hm|hs|it|jd|pk|qt|seo|sl|ss|tags|title|ud|uri|usr|vs": 301
+      }
+    },
+    "$.result.data.pq.posts[].tags.nodes": {
+      "instances": 301,
+      "total_items": 2596,
+      "empty": 0,
+      "lengths": {
+        "1": 7,
+        "2": 9,
+        "3": 8,
+        "4": 14,
+        "5": 14,
+        "6": 30,
+        "7": 42,
+        "8": 21,
+        "9": 63,
+        "10": 23,
+        "13": 34,
+        "15": 36
+      },
+      "item_types": {
+        "object": 2596
+      },
+      "key_sets": {
+        "sl|tn|tu|uri": 2596
+      }
+    },
+    "$.result.data.tp.topics[].tags.nodes": {
+      "instances": 151,
+      "total_items": 594,
+      "empty": 0,
+      "lengths": {
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 136,
+        "5": 6
+      },
+      "item_types": {
+        "object": 594
+      },
+      "key_sets": {
+        "tn|tu|uri": 594
+      }
+    },
+    "$.result.data.tag.seo.bc": {
+      "instances": 268,
+      "total_items": 536,
+      "empty": 0,
+      "lengths": {
+        "2": 268
+      },
+      "item_types": {
+        "object": 536
+      },
+      "key_sets": {
+        "text|url": 536
+      }
+    },
+    "$.result.data.tag.fb.fg": {
+      "instances": 37,
+      "total_items": 74,
+      "empty": 0,
+      "lengths": {
+        "2": 37
+      },
+      "item_types": {
+        "object": 74
+      },
+      "key_sets": {
+        "ah|atb|qt": 74
+      }
+    },
+    "$.result.data.rp.replies[].tags.nodes": {
+      "instances": 9,
+      "total_items": 29,
+      "empty": 0,
+      "lengths": {
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "item_types": {
+        "object": 29
+      },
+      "key_sets": {
+        "tn|tu|uri": 29
+      }
+    },
+    "$.result.data.rp.replies[].co.node.tags.nodes": {
+      "instances": 9,
+      "total_items": 0,
+      "empty": 9,
+      "lengths": {
+        "0": 9
+      },
+      "item_types": {},
+      "key_sets": {}
+    },
+    "$.result.data.post.seo.bc": {
+      "instances": 4,
+      "total_items": 12,
+      "empty": 0,
+      "lengths": {
+        "3": 4
+      },
+      "item_types": {
+        "object": 12
+      },
+      "key_sets": {
+        "text|url": 12
+      }
+    },
+    "$.result.data.post.tags.nodes": {
+      "instances": 4,
+      "total_items": 34,
+      "empty": 0,
+      "lengths": {
+        "8": 2,
+        "9": 2
+      },
+      "item_types": {
+        "object": 34
+      },
+      "key_sets": {
+        "sl|tn|tu|uri": 34
+      }
+    },
+    "$.result.data.allComments.comments": {
+      "instances": 4,
+      "total_items": 0,
+      "empty": 4,
+      "lengths": {
+        "0": 4
+      },
+      "item_types": {},
+      "key_sets": {}
+    },
+    "$.result.data.post.fb.fg": {
+      "instances": 2,
+      "total_items": 4,
+      "empty": 0,
+      "lengths": {
+        "2": 2
+      },
+      "item_types": {
+        "object": 4
+      },
+      "key_sets": {
+        "ah|atb|qt": 4
+      }
+    }
+  },
+  "object_shapes": {
+    "$": {
+      "instances": 306,
+      "key_sets": {
+        "componentChunkName|path|result|staticQueryHashes": 306
+      }
+    },
+    "$.result": {
+      "instances": 306,
+      "key_sets": {
+        "pageContext": 3,
+        "data|pageContext": 303
+      }
+    },
+    "$.result.pageContext": {
+      "instances": 306,
+      "key_sets": {
+        "": 3,
+        "offset|pageNumber|postsPerPage|repliesPerPage|topicsPerPage|uri": 268,
+        "nextPagePath|offset|pageNumber|postsPerPage|previousPagePath|totalPages|uri": 27,
+        "nextPagePath|offset|pageNumber|previousPagePath|topicsPerPage|totalPages|uri": 3,
+        "nextPagePath|offset|postsPerPage|previousPagePath|repliesPerPage|topicsPerPage": 1,
+        "id": 4
+      }
+    },
+    "$.result.data": {
+      "instances": 303,
+      "key_sets": {
+        "cat|pq|rp|tp": 13,
+        "cat|pq": 14,
+        "cat|tp": 3,
+        "pq|rp|tag|tp": 255,
+        "pq|tag": 13,
+        "pq|tp": 1,
+        "allComments|post": 4
+      }
+    },
+    "$.result.data.cat": {
+      "instances": 30,
+      "key_sets": {
+        "des|fb|pc|ps|rc|sb|seo|sl|tc|tn|tu|uri": 13,
+        "des|pc|rc|sb|seo|sl|tc|tn|tu|uri": 17
+      }
+    },
+    "$.result.data.cat.sb": {
+      "instances": 30,
+      "key_sets": {
+        "st": 30
+      }
+    },
+    "$.result.data.cat.ps": {
+      "instances": 13,
+      "key_sets": {
+        "sTitle": 13
+      }
+    },
+    "$.result.data.cat.fb": {
+      "instances": 13,
+      "key_sets": {
+        "fg": 13
+      }
+    },
+    "$.result.data.cat.fb.fg[]": {
+      "instances": 18,
+      "key_sets": {
+        "ah|atb|qt": 18
+      }
+    },
+    "$.result.data.cat.seo": {
+      "instances": 30,
+      "key_sets": {
+        "bc|ca|md|od|oi|ot|sc|td|ti|title|tt": 30
+      }
+    },
+    "$.result.data.cat.seo.sc": {
+      "instances": 30,
+      "key_sets": {
+        "raw": 30
+      }
+    },
+    "$.result.data.cat.seo.bc[]": {
+      "instances": 60,
+      "key_sets": {
+        "text|url": 60
+      }
+    },
+    "$.result.data.tp": {
+      "instances": 272,
+      "key_sets": {
+        "topics": 272
+      }
+    },
+    "$.result.data.rp": {
+      "instances": 268,
+      "key_sets": {
+        "replies": 268
+      }
+    },
+    "$.result.data.pq": {
+      "instances": 296,
+      "key_sets": {
+        "posts": 296
+      }
+    },
+    "$.result.data.pq.posts[]": {
+      "instances": 301,
+      "key_sets": {
+        "cc|dt|hm|hs|it|jd|pk|qt|seo|sl|ss|tags|title|ud|uri|usr|vs": 301
+      }
+    },
+    "$.result.data.pq.posts[].seo": {
+      "instances": 301,
+      "key_sets": {
+        "rt|title": 301
+      }
+    },
+    "$.result.data.pq.posts[].qt": {
+      "instances": 301,
+      "key_sets": {
+        "text": 301
+      }
+    },
+    "$.result.data.pq.posts[].it": {
+      "instances": 301,
+      "key_sets": {
+        "alt|bc|fc": 301
+      }
+    },
+    "$.result.data.pq.posts[].vs": {
+      "instances": 301,
+      "key_sets": {
+        "s0|s1": 301
+      }
+    },
+    "$.result.data.pq.posts[].hs": {
+      "instances": 301,
+      "key_sets": {
+        "s0|s1|s2|s3": 301
+      }
+    },
+    "$.result.data.pq.posts[].ss": {
+      "instances": 301,
+      "key_sets": {
+        "s0|s1|s2|s3": 301
+      }
+    },
+    "$.result.data.pq.posts[].tags": {
+      "instances": 301,
+      "key_sets": {
+        "nodes": 301
+      }
+    },
+    "$.result.data.pq.posts[].tags.nodes[]": {
+      "instances": 2596,
+      "key_sets": {
+        "sl|tn|tu|uri": 2596
+      }
+    },
+    "$.result.data.pq.posts[].usr": {
+      "instances": 301,
+      "key_sets": {
+        "node": 301
+      }
+    },
+    "$.result.data.pq.posts[].usr.node": {
+      "instances": 301,
+      "key_sets": {
+        "fn|pf": 301
+      }
+    },
+    "$.result.data.pq.posts[].usr.node.pf": {
+      "instances": 301,
+      "key_sets": {
+        "ac|hl|ic|in|ir|pn|sj|sj1|sw|sw1|tw": 301
+      }
+    },
+    "$.result.data.tp.topics[]": {
+      "instances": 151,
+      "key_sets": {
+        "cc|co|content|ct|dt|hasParent|hm|jd|pf|pk|prk|rc|tags|usr": 151
+      }
+    },
+    "$.result.data.tp.topics[].usr": {
+      "instances": 151,
+      "key_sets": {
+        "node": 151
+      }
+    },
+    "$.result.data.tp.topics[].usr.node": {
+      "instances": 151,
+      "key_sets": {
+        "fn": 151
+      }
+    },
+    "$.result.data.tp.topics[].tags": {
+      "instances": 151,
+      "key_sets": {
+        "nodes": 151
+      }
+    },
+    "$.result.data.tp.topics[].tags.nodes[]": {
+      "instances": 594,
+      "key_sets": {
+        "tn|tu|uri": 594
+      }
+    },
+    "$.result.data.tp.topics[].pf": {
+      "instances": 151,
+      "key_sets": {
+        "ac|hl|ic|in|ir|pn|sj|sj1|sw|sw1|tw": 151
+      }
+    },
+    "$.result.data.tp.topics[].co": {
+      "instances": 151,
+      "key_sets": {
+        "node": 151
+      }
+    },
+    "$.result.data.tp.topics[].co.node": {
+      "instances": 151,
+      "key_sets": {
+        "pk|sl": 151
+      }
+    },
+    "$.result.data.tag": {
+      "instances": 268,
+      "key_sets": {
+        "des|fb|pc|ps|rc|sb|seo|sl|tc|tn|tu|uri": 255,
+        "des|pc|rc|sb|seo|sl|tc|tn|tu|uri": 13
+      }
+    },
+    "$.result.data.tag.sb": {
+      "instances": 268,
+      "key_sets": {
+        "st": 268
+      }
+    },
+    "$.result.data.tag.ps": {
+      "instances": 255,
+      "key_sets": {
+        "sTitle": 255
+      }
+    },
+    "$.result.data.tag.fb": {
+      "instances": 255,
+      "key_sets": {
+        "fg": 255
+      }
+    },
+    "$.result.data.tag.seo": {
+      "instances": 268,
+      "key_sets": {
+        "bc|ca|md|od|oi|ot|sc|td|ti|title|tt": 268
+      }
+    },
+    "$.result.data.tag.seo.sc": {
+      "instances": 268,
+      "key_sets": {
+        "raw": 268
+      }
+    },
+    "$.result.data.tag.seo.bc[]": {
+      "instances": 536,
+      "key_sets": {
+        "text|url": 536
+      }
+    },
+    "$.result.data.tag.fb.fg[]": {
+      "instances": 74,
+      "key_sets": {
+        "ah|atb|qt": 74
+      }
+    },
+    "$.result.data.rp.replies[]": {
+      "instances": 9,
+      "key_sets": {
+        "cc|co|content|ct|dt|hasParent|hm|jd|pf|pk|prk|rc|tags|usr": 9
+      }
+    },
+    "$.result.data.rp.replies[].usr": {
+      "instances": 9,
+      "key_sets": {
+        "node": 9
+      }
+    },
+    "$.result.data.rp.replies[].usr.node": {
+      "instances": 9,
+      "key_sets": {
+        "fn": 9
+      }
+    },
+    "$.result.data.rp.replies[].tags": {
+      "instances": 9,
+      "key_sets": {
+        "nodes": 9
+      }
+    },
+    "$.result.data.rp.replies[].tags.nodes[]": {
+      "instances": 29,
+      "key_sets": {
+        "tn|tu|uri": 29
+      }
+    },
+    "$.result.data.rp.replies[].pf": {
+      "instances": 9,
+      "key_sets": {
+        "ac|hl|ic|in|ir|pn|sj|sj1|sw|sw1|tw": 9
+      }
+    },
+    "$.result.data.rp.replies[].co": {
+      "instances": 9,
+      "key_sets": {
+        "node": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node": {
+      "instances": 9,
+      "key_sets": {
+        "cc|dt|hm|hs|it|jd|pk|qt|seo|sl|ss|tags|title|ud|uri|usr|vs": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.seo": {
+      "instances": 9,
+      "key_sets": {
+        "rt|title": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.qt": {
+      "instances": 9,
+      "key_sets": {
+        "text": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.it": {
+      "instances": 9,
+      "key_sets": {
+        "alt|bc|fc": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.vs": {
+      "instances": 9,
+      "key_sets": {
+        "s0|s1": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.hs": {
+      "instances": 9,
+      "key_sets": {
+        "s0|s1|s2|s3": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.ss": {
+      "instances": 9,
+      "key_sets": {
+        "s0|s1|s2|s3": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.tags": {
+      "instances": 9,
+      "key_sets": {
+        "nodes": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.usr": {
+      "instances": 9,
+      "key_sets": {
+        "node": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.usr.node": {
+      "instances": 9,
+      "key_sets": {
+        "fn|pf": 9
+      }
+    },
+    "$.result.data.rp.replies[].co.node.usr.node.pf": {
+      "instances": 9,
+      "key_sets": {
+        "ac|hl|ic|in|ir|pn|sj|sj1|sw|sw1|tw": 9
+      }
+    },
+    "$.result.data.post": {
+      "instances": 4,
+      "key_sets": {
+        "cc|dt|hm|hs|it|jd|pk|qt|sb|seo|sl|ss|tags|title|ud|uri|usr|vs": 2,
+        "cc|content|dt|fb|gn|hm|hs|it|jd|pk|qt|sb|seo|sl|ss|tags|title|toc|ud|uri|usr|vo|vs": 2
+      }
+    },
+    "$.result.data.post.sb": {
+      "instances": 4,
+      "key_sets": {
+        "st": 4
+      }
+    },
+    "$.result.data.post.seo": {
+      "instances": 4,
+      "key_sets": {
+        "bc|ca|md|od|oi|ot|rt|sc|td|ti|title|tt": 4
+      }
+    },
+    "$.result.data.post.seo.sc": {
+      "instances": 4,
+      "key_sets": {
+        "raw": 4
+      }
+    },
+    "$.result.data.post.seo.bc[]": {
+      "instances": 12,
+      "key_sets": {
+        "text|url": 12
+      }
+    },
+    "$.result.data.post.qt": {
+      "instances": 4,
+      "key_sets": {
+        "text": 4
+      }
+    },
+    "$.result.data.post.it": {
+      "instances": 4,
+      "key_sets": {
+        "alt|bc|fc": 4
+      }
+    },
+    "$.result.data.post.vs": {
+      "instances": 4,
+      "key_sets": {
+        "s0|s1": 4
+      }
+    },
+    "$.result.data.post.hs": {
+      "instances": 4,
+      "key_sets": {
+        "s0|s1|s2|s3": 4
+      }
+    },
+    "$.result.data.post.ss": {
+      "instances": 4,
+      "key_sets": {
+        "s0|s1|s2|s3": 4
+      }
+    },
+    "$.result.data.post.tags": {
+      "instances": 4,
+      "key_sets": {
+        "nodes": 4
+      }
+    },
+    "$.result.data.post.tags.nodes[]": {
+      "instances": 34,
+      "key_sets": {
+        "sl|tn|tu|uri": 34
+      }
+    },
+    "$.result.data.post.usr": {
+      "instances": 4,
+      "key_sets": {
+        "node": 4
+      }
+    },
+    "$.result.data.post.usr.node": {
+      "instances": 4,
+      "key_sets": {
+        "fn|pf": 4
+      }
+    },
+    "$.result.data.post.usr.node.pf": {
+      "instances": 4,
+      "key_sets": {
+        "ac|hl|ic|in|ir|pn|sj|sj1|sw|sw1|tw": 4
+      }
+    },
+    "$.result.data.allComments": {
+      "instances": 4,
+      "key_sets": {
+        "comments": 4
+      }
+    },
+    "$.result.data.post.toc": {
+      "instances": 2,
+      "key_sets": {
+        "title": 2
+      }
+    },
+    "$.result.data.post.gn": {
+      "instances": 2,
+      "key_sets": {
+        "as": 2
+      }
+    },
+    "$.result.data.post.fb": {
+      "instances": 2,
+      "key_sets": {
+        "fg": 2
+      }
+    },
+    "$.result.data.post.fb.fg[]": {
+      "instances": 4,
+      "key_sets": {
+        "ah|atb|qt": 4
+      }
+    },
+    "$.result.data.post.vo": {
+      "instances": 2,
+      "key_sets": {
+        "vd|vu": 2
+      }
+    }
+  },
+  "null_paths": {
+    "$.result.data.cat.fb.fg[].atb": 18,
+    "$.result.data.cat.seo.oi": 30,
+    "$.result.data.cat.seo.ti": 30,
+    "$.result.data.pq.posts[].cc": 301,
+    "$.result.data.pq.posts[].qt.text": 261,
+    "$.result.data.pq.posts[].usr.node.pf.ic": 301,
+    "$.result.data.pq.posts[].usr.node.pf.ir": 280,
+    "$.result.data.pq.posts[].hs.s2": 123,
+    "$.result.data.pq.posts[].hs.s3": 123,
+    "$.result.data.pq.posts[].ss.s2": 158,
+    "$.result.data.pq.posts[].ss.s3": 158,
+    "$.result.pageContext.nextPagePath": 21,
+    "$.result.data.cat.ps.sTitle": 9,
+    "$.result.data.tp.topics[].prk": 151,
+    "$.result.data.tp.topics[].usr.node.fn": 151,
+    "$.result.data.tp.topics[].pf.pn": 151,
+    "$.result.data.tp.topics[].pf.hl": 151,
+    "$.result.data.tp.topics[].pf.ic": 151,
+    "$.result.data.tp.topics[].pf.ac": 151,
+    "$.result.data.tp.topics[].pf.ir": 151,
+    "$.result.data.tp.topics[].pf.sj": 151,
+    "$.result.data.tp.topics[].pf.sw": 151,
+    "$.result.data.tp.topics[].pf.sj1": 151,
+    "$.result.data.tp.topics[].pf.sw1": 151,
+    "$.result.data.tp.topics[].pf.tw": 151,
+    "$.result.data.tp.topics[].pf.in": 151,
+    "$.result.data.pq.posts[].usr.node.pf.ac": 60,
+    "$.result.data.pq.posts[].usr.node.pf.sj1": 39,
+    "$.result.data.pq.posts[].usr.node.pf.sw1": 39,
+    "$.result.data.pq.posts[].usr.node.pf.tw": 60,
+    "$.result.data.pq.posts[].usr.node.pf.in": 39,
+    "$.result.data.cat.sb.st": 14,
+    "$.result.data.pq.posts[].it.fc": 89,
+    "$.result.data.pq.posts[].it.bc": 33,
+    "$.result.data.pq.posts[].it.alt": 7,
+    "$.result.data.cat.des": 6,
+    "$.result.data.cat.fb.fg": 4,
+    "$.result.data.cat.pc": 1,
+    "$.result.data.tag.des": 218,
+    "$.result.data.tag.sb.st": 267,
+    "$.result.data.tag.ps.sTitle": 253,
+    "$.result.data.tag.fb.fg": 218,
+    "$.result.data.tag.seo.oi": 268,
+    "$.result.data.tag.seo.ti": 268,
+    "$.result.data.tag.pc": 108,
+    "$.result.data.tag.fb.fg[].atb": 74,
+    "$.result.data.rp.replies[].cc": 9,
+    "$.result.data.rp.replies[].usr.node.fn": 9,
+    "$.result.data.rp.replies[].pf.pn": 9,
+    "$.result.data.rp.replies[].pf.hl": 9,
+    "$.result.data.rp.replies[].pf.ic": 9,
+    "$.result.data.rp.replies[].pf.ac": 9,
+    "$.result.data.rp.replies[].pf.ir": 9,
+    "$.result.data.rp.replies[].pf.sj": 9,
+    "$.result.data.rp.replies[].pf.sw": 9,
+    "$.result.data.rp.replies[].pf.sj1": 9,
+    "$.result.data.rp.replies[].pf.sw1": 9,
+    "$.result.data.rp.replies[].pf.tw": 9,
+    "$.result.data.rp.replies[].pf.in": 9,
+    "$.result.data.rp.replies[].co.node.qt.text": 9,
+    "$.result.data.rp.replies[].co.node.it.alt": 9,
+    "$.result.data.rp.replies[].co.node.it.fc": 9,
+    "$.result.data.rp.replies[].co.node.it.bc": 9,
+    "$.result.data.rp.replies[].co.node.vs.s0": 9,
+    "$.result.data.rp.replies[].co.node.vs.s1": 9,
+    "$.result.data.rp.replies[].co.node.hs.s0": 9,
+    "$.result.data.rp.replies[].co.node.hs.s1": 9,
+    "$.result.data.rp.replies[].co.node.hs.s2": 9,
+    "$.result.data.rp.replies[].co.node.hs.s3": 9,
+    "$.result.data.rp.replies[].co.node.ss.s0": 9,
+    "$.result.data.rp.replies[].co.node.ss.s1": 9,
+    "$.result.data.rp.replies[].co.node.ss.s2": 9,
+    "$.result.data.rp.replies[].co.node.ss.s3": 9,
+    "$.result.data.rp.replies[].co.node.usr.node.pf.ic": 9,
+    "$.result.data.rp.replies[].co.node.usr.node.pf.ir": 9,
+    "$.result.pageContext.previousPagePath": 1,
+    "$.result.data.post.seo.oi": 4,
+    "$.result.data.post.seo.ti": 4,
+    "$.result.data.post.cc": 4,
+    "$.result.data.post.it.fc": 4,
+    "$.result.data.post.hs.s2": 4,
+    "$.result.data.post.hs.s3": 4,
+    "$.result.data.post.ss.s2": 4,
+    "$.result.data.post.ss.s3": 4,
+    "$.result.data.post.usr.node.pf.ic": 4,
+    "$.result.data.post.usr.node.pf.ir": 4,
+    "$.result.data.post.toc.title": 2,
+    "$.result.data.post.fb.fg[].atb": 3,
+    "$.result.data.post.vo.vu": 2,
+    "$.result.data.post.vo.vd": 2,
+    "$.result.data.post.qt.text": 2,
+    "$.result.data.post.it.bc": 2,
+    "$.result.data.post.usr.node.pf.ac": 2,
+    "$.result.data.post.usr.node.pf.sj1": 2,
+    "$.result.data.post.usr.node.pf.sw1": 2,
+    "$.result.data.post.usr.node.pf.tw": 2,
+    "$.result.data.post.usr.node.pf.in": 2
+  },
+  "primitive_types": {
+    "string": 25808,
+    "number": 6434,
+    "null": 6166,
+    "boolean": 182
+  },
+  "max_depth": 11,
+  "array_path_count": 16,
+  "array_instances": 1970,
+  "array_items": 5033,
+  "empty_array_instances": 532,
+  "object_path_count": 82,
+  "object_paths_with_multiple_key_shapes": 6
+}
