@@ -1,0 +1,2015 @@
+{
+  "batch": 2,
+  "start": 16,
+  "end": 32,
+  "files": 16,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/shared/44d4/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDo4NDk="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "44d4",
+          "slug": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+          "uri": "/shared/44d4/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+          "title": "تاریخ آزمون دکتری 1401 در صورت تغییر اطلاع‌رسانی می‌شود.",
+          "gatsby_context_id": "cG9zdDo4NDk=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "آزمون دکتری آزاد 1401",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 2,
+              "sl": "%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "تاریخ آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان برگزاری آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کارت آزمون دکتری 1401",
+              "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "مدت زمان آزمون دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/44d4/تاریخ-آزمون-دکتری-1401/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDo4NDk="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "44d4",
+          "slug": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+          "uri": "/shared/44d4/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+          "title": "تاریخ آزمون دکتری 1401 در صورت تغییر اطلاع‌رسانی می‌شود.",
+          "gatsby_context_id": "cG9zdDo4NDk=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "آزمون دکتری آزاد 1401",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 2,
+              "sl": "%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "تاریخ آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان برگزاری آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کارت آزمون دکتری 1401",
+              "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "مدت زمان آزمون دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "44d4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%af%d8%aa_%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/48ce/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDoxMTkz"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "48ce",
+          "slug": "%d8%b2%d9%85%d8%a7%d9%86-%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402",
+          "uri": "/shared/48ce/%d8%b2%d9%85%d8%a7%d9%86-%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402/",
+          "title": "زمان ثبت نام آزمون دکتری 1402-1403 و شرایط ثبت نام آزمون دکتری 1402 برای دانشجویان ارشد",
+          "gatsby_context_id": "cG9zdDoxMTkz",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "تاریخ ثبت نام کنکور دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "ثبت نام آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "دفترچه ثبت نام آزمون دکتری",
+              "uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3,
+              "sl": "%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "زمان ثبت نام آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "زمان ثبت نام دکتری 1402-1403",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403"
+            },
+            {
+              "tn": "شرایط ثبت نام دکتری 1402",
+              "uri": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1,
+              "sl": "%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDoxMTkz"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "48ce",
+          "slug": "%d8%b2%d9%85%d8%a7%d9%86-%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402",
+          "uri": "/shared/48ce/%d8%b2%d9%85%d8%a7%d9%86-%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1402/",
+          "title": "زمان ثبت نام آزمون دکتری 1402-1403 و شرایط ثبت نام آزمون دکتری 1402 برای دانشجویان ارشد",
+          "gatsby_context_id": "cG9zdDoxMTkz",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "تاریخ ثبت نام کنکور دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "ثبت نام آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "دفترچه ثبت نام آزمون دکتری",
+              "uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3,
+              "sl": "%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "زمان ثبت نام آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            },
+            {
+              "tn": "زمان ثبت نام دکتری 1402-1403",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403"
+            },
+            {
+              "tn": "شرایط ثبت نام دکتری 1402",
+              "uri": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1,
+              "sl": "%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "48ce",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/5135/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDo1NjA="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "5135",
+          "slug": "%d8%b2%d9%85%d8%a7%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+          "uri": "/shared/5135/%d8%b2%d9%85%d8%a7%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+          "title": "در آپدیت جدید لینک خبر زمان ثبت نام دکتری ۱۴۰۲ – ۱۴۰۳ قرار گرفت.",
+          "gatsby_context_id": "cG9zdDo1NjA=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "آزمون دکتری آزاد 1401",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 2,
+              "sl": "%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2,
+              "sl": "%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "تاریخ برگزاری دکتری 1401",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سهم مصاحبه دکتری برای قبولی",
+              "uri": "/hashtags/%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c"
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3,
+              "sl": "%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1"
+            },
+            {
+              "tn": "کارت آزمون دکتری 1401",
+              "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/5135/زمان-آزمون-دکتری-1401/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDo1NjA="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "5135",
+          "slug": "%d8%b2%d9%85%d8%a7%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401",
+          "uri": "/shared/5135/%d8%b2%d9%85%d8%a7%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401/",
+          "title": "در آپدیت جدید لینک خبر زمان ثبت نام دکتری ۱۴۰۲ – ۱۴۰۳ قرار گرفت.",
+          "gatsby_context_id": "cG9zdDo1NjA=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "آزمون دکتری آزاد 1401",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 2,
+              "sl": "%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2,
+              "sl": "%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "تاریخ برگزاری دکتری 1401",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 1,
+              "sl": "%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سهم مصاحبه دکتری برای قبولی",
+              "uri": "/hashtags/%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c"
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3,
+              "sl": "%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1"
+            },
+            {
+              "tn": "کارت آزمون دکتری 1401",
+              "uri": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "5135",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%a7%d8%b1%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/56a4/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDoxMzg2"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "56a4",
+          "slug": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744",
+          "uri": "/shared/56a4/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744/",
+          "title": "نتایج دکتری 1401 چه زمانی اعلام می شود؟",
+          "gatsby_context_id": "cG9zdDoxMzg2",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "اعلام نتایج آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "اعلام نتایج دکتری سنجش",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4"
+            },
+            {
+              "tn": "زمان اعلام نتایج دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کلید سوالات دکتری 1401",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 2,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/56a4/نتایج-دکتری-1401-چه-زمانی-اعلام-می-شود-1646576717744/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDoxMzg2"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "56a4",
+          "slug": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744",
+          "uri": "/shared/56a4/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-1401-%da%86%d9%87-%d8%b2%d9%85%d8%a7%d9%86%db%8c-%d8%a7%d8%b9%d9%84%d8%a7%d9%85-%d9%85%db%8c-%d8%b4%d9%88%d8%af-1646576717744/",
+          "title": "نتایج دکتری 1401 چه زمانی اعلام می شود؟",
+          "gatsby_context_id": "cG9zdDoxMzg2",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "اعلام نتایج آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "اعلام نتایج دکتری سنجش",
+              "uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+              "tu": 3,
+              "sl": "%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4"
+            },
+            {
+              "tn": "زمان اعلام نتایج دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 3,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "سوالات آزمون دکتری 1401",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "کلید سوالات دکتری 1401",
+              "uri": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 2,
+              "sl": "%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 2,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d9%84%db%8c%d8%af_%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "56a4",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/647f/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDoyMzM4"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "647f",
+          "slug": "%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892",
+          "uri": "/shared/647f/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892/",
+          "title": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟",
+          "gatsby_context_id": "cG9zdDoyMzM4",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "ثبت نام دکتری بدون آزمون پیام نور",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+              "tu": 2,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1"
+            },
+            {
+              "tn": "دکتری بدون آزمون پردیس",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "647f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "647f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDoyMzM4"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "647f",
+          "slug": "%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892",
+          "uri": "/shared/647f/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%da%86%db%8c%d8%b3%d8%aa-1648384303892/",
+          "title": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟",
+          "gatsby_context_id": "cG9zdDoyMzM4",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "ثبت نام دکتری بدون آزمون پیام نور",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+              "tu": 2,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1"
+            },
+            {
+              "tn": "دکتری بدون آزمون پردیس",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "647f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "647f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/6af2/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDoxNzg4"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "6af2",
+          "slug": "%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765",
+          "uri": "/shared/6af2/%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765/",
+          "title": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟",
+          "gatsby_context_id": "cG9zdDoxNzg4",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+              "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 4,
+              "sl": "%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "زمان انتخاب رشته دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 6,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 4,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "سایت انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 5,
+              "sl": "%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "کد دسترسی انتخاب رشته دکتری آزاد",
+              "uri": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "کد شناسه انتخاب رشته دکتری",
+              "uri": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 5,
+              "sl": "%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "مشاوره انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "مهلت انتخاب رشته دکتری 1401",
+              "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 6,
+              "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 5,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 5,
+              "sl": "%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDoxNzg4"
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "6af2",
+          "slug": "%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765",
+          "uri": "/shared/6af2/%d9%86%d8%aa%db%8c%d8%ac%d9%87-%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%b1%d8%b4%d8%aa%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d8%a2%d8%b2%d8%a7%d8%af-1401-1647172860765/",
+          "title": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟",
+          "gatsby_context_id": "cG9zdDoxNzg4",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+              "uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+              "tu": 4,
+              "sl": "%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401"
+            },
+            {
+              "tn": "زمان انتخاب رشته دکتری 1401",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 6,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 4,
+              "sl": "%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "سایت انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 5,
+              "sl": "%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "کد دسترسی انتخاب رشته دکتری آزاد",
+              "uri": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "کد شناسه انتخاب رشته دکتری",
+              "uri": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 5,
+              "sl": "%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "مشاوره انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "مهلت انتخاب رشته دکتری 1401",
+              "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+              "tu": 6,
+              "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401"
+            },
+            {
+              "tn": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+              "uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 4,
+              "sl": "%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 5,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 6,
+              "sl": "%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1"
+            },
+            {
+              "tn": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 5,
+              "sl": "%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6af2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/6bd2/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDo4OTA="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "6bd2",
+          "slug": "%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%85%d8%af%d9%86%db%8c-1401-1402",
+          "uri": "/shared/6bd2/%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%85%d8%af%d9%86%db%8c-1401-1402/",
+          "title": "ثبت نام بدون آزمون دکتری روانشناسی و 8 رشته دیگر در دانشگاه مدنی تبریز",
+          "gatsby_context_id": "cG9zdDo4OTA=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "پذیرش دکتری استعداد درخشان",
+              "uri": "/hashtags/%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86/",
+              "tu": 3,
+              "sl": "%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86"
+            },
+            {
+              "tn": "ثبت نام دکتری بدون آزمون 1402",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+              "tu": 3,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402"
+            },
+            {
+              "tn": "دکتری بدون آزمون دانشگاه مدنی",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c"
+            },
+            {
+              "tn": "دکتری بدون آزمون روانشناسی عمومی",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c"
+            },
+            {
+              "tn": "دکتری دانشگاه شهید مدنی آذربایجان",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86"
+            },
+            {
+              "tn": "رشته های دکتری شهید مدنی",
+              "uri": "/hashtags/%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c/",
+              "tu": 1,
+              "sl": "%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c"
+            },
+            {
+              "tn": "فراخوان پذیرش دکتری بدون آزمون 1402",
+              "uri": "/hashtags/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+              "tu": 1,
+              "sl": "%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDo4OTA="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "6bd2",
+          "slug": "%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%85%d8%af%d9%86%db%8c-1401-1402",
+          "uri": "/shared/6bd2/%d8%ab%d8%a8%d8%aa-%d9%86%d8%a7%d9%85-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%85%d8%af%d9%86%db%8c-1401-1402/",
+          "title": "ثبت نام بدون آزمون دکتری روانشناسی و 8 رشته دیگر در دانشگاه مدنی تبریز",
+          "gatsby_context_id": "cG9zdDo4OTA=",
+          "author_display_name": "مجتبی",
+          "tag_refs": [
+            {
+              "tn": "پذیرش دکتری استعداد درخشان",
+              "uri": "/hashtags/%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86/",
+              "tu": 3,
+              "sl": "%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86"
+            },
+            {
+              "tn": "ثبت نام دکتری بدون آزمون 1402",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+              "tu": 3,
+              "sl": "%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402"
+            },
+            {
+              "tn": "دکتری بدون آزمون دانشگاه مدنی",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c"
+            },
+            {
+              "tn": "دکتری بدون آزمون روانشناسی عمومی",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c"
+            },
+            {
+              "tn": "دکتری دانشگاه شهید مدنی آذربایجان",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86/",
+              "tu": 1,
+              "sl": "%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86"
+            },
+            {
+              "tn": "رشته های دکتری شهید مدنی",
+              "uri": "/hashtags/%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c/",
+              "tu": 1,
+              "sl": "%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c"
+            },
+            {
+              "tn": "فراخوان پذیرش دکتری بدون آزمون 1402",
+              "uri": "/hashtags/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+              "tu": 1,
+              "sl": "%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%af%d8%b1%d8%ae%d8%b4%d8%a7%d9%86/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b1%d9%88%d8%a7%d9%86%d8%b4%d9%86%d8%a7%d8%b3%db%8c_%d8%b9%d9%85%d9%88%d9%85%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c_%d8%a2%d8%b0%d8%b1%d8%a8%d8%a7%db%8c%d8%ac%d8%a7%d9%86/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "6bd2",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/7d13/page-data.json",
+      "role": "shared_landing",
+      "context": {
+        "id": "cG9zdDo2Mjc="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "7d13",
+          "slug": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/7d13/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "امتیاز ثبت اختراع در مصاحبه دکتری را از دست ندهید؛ مشاوره ثبت اختراع برای تقویت رزومه دکتری",
+          "gatsby_context_id": "cG9zdDo2Mjc=",
+          "author_display_name": "دکتر بابک رضایی افشار",
+          "tag_refs": [
+            {
+              "tn": "امتیاز ثبت اختراع برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "تقویت رزومه مصاحبه دکتری",
+              "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3,
+              "sl": "%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "مشاوره ثبت اختراع برای مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/page-data.json",
+      "role": "article_post",
+      "context": {
+        "id": "cG9zdDo2Mjc="
+      },
+      "data_keys": [
+        "post",
+        "allComments"
+      ],
+      "articles": [
+        {
+          "permalink_key": "7d13",
+          "slug": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c",
+          "uri": "/shared/7d13/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%ab%d8%a8%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d8%a8%d8%b1%d8%a7%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "title": "امتیاز ثبت اختراع در مصاحبه دکتری را از دست ندهید؛ مشاوره ثبت اختراع برای تقویت رزومه دکتری",
+          "gatsby_context_id": "cG9zdDo2Mjc=",
+          "author_display_name": "دکتر بابک رضایی افشار",
+          "tag_refs": [
+            {
+              "tn": "امتیاز ثبت اختراع برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "تقویت رزومه مصاحبه دکتری",
+              "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3,
+              "sl": "%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            },
+            {
+              "tn": "مشاوره ثبت اختراع برای مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1,
+              "sl": "%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c"
+            }
+          ]
+        }
+      ],
+      "discussion_entries": [],
+      "edges": [
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        },
+        {
+          "from_type": "article",
+          "from_key": "7d13",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.post.tags.nodes.uri"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

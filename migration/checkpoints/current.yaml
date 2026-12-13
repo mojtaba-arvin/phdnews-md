@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-024
-state: all_421_route_page_data_payloads_extracted_and_exactly_reconciled
+run_id: phdnews-migration-20261213-025
+state: article_and_discussion_build_relationship_slice_reconciled
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 6ac64997b62bddfa05c96650f243a067a3bff75f
-  working_branch: feat/full-page-data-payload-reconciliation
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
-  latest_merge_commit: 6ac64997b62bddfa05c96650f243a067a3bff75f
+  base_commit: 8d3a5a0192c9109f0d63f4d0aad76f1aedc3c2d0
+  working_branch: feat/build-evidence-relationship-ledger
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  latest_merge_commit: 8d3a5a0192c9109f0d63f4d0aad76f1aedc3c2d0
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -15,48 +15,52 @@ source_pins:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
-  - 421_route_page_data_paths_pinned_in_manifest
-  - all_421_route_page_data_json_payloads_fetched_and_parsed
-  - zero_json_parse_errors_across_421_route_payloads
-  - exact_421_of_421_manifest_path_coverage_with_zero_duplicates
-  - all_arrays_recursively_traversed_across_421_route_payloads
-  - all_10_static_query_payloads_exhaustively_reconciled_separately
-  - all_116_static_query_response_paths_present
-  - all_1719_graphql_path_rows_have_source_evidence_entity_candidates
-  - all_421_route_page_data_paths_classified_into_13_route_families
+  - all_421_route_page_data_payloads_fetched_and_parsed
+  - exact_421_route_payload_manifest_coverage
+  - all_10_static_query_payloads_exhaustively_reconciled
+  - 1719_graphql_field_paths_have_source_entity_candidates
+  - 421_route_page_data_paths_classified_into_13_route_families
+  - 111_article_shared_and_status_payloads_fetched_and_parsed
+  - exact_111_of_111_relationship_payload_path_coverage
+  - 33_articles_reconciled_across_66_shared_and_post_route_views
+  - 45_unique_discussion_entries_reconciled_from_105_graphql_projections
+  - 31_root_topics_and_14_replies_identified
+  - 467_deduplicated_build_evidence_relationship_edges_created
+  - special_topics_post_key_964e_classified_as_discussion_container_role
 progress:
   route_page_data_json_files: 421
-  route_page_data_files_fetched: 421
   route_page_data_parse_errors: 0
-  route_page_data_exact_manifest_path_matches: 421
-  route_page_data_duplicate_paths: 0
-  route_page_data_missing_paths: 0
-  route_page_data_unexpected_paths: 0
-  route_page_data_total_characters_processed: 5208722
-  route_payload_batches: 25
-  route_payload_array_path_patterns: 25
-  route_payload_array_instances: 2581
-  route_payload_array_elements: 6732
-  route_payload_empty_array_instances: 683
-  route_payload_explicit_null_values: 9703
-  route_payload_object_path_patterns: 138
-  route_payload_object_paths_with_multiple_key_sets: 7
-  route_payload_max_nesting_depth: 11
-  static_query_payload_files: 10
-  static_query_response_paths: 116
-  static_query_response_paths_present: 116
-  enriched_graphql_ledger_rows: 1719
-  enriched_graphql_rows_with_entity_candidates: 1719
+  route_page_data_array_elements_inspected: 6732
+  relationship_payload_files: 111
+  relationship_payload_parse_errors: 0
+  relationship_payload_duplicate_paths: 0
+  article_route_observations: 66
+  unique_article_entities: 33
+  paired_article_views_consistent: 33
+  discussion_object_observations: 105
+  unique_discussion_entities: 45
+  root_topics: 31
+  replies: 14
+  raw_relationship_edge_observations: 897
+  deduplicated_relationship_edges: 467
+  relationship_edge_counts:
+    commented_on: 45
+    parent: 14
+    thread_root: 45
+    tag_reference: 363
+  stable_author_id_edges: 0
+  database_fk_validation_completed: false
   final_field_dispositions_assigned: 0
-  route_paths_classified: 421
-  route_paths_unclassified: 0
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
+  - category_and_hashtag_entity_indexes_and_relationships
+  - resolve_taxonomy_targets_from_uri_locators_to_database_identity
+  - resolve_author_identity_without_name_based_joins
+  - validate_discussion_container_post_identity_against_database
   - semantic_field_reconciliation_for_all_nested_payload_values
-  - map_all_421_payloads_to_operation_specific_field_dispositions
-  - relationship_ledger_and_integrity_checks_against_database
+  - assign_final_field_dispositions_with_exact_evidence
   - complete_source_asset_and_runtime_behavior_inventory
   - intermediate_representation_generation
   - canonical_markdown_generation
@@ -66,5 +70,5 @@ ci:
   reason: private_repository_on_free_plan
   policy: do_not_enable_or_modify_workflows; use reproducible local validation
   no_checks_bypassed_or_weakened: true
-next_step: reconcile_route_payload_shapes_against_13_graphql_operations_and_1719_field_paths_then_build_build_evidence_relationship_ledger_with_database_dependent_edges_unresolved
+next_step: build_category_and_hashtag_entity_indexes_from_their_route_payloads_then_resolve_tag_uri_locators_and_taxonomy_membership_without_assuming_database_ids
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."

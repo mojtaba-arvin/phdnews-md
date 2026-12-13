@@ -1,0 +1,2600 @@
+{
+  "batch": 6,
+  "start": 80,
+  "end": 96,
+  "files": 16,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/status/37bb1e/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDozOA==",
+        "permalinkKey": "37bb1e",
+        "rootKey": "37bb1e",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "37bb1e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 57,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "امتیاز مدرک زبان برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نداشتن مقاله در مصاحبه دکتری",
+              "uri": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "امتیاز مصاحبه دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بیشترین امتیاز مصاحبه دکتری چیست",
+              "uri": "/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "37bb1e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 57,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "امتیاز مدرک زبان برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نداشتن مقاله در مصاحبه دکتری",
+              "uri": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "امتیاز مصاحبه دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بیشترین امتیاز مصاحبه دکتری چیست",
+              "uri": "/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "37bb1e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/47821e/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo1MQ==",
+        "permalinkKey": "47821e",
+        "rootKey": "47821e",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "47821e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 92,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "نحوه تهیه طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح واره دکتری چیست",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح اولیه رساله دکتری",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "47821e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 92,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "نحوه تهیه طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح واره دکتری چیست",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح اولیه رساله دکتری",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "017110",
+          "parent_permalink_key": "47821e",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 218,
+          "author_display_name": null,
+          "tag_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "47821e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "017110",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "47821e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo2OA==",
+        "permalinkKey": "4b7ce3",
+        "rootKey": "8585b7",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "4b7ce3",
+          "parent_permalink_key": "8585b7",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 53,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": []
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "8585b7",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 43,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "جزوه استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "جزوه استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "4b7ce3",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "8585b7",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "4b7ce3",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/4bbab5/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo3Mw==",
+        "permalinkKey": "4bbab5",
+        "rootKey": "cc3795",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "4bbab5",
+          "parent_permalink_key": "30601f",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 190,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": []
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "cc3795",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 75,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "امتیاز تدریس مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "کسب امتیاز از مصاحبه دکتری",
+              "uri": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نحوه امتیاز دهی در مصاحبه دکتری",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%af%d9%87%db%8c_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر سابقه تدریس در آزمون دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b3%d8%a7%d8%a8%d9%82%d9%87_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "4bbab5",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "30601f",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "4bbab5",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "cc3795",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "cc3795",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "cc3795",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "cc3795",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%af%d9%87%db%8c_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "cc3795",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b3%d8%a7%d8%a8%d9%82%d9%87_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/52483e/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo0OA==",
+        "permalinkKey": "52483e",
+        "rootKey": "52483e",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "52483e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 50,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تفاوت مقاله ژورنال با کنفرانس",
+              "uri": "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "تشخیص مقاله ژورنال از کنفرانس",
+              "uri": "/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مقاله ژورنالی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "52483e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 50,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تفاوت مقاله ژورنال با کنفرانس",
+              "uri": "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "تشخیص مقاله ژورنال از کنفرانس",
+              "uri": "/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مقاله ژورنالی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "52483e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/563ff1/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDoxNg==",
+        "permalinkKey": "563ff1",
+        "rootKey": "563ff1",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "563ff1",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 88,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "امکان مصاحبه دکتری بصورت مجازی",
+              "uri": "/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه مجازی دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربیات از مصاحبه دکتری مجازی",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "563ff1",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 88,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "امکان مصاحبه دکتری بصورت مجازی",
+              "uri": "/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه مجازی دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربیات از مصاحبه دکتری مجازی",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "22afcb",
+          "parent_permalink_key": "563ff1",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 602,
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "نحوه مصاحبه مجازی دکتری",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه مجازی دکتری دانشگاه تهران",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "563ff1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "22afcb",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "563ff1",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "22afcb",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.allComments.comments.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "22afcb",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.allComments.comments.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/58f8ed/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDoxNw==",
+        "permalinkKey": "58f8ed",
+        "rootKey": "58f8ed",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "58f8ed",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 50,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "درصد تاثیر مصاحبه دکتری",
+              "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قبولی در آزمون دکتری 1402",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "58f8ed",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 50,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "درصد تاثیر مصاحبه دکتری",
+              "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قبولی در آزمون دکتری 1402",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "8b8813",
+          "parent_permalink_key": "58f8ed",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 264,
+          "author_display_name": null,
+          "tag_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8b8813",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "58f8ed",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/6d4eae/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDoyOQ==",
+        "permalinkKey": "6d4eae",
+        "rootKey": "6d4eae",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "6d4eae",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 76,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "حداقل نمره مدرک آیلتس دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام آزمون زبان آیلتس",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک زبان آیلتس مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "حداقل نمره مدرک تافل دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "6d4eae",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 76,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "حداقل نمره مدرک آیلتس دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام آزمون زبان آیلتس",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک زبان آیلتس مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "حداقل نمره مدرک تافل دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "6d4eae",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/738649/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo3NA==",
+        "permalinkKey": "738649",
+        "rootKey": "738649",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "738649",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 60,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 2
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "738649",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 60,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 2
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "f17e3b",
+          "parent_permalink_key": "738649",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 359,
+          "author_display_name": "میثم",
+          "tag_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "738649",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "738649",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "738649",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "738649",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "f17e3b",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "738649",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/7a014f/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo0Nw==",
+        "permalinkKey": "7a014f",
+        "rootKey": "7a014f",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "7a014f",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 75,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تقویت رزومه مصاحبه دکتری",
+              "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3
+            },
+            {
+              "tn": "امتیاز مقاله برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "ارزش مقاله کنفرانسی برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "7a014f",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 75,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تقویت رزومه مصاحبه دکتری",
+              "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3
+            },
+            {
+              "tn": "امتیاز مقاله برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "ارزش مقاله کنفرانسی برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7a014f",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/7d67c0/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo2MQ==",
+        "permalinkKey": "7d67c0",
+        "rootKey": "c960f1",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "7d67c0",
+          "parent_permalink_key": "c960f1",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 671,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": "مجتبی",
+          "tag_refs": []
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "c960f1",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 73,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "شهریه متغیر دکتری آزاد 1402",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+              "tu": 3
+            },
+            {
+              "tn": "شهریه دکتری آزاد سال 1402",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+              "tu": 2
+            },
+            {
+              "tn": "هزینه دکتری آزاد علوم تحقیقات",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "شهریه دکتری دانشگاه آزاد تهران مرکز",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+              "tu": 3
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7d67c0",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "c960f1",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "7d67c0",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "c960f1",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "c960f1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "c960f1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "c960f1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "c960f1",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/8585b7/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDozNA==",
+        "permalinkKey": "8585b7",
+        "rootKey": "8585b7",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "8585b7",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 43,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "جزوه استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "جزوه استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "8585b7",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 43,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "جزوه استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "جزوه استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "4b7ce3",
+          "parent_permalink_key": "8585b7",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 53,
+          "author_display_name": null,
+          "tag_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8585b7",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "4b7ce3",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "8585b7",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/8b8813/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo3MA==",
+        "permalinkKey": "8b8813",
+        "rootKey": "58f8ed",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "8b8813",
+          "parent_permalink_key": "58f8ed",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 264,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": []
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "58f8ed",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 50,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "درصد تاثیر مصاحبه دکتری",
+              "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قبولی در آزمون دکتری 1402",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8b8813",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "58f8ed",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8b8813",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "58f8ed",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/8f4e21/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDoyNg==",
+        "permalinkKey": "8f4e21",
+        "rootKey": "8f4e21",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "8f4e21",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 82,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "قیمت کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "پرفروش ترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی کتاب زبان دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بهترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "8f4e21",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 82,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "قیمت کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "پرفروش ترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی کتاب زبان دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بهترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f4e21",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/8f683e/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDozNg==",
+        "permalinkKey": "8f683e",
+        "rootKey": "8f683e",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "8f683e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 48,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "پیشنهاد منابع استعداد تحصیلی 1402",
+              "uri": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "منابع آزمون دکتری چیست",
+              "uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 2
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            },
+            {
+              "tn": "معرفی کتاب استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "8f683e",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 48,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "پیشنهاد منابع استعداد تحصیلی 1402",
+              "uri": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "منابع آزمون دکتری چیست",
+              "uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 2
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            },
+            {
+              "tn": "معرفی کتاب استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        {
+          "role": "listed_comment",
+          "permalink_key": "248b90",
+          "parent_permalink_key": "8f683e",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 1190,
+          "author_display_name": null,
+          "tag_refs": []
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.status.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "8f683e",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "248b90",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "8f683e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.allComments.comments.parent.node.pk"
+        }
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/91cf4c/page-data.json",
+      "role": "discussion_status",
+      "context": {
+        "id": "Y29tbWVudDo3MQ==",
+        "permalinkKey": "91cf4c",
+        "rootKey": "1d3b0d",
+        "postId": "cG9zdDoyMDQ="
+      },
+      "data_keys": [
+        "status",
+        "topic",
+        "allComments"
+      ],
+      "articles": [],
+      "discussion_entries": [
+        {
+          "role": "status",
+          "permalink_key": "91cf4c",
+          "parent_permalink_key": "1d3b0d",
+          "has_parent": true,
+          "content_type": "comment",
+          "content_length": 257,
+          "commented_on_post_key": "964e",
+          "commented_on_post_slug": "topics",
+          "author_display_name": null,
+          "tag_refs": []
+        },
+        {
+          "role": "topic_root",
+          "permalink_key": "1d3b0d",
+          "parent_permalink_key": null,
+          "has_parent": false,
+          "content_type": "topic",
+          "content_length": 65,
+          "commented_on_post_key": "964e",
+          "author_display_name": null,
+          "tag_refs": [
+            {
+              "tn": "طرح اولیه رساله دکتری",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3
+            },
+            {
+              "tn": "قبولی در آزمون دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر طرح واره دکتری برای قبولی",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+              "tu": 1
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from_type": "discussion_entry",
+          "from_key": "91cf4c",
+          "relation": "parent",
+          "to_type": "discussion_entry",
+          "to_key": "1d3b0d",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.parent.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "91cf4c",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.status.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "1d3b0d",
+          "relation": "commented_on",
+          "to_type": "article",
+          "to_key": "964e",
+          "to_key_kind": "permalink_key",
+          "evidence_path": "result.data.topic.co.node.pk"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "1d3b0d",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "1d3b0d",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "1d3b0d",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        },
+        {
+          "from_type": "discussion_entry",
+          "from_key": "1d3b0d",
+          "relation": "tag_reference",
+          "to_type": "hashtag",
+          "to_key": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+          "to_key_kind": "uri_locator",
+          "evidence_path": "result.data.topic.tags.nodes.uri"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

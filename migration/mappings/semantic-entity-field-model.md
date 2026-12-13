@@ -82,3 +82,9 @@ No bulk `direct`, `transformed`, `derived`, `retained_raw`, `excluded`, or `unav
 3. Inspect all 432 page-data documents and all array element shapes before asserting structural invariants.
 4. Obtain a pinned DB snapshot/schema and reconcile identifiers, nullability, defaults, counts and foreign keys.
 5. Generate the IR and relationship ledger only after the above mappings are traceable and deterministic.
+
+## Build-confirmed special post role
+
+The article/discussion Build relationship slice identified a WordPress post with `permalinkKey=964e` and `slug=topics`. All 45 discussion entries reference it through `commentedOn`. The pinned `create-posts.js` generation query excludes the `topics` slug from ordinary individual post routes. Preserve this source object as `WpPost` with `post_role=discussion_container`; it is not an ordinary article route, but it is a required target for discussion relationships. Do not drop the post merely because no ordinary `post.js` route exists.
+
+The Build snapshot does not expose a stable author database ID in the selected projections. Author display names/profile fields remain values, not join keys. Likewise, tag relationships are currently observed through URI locators, not verified WordPress taxonomy IDs.
