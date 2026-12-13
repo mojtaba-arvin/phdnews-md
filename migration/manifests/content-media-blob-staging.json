@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 240,
+  "created_blob_count": 248,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -2131,16 +2131,15 @@
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
       "occurrences": 11,
       "destination_blob_sha": "baff9a44d30ce41490175672b61f69c9d4b2343f"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
       "source_blob_sha": "dac9ad1ea9f8523a11cefba47430e34e47bf2ad8",
       "size_bytes": 37922,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "dac9ad1ea9f8523a11cefba47430e34e47bf2ad8"
     },
     {
       "source_path": "docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
@@ -2148,7 +2147,8 @@
       "source_blob_sha": "d713288cb682a44e9cd86a857fe5932ea4c61425",
       "size_bytes": 93030,
       "url": "https://phdnews.github.io/m/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%D9%85%D8%B9%D8%AF%D9%84-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "d713288cb682a44e9cd86a857fe5932ea4c61425"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
@@ -2156,7 +2156,8 @@
       "source_blob_sha": "e207a51d88b2416093d6736f5bd30e470a9fba9c",
       "size_bytes": 38513,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 14
+      "occurrences": 14,
+      "destination_blob_sha": "e207a51d88b2416093d6736f5bd30e470a9fba9c"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.webp",
@@ -2164,7 +2165,8 @@
       "source_blob_sha": "2a8b806886f27321e905e0452371121c394be7f2",
       "size_bytes": 20800,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 14
+      "occurrences": 14,
+      "destination_blob_sha": "2a8b806886f27321e905e0452371121c394be7f2"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
@@ -2172,7 +2174,8 @@
       "source_blob_sha": "831a356b05d3c2e46d46ef18f821816d807a5959",
       "size_bytes": 27796,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 14
+      "occurrences": 14,
+      "destination_blob_sha": "831a356b05d3c2e46d46ef18f821816d807a5959"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.webp",
@@ -2180,7 +2183,8 @@
       "source_blob_sha": "1efcd89ff6e15995b8736c160fc2400465e02864",
       "size_bytes": 16684,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 14
+      "occurrences": 14,
+      "destination_blob_sha": "1efcd89ff6e15995b8736c160fc2400465e02864"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.jpg",
@@ -2188,7 +2192,8 @@
       "source_blob_sha": "d0c02f6c666e7f40875a4032baeef339ee316468",
       "size_bytes": 34163,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 14
+      "occurrences": 14,
+      "destination_blob_sha": "d0c02f6c666e7f40875a4032baeef339ee316468"
     },
     {
       "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.webp",
@@ -2196,8 +2201,11 @@
       "source_blob_sha": "7be7f13edbf2c3310114ba8932ad97a373102bae",
       "size_bytes": 21242,
       "url": "https://phdnews.github.io/m/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 14
-    },
+      "occurrences": 14,
+      "destination_blob_sha": "7be7f13edbf2c3310114ba8932ad97a373102bae"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
