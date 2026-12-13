@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-001
+run_id: phdnews-migration-20261213-002
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -33,6 +33,8 @@ completed:
   - page_data_route_classification_fixed_for_root_relative_paths
   - extractor_report_machine_path_removed_for_reproducibility
   - all_14_ad_component_files_semantically_classified_at_static_source_level
+  - direct_ad_component_call_sites_mapped_across_templates_and_nested_components
+  - top_navigation_active_menu_items_and_inactive_candidates_identified
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -49,7 +51,7 @@ blocked:
   - remote_graphql_schema_and_result_access
 incomplete:
   - complete_semantic_source_inventory
-  - ad_component_call_site_and_runtime_placement_reconciliation
+  - nested_component_runtime_visibility_and_placement_verification
   - complete_navigation_and_footer_mapping
   - runtime_behavior_observation
   - asset_usage_mapping
@@ -70,5 +72,5 @@ ci:
   job_steps: []
   cause: undetermined
   bypassed_or_weakened: false
-next_step: complete_ad_call_site_and_navigation_inventory_then_run_extractor_against_protected_432_file_snapshot
+next_step: finish_footer_and_navigation_mapping_then_run_extractor_against_protected_432_file_snapshot_and_reconcile_manifest
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
