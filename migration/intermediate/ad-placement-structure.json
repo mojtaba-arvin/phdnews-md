@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0.0",
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "evidence_type": "static JSX call-site and implementation inventory; no runtime impressions or browser verification",
+  "placements": [
+    {
+      "placement_id": "AP-001",
+      "component": "Ad1",
+      "source_call_site": "topics-widget.js:36",
+      "page_or_component_context": "topics-widget",
+      "condition_and_wrapper": "AdContainer titled محبوبت ترین آگهی های دکتری تخصصی; grouped with Ad3",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-002",
+      "component": "Ad1",
+      "source_call_site": "templates/index.js:858",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AdContainer titled آگهی مرتبط با مصاحبه دکتری ۱۴۰۱ و ۱۴۰۲",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-003",
+      "component": "Ad2",
+      "source_call_site": "content-footer.js:91",
+      "page_or_component_context": "content-footer",
+      "condition_and_wrapper": "AdContainer; toShowOnSidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-004",
+      "component": "Ad2",
+      "source_call_site": "news-widget.js:24",
+      "page_or_component_context": "news-widget",
+      "condition_and_wrapper": "AdContainer; toShowOnSidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-005",
+      "component": "Ad2",
+      "source_call_site": "post-entry.js:374",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "AdContainer; toShowOnSidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-006",
+      "component": "Ad2",
+      "source_call_site": "templates/index.js:697",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AdContainer titled ریپرتاژ آگهی ثبت نام کنفرانس برای چاپ مقاله",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-007",
+      "component": "Ad3",
+      "source_call_site": "topics-widget.js:30",
+      "page_or_component_context": "topics-widget",
+      "condition_and_wrapper": "AdContainer; grouped with Ad1",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-008",
+      "component": "Ad3",
+      "source_call_site": "templates/index.js:1058",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AdContainer titled آگهی مرتبط با تقویت رزومه دکتری ۱۴۰۱ و ۱۴۰۲",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-009",
+      "component": "Ad4",
+      "source_call_site": "content-footer.js:112",
+      "page_or_component_context": "content-footer/sidebar",
+      "condition_and_wrapper": "Below انتقادات و پیشنهادات widget title; no explicit wrapper or props",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-010",
+      "component": "Ad5",
+      "source_call_site": "templates/index.js:1080",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AutoRow; full-width spacing",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-011",
+      "component": "Ad5",
+      "source_call_site": "templates/topics-archive.js:195",
+      "page_or_component_context": "topics-archive",
+      "condition_and_wrapper": "AutoRow; only when pageNumber === 1",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-012",
+      "component": "Ad6",
+      "source_call_site": "content-footer.js:98",
+      "page_or_component_context": "content-footer",
+      "condition_and_wrapper": "Only when noTopicsAd is false",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-013",
+      "component": "Ad6",
+      "source_call_site": "post-entry.js:378",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-014",
+      "component": "Ad6",
+      "source_call_site": "term-index.js:490",
+      "page_or_component_context": "term-index",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-015",
+      "component": "Ad6",
+      "source_call_site": "term-replies.js:73",
+      "page_or_component_context": "term-replies",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-016",
+      "component": "Ad6",
+      "source_call_site": "term-topics.js:75",
+      "page_or_component_context": "term-topics",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-017",
+      "component": "Ad6",
+      "source_call_site": "templates/shared.js:193",
+      "page_or_component_context": "shared",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-018",
+      "component": "Ad6",
+      "source_call_site": "templates/status.js:65",
+      "page_or_component_context": "status",
+      "condition_and_wrapper": "Right sidebar",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-019",
+      "component": "Ad6",
+      "source_call_site": "templates/topics-archive.js:131",
+      "page_or_component_context": "topics-archive",
+      "condition_and_wrapper": "Only when pageNumber !== 1",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-020",
+      "component": "Ad7",
+      "source_call_site": "templates/index.js:1134",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AutoRow after home-page content section",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-021",
+      "component": "Ad8",
+      "source_call_site": "post-entry.js:598",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "AutoRow; container classes",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-022",
+      "component": "Ad8",
+      "source_call_site": "templates/index.js:628",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "AutoRow; container classes",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-023",
+      "component": "Ad8",
+      "source_call_site": "templates/topics-archive.js:153",
+      "page_or_component_context": "topics-archive",
+      "condition_and_wrapper": "AutoRow; isLeftLogo",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-024",
+      "component": "Ad9",
+      "source_call_site": "templates/index.js:846",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "Right-sidebar navigation; currentPath supplied",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-025",
+      "component": "Ad9",
+      "source_call_site": "templates/topics-archive.js:128",
+      "page_or_component_context": "topics-archive",
+      "condition_and_wrapper": "Right-sidebar navigation; currentPath supplied",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-026",
+      "component": "Ad10",
+      "source_call_site": "templates/index.js:847",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "Right-sidebar navigation; currentPath supplied",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-027",
+      "component": "Ad10",
+      "source_call_site": "templates/topics-archive.js:129",
+      "page_or_component_context": "topics-archive",
+      "condition_and_wrapper": "Right-sidebar navigation; currentPath supplied",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-028",
+      "component": "Ad11",
+      "source_call_site": "post-entry.js:376",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Conference promotion AdContainer",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-029",
+      "component": "Ad11",
+      "source_call_site": "post-entry.js:519",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Post footer after Ad12",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-030",
+      "component": "Ad12",
+      "source_call_site": "post-entry.js:518",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Post footer",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-031",
+      "component": "Ad12",
+      "source_call_site": "templates/index.js:737",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "Home page; postfix='راه اندازی شد'",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-032",
+      "component": "Ad14",
+      "source_call_site": "post-entry.js:343",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Above main content in RelativeContainer/AutoRow",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-033",
+      "component": "Ad14",
+      "source_call_site": "term-index.js:388",
+      "page_or_component_context": "term-index",
+      "condition_and_wrapper": "Above main content in RelativeContainer/AutoRow",
+      "status": "active"
+    },
+    {
+      "placement_id": "AP-034",
+      "component": "Ad1",
+      "source_call_site": "post-entry.js:408",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Commented out JSX",
+      "status": "inactive"
+    },
+    {
+      "placement_id": "AP-035",
+      "component": "Ad3",
+      "source_call_site": "post-entry.js:362",
+      "page_or_component_context": "post-entry",
+      "condition_and_wrapper": "Commented out JSX",
+      "status": "inactive"
+    },
+    {
+      "placement_id": "AP-036",
+      "component": "Ad6",
+      "source_call_site": "term-index.js:374",
+      "page_or_component_context": "term-index",
+      "condition_and_wrapper": "Commented out JSX",
+      "status": "inactive"
+    },
+    {
+      "placement_id": "AP-037",
+      "component": "Ad11",
+      "source_call_site": "templates/index.js:265",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "Commented out JSX",
+      "status": "inactive"
+    },
+    {
+      "placement_id": "AP-038",
+      "component": "Ad13",
+      "source_call_site": "templates/index.js:780",
+      "page_or_component_context": "home",
+      "condition_and_wrapper": "Only observed occurrence is commented out; no active placement confirmed",
+      "status": "inactive"
+    }
+  ],
+  "implementation_semantics": [
+    {
+      "component": "Ad1",
+      "role": "expert/sponsored article card",
+      "route_target": "/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
+      "dependencies": [
+        "Avatar",
+        "Picture",
+        "SharpNavigate"
+      ],
+      "source_blob": "df46145ad1a3a409e300515c5bf6a9eb05abce3f"
+    },
+    {
+      "component": "Ad2",
+      "role": "conference promotion ICEET",
+      "route_target": "/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
+      "event_date_copy": "1 تیر 1401",
+      "source_blob": "115308dd902e41ee83ca00340502be8fba1ec397"
+    },
+    {
+      "component": "Ad3",
+      "role": "publisher/book consulting promotion",
+      "route_target": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+      "media": "embedded MP4",
+      "source_blob": "e7ee8141a1ea1851c939cc9ca89f4ecac95dcd85"
+    },
+    {
+      "component": "Ad4",
+      "role": "Twitter discussion CTA",
+      "destination": "dynamic twitterSite profile",
+      "source_blob": "9c96404edc29eb9d3816dd857a6ae521a9fdf03c"
+    },
+    {
+      "component": "Ad5",
+      "role": "long-form discussion participation guide",
+      "channels": [
+        "Instagram",
+        "Twitter",
+        "LinkedIn"
+      ],
+      "source_blob": "da049e0934a2644c277399e9ffcbe40c2bd5cbc2"
+    },
+    {
+      "component": "Ad6",
+      "role": "create discussion CTA",
+      "destination": "/topics/",
+      "source_blob": "31eb834bca95b14f41f882e38ac7a1c8939f739b"
+    },
+    {
+      "component": "Ad7",
+      "role": "brand explanation panel",
+      "asset": "why-phdnews",
+      "source_blob": "28dc4fe77b848c4f736f9b21e7744316195f57d6"
+    },
+    {
+      "component": "Ad8",
+      "role": "Twitter hashtag/discussion campaign",
+      "destination": "hashtag #پی_اچ_دی_نیوز and @phdnews_ir",
+      "source_blob": "c2b0f7469696847296ed8b64c71efb113edb4cdc"
+    },
+    {
+      "component": "Ad9",
+      "role": "related-news navigation",
+      "destination_count": 5,
+      "current_route_exclusion": true,
+      "source_blob": "67bf9577779474e32208c3c54c917df1cae65f27"
+    },
+    {
+      "component": "Ad10",
+      "role": "related-news navigation",
+      "destination_count": 5,
+      "current_route_exclusion": true,
+      "source_blob": "38cc5e542ed609c42a686b7a28ac08a9de6519ee"
+    },
+    {
+      "component": "Ad11",
+      "role": "related article navigation",
+      "destination_count": 3,
+      "current_route_exclusion": true,
+      "source_blob": "7b50ab115a4957bf03d66e69e94ec980cb3bdd59"
+    },
+    {
+      "component": "Ad12",
+      "role": "Instagram follow CTA",
+      "destination": "https://www.instagram.com/phdnews.ir/",
+      "supports_postfix": true,
+      "source_blob": "106de09cc4be46212006919173a49ccb964069c7"
+    },
+    {
+      "component": "Ad13",
+      "role": "social-network engagement promotion",
+      "active_call_site": false,
+      "destination": "unresolved from inspected source excerpt",
+      "source_blob": "901a81ac56768f88d22b59324bd2ed7b86fd24ca"
+    },
+    {
+      "component": "Ad14",
+      "role": "FAQ/contact accordion",
+      "destination": "doctoral topics and Instagram comments/DM",
+      "interaction": "native details/summary",
+      "source_blob": "552464ccd1a748dbbaf127d6706f36137976ab58"
+    }
+  ],
+  "rules": [
+    "Do not normalize all 14 components into commercial advertisements: set component_role from implementation semantics (sponsored/editorial, CTA, related navigation, FAQ).",
+    "A placement is not an impression; runtime visibility, consent, click tracking and actual delivery remain unobserved.",
+    "Preserve inactive/commented call sites as source evidence but exclude them from active placement rendering."
+  ]
+}

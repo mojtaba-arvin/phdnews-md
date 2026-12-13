@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0.0",
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "evidence_type": "static-source-derived; not browser/runtime observation",
+  "top_navigation": {
+    "source_file": "gatsby-site/src/components/top-nav.js",
+    "source_blob": "7691a24412bba153fac680353c2eb9f8c67bfea6",
+    "active_items": [
+      {
+        "order": 1,
+        "label": "اخبار فوق دکتری",
+        "path": "/channels/postdoctoral-research/",
+        "icon_class": "i-de pl-3",
+        "to_id": null,
+        "active": true
+      },
+      {
+        "order": 2,
+        "label": "اخبار آزمون دکتری",
+        "path": "/channels/phd-test/",
+        "icon_class": "i-lc pl-3",
+        "to_id": null,
+        "active": true
+      },
+      {
+        "order": 3,
+        "label": "اخبار دکتری بدون آزمون",
+        "path": "/channels/دکتری-بدون-آزمون/",
+        "icon_class": "i-id pl-3",
+        "to_id": null,
+        "active": true
+      },
+      {
+        "order": 4,
+        "label": "اخبار مصاحبه دکتری",
+        "path": "/channels/phd-interview/",
+        "icon_class": "i-rb pl-3",
+        "to_id": null,
+        "active": true
+      },
+      {
+        "order": 5,
+        "label": "بحث ها (تبادل نظرات)",
+        "path": "/topics/",
+        "icon_class": "i-ua pl-3",
+        "to_id": null,
+        "active": true
+      },
+      {
+        "order": 6,
+        "label": "منابع استعداد تحصیلی",
+        "path": "/channels/phd-academic-aptitude/",
+        "icon_class": "i-df pl-3",
+        "to_id": null,
+        "active": true
+      }
+    ],
+    "inactive_items": [
+      {
+        "label": "آزمون زبان انگلیسی",
+        "path": "/channels/english-language-test/",
+        "icon_class": "i-sc pl-3",
+        "source_state": "commented_out"
+      },
+      {
+        "label": "دکتری پژوهش محور",
+        "path": "/channels/research-based-phd/",
+        "icon_class": "i-ta pl-3",
+        "source_state": "commented_out"
+      },
+      {
+        "label": "شهریه دکتری",
+        "path": "/channels/phd-tuition/",
+        "icon_class": "i-qc pl-3",
+        "source_state": "commented_out"
+      }
+    ],
+    "controls": [
+      {
+        "kind": "home_navigation",
+        "behavior": "on home goToTop; elsewhere goToHome"
+      },
+      {
+        "kind": "site_name",
+        "behavior": "non-home navigates home; secondary about link targets /#about-phdnews; home uses SharpNavigate anchor"
+      },
+      {
+        "kind": "menu_toggle",
+        "behavior": "independent menu visibility state via TogglePostAction"
+      },
+      {
+        "kind": "options_toggle",
+        "behavior": "independent options visibility state via TogglePostAction"
+      },
+      {
+        "kind": "back",
+        "condition": "location.state.key.length is truthy",
+        "behavior": "navigate(-1)"
+      },
+      {
+        "kind": "refresh",
+        "condition": "poll #___gatsby data-update-available marker every 1 second; show when true",
+        "behavior": "reload page"
+      },
+      {
+        "kind": "share",
+        "behavior": "TwitterShare uses computed shareUrl"
+      },
+      {
+        "kind": "copy_link",
+        "behavior": "CopyText copies same shareUrl; initial='کپی کردن لینک'; success='با موفقیت کپی شد!'; icon='i-lk'"
+      }
+    ],
+    "share_url_rule": "siteUrl + (explicit sharePath when supplied, otherwise decoded currentPath)",
+    "social_links": [
+      {
+        "platform": "linkedin",
+        "url": "https://www.linkedin.com/company/phdnews/"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/phdnews.ir/"
+      }
+    ]
+  },
+  "footer": {
+    "source_file": "gatsby-site/src/components/footer.js",
+    "source_blob": "6ebee31a3d308c276115041c226fda30984fcf4d",
+    "active_groups": [
+      {
+        "order": 1,
+        "id": "interview",
+        "title": "اخبار مصاحبه دکتری ۱۴۰۱",
+        "path": "/channels/phd-interview/",
+        "icon_class": "i-rb",
+        "disclosures": [
+          {
+            "title": "زمان مصاحبه دکتری ۱۴۰۱",
+            "links": [
+              {
+                "label": "اخبار مصاحبه دکتری 1401",
+                "path": "/channels/phd-interview/",
+                "to_id": "news"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "id": "academic-aptitude",
+        "title": "منابع و کلاس استعداد تحصیلی دکتری ۱۴۰۲",
+        "path": "/channels/phd-academic-aptitude/",
+        "to_id": "description",
+        "icon_class": "i-df",
+        "disclosures": [
+          {
+            "title": "استعداد تحصیلی چیست؟",
+            "links": [
+              {
+                "label": "استعداد تحصیلی دکتری",
+                "path": "/",
+                "to_id": "استعداد-تحصیلی-دکتری"
+              },
+              {
+                "label": "منابع استعداد تحصیلی آزمون دکتری ۱۴۰۲",
+                "path": "/channels/phd-academic-aptitude/",
+                "to_id": "description"
+              },
+              {
+                "label": "تبادل نظر استعداد تحصیلی دکتری ۱۴۰۲ چگونه است؟",
+                "path": "/",
+                "to_id": "تبادل-نظر-استعداد-تحصیلی-دکتری"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "id": "phd-test",
+        "title": "آزمون دکتری ۱۴۰۲ به همراه تبادل نظر آزمون دکتری ۱۴۰۱",
+        "path": "/channels/phd-test/",
+        "icon_class": "i-sc",
+        "disclosures": []
+      },
+      {
+        "order": 4,
+        "id": "postdoctoral",
+        "title": "پسادکتری چیست و اخبار فوق دکتری در ایران",
+        "path": "/channels/postdoctoral-research/",
+        "icon_class": "i-de",
+        "disclosures": []
+      },
+      {
+        "order": 5,
+        "id": "without-exam",
+        "title": "اخبار دکتری بدون آزمون ۱۴۰۱",
+        "path": "/channels/دکتری-بدون-آزمون/",
+        "icon_class": "i-id",
+        "disclosures": [
+          {
+            "title": "زمان ثبت نام دکتری بدون آزمون دانشگاه های مختلف چه موقع است؟",
+            "links": [
+              {
+                "label": "سایت آزمون",
+                "path": "/",
+                "to_id": "about-phdnews"
+              },
+              {
+                "label": "دانشگاه آزاد azmoon.org برای انتخاب رشته",
+                "path": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/"
+              },
+              {
+                "label": "سایت پی اچ",
+                "path": "/",
+                "to_id": "about-phdnews"
+              },
+              {
+                "label": "زمان ثبت نام دکتری بدون آزمون",
+                "path": "/",
+                "to_id": "تقویم-دکتری-بدون-آزمون"
+              },
+              {
+                "label": "دکتری بدون آزمون چیست؟",
+                "path": "/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/"
+              }
+            ],
+            "external_links": [
+              {
+                "platform": "linkedin",
+                "url": "https://www.linkedin.com/company/phdnews"
+              },
+              {
+                "platform": "instagram",
+                "url": "https://www.instagram.com/phdnews.ir/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "id": "free-choice-deadline",
+        "title": "مهلت انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+        "path": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+        "icon_class": "i-cb",
+        "disclosures": [
+          {
+            "title": "ثبت نام انتخاب رشته دکتری آزاد کجاست؟",
+            "links": [
+              {
+                "label": "سایت آزمون دکتری",
+                "path": "/",
+                "to_id": "phdnews"
+              },
+              {
+                "label": "اخبار ثبت نام مصاحبه دکتری دانشگاه آزاد",
+                "path": "/",
+                "to_id": "phd-interview-news"
+              },
+              {
+                "label": "سایت پی اچ دی",
+                "path": "/",
+                "to_id": "آخرین-اخبار-آزمون-دکتری"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "inactive_groups": [
+      {
+        "title": "دکتری پژوهش محور",
+        "path": "/channels/research-based-phd/",
+        "source_state": "commented_out"
+      },
+      {
+        "title": "شهریه دکتری پردیس و دانشگاه آزاد",
+        "path": "/channels/phd-tuition/",
+        "source_state": "commented_out"
+      },
+      {
+        "title": "تجربیات مصاحبه دکتری ۱۴۰۱",
+        "source_state": "commented_out"
+      },
+      {
+        "title": "مشاوره رایگان زبان دکتری",
+        "source_state": "commented_out"
+      }
+    ],
+    "footer_actions": [
+      {
+        "kind": "back_to_top",
+        "label": "بازگشت به بالا",
+        "behavior": "goToTop"
+      },
+      {
+        "kind": "banner",
+        "images": [
+          "https://phdnews.github.io/m/a/b/1920x450.webp",
+          "https://phdnews.github.io/m/a/b/1920x450.jpg"
+        ],
+        "dimensions": "1920x450",
+        "also_renders": "PwaHelp"
+      },
+      {
+        "kind": "social_instagram",
+        "url": "site metadata: instagram"
+      },
+      {
+        "kind": "social_twitter",
+        "url_template": "https://twitter.com/${twitterSite}"
+      },
+      {
+        "kind": "pwa_install",
+        "anchor": "#install-phd-news-app",
+        "behavior": "SharpNavigate"
+      },
+      {
+        "kind": "newsletter",
+        "behavior": "opens SubscribeModelForm"
+      },
+      {
+        "kind": "logo",
+        "condition": "footer intersection observer sets isVisable"
+      },
+      {
+        "kind": "legal_notice",
+        "text": "phdnews.ir is the only valid site address; copyright range ۱۳۸۹–۱۴۰۱"
+      }
+    ],
+    "responsive_evidence": {
+      "top_nav_breakpoints_px": [
+        1300,
+        666,
+        436
+      ],
+      "footer_column_breakpoints_px": [
+        900,
+        490
+      ],
+      "footer_copy_hide_breakpoints_px": [
+        666,
+        436
+      ],
+      "footer_action_strip": "horizontally scrollable at smaller widths"
+    }
+  },
+  "nav_item_contract": {
+    "source_file": "gatsby-site/src/components/nav-item.js",
+    "source_blob": "14576df8b41fea8b3316d373eed2ae76aaaae23e",
+    "current_path": "decodeURIComponent(currentPath)",
+    "match": "exact itemPath match renders native same-page anchor when toId exists; exact match without toId renders button-like span that scrolls to top; otherwise Gatsby Link to itemPath + #toId and state {sts:true}",
+    "active_class": "fw-600 default; non-exact path also active when currentPath includes itemPath",
+    "title_fallback": "hoverTitle then itemTitle",
+    "icon_rendering": "preserve complete iconClass within i-R0 i-I ml-6 classes",
+    "children": "children override displayed title"
+  },
+  "unresolved": [
+    "Verify every destination against all 421 pinned Build route paths.",
+    "Footer link tree above is a structured extraction of the six active groups and known nested links, not a byte-for-byte serialization of every NavItem prop at every inline call site.",
+    "Validate responsive visibility and click/keyboard behavior in a running browser."
+  ]
+}
