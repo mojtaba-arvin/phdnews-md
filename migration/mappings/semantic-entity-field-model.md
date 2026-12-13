@@ -97,3 +97,20 @@ The 298 category/hashtag route payloads yield 13 category terms and 255 hashtag 
 The public Build exposes no stable database identifier on the category/tag root objects. The current Build evidence index therefore uses `(term_type, uri)` as a locator while retaining slug and all raw fields; it does not assert URI as a WordPress primary key. Across all pagination views, overlapping non-null term fields were consistent for all 268 unique terms.
 
 The 298 taxonomy route payloads yield 298 term-to-article edges, 149 term-to-topic edges, 9 term-to-reply edges, and 235 article-to-hashtag edges. The 235 article-to-hashtag edges match the independent article/shared route projection. These are Build-projection memberships, not database FK verification. Source-provided count aliases remain preserved and are not recomputed from page membership arrays.
+
+
+## Article date projection aliases verified from the pinned GraphQL source
+
+The three date aliases are separate formatted projections of the same `WpPost.date` source field, not interchangeable duplicate values:
+- `dt: date(formatString: "yyyy-MM-ddTHH:mm:ssZ")` — ISO-like timestamp projection.
+- `ud: date(formatString: "yyyy-MM-DD")` — date-only projection using the exact source format string.
+- `hm: date(formatString: "HH:mm")` — time-only projection.
+- `jd: jalaliDate` — separate Jalali date source field.
+
+The full article Markdown drafts retain all three date projections independently. Do not collapse them into one date value or infer timezone conversion from the rendered strings.
+
+## Provisional article Markdown drafts
+
+All 33 full article Build records now have one provisional Markdown draft under `migration/intermediate/markdown-drafts/articles/{permalinkKey}.md`. The HTML body is preserved as the Markdown document body; all other selected GraphQL fields are preserved in a JSON block in the frontmatter. These are intermediate Build snapshots, not the final canonical Markdown schema.
+
+The deterministic renderer is `tools/migration/render_build_article_markdown.py`; it supports write and `--check` modes, rejects duplicate/unsafe permalink keys, and uses atomic file replacement. Its five local unit tests passed.

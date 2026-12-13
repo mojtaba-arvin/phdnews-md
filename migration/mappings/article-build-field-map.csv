@@ -1,0 +1,24 @@
+response_path,alias,source_field_path,source_arguments,candidate_disposition,provisional_markdown_projection,database_mapping_status,evidence
+post.content,,post.content,,direct,body_html,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.toc,toc,post.tableOfContents,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.sb,sb,post.subscription,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.gn,gn,post.googleNews,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.fb,fb,post.faqBlock,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.vo,vo,post.videoObject,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.seo,,post.seo,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.cc,cc,post.commentCount,,direct,comment_count,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.uri,,post.uri,,direct,identity.uri,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.sl,sl,post.slug,,direct,identity.slug,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.pk,pk,post.permalinkKey,,direct,identity.permalink_key,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.dt,dt,post.date,"formatString: ""yyyy-MM-ddTHH:mm:ssZ""",direct,dates.date_projection_dt,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.ud,ud,post.date,"formatString: ""yyyy-MM-DD""",direct,dates.date_projection_ud,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.hm,hm,post.date,"formatString: ""HH:mm""",direct,dates.date_projection_hm,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.jd,jd,post.jalaliDate,,direct,dates.jalali_date,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.title,,post.title,,direct,title,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.qt,qt,post.quote,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.it,it,post.imgText,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.vs,vs,post.verticalSources,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.hs,hs,post.horizontalSources,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.ss,ss,post.squareSources,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,33/33 full article Build payloads preserve this projection
+post.tags,,post.tags,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,article_to_hashtag_uri_locator_candidate
+post.usr,usr,post.author,,retained_raw,raw_non_body_projection_json,unresolved_database_schema_unavailable,author_profile_without_stable_id
