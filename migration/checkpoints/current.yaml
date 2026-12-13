@@ -196,7 +196,7 @@ validation:
   taxonomy_field_map_unmapped_rows: 0
   taxonomy_render_derived_rules: 13
   taxonomy_seo_schema_json_parse_failures: 0
-next_step: extract every per-record content media URL from the pinned Build payloads, resolve URLs to source media repository blobs, copy/hash all required content renditions and reconcile each asset family; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database
+next_step: copy the remaining 162 of 266 planned content media binaries, resolve the three missing source paths with explicit evidence, reconcile every asset URL and rendition; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database generation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 
 content_media_copy_checkpoint:
