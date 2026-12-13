@@ -1,0 +1,93 @@
+{
+  "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "media_repository": "phdnews/m",
+  "media_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "expected_route_payloads": 421,
+  "processed_route_payloads": 421,
+  "unique_processed_payload_paths": 421,
+  "duplicate_or_missing_payload_paths": 0,
+  "parse_errors": 0,
+  "asset_url_occurrences": 3352,
+  "unique_media_urls": 277,
+  "unique_source_paths": 277,
+  "source_path_matches": 274,
+  "source_path_missing_unique": 3,
+  "source_path_missing_occurrences": 30,
+  "source_mapping_conflicts": 0,
+  "unique_media_urls_by_family": {
+    "content_image": 277
+  },
+  "batches": 26,
+  "missing_assets": [
+    {
+      "url": "https://phdnews.github.io/m/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
+      "source_repo_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+      "occurrences": 14,
+      "nearby_source_paths": [
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.jpg",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.webp",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.jpg",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.webp",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp.jpg",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.jpg",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.webp",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.jpg",
+        "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.webp"
+      ]
+    },
+    {
+      "url": "https://phdnews.github.io/m/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B1-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D8%B4%D8%AF.webp",
+      "source_repo_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "occurrences": 13,
+      "nearby_source_paths": [
+        "docs/i/afb07567-511e-4468-818f-558354987a5e",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/1280x1280.webp",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x360",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp"
+      ]
+    },
+    {
+      "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
+      "source_repo_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
+      "occurrences": 3,
+      "nearby_source_paths": [
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp"
+      ]
+    }
+  ],
+  "source_tree_blob_count": 384
+}
