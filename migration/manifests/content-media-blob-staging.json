@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 256,
+  "created_blob_count": 264,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -2275,16 +2275,15 @@
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
       "occurrences": 18,
       "destination_blob_sha": "6b9804ed5fc02bb8a60b9f83e617d110bb6238a7"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
       "source_blob_sha": "323a5a5ade4cf7efaf94b5049902bb13bb946574",
       "size_bytes": 32965,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.jpg",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "323a5a5ade4cf7efaf94b5049902bb13bb946574"
     },
     {
       "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
@@ -2292,7 +2291,8 @@
       "source_blob_sha": "3065e3d6bc3bd544ace477bbdfad0780f9c0eb34",
       "size_bytes": 23624,
       "url": "https://phdnews.github.io/m/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B1.webp",
-      "occurrences": 18
+      "occurrences": 18,
+      "destination_blob_sha": "3065e3d6bc3bd544ace477bbdfad0780f9c0eb34"
     },
     {
       "source_path": "docs/u/320-afshar.jpg",
@@ -2300,7 +2300,8 @@
       "source_blob_sha": "267833909e215c6d1d69412890cc7f45fdb57a46",
       "size_bytes": 13516,
       "url": "https://phdnews.github.io/m/u/320-afshar.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "267833909e215c6d1d69412890cc7f45fdb57a46"
     },
     {
       "source_path": "docs/u/320-afshar.webp",
@@ -2308,7 +2309,8 @@
       "source_blob_sha": "1e6603aeb1f085a4acd91fb51c97422d2db01dec",
       "size_bytes": 7064,
       "url": "https://phdnews.github.io/m/u/320-afshar.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "1e6603aeb1f085a4acd91fb51c97422d2db01dec"
     },
     {
       "source_path": "docs/u/320-mojtaba.jpg",
@@ -2316,7 +2318,8 @@
       "source_blob_sha": "57d1fa8dba686d2d24f7d32c5c97fbfbca485f5e",
       "size_bytes": 10899,
       "url": "https://phdnews.github.io/m/u/320-mojtaba.jpg",
-      "occurrences": 79
+      "occurrences": 79,
+      "destination_blob_sha": "57d1fa8dba686d2d24f7d32c5c97fbfbca485f5e"
     },
     {
       "source_path": "docs/u/320-mojtaba.webp",
@@ -2324,7 +2327,8 @@
       "source_blob_sha": "901b2224d0c1eb6da97303bf55645b1d40ebf817",
       "size_bytes": 4964,
       "url": "https://phdnews.github.io/m/u/320-mojtaba.webp",
-      "occurrences": 79
+      "occurrences": 79,
+      "destination_blob_sha": "901b2224d0c1eb6da97303bf55645b1d40ebf817"
     },
     {
       "source_path": "docs/u/48-meysam.jpg",
@@ -2332,7 +2336,8 @@
       "source_blob_sha": "1454f09b7b80a20cc4277cd0c8da49db5624b159",
       "size_bytes": 1266,
       "url": "https://phdnews.github.io/m/u/48-meysam.jpg",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "1454f09b7b80a20cc4277cd0c8da49db5624b159"
     },
     {
       "source_path": "docs/u/48-meysam.webp",
@@ -2340,8 +2345,11 @@
       "source_blob_sha": "60a2acf59690d758e0a2469b6e3a4b5edf77137a",
       "size_bytes": 648,
       "url": "https://phdnews.github.io/m/u/48-meysam.webp",
-      "occurrences": 11
-    },
+      "occurrences": 11,
+      "destination_blob_sha": "60a2acf59690d758e0a2469b6e3a4b5edf77137a"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/u/48-mojtaba.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.jpg",
