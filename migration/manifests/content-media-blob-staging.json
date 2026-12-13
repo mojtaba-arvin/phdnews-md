@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 96,
+  "created_blob_count": 104,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -867,6 +867,78 @@
       "size_bytes": 39115,
       "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.jpg",
       "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "source_blob_sha": "cc6a549edcc7db4a4c8903fcbdb564b645b00c02",
+      "destination_blob_sha": "cc6a549edcc7db4a4c8903fcbdb564b645b00c02",
+      "size_bytes": 20206,
+      "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.webp",
+      "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+      "source_blob_sha": "3cd8a8477bb883ad425e4ec6f38ea68754df3986",
+      "destination_blob_sha": "3cd8a8477bb883ad425e4ec6f38ea68754df3986",
+      "size_bytes": 32250,
+      "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.jpg",
+      "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "source_blob_sha": "a061bf746c607a0eeee02d56946437d826a800b2",
+      "destination_blob_sha": "a061bf746c607a0eeee02d56946437d826a800b2",
+      "size_bytes": 21274,
+      "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.webp",
+      "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+      "source_blob_sha": "2370c5f323cbca54392b68350607adf755517828",
+      "destination_blob_sha": "2370c5f323cbca54392b68350607adf755517828",
+      "size_bytes": 37938,
+      "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.jpg",
+      "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+      "source_blob_sha": "e4c401244dc86da2ef46a400975df25b47b036bd",
+      "destination_blob_sha": "e4c401244dc86da2ef46a400975df25b47b036bd",
+      "size_bytes": 25450,
+      "url": "https://phdnews.github.io/m/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.webp",
+      "occurrences": 8
+    },
+    {
+      "source_path": "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.jpg",
+      "source_blob_sha": "4d9cf9616a2611acf03957eb241fd3acf85edf71",
+      "destination_blob_sha": "4d9cf9616a2611acf03957eb241fd3acf85edf71",
+      "size_bytes": 48055,
+      "url": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.jpg",
+      "occurrences": 12
+    },
+    {
+      "source_path": "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.webp",
+      "source_blob_sha": "f44f7a5de1193fb9bb11dace33de45e14593dba8",
+      "destination_blob_sha": "f44f7a5de1193fb9bb11dace33de45e14593dba8",
+      "size_bytes": 27090,
+      "url": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.webp",
+      "occurrences": 12
+    },
+    {
+      "source_path": "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.jpg",
+      "source_blob_sha": "3d2291e708bd1cd1d513154577e05145cf8883bc",
+      "destination_blob_sha": "3d2291e708bd1cd1d513154577e05145cf8883bc",
+      "size_bytes": 38758,
+      "url": "https://phdnews.github.io/m/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA.jpg",
+      "occurrences": 12
     }
   ],
   "planned_assets": [
