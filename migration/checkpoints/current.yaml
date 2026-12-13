@@ -53,6 +53,7 @@ completed:
   - 15_article_discussion_render_time_derived_rules_documented
   - inactive_commented_out_comment_component_identified
   - all_204_author_candidate_field_occurrences_assigned_dispositions_without_name_based_joins
+  - all_45_discussion_author_projections_reconciled_without_name_based_joins
   - all_147_relationship_projection_field_occurrences_assigned_dispositions
   - all_467_unique_build_relationship_edges_reconciled_with_author_and_fk_boundaries
   - all_122_media_rendition_field_occurrences_assigned_direct_dispositions
@@ -114,6 +115,10 @@ progress:
     retained_raw: 270
     unavailable: 36
   author_candidate_rows_mapped: 204
+  discussion_author_projection_records: 45
+  discussion_author_projection_non_null: 2
+  discussion_author_projection_null: 43
+  discussion_author_stable_ids_selected: 0
   relationship_candidate_rows_mapped: 147
   author_relationship_unmapped_rows: 0
   media_rendition_field_map_rows: 122
@@ -196,6 +201,9 @@ validation:
   taxonomy_field_map_unmapped_rows: 0
   taxonomy_render_derived_rules: 13
   taxonomy_seo_schema_json_parse_failures: 0
+  discussion_author_projection_records: 45
+  discussion_author_projection_variant_conflicts: 0
+  discussion_author_name_based_joins: 0
 next_step: copy the remaining 106 of 266 planned content media binaries, resolve the three missing source paths with explicit evidence, reconcile every asset URL and rendition; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database generation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 
