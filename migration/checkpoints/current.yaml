@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-033
-state: remote_media_and_icon_font_assets_copied_with_blob_integrity
+run_id: phdnews-migration-20261213-034
+state: taxonomy_build_field_dispositions_and_render_rules_mapped
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 6e431b32accc097dd972b4893e53052449966255
-  working_branch: feat/legacy-remote-media-assets
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
-  latest_merge_commit: 6e431b32accc097dd972b4893e53052449966255
+  base_commit: dc176508555208ee8f80ce1af565dc281f46d3cc
+  working_branch: feat/semantic-taxonomy-field-map
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]
+  latest_merge_commit: dc176508555208ee8f80ce1af565dc281f46d3cc
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -45,6 +45,9 @@ completed:
   - generated_workbox_service_worker_and_pwa_manifest_preserved
   - 30_remote_media_video_and_icon_font_binaries_copied_with_exact_source_git_blob_sha
   - all_14_unique_remote_media_urls_mapped_to_copied_binary_assets
+  - all_395_taxonomy_related_graphql_field_occurrences_assigned_dispositions
+  - 13_taxonomy_render_time_derived_field_rules_documented
+  - all_268_taxonomy_entities_nested_field_nullability_profiled
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads_fetched_and_reconciled: 298
@@ -82,7 +85,18 @@ progress:
   service_worker_precache_entries: 8
   service_worker_cache_strategies: 2
   runtime_behavior_ledger_rows: 23
-  final_field_dispositions_assigned: 0
+  final_field_dispositions_assigned: 395
+  taxonomy_field_map_rows: 395
+  taxonomy_field_dispositions:
+    direct: 280
+    retained_raw: 79
+    unavailable: 36
+  taxonomy_unmapped_field_rows: 0
+  non_taxonomy_field_rows_still_unresolved: 1324
+  taxonomy_render_derived_rules: 13
+  taxonomy_entities_profiled: 268
+  taxonomy_faq_items_profiled: 92
+  taxonomy_seo_schema_json_parse_success: 268
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
@@ -97,7 +111,8 @@ incomplete:
   - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
-  - reconcile_all_nested_fields_and_all_page_families_to_final_dispositions
+  - reconcile_all_non_taxonomy_nested_fields_and_all_page_families_to_final_dispositions
+  - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
@@ -116,5 +131,10 @@ validation:
   copied_remote_binary_assets: 30
   copied_remote_binary_bytes: 934867
   copied_remote_blob_sha_mismatches: 0
-next_step: acquire the eight external Vazir font variants; inspect and map remaining general component/hook semantics; reconcile all remote media references to local asset paths; then finalize canonical entity/field dispositions before Markdown generation
+  taxonomy_field_map_rows: 395
+  taxonomy_field_map_unique_ids: 395
+  taxonomy_field_map_unmapped_rows: 0
+  taxonomy_render_derived_rules: 13
+  taxonomy_seo_schema_json_parse_failures: 0
+next_step: acquire the eight external Vazir font variants; map the remaining 1,324 non-taxonomy GraphQL field occurrences by source entity and consumer; reconcile article/discussion/author/media/SEO/site-configuration projections; then build the full normalized IR and canonical Markdown database
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."

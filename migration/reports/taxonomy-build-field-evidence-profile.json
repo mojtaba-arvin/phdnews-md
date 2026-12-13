@@ -1,0 +1,90 @@
+{
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "entity_coverage": {
+    "category": 13,
+    "hashtag": 255,
+    "total": 268,
+    "route_observations": 298,
+    "metadata_conflicts": 0,
+    "database_identifiers_exposed": 0
+  },
+  "top_level_field_presence": {
+    "all_12_fields_present_on_all_268_terms": true,
+    "description": {
+      "null": 222,
+      "string": 46
+    },
+    "post_count": {
+      "null": 109,
+      "number": 159
+    },
+    "topic_count": {
+      "number": 268
+    },
+    "reply_count": {
+      "number": 268
+    },
+    "total_used": {
+      "number": 268
+    }
+  },
+  "nested_field_profiles": {
+    "subscription_title": {
+      "null": 260,
+      "non_empty": 8
+    },
+    "page_short_title": {
+      "null": 262,
+      "non_empty": 6
+    },
+    "faq": {
+      "terms_with_faq_groups": 46,
+      "terms_with_null_faq_groups": 222,
+      "group_items": 92,
+      "add_to_body_null": 92,
+      "answer_html_non_null": 92,
+      "question_text_non_null": 92
+    },
+    "seo": {
+      "schema_raw_string": 268,
+      "schema_json_parse_success": 268,
+      "schema_json_parse_failure": 0,
+      "breadcrumb_arrays": 268,
+      "breadcrumb_items": 536,
+      "meta_description_empty_string": 222,
+      "opengraph_description_empty_string": 222,
+      "twitter_title_empty_string": 268,
+      "twitter_description_empty_string": 268,
+      "opengraph_image_null": 268,
+      "twitter_image_null": 268,
+      "opengraph_image_child_fields_unavailable_due_null_parent": 2,
+      "twitter_image_child_fields_unavailable_due_null_parent": 2
+    }
+  },
+  "field_mapping": {
+    "taxonomy_related_ledger_rows": 395,
+    "by_disposition": {
+      "direct": 280,
+      "retained_raw": 79,
+      "unavailable": 36
+    },
+    "unmapped_taxonomy_rows": 0,
+    "all_other_ledger_rows_remain_unresolved": true,
+    "total_enriched_ledger_rows": 1719
+  },
+  "render_derived_contracts": 13,
+  "identity_constraints": [
+    "(term_type, uri) is a Build locator only, not a proven WordPress database key.",
+    "slug and uri remain distinct.",
+    "category and hashtag remain distinct entity types.",
+    "count/topicCount/replyCount/totalUsed remain source aggregates; do not recompute or collapse them.",
+    "null, empty string and absent parent are distinct states."
+  ],
+  "db_validation": {
+    "completed": false,
+    "reason": "No database snapshot, schema introspection or reachable legacy WordPress GraphQL endpoint."
+  }
+}
