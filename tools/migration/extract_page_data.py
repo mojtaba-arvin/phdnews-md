@@ -19,7 +19,7 @@ MANIFEST_ENTRY = re.compile(
 
 
 def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
 def classify(path: str) -> str:
@@ -69,7 +69,7 @@ def atomic_write(path: Path, payload: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as stream:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(payload)
             stream.flush()
             os.fsync(stream.fileno())
@@ -151,7 +151,7 @@ def main() -> int:
 
     output = args.output_dir.resolve()
     jsonl = "".join(
-        json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n"
+        json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
         for item in records
     )
     report = {
@@ -169,7 +169,7 @@ def main() -> int:
     atomic_write(output / "page-data.ir.jsonl", jsonl)
     atomic_write(
         output / "page-data-extraction-report.json",
-        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\\n",
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
     )
     print(json.dumps({
         key: report[key] for key in (
