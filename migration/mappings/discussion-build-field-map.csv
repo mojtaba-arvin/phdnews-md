@@ -1,0 +1,20 @@
+response_path,source_field,candidate_disposition,provisional_projection,evidence
+pk,permalinkKey,direct,identity.permalink_key,stable only as observed Build locator; DB key unverified
+content,content,direct,body_html,HTML preserved byte-for-byte
+dt,date(formatString: yyyy-MM-ddTHH:mm:ssZ),direct,dates.date_projection_dt,exact GraphQL format
+hm,date(formatString: HH:mm),direct,dates.date_projection_hm,exact GraphQL format
+jd,jalaliDate,direct,dates.jalali_date,separate Jalali field
+prk,parentPermalinkKey,direct,relationships.parent_permalink_key,14 replies resolve to 31 root topics
+hasParent,hasParent,direct,relationships.has_parent,31 false roots; 14 true replies
+rc,repliesCount,direct,extensions.legacy.replies_count,preserve source count; not recomputed
+cc,commentCount,direct,extensions.legacy.comment_count,nullable and preserved
+ct,commentType,direct,identity.comment_type,topic/comment source type
+usr.node.fn,author.name,retained_raw,extensions.legacy.author_projection,no stable author ID
+tags.nodes[].tn,hashtags.hashtag.name,retained_raw,extensions.legacy.tags,preserve all raw hashtag projections
+tags.nodes[].uri,hashtags.hashtag.uri,direct,relationships.tag_uri_locators,"URI is locator, not verified DB ID"
+tags.nodes[].tu,hashtags.hashtag.totalUsed,retained_raw,extensions.legacy.tag_total_used,not a membership count
+pf.*,profile.*,retained_raw,extensions.legacy.profile,all profile fields retained
+parent.node,wpParent,direct,relationships.parent_projection,partial/full projections retained separately
+co.node,commentedOn.node,direct,relationships.commented_on,all 45 point to special topics post key 964e
+topic,wpComment(permalinkKey: rootKey),direct,relationships.thread_root_projection,root topic projection
+allComments.comments,allWpComment(parentPermalinkKey),direct,relationships.children_projection,14 direct child projections; nested replies retained
