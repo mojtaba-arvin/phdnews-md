@@ -1,6 +1,6 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-023
-state: all_421_route_page_data_payloads_structurally_extracted
+run_id: phdnews-migration-20261213-024
+state: all_421_route_page_data_payloads_extracted_and_exactly_reconciled
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -18,6 +18,7 @@ completed:
   - 421_route_page_data_paths_pinned_in_manifest
   - all_421_route_page_data_json_payloads_fetched_and_parsed
   - zero_json_parse_errors_across_421_route_payloads
+  - exact_421_of_421_manifest_path_coverage_with_zero_duplicates
   - all_arrays_recursively_traversed_across_421_route_payloads
   - all_10_static_query_payloads_exhaustively_reconciled_separately
   - all_116_static_query_response_paths_present
@@ -27,6 +28,10 @@ progress:
   route_page_data_json_files: 421
   route_page_data_files_fetched: 421
   route_page_data_parse_errors: 0
+  route_page_data_exact_manifest_path_matches: 421
+  route_page_data_duplicate_paths: 0
+  route_page_data_missing_paths: 0
+  route_page_data_unexpected_paths: 0
   route_page_data_total_characters_processed: 5208722
   route_payload_batches: 25
   route_payload_array_path_patterns: 25
@@ -61,5 +66,5 @@ ci:
   reason: private_repository_on_free_plan
   policy: do_not_enable_or_modify_workflows; use reproducible local validation
   no_checks_bypassed_or_weakened: true
-next_step: reconcile_421_route_payload_shapes_against_13_graphql_operations_and_1719_field_paths_then_build_relationship_ledger_with_database_dependent_edges_unresolved
+next_step: reconcile_route_payload_shapes_against_13_graphql_operations_and_1719_field_paths_then_build_build_evidence_relationship_ledger_with_database_dependent_edges_unresolved
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
