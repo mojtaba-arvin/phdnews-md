@@ -3,33 +3,46 @@
 ## Evidence pins
 - Legacy source: `p1458/phdnews`, commit `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`.
 - Public Build: `p1458/phdnews`, commit `31e75b2f20d89b7b19db34a005246ea83cd8fae3`.
-- Page-data manifest: 432 JSON files; every manifest path and Git blob SHA was previously reconciled exactly (432/432).
-- GraphQL inventory: 13 operations, 604 unique response paths across the operation documents.
+- Page-data manifest: 432 JSON files; every manifest path and Git blob SHA was reconciled exactly (432/432).
+- GraphQL inventory: 13 operations and 604 unique response paths.
 
 ## Reconciliation method
-For each selected Build page, the page's `componentChunkName` was used to identify its Gatsby template and corresponding GraphQL operation. The comparison uses GraphQL **response paths** (aliases applied), not schema/source field names. Nested object selections are included. For arrays, the first available element is inspected; an empty array is classified separately instead of being treated as proof that the selected fields are unavailable.
+Each selected Build document was matched to its operation using `componentChunkName`. Comparisons use GraphQL response paths (aliases applied), not original schema field names. Nested object selections are included. For arrays, the first available element is inspected; empty arrays are classified separately.
 
-Each expected path is assigned one sample-level outcome:
-- `present`: the path exists in the selected page-data payload.
-- `null_or_absent_field`: the path terminates at a null or absent field in this sample. This is not evidence that the field is absent from the schema or all records.
-- `blocked_by_empty_array`: a parent array is empty in this sample, so child paths cannot be observed.
+Sample outcomes:
+- `present`: response path exists in the sample payload.
+- `null_or_absent_field`: the path ends at a null or absent field in this sample. This does not prove schema-wide absence.
+- `blocked_by_empty_array`: an ancestor array is empty, so nested paths cannot be observed in this sample.
 
-## Sample results
+## Ten operation samples
 
-| Build family | Route | GraphQL operation | Expected paths | Present | Null/absent in sample | Blocked by empty array |
+| Build family | Route | Operation | Expected paths | Present | Null/absent | Empty-array blocked |
 |---|---|---|---:|---:|---:|---:|
-| Channel archive page | `/channels/phd-test/page/3/` | `GET_CAT_POSTS` | 84 | 73 | 11 | 0 |
-| Hashtag index page | `/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/` | `GET_TAG_INDEX` | 213 | 83 | 12 | 118 |
-| Article page | `/shared/8f90/…/` | `GET_POST` | 149 | 72 | 15 | 62 |
-| Status page | `/status/738649/` | `GET_STATUS` | 234 | 114 | 86 | 34 |
-| Topics archive page | `/topics/page/5/` | `GET_TOPICS_PAGE` | 36 | 23 | 13 | 0 |
+| Home | `/` | `GET_POSTS` | 90 | 71 | 19 | 0 |
+| Channel index | `/channels/azad-university-phdtest/` | `GET_CAT_INDEX` | 213 | 84 | 11 | 118 |
+| Channel posts | `/channels/phd-test/page/3/` | `GET_CAT_POSTS` | 84 | 73 | 11 | 0 |
+| Channel topics | `/channels/english-language-test/topics/page/2/` | `GET_CAT_TOPICS` | 66 | 47 | 19 | 0 |
+| Hashtag index | `/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/` | `GET_TAG_INDEX` | 213 | 83 | 12 | 118 |
+| Hashtag posts | `/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/` | `GET_TAG_POSTS` | 84 | 73 | 11 | 0 |
+| Article | `/shared/8f90/…/` | `GET_POST` | 149 | 72 | 15 | 62 |
+| Shared route | `/shared/1982/` | `GET_SHARED` | 136 | 53 | 21 | 62 |
+| Status | `/status/738649/` | `GET_STATUS` | 234 | 114 | 86 | 34 |
+| Topics archive | `/topics/page/5/` | `GET_TOPICS_PAGE` | 36 | 23 | 13 | 0 |
 
-## Findings
-- The response-path comparison must use aliases. For example, the `GET_POST` query returns `post.toc` from source field `tableOfContents`; the Build payload contains the response key `toc`.
-- Empty arrays explain a substantial share of non-observed nested paths in the selected hashtag, article, and status examples. These paths must remain unresolved at corpus level until non-empty examples are checked.
-- Null/absent fields are retained as sample observations only. They are not assigned `unavailable` or `excluded` dispositions.
-- The sample coverage is intentionally representative, not exhaustive: five Build documents from a 432-document manifest. The remaining eight GraphQL operations and the full page-data corpus still require operation-family matching and reconciliation.
-- Static query page-data (for example Gatsby `sq/d` files) and route metadata documents do not correspond one-to-one with the 13 page-template GraphQL operations; they require a separate static-query inventory.
+## Operations without a matching route family in the pinned Build manifest
+The complete 432-path manifest contains no route path segment for:
+- `GET_CAT_REPLIES` — no `channels/*/replies/*` page-data route.
+- `GET_TAG_REPLIES` — no `hashtags/*/replies/*` page-data route.
+- `GET_TAG_TOPICS` — no `hashtags/*/topics/*` page-data route.
+
+This is a Build-manifest observation only. It does not prove the templates are unused, that the underlying data is empty, or that those routes were never available in another Build.
+
+## Findings and constraints
+- Alias-aware comparison is required. For example, `GET_POST` returns `post.toc` from source field `tableOfContents`; the Build JSON contains the response key `toc`.
+- Empty arrays explain many non-observed nested paths in category, article, shared, and status examples. Those paths remain unresolved at corpus level.
+- Null/absent fields are observations, not `unavailable` or `excluded` dispositions.
+- Ten of thirteen operations now have a representative Build sample. The three operations above lack matching route families in this pinned Build manifest.
+- Static-query JSON under `sq/d`, route metadata, and the remaining 432-document payload corpus require their own extraction/reconciliation. They are not interchangeable with template query responses.
 
 ## Explicitly not concluded
-This report does not establish full GraphQL schema validity, full payload extraction, database field coverage, relationship integrity, or semantic field dispositions. It does not interpret nulls as data loss. No source content values are reproduced.
+This report does not establish full GraphQL schema validity, full payload extraction, database field coverage, relationship integrity, or semantic field dispositions. It does not interpret nulls as data loss. No article bodies, user details, or other payload values are reproduced.
