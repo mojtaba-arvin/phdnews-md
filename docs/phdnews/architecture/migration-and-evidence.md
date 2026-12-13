@@ -87,8 +87,3 @@ Every unresolved or excluded value is an exception record with source identity, 
 9. **Operational readiness:** performance, repository size, security, rights, and maintenance costs are measured.
 
 No stage is complete merely because files were generated. Publish the exact source SHA, target SHA, extraction tool version, reports, and unresolved exception count.
-
-
-## Executable extraction protocol
-
-The detailed, versioned [PhDNews extraction model](../migration/extraction-model.md) defines source pinning, item-level inventory, adapter boundaries, the intermediate representation, field and relationship ledgers, checkpoints, exceptions, reconciliation metrics, privacy boundaries, and phase gates. The reusable [PhDNews Legacy Extraction Skill](../../../.agents/skills/phdnews-legacy-extraction/SKILL.md) operationalizes that protocol. Templates for inventories, mappings, exceptions, and run manifests live with the Skill.
