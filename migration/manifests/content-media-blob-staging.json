@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 48,
+  "created_blob_count": 56,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -435,6 +435,78 @@
       "size_bytes": 18560,
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
       "occurrences": 6
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+      "source_blob_sha": "01572c06609c23baa55b15a0e1a3f90a610904e3",
+      "destination_blob_sha": "01572c06609c23baa55b15a0e1a3f90a610904e3",
+      "size_bytes": 57832,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.webp",
+      "source_blob_sha": "69a2770d11de865af99c65c1e70765ed06dcab34",
+      "destination_blob_sha": "69a2770d11de865af99c65c1e70765ed06dcab34",
+      "size_bytes": 30638,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.jpg",
+      "source_blob_sha": "4244be563d0c5dd54cee721d7da64a24c6feaaf6",
+      "destination_blob_sha": "4244be563d0c5dd54cee721d7da64a24c6feaaf6",
+      "size_bytes": 26407,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.webp",
+      "source_blob_sha": "3c3962b2ec27db40acc5e77bd5215228cf4c4e81",
+      "destination_blob_sha": "3c3962b2ec27db40acc5e77bd5215228cf4c4e81",
+      "size_bytes": 13160,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.jpg",
+      "source_blob_sha": "27467703b8be0ab1ffd7b55665839efb41afb1c7",
+      "destination_blob_sha": "27467703b8be0ab1ffd7b55665839efb41afb1c7",
+      "size_bytes": 22347,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.webp",
+      "source_blob_sha": "47434cb32184d5a8340b95315a451ac2e41ee279",
+      "destination_blob_sha": "47434cb32184d5a8340b95315a451ac2e41ee279",
+      "size_bytes": 13620,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.jpg",
+      "source_blob_sha": "cfefa44e8e5c7b5439c215208706f89a92170ea0",
+      "destination_blob_sha": "cfefa44e8e5c7b5439c215208706f89a92170ea0",
+      "size_bytes": 27659,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.webp",
+      "source_blob_sha": "13220f44dc11088782094949b4803ef54b6db205",
+      "destination_blob_sha": "13220f44dc11088782094949b4803ef54b6db205",
+      "size_bytes": 15788,
+      "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 10
     }
   ],
   "planned_assets": [
