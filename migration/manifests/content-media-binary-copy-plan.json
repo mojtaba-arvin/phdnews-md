@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 138,
+  "to_copy": 130,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -2085,7 +2085,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].vs.s1\",\"result.data.pq.posts[1].vs.s1\",\"result.data.pq.posts[0].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
@@ -2101,7 +2101,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s0\",\"result.data.pq.posts[1].hs.s0\",\"result.data.pq.posts[0].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
@@ -2117,7 +2117,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s1\",\"result.data.pq.posts[1].hs.s1\",\"result.data.pq.posts[0].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
@@ -2133,7 +2133,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s0\",\"result.data.pq.posts[1].ss.s0\",\"result.data.pq.posts[0].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
@@ -2149,7 +2149,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json\",\"gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/page-data.json\",\"gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s1\",\"result.data.pq.posts[1].ss.s1\",\"result.data.pq.posts[0].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
@@ -2165,7 +2165,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/سوالات_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مدت_زمان_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارت_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/تاریخ-آزمون-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s0\",\"result.data.pq.posts[1].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
@@ -2181,7 +2181,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/سوالات_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مدت_زمان_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارت_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/تاریخ-آزمون-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s1\",\"result.data.pq.posts[1].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
@@ -2197,7 +2197,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json\",\"gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/سوالات_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/hashtags/مدت_زمان_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/کارت_آزمون_دکتری_1401/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/page-data.json\",\"gatsby-site/public/page-data/shared/44d4/تاریخ-آزمون-دکتری-1401/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s0\",\"result.data.pq.posts[1].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 128,
-  "remaining_to_copy": 138
+  "copied": 136,
+  "remaining_to_copy": 130
 }
