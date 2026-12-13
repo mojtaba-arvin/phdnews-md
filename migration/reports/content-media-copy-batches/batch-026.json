@@ -1,0 +1,71 @@
+{
+  "batch": 26,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 419494,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
+      "source_blob_sha": "fab31c645bcbacd47e0e205e402eeec388f4ac86",
+      "destination_blob_sha": "fab31c645bcbacd47e0e205e402eeec388f4ac86",
+      "size_bytes": 20456
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_blob_sha": "3bc566dbef65693b6b0fe2858849855b0059de3a",
+      "destination_blob_sha": "3bc566dbef65693b6b0fe2858849855b0059de3a",
+      "size_bytes": 118507
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_blob_sha": "b351701f5f398d8de5d5758e6aa3d9485a16c504",
+      "destination_blob_sha": "b351701f5f398d8de5d5758e6aa3d9485a16c504",
+      "size_bytes": 67298
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_blob_sha": "2fcedd2b3ae52814147a919276dfac4ffc624d06",
+      "destination_blob_sha": "2fcedd2b3ae52814147a919276dfac4ffc624d06",
+      "size_bytes": 71138
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_blob_sha": "db86e1ce49bf4abaff508a074ec5121b00f6c9a5",
+      "destination_blob_sha": "db86e1ce49bf4abaff508a074ec5121b00f6c9a5",
+      "size_bytes": 42428
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_blob_sha": "919dbe0ad56c88d7c1df0f6e35a1204dbf239240",
+      "destination_blob_sha": "919dbe0ad56c88d7c1df0f6e35a1204dbf239240",
+      "size_bytes": 41264
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_blob_sha": "ad174730daef7cf5f32d27026c0d09d78a9213c1",
+      "destination_blob_sha": "ad174730daef7cf5f32d27026c0d09d78a9213c1",
+      "size_bytes": 26154
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_blob_sha": "49e35f636f50f955e174e4cc2405c37bb38338ae",
+      "destination_blob_sha": "49e35f636f50f955e174e4cc2405c37bb38338ae",
+      "size_bytes": 32249
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
