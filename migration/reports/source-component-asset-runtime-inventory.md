@@ -35,7 +35,7 @@ The following source files are preserved byte-for-byte as UTF-8 content in migra
 - Core helpers, browser hooks and 404 page: 16 files in `migration/snapshots/source/core-hooks-and-error-page.json`.
 - Layout, header, picture, post-picture, pagination, list and topic renderers: 10 files in `migration/snapshots/source/rendering-components.json`.
 - All five Gatsby page-generation utilities: `migration/snapshots/source/gatsby-page-generation-utils.json`.
-- All 32 SCSS files are preserved across `styles-part-001.json`, `styles-part-002.json`, and `styles-part-003.json`.
+- All 31 files under `gatsby-site/src/scss` are preserved across `styles-part-001.json`, `styles-part-002.json`, and `styles-part-003.json`; the remaining `components/style-modules/all.module.scss` is preserved in `migration/reports/style-system-inventory.json`.
 
 ## Page-generation and route contract
 
@@ -84,7 +84,7 @@ Templates: `index.js`, `post.js`, `shared.js`, `status.js`, `topics-archive.js`,
 - `gatsby-site/public`: 1,892 files.
 - Combined inventory: 1,910 entries with path and Git blob ID.
 - The combined extension counts include generated page-data JSON, HTML, XML/RSS/sitemap, JS bundles, CSS, source maps and a small set of local image/icon assets. These must not be treated as 1,910 media assets.
-- Several prominent images, logos, ad creatives and a video are remote URLs embedded in components/configuration. Remote URL references are preserved in source snapshots but remote bytes have not yet been downloaded or content-hashed.
+- Several prominent images, logos, ad creatives and a video are remote URLs embedded in components/configuration. 65 source URL references have been extracted into `migration/inventory/assets/remote-url-reference-inventory.csv` and classified as media, API, social, analytics or other external links. Remote bytes have not yet been downloaded or content-hashed.
 - Full taxonomy page-data payload bytes are not yet materialized in the destination; the 298 path batches are retained as extraction/reconciliation evidence.
 
 ## Style-system evidence
