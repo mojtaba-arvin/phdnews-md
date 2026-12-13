@@ -1,0 +1,71 @@
+{
+  "batch": 31,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 290150,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
+      "source_blob_sha": "dac9ad1ea9f8523a11cefba47430e34e47bf2ad8",
+      "destination_blob_sha": "dac9ad1ea9f8523a11cefba47430e34e47bf2ad8",
+      "size_bytes": 37922
+    },
+    {
+      "source_path": "docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
+      "source_blob_sha": "d713288cb682a44e9cd86a857fe5932ea4c61425",
+      "destination_blob_sha": "d713288cb682a44e9cd86a857fe5932ea4c61425",
+      "size_bytes": 93030
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "source_blob_sha": "e207a51d88b2416093d6736f5bd30e470a9fba9c",
+      "destination_blob_sha": "e207a51d88b2416093d6736f5bd30e470a9fba9c",
+      "size_bytes": 38513
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "source_blob_sha": "2a8b806886f27321e905e0452371121c394be7f2",
+      "destination_blob_sha": "2a8b806886f27321e905e0452371121c394be7f2",
+      "size_bytes": 20800
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "source_blob_sha": "831a356b05d3c2e46d46ef18f821816d807a5959",
+      "destination_blob_sha": "831a356b05d3c2e46d46ef18f821816d807a5959",
+      "size_bytes": 27796
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "source_blob_sha": "1efcd89ff6e15995b8736c160fc2400465e02864",
+      "destination_blob_sha": "1efcd89ff6e15995b8736c160fc2400465e02864",
+      "size_bytes": 16684
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.jpg",
+      "source_blob_sha": "d0c02f6c666e7f40875a4032baeef339ee316468",
+      "destination_blob_sha": "d0c02f6c666e7f40875a4032baeef339ee316468",
+      "size_bytes": 34163
+    },
+    {
+      "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.webp",
+      "source_blob_sha": "7be7f13edbf2c3310114ba8932ad97a373102bae",
+      "destination_blob_sha": "7be7f13edbf2c3310114ba8932ad97a373102bae",
+      "size_bytes": 21242
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
