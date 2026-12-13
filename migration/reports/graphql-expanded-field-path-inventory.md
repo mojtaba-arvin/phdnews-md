@@ -1,0 +1,2265 @@
+# Expanded GraphQL field-path inventory
+
+## Pinned source
+- GitLab project `p1458/phdnews` (32649120)
+- Commit `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`
+- 13 Gatsby template GraphQL tagged documents.
+
+## Parser results
+- Documents retrieved: 13
+- Documents parsed: 13
+- Parse errors: 0
+- Operations expanded: 13
+- Unique fragment definitions: 4
+- Duplicate fragment definitions: 2
+- Structurally identical duplicates: 2
+- Conflicting duplicate definitions: 0
+- Unresolved fragments/cycles during expansion: 0
+- Unique expanded response paths: 604
+
+The tokenizer skips GraphQL comments, quoted strings, and block strings. The recursive parser handles operation and fragment definitions, aliases, nested selection sets, inline fragments, directives, argument groups, and named fragment expansion. Both response paths (aliases applied) and source field paths (original field names) are retained.
+
+No parse errors.
+
+### Duplicate fragment definitions
+- `postSeoFields`: gatsby-site/src/templates/index.js and gatsby-site/src/templates/shared.js; structurally identical: true.
+- `termSeoFields`: gatsby-site/src/templates/cat-index.js and gatsby-site/src/templates/tag-index.js; structurally identical: true.
+
+## Operation paths
+### GET_CAT_INDEX — `gatsby-site/src/templates/cat-index.js`
+- response `cat` ← source `wpCategory` (alias `cat`)
+- response `cat.uri` ← source `cat.uri`
+- response `cat.sl` ← source `cat.slug` (alias `sl`)
+- response `cat.des` ← source `cat.description` (alias `des`)
+- response `cat.tn` ← source `cat.name` (alias `tn`)
+- response `cat.pc` ← source `cat.count` (alias `pc`)
+- response `cat.tc` ← source `cat.topicCount` (alias `tc`)
+- response `cat.rc` ← source `cat.replyCount` (alias `rc`)
+- response `cat.tu` ← source `cat.totalUsed` (alias `tu`)
+- response `cat.sb` ← source `cat.subscription` (alias `sb`)
+- response `cat.sb.st` ← source `cat.sb.subscriptionTitle` (alias `st`)
+- response `cat.ps` ← source `cat.pageShortTitle` (alias `ps`)
+- response `cat.ps.sTitle` ← source `cat.ps.shortTitle` (alias `sTitle`)
+- response `cat.fb` ← source `cat.faqBlock` (alias `fb`)
+- response `cat.fb.fg` ← source `cat.fb.faqGroup` (alias `fg`)
+- response `cat.fb.fg.atb` ← source `cat.fb.fg.addToBody` (alias `atb`)
+- response `cat.fb.fg.ah` ← source `cat.fb.fg.answerHtml` (alias `ah`)
+- response `cat.fb.fg.qt` ← source `cat.fb.fg.questionText` (alias `qt`)
+- response `cat.seo` ← source `cat.seo`
+- response `cat.seo.title` ← source `cat.seo.title`
+- response `cat.seo.md` ← source `cat.seo.metaDesc` (alias `md`)
+- response `cat.seo.ot` ← source `cat.seo.opengraphTitle` (alias `ot`)
+- response `cat.seo.od` ← source `cat.seo.opengraphDescription` (alias `od`)
+- response `cat.seo.oi` ← source `cat.seo.opengraphImage` (alias `oi`)
+- response `cat.seo.oi.at` ← source `cat.seo.oi.altText` (alias `at`)
+- response `cat.seo.oi.su` ← source `cat.seo.oi.sourceUrl` (alias `su`)
+- response `cat.seo.tt` ← source `cat.seo.twitterTitle` (alias `tt`)
+- response `cat.seo.td` ← source `cat.seo.twitterDescription` (alias `td`)
+- response `cat.seo.ti` ← source `cat.seo.twitterImage` (alias `ti`)
+- response `cat.seo.ti.at` ← source `cat.seo.ti.altText` (alias `at`)
+- response `cat.seo.ti.su` ← source `cat.seo.ti.sourceUrl` (alias `su`)
+- response `cat.seo.ca` ← source `cat.seo.canonical` (alias `ca`)
+- response `cat.seo.sc` ← source `cat.seo.schema` (alias `sc`)
+- response `cat.seo.sc.raw` ← source `cat.seo.sc.raw`
+- response `cat.seo.bc` ← source `cat.seo.breadcrumbs` (alias `bc`)
+- response `cat.seo.bc.text` ← source `cat.seo.bc.text`
+- response `cat.seo.bc.url` ← source `cat.seo.bc.url`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.topics` ← source `tp.nodes` (alias `topics`)
+- response `tp.topics.pk` ← source `tp.topics.permalinkKey` (alias `pk`)
+- response `tp.topics.content` ← source `tp.topics.content`
+- response `tp.topics.dt` ← source `tp.topics.date` (alias `dt`)
+- response `tp.topics.hm` ← source `tp.topics.date` (alias `hm`)
+- response `tp.topics.jd` ← source `tp.topics.jalaliDate` (alias `jd`)
+- response `tp.topics.prk` ← source `tp.topics.parentPermalinkKey` (alias `prk`)
+- response `tp.topics.hasParent` ← source `tp.topics.hasParent`
+- response `tp.topics.rc` ← source `tp.topics.repliesCount` (alias `rc`)
+- response `tp.topics.cc` ← source `tp.topics.commentCount` (alias `cc`)
+- response `tp.topics.ct` ← source `tp.topics.commentType` (alias `ct`)
+- response `tp.topics.usr` ← source `tp.topics.author` (alias `usr`)
+- response `tp.topics.usr.node` ← source `tp.topics.usr.node`
+- response `tp.topics.usr.node.fn` ← source `tp.topics.usr.node.name` (alias `fn`)
+- response `tp.topics.tags` ← source `tp.topics.hashtags` (alias `tags`)
+- response `tp.topics.tags.nodes` ← source `tp.topics.tags.hashtag` (alias `nodes`)
+- response `tp.topics.tags.nodes.tn` ← source `tp.topics.tags.nodes.name` (alias `tn`)
+- response `tp.topics.tags.nodes.uri` ← source `tp.topics.tags.nodes.uri`
+- response `tp.topics.tags.nodes.tu` ← source `tp.topics.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.topics.pf` ← source `tp.topics.profile` (alias `pf`)
+- response `tp.topics.pf.pn` ← source `tp.topics.pf.profileName` (alias `pn`)
+- response `tp.topics.pf.hl` ← source `tp.topics.pf.headline` (alias `hl`)
+- response `tp.topics.pf.ic` ← source `tp.topics.pf.iconClass` (alias `ic`)
+- response `tp.topics.pf.ac` ← source `tp.topics.pf.avatarClass` (alias `ac`)
+- response `tp.topics.pf.ir` ← source `tp.topics.pf.isRoyal` (alias `ir`)
+- response `tp.topics.pf.sj` ← source `tp.topics.pf.src48x48Jpg` (alias `sj`)
+- response `tp.topics.pf.sw` ← source `tp.topics.pf.src48x48Webp` (alias `sw`)
+- response `tp.topics.pf.sj1` ← source `tp.topics.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.topics.pf.sw1` ← source `tp.topics.pf.src320x320Webp` (alias `sw1`)
+- response `tp.topics.pf.tw` ← source `tp.topics.pf.twitter` (alias `tw`)
+- response `tp.topics.pf.in` ← source `tp.topics.pf.instagram` (alias `in`)
+- response `tp.topics.co` ← source `tp.topics.commentedOn` (alias `co`)
+- response `tp.topics.co.node` ← source `tp.topics.co.node`
+- response `tp.topics.co.node.pk` ← source `tp.topics.co.node.permalinkKey` (alias `pk`)
+- response `tp.topics.co.node.sl` ← source `tp.topics.co.node.slug` (alias `sl`)
+- response `rp` ← source `allWpComment` (alias `rp`)
+- response `rp.replies` ← source `rp.nodes` (alias `replies`)
+- response `rp.replies.pk` ← source `rp.replies.permalinkKey` (alias `pk`)
+- response `rp.replies.content` ← source `rp.replies.content`
+- response `rp.replies.dt` ← source `rp.replies.date` (alias `dt`)
+- response `rp.replies.hm` ← source `rp.replies.date` (alias `hm`)
+- response `rp.replies.jd` ← source `rp.replies.jalaliDate` (alias `jd`)
+- response `rp.replies.prk` ← source `rp.replies.parentPermalinkKey` (alias `prk`)
+- response `rp.replies.hasParent` ← source `rp.replies.hasParent`
+- response `rp.replies.rc` ← source `rp.replies.repliesCount` (alias `rc`)
+- response `rp.replies.cc` ← source `rp.replies.commentCount` (alias `cc`)
+- response `rp.replies.ct` ← source `rp.replies.commentType` (alias `ct`)
+- response `rp.replies.usr` ← source `rp.replies.author` (alias `usr`)
+- response `rp.replies.usr.node` ← source `rp.replies.usr.node`
+- response `rp.replies.usr.node.fn` ← source `rp.replies.usr.node.name` (alias `fn`)
+- response `rp.replies.tags` ← source `rp.replies.hashtags` (alias `tags`)
+- response `rp.replies.tags.nodes` ← source `rp.replies.tags.hashtag` (alias `nodes`)
+- response `rp.replies.tags.nodes.tn` ← source `rp.replies.tags.nodes.name` (alias `tn`)
+- response `rp.replies.tags.nodes.uri` ← source `rp.replies.tags.nodes.uri`
+- response `rp.replies.tags.nodes.tu` ← source `rp.replies.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.pf` ← source `rp.replies.profile` (alias `pf`)
+- response `rp.replies.pf.pn` ← source `rp.replies.pf.profileName` (alias `pn`)
+- response `rp.replies.pf.hl` ← source `rp.replies.pf.headline` (alias `hl`)
+- response `rp.replies.pf.ic` ← source `rp.replies.pf.iconClass` (alias `ic`)
+- response `rp.replies.pf.ac` ← source `rp.replies.pf.avatarClass` (alias `ac`)
+- response `rp.replies.pf.ir` ← source `rp.replies.pf.isRoyal` (alias `ir`)
+- response `rp.replies.pf.sj` ← source `rp.replies.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.pf.sw` ← source `rp.replies.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.pf.sj1` ← source `rp.replies.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.pf.sw1` ← source `rp.replies.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.pf.tw` ← source `rp.replies.pf.twitter` (alias `tw`)
+- response `rp.replies.pf.in` ← source `rp.replies.pf.instagram` (alias `in`)
+- response `rp.replies.co` ← source `rp.replies.commentedOn` (alias `co`)
+- response `rp.replies.co.node` ← source `rp.replies.co.node`
+- response `rp.replies.co.node.seo` ← source `rp.replies.co.node.seo`
+- response `rp.replies.co.node.seo.title` ← source `rp.replies.co.node.seo.title`
+- response `rp.replies.co.node.seo.rt` ← source `rp.replies.co.node.seo.readingTime` (alias `rt`)
+- response `rp.replies.co.node.cc` ← source `rp.replies.co.node.commentCount` (alias `cc`)
+- response `rp.replies.co.node.uri` ← source `rp.replies.co.node.uri`
+- response `rp.replies.co.node.sl` ← source `rp.replies.co.node.slug` (alias `sl`)
+- response `rp.replies.co.node.pk` ← source `rp.replies.co.node.permalinkKey` (alias `pk`)
+- response `rp.replies.co.node.dt` ← source `rp.replies.co.node.date` (alias `dt`)
+- response `rp.replies.co.node.ud` ← source `rp.replies.co.node.date` (alias `ud`)
+- response `rp.replies.co.node.hm` ← source `rp.replies.co.node.date` (alias `hm`)
+- response `rp.replies.co.node.jd` ← source `rp.replies.co.node.jalaliDate` (alias `jd`)
+- response `rp.replies.co.node.title` ← source `rp.replies.co.node.title`
+- response `rp.replies.co.node.qt` ← source `rp.replies.co.node.quote` (alias `qt`)
+- response `rp.replies.co.node.qt.text` ← source `rp.replies.co.node.qt.text`
+- response `rp.replies.co.node.it` ← source `rp.replies.co.node.imgText` (alias `it`)
+- response `rp.replies.co.node.it.alt` ← source `rp.replies.co.node.it.alt`
+- response `rp.replies.co.node.it.fc` ← source `rp.replies.co.node.it.figcaption` (alias `fc`)
+- response `rp.replies.co.node.it.bc` ← source `rp.replies.co.node.it.backgroundColor` (alias `bc`)
+- response `rp.replies.co.node.vs` ← source `rp.replies.co.node.verticalSources` (alias `vs`)
+- response `rp.replies.co.node.vs.s0` ← source `rp.replies.co.node.vs.src500x889Jpg` (alias `s0`)
+- response `rp.replies.co.node.vs.s1` ← source `rp.replies.co.node.vs.src500x889Webp` (alias `s1`)
+- response `rp.replies.co.node.hs` ← source `rp.replies.co.node.horizontalSources` (alias `hs`)
+- response `rp.replies.co.node.hs.s0` ← source `rp.replies.co.node.hs.src640x360Jpg` (alias `s0`)
+- response `rp.replies.co.node.hs.s1` ← source `rp.replies.co.node.hs.src640x360Webp` (alias `s1`)
+- response `rp.replies.co.node.hs.s2` ← source `rp.replies.co.node.hs.src1280x720Jpg` (alias `s2`)
+- response `rp.replies.co.node.hs.s3` ← source `rp.replies.co.node.hs.src1280x720Webp` (alias `s3`)
+- response `rp.replies.co.node.ss` ← source `rp.replies.co.node.squareSources` (alias `ss`)
+- response `rp.replies.co.node.ss.s0` ← source `rp.replies.co.node.ss.src640x640Jpg` (alias `s0`)
+- response `rp.replies.co.node.ss.s1` ← source `rp.replies.co.node.ss.src640x640Webp` (alias `s1`)
+- response `rp.replies.co.node.ss.s2` ← source `rp.replies.co.node.ss.src1280x1280Jpg` (alias `s2`)
+- response `rp.replies.co.node.ss.s3` ← source `rp.replies.co.node.ss.src1280x1280Webp` (alias `s3`)
+- response `rp.replies.co.node.tags` ← source `rp.replies.co.node.tags`
+- response `rp.replies.co.node.tags.nodes` ← source `rp.replies.co.node.tags.nodes`
+- response `rp.replies.co.node.tags.nodes.tn` ← source `rp.replies.co.node.tags.nodes.name` (alias `tn`)
+- response `rp.replies.co.node.tags.nodes.uri` ← source `rp.replies.co.node.tags.nodes.uri`
+- response `rp.replies.co.node.tags.nodes.tu` ← source `rp.replies.co.node.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.co.node.tags.nodes.sl` ← source `rp.replies.co.node.tags.nodes.slug` (alias `sl`)
+- response `rp.replies.co.node.usr` ← source `rp.replies.co.node.author` (alias `usr`)
+- response `rp.replies.co.node.usr.node` ← source `rp.replies.co.node.usr.node`
+- response `rp.replies.co.node.usr.node.fn` ← source `rp.replies.co.node.usr.node.name` (alias `fn`)
+- response `rp.replies.co.node.usr.node.pf` ← source `rp.replies.co.node.usr.node.profile` (alias `pf`)
+- response `rp.replies.co.node.usr.node.pf.pn` ← source `rp.replies.co.node.usr.node.pf.profileName` (alias `pn`)
+- response `rp.replies.co.node.usr.node.pf.hl` ← source `rp.replies.co.node.usr.node.pf.headline` (alias `hl`)
+- response `rp.replies.co.node.usr.node.pf.ic` ← source `rp.replies.co.node.usr.node.pf.iconClass` (alias `ic`)
+- response `rp.replies.co.node.usr.node.pf.ac` ← source `rp.replies.co.node.usr.node.pf.avatarClass` (alias `ac`)
+- response `rp.replies.co.node.usr.node.pf.ir` ← source `rp.replies.co.node.usr.node.pf.isRoyal` (alias `ir`)
+- response `rp.replies.co.node.usr.node.pf.sj` ← source `rp.replies.co.node.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.co.node.usr.node.pf.sw` ← source `rp.replies.co.node.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.co.node.usr.node.pf.sj1` ← source `rp.replies.co.node.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.co.node.usr.node.pf.sw1` ← source `rp.replies.co.node.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.co.node.usr.node.pf.tw` ← source `rp.replies.co.node.usr.node.pf.twitter` (alias `tw`)
+- response `rp.replies.co.node.usr.node.pf.in` ← source `rp.replies.co.node.usr.node.pf.instagram` (alias `in`)
+- response `pq` ← source `allWpPost` (alias `pq`)
+- response `pq.posts` ← source `pq.nodes` (alias `posts`)
+- response `pq.posts.seo` ← source `pq.posts.seo`
+- response `pq.posts.seo.title` ← source `pq.posts.seo.title`
+- response `pq.posts.seo.rt` ← source `pq.posts.seo.readingTime` (alias `rt`)
+- response `pq.posts.cc` ← source `pq.posts.commentCount` (alias `cc`)
+- response `pq.posts.uri` ← source `pq.posts.uri`
+- response `pq.posts.sl` ← source `pq.posts.slug` (alias `sl`)
+- response `pq.posts.pk` ← source `pq.posts.permalinkKey` (alias `pk`)
+- response `pq.posts.dt` ← source `pq.posts.date` (alias `dt`)
+- response `pq.posts.ud` ← source `pq.posts.date` (alias `ud`)
+- response `pq.posts.hm` ← source `pq.posts.date` (alias `hm`)
+- response `pq.posts.jd` ← source `pq.posts.jalaliDate` (alias `jd`)
+- response `pq.posts.title` ← source `pq.posts.title`
+- response `pq.posts.qt` ← source `pq.posts.quote` (alias `qt`)
+- response `pq.posts.qt.text` ← source `pq.posts.qt.text`
+- response `pq.posts.it` ← source `pq.posts.imgText` (alias `it`)
+- response `pq.posts.it.alt` ← source `pq.posts.it.alt`
+- response `pq.posts.it.fc` ← source `pq.posts.it.figcaption` (alias `fc`)
+- response `pq.posts.it.bc` ← source `pq.posts.it.backgroundColor` (alias `bc`)
+- response `pq.posts.vs` ← source `pq.posts.verticalSources` (alias `vs`)
+- response `pq.posts.vs.s0` ← source `pq.posts.vs.src500x889Jpg` (alias `s0`)
+- response `pq.posts.vs.s1` ← source `pq.posts.vs.src500x889Webp` (alias `s1`)
+- response `pq.posts.hs` ← source `pq.posts.horizontalSources` (alias `hs`)
+- response `pq.posts.hs.s0` ← source `pq.posts.hs.src640x360Jpg` (alias `s0`)
+- response `pq.posts.hs.s1` ← source `pq.posts.hs.src640x360Webp` (alias `s1`)
+- response `pq.posts.hs.s2` ← source `pq.posts.hs.src1280x720Jpg` (alias `s2`)
+- response `pq.posts.hs.s3` ← source `pq.posts.hs.src1280x720Webp` (alias `s3`)
+- response `pq.posts.ss` ← source `pq.posts.squareSources` (alias `ss`)
+- response `pq.posts.ss.s0` ← source `pq.posts.ss.src640x640Jpg` (alias `s0`)
+- response `pq.posts.ss.s1` ← source `pq.posts.ss.src640x640Webp` (alias `s1`)
+- response `pq.posts.ss.s2` ← source `pq.posts.ss.src1280x1280Jpg` (alias `s2`)
+- response `pq.posts.ss.s3` ← source `pq.posts.ss.src1280x1280Webp` (alias `s3`)
+- response `pq.posts.tags` ← source `pq.posts.tags`
+- response `pq.posts.tags.nodes` ← source `pq.posts.tags.nodes`
+- response `pq.posts.tags.nodes.tn` ← source `pq.posts.tags.nodes.name` (alias `tn`)
+- response `pq.posts.tags.nodes.uri` ← source `pq.posts.tags.nodes.uri`
+- response `pq.posts.tags.nodes.tu` ← source `pq.posts.tags.nodes.totalUsed` (alias `tu`)
+- response `pq.posts.tags.nodes.sl` ← source `pq.posts.tags.nodes.slug` (alias `sl`)
+- response `pq.posts.usr` ← source `pq.posts.author` (alias `usr`)
+- response `pq.posts.usr.node` ← source `pq.posts.usr.node`
+- response `pq.posts.usr.node.fn` ← source `pq.posts.usr.node.name` (alias `fn`)
+- response `pq.posts.usr.node.pf` ← source `pq.posts.usr.node.profile` (alias `pf`)
+- response `pq.posts.usr.node.pf.pn` ← source `pq.posts.usr.node.pf.profileName` (alias `pn`)
+- response `pq.posts.usr.node.pf.hl` ← source `pq.posts.usr.node.pf.headline` (alias `hl`)
+- response `pq.posts.usr.node.pf.ic` ← source `pq.posts.usr.node.pf.iconClass` (alias `ic`)
+- response `pq.posts.usr.node.pf.ac` ← source `pq.posts.usr.node.pf.avatarClass` (alias `ac`)
+- response `pq.posts.usr.node.pf.ir` ← source `pq.posts.usr.node.pf.isRoyal` (alias `ir`)
+- response `pq.posts.usr.node.pf.sj` ← source `pq.posts.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `pq.posts.usr.node.pf.sw` ← source `pq.posts.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `pq.posts.usr.node.pf.sj1` ← source `pq.posts.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `pq.posts.usr.node.pf.sw1` ← source `pq.posts.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `pq.posts.usr.node.pf.tw` ← source `pq.posts.usr.node.pf.twitter` (alias `tw`)
+- response `pq.posts.usr.node.pf.in` ← source `pq.posts.usr.node.pf.instagram` (alias `in`)
+
+### GET_CAT_POSTS — `gatsby-site/src/templates/cat-posts.js`
+- response `cat` ← source `wpCategory` (alias `cat`)
+- response `cat.uri` ← source `cat.uri`
+- response `cat.sl` ← source `cat.slug` (alias `sl`)
+- response `cat.des` ← source `cat.description` (alias `des`)
+- response `cat.tn` ← source `cat.name` (alias `tn`)
+- response `cat.pc` ← source `cat.count` (alias `pc`)
+- response `cat.tc` ← source `cat.topicCount` (alias `tc`)
+- response `cat.rc` ← source `cat.replyCount` (alias `rc`)
+- response `cat.tu` ← source `cat.totalUsed` (alias `tu`)
+- response `cat.sb` ← source `cat.subscription` (alias `sb`)
+- response `cat.sb.st` ← source `cat.sb.subscriptionTitle` (alias `st`)
+- response `cat.seo` ← source `cat.seo`
+- response `cat.seo.title` ← source `cat.seo.title`
+- response `cat.seo.md` ← source `cat.seo.metaDesc` (alias `md`)
+- response `cat.seo.ot` ← source `cat.seo.opengraphTitle` (alias `ot`)
+- response `cat.seo.od` ← source `cat.seo.opengraphDescription` (alias `od`)
+- response `cat.seo.oi` ← source `cat.seo.opengraphImage` (alias `oi`)
+- response `cat.seo.oi.at` ← source `cat.seo.oi.altText` (alias `at`)
+- response `cat.seo.oi.su` ← source `cat.seo.oi.sourceUrl` (alias `su`)
+- response `cat.seo.tt` ← source `cat.seo.twitterTitle` (alias `tt`)
+- response `cat.seo.td` ← source `cat.seo.twitterDescription` (alias `td`)
+- response `cat.seo.ti` ← source `cat.seo.twitterImage` (alias `ti`)
+- response `cat.seo.ti.at` ← source `cat.seo.ti.altText` (alias `at`)
+- response `cat.seo.ti.su` ← source `cat.seo.ti.sourceUrl` (alias `su`)
+- response `cat.seo.ca` ← source `cat.seo.canonical` (alias `ca`)
+- response `cat.seo.sc` ← source `cat.seo.schema` (alias `sc`)
+- response `cat.seo.sc.raw` ← source `cat.seo.sc.raw`
+- response `cat.seo.bc` ← source `cat.seo.breadcrumbs` (alias `bc`)
+- response `cat.seo.bc.text` ← source `cat.seo.bc.text`
+- response `cat.seo.bc.url` ← source `cat.seo.bc.url`
+- response `pq` ← source `allWpPost` (alias `pq`)
+- response `pq.posts` ← source `pq.nodes` (alias `posts`)
+- response `pq.posts.seo` ← source `pq.posts.seo`
+- response `pq.posts.seo.title` ← source `pq.posts.seo.title`
+- response `pq.posts.seo.rt` ← source `pq.posts.seo.readingTime` (alias `rt`)
+- response `pq.posts.cc` ← source `pq.posts.commentCount` (alias `cc`)
+- response `pq.posts.uri` ← source `pq.posts.uri`
+- response `pq.posts.sl` ← source `pq.posts.slug` (alias `sl`)
+- response `pq.posts.pk` ← source `pq.posts.permalinkKey` (alias `pk`)
+- response `pq.posts.dt` ← source `pq.posts.date` (alias `dt`)
+- response `pq.posts.ud` ← source `pq.posts.date` (alias `ud`)
+- response `pq.posts.hm` ← source `pq.posts.date` (alias `hm`)
+- response `pq.posts.jd` ← source `pq.posts.jalaliDate` (alias `jd`)
+- response `pq.posts.title` ← source `pq.posts.title`
+- response `pq.posts.qt` ← source `pq.posts.quote` (alias `qt`)
+- response `pq.posts.qt.text` ← source `pq.posts.qt.text`
+- response `pq.posts.it` ← source `pq.posts.imgText` (alias `it`)
+- response `pq.posts.it.alt` ← source `pq.posts.it.alt`
+- response `pq.posts.it.fc` ← source `pq.posts.it.figcaption` (alias `fc`)
+- response `pq.posts.it.bc` ← source `pq.posts.it.backgroundColor` (alias `bc`)
+- response `pq.posts.vs` ← source `pq.posts.verticalSources` (alias `vs`)
+- response `pq.posts.vs.s0` ← source `pq.posts.vs.src500x889Jpg` (alias `s0`)
+- response `pq.posts.vs.s1` ← source `pq.posts.vs.src500x889Webp` (alias `s1`)
+- response `pq.posts.hs` ← source `pq.posts.horizontalSources` (alias `hs`)
+- response `pq.posts.hs.s0` ← source `pq.posts.hs.src640x360Jpg` (alias `s0`)
+- response `pq.posts.hs.s1` ← source `pq.posts.hs.src640x360Webp` (alias `s1`)
+- response `pq.posts.hs.s2` ← source `pq.posts.hs.src1280x720Jpg` (alias `s2`)
+- response `pq.posts.hs.s3` ← source `pq.posts.hs.src1280x720Webp` (alias `s3`)
+- response `pq.posts.ss` ← source `pq.posts.squareSources` (alias `ss`)
+- response `pq.posts.ss.s0` ← source `pq.posts.ss.src640x640Jpg` (alias `s0`)
+- response `pq.posts.ss.s1` ← source `pq.posts.ss.src640x640Webp` (alias `s1`)
+- response `pq.posts.ss.s2` ← source `pq.posts.ss.src1280x1280Jpg` (alias `s2`)
+- response `pq.posts.ss.s3` ← source `pq.posts.ss.src1280x1280Webp` (alias `s3`)
+- response `pq.posts.tags` ← source `pq.posts.tags`
+- response `pq.posts.tags.nodes` ← source `pq.posts.tags.nodes`
+- response `pq.posts.tags.nodes.tn` ← source `pq.posts.tags.nodes.name` (alias `tn`)
+- response `pq.posts.tags.nodes.uri` ← source `pq.posts.tags.nodes.uri`
+- response `pq.posts.tags.nodes.tu` ← source `pq.posts.tags.nodes.totalUsed` (alias `tu`)
+- response `pq.posts.tags.nodes.sl` ← source `pq.posts.tags.nodes.slug` (alias `sl`)
+- response `pq.posts.usr` ← source `pq.posts.author` (alias `usr`)
+- response `pq.posts.usr.node` ← source `pq.posts.usr.node`
+- response `pq.posts.usr.node.fn` ← source `pq.posts.usr.node.name` (alias `fn`)
+- response `pq.posts.usr.node.pf` ← source `pq.posts.usr.node.profile` (alias `pf`)
+- response `pq.posts.usr.node.pf.pn` ← source `pq.posts.usr.node.pf.profileName` (alias `pn`)
+- response `pq.posts.usr.node.pf.hl` ← source `pq.posts.usr.node.pf.headline` (alias `hl`)
+- response `pq.posts.usr.node.pf.ic` ← source `pq.posts.usr.node.pf.iconClass` (alias `ic`)
+- response `pq.posts.usr.node.pf.ac` ← source `pq.posts.usr.node.pf.avatarClass` (alias `ac`)
+- response `pq.posts.usr.node.pf.ir` ← source `pq.posts.usr.node.pf.isRoyal` (alias `ir`)
+- response `pq.posts.usr.node.pf.sj` ← source `pq.posts.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `pq.posts.usr.node.pf.sw` ← source `pq.posts.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `pq.posts.usr.node.pf.sj1` ← source `pq.posts.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `pq.posts.usr.node.pf.sw1` ← source `pq.posts.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `pq.posts.usr.node.pf.tw` ← source `pq.posts.usr.node.pf.twitter` (alias `tw`)
+- response `pq.posts.usr.node.pf.in` ← source `pq.posts.usr.node.pf.instagram` (alias `in`)
+
+### GET_CAT_REPLIES — `gatsby-site/src/templates/cat-replies.js`
+- response `cat` ← source `wpCategory` (alias `cat`)
+- response `cat.uri` ← source `cat.uri`
+- response `cat.sl` ← source `cat.slug` (alias `sl`)
+- response `cat.des` ← source `cat.description` (alias `des`)
+- response `cat.tn` ← source `cat.name` (alias `tn`)
+- response `cat.pc` ← source `cat.count` (alias `pc`)
+- response `cat.tc` ← source `cat.topicCount` (alias `tc`)
+- response `cat.rc` ← source `cat.replyCount` (alias `rc`)
+- response `cat.tu` ← source `cat.totalUsed` (alias `tu`)
+- response `cat.sb` ← source `cat.subscription` (alias `sb`)
+- response `cat.sb.st` ← source `cat.sb.subscriptionTitle` (alias `st`)
+- response `cat.seo` ← source `cat.seo`
+- response `cat.seo.title` ← source `cat.seo.title`
+- response `cat.seo.md` ← source `cat.seo.metaDesc` (alias `md`)
+- response `cat.seo.ot` ← source `cat.seo.opengraphTitle` (alias `ot`)
+- response `cat.seo.od` ← source `cat.seo.opengraphDescription` (alias `od`)
+- response `cat.seo.oi` ← source `cat.seo.opengraphImage` (alias `oi`)
+- response `cat.seo.oi.at` ← source `cat.seo.oi.altText` (alias `at`)
+- response `cat.seo.oi.su` ← source `cat.seo.oi.sourceUrl` (alias `su`)
+- response `cat.seo.tt` ← source `cat.seo.twitterTitle` (alias `tt`)
+- response `cat.seo.td` ← source `cat.seo.twitterDescription` (alias `td`)
+- response `cat.seo.ti` ← source `cat.seo.twitterImage` (alias `ti`)
+- response `cat.seo.ti.at` ← source `cat.seo.ti.altText` (alias `at`)
+- response `cat.seo.ti.su` ← source `cat.seo.ti.sourceUrl` (alias `su`)
+- response `cat.seo.ca` ← source `cat.seo.canonical` (alias `ca`)
+- response `cat.seo.sc` ← source `cat.seo.schema` (alias `sc`)
+- response `cat.seo.sc.raw` ← source `cat.seo.sc.raw`
+- response `cat.seo.bc` ← source `cat.seo.breadcrumbs` (alias `bc`)
+- response `cat.seo.bc.text` ← source `cat.seo.bc.text`
+- response `cat.seo.bc.url` ← source `cat.seo.bc.url`
+- response `rp` ← source `allWpComment` (alias `rp`)
+- response `rp.replies` ← source `rp.nodes` (alias `replies`)
+- response `rp.replies.pk` ← source `rp.replies.permalinkKey` (alias `pk`)
+- response `rp.replies.content` ← source `rp.replies.content`
+- response `rp.replies.dt` ← source `rp.replies.date` (alias `dt`)
+- response `rp.replies.hm` ← source `rp.replies.date` (alias `hm`)
+- response `rp.replies.jd` ← source `rp.replies.jalaliDate` (alias `jd`)
+- response `rp.replies.prk` ← source `rp.replies.parentPermalinkKey` (alias `prk`)
+- response `rp.replies.hasParent` ← source `rp.replies.hasParent`
+- response `rp.replies.rc` ← source `rp.replies.repliesCount` (alias `rc`)
+- response `rp.replies.cc` ← source `rp.replies.commentCount` (alias `cc`)
+- response `rp.replies.ct` ← source `rp.replies.commentType` (alias `ct`)
+- response `rp.replies.usr` ← source `rp.replies.author` (alias `usr`)
+- response `rp.replies.usr.node` ← source `rp.replies.usr.node`
+- response `rp.replies.usr.node.fn` ← source `rp.replies.usr.node.name` (alias `fn`)
+- response `rp.replies.tags` ← source `rp.replies.hashtags` (alias `tags`)
+- response `rp.replies.tags.nodes` ← source `rp.replies.tags.hashtag` (alias `nodes`)
+- response `rp.replies.tags.nodes.tn` ← source `rp.replies.tags.nodes.name` (alias `tn`)
+- response `rp.replies.tags.nodes.uri` ← source `rp.replies.tags.nodes.uri`
+- response `rp.replies.tags.nodes.tu` ← source `rp.replies.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.pf` ← source `rp.replies.profile` (alias `pf`)
+- response `rp.replies.pf.pn` ← source `rp.replies.pf.profileName` (alias `pn`)
+- response `rp.replies.pf.hl` ← source `rp.replies.pf.headline` (alias `hl`)
+- response `rp.replies.pf.ic` ← source `rp.replies.pf.iconClass` (alias `ic`)
+- response `rp.replies.pf.ac` ← source `rp.replies.pf.avatarClass` (alias `ac`)
+- response `rp.replies.pf.ir` ← source `rp.replies.pf.isRoyal` (alias `ir`)
+- response `rp.replies.pf.sj` ← source `rp.replies.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.pf.sw` ← source `rp.replies.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.pf.sj1` ← source `rp.replies.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.pf.sw1` ← source `rp.replies.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.pf.tw` ← source `rp.replies.pf.twitter` (alias `tw`)
+- response `rp.replies.pf.in` ← source `rp.replies.pf.instagram` (alias `in`)
+- response `rp.replies.co` ← source `rp.replies.commentedOn` (alias `co`)
+- response `rp.replies.co.node` ← source `rp.replies.co.node`
+- response `rp.replies.co.node.seo` ← source `rp.replies.co.node.seo`
+- response `rp.replies.co.node.seo.title` ← source `rp.replies.co.node.seo.title`
+- response `rp.replies.co.node.seo.rt` ← source `rp.replies.co.node.seo.readingTime` (alias `rt`)
+- response `rp.replies.co.node.cc` ← source `rp.replies.co.node.commentCount` (alias `cc`)
+- response `rp.replies.co.node.uri` ← source `rp.replies.co.node.uri`
+- response `rp.replies.co.node.sl` ← source `rp.replies.co.node.slug` (alias `sl`)
+- response `rp.replies.co.node.pk` ← source `rp.replies.co.node.permalinkKey` (alias `pk`)
+- response `rp.replies.co.node.dt` ← source `rp.replies.co.node.date` (alias `dt`)
+- response `rp.replies.co.node.ud` ← source `rp.replies.co.node.date` (alias `ud`)
+- response `rp.replies.co.node.hm` ← source `rp.replies.co.node.date` (alias `hm`)
+- response `rp.replies.co.node.jd` ← source `rp.replies.co.node.jalaliDate` (alias `jd`)
+- response `rp.replies.co.node.title` ← source `rp.replies.co.node.title`
+- response `rp.replies.co.node.qt` ← source `rp.replies.co.node.quote` (alias `qt`)
+- response `rp.replies.co.node.qt.text` ← source `rp.replies.co.node.qt.text`
+- response `rp.replies.co.node.it` ← source `rp.replies.co.node.imgText` (alias `it`)
+- response `rp.replies.co.node.it.alt` ← source `rp.replies.co.node.it.alt`
+- response `rp.replies.co.node.it.fc` ← source `rp.replies.co.node.it.figcaption` (alias `fc`)
+- response `rp.replies.co.node.it.bc` ← source `rp.replies.co.node.it.backgroundColor` (alias `bc`)
+- response `rp.replies.co.node.vs` ← source `rp.replies.co.node.verticalSources` (alias `vs`)
+- response `rp.replies.co.node.vs.s0` ← source `rp.replies.co.node.vs.src500x889Jpg` (alias `s0`)
+- response `rp.replies.co.node.vs.s1` ← source `rp.replies.co.node.vs.src500x889Webp` (alias `s1`)
+- response `rp.replies.co.node.hs` ← source `rp.replies.co.node.horizontalSources` (alias `hs`)
+- response `rp.replies.co.node.hs.s0` ← source `rp.replies.co.node.hs.src640x360Jpg` (alias `s0`)
+- response `rp.replies.co.node.hs.s1` ← source `rp.replies.co.node.hs.src640x360Webp` (alias `s1`)
+- response `rp.replies.co.node.hs.s2` ← source `rp.replies.co.node.hs.src1280x720Jpg` (alias `s2`)
+- response `rp.replies.co.node.hs.s3` ← source `rp.replies.co.node.hs.src1280x720Webp` (alias `s3`)
+- response `rp.replies.co.node.ss` ← source `rp.replies.co.node.squareSources` (alias `ss`)
+- response `rp.replies.co.node.ss.s0` ← source `rp.replies.co.node.ss.src640x640Jpg` (alias `s0`)
+- response `rp.replies.co.node.ss.s1` ← source `rp.replies.co.node.ss.src640x640Webp` (alias `s1`)
+- response `rp.replies.co.node.ss.s2` ← source `rp.replies.co.node.ss.src1280x1280Jpg` (alias `s2`)
+- response `rp.replies.co.node.ss.s3` ← source `rp.replies.co.node.ss.src1280x1280Webp` (alias `s3`)
+- response `rp.replies.co.node.tags` ← source `rp.replies.co.node.tags`
+- response `rp.replies.co.node.tags.nodes` ← source `rp.replies.co.node.tags.nodes`
+- response `rp.replies.co.node.tags.nodes.tn` ← source `rp.replies.co.node.tags.nodes.name` (alias `tn`)
+- response `rp.replies.co.node.tags.nodes.uri` ← source `rp.replies.co.node.tags.nodes.uri`
+- response `rp.replies.co.node.tags.nodes.tu` ← source `rp.replies.co.node.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.co.node.tags.nodes.sl` ← source `rp.replies.co.node.tags.nodes.slug` (alias `sl`)
+- response `rp.replies.co.node.usr` ← source `rp.replies.co.node.author` (alias `usr`)
+- response `rp.replies.co.node.usr.node` ← source `rp.replies.co.node.usr.node`
+- response `rp.replies.co.node.usr.node.fn` ← source `rp.replies.co.node.usr.node.name` (alias `fn`)
+- response `rp.replies.co.node.usr.node.pf` ← source `rp.replies.co.node.usr.node.profile` (alias `pf`)
+- response `rp.replies.co.node.usr.node.pf.pn` ← source `rp.replies.co.node.usr.node.pf.profileName` (alias `pn`)
+- response `rp.replies.co.node.usr.node.pf.hl` ← source `rp.replies.co.node.usr.node.pf.headline` (alias `hl`)
+- response `rp.replies.co.node.usr.node.pf.ic` ← source `rp.replies.co.node.usr.node.pf.iconClass` (alias `ic`)
+- response `rp.replies.co.node.usr.node.pf.ac` ← source `rp.replies.co.node.usr.node.pf.avatarClass` (alias `ac`)
+- response `rp.replies.co.node.usr.node.pf.ir` ← source `rp.replies.co.node.usr.node.pf.isRoyal` (alias `ir`)
+- response `rp.replies.co.node.usr.node.pf.sj` ← source `rp.replies.co.node.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.co.node.usr.node.pf.sw` ← source `rp.replies.co.node.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.co.node.usr.node.pf.sj1` ← source `rp.replies.co.node.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.co.node.usr.node.pf.sw1` ← source `rp.replies.co.node.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.co.node.usr.node.pf.tw` ← source `rp.replies.co.node.usr.node.pf.twitter` (alias `tw`)
+- response `rp.replies.co.node.usr.node.pf.in` ← source `rp.replies.co.node.usr.node.pf.instagram` (alias `in`)
+
+### GET_CAT_TOPICS — `gatsby-site/src/templates/cat-topics.js`
+- response `cat` ← source `wpCategory` (alias `cat`)
+- response `cat.uri` ← source `cat.uri`
+- response `cat.sl` ← source `cat.slug` (alias `sl`)
+- response `cat.des` ← source `cat.description` (alias `des`)
+- response `cat.tn` ← source `cat.name` (alias `tn`)
+- response `cat.pc` ← source `cat.count` (alias `pc`)
+- response `cat.tc` ← source `cat.topicCount` (alias `tc`)
+- response `cat.rc` ← source `cat.replyCount` (alias `rc`)
+- response `cat.tu` ← source `cat.totalUsed` (alias `tu`)
+- response `cat.sb` ← source `cat.subscription` (alias `sb`)
+- response `cat.sb.st` ← source `cat.sb.subscriptionTitle` (alias `st`)
+- response `cat.seo` ← source `cat.seo`
+- response `cat.seo.title` ← source `cat.seo.title`
+- response `cat.seo.md` ← source `cat.seo.metaDesc` (alias `md`)
+- response `cat.seo.ot` ← source `cat.seo.opengraphTitle` (alias `ot`)
+- response `cat.seo.od` ← source `cat.seo.opengraphDescription` (alias `od`)
+- response `cat.seo.oi` ← source `cat.seo.opengraphImage` (alias `oi`)
+- response `cat.seo.oi.at` ← source `cat.seo.oi.altText` (alias `at`)
+- response `cat.seo.oi.su` ← source `cat.seo.oi.sourceUrl` (alias `su`)
+- response `cat.seo.tt` ← source `cat.seo.twitterTitle` (alias `tt`)
+- response `cat.seo.td` ← source `cat.seo.twitterDescription` (alias `td`)
+- response `cat.seo.ti` ← source `cat.seo.twitterImage` (alias `ti`)
+- response `cat.seo.ti.at` ← source `cat.seo.ti.altText` (alias `at`)
+- response `cat.seo.ti.su` ← source `cat.seo.ti.sourceUrl` (alias `su`)
+- response `cat.seo.ca` ← source `cat.seo.canonical` (alias `ca`)
+- response `cat.seo.sc` ← source `cat.seo.schema` (alias `sc`)
+- response `cat.seo.sc.raw` ← source `cat.seo.sc.raw`
+- response `cat.seo.bc` ← source `cat.seo.breadcrumbs` (alias `bc`)
+- response `cat.seo.bc.text` ← source `cat.seo.bc.text`
+- response `cat.seo.bc.url` ← source `cat.seo.bc.url`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.topics` ← source `tp.nodes` (alias `topics`)
+- response `tp.topics.pk` ← source `tp.topics.permalinkKey` (alias `pk`)
+- response `tp.topics.content` ← source `tp.topics.content`
+- response `tp.topics.dt` ← source `tp.topics.date` (alias `dt`)
+- response `tp.topics.hm` ← source `tp.topics.date` (alias `hm`)
+- response `tp.topics.jd` ← source `tp.topics.jalaliDate` (alias `jd`)
+- response `tp.topics.prk` ← source `tp.topics.parentPermalinkKey` (alias `prk`)
+- response `tp.topics.hasParent` ← source `tp.topics.hasParent`
+- response `tp.topics.rc` ← source `tp.topics.repliesCount` (alias `rc`)
+- response `tp.topics.cc` ← source `tp.topics.commentCount` (alias `cc`)
+- response `tp.topics.ct` ← source `tp.topics.commentType` (alias `ct`)
+- response `tp.topics.usr` ← source `tp.topics.author` (alias `usr`)
+- response `tp.topics.usr.node` ← source `tp.topics.usr.node`
+- response `tp.topics.usr.node.fn` ← source `tp.topics.usr.node.name` (alias `fn`)
+- response `tp.topics.tags` ← source `tp.topics.hashtags` (alias `tags`)
+- response `tp.topics.tags.nodes` ← source `tp.topics.tags.hashtag` (alias `nodes`)
+- response `tp.topics.tags.nodes.tn` ← source `tp.topics.tags.nodes.name` (alias `tn`)
+- response `tp.topics.tags.nodes.uri` ← source `tp.topics.tags.nodes.uri`
+- response `tp.topics.tags.nodes.tu` ← source `tp.topics.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.topics.pf` ← source `tp.topics.profile` (alias `pf`)
+- response `tp.topics.pf.pn` ← source `tp.topics.pf.profileName` (alias `pn`)
+- response `tp.topics.pf.hl` ← source `tp.topics.pf.headline` (alias `hl`)
+- response `tp.topics.pf.ic` ← source `tp.topics.pf.iconClass` (alias `ic`)
+- response `tp.topics.pf.ac` ← source `tp.topics.pf.avatarClass` (alias `ac`)
+- response `tp.topics.pf.ir` ← source `tp.topics.pf.isRoyal` (alias `ir`)
+- response `tp.topics.pf.sj` ← source `tp.topics.pf.src48x48Jpg` (alias `sj`)
+- response `tp.topics.pf.sw` ← source `tp.topics.pf.src48x48Webp` (alias `sw`)
+- response `tp.topics.pf.sj1` ← source `tp.topics.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.topics.pf.sw1` ← source `tp.topics.pf.src320x320Webp` (alias `sw1`)
+- response `tp.topics.pf.tw` ← source `tp.topics.pf.twitter` (alias `tw`)
+- response `tp.topics.pf.in` ← source `tp.topics.pf.instagram` (alias `in`)
+- response `tp.topics.co` ← source `tp.topics.commentedOn` (alias `co`)
+- response `tp.topics.co.node` ← source `tp.topics.co.node`
+- response `tp.topics.co.node.pk` ← source `tp.topics.co.node.permalinkKey` (alias `pk`)
+- response `tp.topics.co.node.sl` ← source `tp.topics.co.node.slug` (alias `sl`)
+
+### GET_POSTS — `gatsby-site/src/templates/index.js`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.topics` ← source `tp.nodes` (alias `topics`)
+- response `tp.topics.pk` ← source `tp.topics.permalinkKey` (alias `pk`)
+- response `tp.topics.content` ← source `tp.topics.content`
+- response `tp.topics.dt` ← source `tp.topics.date` (alias `dt`)
+- response `tp.topics.hm` ← source `tp.topics.date` (alias `hm`)
+- response `tp.topics.jd` ← source `tp.topics.jalaliDate` (alias `jd`)
+- response `tp.topics.prk` ← source `tp.topics.parentPermalinkKey` (alias `prk`)
+- response `tp.topics.hasParent` ← source `tp.topics.hasParent`
+- response `tp.topics.rc` ← source `tp.topics.repliesCount` (alias `rc`)
+- response `tp.topics.cc` ← source `tp.topics.commentCount` (alias `cc`)
+- response `tp.topics.ct` ← source `tp.topics.commentType` (alias `ct`)
+- response `tp.topics.usr` ← source `tp.topics.author` (alias `usr`)
+- response `tp.topics.usr.node` ← source `tp.topics.usr.node`
+- response `tp.topics.usr.node.fn` ← source `tp.topics.usr.node.name` (alias `fn`)
+- response `tp.topics.tags` ← source `tp.topics.hashtags` (alias `tags`)
+- response `tp.topics.tags.nodes` ← source `tp.topics.tags.hashtag` (alias `nodes`)
+- response `tp.topics.tags.nodes.tn` ← source `tp.topics.tags.nodes.name` (alias `tn`)
+- response `tp.topics.tags.nodes.uri` ← source `tp.topics.tags.nodes.uri`
+- response `tp.topics.tags.nodes.tu` ← source `tp.topics.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.topics.pf` ← source `tp.topics.profile` (alias `pf`)
+- response `tp.topics.pf.pn` ← source `tp.topics.pf.profileName` (alias `pn`)
+- response `tp.topics.pf.hl` ← source `tp.topics.pf.headline` (alias `hl`)
+- response `tp.topics.pf.ic` ← source `tp.topics.pf.iconClass` (alias `ic`)
+- response `tp.topics.pf.ac` ← source `tp.topics.pf.avatarClass` (alias `ac`)
+- response `tp.topics.pf.ir` ← source `tp.topics.pf.isRoyal` (alias `ir`)
+- response `tp.topics.pf.sj` ← source `tp.topics.pf.src48x48Jpg` (alias `sj`)
+- response `tp.topics.pf.sw` ← source `tp.topics.pf.src48x48Webp` (alias `sw`)
+- response `tp.topics.pf.sj1` ← source `tp.topics.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.topics.pf.sw1` ← source `tp.topics.pf.src320x320Webp` (alias `sw1`)
+- response `tp.topics.pf.tw` ← source `tp.topics.pf.twitter` (alias `tw`)
+- response `tp.topics.pf.in` ← source `tp.topics.pf.instagram` (alias `in`)
+- response `tp.topics.co` ← source `tp.topics.commentedOn` (alias `co`)
+- response `tp.topics.co.node` ← source `tp.topics.co.node`
+- response `tp.topics.co.node.pk` ← source `tp.topics.co.node.permalinkKey` (alias `pk`)
+- response `tp.topics.co.node.sl` ← source `tp.topics.co.node.slug` (alias `sl`)
+- response `pq` ← source `allWpPost` (alias `pq`)
+- response `pq.posts` ← source `pq.nodes` (alias `posts`)
+- response `pq.posts.seo` ← source `pq.posts.seo`
+- response `pq.posts.seo.title` ← source `pq.posts.seo.title`
+- response `pq.posts.seo.rt` ← source `pq.posts.seo.readingTime` (alias `rt`)
+- response `pq.posts.cc` ← source `pq.posts.commentCount` (alias `cc`)
+- response `pq.posts.uri` ← source `pq.posts.uri`
+- response `pq.posts.sl` ← source `pq.posts.slug` (alias `sl`)
+- response `pq.posts.pk` ← source `pq.posts.permalinkKey` (alias `pk`)
+- response `pq.posts.dt` ← source `pq.posts.date` (alias `dt`)
+- response `pq.posts.ud` ← source `pq.posts.date` (alias `ud`)
+- response `pq.posts.hm` ← source `pq.posts.date` (alias `hm`)
+- response `pq.posts.jd` ← source `pq.posts.jalaliDate` (alias `jd`)
+- response `pq.posts.title` ← source `pq.posts.title`
+- response `pq.posts.qt` ← source `pq.posts.quote` (alias `qt`)
+- response `pq.posts.qt.text` ← source `pq.posts.qt.text`
+- response `pq.posts.it` ← source `pq.posts.imgText` (alias `it`)
+- response `pq.posts.it.alt` ← source `pq.posts.it.alt`
+- response `pq.posts.it.fc` ← source `pq.posts.it.figcaption` (alias `fc`)
+- response `pq.posts.it.bc` ← source `pq.posts.it.backgroundColor` (alias `bc`)
+- response `pq.posts.vs` ← source `pq.posts.verticalSources` (alias `vs`)
+- response `pq.posts.vs.s0` ← source `pq.posts.vs.src500x889Jpg` (alias `s0`)
+- response `pq.posts.vs.s1` ← source `pq.posts.vs.src500x889Webp` (alias `s1`)
+- response `pq.posts.hs` ← source `pq.posts.horizontalSources` (alias `hs`)
+- response `pq.posts.hs.s0` ← source `pq.posts.hs.src640x360Jpg` (alias `s0`)
+- response `pq.posts.hs.s1` ← source `pq.posts.hs.src640x360Webp` (alias `s1`)
+- response `pq.posts.hs.s2` ← source `pq.posts.hs.src1280x720Jpg` (alias `s2`)
+- response `pq.posts.hs.s3` ← source `pq.posts.hs.src1280x720Webp` (alias `s3`)
+- response `pq.posts.ss` ← source `pq.posts.squareSources` (alias `ss`)
+- response `pq.posts.ss.s0` ← source `pq.posts.ss.src640x640Jpg` (alias `s0`)
+- response `pq.posts.ss.s1` ← source `pq.posts.ss.src640x640Webp` (alias `s1`)
+- response `pq.posts.ss.s2` ← source `pq.posts.ss.src1280x1280Jpg` (alias `s2`)
+- response `pq.posts.ss.s3` ← source `pq.posts.ss.src1280x1280Webp` (alias `s3`)
+- response `pq.posts.tags` ← source `pq.posts.tags`
+- response `pq.posts.tags.nodes` ← source `pq.posts.tags.nodes`
+- response `pq.posts.tags.nodes.tn` ← source `pq.posts.tags.nodes.name` (alias `tn`)
+- response `pq.posts.tags.nodes.uri` ← source `pq.posts.tags.nodes.uri`
+- response `pq.posts.tags.nodes.tu` ← source `pq.posts.tags.nodes.totalUsed` (alias `tu`)
+- response `pq.posts.tags.nodes.sl` ← source `pq.posts.tags.nodes.slug` (alias `sl`)
+- response `pq.posts.usr` ← source `pq.posts.author` (alias `usr`)
+- response `pq.posts.usr.node` ← source `pq.posts.usr.node`
+- response `pq.posts.usr.node.fn` ← source `pq.posts.usr.node.name` (alias `fn`)
+- response `pq.posts.usr.node.pf` ← source `pq.posts.usr.node.profile` (alias `pf`)
+- response `pq.posts.usr.node.pf.pn` ← source `pq.posts.usr.node.pf.profileName` (alias `pn`)
+- response `pq.posts.usr.node.pf.hl` ← source `pq.posts.usr.node.pf.headline` (alias `hl`)
+- response `pq.posts.usr.node.pf.ic` ← source `pq.posts.usr.node.pf.iconClass` (alias `ic`)
+- response `pq.posts.usr.node.pf.ac` ← source `pq.posts.usr.node.pf.avatarClass` (alias `ac`)
+- response `pq.posts.usr.node.pf.ir` ← source `pq.posts.usr.node.pf.isRoyal` (alias `ir`)
+- response `pq.posts.usr.node.pf.sj` ← source `pq.posts.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `pq.posts.usr.node.pf.sw` ← source `pq.posts.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `pq.posts.usr.node.pf.sj1` ← source `pq.posts.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `pq.posts.usr.node.pf.sw1` ← source `pq.posts.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `pq.posts.usr.node.pf.tw` ← source `pq.posts.usr.node.pf.twitter` (alias `tw`)
+- response `pq.posts.usr.node.pf.in` ← source `pq.posts.usr.node.pf.instagram` (alias `in`)
+
+### GET_POST — `gatsby-site/src/templates/post.js`
+- response `post` ← source `wpPost` (alias `post`)
+- response `post.content` ← source `post.content`
+- response `post.toc` ← source `post.tableOfContents` (alias `toc`)
+- response `post.toc.title` ← source `post.toc.title`
+- response `post.sb` ← source `post.subscription` (alias `sb`)
+- response `post.sb.st` ← source `post.sb.subscriptionTitle` (alias `st`)
+- response `post.gn` ← source `post.googleNews` (alias `gn`)
+- response `post.gn.as` ← source `post.gn.articlesection` (alias `as`)
+- response `post.fb` ← source `post.faqBlock` (alias `fb`)
+- response `post.fb.fg` ← source `post.fb.faqGroup` (alias `fg`)
+- response `post.fb.fg.atb` ← source `post.fb.fg.addToBody` (alias `atb`)
+- response `post.fb.fg.ah` ← source `post.fb.fg.answerHtml` (alias `ah`)
+- response `post.fb.fg.qt` ← source `post.fb.fg.questionText` (alias `qt`)
+- response `post.vo` ← source `post.videoObject` (alias `vo`)
+- response `post.vo.vu` ← source `post.vo.videoUrl` (alias `vu`)
+- response `post.vo.vd` ← source `post.vo.videoDuration` (alias `vd`)
+- response `post.seo` ← source `post.seo`
+- response `post.seo.title` ← source `post.seo.title`
+- response `post.seo.md` ← source `post.seo.metaDesc` (alias `md`)
+- response `post.seo.ot` ← source `post.seo.opengraphTitle` (alias `ot`)
+- response `post.seo.od` ← source `post.seo.opengraphDescription` (alias `od`)
+- response `post.seo.oi` ← source `post.seo.opengraphImage` (alias `oi`)
+- response `post.seo.oi.at` ← source `post.seo.oi.altText` (alias `at`)
+- response `post.seo.oi.su` ← source `post.seo.oi.sourceUrl` (alias `su`)
+- response `post.seo.tt` ← source `post.seo.twitterTitle` (alias `tt`)
+- response `post.seo.td` ← source `post.seo.twitterDescription` (alias `td`)
+- response `post.seo.ti` ← source `post.seo.twitterImage` (alias `ti`)
+- response `post.seo.ti.at` ← source `post.seo.ti.altText` (alias `at`)
+- response `post.seo.ti.su` ← source `post.seo.ti.sourceUrl` (alias `su`)
+- response `post.seo.ca` ← source `post.seo.canonical` (alias `ca`)
+- response `post.seo.sc` ← source `post.seo.schema` (alias `sc`)
+- response `post.seo.sc.raw` ← source `post.seo.sc.raw`
+- response `post.seo.bc` ← source `post.seo.breadcrumbs` (alias `bc`)
+- response `post.seo.bc.text` ← source `post.seo.bc.text`
+- response `post.seo.bc.url` ← source `post.seo.bc.url`
+- response `post.seo.rt` ← source `post.seo.readingTime` (alias `rt`)
+- response `post.cc` ← source `post.commentCount` (alias `cc`)
+- response `post.uri` ← source `post.uri`
+- response `post.sl` ← source `post.slug` (alias `sl`)
+- response `post.pk` ← source `post.permalinkKey` (alias `pk`)
+- response `post.dt` ← source `post.date` (alias `dt`)
+- response `post.ud` ← source `post.date` (alias `ud`)
+- response `post.hm` ← source `post.date` (alias `hm`)
+- response `post.jd` ← source `post.jalaliDate` (alias `jd`)
+- response `post.title` ← source `post.title`
+- response `post.qt` ← source `post.quote` (alias `qt`)
+- response `post.qt.text` ← source `post.qt.text`
+- response `post.it` ← source `post.imgText` (alias `it`)
+- response `post.it.alt` ← source `post.it.alt`
+- response `post.it.fc` ← source `post.it.figcaption` (alias `fc`)
+- response `post.it.bc` ← source `post.it.backgroundColor` (alias `bc`)
+- response `post.vs` ← source `post.verticalSources` (alias `vs`)
+- response `post.vs.s0` ← source `post.vs.src500x889Jpg` (alias `s0`)
+- response `post.vs.s1` ← source `post.vs.src500x889Webp` (alias `s1`)
+- response `post.hs` ← source `post.horizontalSources` (alias `hs`)
+- response `post.hs.s0` ← source `post.hs.src640x360Jpg` (alias `s0`)
+- response `post.hs.s1` ← source `post.hs.src640x360Webp` (alias `s1`)
+- response `post.hs.s2` ← source `post.hs.src1280x720Jpg` (alias `s2`)
+- response `post.hs.s3` ← source `post.hs.src1280x720Webp` (alias `s3`)
+- response `post.ss` ← source `post.squareSources` (alias `ss`)
+- response `post.ss.s0` ← source `post.ss.src640x640Jpg` (alias `s0`)
+- response `post.ss.s1` ← source `post.ss.src640x640Webp` (alias `s1`)
+- response `post.ss.s2` ← source `post.ss.src1280x1280Jpg` (alias `s2`)
+- response `post.ss.s3` ← source `post.ss.src1280x1280Webp` (alias `s3`)
+- response `post.tags` ← source `post.tags`
+- response `post.tags.nodes` ← source `post.tags.nodes`
+- response `post.tags.nodes.tn` ← source `post.tags.nodes.name` (alias `tn`)
+- response `post.tags.nodes.uri` ← source `post.tags.nodes.uri`
+- response `post.tags.nodes.tu` ← source `post.tags.nodes.totalUsed` (alias `tu`)
+- response `post.tags.nodes.sl` ← source `post.tags.nodes.slug` (alias `sl`)
+- response `post.usr` ← source `post.author` (alias `usr`)
+- response `post.usr.node` ← source `post.usr.node`
+- response `post.usr.node.fn` ← source `post.usr.node.name` (alias `fn`)
+- response `post.usr.node.pf` ← source `post.usr.node.profile` (alias `pf`)
+- response `post.usr.node.pf.pn` ← source `post.usr.node.pf.profileName` (alias `pn`)
+- response `post.usr.node.pf.hl` ← source `post.usr.node.pf.headline` (alias `hl`)
+- response `post.usr.node.pf.ic` ← source `post.usr.node.pf.iconClass` (alias `ic`)
+- response `post.usr.node.pf.ac` ← source `post.usr.node.pf.avatarClass` (alias `ac`)
+- response `post.usr.node.pf.ir` ← source `post.usr.node.pf.isRoyal` (alias `ir`)
+- response `post.usr.node.pf.sj` ← source `post.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `post.usr.node.pf.sw` ← source `post.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `post.usr.node.pf.sj1` ← source `post.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `post.usr.node.pf.sw1` ← source `post.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `post.usr.node.pf.tw` ← source `post.usr.node.pf.twitter` (alias `tw`)
+- response `post.usr.node.pf.in` ← source `post.usr.node.pf.instagram` (alias `in`)
+- response `allComments` ← source `allWpComment` (alias `allComments`)
+- response `allComments.comments` ← source `allComments.nodes` (alias `comments`)
+- response `allComments.comments.pk` ← source `allComments.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.content` ← source `allComments.comments.content`
+- response `allComments.comments.dt` ← source `allComments.comments.date` (alias `dt`)
+- response `allComments.comments.hm` ← source `allComments.comments.date` (alias `hm`)
+- response `allComments.comments.jd` ← source `allComments.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.prk` ← source `allComments.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.hasParent` ← source `allComments.comments.hasParent`
+- response `allComments.comments.rc` ← source `allComments.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.cc` ← source `allComments.comments.commentCount` (alias `cc`)
+- response `allComments.comments.ct` ← source `allComments.comments.commentType` (alias `ct`)
+- response `allComments.comments.usr` ← source `allComments.comments.author` (alias `usr`)
+- response `allComments.comments.usr.node` ← source `allComments.comments.usr.node`
+- response `allComments.comments.usr.node.fn` ← source `allComments.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.tags` ← source `allComments.comments.hashtags` (alias `tags`)
+- response `allComments.comments.tags.nodes` ← source `allComments.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.tags.nodes.tn` ← source `allComments.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.tags.nodes.uri` ← source `allComments.comments.tags.nodes.uri`
+- response `allComments.comments.tags.nodes.tu` ← source `allComments.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.pf` ← source `allComments.comments.profile` (alias `pf`)
+- response `allComments.comments.pf.pn` ← source `allComments.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.pf.hl` ← source `allComments.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.pf.ic` ← source `allComments.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.pf.ac` ← source `allComments.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.pf.ir` ← source `allComments.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.pf.sj` ← source `allComments.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.pf.sw` ← source `allComments.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.pf.sj1` ← source `allComments.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.pf.sw1` ← source `allComments.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.pf.tw` ← source `allComments.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.pf.in` ← source `allComments.comments.pf.instagram` (alias `in`)
+- response `allComments.comments.replies` ← source `allComments.comments.replies`
+- response `allComments.comments.replies.comments` ← source `allComments.comments.replies.nodes` (alias `comments`)
+- response `allComments.comments.replies.comments.pk` ← source `allComments.comments.replies.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.replies.comments.content` ← source `allComments.comments.replies.comments.content`
+- response `allComments.comments.replies.comments.dt` ← source `allComments.comments.replies.comments.date` (alias `dt`)
+- response `allComments.comments.replies.comments.hm` ← source `allComments.comments.replies.comments.date` (alias `hm`)
+- response `allComments.comments.replies.comments.jd` ← source `allComments.comments.replies.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.replies.comments.prk` ← source `allComments.comments.replies.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.replies.comments.hasParent` ← source `allComments.comments.replies.comments.hasParent`
+- response `allComments.comments.replies.comments.rc` ← source `allComments.comments.replies.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.replies.comments.cc` ← source `allComments.comments.replies.comments.commentCount` (alias `cc`)
+- response `allComments.comments.replies.comments.ct` ← source `allComments.comments.replies.comments.commentType` (alias `ct`)
+- response `allComments.comments.replies.comments.usr` ← source `allComments.comments.replies.comments.author` (alias `usr`)
+- response `allComments.comments.replies.comments.usr.node` ← source `allComments.comments.replies.comments.usr.node`
+- response `allComments.comments.replies.comments.usr.node.fn` ← source `allComments.comments.replies.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.replies.comments.tags` ← source `allComments.comments.replies.comments.hashtags` (alias `tags`)
+- response `allComments.comments.replies.comments.tags.nodes` ← source `allComments.comments.replies.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.replies.comments.tags.nodes.tn` ← source `allComments.comments.replies.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.replies.comments.tags.nodes.uri` ← source `allComments.comments.replies.comments.tags.nodes.uri`
+- response `allComments.comments.replies.comments.tags.nodes.tu` ← source `allComments.comments.replies.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.replies.comments.pf` ← source `allComments.comments.replies.comments.profile` (alias `pf`)
+- response `allComments.comments.replies.comments.pf.pn` ← source `allComments.comments.replies.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.replies.comments.pf.hl` ← source `allComments.comments.replies.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.replies.comments.pf.ic` ← source `allComments.comments.replies.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.replies.comments.pf.ac` ← source `allComments.comments.replies.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.replies.comments.pf.ir` ← source `allComments.comments.replies.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.replies.comments.pf.sj` ← source `allComments.comments.replies.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.replies.comments.pf.sw` ← source `allComments.comments.replies.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.replies.comments.pf.sj1` ← source `allComments.comments.replies.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.replies.comments.pf.sw1` ← source `allComments.comments.replies.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.replies.comments.pf.tw` ← source `allComments.comments.replies.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.replies.comments.pf.in` ← source `allComments.comments.replies.comments.pf.instagram` (alias `in`)
+
+### GET_SHARED — `gatsby-site/src/templates/shared.js`
+- response `post` ← source `wpPost` (alias `post`)
+- response `post.sb` ← source `post.subscription` (alias `sb`)
+- response `post.sb.st` ← source `post.sb.subscriptionTitle` (alias `st`)
+- response `post.seo` ← source `post.seo`
+- response `post.seo.title` ← source `post.seo.title`
+- response `post.seo.md` ← source `post.seo.metaDesc` (alias `md`)
+- response `post.seo.ot` ← source `post.seo.opengraphTitle` (alias `ot`)
+- response `post.seo.od` ← source `post.seo.opengraphDescription` (alias `od`)
+- response `post.seo.oi` ← source `post.seo.opengraphImage` (alias `oi`)
+- response `post.seo.oi.at` ← source `post.seo.oi.altText` (alias `at`)
+- response `post.seo.oi.su` ← source `post.seo.oi.sourceUrl` (alias `su`)
+- response `post.seo.tt` ← source `post.seo.twitterTitle` (alias `tt`)
+- response `post.seo.td` ← source `post.seo.twitterDescription` (alias `td`)
+- response `post.seo.ti` ← source `post.seo.twitterImage` (alias `ti`)
+- response `post.seo.ti.at` ← source `post.seo.ti.altText` (alias `at`)
+- response `post.seo.ti.su` ← source `post.seo.ti.sourceUrl` (alias `su`)
+- response `post.seo.ca` ← source `post.seo.canonical` (alias `ca`)
+- response `post.seo.sc` ← source `post.seo.schema` (alias `sc`)
+- response `post.seo.sc.raw` ← source `post.seo.sc.raw`
+- response `post.seo.bc` ← source `post.seo.breadcrumbs` (alias `bc`)
+- response `post.seo.bc.text` ← source `post.seo.bc.text`
+- response `post.seo.bc.url` ← source `post.seo.bc.url`
+- response `post.seo.rt` ← source `post.seo.readingTime` (alias `rt`)
+- response `post.cc` ← source `post.commentCount` (alias `cc`)
+- response `post.uri` ← source `post.uri`
+- response `post.sl` ← source `post.slug` (alias `sl`)
+- response `post.pk` ← source `post.permalinkKey` (alias `pk`)
+- response `post.dt` ← source `post.date` (alias `dt`)
+- response `post.ud` ← source `post.date` (alias `ud`)
+- response `post.hm` ← source `post.date` (alias `hm`)
+- response `post.jd` ← source `post.jalaliDate` (alias `jd`)
+- response `post.title` ← source `post.title`
+- response `post.qt` ← source `post.quote` (alias `qt`)
+- response `post.qt.text` ← source `post.qt.text`
+- response `post.it` ← source `post.imgText` (alias `it`)
+- response `post.it.alt` ← source `post.it.alt`
+- response `post.it.fc` ← source `post.it.figcaption` (alias `fc`)
+- response `post.it.bc` ← source `post.it.backgroundColor` (alias `bc`)
+- response `post.vs` ← source `post.verticalSources` (alias `vs`)
+- response `post.vs.s0` ← source `post.vs.src500x889Jpg` (alias `s0`)
+- response `post.vs.s1` ← source `post.vs.src500x889Webp` (alias `s1`)
+- response `post.hs` ← source `post.horizontalSources` (alias `hs`)
+- response `post.hs.s0` ← source `post.hs.src640x360Jpg` (alias `s0`)
+- response `post.hs.s1` ← source `post.hs.src640x360Webp` (alias `s1`)
+- response `post.hs.s2` ← source `post.hs.src1280x720Jpg` (alias `s2`)
+- response `post.hs.s3` ← source `post.hs.src1280x720Webp` (alias `s3`)
+- response `post.ss` ← source `post.squareSources` (alias `ss`)
+- response `post.ss.s0` ← source `post.ss.src640x640Jpg` (alias `s0`)
+- response `post.ss.s1` ← source `post.ss.src640x640Webp` (alias `s1`)
+- response `post.ss.s2` ← source `post.ss.src1280x1280Jpg` (alias `s2`)
+- response `post.ss.s3` ← source `post.ss.src1280x1280Webp` (alias `s3`)
+- response `post.tags` ← source `post.tags`
+- response `post.tags.nodes` ← source `post.tags.nodes`
+- response `post.tags.nodes.tn` ← source `post.tags.nodes.name` (alias `tn`)
+- response `post.tags.nodes.uri` ← source `post.tags.nodes.uri`
+- response `post.tags.nodes.tu` ← source `post.tags.nodes.totalUsed` (alias `tu`)
+- response `post.tags.nodes.sl` ← source `post.tags.nodes.slug` (alias `sl`)
+- response `post.usr` ← source `post.author` (alias `usr`)
+- response `post.usr.node` ← source `post.usr.node`
+- response `post.usr.node.fn` ← source `post.usr.node.name` (alias `fn`)
+- response `post.usr.node.pf` ← source `post.usr.node.profile` (alias `pf`)
+- response `post.usr.node.pf.pn` ← source `post.usr.node.pf.profileName` (alias `pn`)
+- response `post.usr.node.pf.hl` ← source `post.usr.node.pf.headline` (alias `hl`)
+- response `post.usr.node.pf.ic` ← source `post.usr.node.pf.iconClass` (alias `ic`)
+- response `post.usr.node.pf.ac` ← source `post.usr.node.pf.avatarClass` (alias `ac`)
+- response `post.usr.node.pf.ir` ← source `post.usr.node.pf.isRoyal` (alias `ir`)
+- response `post.usr.node.pf.sj` ← source `post.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `post.usr.node.pf.sw` ← source `post.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `post.usr.node.pf.sj1` ← source `post.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `post.usr.node.pf.sw1` ← source `post.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `post.usr.node.pf.tw` ← source `post.usr.node.pf.twitter` (alias `tw`)
+- response `post.usr.node.pf.in` ← source `post.usr.node.pf.instagram` (alias `in`)
+- response `allComments` ← source `allWpComment` (alias `allComments`)
+- response `allComments.comments` ← source `allComments.nodes` (alias `comments`)
+- response `allComments.comments.pk` ← source `allComments.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.content` ← source `allComments.comments.content`
+- response `allComments.comments.dt` ← source `allComments.comments.date` (alias `dt`)
+- response `allComments.comments.hm` ← source `allComments.comments.date` (alias `hm`)
+- response `allComments.comments.jd` ← source `allComments.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.prk` ← source `allComments.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.hasParent` ← source `allComments.comments.hasParent`
+- response `allComments.comments.rc` ← source `allComments.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.cc` ← source `allComments.comments.commentCount` (alias `cc`)
+- response `allComments.comments.ct` ← source `allComments.comments.commentType` (alias `ct`)
+- response `allComments.comments.usr` ← source `allComments.comments.author` (alias `usr`)
+- response `allComments.comments.usr.node` ← source `allComments.comments.usr.node`
+- response `allComments.comments.usr.node.fn` ← source `allComments.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.tags` ← source `allComments.comments.hashtags` (alias `tags`)
+- response `allComments.comments.tags.nodes` ← source `allComments.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.tags.nodes.tn` ← source `allComments.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.tags.nodes.uri` ← source `allComments.comments.tags.nodes.uri`
+- response `allComments.comments.tags.nodes.tu` ← source `allComments.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.pf` ← source `allComments.comments.profile` (alias `pf`)
+- response `allComments.comments.pf.pn` ← source `allComments.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.pf.hl` ← source `allComments.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.pf.ic` ← source `allComments.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.pf.ac` ← source `allComments.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.pf.ir` ← source `allComments.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.pf.sj` ← source `allComments.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.pf.sw` ← source `allComments.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.pf.sj1` ← source `allComments.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.pf.sw1` ← source `allComments.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.pf.tw` ← source `allComments.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.pf.in` ← source `allComments.comments.pf.instagram` (alias `in`)
+- response `allComments.comments.replies` ← source `allComments.comments.replies`
+- response `allComments.comments.replies.comments` ← source `allComments.comments.replies.nodes` (alias `comments`)
+- response `allComments.comments.replies.comments.pk` ← source `allComments.comments.replies.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.replies.comments.content` ← source `allComments.comments.replies.comments.content`
+- response `allComments.comments.replies.comments.dt` ← source `allComments.comments.replies.comments.date` (alias `dt`)
+- response `allComments.comments.replies.comments.hm` ← source `allComments.comments.replies.comments.date` (alias `hm`)
+- response `allComments.comments.replies.comments.jd` ← source `allComments.comments.replies.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.replies.comments.prk` ← source `allComments.comments.replies.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.replies.comments.hasParent` ← source `allComments.comments.replies.comments.hasParent`
+- response `allComments.comments.replies.comments.rc` ← source `allComments.comments.replies.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.replies.comments.cc` ← source `allComments.comments.replies.comments.commentCount` (alias `cc`)
+- response `allComments.comments.replies.comments.ct` ← source `allComments.comments.replies.comments.commentType` (alias `ct`)
+- response `allComments.comments.replies.comments.usr` ← source `allComments.comments.replies.comments.author` (alias `usr`)
+- response `allComments.comments.replies.comments.usr.node` ← source `allComments.comments.replies.comments.usr.node`
+- response `allComments.comments.replies.comments.usr.node.fn` ← source `allComments.comments.replies.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.replies.comments.tags` ← source `allComments.comments.replies.comments.hashtags` (alias `tags`)
+- response `allComments.comments.replies.comments.tags.nodes` ← source `allComments.comments.replies.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.replies.comments.tags.nodes.tn` ← source `allComments.comments.replies.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.replies.comments.tags.nodes.uri` ← source `allComments.comments.replies.comments.tags.nodes.uri`
+- response `allComments.comments.replies.comments.tags.nodes.tu` ← source `allComments.comments.replies.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.replies.comments.pf` ← source `allComments.comments.replies.comments.profile` (alias `pf`)
+- response `allComments.comments.replies.comments.pf.pn` ← source `allComments.comments.replies.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.replies.comments.pf.hl` ← source `allComments.comments.replies.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.replies.comments.pf.ic` ← source `allComments.comments.replies.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.replies.comments.pf.ac` ← source `allComments.comments.replies.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.replies.comments.pf.ir` ← source `allComments.comments.replies.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.replies.comments.pf.sj` ← source `allComments.comments.replies.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.replies.comments.pf.sw` ← source `allComments.comments.replies.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.replies.comments.pf.sj1` ← source `allComments.comments.replies.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.replies.comments.pf.sw1` ← source `allComments.comments.replies.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.replies.comments.pf.tw` ← source `allComments.comments.replies.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.replies.comments.pf.in` ← source `allComments.comments.replies.comments.pf.instagram` (alias `in`)
+
+### GET_STATUS — `gatsby-site/src/templates/status.js`
+- response `status` ← source `wpComment` (alias `status`)
+- response `status.pk` ← source `status.permalinkKey` (alias `pk`)
+- response `status.content` ← source `status.content`
+- response `status.dt` ← source `status.date` (alias `dt`)
+- response `status.hm` ← source `status.date` (alias `hm`)
+- response `status.jd` ← source `status.jalaliDate` (alias `jd`)
+- response `status.prk` ← source `status.parentPermalinkKey` (alias `prk`)
+- response `status.hasParent` ← source `status.hasParent`
+- response `status.rc` ← source `status.repliesCount` (alias `rc`)
+- response `status.cc` ← source `status.commentCount` (alias `cc`)
+- response `status.ct` ← source `status.commentType` (alias `ct`)
+- response `status.usr` ← source `status.author` (alias `usr`)
+- response `status.usr.node` ← source `status.usr.node`
+- response `status.usr.node.fn` ← source `status.usr.node.name` (alias `fn`)
+- response `status.tags` ← source `status.hashtags` (alias `tags`)
+- response `status.tags.nodes` ← source `status.tags.hashtag` (alias `nodes`)
+- response `status.tags.nodes.tn` ← source `status.tags.nodes.name` (alias `tn`)
+- response `status.tags.nodes.uri` ← source `status.tags.nodes.uri`
+- response `status.tags.nodes.tu` ← source `status.tags.nodes.totalUsed` (alias `tu`)
+- response `status.pf` ← source `status.profile` (alias `pf`)
+- response `status.pf.pn` ← source `status.pf.profileName` (alias `pn`)
+- response `status.pf.hl` ← source `status.pf.headline` (alias `hl`)
+- response `status.pf.ic` ← source `status.pf.iconClass` (alias `ic`)
+- response `status.pf.ac` ← source `status.pf.avatarClass` (alias `ac`)
+- response `status.pf.ir` ← source `status.pf.isRoyal` (alias `ir`)
+- response `status.pf.sj` ← source `status.pf.src48x48Jpg` (alias `sj`)
+- response `status.pf.sw` ← source `status.pf.src48x48Webp` (alias `sw`)
+- response `status.pf.sj1` ← source `status.pf.src320x320Jpg` (alias `sj1`)
+- response `status.pf.sw1` ← source `status.pf.src320x320Webp` (alias `sw1`)
+- response `status.pf.tw` ← source `status.pf.twitter` (alias `tw`)
+- response `status.pf.in` ← source `status.pf.instagram` (alias `in`)
+- response `status.parent` ← source `status.wpParent` (alias `parent`)
+- response `status.parent.node` ← source `status.parent.node`
+- response `status.parent.node.pk` ← source `status.parent.node.permalinkKey` (alias `pk`)
+- response `status.parent.node.content` ← source `status.parent.node.content`
+- response `status.parent.node.dt` ← source `status.parent.node.date` (alias `dt`)
+- response `status.parent.node.hm` ← source `status.parent.node.date` (alias `hm`)
+- response `status.parent.node.jd` ← source `status.parent.node.jalaliDate` (alias `jd`)
+- response `status.parent.node.prk` ← source `status.parent.node.parentPermalinkKey` (alias `prk`)
+- response `status.parent.node.hasParent` ← source `status.parent.node.hasParent`
+- response `status.parent.node.rc` ← source `status.parent.node.repliesCount` (alias `rc`)
+- response `status.parent.node.cc` ← source `status.parent.node.commentCount` (alias `cc`)
+- response `status.parent.node.ct` ← source `status.parent.node.commentType` (alias `ct`)
+- response `status.parent.node.usr` ← source `status.parent.node.author` (alias `usr`)
+- response `status.parent.node.usr.node` ← source `status.parent.node.usr.node`
+- response `status.parent.node.usr.node.fn` ← source `status.parent.node.usr.node.name` (alias `fn`)
+- response `status.parent.node.tags` ← source `status.parent.node.hashtags` (alias `tags`)
+- response `status.parent.node.tags.nodes` ← source `status.parent.node.tags.hashtag` (alias `nodes`)
+- response `status.parent.node.tags.nodes.tn` ← source `status.parent.node.tags.nodes.name` (alias `tn`)
+- response `status.parent.node.tags.nodes.uri` ← source `status.parent.node.tags.nodes.uri`
+- response `status.parent.node.tags.nodes.tu` ← source `status.parent.node.tags.nodes.totalUsed` (alias `tu`)
+- response `status.parent.node.pf` ← source `status.parent.node.profile` (alias `pf`)
+- response `status.parent.node.pf.pn` ← source `status.parent.node.pf.profileName` (alias `pn`)
+- response `status.parent.node.pf.hl` ← source `status.parent.node.pf.headline` (alias `hl`)
+- response `status.parent.node.pf.ic` ← source `status.parent.node.pf.iconClass` (alias `ic`)
+- response `status.parent.node.pf.ac` ← source `status.parent.node.pf.avatarClass` (alias `ac`)
+- response `status.parent.node.pf.ir` ← source `status.parent.node.pf.isRoyal` (alias `ir`)
+- response `status.parent.node.pf.sj` ← source `status.parent.node.pf.src48x48Jpg` (alias `sj`)
+- response `status.parent.node.pf.sw` ← source `status.parent.node.pf.src48x48Webp` (alias `sw`)
+- response `status.parent.node.pf.sj1` ← source `status.parent.node.pf.src320x320Jpg` (alias `sj1`)
+- response `status.parent.node.pf.sw1` ← source `status.parent.node.pf.src320x320Webp` (alias `sw1`)
+- response `status.parent.node.pf.tw` ← source `status.parent.node.pf.twitter` (alias `tw`)
+- response `status.parent.node.pf.in` ← source `status.parent.node.pf.instagram` (alias `in`)
+- response `status.co` ← source `status.commentedOn` (alias `co`)
+- response `status.co.node` ← source `status.co.node`
+- response `status.co.node.sb` ← source `status.co.node.subscription` (alias `sb`)
+- response `status.co.node.sb.st` ← source `status.co.node.sb.subscriptionTitle` (alias `st`)
+- response `status.co.node.seo` ← source `status.co.node.seo`
+- response `status.co.node.seo.title` ← source `status.co.node.seo.title`
+- response `status.co.node.seo.md` ← source `status.co.node.seo.metaDesc` (alias `md`)
+- response `status.co.node.seo.ot` ← source `status.co.node.seo.opengraphTitle` (alias `ot`)
+- response `status.co.node.seo.od` ← source `status.co.node.seo.opengraphDescription` (alias `od`)
+- response `status.co.node.seo.oi` ← source `status.co.node.seo.opengraphImage` (alias `oi`)
+- response `status.co.node.seo.oi.at` ← source `status.co.node.seo.oi.altText` (alias `at`)
+- response `status.co.node.seo.oi.su` ← source `status.co.node.seo.oi.sourceUrl` (alias `su`)
+- response `status.co.node.seo.tt` ← source `status.co.node.seo.twitterTitle` (alias `tt`)
+- response `status.co.node.seo.td` ← source `status.co.node.seo.twitterDescription` (alias `td`)
+- response `status.co.node.seo.ti` ← source `status.co.node.seo.twitterImage` (alias `ti`)
+- response `status.co.node.seo.ti.at` ← source `status.co.node.seo.ti.altText` (alias `at`)
+- response `status.co.node.seo.ti.su` ← source `status.co.node.seo.ti.sourceUrl` (alias `su`)
+- response `status.co.node.seo.ca` ← source `status.co.node.seo.canonical` (alias `ca`)
+- response `status.co.node.seo.sc` ← source `status.co.node.seo.schema` (alias `sc`)
+- response `status.co.node.seo.sc.raw` ← source `status.co.node.seo.sc.raw`
+- response `status.co.node.seo.bc` ← source `status.co.node.seo.breadcrumbs` (alias `bc`)
+- response `status.co.node.seo.bc.text` ← source `status.co.node.seo.bc.text`
+- response `status.co.node.seo.bc.url` ← source `status.co.node.seo.bc.url`
+- response `status.co.node.seo.rt` ← source `status.co.node.seo.readingTime` (alias `rt`)
+- response `status.co.node.cc` ← source `status.co.node.commentCount` (alias `cc`)
+- response `status.co.node.uri` ← source `status.co.node.uri`
+- response `status.co.node.sl` ← source `status.co.node.slug` (alias `sl`)
+- response `status.co.node.pk` ← source `status.co.node.permalinkKey` (alias `pk`)
+- response `status.co.node.dt` ← source `status.co.node.date` (alias `dt`)
+- response `status.co.node.ud` ← source `status.co.node.date` (alias `ud`)
+- response `status.co.node.hm` ← source `status.co.node.date` (alias `hm`)
+- response `status.co.node.jd` ← source `status.co.node.jalaliDate` (alias `jd`)
+- response `status.co.node.title` ← source `status.co.node.title`
+- response `status.co.node.qt` ← source `status.co.node.quote` (alias `qt`)
+- response `status.co.node.qt.text` ← source `status.co.node.qt.text`
+- response `status.co.node.it` ← source `status.co.node.imgText` (alias `it`)
+- response `status.co.node.it.alt` ← source `status.co.node.it.alt`
+- response `status.co.node.it.fc` ← source `status.co.node.it.figcaption` (alias `fc`)
+- response `status.co.node.it.bc` ← source `status.co.node.it.backgroundColor` (alias `bc`)
+- response `status.co.node.vs` ← source `status.co.node.verticalSources` (alias `vs`)
+- response `status.co.node.vs.s0` ← source `status.co.node.vs.src500x889Jpg` (alias `s0`)
+- response `status.co.node.vs.s1` ← source `status.co.node.vs.src500x889Webp` (alias `s1`)
+- response `status.co.node.hs` ← source `status.co.node.horizontalSources` (alias `hs`)
+- response `status.co.node.hs.s0` ← source `status.co.node.hs.src640x360Jpg` (alias `s0`)
+- response `status.co.node.hs.s1` ← source `status.co.node.hs.src640x360Webp` (alias `s1`)
+- response `status.co.node.hs.s2` ← source `status.co.node.hs.src1280x720Jpg` (alias `s2`)
+- response `status.co.node.hs.s3` ← source `status.co.node.hs.src1280x720Webp` (alias `s3`)
+- response `status.co.node.ss` ← source `status.co.node.squareSources` (alias `ss`)
+- response `status.co.node.ss.s0` ← source `status.co.node.ss.src640x640Jpg` (alias `s0`)
+- response `status.co.node.ss.s1` ← source `status.co.node.ss.src640x640Webp` (alias `s1`)
+- response `status.co.node.ss.s2` ← source `status.co.node.ss.src1280x1280Jpg` (alias `s2`)
+- response `status.co.node.ss.s3` ← source `status.co.node.ss.src1280x1280Webp` (alias `s3`)
+- response `status.co.node.tags` ← source `status.co.node.tags`
+- response `status.co.node.tags.nodes` ← source `status.co.node.tags.nodes`
+- response `status.co.node.tags.nodes.tn` ← source `status.co.node.tags.nodes.name` (alias `tn`)
+- response `status.co.node.tags.nodes.uri` ← source `status.co.node.tags.nodes.uri`
+- response `status.co.node.tags.nodes.tu` ← source `status.co.node.tags.nodes.totalUsed` (alias `tu`)
+- response `status.co.node.tags.nodes.sl` ← source `status.co.node.tags.nodes.slug` (alias `sl`)
+- response `status.co.node.usr` ← source `status.co.node.author` (alias `usr`)
+- response `status.co.node.usr.node` ← source `status.co.node.usr.node`
+- response `status.co.node.usr.node.fn` ← source `status.co.node.usr.node.name` (alias `fn`)
+- response `status.co.node.usr.node.pf` ← source `status.co.node.usr.node.profile` (alias `pf`)
+- response `status.co.node.usr.node.pf.pn` ← source `status.co.node.usr.node.pf.profileName` (alias `pn`)
+- response `status.co.node.usr.node.pf.hl` ← source `status.co.node.usr.node.pf.headline` (alias `hl`)
+- response `status.co.node.usr.node.pf.ic` ← source `status.co.node.usr.node.pf.iconClass` (alias `ic`)
+- response `status.co.node.usr.node.pf.ac` ← source `status.co.node.usr.node.pf.avatarClass` (alias `ac`)
+- response `status.co.node.usr.node.pf.ir` ← source `status.co.node.usr.node.pf.isRoyal` (alias `ir`)
+- response `status.co.node.usr.node.pf.sj` ← source `status.co.node.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `status.co.node.usr.node.pf.sw` ← source `status.co.node.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `status.co.node.usr.node.pf.sj1` ← source `status.co.node.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `status.co.node.usr.node.pf.sw1` ← source `status.co.node.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `status.co.node.usr.node.pf.tw` ← source `status.co.node.usr.node.pf.twitter` (alias `tw`)
+- response `status.co.node.usr.node.pf.in` ← source `status.co.node.usr.node.pf.instagram` (alias `in`)
+- response `topic` ← source `wpComment` (alias `topic`)
+- response `topic.pk` ← source `topic.permalinkKey` (alias `pk`)
+- response `topic.content` ← source `topic.content`
+- response `topic.dt` ← source `topic.date` (alias `dt`)
+- response `topic.hm` ← source `topic.date` (alias `hm`)
+- response `topic.jd` ← source `topic.jalaliDate` (alias `jd`)
+- response `topic.prk` ← source `topic.parentPermalinkKey` (alias `prk`)
+- response `topic.hasParent` ← source `topic.hasParent`
+- response `topic.rc` ← source `topic.repliesCount` (alias `rc`)
+- response `topic.cc` ← source `topic.commentCount` (alias `cc`)
+- response `topic.ct` ← source `topic.commentType` (alias `ct`)
+- response `topic.usr` ← source `topic.author` (alias `usr`)
+- response `topic.usr.node` ← source `topic.usr.node`
+- response `topic.usr.node.fn` ← source `topic.usr.node.name` (alias `fn`)
+- response `topic.tags` ← source `topic.hashtags` (alias `tags`)
+- response `topic.tags.nodes` ← source `topic.tags.hashtag` (alias `nodes`)
+- response `topic.tags.nodes.tn` ← source `topic.tags.nodes.name` (alias `tn`)
+- response `topic.tags.nodes.uri` ← source `topic.tags.nodes.uri`
+- response `topic.tags.nodes.tu` ← source `topic.tags.nodes.totalUsed` (alias `tu`)
+- response `topic.pf` ← source `topic.profile` (alias `pf`)
+- response `topic.pf.pn` ← source `topic.pf.profileName` (alias `pn`)
+- response `topic.pf.hl` ← source `topic.pf.headline` (alias `hl`)
+- response `topic.pf.ic` ← source `topic.pf.iconClass` (alias `ic`)
+- response `topic.pf.ac` ← source `topic.pf.avatarClass` (alias `ac`)
+- response `topic.pf.ir` ← source `topic.pf.isRoyal` (alias `ir`)
+- response `topic.pf.sj` ← source `topic.pf.src48x48Jpg` (alias `sj`)
+- response `topic.pf.sw` ← source `topic.pf.src48x48Webp` (alias `sw`)
+- response `topic.pf.sj1` ← source `topic.pf.src320x320Jpg` (alias `sj1`)
+- response `topic.pf.sw1` ← source `topic.pf.src320x320Webp` (alias `sw1`)
+- response `topic.pf.tw` ← source `topic.pf.twitter` (alias `tw`)
+- response `topic.pf.in` ← source `topic.pf.instagram` (alias `in`)
+- response `topic.co` ← source `topic.commentedOn` (alias `co`)
+- response `topic.co.node` ← source `topic.co.node`
+- response `topic.co.node.pk` ← source `topic.co.node.permalinkKey` (alias `pk`)
+- response `allComments` ← source `allWpComment` (alias `allComments`)
+- response `allComments.comments` ← source `allComments.nodes` (alias `comments`)
+- response `allComments.comments.pk` ← source `allComments.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.content` ← source `allComments.comments.content`
+- response `allComments.comments.dt` ← source `allComments.comments.date` (alias `dt`)
+- response `allComments.comments.hm` ← source `allComments.comments.date` (alias `hm`)
+- response `allComments.comments.jd` ← source `allComments.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.prk` ← source `allComments.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.hasParent` ← source `allComments.comments.hasParent`
+- response `allComments.comments.rc` ← source `allComments.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.cc` ← source `allComments.comments.commentCount` (alias `cc`)
+- response `allComments.comments.ct` ← source `allComments.comments.commentType` (alias `ct`)
+- response `allComments.comments.usr` ← source `allComments.comments.author` (alias `usr`)
+- response `allComments.comments.usr.node` ← source `allComments.comments.usr.node`
+- response `allComments.comments.usr.node.fn` ← source `allComments.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.tags` ← source `allComments.comments.hashtags` (alias `tags`)
+- response `allComments.comments.tags.nodes` ← source `allComments.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.tags.nodes.tn` ← source `allComments.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.tags.nodes.uri` ← source `allComments.comments.tags.nodes.uri`
+- response `allComments.comments.tags.nodes.tu` ← source `allComments.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.pf` ← source `allComments.comments.profile` (alias `pf`)
+- response `allComments.comments.pf.pn` ← source `allComments.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.pf.hl` ← source `allComments.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.pf.ic` ← source `allComments.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.pf.ac` ← source `allComments.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.pf.ir` ← source `allComments.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.pf.sj` ← source `allComments.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.pf.sw` ← source `allComments.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.pf.sj1` ← source `allComments.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.pf.sw1` ← source `allComments.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.pf.tw` ← source `allComments.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.pf.in` ← source `allComments.comments.pf.instagram` (alias `in`)
+- response `allComments.comments.replies` ← source `allComments.comments.replies`
+- response `allComments.comments.replies.comments` ← source `allComments.comments.replies.nodes` (alias `comments`)
+- response `allComments.comments.replies.comments.pk` ← source `allComments.comments.replies.comments.permalinkKey` (alias `pk`)
+- response `allComments.comments.replies.comments.content` ← source `allComments.comments.replies.comments.content`
+- response `allComments.comments.replies.comments.dt` ← source `allComments.comments.replies.comments.date` (alias `dt`)
+- response `allComments.comments.replies.comments.hm` ← source `allComments.comments.replies.comments.date` (alias `hm`)
+- response `allComments.comments.replies.comments.jd` ← source `allComments.comments.replies.comments.jalaliDate` (alias `jd`)
+- response `allComments.comments.replies.comments.prk` ← source `allComments.comments.replies.comments.parentPermalinkKey` (alias `prk`)
+- response `allComments.comments.replies.comments.hasParent` ← source `allComments.comments.replies.comments.hasParent`
+- response `allComments.comments.replies.comments.rc` ← source `allComments.comments.replies.comments.repliesCount` (alias `rc`)
+- response `allComments.comments.replies.comments.cc` ← source `allComments.comments.replies.comments.commentCount` (alias `cc`)
+- response `allComments.comments.replies.comments.ct` ← source `allComments.comments.replies.comments.commentType` (alias `ct`)
+- response `allComments.comments.replies.comments.usr` ← source `allComments.comments.replies.comments.author` (alias `usr`)
+- response `allComments.comments.replies.comments.usr.node` ← source `allComments.comments.replies.comments.usr.node`
+- response `allComments.comments.replies.comments.usr.node.fn` ← source `allComments.comments.replies.comments.usr.node.name` (alias `fn`)
+- response `allComments.comments.replies.comments.tags` ← source `allComments.comments.replies.comments.hashtags` (alias `tags`)
+- response `allComments.comments.replies.comments.tags.nodes` ← source `allComments.comments.replies.comments.tags.hashtag` (alias `nodes`)
+- response `allComments.comments.replies.comments.tags.nodes.tn` ← source `allComments.comments.replies.comments.tags.nodes.name` (alias `tn`)
+- response `allComments.comments.replies.comments.tags.nodes.uri` ← source `allComments.comments.replies.comments.tags.nodes.uri`
+- response `allComments.comments.replies.comments.tags.nodes.tu` ← source `allComments.comments.replies.comments.tags.nodes.totalUsed` (alias `tu`)
+- response `allComments.comments.replies.comments.pf` ← source `allComments.comments.replies.comments.profile` (alias `pf`)
+- response `allComments.comments.replies.comments.pf.pn` ← source `allComments.comments.replies.comments.pf.profileName` (alias `pn`)
+- response `allComments.comments.replies.comments.pf.hl` ← source `allComments.comments.replies.comments.pf.headline` (alias `hl`)
+- response `allComments.comments.replies.comments.pf.ic` ← source `allComments.comments.replies.comments.pf.iconClass` (alias `ic`)
+- response `allComments.comments.replies.comments.pf.ac` ← source `allComments.comments.replies.comments.pf.avatarClass` (alias `ac`)
+- response `allComments.comments.replies.comments.pf.ir` ← source `allComments.comments.replies.comments.pf.isRoyal` (alias `ir`)
+- response `allComments.comments.replies.comments.pf.sj` ← source `allComments.comments.replies.comments.pf.src48x48Jpg` (alias `sj`)
+- response `allComments.comments.replies.comments.pf.sw` ← source `allComments.comments.replies.comments.pf.src48x48Webp` (alias `sw`)
+- response `allComments.comments.replies.comments.pf.sj1` ← source `allComments.comments.replies.comments.pf.src320x320Jpg` (alias `sj1`)
+- response `allComments.comments.replies.comments.pf.sw1` ← source `allComments.comments.replies.comments.pf.src320x320Webp` (alias `sw1`)
+- response `allComments.comments.replies.comments.pf.tw` ← source `allComments.comments.replies.comments.pf.twitter` (alias `tw`)
+- response `allComments.comments.replies.comments.pf.in` ← source `allComments.comments.replies.comments.pf.instagram` (alias `in`)
+
+### GET_TAG_INDEX — `gatsby-site/src/templates/tag-index.js`
+- response `tag` ← source `wpTag` (alias `tag`)
+- response `tag.uri` ← source `tag.uri`
+- response `tag.sl` ← source `tag.slug` (alias `sl`)
+- response `tag.des` ← source `tag.description` (alias `des`)
+- response `tag.tn` ← source `tag.name` (alias `tn`)
+- response `tag.pc` ← source `tag.count` (alias `pc`)
+- response `tag.tc` ← source `tag.topicCount` (alias `tc`)
+- response `tag.rc` ← source `tag.replyCount` (alias `rc`)
+- response `tag.tu` ← source `tag.totalUsed` (alias `tu`)
+- response `tag.sb` ← source `tag.subscription` (alias `sb`)
+- response `tag.sb.st` ← source `tag.sb.subscriptionTitle` (alias `st`)
+- response `tag.ps` ← source `tag.pageShortTitle` (alias `ps`)
+- response `tag.ps.sTitle` ← source `tag.ps.shortTitle` (alias `sTitle`)
+- response `tag.fb` ← source `tag.faqBlock` (alias `fb`)
+- response `tag.fb.fg` ← source `tag.fb.faqGroup` (alias `fg`)
+- response `tag.fb.fg.atb` ← source `tag.fb.fg.addToBody` (alias `atb`)
+- response `tag.fb.fg.ah` ← source `tag.fb.fg.answerHtml` (alias `ah`)
+- response `tag.fb.fg.qt` ← source `tag.fb.fg.questionText` (alias `qt`)
+- response `tag.seo` ← source `tag.seo`
+- response `tag.seo.title` ← source `tag.seo.title`
+- response `tag.seo.md` ← source `tag.seo.metaDesc` (alias `md`)
+- response `tag.seo.ot` ← source `tag.seo.opengraphTitle` (alias `ot`)
+- response `tag.seo.od` ← source `tag.seo.opengraphDescription` (alias `od`)
+- response `tag.seo.oi` ← source `tag.seo.opengraphImage` (alias `oi`)
+- response `tag.seo.oi.at` ← source `tag.seo.oi.altText` (alias `at`)
+- response `tag.seo.oi.su` ← source `tag.seo.oi.sourceUrl` (alias `su`)
+- response `tag.seo.tt` ← source `tag.seo.twitterTitle` (alias `tt`)
+- response `tag.seo.td` ← source `tag.seo.twitterDescription` (alias `td`)
+- response `tag.seo.ti` ← source `tag.seo.twitterImage` (alias `ti`)
+- response `tag.seo.ti.at` ← source `tag.seo.ti.altText` (alias `at`)
+- response `tag.seo.ti.su` ← source `tag.seo.ti.sourceUrl` (alias `su`)
+- response `tag.seo.ca` ← source `tag.seo.canonical` (alias `ca`)
+- response `tag.seo.sc` ← source `tag.seo.schema` (alias `sc`)
+- response `tag.seo.sc.raw` ← source `tag.seo.sc.raw`
+- response `tag.seo.bc` ← source `tag.seo.breadcrumbs` (alias `bc`)
+- response `tag.seo.bc.text` ← source `tag.seo.bc.text`
+- response `tag.seo.bc.url` ← source `tag.seo.bc.url`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.topics` ← source `tp.nodes` (alias `topics`)
+- response `tp.topics.pk` ← source `tp.topics.permalinkKey` (alias `pk`)
+- response `tp.topics.content` ← source `tp.topics.content`
+- response `tp.topics.dt` ← source `tp.topics.date` (alias `dt`)
+- response `tp.topics.hm` ← source `tp.topics.date` (alias `hm`)
+- response `tp.topics.jd` ← source `tp.topics.jalaliDate` (alias `jd`)
+- response `tp.topics.prk` ← source `tp.topics.parentPermalinkKey` (alias `prk`)
+- response `tp.topics.hasParent` ← source `tp.topics.hasParent`
+- response `tp.topics.rc` ← source `tp.topics.repliesCount` (alias `rc`)
+- response `tp.topics.cc` ← source `tp.topics.commentCount` (alias `cc`)
+- response `tp.topics.ct` ← source `tp.topics.commentType` (alias `ct`)
+- response `tp.topics.usr` ← source `tp.topics.author` (alias `usr`)
+- response `tp.topics.usr.node` ← source `tp.topics.usr.node`
+- response `tp.topics.usr.node.fn` ← source `tp.topics.usr.node.name` (alias `fn`)
+- response `tp.topics.tags` ← source `tp.topics.hashtags` (alias `tags`)
+- response `tp.topics.tags.nodes` ← source `tp.topics.tags.hashtag` (alias `nodes`)
+- response `tp.topics.tags.nodes.tn` ← source `tp.topics.tags.nodes.name` (alias `tn`)
+- response `tp.topics.tags.nodes.uri` ← source `tp.topics.tags.nodes.uri`
+- response `tp.topics.tags.nodes.tu` ← source `tp.topics.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.topics.pf` ← source `tp.topics.profile` (alias `pf`)
+- response `tp.topics.pf.pn` ← source `tp.topics.pf.profileName` (alias `pn`)
+- response `tp.topics.pf.hl` ← source `tp.topics.pf.headline` (alias `hl`)
+- response `tp.topics.pf.ic` ← source `tp.topics.pf.iconClass` (alias `ic`)
+- response `tp.topics.pf.ac` ← source `tp.topics.pf.avatarClass` (alias `ac`)
+- response `tp.topics.pf.ir` ← source `tp.topics.pf.isRoyal` (alias `ir`)
+- response `tp.topics.pf.sj` ← source `tp.topics.pf.src48x48Jpg` (alias `sj`)
+- response `tp.topics.pf.sw` ← source `tp.topics.pf.src48x48Webp` (alias `sw`)
+- response `tp.topics.pf.sj1` ← source `tp.topics.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.topics.pf.sw1` ← source `tp.topics.pf.src320x320Webp` (alias `sw1`)
+- response `tp.topics.pf.tw` ← source `tp.topics.pf.twitter` (alias `tw`)
+- response `tp.topics.pf.in` ← source `tp.topics.pf.instagram` (alias `in`)
+- response `tp.topics.co` ← source `tp.topics.commentedOn` (alias `co`)
+- response `tp.topics.co.node` ← source `tp.topics.co.node`
+- response `tp.topics.co.node.pk` ← source `tp.topics.co.node.permalinkKey` (alias `pk`)
+- response `tp.topics.co.node.sl` ← source `tp.topics.co.node.slug` (alias `sl`)
+- response `rp` ← source `allWpComment` (alias `rp`)
+- response `rp.replies` ← source `rp.nodes` (alias `replies`)
+- response `rp.replies.pk` ← source `rp.replies.permalinkKey` (alias `pk`)
+- response `rp.replies.content` ← source `rp.replies.content`
+- response `rp.replies.dt` ← source `rp.replies.date` (alias `dt`)
+- response `rp.replies.hm` ← source `rp.replies.date` (alias `hm`)
+- response `rp.replies.jd` ← source `rp.replies.jalaliDate` (alias `jd`)
+- response `rp.replies.prk` ← source `rp.replies.parentPermalinkKey` (alias `prk`)
+- response `rp.replies.hasParent` ← source `rp.replies.hasParent`
+- response `rp.replies.rc` ← source `rp.replies.repliesCount` (alias `rc`)
+- response `rp.replies.cc` ← source `rp.replies.commentCount` (alias `cc`)
+- response `rp.replies.ct` ← source `rp.replies.commentType` (alias `ct`)
+- response `rp.replies.usr` ← source `rp.replies.author` (alias `usr`)
+- response `rp.replies.usr.node` ← source `rp.replies.usr.node`
+- response `rp.replies.usr.node.fn` ← source `rp.replies.usr.node.name` (alias `fn`)
+- response `rp.replies.tags` ← source `rp.replies.hashtags` (alias `tags`)
+- response `rp.replies.tags.nodes` ← source `rp.replies.tags.hashtag` (alias `nodes`)
+- response `rp.replies.tags.nodes.tn` ← source `rp.replies.tags.nodes.name` (alias `tn`)
+- response `rp.replies.tags.nodes.uri` ← source `rp.replies.tags.nodes.uri`
+- response `rp.replies.tags.nodes.tu` ← source `rp.replies.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.pf` ← source `rp.replies.profile` (alias `pf`)
+- response `rp.replies.pf.pn` ← source `rp.replies.pf.profileName` (alias `pn`)
+- response `rp.replies.pf.hl` ← source `rp.replies.pf.headline` (alias `hl`)
+- response `rp.replies.pf.ic` ← source `rp.replies.pf.iconClass` (alias `ic`)
+- response `rp.replies.pf.ac` ← source `rp.replies.pf.avatarClass` (alias `ac`)
+- response `rp.replies.pf.ir` ← source `rp.replies.pf.isRoyal` (alias `ir`)
+- response `rp.replies.pf.sj` ← source `rp.replies.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.pf.sw` ← source `rp.replies.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.pf.sj1` ← source `rp.replies.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.pf.sw1` ← source `rp.replies.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.pf.tw` ← source `rp.replies.pf.twitter` (alias `tw`)
+- response `rp.replies.pf.in` ← source `rp.replies.pf.instagram` (alias `in`)
+- response `rp.replies.co` ← source `rp.replies.commentedOn` (alias `co`)
+- response `rp.replies.co.node` ← source `rp.replies.co.node`
+- response `rp.replies.co.node.seo` ← source `rp.replies.co.node.seo`
+- response `rp.replies.co.node.seo.title` ← source `rp.replies.co.node.seo.title`
+- response `rp.replies.co.node.seo.rt` ← source `rp.replies.co.node.seo.readingTime` (alias `rt`)
+- response `rp.replies.co.node.cc` ← source `rp.replies.co.node.commentCount` (alias `cc`)
+- response `rp.replies.co.node.uri` ← source `rp.replies.co.node.uri`
+- response `rp.replies.co.node.sl` ← source `rp.replies.co.node.slug` (alias `sl`)
+- response `rp.replies.co.node.pk` ← source `rp.replies.co.node.permalinkKey` (alias `pk`)
+- response `rp.replies.co.node.dt` ← source `rp.replies.co.node.date` (alias `dt`)
+- response `rp.replies.co.node.ud` ← source `rp.replies.co.node.date` (alias `ud`)
+- response `rp.replies.co.node.hm` ← source `rp.replies.co.node.date` (alias `hm`)
+- response `rp.replies.co.node.jd` ← source `rp.replies.co.node.jalaliDate` (alias `jd`)
+- response `rp.replies.co.node.title` ← source `rp.replies.co.node.title`
+- response `rp.replies.co.node.qt` ← source `rp.replies.co.node.quote` (alias `qt`)
+- response `rp.replies.co.node.qt.text` ← source `rp.replies.co.node.qt.text`
+- response `rp.replies.co.node.it` ← source `rp.replies.co.node.imgText` (alias `it`)
+- response `rp.replies.co.node.it.alt` ← source `rp.replies.co.node.it.alt`
+- response `rp.replies.co.node.it.fc` ← source `rp.replies.co.node.it.figcaption` (alias `fc`)
+- response `rp.replies.co.node.it.bc` ← source `rp.replies.co.node.it.backgroundColor` (alias `bc`)
+- response `rp.replies.co.node.vs` ← source `rp.replies.co.node.verticalSources` (alias `vs`)
+- response `rp.replies.co.node.vs.s0` ← source `rp.replies.co.node.vs.src500x889Jpg` (alias `s0`)
+- response `rp.replies.co.node.vs.s1` ← source `rp.replies.co.node.vs.src500x889Webp` (alias `s1`)
+- response `rp.replies.co.node.hs` ← source `rp.replies.co.node.horizontalSources` (alias `hs`)
+- response `rp.replies.co.node.hs.s0` ← source `rp.replies.co.node.hs.src640x360Jpg` (alias `s0`)
+- response `rp.replies.co.node.hs.s1` ← source `rp.replies.co.node.hs.src640x360Webp` (alias `s1`)
+- response `rp.replies.co.node.hs.s2` ← source `rp.replies.co.node.hs.src1280x720Jpg` (alias `s2`)
+- response `rp.replies.co.node.hs.s3` ← source `rp.replies.co.node.hs.src1280x720Webp` (alias `s3`)
+- response `rp.replies.co.node.ss` ← source `rp.replies.co.node.squareSources` (alias `ss`)
+- response `rp.replies.co.node.ss.s0` ← source `rp.replies.co.node.ss.src640x640Jpg` (alias `s0`)
+- response `rp.replies.co.node.ss.s1` ← source `rp.replies.co.node.ss.src640x640Webp` (alias `s1`)
+- response `rp.replies.co.node.ss.s2` ← source `rp.replies.co.node.ss.src1280x1280Jpg` (alias `s2`)
+- response `rp.replies.co.node.ss.s3` ← source `rp.replies.co.node.ss.src1280x1280Webp` (alias `s3`)
+- response `rp.replies.co.node.tags` ← source `rp.replies.co.node.tags`
+- response `rp.replies.co.node.tags.nodes` ← source `rp.replies.co.node.tags.nodes`
+- response `rp.replies.co.node.tags.nodes.tn` ← source `rp.replies.co.node.tags.nodes.name` (alias `tn`)
+- response `rp.replies.co.node.tags.nodes.uri` ← source `rp.replies.co.node.tags.nodes.uri`
+- response `rp.replies.co.node.tags.nodes.tu` ← source `rp.replies.co.node.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.co.node.tags.nodes.sl` ← source `rp.replies.co.node.tags.nodes.slug` (alias `sl`)
+- response `rp.replies.co.node.usr` ← source `rp.replies.co.node.author` (alias `usr`)
+- response `rp.replies.co.node.usr.node` ← source `rp.replies.co.node.usr.node`
+- response `rp.replies.co.node.usr.node.fn` ← source `rp.replies.co.node.usr.node.name` (alias `fn`)
+- response `rp.replies.co.node.usr.node.pf` ← source `rp.replies.co.node.usr.node.profile` (alias `pf`)
+- response `rp.replies.co.node.usr.node.pf.pn` ← source `rp.replies.co.node.usr.node.pf.profileName` (alias `pn`)
+- response `rp.replies.co.node.usr.node.pf.hl` ← source `rp.replies.co.node.usr.node.pf.headline` (alias `hl`)
+- response `rp.replies.co.node.usr.node.pf.ic` ← source `rp.replies.co.node.usr.node.pf.iconClass` (alias `ic`)
+- response `rp.replies.co.node.usr.node.pf.ac` ← source `rp.replies.co.node.usr.node.pf.avatarClass` (alias `ac`)
+- response `rp.replies.co.node.usr.node.pf.ir` ← source `rp.replies.co.node.usr.node.pf.isRoyal` (alias `ir`)
+- response `rp.replies.co.node.usr.node.pf.sj` ← source `rp.replies.co.node.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.co.node.usr.node.pf.sw` ← source `rp.replies.co.node.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.co.node.usr.node.pf.sj1` ← source `rp.replies.co.node.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.co.node.usr.node.pf.sw1` ← source `rp.replies.co.node.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.co.node.usr.node.pf.tw` ← source `rp.replies.co.node.usr.node.pf.twitter` (alias `tw`)
+- response `rp.replies.co.node.usr.node.pf.in` ← source `rp.replies.co.node.usr.node.pf.instagram` (alias `in`)
+- response `pq` ← source `allWpPost` (alias `pq`)
+- response `pq.posts` ← source `pq.nodes` (alias `posts`)
+- response `pq.posts.seo` ← source `pq.posts.seo`
+- response `pq.posts.seo.title` ← source `pq.posts.seo.title`
+- response `pq.posts.seo.rt` ← source `pq.posts.seo.readingTime` (alias `rt`)
+- response `pq.posts.cc` ← source `pq.posts.commentCount` (alias `cc`)
+- response `pq.posts.uri` ← source `pq.posts.uri`
+- response `pq.posts.sl` ← source `pq.posts.slug` (alias `sl`)
+- response `pq.posts.pk` ← source `pq.posts.permalinkKey` (alias `pk`)
+- response `pq.posts.dt` ← source `pq.posts.date` (alias `dt`)
+- response `pq.posts.ud` ← source `pq.posts.date` (alias `ud`)
+- response `pq.posts.hm` ← source `pq.posts.date` (alias `hm`)
+- response `pq.posts.jd` ← source `pq.posts.jalaliDate` (alias `jd`)
+- response `pq.posts.title` ← source `pq.posts.title`
+- response `pq.posts.qt` ← source `pq.posts.quote` (alias `qt`)
+- response `pq.posts.qt.text` ← source `pq.posts.qt.text`
+- response `pq.posts.it` ← source `pq.posts.imgText` (alias `it`)
+- response `pq.posts.it.alt` ← source `pq.posts.it.alt`
+- response `pq.posts.it.fc` ← source `pq.posts.it.figcaption` (alias `fc`)
+- response `pq.posts.it.bc` ← source `pq.posts.it.backgroundColor` (alias `bc`)
+- response `pq.posts.vs` ← source `pq.posts.verticalSources` (alias `vs`)
+- response `pq.posts.vs.s0` ← source `pq.posts.vs.src500x889Jpg` (alias `s0`)
+- response `pq.posts.vs.s1` ← source `pq.posts.vs.src500x889Webp` (alias `s1`)
+- response `pq.posts.hs` ← source `pq.posts.horizontalSources` (alias `hs`)
+- response `pq.posts.hs.s0` ← source `pq.posts.hs.src640x360Jpg` (alias `s0`)
+- response `pq.posts.hs.s1` ← source `pq.posts.hs.src640x360Webp` (alias `s1`)
+- response `pq.posts.hs.s2` ← source `pq.posts.hs.src1280x720Jpg` (alias `s2`)
+- response `pq.posts.hs.s3` ← source `pq.posts.hs.src1280x720Webp` (alias `s3`)
+- response `pq.posts.ss` ← source `pq.posts.squareSources` (alias `ss`)
+- response `pq.posts.ss.s0` ← source `pq.posts.ss.src640x640Jpg` (alias `s0`)
+- response `pq.posts.ss.s1` ← source `pq.posts.ss.src640x640Webp` (alias `s1`)
+- response `pq.posts.ss.s2` ← source `pq.posts.ss.src1280x1280Jpg` (alias `s2`)
+- response `pq.posts.ss.s3` ← source `pq.posts.ss.src1280x1280Webp` (alias `s3`)
+- response `pq.posts.tags` ← source `pq.posts.tags`
+- response `pq.posts.tags.nodes` ← source `pq.posts.tags.nodes`
+- response `pq.posts.tags.nodes.tn` ← source `pq.posts.tags.nodes.name` (alias `tn`)
+- response `pq.posts.tags.nodes.uri` ← source `pq.posts.tags.nodes.uri`
+- response `pq.posts.tags.nodes.tu` ← source `pq.posts.tags.nodes.totalUsed` (alias `tu`)
+- response `pq.posts.tags.nodes.sl` ← source `pq.posts.tags.nodes.slug` (alias `sl`)
+- response `pq.posts.usr` ← source `pq.posts.author` (alias `usr`)
+- response `pq.posts.usr.node` ← source `pq.posts.usr.node`
+- response `pq.posts.usr.node.fn` ← source `pq.posts.usr.node.name` (alias `fn`)
+- response `pq.posts.usr.node.pf` ← source `pq.posts.usr.node.profile` (alias `pf`)
+- response `pq.posts.usr.node.pf.pn` ← source `pq.posts.usr.node.pf.profileName` (alias `pn`)
+- response `pq.posts.usr.node.pf.hl` ← source `pq.posts.usr.node.pf.headline` (alias `hl`)
+- response `pq.posts.usr.node.pf.ic` ← source `pq.posts.usr.node.pf.iconClass` (alias `ic`)
+- response `pq.posts.usr.node.pf.ac` ← source `pq.posts.usr.node.pf.avatarClass` (alias `ac`)
+- response `pq.posts.usr.node.pf.ir` ← source `pq.posts.usr.node.pf.isRoyal` (alias `ir`)
+- response `pq.posts.usr.node.pf.sj` ← source `pq.posts.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `pq.posts.usr.node.pf.sw` ← source `pq.posts.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `pq.posts.usr.node.pf.sj1` ← source `pq.posts.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `pq.posts.usr.node.pf.sw1` ← source `pq.posts.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `pq.posts.usr.node.pf.tw` ← source `pq.posts.usr.node.pf.twitter` (alias `tw`)
+- response `pq.posts.usr.node.pf.in` ← source `pq.posts.usr.node.pf.instagram` (alias `in`)
+
+### GET_TAG_POSTS — `gatsby-site/src/templates/tag-posts.js`
+- response `tag` ← source `wpTag` (alias `tag`)
+- response `tag.uri` ← source `tag.uri`
+- response `tag.sl` ← source `tag.slug` (alias `sl`)
+- response `tag.des` ← source `tag.description` (alias `des`)
+- response `tag.tn` ← source `tag.name` (alias `tn`)
+- response `tag.pc` ← source `tag.count` (alias `pc`)
+- response `tag.tc` ← source `tag.topicCount` (alias `tc`)
+- response `tag.rc` ← source `tag.replyCount` (alias `rc`)
+- response `tag.tu` ← source `tag.totalUsed` (alias `tu`)
+- response `tag.sb` ← source `tag.subscription` (alias `sb`)
+- response `tag.sb.st` ← source `tag.sb.subscriptionTitle` (alias `st`)
+- response `tag.seo` ← source `tag.seo`
+- response `tag.seo.title` ← source `tag.seo.title`
+- response `tag.seo.md` ← source `tag.seo.metaDesc` (alias `md`)
+- response `tag.seo.ot` ← source `tag.seo.opengraphTitle` (alias `ot`)
+- response `tag.seo.od` ← source `tag.seo.opengraphDescription` (alias `od`)
+- response `tag.seo.oi` ← source `tag.seo.opengraphImage` (alias `oi`)
+- response `tag.seo.oi.at` ← source `tag.seo.oi.altText` (alias `at`)
+- response `tag.seo.oi.su` ← source `tag.seo.oi.sourceUrl` (alias `su`)
+- response `tag.seo.tt` ← source `tag.seo.twitterTitle` (alias `tt`)
+- response `tag.seo.td` ← source `tag.seo.twitterDescription` (alias `td`)
+- response `tag.seo.ti` ← source `tag.seo.twitterImage` (alias `ti`)
+- response `tag.seo.ti.at` ← source `tag.seo.ti.altText` (alias `at`)
+- response `tag.seo.ti.su` ← source `tag.seo.ti.sourceUrl` (alias `su`)
+- response `tag.seo.ca` ← source `tag.seo.canonical` (alias `ca`)
+- response `tag.seo.sc` ← source `tag.seo.schema` (alias `sc`)
+- response `tag.seo.sc.raw` ← source `tag.seo.sc.raw`
+- response `tag.seo.bc` ← source `tag.seo.breadcrumbs` (alias `bc`)
+- response `tag.seo.bc.text` ← source `tag.seo.bc.text`
+- response `tag.seo.bc.url` ← source `tag.seo.bc.url`
+- response `pq` ← source `allWpPost` (alias `pq`)
+- response `pq.posts` ← source `pq.nodes` (alias `posts`)
+- response `pq.posts.seo` ← source `pq.posts.seo`
+- response `pq.posts.seo.title` ← source `pq.posts.seo.title`
+- response `pq.posts.seo.rt` ← source `pq.posts.seo.readingTime` (alias `rt`)
+- response `pq.posts.cc` ← source `pq.posts.commentCount` (alias `cc`)
+- response `pq.posts.uri` ← source `pq.posts.uri`
+- response `pq.posts.sl` ← source `pq.posts.slug` (alias `sl`)
+- response `pq.posts.pk` ← source `pq.posts.permalinkKey` (alias `pk`)
+- response `pq.posts.dt` ← source `pq.posts.date` (alias `dt`)
+- response `pq.posts.ud` ← source `pq.posts.date` (alias `ud`)
+- response `pq.posts.hm` ← source `pq.posts.date` (alias `hm`)
+- response `pq.posts.jd` ← source `pq.posts.jalaliDate` (alias `jd`)
+- response `pq.posts.title` ← source `pq.posts.title`
+- response `pq.posts.qt` ← source `pq.posts.quote` (alias `qt`)
+- response `pq.posts.qt.text` ← source `pq.posts.qt.text`
+- response `pq.posts.it` ← source `pq.posts.imgText` (alias `it`)
+- response `pq.posts.it.alt` ← source `pq.posts.it.alt`
+- response `pq.posts.it.fc` ← source `pq.posts.it.figcaption` (alias `fc`)
+- response `pq.posts.it.bc` ← source `pq.posts.it.backgroundColor` (alias `bc`)
+- response `pq.posts.vs` ← source `pq.posts.verticalSources` (alias `vs`)
+- response `pq.posts.vs.s0` ← source `pq.posts.vs.src500x889Jpg` (alias `s0`)
+- response `pq.posts.vs.s1` ← source `pq.posts.vs.src500x889Webp` (alias `s1`)
+- response `pq.posts.hs` ← source `pq.posts.horizontalSources` (alias `hs`)
+- response `pq.posts.hs.s0` ← source `pq.posts.hs.src640x360Jpg` (alias `s0`)
+- response `pq.posts.hs.s1` ← source `pq.posts.hs.src640x360Webp` (alias `s1`)
+- response `pq.posts.hs.s2` ← source `pq.posts.hs.src1280x720Jpg` (alias `s2`)
+- response `pq.posts.hs.s3` ← source `pq.posts.hs.src1280x720Webp` (alias `s3`)
+- response `pq.posts.ss` ← source `pq.posts.squareSources` (alias `ss`)
+- response `pq.posts.ss.s0` ← source `pq.posts.ss.src640x640Jpg` (alias `s0`)
+- response `pq.posts.ss.s1` ← source `pq.posts.ss.src640x640Webp` (alias `s1`)
+- response `pq.posts.ss.s2` ← source `pq.posts.ss.src1280x1280Jpg` (alias `s2`)
+- response `pq.posts.ss.s3` ← source `pq.posts.ss.src1280x1280Webp` (alias `s3`)
+- response `pq.posts.tags` ← source `pq.posts.tags`
+- response `pq.posts.tags.nodes` ← source `pq.posts.tags.nodes`
+- response `pq.posts.tags.nodes.tn` ← source `pq.posts.tags.nodes.name` (alias `tn`)
+- response `pq.posts.tags.nodes.uri` ← source `pq.posts.tags.nodes.uri`
+- response `pq.posts.tags.nodes.tu` ← source `pq.posts.tags.nodes.totalUsed` (alias `tu`)
+- response `pq.posts.tags.nodes.sl` ← source `pq.posts.tags.nodes.slug` (alias `sl`)
+- response `pq.posts.usr` ← source `pq.posts.author` (alias `usr`)
+- response `pq.posts.usr.node` ← source `pq.posts.usr.node`
+- response `pq.posts.usr.node.fn` ← source `pq.posts.usr.node.name` (alias `fn`)
+- response `pq.posts.usr.node.pf` ← source `pq.posts.usr.node.profile` (alias `pf`)
+- response `pq.posts.usr.node.pf.pn` ← source `pq.posts.usr.node.pf.profileName` (alias `pn`)
+- response `pq.posts.usr.node.pf.hl` ← source `pq.posts.usr.node.pf.headline` (alias `hl`)
+- response `pq.posts.usr.node.pf.ic` ← source `pq.posts.usr.node.pf.iconClass` (alias `ic`)
+- response `pq.posts.usr.node.pf.ac` ← source `pq.posts.usr.node.pf.avatarClass` (alias `ac`)
+- response `pq.posts.usr.node.pf.ir` ← source `pq.posts.usr.node.pf.isRoyal` (alias `ir`)
+- response `pq.posts.usr.node.pf.sj` ← source `pq.posts.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `pq.posts.usr.node.pf.sw` ← source `pq.posts.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `pq.posts.usr.node.pf.sj1` ← source `pq.posts.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `pq.posts.usr.node.pf.sw1` ← source `pq.posts.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `pq.posts.usr.node.pf.tw` ← source `pq.posts.usr.node.pf.twitter` (alias `tw`)
+- response `pq.posts.usr.node.pf.in` ← source `pq.posts.usr.node.pf.instagram` (alias `in`)
+
+### GET_TAG_REPLIES — `gatsby-site/src/templates/tag-replies.js`
+- response `tag` ← source `wpTag` (alias `tag`)
+- response `tag.uri` ← source `tag.uri`
+- response `tag.sl` ← source `tag.slug` (alias `sl`)
+- response `tag.des` ← source `tag.description` (alias `des`)
+- response `tag.tn` ← source `tag.name` (alias `tn`)
+- response `tag.pc` ← source `tag.count` (alias `pc`)
+- response `tag.tc` ← source `tag.topicCount` (alias `tc`)
+- response `tag.rc` ← source `tag.replyCount` (alias `rc`)
+- response `tag.tu` ← source `tag.totalUsed` (alias `tu`)
+- response `tag.sb` ← source `tag.subscription` (alias `sb`)
+- response `tag.sb.st` ← source `tag.sb.subscriptionTitle` (alias `st`)
+- response `tag.seo` ← source `tag.seo`
+- response `tag.seo.title` ← source `tag.seo.title`
+- response `tag.seo.md` ← source `tag.seo.metaDesc` (alias `md`)
+- response `tag.seo.ot` ← source `tag.seo.opengraphTitle` (alias `ot`)
+- response `tag.seo.od` ← source `tag.seo.opengraphDescription` (alias `od`)
+- response `tag.seo.oi` ← source `tag.seo.opengraphImage` (alias `oi`)
+- response `tag.seo.oi.at` ← source `tag.seo.oi.altText` (alias `at`)
+- response `tag.seo.oi.su` ← source `tag.seo.oi.sourceUrl` (alias `su`)
+- response `tag.seo.tt` ← source `tag.seo.twitterTitle` (alias `tt`)
+- response `tag.seo.td` ← source `tag.seo.twitterDescription` (alias `td`)
+- response `tag.seo.ti` ← source `tag.seo.twitterImage` (alias `ti`)
+- response `tag.seo.ti.at` ← source `tag.seo.ti.altText` (alias `at`)
+- response `tag.seo.ti.su` ← source `tag.seo.ti.sourceUrl` (alias `su`)
+- response `tag.seo.ca` ← source `tag.seo.canonical` (alias `ca`)
+- response `tag.seo.sc` ← source `tag.seo.schema` (alias `sc`)
+- response `tag.seo.sc.raw` ← source `tag.seo.sc.raw`
+- response `tag.seo.bc` ← source `tag.seo.breadcrumbs` (alias `bc`)
+- response `tag.seo.bc.text` ← source `tag.seo.bc.text`
+- response `tag.seo.bc.url` ← source `tag.seo.bc.url`
+- response `rp` ← source `allWpComment` (alias `rp`)
+- response `rp.replies` ← source `rp.nodes` (alias `replies`)
+- response `rp.replies.pk` ← source `rp.replies.permalinkKey` (alias `pk`)
+- response `rp.replies.content` ← source `rp.replies.content`
+- response `rp.replies.dt` ← source `rp.replies.date` (alias `dt`)
+- response `rp.replies.hm` ← source `rp.replies.date` (alias `hm`)
+- response `rp.replies.jd` ← source `rp.replies.jalaliDate` (alias `jd`)
+- response `rp.replies.prk` ← source `rp.replies.parentPermalinkKey` (alias `prk`)
+- response `rp.replies.hasParent` ← source `rp.replies.hasParent`
+- response `rp.replies.rc` ← source `rp.replies.repliesCount` (alias `rc`)
+- response `rp.replies.cc` ← source `rp.replies.commentCount` (alias `cc`)
+- response `rp.replies.ct` ← source `rp.replies.commentType` (alias `ct`)
+- response `rp.replies.usr` ← source `rp.replies.author` (alias `usr`)
+- response `rp.replies.usr.node` ← source `rp.replies.usr.node`
+- response `rp.replies.usr.node.fn` ← source `rp.replies.usr.node.name` (alias `fn`)
+- response `rp.replies.tags` ← source `rp.replies.hashtags` (alias `tags`)
+- response `rp.replies.tags.nodes` ← source `rp.replies.tags.hashtag` (alias `nodes`)
+- response `rp.replies.tags.nodes.tn` ← source `rp.replies.tags.nodes.name` (alias `tn`)
+- response `rp.replies.tags.nodes.uri` ← source `rp.replies.tags.nodes.uri`
+- response `rp.replies.tags.nodes.tu` ← source `rp.replies.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.pf` ← source `rp.replies.profile` (alias `pf`)
+- response `rp.replies.pf.pn` ← source `rp.replies.pf.profileName` (alias `pn`)
+- response `rp.replies.pf.hl` ← source `rp.replies.pf.headline` (alias `hl`)
+- response `rp.replies.pf.ic` ← source `rp.replies.pf.iconClass` (alias `ic`)
+- response `rp.replies.pf.ac` ← source `rp.replies.pf.avatarClass` (alias `ac`)
+- response `rp.replies.pf.ir` ← source `rp.replies.pf.isRoyal` (alias `ir`)
+- response `rp.replies.pf.sj` ← source `rp.replies.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.pf.sw` ← source `rp.replies.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.pf.sj1` ← source `rp.replies.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.pf.sw1` ← source `rp.replies.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.pf.tw` ← source `rp.replies.pf.twitter` (alias `tw`)
+- response `rp.replies.pf.in` ← source `rp.replies.pf.instagram` (alias `in`)
+- response `rp.replies.co` ← source `rp.replies.commentedOn` (alias `co`)
+- response `rp.replies.co.node` ← source `rp.replies.co.node`
+- response `rp.replies.co.node.seo` ← source `rp.replies.co.node.seo`
+- response `rp.replies.co.node.seo.title` ← source `rp.replies.co.node.seo.title`
+- response `rp.replies.co.node.seo.rt` ← source `rp.replies.co.node.seo.readingTime` (alias `rt`)
+- response `rp.replies.co.node.cc` ← source `rp.replies.co.node.commentCount` (alias `cc`)
+- response `rp.replies.co.node.uri` ← source `rp.replies.co.node.uri`
+- response `rp.replies.co.node.sl` ← source `rp.replies.co.node.slug` (alias `sl`)
+- response `rp.replies.co.node.pk` ← source `rp.replies.co.node.permalinkKey` (alias `pk`)
+- response `rp.replies.co.node.dt` ← source `rp.replies.co.node.date` (alias `dt`)
+- response `rp.replies.co.node.ud` ← source `rp.replies.co.node.date` (alias `ud`)
+- response `rp.replies.co.node.hm` ← source `rp.replies.co.node.date` (alias `hm`)
+- response `rp.replies.co.node.jd` ← source `rp.replies.co.node.jalaliDate` (alias `jd`)
+- response `rp.replies.co.node.title` ← source `rp.replies.co.node.title`
+- response `rp.replies.co.node.qt` ← source `rp.replies.co.node.quote` (alias `qt`)
+- response `rp.replies.co.node.qt.text` ← source `rp.replies.co.node.qt.text`
+- response `rp.replies.co.node.it` ← source `rp.replies.co.node.imgText` (alias `it`)
+- response `rp.replies.co.node.it.alt` ← source `rp.replies.co.node.it.alt`
+- response `rp.replies.co.node.it.fc` ← source `rp.replies.co.node.it.figcaption` (alias `fc`)
+- response `rp.replies.co.node.it.bc` ← source `rp.replies.co.node.it.backgroundColor` (alias `bc`)
+- response `rp.replies.co.node.vs` ← source `rp.replies.co.node.verticalSources` (alias `vs`)
+- response `rp.replies.co.node.vs.s0` ← source `rp.replies.co.node.vs.src500x889Jpg` (alias `s0`)
+- response `rp.replies.co.node.vs.s1` ← source `rp.replies.co.node.vs.src500x889Webp` (alias `s1`)
+- response `rp.replies.co.node.hs` ← source `rp.replies.co.node.horizontalSources` (alias `hs`)
+- response `rp.replies.co.node.hs.s0` ← source `rp.replies.co.node.hs.src640x360Jpg` (alias `s0`)
+- response `rp.replies.co.node.hs.s1` ← source `rp.replies.co.node.hs.src640x360Webp` (alias `s1`)
+- response `rp.replies.co.node.hs.s2` ← source `rp.replies.co.node.hs.src1280x720Jpg` (alias `s2`)
+- response `rp.replies.co.node.hs.s3` ← source `rp.replies.co.node.hs.src1280x720Webp` (alias `s3`)
+- response `rp.replies.co.node.ss` ← source `rp.replies.co.node.squareSources` (alias `ss`)
+- response `rp.replies.co.node.ss.s0` ← source `rp.replies.co.node.ss.src640x640Jpg` (alias `s0`)
+- response `rp.replies.co.node.ss.s1` ← source `rp.replies.co.node.ss.src640x640Webp` (alias `s1`)
+- response `rp.replies.co.node.ss.s2` ← source `rp.replies.co.node.ss.src1280x1280Jpg` (alias `s2`)
+- response `rp.replies.co.node.ss.s3` ← source `rp.replies.co.node.ss.src1280x1280Webp` (alias `s3`)
+- response `rp.replies.co.node.tags` ← source `rp.replies.co.node.tags`
+- response `rp.replies.co.node.tags.nodes` ← source `rp.replies.co.node.tags.nodes`
+- response `rp.replies.co.node.tags.nodes.tn` ← source `rp.replies.co.node.tags.nodes.name` (alias `tn`)
+- response `rp.replies.co.node.tags.nodes.uri` ← source `rp.replies.co.node.tags.nodes.uri`
+- response `rp.replies.co.node.tags.nodes.tu` ← source `rp.replies.co.node.tags.nodes.totalUsed` (alias `tu`)
+- response `rp.replies.co.node.tags.nodes.sl` ← source `rp.replies.co.node.tags.nodes.slug` (alias `sl`)
+- response `rp.replies.co.node.usr` ← source `rp.replies.co.node.author` (alias `usr`)
+- response `rp.replies.co.node.usr.node` ← source `rp.replies.co.node.usr.node`
+- response `rp.replies.co.node.usr.node.fn` ← source `rp.replies.co.node.usr.node.name` (alias `fn`)
+- response `rp.replies.co.node.usr.node.pf` ← source `rp.replies.co.node.usr.node.profile` (alias `pf`)
+- response `rp.replies.co.node.usr.node.pf.pn` ← source `rp.replies.co.node.usr.node.pf.profileName` (alias `pn`)
+- response `rp.replies.co.node.usr.node.pf.hl` ← source `rp.replies.co.node.usr.node.pf.headline` (alias `hl`)
+- response `rp.replies.co.node.usr.node.pf.ic` ← source `rp.replies.co.node.usr.node.pf.iconClass` (alias `ic`)
+- response `rp.replies.co.node.usr.node.pf.ac` ← source `rp.replies.co.node.usr.node.pf.avatarClass` (alias `ac`)
+- response `rp.replies.co.node.usr.node.pf.ir` ← source `rp.replies.co.node.usr.node.pf.isRoyal` (alias `ir`)
+- response `rp.replies.co.node.usr.node.pf.sj` ← source `rp.replies.co.node.usr.node.pf.src48x48Jpg` (alias `sj`)
+- response `rp.replies.co.node.usr.node.pf.sw` ← source `rp.replies.co.node.usr.node.pf.src48x48Webp` (alias `sw`)
+- response `rp.replies.co.node.usr.node.pf.sj1` ← source `rp.replies.co.node.usr.node.pf.src320x320Jpg` (alias `sj1`)
+- response `rp.replies.co.node.usr.node.pf.sw1` ← source `rp.replies.co.node.usr.node.pf.src320x320Webp` (alias `sw1`)
+- response `rp.replies.co.node.usr.node.pf.tw` ← source `rp.replies.co.node.usr.node.pf.twitter` (alias `tw`)
+- response `rp.replies.co.node.usr.node.pf.in` ← source `rp.replies.co.node.usr.node.pf.instagram` (alias `in`)
+
+### GET_TAG_TOPICS — `gatsby-site/src/templates/tag-topics.js`
+- response `tag` ← source `wpTag` (alias `tag`)
+- response `tag.uri` ← source `tag.uri`
+- response `tag.sl` ← source `tag.slug` (alias `sl`)
+- response `tag.des` ← source `tag.description` (alias `des`)
+- response `tag.tn` ← source `tag.name` (alias `tn`)
+- response `tag.pc` ← source `tag.count` (alias `pc`)
+- response `tag.tc` ← source `tag.topicCount` (alias `tc`)
+- response `tag.rc` ← source `tag.replyCount` (alias `rc`)
+- response `tag.tu` ← source `tag.totalUsed` (alias `tu`)
+- response `tag.sb` ← source `tag.subscription` (alias `sb`)
+- response `tag.sb.st` ← source `tag.sb.subscriptionTitle` (alias `st`)
+- response `tag.seo` ← source `tag.seo`
+- response `tag.seo.title` ← source `tag.seo.title`
+- response `tag.seo.md` ← source `tag.seo.metaDesc` (alias `md`)
+- response `tag.seo.ot` ← source `tag.seo.opengraphTitle` (alias `ot`)
+- response `tag.seo.od` ← source `tag.seo.opengraphDescription` (alias `od`)
+- response `tag.seo.oi` ← source `tag.seo.opengraphImage` (alias `oi`)
+- response `tag.seo.oi.at` ← source `tag.seo.oi.altText` (alias `at`)
+- response `tag.seo.oi.su` ← source `tag.seo.oi.sourceUrl` (alias `su`)
+- response `tag.seo.tt` ← source `tag.seo.twitterTitle` (alias `tt`)
+- response `tag.seo.td` ← source `tag.seo.twitterDescription` (alias `td`)
+- response `tag.seo.ti` ← source `tag.seo.twitterImage` (alias `ti`)
+- response `tag.seo.ti.at` ← source `tag.seo.ti.altText` (alias `at`)
+- response `tag.seo.ti.su` ← source `tag.seo.ti.sourceUrl` (alias `su`)
+- response `tag.seo.ca` ← source `tag.seo.canonical` (alias `ca`)
+- response `tag.seo.sc` ← source `tag.seo.schema` (alias `sc`)
+- response `tag.seo.sc.raw` ← source `tag.seo.sc.raw`
+- response `tag.seo.bc` ← source `tag.seo.breadcrumbs` (alias `bc`)
+- response `tag.seo.bc.text` ← source `tag.seo.bc.text`
+- response `tag.seo.bc.url` ← source `tag.seo.bc.url`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.topics` ← source `tp.nodes` (alias `topics`)
+- response `tp.topics.pk` ← source `tp.topics.permalinkKey` (alias `pk`)
+- response `tp.topics.content` ← source `tp.topics.content`
+- response `tp.topics.dt` ← source `tp.topics.date` (alias `dt`)
+- response `tp.topics.hm` ← source `tp.topics.date` (alias `hm`)
+- response `tp.topics.jd` ← source `tp.topics.jalaliDate` (alias `jd`)
+- response `tp.topics.prk` ← source `tp.topics.parentPermalinkKey` (alias `prk`)
+- response `tp.topics.hasParent` ← source `tp.topics.hasParent`
+- response `tp.topics.rc` ← source `tp.topics.repliesCount` (alias `rc`)
+- response `tp.topics.cc` ← source `tp.topics.commentCount` (alias `cc`)
+- response `tp.topics.ct` ← source `tp.topics.commentType` (alias `ct`)
+- response `tp.topics.usr` ← source `tp.topics.author` (alias `usr`)
+- response `tp.topics.usr.node` ← source `tp.topics.usr.node`
+- response `tp.topics.usr.node.fn` ← source `tp.topics.usr.node.name` (alias `fn`)
+- response `tp.topics.tags` ← source `tp.topics.hashtags` (alias `tags`)
+- response `tp.topics.tags.nodes` ← source `tp.topics.tags.hashtag` (alias `nodes`)
+- response `tp.topics.tags.nodes.tn` ← source `tp.topics.tags.nodes.name` (alias `tn`)
+- response `tp.topics.tags.nodes.uri` ← source `tp.topics.tags.nodes.uri`
+- response `tp.topics.tags.nodes.tu` ← source `tp.topics.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.topics.pf` ← source `tp.topics.profile` (alias `pf`)
+- response `tp.topics.pf.pn` ← source `tp.topics.pf.profileName` (alias `pn`)
+- response `tp.topics.pf.hl` ← source `tp.topics.pf.headline` (alias `hl`)
+- response `tp.topics.pf.ic` ← source `tp.topics.pf.iconClass` (alias `ic`)
+- response `tp.topics.pf.ac` ← source `tp.topics.pf.avatarClass` (alias `ac`)
+- response `tp.topics.pf.ir` ← source `tp.topics.pf.isRoyal` (alias `ir`)
+- response `tp.topics.pf.sj` ← source `tp.topics.pf.src48x48Jpg` (alias `sj`)
+- response `tp.topics.pf.sw` ← source `tp.topics.pf.src48x48Webp` (alias `sw`)
+- response `tp.topics.pf.sj1` ← source `tp.topics.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.topics.pf.sw1` ← source `tp.topics.pf.src320x320Webp` (alias `sw1`)
+- response `tp.topics.pf.tw` ← source `tp.topics.pf.twitter` (alias `tw`)
+- response `tp.topics.pf.in` ← source `tp.topics.pf.instagram` (alias `in`)
+- response `tp.topics.co` ← source `tp.topics.commentedOn` (alias `co`)
+- response `tp.topics.co.node` ← source `tp.topics.co.node`
+- response `tp.topics.co.node.pk` ← source `tp.topics.co.node.permalinkKey` (alias `pk`)
+- response `tp.topics.co.node.sl` ← source `tp.topics.co.node.slug` (alias `sl`)
+
+### GET_TOPICS_PAGE — `gatsby-site/src/templates/topics-archive.js`
+- response `tp` ← source `allWpComment` (alias `tp`)
+- response `tp.nodes` ← source `tp.nodes`
+- response `tp.nodes.pk` ← source `tp.nodes.permalinkKey` (alias `pk`)
+- response `tp.nodes.content` ← source `tp.nodes.content`
+- response `tp.nodes.dt` ← source `tp.nodes.date` (alias `dt`)
+- response `tp.nodes.hm` ← source `tp.nodes.date` (alias `hm`)
+- response `tp.nodes.jd` ← source `tp.nodes.jalaliDate` (alias `jd`)
+- response `tp.nodes.prk` ← source `tp.nodes.parentPermalinkKey` (alias `prk`)
+- response `tp.nodes.hasParent` ← source `tp.nodes.hasParent`
+- response `tp.nodes.rc` ← source `tp.nodes.repliesCount` (alias `rc`)
+- response `tp.nodes.cc` ← source `tp.nodes.commentCount` (alias `cc`)
+- response `tp.nodes.ct` ← source `tp.nodes.commentType` (alias `ct`)
+- response `tp.nodes.usr` ← source `tp.nodes.author` (alias `usr`)
+- response `tp.nodes.usr.node` ← source `tp.nodes.usr.node`
+- response `tp.nodes.usr.node.fn` ← source `tp.nodes.usr.node.name` (alias `fn`)
+- response `tp.nodes.tags` ← source `tp.nodes.hashtags` (alias `tags`)
+- response `tp.nodes.tags.nodes` ← source `tp.nodes.tags.hashtag` (alias `nodes`)
+- response `tp.nodes.tags.nodes.tn` ← source `tp.nodes.tags.nodes.name` (alias `tn`)
+- response `tp.nodes.tags.nodes.uri` ← source `tp.nodes.tags.nodes.uri`
+- response `tp.nodes.tags.nodes.tu` ← source `tp.nodes.tags.nodes.totalUsed` (alias `tu`)
+- response `tp.nodes.pf` ← source `tp.nodes.profile` (alias `pf`)
+- response `tp.nodes.pf.pn` ← source `tp.nodes.pf.profileName` (alias `pn`)
+- response `tp.nodes.pf.hl` ← source `tp.nodes.pf.headline` (alias `hl`)
+- response `tp.nodes.pf.ic` ← source `tp.nodes.pf.iconClass` (alias `ic`)
+- response `tp.nodes.pf.ac` ← source `tp.nodes.pf.avatarClass` (alias `ac`)
+- response `tp.nodes.pf.ir` ← source `tp.nodes.pf.isRoyal` (alias `ir`)
+- response `tp.nodes.pf.sj` ← source `tp.nodes.pf.src48x48Jpg` (alias `sj`)
+- response `tp.nodes.pf.sw` ← source `tp.nodes.pf.src48x48Webp` (alias `sw`)
+- response `tp.nodes.pf.sj1` ← source `tp.nodes.pf.src320x320Jpg` (alias `sj1`)
+- response `tp.nodes.pf.sw1` ← source `tp.nodes.pf.src320x320Webp` (alias `sw1`)
+- response `tp.nodes.pf.tw` ← source `tp.nodes.pf.twitter` (alias `tw`)
+- response `tp.nodes.pf.in` ← source `tp.nodes.pf.instagram` (alias `in`)
+- response `tp.nodes.co` ← source `tp.nodes.commentedOn` (alias `co`)
+- response `tp.nodes.co.node` ← source `tp.nodes.co.node`
+- response `tp.nodes.co.node.pk` ← source `tp.nodes.co.node.permalinkKey` (alias `pk`)
+- response `tp.nodes.co.node.sl` ← source `tp.nodes.co.node.slug` (alias `sl`)
+
+## Unique expanded response paths
+- `allComments`
+- `allComments.comments`
+- `allComments.comments.cc`
+- `allComments.comments.content`
+- `allComments.comments.ct`
+- `allComments.comments.dt`
+- `allComments.comments.hasParent`
+- `allComments.comments.hm`
+- `allComments.comments.jd`
+- `allComments.comments.pf`
+- `allComments.comments.pf.ac`
+- `allComments.comments.pf.hl`
+- `allComments.comments.pf.ic`
+- `allComments.comments.pf.in`
+- `allComments.comments.pf.ir`
+- `allComments.comments.pf.pn`
+- `allComments.comments.pf.sj`
+- `allComments.comments.pf.sj1`
+- `allComments.comments.pf.sw`
+- `allComments.comments.pf.sw1`
+- `allComments.comments.pf.tw`
+- `allComments.comments.pk`
+- `allComments.comments.prk`
+- `allComments.comments.rc`
+- `allComments.comments.replies`
+- `allComments.comments.replies.comments`
+- `allComments.comments.replies.comments.cc`
+- `allComments.comments.replies.comments.content`
+- `allComments.comments.replies.comments.ct`
+- `allComments.comments.replies.comments.dt`
+- `allComments.comments.replies.comments.hasParent`
+- `allComments.comments.replies.comments.hm`
+- `allComments.comments.replies.comments.jd`
+- `allComments.comments.replies.comments.pf`
+- `allComments.comments.replies.comments.pf.ac`
+- `allComments.comments.replies.comments.pf.hl`
+- `allComments.comments.replies.comments.pf.ic`
+- `allComments.comments.replies.comments.pf.in`
+- `allComments.comments.replies.comments.pf.ir`
+- `allComments.comments.replies.comments.pf.pn`
+- `allComments.comments.replies.comments.pf.sj`
+- `allComments.comments.replies.comments.pf.sj1`
+- `allComments.comments.replies.comments.pf.sw`
+- `allComments.comments.replies.comments.pf.sw1`
+- `allComments.comments.replies.comments.pf.tw`
+- `allComments.comments.replies.comments.pk`
+- `allComments.comments.replies.comments.prk`
+- `allComments.comments.replies.comments.rc`
+- `allComments.comments.replies.comments.tags`
+- `allComments.comments.replies.comments.tags.nodes`
+- `allComments.comments.replies.comments.tags.nodes.tn`
+- `allComments.comments.replies.comments.tags.nodes.tu`
+- `allComments.comments.replies.comments.tags.nodes.uri`
+- `allComments.comments.replies.comments.usr`
+- `allComments.comments.replies.comments.usr.node`
+- `allComments.comments.replies.comments.usr.node.fn`
+- `allComments.comments.tags`
+- `allComments.comments.tags.nodes`
+- `allComments.comments.tags.nodes.tn`
+- `allComments.comments.tags.nodes.tu`
+- `allComments.comments.tags.nodes.uri`
+- `allComments.comments.usr`
+- `allComments.comments.usr.node`
+- `allComments.comments.usr.node.fn`
+- `cat`
+- `cat.des`
+- `cat.fb`
+- `cat.fb.fg`
+- `cat.fb.fg.ah`
+- `cat.fb.fg.atb`
+- `cat.fb.fg.qt`
+- `cat.pc`
+- `cat.ps`
+- `cat.ps.sTitle`
+- `cat.rc`
+- `cat.sb`
+- `cat.sb.st`
+- `cat.seo`
+- `cat.seo.bc`
+- `cat.seo.bc.text`
+- `cat.seo.bc.url`
+- `cat.seo.ca`
+- `cat.seo.md`
+- `cat.seo.od`
+- `cat.seo.oi`
+- `cat.seo.oi.at`
+- `cat.seo.oi.su`
+- `cat.seo.ot`
+- `cat.seo.sc`
+- `cat.seo.sc.raw`
+- `cat.seo.td`
+- `cat.seo.ti`
+- `cat.seo.ti.at`
+- `cat.seo.ti.su`
+- `cat.seo.title`
+- `cat.seo.tt`
+- `cat.sl`
+- `cat.tc`
+- `cat.tn`
+- `cat.tu`
+- `cat.uri`
+- `post`
+- `post.cc`
+- `post.content`
+- `post.dt`
+- `post.fb`
+- `post.fb.fg`
+- `post.fb.fg.ah`
+- `post.fb.fg.atb`
+- `post.fb.fg.qt`
+- `post.gn`
+- `post.gn.as`
+- `post.hm`
+- `post.hs`
+- `post.hs.s0`
+- `post.hs.s1`
+- `post.hs.s2`
+- `post.hs.s3`
+- `post.it`
+- `post.it.alt`
+- `post.it.bc`
+- `post.it.fc`
+- `post.jd`
+- `post.pk`
+- `post.qt`
+- `post.qt.text`
+- `post.sb`
+- `post.sb.st`
+- `post.seo`
+- `post.seo.bc`
+- `post.seo.bc.text`
+- `post.seo.bc.url`
+- `post.seo.ca`
+- `post.seo.md`
+- `post.seo.od`
+- `post.seo.oi`
+- `post.seo.oi.at`
+- `post.seo.oi.su`
+- `post.seo.ot`
+- `post.seo.rt`
+- `post.seo.sc`
+- `post.seo.sc.raw`
+- `post.seo.td`
+- `post.seo.ti`
+- `post.seo.ti.at`
+- `post.seo.ti.su`
+- `post.seo.title`
+- `post.seo.tt`
+- `post.sl`
+- `post.ss`
+- `post.ss.s0`
+- `post.ss.s1`
+- `post.ss.s2`
+- `post.ss.s3`
+- `post.tags`
+- `post.tags.nodes`
+- `post.tags.nodes.sl`
+- `post.tags.nodes.tn`
+- `post.tags.nodes.tu`
+- `post.tags.nodes.uri`
+- `post.title`
+- `post.toc`
+- `post.toc.title`
+- `post.ud`
+- `post.uri`
+- `post.usr`
+- `post.usr.node`
+- `post.usr.node.fn`
+- `post.usr.node.pf`
+- `post.usr.node.pf.ac`
+- `post.usr.node.pf.hl`
+- `post.usr.node.pf.ic`
+- `post.usr.node.pf.in`
+- `post.usr.node.pf.ir`
+- `post.usr.node.pf.pn`
+- `post.usr.node.pf.sj`
+- `post.usr.node.pf.sj1`
+- `post.usr.node.pf.sw`
+- `post.usr.node.pf.sw1`
+- `post.usr.node.pf.tw`
+- `post.vo`
+- `post.vo.vd`
+- `post.vo.vu`
+- `post.vs`
+- `post.vs.s0`
+- `post.vs.s1`
+- `pq`
+- `pq.posts`
+- `pq.posts.cc`
+- `pq.posts.dt`
+- `pq.posts.hm`
+- `pq.posts.hs`
+- `pq.posts.hs.s0`
+- `pq.posts.hs.s1`
+- `pq.posts.hs.s2`
+- `pq.posts.hs.s3`
+- `pq.posts.it`
+- `pq.posts.it.alt`
+- `pq.posts.it.bc`
+- `pq.posts.it.fc`
+- `pq.posts.jd`
+- `pq.posts.pk`
+- `pq.posts.qt`
+- `pq.posts.qt.text`
+- `pq.posts.seo`
+- `pq.posts.seo.rt`
+- `pq.posts.seo.title`
+- `pq.posts.sl`
+- `pq.posts.ss`
+- `pq.posts.ss.s0`
+- `pq.posts.ss.s1`
+- `pq.posts.ss.s2`
+- `pq.posts.ss.s3`
+- `pq.posts.tags`
+- `pq.posts.tags.nodes`
+- `pq.posts.tags.nodes.sl`
+- `pq.posts.tags.nodes.tn`
+- `pq.posts.tags.nodes.tu`
+- `pq.posts.tags.nodes.uri`
+- `pq.posts.title`
+- `pq.posts.ud`
+- `pq.posts.uri`
+- `pq.posts.usr`
+- `pq.posts.usr.node`
+- `pq.posts.usr.node.fn`
+- `pq.posts.usr.node.pf`
+- `pq.posts.usr.node.pf.ac`
+- `pq.posts.usr.node.pf.hl`
+- `pq.posts.usr.node.pf.ic`
+- `pq.posts.usr.node.pf.in`
+- `pq.posts.usr.node.pf.ir`
+- `pq.posts.usr.node.pf.pn`
+- `pq.posts.usr.node.pf.sj`
+- `pq.posts.usr.node.pf.sj1`
+- `pq.posts.usr.node.pf.sw`
+- `pq.posts.usr.node.pf.sw1`
+- `pq.posts.usr.node.pf.tw`
+- `pq.posts.vs`
+- `pq.posts.vs.s0`
+- `pq.posts.vs.s1`
+- `rp`
+- `rp.replies`
+- `rp.replies.cc`
+- `rp.replies.co`
+- `rp.replies.co.node`
+- `rp.replies.co.node.cc`
+- `rp.replies.co.node.dt`
+- `rp.replies.co.node.hm`
+- `rp.replies.co.node.hs`
+- `rp.replies.co.node.hs.s0`
+- `rp.replies.co.node.hs.s1`
+- `rp.replies.co.node.hs.s2`
+- `rp.replies.co.node.hs.s3`
+- `rp.replies.co.node.it`
+- `rp.replies.co.node.it.alt`
+- `rp.replies.co.node.it.bc`
+- `rp.replies.co.node.it.fc`
+- `rp.replies.co.node.jd`
+- `rp.replies.co.node.pk`
+- `rp.replies.co.node.qt`
+- `rp.replies.co.node.qt.text`
+- `rp.replies.co.node.seo`
+- `rp.replies.co.node.seo.rt`
+- `rp.replies.co.node.seo.title`
+- `rp.replies.co.node.sl`
+- `rp.replies.co.node.ss`
+- `rp.replies.co.node.ss.s0`
+- `rp.replies.co.node.ss.s1`
+- `rp.replies.co.node.ss.s2`
+- `rp.replies.co.node.ss.s3`
+- `rp.replies.co.node.tags`
+- `rp.replies.co.node.tags.nodes`
+- `rp.replies.co.node.tags.nodes.sl`
+- `rp.replies.co.node.tags.nodes.tn`
+- `rp.replies.co.node.tags.nodes.tu`
+- `rp.replies.co.node.tags.nodes.uri`
+- `rp.replies.co.node.title`
+- `rp.replies.co.node.ud`
+- `rp.replies.co.node.uri`
+- `rp.replies.co.node.usr`
+- `rp.replies.co.node.usr.node`
+- `rp.replies.co.node.usr.node.fn`
+- `rp.replies.co.node.usr.node.pf`
+- `rp.replies.co.node.usr.node.pf.ac`
+- `rp.replies.co.node.usr.node.pf.hl`
+- `rp.replies.co.node.usr.node.pf.ic`
+- `rp.replies.co.node.usr.node.pf.in`
+- `rp.replies.co.node.usr.node.pf.ir`
+- `rp.replies.co.node.usr.node.pf.pn`
+- `rp.replies.co.node.usr.node.pf.sj`
+- `rp.replies.co.node.usr.node.pf.sj1`
+- `rp.replies.co.node.usr.node.pf.sw`
+- `rp.replies.co.node.usr.node.pf.sw1`
+- `rp.replies.co.node.usr.node.pf.tw`
+- `rp.replies.co.node.vs`
+- `rp.replies.co.node.vs.s0`
+- `rp.replies.co.node.vs.s1`
+- `rp.replies.content`
+- `rp.replies.ct`
+- `rp.replies.dt`
+- `rp.replies.hasParent`
+- `rp.replies.hm`
+- `rp.replies.jd`
+- `rp.replies.pf`
+- `rp.replies.pf.ac`
+- `rp.replies.pf.hl`
+- `rp.replies.pf.ic`
+- `rp.replies.pf.in`
+- `rp.replies.pf.ir`
+- `rp.replies.pf.pn`
+- `rp.replies.pf.sj`
+- `rp.replies.pf.sj1`
+- `rp.replies.pf.sw`
+- `rp.replies.pf.sw1`
+- `rp.replies.pf.tw`
+- `rp.replies.pk`
+- `rp.replies.prk`
+- `rp.replies.rc`
+- `rp.replies.tags`
+- `rp.replies.tags.nodes`
+- `rp.replies.tags.nodes.tn`
+- `rp.replies.tags.nodes.tu`
+- `rp.replies.tags.nodes.uri`
+- `rp.replies.usr`
+- `rp.replies.usr.node`
+- `rp.replies.usr.node.fn`
+- `status`
+- `status.cc`
+- `status.co`
+- `status.co.node`
+- `status.co.node.cc`
+- `status.co.node.dt`
+- `status.co.node.hm`
+- `status.co.node.hs`
+- `status.co.node.hs.s0`
+- `status.co.node.hs.s1`
+- `status.co.node.hs.s2`
+- `status.co.node.hs.s3`
+- `status.co.node.it`
+- `status.co.node.it.alt`
+- `status.co.node.it.bc`
+- `status.co.node.it.fc`
+- `status.co.node.jd`
+- `status.co.node.pk`
+- `status.co.node.qt`
+- `status.co.node.qt.text`
+- `status.co.node.sb`
+- `status.co.node.sb.st`
+- `status.co.node.seo`
+- `status.co.node.seo.bc`
+- `status.co.node.seo.bc.text`
+- `status.co.node.seo.bc.url`
+- `status.co.node.seo.ca`
+- `status.co.node.seo.md`
+- `status.co.node.seo.od`
+- `status.co.node.seo.oi`
+- `status.co.node.seo.oi.at`
+- `status.co.node.seo.oi.su`
+- `status.co.node.seo.ot`
+- `status.co.node.seo.rt`
+- `status.co.node.seo.sc`
+- `status.co.node.seo.sc.raw`
+- `status.co.node.seo.td`
+- `status.co.node.seo.ti`
+- `status.co.node.seo.ti.at`
+- `status.co.node.seo.ti.su`
+- `status.co.node.seo.title`
+- `status.co.node.seo.tt`
+- `status.co.node.sl`
+- `status.co.node.ss`
+- `status.co.node.ss.s0`
+- `status.co.node.ss.s1`
+- `status.co.node.ss.s2`
+- `status.co.node.ss.s3`
+- `status.co.node.tags`
+- `status.co.node.tags.nodes`
+- `status.co.node.tags.nodes.sl`
+- `status.co.node.tags.nodes.tn`
+- `status.co.node.tags.nodes.tu`
+- `status.co.node.tags.nodes.uri`
+- `status.co.node.title`
+- `status.co.node.ud`
+- `status.co.node.uri`
+- `status.co.node.usr`
+- `status.co.node.usr.node`
+- `status.co.node.usr.node.fn`
+- `status.co.node.usr.node.pf`
+- `status.co.node.usr.node.pf.ac`
+- `status.co.node.usr.node.pf.hl`
+- `status.co.node.usr.node.pf.ic`
+- `status.co.node.usr.node.pf.in`
+- `status.co.node.usr.node.pf.ir`
+- `status.co.node.usr.node.pf.pn`
+- `status.co.node.usr.node.pf.sj`
+- `status.co.node.usr.node.pf.sj1`
+- `status.co.node.usr.node.pf.sw`
+- `status.co.node.usr.node.pf.sw1`
+- `status.co.node.usr.node.pf.tw`
+- `status.co.node.vs`
+- `status.co.node.vs.s0`
+- `status.co.node.vs.s1`
+- `status.content`
+- `status.ct`
+- `status.dt`
+- `status.hasParent`
+- `status.hm`
+- `status.jd`
+- `status.parent`
+- `status.parent.node`
+- `status.parent.node.cc`
+- `status.parent.node.content`
+- `status.parent.node.ct`
+- `status.parent.node.dt`
+- `status.parent.node.hasParent`
+- `status.parent.node.hm`
+- `status.parent.node.jd`
+- `status.parent.node.pf`
+- `status.parent.node.pf.ac`
+- `status.parent.node.pf.hl`
+- `status.parent.node.pf.ic`
+- `status.parent.node.pf.in`
+- `status.parent.node.pf.ir`
+- `status.parent.node.pf.pn`
+- `status.parent.node.pf.sj`
+- `status.parent.node.pf.sj1`
+- `status.parent.node.pf.sw`
+- `status.parent.node.pf.sw1`
+- `status.parent.node.pf.tw`
+- `status.parent.node.pk`
+- `status.parent.node.prk`
+- `status.parent.node.rc`
+- `status.parent.node.tags`
+- `status.parent.node.tags.nodes`
+- `status.parent.node.tags.nodes.tn`
+- `status.parent.node.tags.nodes.tu`
+- `status.parent.node.tags.nodes.uri`
+- `status.parent.node.usr`
+- `status.parent.node.usr.node`
+- `status.parent.node.usr.node.fn`
+- `status.pf`
+- `status.pf.ac`
+- `status.pf.hl`
+- `status.pf.ic`
+- `status.pf.in`
+- `status.pf.ir`
+- `status.pf.pn`
+- `status.pf.sj`
+- `status.pf.sj1`
+- `status.pf.sw`
+- `status.pf.sw1`
+- `status.pf.tw`
+- `status.pk`
+- `status.prk`
+- `status.rc`
+- `status.tags`
+- `status.tags.nodes`
+- `status.tags.nodes.tn`
+- `status.tags.nodes.tu`
+- `status.tags.nodes.uri`
+- `status.usr`
+- `status.usr.node`
+- `status.usr.node.fn`
+- `tag`
+- `tag.des`
+- `tag.fb`
+- `tag.fb.fg`
+- `tag.fb.fg.ah`
+- `tag.fb.fg.atb`
+- `tag.fb.fg.qt`
+- `tag.pc`
+- `tag.ps`
+- `tag.ps.sTitle`
+- `tag.rc`
+- `tag.sb`
+- `tag.sb.st`
+- `tag.seo`
+- `tag.seo.bc`
+- `tag.seo.bc.text`
+- `tag.seo.bc.url`
+- `tag.seo.ca`
+- `tag.seo.md`
+- `tag.seo.od`
+- `tag.seo.oi`
+- `tag.seo.oi.at`
+- `tag.seo.oi.su`
+- `tag.seo.ot`
+- `tag.seo.sc`
+- `tag.seo.sc.raw`
+- `tag.seo.td`
+- `tag.seo.ti`
+- `tag.seo.ti.at`
+- `tag.seo.ti.su`
+- `tag.seo.title`
+- `tag.seo.tt`
+- `tag.sl`
+- `tag.tc`
+- `tag.tn`
+- `tag.tu`
+- `tag.uri`
+- `topic`
+- `topic.cc`
+- `topic.co`
+- `topic.co.node`
+- `topic.co.node.pk`
+- `topic.content`
+- `topic.ct`
+- `topic.dt`
+- `topic.hasParent`
+- `topic.hm`
+- `topic.jd`
+- `topic.pf`
+- `topic.pf.ac`
+- `topic.pf.hl`
+- `topic.pf.ic`
+- `topic.pf.in`
+- `topic.pf.ir`
+- `topic.pf.pn`
+- `topic.pf.sj`
+- `topic.pf.sj1`
+- `topic.pf.sw`
+- `topic.pf.sw1`
+- `topic.pf.tw`
+- `topic.pk`
+- `topic.prk`
+- `topic.rc`
+- `topic.tags`
+- `topic.tags.nodes`
+- `topic.tags.nodes.tn`
+- `topic.tags.nodes.tu`
+- `topic.tags.nodes.uri`
+- `topic.usr`
+- `topic.usr.node`
+- `topic.usr.node.fn`
+- `tp`
+- `tp.nodes`
+- `tp.nodes.cc`
+- `tp.nodes.co`
+- `tp.nodes.co.node`
+- `tp.nodes.co.node.pk`
+- `tp.nodes.co.node.sl`
+- `tp.nodes.content`
+- `tp.nodes.ct`
+- `tp.nodes.dt`
+- `tp.nodes.hasParent`
+- `tp.nodes.hm`
+- `tp.nodes.jd`
+- `tp.nodes.pf`
+- `tp.nodes.pf.ac`
+- `tp.nodes.pf.hl`
+- `tp.nodes.pf.ic`
+- `tp.nodes.pf.in`
+- `tp.nodes.pf.ir`
+- `tp.nodes.pf.pn`
+- `tp.nodes.pf.sj`
+- `tp.nodes.pf.sj1`
+- `tp.nodes.pf.sw`
+- `tp.nodes.pf.sw1`
+- `tp.nodes.pf.tw`
+- `tp.nodes.pk`
+- `tp.nodes.prk`
+- `tp.nodes.rc`
+- `tp.nodes.tags`
+- `tp.nodes.tags.nodes`
+- `tp.nodes.tags.nodes.tn`
+- `tp.nodes.tags.nodes.tu`
+- `tp.nodes.tags.nodes.uri`
+- `tp.nodes.usr`
+- `tp.nodes.usr.node`
+- `tp.nodes.usr.node.fn`
+- `tp.topics`
+- `tp.topics.cc`
+- `tp.topics.co`
+- `tp.topics.co.node`
+- `tp.topics.co.node.pk`
+- `tp.topics.co.node.sl`
+- `tp.topics.content`
+- `tp.topics.ct`
+- `tp.topics.dt`
+- `tp.topics.hasParent`
+- `tp.topics.hm`
+- `tp.topics.jd`
+- `tp.topics.pf`
+- `tp.topics.pf.ac`
+- `tp.topics.pf.hl`
+- `tp.topics.pf.ic`
+- `tp.topics.pf.in`
+- `tp.topics.pf.ir`
+- `tp.topics.pf.pn`
+- `tp.topics.pf.sj`
+- `tp.topics.pf.sj1`
+- `tp.topics.pf.sw`
+- `tp.topics.pf.sw1`
+- `tp.topics.pf.tw`
+- `tp.topics.pk`
+- `tp.topics.prk`
+- `tp.topics.rc`
+- `tp.topics.tags`
+- `tp.topics.tags.nodes`
+- `tp.topics.tags.nodes.tn`
+- `tp.topics.tags.nodes.tu`
+- `tp.topics.tags.nodes.uri`
+- `tp.topics.usr`
+- `tp.topics.usr.node`
+- `tp.topics.usr.node.fn`
+
+## Interpretation limits
+This is static query-document expansion, not validation against a live GraphQL schema or proof that fields are present in every Build payload. It does not infer DB types, nullability, runtime directive behavior, or semantic field dispositions. Field mapping still requires page-data family reconciliation and source/database evidence. The 432/432 Build manifest-to-Git-blob check is a separate completed gate.

@@ -1,15 +1,14 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-008
-state: page_data_manifest_reconciled_graphql_discovery_inventory_in_progress
+run_id: phdnews-migration-20261213-009
+state: graphql_template_ast_expansion_complete_field_mapping_in_progress
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 52f98403fc64e9250093e86d80006320f7e949c5
-  working_branch: docs/issue-13-graphql-fragment-inventory
-  merged_pull_requests: [6, 8, 12]
-  latest_merge_commit: 52f98403fc64e9250093e86d80006320f7e949c5
-  next_issue: 13
-  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/13
+  base_commit: 1bc6f015678f0b089b880174a060d85cd0f99686
+  working_branch: feat/issue-13-graphql-field-path-expansion
+  merged_pull_requests: [6, 8, 12, 14]
+  latest_merge_commit: 1bc6f015678f0b089b880174a060d85cd0f99686
+  current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -18,11 +17,16 @@ source_pins:
   build_ref: master
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
-  - pinned_page_data_manifest_reconciled_against_gitlab_recursive_tree
-  - all_13_template_files_retrieved_at_pinned_legacy_commit
-  - all_13_template_operation_names_and_variable_declarations_lexically_inventoried
-  - template_fragment_definition_and_spread_names_inventoried
-  - graphql_discovery_inventory_report_added
+  - public_page_data_manifest_exact_git_blob_reconciliation_432_of_432
+  - all_13_template_graphql_documents_retrieved
+  - deterministic_comment_and_string_aware_graphql_tokenizer_and_selection_parser_executed
+  - all_13_graphql_operations_parsed_and_expanded
+  - nested_selection_paths_and_alias_response_paths_emitted
+  - four_fragment_definitions_resolved
+  - repeated_postSeoFields_and_termSeoFields_definitions_verified_structurally_identical
+  - zero_graphql_parse_errors
+  - zero_missing_fragments_or_fragment_cycles_in_template_documents
+  - graphql_expanded_field_path_report_added
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -33,20 +37,20 @@ progress:
   page_data_exact_path_and_git_blob_sha_matches: 432
   page_data_missing_unexpected_or_hash_mismatches: 0
   template_graphql_documents: 13
-  template_operations_lexically_identified: 13
-  fragment_names_discovered: [termSeoFields, PostSummaryFields, CommentFields, postSeoFields]
-  repeated_fragment_names_across_templates: [termSeoFields, postSeoFields]
-  fragment_spread_names_resolved_by_name_in_template_sample: 4
-  graphql_ast_expansion_completed: false
-  field_path_mapping_completed: false
+  graphql_operations_parsed: 13
+  graphql_fragment_definitions: 4
+  graphql_duplicate_fragment_names: 2
+  graphql_duplicate_definitions_structurally_identical: 2
+  graphql_parse_errors: 0
+  graphql_unresolved_fragments_or_cycles: 0
+  unique_expanded_response_field_paths: 604
+  field_disposition_mapping_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - comment_aware_graphql_tokenizer_and_ast_parser
-  - fragment_duplicate_equivalence_and_global_registry_validation
-  - nested_graphql_field_paths_and_alias_expansion
-  - field_mapping_and_exceptions_for_all_source_fields
+  - reconcile_604_graphql_response_paths_against_page_data_families
+  - assign_field_dispositions_and_exceptions
   - protected_workspace_full_payload_extraction_and_json_reconciliation
   - complete_semantic_source_inventory
   - runtime_behavior_and_asset_usage_mapping
@@ -57,7 +61,7 @@ incomplete:
 ci:
   github_actions: disabled_by_repository_owner
   reason: private_repository_on_free_plan
-  validation_policy: local_unit_tests_and_reproducible_reports
+  validation_policy: deterministic_static_parser_execution_and_reproducible_reports
   no_checks_bypassed_or_weakened: true
-next_step: implement_test_comment_and_string_aware_graphql_parser_and_fragment_expander; retain alias_and_source_field_paths
+next_step: reconcile_expanded_graphql_response_paths_with_432_page_data_documents_by_template_family_then_assign_explicit_field_dispositions
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
