@@ -12,32 +12,32 @@
 
 | Template | Operation | Root response aliases | Fragment spreads |
 |---|---|---|---|
-| `cat-index.js` | `GET_CAT_INDEX` | `cat, tp, rp, pq` | `CommentFields, PostSummaryFields` |
-| `cat-posts.js` | `GET_CAT_POSTS` | `cat, pq` | `PostSummaryFields` |
-| `cat-replies.js` | `GET_CAT_REPLIES` | `cat, rp` | `CommentFields, PostSummaryFields` |
-| `cat-topics.js` | `GET_CAT_TOPICS` | `cat, tp` | `CommentFields` |
+| `cat-index.js` | `GET_CAT_INDEX` | `cat, tp, rp, pq` | `termSeoFields, CommentFields, PostSummaryFields` |
+| `cat-posts.js` | `GET_CAT_POSTS` | `cat, pq` | `termSeoFields, PostSummaryFields` |
+| `cat-replies.js` | `GET_CAT_REPLIES` | `cat, rp` | `termSeoFields, CommentFields, PostSummaryFields` |
+| `cat-topics.js` | `GET_CAT_TOPICS` | `cat, tp` | `termSeoFields, CommentFields` |
 | `index.js` | `GET_POSTS` | `tp, pq` | `CommentFields, PostSummaryFields` |
-| `post.js` | `GET_POST` | `post` | `PostSummaryFields, CommentFields` |
-| `shared.js` | `GET_SHARED` | `post` | `PostSummaryFields, CommentFields` |
-| `status.js` | `GET_STATUS` | `status` | `CommentFields, PostSummaryFields` |
-| `tag-index.js` | `GET_TAG_INDEX` | `tag, tp, rp, pq` | `CommentFields, PostSummaryFields` |
-| `tag-posts.js` | `GET_TAG_POSTS` | `tag, pq` | `PostSummaryFields` |
-| `tag-replies.js` | `GET_TAG_REPLIES` | `tag, rp` | `CommentFields, PostSummaryFields` |
-| `tag-topics.js` | `GET_TAG_TOPICS` | `tag, tp` | `CommentFields` |
+| `post.js` | `GET_POST` | `post` | `postSeoFields, PostSummaryFields, CommentFields` |
+| `shared.js` | `GET_SHARED` | `post` | `postSeoFields, PostSummaryFields, CommentFields` |
+| `status.js` | `GET_STATUS` | `status` | `CommentFields, postSeoFields, PostSummaryFields` |
+| `tag-index.js` | `GET_TAG_INDEX` | `tag, tp, rp, pq` | `termSeoFields, CommentFields, PostSummaryFields` |
+| `tag-posts.js` | `GET_TAG_POSTS` | `tag, pq` | `termSeoFields, PostSummaryFields` |
+| `tag-replies.js` | `GET_TAG_REPLIES` | `tag, rp` | `termSeoFields, CommentFields, PostSummaryFields` |
+| `tag-topics.js` | `GET_TAG_TOPICS` | `tag, tp` | `termSeoFields, CommentFields` |
 | `topics-archive.js` | `GET_TOPICS_PAGE` | `tp` | `CommentFields` |
 
-Observed totals: 13/13 template files contain one GraphQL template literal and one named operation (13 operations total). Four distinct named fragment definitions occur in these query literals. The extracted query-literal text totals 20,351 characters. These counts are limited to the 13 template files and this pinned revision.
+Observed totals: 13/13 template files contain one GraphQL template literal and one named operation (13 operations total). Four distinct fragment names occur at six definition sites: `termSeoFields` is defined in both category/tag index templates, and `postSeoFields` is defined in both `index.js` and `shared.js`; `PostSummaryFields` and `CommentFields` each have one definition site. The extracted query-literal text totals 20,351 characters. These counts are limited to the 13 template files and this pinned revision. The repeated definitions require a parser/compiler-level duplicate-fragment check; this inventory does not assume they are safely deduplicated.
 
 ## Fragment definition registry
 
 | Fragment | Type condition | Definition file | Git blob SHA |
 |---|---|---|---|
-| `termSeoFields` | `WpTaxonomySEO` | `gatsby-site/src/templates/cat-index.js` | `a12e4524545a12599dc0ea288a7e77d80e02fff9` |
+| `termSeoFields` | `WpTaxonomySEO` | `gatsby-site/src/templates/cat-index.js`, `gatsby-site/src/templates/tag-index.js` | `a12e4524545a12599dc0ea288a7e77d80e02fff9`, `3e0f9f1ed5526379673478edf5d043cc2ed5b090` |
 | `PostSummaryFields` | `WpPost` | `gatsby-site/src/templates/index.js` | `0f46c3fe483d8bced998aecbe22f1b09f34fb782` |
 | `CommentFields` | `WpComment` | `gatsby-site/src/templates/index.js` | `0f46c3fe483d8bced998aecbe22f1b09f34fb782` |
-| `postSeoFields` | `WpPostTypeSEO` | `gatsby-site/src/templates/shared.js` | `65aba473b56f4391a89e0fc7e799e3f6c69eda65` |
+| `postSeoFields` | `WpPostTypeSEO` | `gatsby-site/src/templates/index.js`, `gatsby-site/src/templates/shared.js` | `0f46c3fe483d8bced998aecbe22f1b09f34fb782`, `65aba473b56f4391a89e0fc7e799e3f6c69eda65` |
 
-The fragment names above are statically defined in the pinned template sources. Their use is project-wide in Gatsby's GraphQL compilation model; a fragment definition need not be repeated in every template containing a spread.
+The fragment names above are statically defined in the pinned template sources. `termSeoFields` and `postSeoFields` each have two declaration sites. Whether these duplicate declarations are accepted, scoped, or deduplicated by the exact Gatsby toolchain remains to be verified against the pinned build environment; do not silently collapse them in the source evidence.
 
 ### Nested field selections captured by the fragment definitions
 
