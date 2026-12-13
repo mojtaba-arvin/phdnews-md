@@ -1,0 +1,113 @@
+schema_version: "1"
+source:
+  repository: p1458/phdnews
+  source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+  build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+  root: gatsby-site/public/page-data
+inventory:
+  all_json_files: 432
+  route_page_data_files: 421
+  non_route_json_files:
+    app_data: 1
+    static_query_payloads: 10
+  route_path_classification:
+    classified: 421
+    unclassified: 0
+route_families:
+  - id: not_found
+    count: 2
+    paths:
+      - 404/page-data.json
+      - 404.html/page-data.json
+    template: gatsby-site/src/pages/404.js
+    generation: gatsby_or_build_fallback
+  - id: home
+    count: 1
+    paths:
+      - index/page-data.json
+    template: gatsby-site/src/templates/index.js
+    generation: create-posts.js:createBlogPostArchive
+  - id: article_post
+    count: 33
+    path_pattern: shared/{permalinkKey}/{slug}/page-data.json
+    template: gatsby-site/src/templates/post.js
+    generation: create-posts.js:createIndividualPostPages
+  - id: shared_landing
+    count: 33
+    path_pattern: shared/{permalinkKey}/page-data.json
+    template: gatsby-site/src/templates/shared.js
+    generation: create-posts.js:createIndividualSharedPages
+  - id: discussion_status
+    count: 45
+    path_pattern: status/{permalinkKey}/page-data.json
+    template: gatsby-site/src/templates/status.js
+    generation: create-comments.js:createIndividualCommentPages
+  - id: category_index
+    count: 13
+    path_pattern: channels/{categorySlug}/page-data.json
+    template: gatsby-site/src/templates/cat-index.js
+    generation: create-cats-archive.js:createIndividualCatIndex
+  - id: category_post_pagination
+    count: 14
+    path_pattern: channels/{categorySlug}/page/{pageNumber}/page-data.json
+    template: gatsby-site/src/templates/cat-posts.js
+    generation: create-cats-archive.js:createIndividualCatIndex
+  - id: category_topic_pagination
+    count: 3
+    path_pattern: channels/{categorySlug}/topics/page/{pageNumber}/page-data.json
+    template: gatsby-site/src/templates/cat-topics.js
+    generation: create-cats-archive.js:createIndividualCatIndex
+  - id: hashtag_index
+    count: 255
+    path_pattern: hashtags/{tagSlug}/page-data.json
+    template: gatsby-site/src/templates/tag-index.js
+    generation: create-tags-archive.js:createIndividualTagIndex
+  - id: hashtag_post_pagination
+    count: 13
+    path_pattern: hashtags/{tagSlug}/page/{pageNumber}/page-data.json
+    template: gatsby-site/src/templates/tag-posts.js
+    generation: create-tags-archive.js:createIndividualTagIndex
+  - id: topics_archive_first_page
+    count: 1
+    path_pattern: topics/page-data.json
+    template: gatsby-site/src/templates/topics-archive.js
+    generation: create-topics.js:createTopicsArchive
+  - id: topics_archive_pagination
+    count: 7
+    path_pattern: topics/page/{pageNumber}/page-data.json
+    template: gatsby-site/src/templates/topics-archive.js
+    generation: create-topics.js:createTopicsArchive
+  - id: offline_fallback
+    count: 1
+    paths:
+      - offline-plugin-app-shell-fallback/page-data.json
+    template: gatsby offline app-shell fallback
+    generation: Gatsby offline plugin
+observed_absent_route_families:
+  - template: gatsby-site/src/templates/cat-replies.js
+    observed_build_route_count: 0
+  - template: gatsby-site/src/templates/tag-topics.js
+    observed_build_route_count: 0
+  - template: gatsby-site/src/templates/tag-replies.js
+    observed_build_route_count: 0
+  note: "Zero matching Build route paths is a Build observation, not proof that the template is dead or that the source route generator cannot produce the route under other data."
+identity_and_route_observations:
+  shared_pairing:
+    statement: "Each of the 33 shared landing keys has a corresponding nested article post path using the same permalinkKey."
+    validation: "33 shared landing files and 33 nested post files; paths pair by the shared/{permalinkKey}/ prefix."
+  route_key:
+    field: permalinkKey
+    usage: "Used in shared and status route paths; keep separate from WordPress ID/databaseId and slug."
+  category_term_prefix: channels
+  hashtag_term_prefix: hashtags
+  discussion_prefix: status
+validation:
+  route_paths_seen: 421
+  classified_paths: 421
+  unclassified_paths: 0
+  expected_total_json_files: 432
+  reconciled_total: "421 route page-data + 1 app-data + 10 static-query payloads = 432 JSON files"
+limitations:
+  - "This is route-path and generator-source reconciliation, not full payload extraction for all 421 route documents."
+  - "The public Build is one pinned snapshot; route absence does not prove a template is permanently unused."
+  - "The database snapshot, schema constraints, and all source row counts remain unavailable."
