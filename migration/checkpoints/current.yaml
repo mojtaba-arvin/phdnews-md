@@ -74,7 +74,6 @@ incomplete:
   - canonical_markdown_generation
   - content_reconciliation
   - reverse_validation_and_rendering_comparison
-  - extractor_full_432_file_run_and_manifest_reconciliation
   - full_extractor_run_and_manifest_reconciliation
 ci:
   github_actions: disabled_by_repository_owner
