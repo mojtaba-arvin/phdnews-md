@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 66,
+  "to_copy": 58,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -3237,7 +3237,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json\",\"gatsby-site/public/page-data/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/page-data.json\",\"gatsby-site/public/page-data/index/page-data.json\",\"gatsby-site/public/page-data/shared/bef4/page-data.json\",\"gatsby-site/public/page-data/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s1\",\"result.data.pq.posts[2].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
@@ -3253,7 +3253,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s2\",\"result.data.pq.posts[2].ss.s2\",\"result.data.post.ss.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
@@ -3269,7 +3269,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s3\",\"result.data.pq.posts[2].ss.s3\",\"result.data.post.ss.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
@@ -3285,7 +3285,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s2\",\"result.data.pq.posts[2].hs.s2\",\"result.data.post.hs.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
@@ -3301,7 +3301,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s3\",\"result.data.pq.posts[2].hs.s3\",\"result.data.post.hs.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
@@ -3317,7 +3317,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s0\",\"result.data.pq.posts[2].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
@@ -3333,7 +3333,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s1\",\"result.data.pq.posts[2].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
@@ -3349,7 +3349,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s0\",\"result.data.pq.posts[2].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 200,
-  "remaining_to_copy": 66
+  "copied": 208,
+  "remaining_to_copy": 58
 }
