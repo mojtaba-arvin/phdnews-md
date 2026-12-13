@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 224,
+  "created_blob_count": 232,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1987,16 +1987,15 @@
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
       "occurrences": 5,
       "destination_blob_sha": "873424be6a8bfefb6ca390241080d6eadd8c29e8"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
       "source_blob_sha": "f64a5ae20df17b715b0b89ee4edcc63b31a6061a",
       "size_bytes": 12814,
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "f64a5ae20df17b715b0b89ee4edcc63b31a6061a"
     },
     {
       "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
@@ -2004,7 +2003,8 @@
       "source_blob_sha": "e6a7b56f1b1b02a3b21a45f26694bb623abf1fd3",
       "size_bytes": 28525,
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "e6a7b56f1b1b02a3b21a45f26694bb623abf1fd3"
     },
     {
       "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
@@ -2012,7 +2012,8 @@
       "source_blob_sha": "a44dabdbde563ce23260d87fa953d15a6d4a8cec",
       "size_bytes": 16860,
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "a44dabdbde563ce23260d87fa953d15a6d4a8cec"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.jpg",
@@ -2020,7 +2021,8 @@
       "source_blob_sha": "9e9d37f76b83ac5685e5914f9758381e0d557a0a",
       "size_bytes": 73024,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "9e9d37f76b83ac5685e5914f9758381e0d557a0a"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.webp",
@@ -2028,7 +2030,8 @@
       "source_blob_sha": "b1f5dd061a462d2e33800cdb07bad2f74204a671",
       "size_bytes": 49662,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "b1f5dd061a462d2e33800cdb07bad2f74204a671"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.jpg",
@@ -2036,7 +2039,8 @@
       "source_blob_sha": "35fe4f103df2b7f63da07fed6cc1057c8337dd20",
       "size_bytes": 42413,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "35fe4f103df2b7f63da07fed6cc1057c8337dd20"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.webp",
@@ -2044,7 +2048,8 @@
       "source_blob_sha": "3ae102758b42447b25ffda0af6a37aef74c0d388",
       "size_bytes": 26278,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "3ae102758b42447b25ffda0af6a37aef74c0d388"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.jpg",
@@ -2052,8 +2057,11 @@
       "source_blob_sha": "ef909592670700d9c25effbc7e792e5a2926d0ea",
       "size_bytes": 35307,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 9
-    },
+      "occurrences": 9,
+      "destination_blob_sha": "ef909592670700d9c25effbc7e792e5a2926d0ea"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
