@@ -18,7 +18,8 @@ Fetch the legacy repository at the exact pinned commit in a controlled workspace
 python3 tools/migration/extract_page_data.py \
   --source-root /path/to/phdnews/gatsby-site/public/page-data \
   --output-dir /path/to/protected-migration-output \
-  --source-commit 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+  --source-commit 31e75b2f20d89b7b19db34a005246ea83cd8fae3 \\
+  --manifest /path/to/phdnews-md/migration/inventory/public-page-data-manifest.yaml
 ```
 
 The extractor sorts input paths, parses each JSON object, records the Git blob SHA-1 and SHA-256 of the exact source bytes, preserves the parsed `result.data` payload in a JSONL IR, and reconciles every relative source path and Git blob SHA against the pinned manifest. It accepts paths relative to `gatsby-site/public/page-data` and classifies route families from those root-relative paths. The report excludes machine-specific absolute paths so identical source bytes and arguments produce identical outputs. Writes are atomic. Exit code 0 means every discovered JSON file parsed and manifest reconciliation is clean; exit code 2 means parse errors or missing, unexpected, or hash-mismatched files require investigation.
