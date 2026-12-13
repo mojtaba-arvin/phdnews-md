@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-021
-state: ten_static_query_payloads_exhaustively_reconciled
+run_id: phdnews-migration-20261213-022
+state: pinned_build_route_families_classified
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: d70a7dfeeb523d8a42c81dac9034a26e8a0b46b2
-  working_branch: docs/static-query-exhaustive-array-reconciliation
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
-  latest_merge_commit: d70a7dfeeb523d8a42c81dac9034a26e8a0b46b2
+  base_commit: 8abde381994a45cf4736651e25ef3221875de30c
+  working_branch: docs/public-page-data-route-family-inventory
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  latest_merge_commit: 8abde381994a45cf4736651e25ef3221875de30c
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -17,30 +17,38 @@ source_pins:
 completed:
   - 13_template_graphql_operations_expanded
   - ten_active_static_queries_mapped_to_source_hooks
-  - ten_static_query_payloads_parsed
-  - all_116_static_query_response_paths_present_after_exhaustive_array_traversal
-  - previous_17_null_or_absent_sample_exceptions_resolved_as_first_element_inspection_artifacts
-  - all_304_static_query_array_elements_inspected
-  - 14_static_query_array_paths_and_38_array_instances_profiled
-  - zero_empty_arrays_in_ten_static_query_payloads
-  - object_key_shapes_consistent_within_each_observed_array_path
-  - enriched_static_query_ledger_rows_updated_to_all_elements_inspected
+  - ten_static_query_payloads_exhaustively_reconciled
+  - 116_of_116_static_query_paths_present_after_all_array_elements_inspected
+  - 304_static_query_array_elements_inspected_across_14_paths_and_38_instances
   - 1719_graphql_path_rows_have_source_evidence_entity_candidates
+  - all_421_route_page_data_paths_classified_with_zero_unclassified
+  - route_families_reconciled_to_five_active_gatsby_page_generation_utilities
+  - 33_shared_landing_and_33_nested_article_post_paths_paired_by_permalink_key
 progress:
-  page_data_json_files: 432
-  page_data_exact_path_and_git_blob_sha_matches: 432
-  template_operations: 13
-  template_path_occurrences: 1603
-  template_unique_response_paths: 604
-  active_static_query_operations: 10
-  static_query_path_occurrences: 116
+  all_build_json_files: 432
+  route_page_data_json_files: 421
+  app_data_json_files: 1
+  static_query_payload_files: 10
+  route_family_counts:
+    not_found: 2
+    home: 1
+    article_post: 33
+    shared_landing: 33
+    discussion_status: 45
+    category_index: 13
+    category_post_pagination: 14
+    category_topic_pagination: 3
+    hashtag_index: 255
+    hashtag_post_pagination: 13
+    topics_archive_first_page: 1
+    topics_archive_pagination: 7
+    offline_fallback: 1
+  route_paths_classified: 421
+  route_paths_unclassified: 0
+  template_route_families_with_zero_build_paths: [cat-replies, tag-topics, tag-replies]
+  static_query_paths: 116
   static_query_paths_present: 116
-  static_query_null_or_absent_paths: 0
-  static_query_array_paths: 14
-  static_query_array_instances: 38
   static_query_array_elements_inspected: 304
-  static_query_empty_arrays: 0
-  static_query_null_values_elsewhere: 160
   enriched_field_ledger_rows: 1719
   enriched_rows_with_entity_candidate: 1719
   enriched_rows_with_final_disposition: 0
@@ -48,7 +56,9 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - reconcile_all_432_page_data_documents_and_all_array_elements
+  - exhaustively_extract_and_reconcile_all_421_route_page_data_payloads
+  - inspect_all_page_data_array_elements_and_shape_variants
+  - map_every_route_page_data_document_to_template_operation_and_ir_record
   - assign_final_field_dispositions_with_exact_evidence
   - complete_semantic_source_inventory
   - runtime_behavior_and_asset_usage_mapping
@@ -61,5 +71,5 @@ ci:
   reason: private_repository_on_free_plan
   policy: do_not_enable_or_modify_workflows; use reproducible local validation
   no_checks_bypassed_or_weakened: true
-next_step: exhaustively_parse_and_reconcile_the_remaining_422_page_data_payloads_against_their_graphql_route_families_and_field_ledger
+next_step: reconcile_all_421_route_payloads_against_route_family_templates_and_enriched_field_ledger
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
