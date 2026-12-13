@@ -1,0 +1,146 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "navigation": {
+    "top_active": 6,
+    "top_inactive": 3,
+    "footer_active": 6,
+    "footer_inactive": 4,
+    "top_order_contiguous": true,
+    "footer_order_contiguous": true,
+    "source_blob_matches": [
+      {
+        "path": "gatsby-site/src/components/top-nav.js",
+        "expected": "7691a24412bba153fac680353c2eb9f8c67bfea6",
+        "actual": "7691a24412bba153fac680353c2eb9f8c67bfea6",
+        "matches": true
+      },
+      {
+        "path": "gatsby-site/src/components/footer.js",
+        "expected": "6ebee31a3d308c276115041c226fda30984fcf4d",
+        "actual": "6ebee31a3d308c276115041c226fda30984fcf4d",
+        "matches": true
+      },
+      {
+        "path": "gatsby-site/src/components/nav-item.js",
+        "expected": "14576df8b41fea8b3316d373eed2ae76aaaae23e",
+        "actual": "14576df8b41fea8b3316d373eed2ae76aaaae23e",
+        "matches": true
+      }
+    ],
+    "all_primary_menu_paths_resolve": true
+  },
+  "advertising": {
+    "implementation_count": 14,
+    "placement_count": 38,
+    "active_count": 33,
+    "inactive_count": 5,
+    "placement_ids_unique": true,
+    "placement_ids_contiguous": true,
+    "all_placement_components_valid": true,
+    "implementation_source_blobs_match": false,
+    "implementation_blob_checks": [
+      {
+        "component": "Ad1",
+        "source_blob": "df46145ad1a3a409e300515c5bf6a9eb05abce3f",
+        "source_path": "gatsby-site/src/components/ad/ad1.js",
+        "matches": false
+      },
+      {
+        "component": "Ad2",
+        "source_blob": "115308dd902e41ee83ca00340502be8fba1ec397",
+        "source_path": "gatsby-site/src/components/ad/ad2.js",
+        "matches": false
+      },
+      {
+        "component": "Ad3",
+        "source_blob": "e7ee8141a1ea1851c939cc9ca89f4ecac95dcd85",
+        "source_path": "gatsby-site/src/components/ad/ad3.js",
+        "matches": false
+      },
+      {
+        "component": "Ad4",
+        "source_blob": "9c96404edc29eb9d3816dd857a6ae521a9fdf03c",
+        "source_path": "gatsby-site/src/components/ad/ad4.js",
+        "matches": false
+      },
+      {
+        "component": "Ad5",
+        "source_blob": "da049e0934a2644c277399e9ffcbe40c2bd5cbc2",
+        "source_path": "gatsby-site/src/components/ad/ad5.js",
+        "matches": false
+      },
+      {
+        "component": "Ad6",
+        "source_blob": "31eb834bca95b14f41f882e38ac7a1c8939f739b",
+        "source_path": "gatsby-site/src/components/ad/ad6.js",
+        "matches": false
+      },
+      {
+        "component": "Ad7",
+        "source_blob": "28dc4fe77b848c4f736f9b21e7744316195f57d6",
+        "source_path": "gatsby-site/src/components/ad/ad7.js",
+        "matches": false
+      },
+      {
+        "component": "Ad8",
+        "source_blob": "c2b0f7469696847296ed8b64c71efb113edb4cdc",
+        "source_path": "gatsby-site/src/components/ad/ad8.js",
+        "matches": false
+      },
+      {
+        "component": "Ad9",
+        "source_blob": "67bf9577779474e32208c3c54c917df1cae65f27",
+        "source_path": "gatsby-site/src/components/ad/ad9.js",
+        "matches": false
+      },
+      {
+        "component": "Ad10",
+        "source_blob": "38cc5e542ed609c42a686b7a28ac08a9de6519ee",
+        "source_path": "gatsby-site/src/components/ad/ad10.js",
+        "matches": false
+      },
+      {
+        "component": "Ad11",
+        "source_blob": "7b50ab115a4957bf03d66e69e94ec980cb3bdd59",
+        "source_path": "gatsby-site/src/components/ad/ad11.js",
+        "matches": false
+      },
+      {
+        "component": "Ad12",
+        "source_blob": "106de09cc4be46212006919173a49ccb964069c7",
+        "source_path": "gatsby-site/src/components/ad/ad12.js",
+        "matches": false
+      },
+      {
+        "component": "Ad13",
+        "source_blob": "901a81ac56768f88d22b59324bd2ed7b86fd24ca",
+        "source_path": "gatsby-site/src/components/ad/ad13.js",
+        "matches": false
+      },
+      {
+        "component": "Ad14",
+        "source_blob": "552464ccd1a748dbbaf127d6706f36137976ab58",
+        "source_path": "gatsby-site/src/components/ad/ad14.js",
+        "matches": false
+      }
+    ],
+    "route_target_checks": [
+      {
+        "component": "Ad1",
+        "target": "/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
+        "exists": true
+      },
+      {
+        "component": "Ad2",
+        "target": "/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
+        "exists": true
+      },
+      {
+        "component": "Ad3",
+        "target": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+        "exists": true
+      }
+    ]
+  }
+}
