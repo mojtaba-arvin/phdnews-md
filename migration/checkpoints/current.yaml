@@ -46,6 +46,8 @@ completed:
   - direct_ad_call_sites_and_parent_conditions_documented
   - pr_6_merged_squash
   - issue_7_created_for_ir_reconciliation_and_graphql_field_mapping
+  - representative_page_data_nested_field_paths_inspected_from_pinned_gitlab_build
+  - sample_article_status_and_topics_relationship_evidence_documented
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -55,6 +57,9 @@ progress:
   page_data_batches_completed: 43
   page_data_json_parse_errors: 0
   page_data_structural_scan_complete: true
+  page_data_sample_documents_inspected: 4
+  page_data_full_payload_extraction_completed: false
+  nested_field_path_inventory: representative_samples_only
   page_data_payload_values_committed: false
   page_data_entity_migration_completed: false
 blocked:
