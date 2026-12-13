@@ -1,0 +1,30 @@
+{
+  "batch": 34,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 2,
+  "bytes_copied": 3541,
+  "source_blob_sha_matches": 2,
+  "assets": [
+    {
+      "source_path": "docs/u/48-mojtaba.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.jpg",
+      "source_blob_sha": "91c6af50f3eb6cb8be599e95aaa924408b64ecce",
+      "destination_blob_sha": "91c6af50f3eb6cb8be599e95aaa924408b64ecce",
+      "size_bytes": 2035
+    },
+    {
+      "source_path": "docs/u/48-mojtaba.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.webp",
+      "source_blob_sha": "6cee18d0a38562f44b7c60f8d609f618ce248eda",
+      "destination_blob_sha": "6cee18d0a38562f44b7c60f8d609f618ce248eda",
+      "size_bytes": 1506
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "planned_assets_remaining": 0,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
