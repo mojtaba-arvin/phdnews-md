@@ -1,0 +1,73 @@
+{
+  "batch": 16,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "branch": "feat/content-media-copy-batch-016",
+  "assets_copied": 8,
+  "bytes_copied": 269032,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "source_blob_sha": "d5d69de2b4afeb26947cabdb9da85c93b7d678fa",
+      "destination_blob_sha": "d5d69de2b4afeb26947cabdb9da85c93b7d678fa",
+      "size_bytes": 43360
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "source_blob_sha": "58dee3c336a98d6b38ffa0d413e8e4ab7f10f7ab",
+      "destination_blob_sha": "58dee3c336a98d6b38ffa0d413e8e4ab7f10f7ab",
+      "size_bytes": 36017
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "source_blob_sha": "30ab8cd3594d61eaec16ce2856294c842b49e986",
+      "destination_blob_sha": "30ab8cd3594d61eaec16ce2856294c842b49e986",
+      "size_bytes": 21826
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "source_blob_sha": "15674d96efe2fae92278e0974496de147c588a0c",
+      "destination_blob_sha": "15674d96efe2fae92278e0974496de147c588a0c",
+      "size_bytes": 20856
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "source_blob_sha": "3bf83560b03540f3fdaeb0c8776bed27d8a26fdd",
+      "destination_blob_sha": "3bf83560b03540f3fdaeb0c8776bed27d8a26fdd",
+      "size_bytes": 20656
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+      "source_blob_sha": "c33ba9281cfb8f5fca4ef24b29af180755b99d86",
+      "destination_blob_sha": "c33ba9281cfb8f5fca4ef24b29af180755b99d86",
+      "size_bytes": 33696
+    },
+    {
+      "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+      "source_blob_sha": "161e426e68f92ef17652fc5ca233af6e69edb2e7",
+      "destination_blob_sha": "161e426e68f92ef17652fc5ca233af6e69edb2e7",
+      "size_bytes": 24116
+    },
+    {
+      "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
+      "source_blob_sha": "b171f8b02eb58a4efd467fe89e612f07b57d66d6",
+      "destination_blob_sha": "b171f8b02eb58a4efd467fe89e612f07b57d66d6",
+      "size_bytes": 68505
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "wrong_path_typo_removed": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}

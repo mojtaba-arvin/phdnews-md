@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 120,
+  "created_blob_count": 128,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1051,16 +1051,15 @@
       "source_blob_sha": "8cbea4a5f0ddfe64ac7c7463b8e58ec298c90314",
       "destination_blob_sha": "8cbea4a5f0ddfe64ac7c7463b8e58ec298c90314",
       "size_bytes": 64813
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
       "source_blob_sha": "d5d69de2b4afeb26947cabdb9da85c93b7d678fa",
       "size_bytes": 43360,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "d5d69de2b4afeb26947cabdb9da85c93b7d678fa"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
@@ -1068,7 +1067,8 @@
       "source_blob_sha": "58dee3c336a98d6b38ffa0d413e8e4ab7f10f7ab",
       "size_bytes": 36017,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "58dee3c336a98d6b38ffa0d413e8e4ab7f10f7ab"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
@@ -1076,7 +1076,8 @@
       "source_blob_sha": "30ab8cd3594d61eaec16ce2856294c842b49e986",
       "size_bytes": 21826,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "30ab8cd3594d61eaec16ce2856294c842b49e986"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
@@ -1084,7 +1085,8 @@
       "source_blob_sha": "15674d96efe2fae92278e0974496de147c588a0c",
       "size_bytes": 20856,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "15674d96efe2fae92278e0974496de147c588a0c"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
@@ -1092,7 +1094,8 @@
       "source_blob_sha": "3bf83560b03540f3fdaeb0c8776bed27d8a26fdd",
       "size_bytes": 20656,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "3bf83560b03540f3fdaeb0c8776bed27d8a26fdd"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
@@ -1100,7 +1103,8 @@
       "source_blob_sha": "c33ba9281cfb8f5fca4ef24b29af180755b99d86",
       "size_bytes": 33696,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "c33ba9281cfb8f5fca4ef24b29af180755b99d86"
     },
     {
       "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
@@ -1108,7 +1112,8 @@
       "source_blob_sha": "161e426e68f92ef17652fc5ca233af6e69edb2e7",
       "size_bytes": 24116,
       "url": "https://phdnews.github.io/m/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "161e426e68f92ef17652fc5ca233af6e69edb2e7"
     },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
@@ -1116,8 +1121,11 @@
       "source_blob_sha": "b171f8b02eb58a4efd467fe89e612f07b57d66d6",
       "size_bytes": 68505,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
-      "occurrences": 11
-    },
+      "occurrences": 11,
+      "destination_blob_sha": "b171f8b02eb58a4efd467fe89e612f07b57d66d6"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
