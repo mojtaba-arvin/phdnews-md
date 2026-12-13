@@ -75,22 +75,11 @@ incomplete:
   - content_reconciliation
   - reverse_validation_and_rendering_comparison
   - extractor_full_432_file_run_and_manifest_reconciliation
-  - extractor_ci_execution
+  - full_extractor_run_and_manifest_reconciliation
 ci:
-  pull_request_policy_jobs: failed_before_any_steps_started
-  latest_observed_run_id: 49013227432
-  last_known_failed_head_sha: 9810946d388261e60aac7f3aaa680806af16c4d1
-  last_checked_head_sha: 781b3f3ed8192dc59898eaafcc75b73786a1e049
-  last_checked_workflow_runs: 0
-  last_checked_check_runs: 0
-  current_head_check_runs: not_applicable_actions_disabled_by_repository_owner
-  actions_availability: disabled_by_repository_owner_private_repository_free_plan
-  ci_validation: local_tests_required_no_github_actions_claim
-  current_head_combined_status: pending
-  failed_jobs: 5
-  runner_id: 0
-  job_steps: []
-  cause: undetermined
-  bypassed_or_weakened: false
+  github_actions: disabled_by_repository_owner
+  reason: private_repository_on_free_plan
+  validation_policy: local_unit_tests_and_reproducible_reports
+  no_checks_bypassed_or_weakened: true
 next_step: obtain_or_materialize_exact_pinned_public_build_snapshot_in_protected_workspace_then_run_extractor_and_reconcile_all_432_paths_and_git_blob_hashes; expand_nested_graphql_field_paths_and_field_dispositions
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
