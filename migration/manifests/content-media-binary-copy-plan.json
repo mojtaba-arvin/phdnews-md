@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 58,
+  "to_copy": 50,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -3365,7 +3365,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s1\",\"result.data.pq.posts[2].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
@@ -3381,7 +3381,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s0\",\"result.data.pq.posts[2].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
@@ -3397,7 +3397,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json\",\"gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json\",\"gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json\",\"gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json\",\"gatsby-site/public/page-data/shared/f531/page-data.json\",\"gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s1\",\"result.data.pq.posts[2].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -3413,7 +3413,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].vs.s0\",\"result.data.pq.posts[1].vs.s0\",\"result.data.pq.posts[0].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -3429,7 +3429,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].vs.s1\",\"result.data.pq.posts[1].vs.s1\",\"result.data.pq.posts[0].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -3445,7 +3445,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s0\",\"result.data.pq.posts[1].hs.s0\",\"result.data.pq.posts[0].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -3461,7 +3461,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s1\",\"result.data.pq.posts[1].hs.s1\",\"result.data.pq.posts[0].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -3477,7 +3477,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s0\",\"result.data.pq.posts[1].ss.s0\",\"result.data.pq.posts[0].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 208,
-  "remaining_to_copy": 58
+  "copied": 216,
+  "remaining_to_copy": 50
 }
