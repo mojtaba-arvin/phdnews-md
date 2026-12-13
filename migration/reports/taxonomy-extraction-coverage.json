@@ -1,0 +1,37 @@
+{
+  "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "manifest_paths": 298,
+  "processed_paths": 298,
+  "unique_paths": 298,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "json_parse_errors": 0,
+  "batches": 18,
+  "route_families": {
+    "category_index": 13,
+    "category_post_pagination": 14,
+    "category_topic_pagination": 3,
+    "hashtag_index": 255,
+    "hashtag_post_pagination": 13
+  },
+  "unique_terms": {
+    "category": 13,
+    "hashtag": 255,
+    "total": 268
+  },
+  "term_metadata_conflicts": 0,
+  "membership_edges": {
+    "has_article": 298,
+    "has_topic": 149,
+    "has_reply": 9,
+    "tag_reference": 235,
+    "total": 691
+  },
+  "unique_targets": {
+    "article_permalink_keys": 33,
+    "discussion_keys": 34,
+    "hashtag_uri_locators": 147
+  },
+  "article_tag_edge_cross_projection_match": 235
+}
