@@ -1,14 +1,14 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-032
-state: navigation_ad_pwa_and_component_dependency_contracts_inventoried
+run_id: phdnews-migration-20261213-033
+state: remote_media_and_icon_font_assets_copied_with_blob_integrity
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: edcffe21c750e2d0c6075f4c94b30d2075007de7
-  working_branch: feat/navigation-ad-pwa-contracts
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
-  latest_merge_commit: edcffe21c750e2d0c6075f4c94b30d2075007de7
-  current_pull_request: 39
+  base_commit: 6e431b32accc097dd972b4893e53052449966255
+  working_branch: feat/legacy-remote-media-assets
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+  latest_merge_commit: 6e431b32accc097dd972b4893e53052449966255
+  current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -43,6 +43,8 @@ completed:
   - 87_component_import_nodes_and_272_local_edges_indexed
   - 13_template_nodes_and_97_template_import_edges_indexed
   - generated_workbox_service_worker_and_pwa_manifest_preserved
+  - 30_remote_media_video_and_icon_font_binaries_copied_with_exact_source_git_blob_sha
+  - all_14_unique_remote_media_urls_mapped_to_copied_binary_assets
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads_fetched_and_reconciled: 298
@@ -63,6 +65,10 @@ progress:
   public_build_files: 1892
   combined_static_and_public_paths: 1910
   remote_url_references: 65
+  copied_remote_binary_assets: 30
+  copied_remote_binary_bytes: 934867
+  copied_remote_asset_git_blob_sha_matches: 30
+  unresolved_vazir_font_variants: 8
   navigation_navitem_call_sites: 24
   active_ad_component_call_sites: 29
   active_ad_creatives: 13
@@ -87,7 +93,8 @@ incomplete:
   - resolve_taxonomy_uri_locators_to_database_identity
   - semantic_review_of_all_general_components_and_hooks
   - map_all_ad_creative_content_and_tracking_and_all_conditional_visibility
-  - download_and_hash_remote_media_and_icon_font_binary
+  - download_and_hash_vazir_cdn_font_variants
+  - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
   - reconcile_all_nested_fields_and_all_page_families_to_final_dispositions
@@ -106,5 +113,8 @@ validation:
   preserved_snapshot_json_files_parse: true
   unresolved_active_component_imports: 0
   commented_legacy_scss_imports: 4
-next_step: semantically review remaining components and hooks, extract remote media/creative mappings, then finalize canonical entity/field dispositions before Markdown generation
+  copied_remote_binary_assets: 30
+  copied_remote_binary_bytes: 934867
+  copied_remote_blob_sha_mismatches: 0
+next_step: acquire the eight external Vazir font variants; inspect and map remaining general component/hook semantics; reconcile all remote media references to local asset paths; then finalize canonical entity/field dispositions before Markdown generation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
