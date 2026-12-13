@@ -1,0 +1,70 @@
+{
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "ledger": {
+    "total_rows": 1719,
+    "previous_taxonomy_rows_mapped": 395,
+    "article_rows_mapped": 162,
+    "discussion_entry_rows_mapped": 475,
+    "combined_new_article_discussion_rows": 637,
+    "total_rows_with_dispositions": 1032,
+    "remaining_unresolved_rows": 687,
+    "article_discussion_unmapped_rows": 0
+  },
+  "article_discussion_dispositions": {
+    "direct": 538,
+    "retained_raw": 99,
+    "unavailable": 0
+  },
+  "mapped_canonical_entities": {
+    "article": 162,
+    "discussion_entry": 269,
+    "discussion_profile": 198,
+    "relationship_projection": 4,
+    "hashtag_reference": 4
+  },
+  "evidence_rules": {
+    "article_base_fields": "migration/mappings/article-build-field-map.csv",
+    "discussion_base_fields": "migration/mappings/discussion-build-field-map.csv",
+    "taxonomy_fields": "migration/mappings/taxonomy-build-field-map.csv",
+    "source_operations": [
+      "GET_POST",
+      "GET_SHARED",
+      "GET_STATUS",
+      "GET_CAT_INDEX",
+      "GET_CAT_POSTS",
+      "GET_CAT_TOPICS",
+      "GET_CAT_REPLIES",
+      "GET_TAG_INDEX",
+      "GET_TAG_POSTS",
+      "GET_TAG_TOPICS",
+      "GET_TAG_REPLIES",
+      "GET_TOPICS_PAGE"
+    ]
+  },
+  "derived_render_rules": 15,
+  "important_boundaries": [
+    "permalinkKey is an observed Build locator; no WordPress primary key/database ID is proven.",
+    "author projections in article/discussion fields are retained raw; do not join by display name.",
+    "discussion profile is a separate value object and must not be conflated with WordPress author identity.",
+    "comment.js is fully commented out in the pinned source and is not an active component.",
+    "commentedOn and parent nested objects are preserved as relationship projections; database FK identity is unverified.",
+    "source date aliases dt/ud/hm remain separate formatted projections."
+  ],
+  "remaining_candidate_groups": {
+    "author": 204,
+    "relationship": 147,
+    "media_rendition": 122,
+    "seo_metadata_non_taxonomy": 119,
+    "subscription_settings": 24,
+    "query_connection": 25,
+    "topic_configuration": 7,
+    "site_configuration": 21
+  },
+  "database_validation": {
+    "completed": false,
+    "reason": "No database snapshot/schema or reachable legacy WordPress GraphQL endpoint."
+  }
+}

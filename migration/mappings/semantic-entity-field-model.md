@@ -125,3 +125,12 @@ The 268 Build taxonomy records (13 categories, 255 hashtags) expose 12 top-level
 The 46 terms with FAQ groups expose 92 ordered items. Each item's question and answer HTML is non-null; `addToBody` is null on all 92. FAQPage JSON-LD is a derived page-one projection, not a replacement for the source FAQ content. SEO schema raw JSON parses for all 268 terms, and the 536 source breadcrumb items are preserved separately from pagination-specific breadcrumb/JSON-LD mutations. The OG and Twitter image parent objects are null for all 268 term records; their selected child fields are therefore unavailable in this pinned Build.
 
 Thirteen explicit render rules are recorded in `migration/mappings/taxonomy-render-derived-field-map.csv`. They separate source fields from page-specific title/description/canonical URL, breadcrumbs, JSON-LD, RSS links, pagination totals, tab visibility and term-entry links. Database IDs, taxonomy FK relationships, nullability/default constraints and the exact semantics of `totalUsed` remain unresolved until a pinned WordPress database/schema is available.
+
+
+## Article and discussion field dispositions
+
+The article/discussion source slice adds 637 mapped GraphQL occurrences: 162 article projections and 475 discussion-entry projections. Combined with the taxonomy slice, 1,032 of the 1,719 enriched ledger rows now have evidence-backed dispositions; 687 remain unresolved. The new article/discussion map contains 538 direct and 99 retained_raw dispositions, with zero unmapped rows in these two candidate groups.
+
+Article, discussion entry, discussion profile, relationship projection and hashtag reference are separate canonical entities/value objects. Author projections remain raw until stable author identity is proven; display names are not join keys. Discussion profile fields are not WordPress author identity. `permalinkKey`, parent and commented-on locators are Build-visible identifiers only, not verified database IDs or foreign keys. Date aliases `dt`, `ud` and `hm` remain distinct formatted projections.
+
+Fifteen render rules are recorded in `migration/mappings/article-discussion-render-derived-field-map.csv`. Article schema/image/FAQ/video/canonical/feed values, status SEO/breadcrumb/schema/feed values and topic root/reply route projections are generated separately from source fields. The pinned `components/comment.js` file is entirely line-commented and is not treated as active rendering code.
