@@ -3,52 +3,7 @@
   "component_js_files": 87,
   "component_local_import_edges": 272,
   "external_import_edges": 131,
-  "unresolved_local_imports": [
-    {
-      "from": "gatsby-site/src/components/avatar.js",
-      "specifier": "./style-modules/avatar.module.scss",
-      "candidates": [
-        "gatsby-site/src/components/style-modules/avatar.module.scss",
-        "gatsby-site/src/components/style-modules/avatar.module.scss.js",
-        "gatsby-site/src/components/style-modules/avatar.module.scss.scss",
-        "gatsby-site/src/components/style-modules/avatar.module.scss.json",
-        "gatsby-site/src/components/style-modules/avatar.module.scss/index.js"
-      ]
-    },
-    {
-      "from": "gatsby-site/src/components/breadcrumb.js",
-      "specifier": "./style-modules/breadcrumb.module.scss",
-      "candidates": [
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
-      ]
-    },
-    {
-      "from": "gatsby-site/src/components/compose-reply-form.js",
-      "specifier": "./style-modules/compose-reply-form.module.scss",
-      "candidates": [
-        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss",
-        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.js",
-        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.scss",
-        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.json",
-        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss/index.js"
-      ]
-    },
-    {
-      "from": "gatsby-site/src/components/header.js",
-      "specifier": "./style-modules/breadcrumb.module.scss",
-      "candidates": [
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
-        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
-      ]
-    }
-  ],
+  "unresolved_local_imports": [],
   "nodes": [
     {
       "path": "gatsby-site/src/components/absolate-row.js",
@@ -2373,5 +2328,57 @@
       "from": "gatsby-site/src/components/wide-btn.js",
       "specifier": "gatsby"
     }
-  ]
+  ],
+  "commented_legacy_imports": [
+    {
+      "from": "gatsby-site/src/components/avatar.js",
+      "specifier": "./style-modules/avatar.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/avatar.module.scss",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.js",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.scss",
+        "gatsby-site/src/components/style-modules/avatar.module.scss.json",
+        "gatsby-site/src/components/style-modules/avatar.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/breadcrumb.js",
+      "specifier": "./style-modules/breadcrumb.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/compose-reply-form.js",
+      "specifier": "./style-modules/compose-reply-form.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.js",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.scss",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss.json",
+        "gatsby-site/src/components/style-modules/compose-reply-form.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    },
+    {
+      "from": "gatsby-site/src/components/header.js",
+      "specifier": "./style-modules/breadcrumb.module.scss",
+      "candidates": [
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.js",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.scss",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss.json",
+        "gatsby-site/src/components/style-modules/breadcrumb.module.scss/index.js"
+      ],
+      "disposition": "commented_out_import_of_per_component_scss_module; active import resolves to all.module.scss"
+    }
+  ],
+  "unresolved_local_import_count": 0,
+  "commented_legacy_import_count": 4
 }
