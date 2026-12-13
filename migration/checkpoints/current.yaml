@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-009
-state: graphql_template_ast_expansion_complete_field_mapping_in_progress
+run_id: phdnews-migration-20261213-010
+state: graphql_expansion_complete_sample_reconciliation_in_progress
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 1bc6f015678f0b089b880174a060d85cd0f99686
-  working_branch: feat/issue-13-graphql-field-path-expansion
-  merged_pull_requests: [6, 8, 12, 14]
-  latest_merge_commit: 1bc6f015678f0b089b880174a060d85cd0f99686
+  base_commit: 569540d5287e3b9cba77ef2a4dddba4f8b9bda91
+  working_branch: feat/page-data-graphql-path-reconciliation
+  merged_pull_requests: [6, 8, 12, 14, 15]
+  latest_merge_commit: 569540d5287e3b9cba77ef2a4dddba4f8b9bda91
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -19,39 +19,34 @@ source_pins:
 completed:
   - public_page_data_manifest_exact_git_blob_reconciliation_432_of_432
   - all_13_template_graphql_documents_retrieved
-  - deterministic_comment_and_string_aware_graphql_tokenizer_and_selection_parser_executed
   - all_13_graphql_operations_parsed_and_expanded
-  - nested_selection_paths_and_alias_response_paths_emitted
   - four_fragment_definitions_resolved
-  - repeated_postSeoFields_and_termSeoFields_definitions_verified_structurally_identical
-  - zero_graphql_parse_errors
-  - zero_missing_fragments_or_fragment_cycles_in_template_documents
+  - duplicate_fragment_definitions_verified_structurally_identical
   - graphql_expanded_field_path_report_added
+  - graphql_response_paths_compared_against_five_representative_build_documents
+  - alias_aware_response_path_matching_used
+  - empty_array_and_null_or_absent_sample_observations_separated
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
   public_build_files: 1892
   page_data_json_files: 432
-  page_data_structurally_scanned: 432
-  page_data_manifest_entries: 432
   page_data_exact_path_and_git_blob_sha_matches: 432
-  page_data_missing_unexpected_or_hash_mismatches: 0
-  template_graphql_documents: 13
-  graphql_operations_parsed: 13
-  graphql_fragment_definitions: 4
-  graphql_duplicate_fragment_names: 2
-  graphql_duplicate_definitions_structurally_identical: 2
-  graphql_parse_errors: 0
-  graphql_unresolved_fragments_or_cycles: 0
-  unique_expanded_response_field_paths: 604
+  graphql_template_documents: 13
+  graphql_operations: 13
+  graphql_unique_response_field_paths: 604
+  sample_reconciliation_documents: 5
+  sample_operations_reconciled: [GET_CAT_POSTS, GET_TAG_INDEX, GET_POST, GET_STATUS, GET_TOPICS_PAGE]
   field_disposition_mapping_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - reconcile_604_graphql_response_paths_against_page_data_families
-  - assign_field_dispositions_and_exceptions
-  - protected_workspace_full_payload_extraction_and_json_reconciliation
+  - reconcile_all_13_operations_against_matching_build_documents
+  - inspect_nonempty_array_examples_for_nested_response_paths
+  - reconcile_static_query_page_data_documents
+  - full_432_document_payload_extraction_and_json_reconciliation
+  - assign_field_dispositions_and_exceptions_for_all_source_fields
   - complete_semantic_source_inventory
   - runtime_behavior_and_asset_usage_mapping
   - intermediate_representation_generation
@@ -61,7 +56,7 @@ incomplete:
 ci:
   github_actions: disabled_by_repository_owner
   reason: private_repository_on_free_plan
-  validation_policy: deterministic_static_parser_execution_and_reproducible_reports
+  validation_policy: deterministic_static_reports_and_local_tests
   no_checks_bypassed_or_weakened: true
-next_step: reconcile_expanded_graphql_response_paths_with_432_page_data_documents_by_template_family_then_assign_explicit_field_dispositions
+next_step: reconcile_remaining_eight_graphql_operations_and_static_query_documents_with_build_samples; do_not_infer_unavailable_from_single_sample_nulls_or_empty_arrays
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
