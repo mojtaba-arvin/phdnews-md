@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-SAFE_KEY = re.compile(r"[a-f0-9]{6}\\Z")
+SAFE_KEY = re.compile(r"[a-f0-9]{6}\Z")
 
 
 def build_documents(ir: dict[str, Any]) -> dict[str, str]:
