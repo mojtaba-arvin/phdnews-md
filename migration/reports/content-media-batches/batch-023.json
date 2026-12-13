@@ -1,0 +1,385 @@
+{
+  "batch": 23,
+  "scope": "non_taxonomy",
+  "start": 68,
+  "end": 85,
+  "files": 17,
+  "parse_errors": [],
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "media_url_occurrences": 10,
+      "unique_urls": 10
+    },
+    {
+      "path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "media_url_occurrences": 10,
+      "unique_urls": 10
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/017110/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/07cf6f/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/1779d1/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/179747/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/22afcb/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/23275d/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/237fe6/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/248b90/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/2b41be/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/2c502f/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/30601f/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/325255/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/326151/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    },
+    {
+      "path": "gatsby-site/public/page-data/status/37bb1e/page-data.json",
+      "media_url_occurrences": 0,
+      "unique_urls": 0
+    }
+  ],
+  "asset_url_occurrences": 20,
+  "unique_urls": 10,
+  "assets": [
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.vs.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "919dbe0ad56c88d7c1df0f6e35a1204dbf239240",
+      "source_size_bytes": 41264,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.vs.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "ad174730daef7cf5f32d27026c0d09d78a9213c1",
+      "source_size_bytes": 26154,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.hs.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "49e35f636f50f955e174e4cc2405c37bb38338ae",
+      "source_size_bytes": 32249,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.hs.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454",
+      "source_size_bytes": 19098,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.hs.s2",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "2fcedd2b3ae52814147a919276dfac4ffc624d06",
+      "source_size_bytes": 71138,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.hs.s3",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "db86e1ce49bf4abaff508a074ec5121b00f6c9a5",
+      "source_size_bytes": 42428,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.ss.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90",
+      "source_size_bytes": 36128,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.ss.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c",
+      "source_size_bytes": 26366,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.ss.s2",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "3bc566dbef65693b6b0fe2858849855b0059de3a",
+      "source_size_bytes": 118507,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "json_path": "result.data.post.ss.s3",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "b351701f5f398d8de5d5758e6aa3d9485a16c504",
+      "source_size_bytes": 67298,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.vs.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "919dbe0ad56c88d7c1df0f6e35a1204dbf239240",
+      "source_size_bytes": 41264,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.vs.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "ad174730daef7cf5f32d27026c0d09d78a9213c1",
+      "source_size_bytes": 26154,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.hs.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "49e35f636f50f955e174e4cc2405c37bb38338ae",
+      "source_size_bytes": 32249,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.hs.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454",
+      "source_size_bytes": 19098,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.hs.s2",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "2fcedd2b3ae52814147a919276dfac4ffc624d06",
+      "source_size_bytes": 71138,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.hs.s3",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "db86e1ce49bf4abaff508a074ec5121b00f6c9a5",
+      "source_size_bytes": 42428,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.ss.s0",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90",
+      "source_size_bytes": 36128,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.ss.s1",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c",
+      "source_size_bytes": 26366,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.ss.s2",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "asset_family": "content_image",
+      "extension": "jpg",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "3bc566dbef65693b6b0fe2858849855b0059de3a",
+      "source_size_bytes": 118507,
+      "source_path_status": "found"
+    },
+    {
+      "payload_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "json_path": "result.data.post.ss.s3",
+      "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
+      "decoded_url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_repo_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "asset_family": "content_image",
+      "extension": "webp",
+      "source_repository": "phdnews/m",
+      "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+      "source_git_blob_sha": "b351701f5f398d8de5d5758e6aa3d9485a16c504",
+      "source_size_bytes": 67298,
+      "source_path_status": "found"
+    }
+  ],
+  "source_path_validation": {
+    "checked": 20,
+    "found": 20,
+    "missing": 0,
+    "unique_source_paths": 10
+  }
+}
