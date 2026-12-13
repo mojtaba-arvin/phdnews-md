@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 264,
+  "created_blob_count": 266,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -2347,16 +2347,15 @@
       "url": "https://phdnews.github.io/m/u/48-meysam.webp",
       "occurrences": 11,
       "destination_blob_sha": "60a2acf59690d758e0a2469b6e3a4b5edf77137a"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/u/48-mojtaba.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.jpg",
       "source_blob_sha": "91c6af50f3eb6cb8be599e95aaa924408b64ecce",
       "size_bytes": 2035,
       "url": "https://phdnews.github.io/m/u/48-mojtaba.jpg",
-      "occurrences": 79
+      "occurrences": 79,
+      "destination_blob_sha": "91c6af50f3eb6cb8be599e95aaa924408b64ecce"
     },
     {
       "source_path": "docs/u/48-mojtaba.webp",
@@ -2364,7 +2363,9 @@
       "source_blob_sha": "6cee18d0a38562f44b7c60f8d609f618ce248eda",
       "size_bytes": 1506,
       "url": "https://phdnews.github.io/m/u/48-mojtaba.webp",
-      "occurrences": 79
+      "occurrences": 79,
+      "destination_blob_sha": "6cee18d0a38562f44b7c60f8d609f618ce248eda"
     }
-  ]
+  ],
+  "planned_assets": []
 }
