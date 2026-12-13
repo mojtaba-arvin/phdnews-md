@@ -1,14 +1,15 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-007
-state: pinned_source_manifest_reconciled_payload_extraction_and_semantic_migration_incomplete
+run_id: phdnews-migration-20261213-008
+state: page_data_manifest_reconciled_graphql_discovery_inventory_in_progress
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 676c11b89d91d33376834b2856becc67e73b747e
-  working_branch: docs/issue-7-page-data-manifest-reconciliation
-  merged_pull_requests: [6, 8]
-  latest_merge_commit: 676c11b89d91d33376834b2856becc67e73b747e
-  current_pull_request: pending
+  base_commit: 52f98403fc64e9250093e86d80006320f7e949c5
+  working_branch: docs/issue-13-graphql-fragment-inventory
+  merged_pull_requests: [6, 8, 12]
+  latest_merge_commit: 52f98403fc64e9250093e86d80006320f7e949c5
+  next_issue: 13
+  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/13
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -17,71 +18,46 @@ source_pins:
   build_ref: master
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
-  - destination_state_audit
-  - legacy_project_access_check
-  - legacy_source_recursive_tree_enumeration
-  - public_build_recursive_tree_enumeration
-  - source_and_build_tree_parity_check
-  - gatsby_source_file_manifest
-  - gatsby_source_semantic_inventory_partial
-  - template_graphql_operation_inventory
-  - preliminary_lexical_field_and_alias_inventory_for_all_13_template_queries
-  - public_page_data_manifest
-  - page_data_structural_scan_batches_001_to_043
-  - deterministic_page_data_extractor_added
-  - page_data_extractor_runbook_added
-  - page_data_extractor_tests_passed_locally_four_cases
-  - all_14_ad_component_files_semantically_classified_at_static_source_level
-  - direct_ad_component_call_sites_mapped_across_templates_and_nested_components
-  - top_navigation_and_footer_static_inventory_partial
-  - representative_page_data_nested_field_paths_inspected_from_pinned_gitlab_build
-  - sample_article_status_and_topics_relationship_evidence_documented
-  - pr_6_merged_squash
-  - pr_8_merged_squash
   - pinned_page_data_manifest_reconciled_against_gitlab_recursive_tree
+  - all_13_template_files_retrieved_at_pinned_legacy_commit
+  - all_13_template_operation_names_and_variable_declarations_lexically_inventoried
+  - template_fragment_definition_and_spread_names_inventoried
+  - graphql_discovery_inventory_report_added
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
   public_build_files: 1892
   page_data_json_files: 432
   page_data_structurally_scanned: 432
-  page_data_batches_completed: 43
-  page_data_json_parse_errors: 0
   page_data_manifest_entries: 432
-  page_data_source_tree_blob_entries: 432
-  page_data_exact_path_matches: 432
-  page_data_exact_git_blob_sha_matches: 432
-  page_data_missing_paths: 0
-  page_data_unexpected_paths: 0
-  page_data_blob_sha_mismatches: 0
-  page_data_manifest_reconciliation: complete_at_git_object_level
-  page_data_full_payload_extraction_completed: false
-  page_data_sample_documents_inspected: 4
-  nested_field_path_inventory: representative_samples_only
-  page_data_payload_values_committed: false
-  page_data_entity_migration_completed: false
+  page_data_exact_path_and_git_blob_sha_matches: 432
+  page_data_missing_unexpected_or_hash_mismatches: 0
+  template_graphql_documents: 13
+  template_operations_lexically_identified: 13
+  fragment_names_discovered: [termSeoFields, PostSummaryFields, CommentFields, postSeoFields]
+  repeated_fragment_names_across_templates: [termSeoFields, postSeoFields]
+  fragment_spread_names_resolved_by_name_in_template_sample: 4
+  graphql_ast_expansion_completed: false
+  field_path_mapping_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - protected_workspace_full_payload_extraction_and_json_reconciliation
-  - nested_graphql_field_paths_fragment_closure_and_schema_types
+  - comment_aware_graphql_tokenizer_and_ast_parser
+  - fragment_duplicate_equivalence_and_global_registry_validation
+  - nested_graphql_field_paths_and_alias_expansion
   - field_mapping_and_exceptions_for_all_source_fields
+  - protected_workspace_full_payload_extraction_and_json_reconciliation
   - complete_semantic_source_inventory
-  - nested_component_runtime_visibility_and_placement_verification
-  - complete_navigation_and_footer_mapping
-  - full_navitem_prop_and_external_link_ledger
-  - runtime_behavior_observation
-  - asset_usage_mapping
+  - runtime_behavior_and_asset_usage_mapping
   - intermediate_representation_generation
   - relationship_ledger_and_integrity_checks
   - canonical_markdown_generation
-  - content_reconciliation
-  - reverse_validation_and_rendering_comparison
+  - content_reconciliation_and_reverse_validation
 ci:
   github_actions: disabled_by_repository_owner
   reason: private_repository_on_free_plan
   validation_policy: local_unit_tests_and_reproducible_reports
   no_checks_bypassed_or_weakened: true
-next_step: expand_all_13_graphql_operations_and_fragment_closure_into_field_paths_then_map_query_fields_against_page_data_template_families; obtain_protected_workspace_for_full_payload_extraction
+next_step: implement_test_comment_and_string_aware_graphql_parser_and_fragment_expander; retain alias_and_source_field_paths
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
