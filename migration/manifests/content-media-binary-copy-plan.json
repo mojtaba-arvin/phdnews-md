@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 34,
+  "to_copy": 26,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -3749,7 +3749,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_سربازی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json\",\"gatsby-site/public/page-data/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/983a/page-data.json\",\"gatsby-site/public/page-data/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s1\",\"result.data.pq.posts[0].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
@@ -3765,7 +3765,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_سربازی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json\",\"gatsby-site/public/page-data/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/983a/page-data.json\",\"gatsby-site/public/page-data/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s0\",\"result.data.pq.posts[0].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
@@ -3781,7 +3781,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_سربازی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json\",\"gatsby-site/public/page-data/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/983a/page-data.json\",\"gatsby-site/public/page-data/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s1\",\"result.data.pq.posts[0].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
@@ -3797,7 +3797,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json\",\"gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].vs.s0\",\"result.data.pq.posts[0].vs.s0\",\"result.data.pq.posts[1].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
@@ -3813,7 +3813,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json\",\"gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].vs.s1\",\"result.data.pq.posts[0].vs.s1\",\"result.data.pq.posts[1].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
@@ -3829,7 +3829,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json\",\"gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s0\",\"result.data.pq.posts[0].hs.s0\",\"result.data.pq.posts[1].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
@@ -3845,7 +3845,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json\",\"gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].hs.s1\",\"result.data.pq.posts[0].hs.s1\",\"result.data.pq.posts[1].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
@@ -3861,7 +3861,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json\",\"gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json\",\"gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json\",\"gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json\",\"gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/page-data.json\",\"gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s0\",\"result.data.pq.posts[0].ss.s0\",\"result.data.pq.posts[1].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 232,
-  "remaining_to_copy": 34
+  "copied": 240,
+  "remaining_to_copy": 26
 }

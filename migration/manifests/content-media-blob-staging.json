@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 232,
+  "created_blob_count": 240,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -2059,16 +2059,15 @@
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
       "occurrences": 9,
       "destination_blob_sha": "ef909592670700d9c25effbc7e792e5a2926d0ea"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
       "source_blob_sha": "59c8cb192686ed5f9b15598084659df802692efa",
       "size_bytes": 23948,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "59c8cb192686ed5f9b15598084659df802692efa"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
@@ -2076,7 +2075,8 @@
       "source_blob_sha": "c7c0a657a607c7ad9298e5cff4b9499af202f253",
       "size_bytes": 41811,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "c7c0a657a607c7ad9298e5cff4b9499af202f253"
     },
     {
       "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp",
@@ -2084,7 +2084,8 @@
       "source_blob_sha": "e43416ba9ca093d51d48f762571a96788e054f84",
       "size_bytes": 31380,
       "url": "https://phdnews.github.io/m/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
-      "occurrences": 9
+      "occurrences": 9,
+      "destination_blob_sha": "e43416ba9ca093d51d48f762571a96788e054f84"
     },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
@@ -2092,7 +2093,8 @@
       "source_blob_sha": "3da8649edb5c9efa0c37fe3b91d8589181eaa7d4",
       "size_bytes": 53696,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "3da8649edb5c9efa0c37fe3b91d8589181eaa7d4"
     },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
@@ -2100,7 +2102,8 @@
       "source_blob_sha": "d9d5e5dea46b0f969d55b4c5a337da35c1f66c93",
       "size_bytes": 28792,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "d9d5e5dea46b0f969d55b4c5a337da35c1f66c93"
     },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
@@ -2108,7 +2111,8 @@
       "source_blob_sha": "4cf1f22867bc67b6872a514c25e5660d6aa19301",
       "size_bytes": 40265,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "4cf1f22867bc67b6872a514c25e5660d6aa19301"
     },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
@@ -2116,7 +2120,8 @@
       "source_blob_sha": "94671002e5050b1b94ac64c0eea911269b394098",
       "size_bytes": 28312,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "94671002e5050b1b94ac64c0eea911269b394098"
     },
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
@@ -2124,8 +2129,11 @@
       "source_blob_sha": "baff9a44d30ce41490175672b61f69c9d4b2343f",
       "size_bytes": 45793,
       "url": "https://phdnews.github.io/m/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C.jpg",
-      "occurrences": 11
-    },
+      "occurrences": 11,
+      "destination_blob_sha": "baff9a44d30ce41490175672b61f69c9d4b2343f"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
