@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 72,
+  "created_blob_count": 80,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -651,6 +651,78 @@
       "size_bytes": 27500,
       "url": "https://phdnews.github.io/m/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp",
       "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg",
+      "source_blob_sha": "9b669afbdd9387d791a2dc7336a78d7838c3c861",
+      "destination_blob_sha": "9b669afbdd9387d791a2dc7336a78d7838c3c861",
+      "size_bytes": 94093,
+      "url": "https://phdnews.github.io/m/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%DB%B0%D8%AF%D8%A7%D8%B4%D8%AA%D9%86-%D9%85%D9%82%D8%A7%D9%84%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 5
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "source_blob_sha": "fcaaf11944cc7fa4d4c1994e60ce5af7ff375188",
+      "destination_blob_sha": "fcaaf11944cc7fa4d4c1994e60ce5af7ff375188",
+      "size_bytes": 37806,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "source_blob_sha": "e6fe7a2785343cff41f1970439166e5901b48e13",
+      "destination_blob_sha": "e6fe7a2785343cff41f1970439166e5901b48e13",
+      "size_bytes": 20468,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "source_blob_sha": "bf61fb222f25e4bf9311a71d29868399a1b02e2a",
+      "destination_blob_sha": "bf61fb222f25e4bf9311a71d29868399a1b02e2a",
+      "size_bytes": 31369,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "source_blob_sha": "a27ed1ce0c7f76176fb7303e81281e1dee32fe89",
+      "destination_blob_sha": "a27ed1ce0c7f76176fb7303e81281e1dee32fe89",
+      "size_bytes": 18058,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+      "source_blob_sha": "872a60619b962ccfbd95bea5755aa81d31e1a68e",
+      "destination_blob_sha": "872a60619b962ccfbd95bea5755aa81d31e1a68e",
+      "size_bytes": 37820,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+      "source_blob_sha": "cbf2f89fea4d7a8b0a02e16a2861d7acc2f45dff",
+      "destination_blob_sha": "cbf2f89fea4d7a8b0a02e16a2861d7acc2f45dff",
+      "size_bytes": 22886,
+      "url": "https://phdnews.github.io/m/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%DA%86%D8%A7%D9%BE-%DA%A9%D8%AA%D8%A7%D8%A8%DB%B0%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp",
+      "source_blob_sha": "a995d93cefeee7e3a7a5f2845292300be991616e",
+      "destination_blob_sha": "a995d93cefeee7e3a7a5f2845292300be991616e",
+      "size_bytes": 92386,
+      "url": "https://phdnews.github.io/m/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86-%DA%AF%D8%B1%D8%A7%DB%8C%D8%B4-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%B1%DA%AF%D8%A7%D9%86%DB%8C.webp",
+      "occurrences": 1
     }
   ],
   "planned_assets": [
