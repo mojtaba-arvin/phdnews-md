@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-011
-state: graphql_expansion_complete_ten_operation_build_reconciliation_in_progress
+run_id: phdnews-migration-20261213-012
+state: graphql_operation_build_reconciliation_and_route_semantics_documented
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 908087b20b3d409e5880531debd17282bf731ac1
-  working_branch: feat/remaining-graphql-build-samples
-  merged_pull_requests: [6, 8, 12, 14, 15, 19]
-  latest_merge_commit: 908087b20b3d409e5880531debd17282bf731ac1
+  base_commit: 7fdfe7247a66d086f3cd83ba34cace06f30f0e90
+  working_branch: docs/template-route-generation-reconciliation
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20]
+  latest_merge_commit: 7fdfe7247a66d086f3cd83ba34cace06f30f0e90
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -18,15 +18,13 @@ source_pins:
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
   - public_page_data_manifest_exact_git_blob_reconciliation_432_of_432
-  - all_13_template_graphql_documents_retrieved
-  - all_13_graphql_operations_parsed_and_expanded
-  - four_fragment_definitions_resolved
-  - duplicate_fragment_definitions_verified_structurally_identical
+  - all_13_template_graphql_documents_parsed_and_expanded
+  - four_fragment_definitions_resolved_and_duplicate_definitions_verified
   - graphql_expanded_field_path_report_added
-  - ten_graphql_operations_matched_to_representative_build_documents
-  - response_path_reconciliation_uses_aliases
-  - null_absent_and_empty_array_observations_separated
-  - three_operations_have_no_matching_route_family_in_pinned_build_manifest
+  - ten_operations_reconciled_against_representative_build_documents
+  - three_pagination_only_operations_explained_from_pinned_route_generation_source
+  - category_and_tag_first_page_topic_reply_data_mapped_to_index_templates
+  - individual_status_route_generation_mapped_to_create_comments
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -37,13 +35,12 @@ progress:
   graphql_operations: 13
   graphql_unique_response_field_paths: 604
   operations_with_representative_build_samples: 10
-  operations_without_matching_build_route_family: [GET_CAT_REPLIES, GET_TAG_REPLIES, GET_TAG_TOPICS]
+  pagination_only_operations_without_second_page_routes: [GET_CAT_REPLIES, GET_TAG_REPLIES, GET_TAG_TOPICS]
   field_disposition_mapping_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - investigate_unmatched_reply_and_tag_topic_templates_using_gatsby_node_route_generation_and_template_call_sites
   - inspect_nonempty_array_examples_for_nested_response_paths
   - reconcile_static_query_page_data_documents
   - full_432_document_payload_extraction_and_json_reconciliation
@@ -59,5 +56,5 @@ ci:
   reason: private_repository_on_free_plan
   validation_policy: deterministic_static_reports_and_local_tests
   no_checks_bypassed_or_weakened: true
-next_step: inspect_gatsby_node_route_generation_and_template_call_sites_for_three_operations_without_build_routes; continue_sample_selection_for_remaining_nonempty_array_fields
+next_step: inspect_all_static_query_documents_and_map_their_query_hashes_to_source_static_queries; continue_nonempty_array_sample_coverage
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
