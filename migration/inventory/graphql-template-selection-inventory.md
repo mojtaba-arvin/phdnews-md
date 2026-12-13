@@ -26,7 +26,7 @@
 | `tag-topics.js` | `GET_TAG_TOPICS` | `tag, tp` | `termSeoFields, CommentFields` |
 | `topics-archive.js` | `GET_TOPICS_PAGE` | `tp` | `CommentFields` |
 
-Observed totals: 13/13 template files contain one GraphQL template literal and one named operation (13 operations total). Four distinct fragment names occur at six definition sites: `termSeoFields` is defined in both category/tag index templates, and `postSeoFields` is defined in both `index.js` and `shared.js`; `PostSummaryFields` and `CommentFields` each have one definition site. The extracted query-literal text totals 20,351 characters. These counts are limited to the 13 template files and this pinned revision. The repeated definitions require a parser/compiler-level duplicate-fragment check; this inventory does not assume they are safely deduplicated.
+Observed totals: 13/13 template files contain one GraphQL template literal and one named operation (13 operations total). Four distinct fragment names occur at six definition sites: `termSeoFields` is defined in both category/tag index templates, and `postSeoFields` is defined in both `index.js` and `shared.js`; `PostSummaryFields` and `CommentFields` each have one definition site. The extracted query-literal text totals 20,351 characters. These counts are limited to the 13 template files and this pinned revision. The two declaration sites for each repeated name have matching type conditions and identical selection bodies after whitespace normalization (366 normalized characters for `termSeoFields`; 407 for `postSeoFields`). They remain separate source evidence. A parser/compiler-level check is still required to establish whether the pinned Gatsby toolchain scopes or deduplicates these identical declarations.
 
 ## Fragment definition registry
 
@@ -37,7 +37,7 @@ Observed totals: 13/13 template files contain one GraphQL template literal and o
 | `CommentFields` | `WpComment` | `gatsby-site/src/templates/index.js` | `0f46c3fe483d8bced998aecbe22f1b09f34fb782` |
 | `postSeoFields` | `WpPostTypeSEO` | `gatsby-site/src/templates/index.js`, `gatsby-site/src/templates/shared.js` | `0f46c3fe483d8bced998aecbe22f1b09f34fb782`, `65aba473b56f4391a89e0fc7e799e3f6c69eda65` |
 
-The fragment names above are statically defined in the pinned template sources. `termSeoFields` and `postSeoFields` each have two declaration sites. Whether these duplicate declarations are accepted, scoped, or deduplicated by the exact Gatsby toolchain remains to be verified against the pinned build environment; do not silently collapse them in the source evidence.
+The fragment names above are statically defined in the pinned template sources. `termSeoFields` and `postSeoFields` each have two declaration sites. The duplicate declaration pairs have identical normalized bodies and matching type conditions, but their compiler behavior remains to be verified against the pinned Gatsby build environment; do not silently collapse the source declaration sites.
 
 ### Nested field selections captured by the fragment definitions
 
