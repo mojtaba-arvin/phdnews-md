@@ -114,3 +114,14 @@ The full article Markdown drafts retain all three date projections independently
 All 33 full article Build records now have one provisional Markdown draft under `migration/intermediate/markdown-drafts/articles/{permalinkKey}.md`. The HTML body is preserved as the Markdown document body; all other selected GraphQL fields are preserved in a JSON block in the frontmatter. These are intermediate Build snapshots, not the final canonical Markdown schema.
 
 The deterministic renderer is `tools/migration/render_build_article_markdown.py`; it supports write and `--check` modes, rejects duplicate/unsafe permalink keys, and uses atomic file replacement. Its five local unit tests passed.
+
+
+## Taxonomy field dispositions and render-time mapping
+
+The taxonomy field map at `migration/mappings/taxonomy-build-field-map.csv` assigns source-evidence dispositions to 395 taxonomy-related GraphQL ledger occurrences: 280 direct, 79 retained_raw and 36 unavailable; no taxonomy-related row remains unmapped. This is a scoped result only; the remaining non-taxonomy rows in the 1,719-row ledger are still unresolved.
+
+The 268 Build taxonomy records (13 categories, 255 hashtags) expose 12 top-level fields on every entity. `uri` is a Build locator, not a proven WordPress database key; `slug` remains distinct. Source aggregates `count`, `topicCount`, `replyCount` and `totalUsed` are preserved as supplied. Null descriptions/counts and empty SEO strings are distinct states and must not be coerced.
+
+The 46 terms with FAQ groups expose 92 ordered items. Each item's question and answer HTML is non-null; `addToBody` is null on all 92. FAQPage JSON-LD is a derived page-one projection, not a replacement for the source FAQ content. SEO schema raw JSON parses for all 268 terms, and the 536 source breadcrumb items are preserved separately from pagination-specific breadcrumb/JSON-LD mutations. The OG and Twitter image parent objects are null for all 268 term records; their selected child fields are therefore unavailable in this pinned Build.
+
+Thirteen explicit render rules are recorded in `migration/mappings/taxonomy-render-derived-field-map.csv`. They separate source fields from page-specific title/description/canonical URL, breadcrumbs, JSON-LD, RSS links, pagination totals, tab visibility and term-entry links. Database IDs, taxonomy FK relationships, nullability/default constraints and the exact semantics of `totalUsed` remain unresolved until a pinned WordPress database/schema is available.
