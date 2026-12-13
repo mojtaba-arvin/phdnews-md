@@ -1,0 +1,84 @@
+# Semantic entity and field-family mapping (source-evidence stage)
+
+## Evidence boundary
+
+- Legacy Gatsby/WordPress source: `p1458/phdnews` at `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`.
+- Public Build: `p1458/phdnews` at `31e75b2f20d89b7b19db34a005246ea83cd8fae3`.
+- Evidence inspected: all 13 template GraphQL operations and four fragment definitions, ten active static-query documents/payloads, template/core/component source, and the 1,719-row provenance ledger.
+- This is a semantic source mapping, not a claim that the old WordPress database schema or row-level data have been extracted. The remote database and live GraphQL schema remain unavailable.
+
+## Entity candidates
+
+| Source type / response family | Candidate canonical entity | Confidence | Mapping rule |
+|---|---|---|---|
+| `WpPost` / `post`, `co.node` | `article` | high | Preserve WordPress post identity, permalink key, slug, URI, title, content, dates, author, media, SEO, FAQ, video, subscription and taxonomy references. |
+| `WpComment` / `status`, `topic`, `tp.nodes`, `rp.nodes` | `discussion_entry` | high | One source entity family represents both topic roots and replies. Preserve `commentType`, `hasParent`, `parentPermalinkKey`, `permalinkKey`, and `commentedOn`; do not split into separate tables based only on route names. |
+| `WpCategory` / `cat` | `category` | high | Keep category identity and taxonomy counts separate from hashtag/tag identity. |
+| `WpTag` / `tag` | `hashtag` | high | Keep tag identity and its taxonomy relationships distinct from categories. |
+| `WpUser` / `usr.node` | `author` | high | Preserve source user identity and profile fields; do not infer a person record from display name alone. |
+| `site`, `home`, `topics` static-query roots | `site_configuration` / `presentation_configuration` | medium | These are global/configuration projections, not article or discussion records. Preserve each hook/query provenance. |
+| `seo`, `subscription`, `profile`, `faqBlock`, media source objects | owned value objects / relations | medium-high | Keep nested source boundaries and ownership; normalize only after database evidence is available. |
+
+## Relationship candidates
+
+| Source relation | Canonical edge candidate | Required preservation |
+|---|---|---|
+| `WpComment.parent` / `parentPermalinkKey` | `discussion_entry.parent` | Parent identity, root identity, nullability and source ordering. |
+| `WpComment.commentedOn` | `discussion_entry.article` | Referenced post identity and source type. |
+| `WpPost.author` / `WpComment.author` | `article.author` / `discussion_entry.author` | WordPress user identity; retain nullable/missing author cases. |
+| `WpPost.categories`, `WpPost.tags`; comment `hashtags` | taxonomy membership edges | Preserve relation kind, source ordering, and category-vs-hashtag distinction. |
+| `WpComment.replies` | reverse child relation | Preserve order and distinguish absent, empty, null, and unqueried. |
+| `WpPost` media source groups | article media references | Preserve rendition role, dimensions/format encoded by source field, and alt/caption provenance. |
+
+The source code uses `permalinkKey` as a stable cross-document key in several joins (for example status `parentPermalinkKey` and template `pageContext.rootKey`). This is strong evidence for a source-level relation key, but it does not prove that the database's primary key equals the permalink key. Keep the actual WordPress/Gatsby ID and permalink key as separate identity attributes until DB evidence resolves them.
+
+## Field-family rules
+
+| Source field family | Candidate treatment | Reason / constraint |
+|---|---|---|
+| `id`, `databaseId`, `permalinkKey` | direct identity fields, distinct keys | Never collapse different identifiers. |
+| `slug`, `uri`, `name`, `title`, `content`, `description` | direct source fields | Preserve original values and exact source entity ownership. |
+| aliases such as `pk`, `sl`, `tn`, `dt`, `jd`, `prk`, `usr`, `co`, `seo` | query projection aliases | Alias is not a new domain field. Store both response path and original source field path. |
+| two aliases of `date` such as `dt` and `hm` | duplicate source projection; semantic distinction unresolved | Both originate from `date`; do not assign separate meanings from alias names alone. |
+| `jalaliDate` | direct source-provided calendar representation | Preserve alongside raw date; do not recompute without timezone/calendar rules. |
+| `seo.schema.raw` | retained raw structured value | Keep raw JSON/string representation and parse status; generated schema is also modified at render time. |
+| `seo.breadcrumbs` | structured source data plus render-time transformations | Preserve source list and record derived page-specific breadcrumb mutations separately. |
+| `faqBlock` | structured nested content | Preserve question, answer HTML, group order, and `addToBody`; render code may derive JSON-LD. |
+| `horizontalSources`, `verticalSources`, `squareSources` | media rendition collection | Preserve rendition identity, source URL, format, dimensions/role, alt text and caption. |
+| `profile` | author/profile value object | Preserve original fields; avatar classes and profile labels are not interchangeable with media URLs. |
+| `subscription` | subscription configuration/value object | Preserve title and owning entity; do not flatten into article title. |
+| counts such as `count`, `topicCount`, `replyCount`, `totalUsed` | source-provided aggregates | Preserve separately; do not recompute until query filters and aggregation rules are known. |
+
+## Render-time derived values (not source columns)
+
+The Gatsby core modules prove that several values are synthesized or mutated during rendering:
+
+- Archive pagination changes title/description, canonical URL, breadcrumbs, and JSON-LD breadcrumb items.
+- Status pages derive a title and description from comment content, use the parent post's media/SEO context, and synthesize RSS feed links.
+- Topic/status pages choose different descriptions and breadcrumb structures depending on `hasParent`, and use global topic/home metadata as schema bases.
+- Post pages augment the source SEO schema with NewsArticle, organization, image, FAQ and optional video nodes.
+- Topic archive pages synthesize local state for newly submitted topics; this UI state is not evidence of a persisted source record.
+
+These must be represented as `derived` or `transformed` in the eventual field ledger, with the producing module and rule recorded. Do not write render-time output back as if it were an original database value.
+
+## Alias and identity invariants
+
+1. Response aliases are transport projections only. Preserve the original GraphQL source field and the alias separately.
+2. Same source field selected under multiple aliases remains one source field with multiple projections.
+3. Similar aliases in different parent objects are different field paths and must not be globally merged.
+4. `slug`, `uri`, WordPress `id`/database ID, and `permalinkKey` remain distinct until reconciled against DB constraints.
+5. Topic root and reply are roles of the same `WpComment` source family; retain role-defining fields and parent links.
+6. Category and hashtag remain distinct taxonomy types.
+7. Query omission, null, empty array, and missing Build field remain distinct evidence states.
+
+## Disposition status
+
+No bulk `direct`, `transformed`, `derived`, `retained_raw`, `excluded`, or `unavailable` dispositions are assigned by this report. It defines candidate entities, field families and invariants from source evidence. Each individual field still needs a ledger row with exact source path, owning entity, transformation, provenance and validation evidence. DB-dependent identity, nullability, defaults, constraints and record counts remain unresolved.
+
+## Next steps
+
+1. Trace every GraphQL ledger path to its consuming template/component and assign an entity candidate without losing source path.
+2. Add explicit disposition only where source evidence proves it; retain ambiguous and DB-dependent cases as unresolved.
+3. Inspect all 432 page-data documents and all array element shapes before asserting structural invariants.
+4. Obtain a pinned DB snapshot/schema and reconcile identifiers, nullability, defaults, counts and foreign keys.
+5. Generate the IR and relationship ledger only after the above mappings are traceable and deterministic.
