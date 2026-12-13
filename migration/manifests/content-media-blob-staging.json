@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 192,
+  "created_blob_count": 200,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1699,16 +1699,15 @@
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
       "occurrences": 5,
       "destination_blob_sha": "6012b3135b13503b73b9f333d22fbc5ab3bf42b9"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.webp",
       "source_blob_sha": "e995185400488c05a482572839de9a32c4db405f",
       "size_bytes": 56808,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "e995185400488c05a482572839de9a32c4db405f"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.jpg",
@@ -1716,7 +1715,8 @@
       "source_blob_sha": "e4111f8f1542e739eaf9c2d779297599294fa383",
       "size_bytes": 62810,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "e4111f8f1542e739eaf9c2d779297599294fa383"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.webp",
@@ -1724,7 +1724,8 @@
       "source_blob_sha": "73ff59d8f83050a62493c123fa1f3dcf79d63add",
       "size_bytes": 36220,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "73ff59d8f83050a62493c123fa1f3dcf79d63add"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.jpg",
@@ -1732,7 +1733,8 @@
       "source_blob_sha": "07aaf0e08cb23ca8629fc928057827509423dcb5",
       "size_bytes": 35409,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "07aaf0e08cb23ca8629fc928057827509423dcb5"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.webp",
@@ -1740,7 +1742,8 @@
       "source_blob_sha": "7288f794486b4f8ed0fa14ed075da83f3f09d47d",
       "size_bytes": 19464,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "7288f794486b4f8ed0fa14ed075da83f3f09d47d"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.jpg",
@@ -1748,7 +1751,8 @@
       "source_blob_sha": "870cd1102dfe1e6f599617c6fd9748ad9f2f8147",
       "size_bytes": 24332,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "870cd1102dfe1e6f599617c6fd9748ad9f2f8147"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.webp",
@@ -1756,7 +1760,8 @@
       "source_blob_sha": "19c5bcc0e355e1eb7fb03b18d78beb1b0146ad66",
       "size_bytes": 15220,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.webp",
-      "occurrences": 5
+      "occurrences": 5,
+      "destination_blob_sha": "19c5bcc0e355e1eb7fb03b18d78beb1b0146ad66"
     },
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.jpg",
@@ -1764,8 +1769,11 @@
       "source_blob_sha": "f6eaa3c4e50bde381bcf1df9bee61412c106be88",
       "size_bytes": 31774,
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
-      "occurrences": 5
-    },
+      "occurrences": 5,
+      "destination_blob_sha": "f6eaa3c4e50bde381bcf1df9bee61412c106be88"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
