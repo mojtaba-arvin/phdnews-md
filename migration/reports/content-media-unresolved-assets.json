@@ -149,5 +149,52 @@
       ]
     }
   ],
-  "rule": "Do not substitute a sibling rendition or renamed file without explicit source evidence; retain the exact URL as unresolved and preserve nearby variants as candidates only."
+  "rule": "Do not substitute a sibling rendition or renamed file without explicit source evidence; retain the exact URL as unresolved and preserve nearby variants as candidates only.",
+  "source_tree_investigation": {
+    "source_tree_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+    "exact_paths_checked": true,
+    "rule": "Only exact source paths with source provenance are eligible for copying. Candidate files with different path or extension are not substitutes.",
+    "items": [
+      {
+        "source_repo_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
+        "exact_path_status": "not_found_in_pinned_source_tree",
+        "candidate_files": [
+          {
+            "path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "blob_sha": "f60c4f6ff936c6fda380222cbce2c4a8f0a1be6e"
+          }
+        ],
+        "disposition": "unresolved_no_substitution",
+        "reason": "The same stem and dimensions exist with a different extension, but no source evidence establishes that this is the exact byte sequence intended by the .jwebp URL."
+      },
+      {
+        "source_repo_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+        "exact_path_status": "not_found_in_pinned_source_tree",
+        "candidate_files": [
+          {
+            "path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+            "blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d"
+          },
+          {
+            "path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp.jpg",
+            "blob_sha": "4c9187e04482d72bb53c2d82c3c51f0247276f33"
+          }
+        ],
+        "disposition": "unresolved_no_substitution",
+        "reason": "The exact JPEG path is absent. The available WebP and double-extension JPEG have different paths and different blob SHAs; neither is proven to be the requested source binary."
+      },
+      {
+        "source_repo_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+        "exact_path_status": "not_found_in_pinned_source_tree",
+        "candidate_files": [
+          {
+            "path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/1280x1280.webp",
+            "blob_sha": "4601d4880a557d97226740f80699ff47854b8fe0"
+          }
+        ],
+        "disposition": "unresolved_no_substitution",
+        "reason": "A generic basename exists at the same rendition directory, but its relationship to the URL's named file is not established by pinned source evidence."
+      }
+    ]
+  }
 }
