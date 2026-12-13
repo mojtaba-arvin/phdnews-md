@@ -1,0 +1,71 @@
+{
+  "batch": 18,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 307596,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",
+      "source_blob_sha": "3b95f66512ed581233c90c2581244c587454e3ed",
+      "destination_blob_sha": "3b95f66512ed581233c90c2581244c587454e3ed",
+      "size_bytes": 17400
+    },
+    {
+      "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.jpg",
+      "source_blob_sha": "57101414df8a6c1a778a57eb112ea8bffeb63c1c",
+      "destination_blob_sha": "57101414df8a6c1a778a57eb112ea8bffeb63c1c",
+      "size_bytes": 35249
+    },
+    {
+      "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.webp",
+      "source_blob_sha": "647b8fcd47e46deab7ea56e5c0d66fc5bc7e396c",
+      "destination_blob_sha": "647b8fcd47e46deab7ea56e5c0d66fc5bc7e396c",
+      "size_bytes": 21782
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "source_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "destination_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "size_bytes": 94226
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "source_blob_sha": "f244f49da3c8aec58c0984e155601d12eae82c88",
+      "destination_blob_sha": "f244f49da3c8aec58c0984e155601d12eae82c88",
+      "size_bytes": 60722
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "source_blob_sha": "aa11f4a22e3056b21a148325d2a44007d6376b87",
+      "destination_blob_sha": "aa11f4a22e3056b21a148325d2a44007d6376b87",
+      "size_bytes": 31662
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "source_blob_sha": "dc2677eb457bf512dc85b5cedb71df9952aaade1",
+      "destination_blob_sha": "dc2677eb457bf512dc85b5cedb71df9952aaade1",
+      "size_bytes": 30735
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "source_blob_sha": "65779d3edcaf0ab81f8a2de0167029d99cfdc7fa",
+      "destination_blob_sha": "65779d3edcaf0ab81f8a2de0167029d99cfdc7fa",
+      "size_bytes": 15820
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
