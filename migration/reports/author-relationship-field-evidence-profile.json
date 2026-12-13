@@ -1,0 +1,88 @@
+{
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "ledger": {
+    "total_rows": 1719,
+    "mapped_rows": 1383,
+    "unmapped_rows": 336,
+    "author_rows": 204,
+    "relationship_rows": 147,
+    "author_relationship_rows_mapped": 351,
+    "unmapped_author_relationship_rows": 0,
+    "by_disposition": {
+      "direct": 1077,
+      "retained_raw": 270,
+      "unavailable": 36
+    }
+  },
+  "author": {
+    "candidate_rows": 204,
+    "unique_source_field_paths": 70,
+    "stable_author_id_fields_selected": 0,
+    "identity_policy": "display name is presentation only; no joins by name; preserve WpUser node and profile projections separately",
+    "profile_fields": [
+      "profileName",
+      "headline",
+      "iconClass",
+      "avatarClass",
+      "isRoyal",
+      "src48x48Jpg",
+      "src48x48Webp",
+      "src320x320Jpg",
+      "src320x320Webp",
+      "twitter",
+      "instagram"
+    ]
+  },
+  "relationships": {
+    "candidate_rows": 147,
+    "unique_source_field_paths": 67,
+    "relationship_projection_rows": 12,
+    "commented_on_article_projection_rows": 111,
+    "parent_discussion_projection_rows": 24,
+    "edge_ledger_unique_edges": 467,
+    "edge_counts": {
+      "commented_on": 45,
+      "parent": 14,
+      "tag_reference": 363,
+      "thread_root": 45
+    },
+    "commented_on_target_keys": [
+      "964e"
+    ],
+    "parent_target_keys": [
+      "47821e",
+      "b09298",
+      "563ff1",
+      "325255",
+      "8f683e",
+      "cc3795",
+      "8585b7",
+      "30601f",
+      "c960f1",
+      "58f8ed",
+      "1d3b0d",
+      "93cb89",
+      "ae4527",
+      "738649"
+    ],
+    "parent_targets_resolve_to_root_topics": 14,
+    "database_fk_validation_completed": false
+  },
+  "remaining_unmapped_candidates": {
+    "subscription_settings": 24,
+    "query_connection": 25,
+    "seo_metadata": 129,
+    "media_rendition": 122,
+    "faq_content": 8,
+    "topic_configuration": 7,
+    "site_configuration": 21
+  },
+  "author_relationship_dispositions": {
+    "direct": 259,
+    "retained_raw": 92,
+    "unavailable": 0
+  }
+}

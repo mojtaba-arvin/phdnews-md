@@ -134,3 +134,10 @@ The article/discussion source slice adds 637 mapped GraphQL occurrences: 162 art
 Article, discussion entry, discussion profile, relationship projection and hashtag reference are separate canonical entities/value objects. Author projections remain raw until stable author identity is proven; display names are not join keys. Discussion profile fields are not WordPress author identity. `permalinkKey`, parent and commented-on locators are Build-visible identifiers only, not verified database IDs or foreign keys. Date aliases `dt`, `ud` and `hm` remain distinct formatted projections.
 
 Fifteen render rules are recorded in `migration/mappings/article-discussion-render-derived-field-map.csv`. Article schema/image/FAQ/video/canonical/feed values, status SEO/breadcrumb/schema/feed values and topic root/reply route projections are generated separately from source fields. The pinned `components/comment.js` file is entirely line-commented and is not treated as active rendering code.
+
+
+## Author and relationship field dispositions
+
+All 204 author-candidate and 147 relationship-candidate ledger occurrences are now assigned dispositions. The author GraphQL projections expose `WpUser.node.name` plus profile fields but no stable `id`/`databaseId`; display names are presentation values only and must never be used for joins. Author profile is preserved as a distinct value object. The relationship slice contains 111 commented-on article target projection fields, 24 parent discussion target projection fields and 12 root wrappers; all target projections remain distinct from their source discussion entries.
+
+The existing Build relationship ledger contains 467 unique edges (45 commented_on, 14 parent, 45 thread_root, 363 tag_reference). All 45 commented-on edges point to the special `topics` post locator `964e`; all 14 parent targets resolve to one of the 31 Build root-topic locators. This is not database FK validation. Combined with taxonomy/article/discussion mapping, 1,383 of 1,719 GraphQL field occurrences have dispositions; 336 remain unresolved.
