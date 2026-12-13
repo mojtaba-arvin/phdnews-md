@@ -18,7 +18,7 @@ Fetch the legacy repository at the exact pinned commit in a controlled workspace
 python3 tools/migration/extract_page_data.py \
   --source-root /path/to/phdnews/gatsby-site/public/page-data \
   --output-dir /path/to/protected-migration-output \
-  --source-commit 31e75b2f20d89b7b19db34a005246ea83cd8fae3 \\
+  --source-commit 31e75b2f20d89b7b19db34a005246ea83cd8fae3 \
   --manifest /path/to/phdnews-md/migration/inventory/public-page-data-manifest.yaml
 ```
 
