@@ -1,6 +1,6 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-029
-state: all_421_route_page_data_paths_classified_and_topic_archive_reconciled
+run_id: phdnews-migration-20261213-030
+state: all_build_page_data_families_preserved_and_cross_reconciled
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -16,46 +16,55 @@ source_pins:
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
   - all_421_route_page_data_paths_inventoried
-  - all_298_taxonomy_route_payloads_reconciled
-  - all_111_article_and_discussion_relationship_paths_classified
+  - all_298_taxonomy_route_payloads_preserved
   - all_33_full_article_post_payloads_preserved
+  - all_33_shared_landing_payloads_preserved
+  - all_33_shared_landing_article_projections_match_full_article_ir
+  - all_33_shared_landing_comment_collections_verified_empty
   - all_45_full_status_route_payloads_preserved
   - all_45_discussion_entities_and_45_markdown_drafts_created
-  - all_8_topic_archive_payloads_fetched_and_parsed
+  - all_8_topic_archive_payloads_preserved
   - all_31_topic_archive_entities_reconciled_with_discussion_ir
   - all_3_homepage_article_projections_match_full_article_ir
   - all_2_homepage_topic_projections_match_discussion_ir
-  - all_3_fallback_route_payloads_fetched_and_parsed
+  - all_3_fallback_route_payloads_preserved
   - all_12_remaining_route_payloads_preserved
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads: 298
-  article_relationship_payloads: 66
-  status_relationship_payloads: 45
+  article_nested_post_payloads: 33
+  shared_landing_payloads: 33
+  status_payloads: 45
   topic_archive_payloads: 8
   homepage_and_fallback_payloads: 4
+  article_entities: 33
+  article_html_characters: 277886
+  discussion_entities: 45
+  discussion_root_topics: 31
+  discussion_replies: 14
+  discussion_html_characters: 8554
+  discussion_markdown_drafts: 45
+  discussion_parent_edges: 14
+  discussion_thread_root_edges: 45
+  discussion_commented_on_edges: 45
+  discussion_hashtag_uri_edges: 128
+  shared_landing_projection_matches: 33
+  shared_landing_comment_count: 0
   topic_archive_entities: 31
   topic_archive_non_co_field_mismatches: 0
   homepage_article_projection_matches: 3
   homepage_topic_projection_matches: 2
   fallback_payloads_with_empty_data: 3
-  article_entities: 33
-  discussion_entities: 45
-  discussion_root_topics: 31
-  discussion_replies: 14
-  discussion_html_characters: 8554
   final_field_dispositions_assigned: 0
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - full_raw_shared_landing_payload_preservation_and_nested_comment_reconciliation
   - full_special_topics_discussion_container_post_content
   - stable_author_database_identity_and_relationships
   - resolve_taxonomy_uri_locators_to_database_identity
   - reconcile_all_nested_fields_and_all_page_families_to_final_dispositions
   - full_source_asset_and_runtime_behavior_inventory
-  - intermediate_representation_for_remaining_entity_types
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
@@ -65,5 +74,5 @@ ci:
   reason: private_repository_on_free_plan
   policy: do_not_enable_or_modify_workflows; use reproducible local validation
   no_checks_bypassed_or_weakened: true
-next_step: preserve_all_33_shared_landing_payloads_verbatim_and_reconcile_their_nested_comments_against_article_and_discussion_ir
+next_step: build_full_source_component_asset_and_runtime_behavior_inventory_and_reconcile_rendering_contracts_with_the_canonical_ir
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
