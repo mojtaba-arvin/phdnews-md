@@ -1,0 +1,71 @@
+{
+  "batch": 28,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 323688,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
+      "source_blob_sha": "0f9c9a81850b10a4526c10bc7458097e061e7dcc",
+      "destination_blob_sha": "0f9c9a81850b10a4526c10bc7458097e061e7dcc",
+      "size_bytes": 25694
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "source_blob_sha": "a847520f871500baa68e3bf3138ddf52e7668bb9",
+      "destination_blob_sha": "a847520f871500baa68e3bf3138ddf52e7668bb9",
+      "size_bytes": 93833
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "source_blob_sha": "99209127ecc764c4f59e259ef3c00fed86c86cfa",
+      "destination_blob_sha": "99209127ecc764c4f59e259ef3c00fed86c86cfa",
+      "size_bytes": 47214
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "source_blob_sha": "c0f966af8b4360641773b62e8396c53df50a88e9",
+      "destination_blob_sha": "c0f966af8b4360641773b62e8396c53df50a88e9",
+      "size_bytes": 55291
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "source_blob_sha": "fa0a12643d7e1b73e789774210ef86ababa2934a",
+      "destination_blob_sha": "fa0a12643d7e1b73e789774210ef86ababa2934a",
+      "size_bytes": 28572
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "source_blob_sha": "a94a82e8dd0fa15ebfe4916c1eb1f5b4d8ab12c3",
+      "destination_blob_sha": "a94a82e8dd0fa15ebfe4916c1eb1f5b4d8ab12c3",
+      "size_bytes": 34518
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+      "source_blob_sha": "3976815c55c4bb8af7f64dac85cdb022f7e92a83",
+      "destination_blob_sha": "3976815c55c4bb8af7f64dac85cdb022f7e92a83",
+      "size_bytes": 17522
+    },
+    {
+      "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+      "source_blob_sha": "873424be6a8bfefb6ca390241080d6eadd8c29e8",
+      "destination_blob_sha": "873424be6a8bfefb6ca390241080d6eadd8c29e8",
+      "size_bytes": 21044
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
