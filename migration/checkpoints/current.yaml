@@ -4,9 +4,13 @@ state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 09026b41714c4ef2507a3535bea40384562188ff
-  working_branch: docs/issue-5-pinned-legacy-source-inventory
+  base_commit: 744640e37bd54c888c86e13b86383827e3df1535
+  working_branch: feat/issue-7-page-data-ir-field-mapping
   pull_request: 6
+  merged_pull_request: 6
+  merge_commit: 744640e37bd54c888c86e13b86383827e3df1535
+  next_issue: 7
+  next_issue_url: https://github.com/mojtaba-arvin/phdnews-md/issues/7
   pull_request_url: https://github.com/mojtaba-arvin/phdnews-md/pull/6
 source_pins:
   legacy_repository: p1458/phdnews
@@ -40,6 +44,10 @@ completed:
   - nav_item_exact_path_anchor_scroll_and_active_state_rules_recorded
   - footer_active_content_groups_and_interaction_controls_inventoried
   - direct_ad_call_sites_and_parent_conditions_documented
+  - pr_6_merged_squash
+  - issue_7_created_for_ir_reconciliation_and_graphql_field_mapping
+  - representative_page_data_nested_field_paths_inspected_from_pinned_gitlab_build
+  - sample_article_status_and_topics_relationship_evidence_documented
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -49,6 +57,9 @@ progress:
   page_data_batches_completed: 43
   page_data_json_parse_errors: 0
   page_data_structural_scan_complete: true
+  page_data_sample_documents_inspected: 4
+  page_data_full_payload_extraction_completed: false
+  nested_field_path_inventory: representative_samples_only
   page_data_payload_values_committed: false
   page_data_entity_migration_completed: false
 blocked:
@@ -68,21 +79,11 @@ incomplete:
   - canonical_markdown_generation
   - content_reconciliation
   - reverse_validation_and_rendering_comparison
-  - extractor_full_432_file_run_and_manifest_reconciliation
-  - extractor_ci_execution
+  - full_extractor_run_and_manifest_reconciliation
 ci:
-  pull_request_policy_jobs: failed_before_any_steps_started
-  latest_observed_run_id: 49013227432
-  last_known_failed_head_sha: 9810946d388261e60aac7f3aaa680806af16c4d1
-  last_checked_head_sha: 781b3f3ed8192dc59898eaafcc75b73786a1e049
-  last_checked_workflow_runs: 0
-  last_checked_check_runs: 0
-  current_head_check_runs: 0
-  current_head_combined_status: pending
-  failed_jobs: 5
-  runner_id: 0
-  job_steps: []
-  cause: undetermined
-  bypassed_or_weakened: false
-next_step: finish_footer_and_navigation_mapping_then_run_extractor_against_protected_432_file_snapshot_and_reconcile_manifest
+  github_actions: disabled_by_repository_owner
+  reason: private_repository_on_free_plan
+  validation_policy: local_unit_tests_and_reproducible_reports
+  no_checks_bypassed_or_weakened: true
+next_step: obtain_or_materialize_exact_pinned_public_build_snapshot_in_protected_workspace_then_run_extractor_and_reconcile_all_432_paths_and_git_blob_hashes; expand_nested_graphql_field_paths_and_field_dispositions
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
