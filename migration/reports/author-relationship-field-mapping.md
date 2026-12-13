@@ -29,7 +29,7 @@
 | **Total rows with dispositions** | **1,383 / 1,719** |
 | **Remaining unresolved** | **336** |
 
-The 351 new rows have 1077 direct and 270 retained_raw dispositions across the full ledger totals shown in the profile. The author/relationship slice has zero unmapped rows. The remaining 336 rows are explicitly grouped in the machine-readable profile: media renditions 122, non-taxonomy SEO 129, subscription settings 24, query connections 25, FAQ 8, topic configuration 7 and site configuration 21.
+The 351 new rows have 259 direct and 92 retained_raw dispositions. The author/relationship slice has zero unmapped rows. The remaining 336 rows are explicitly grouped in the machine-readable profile: media renditions 122, non-taxonomy SEO 129, subscription settings 24, query connections 25, FAQ 8, topic configuration 7 and site configuration 21.
 
 ## Identity and evidence limits
 - No stable author ID was selected; display-name joins are prohibited.
