@@ -1,0 +1,128 @@
+{
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "batch": 2,
+  "start": 12,
+  "end": 24,
+  "file_count": 12,
+  "errors": [],
+  "files": [
+    {
+      "path": "gatsby-site/src/components/ad/ad-5.js",
+      "blob": "da049e0934a2644c277399e9ffcbe40c2bd5cbc2",
+      "imports": [
+        "react",
+        "gatsby",
+        "../picture",
+        "../nav-item",
+        "../../components/style-modules/all.module.scss"
+      ],
+      "bytes": 10408
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-6.js",
+      "blob": "31eb834bca95b14f41f882e38ac7a1c8939f739b",
+      "imports": [
+        "react",
+        "gatsby",
+        "../avatar",
+        "../picture",
+        "../../components/style-modules/all.module.scss"
+      ],
+      "bytes": 2720
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-7.js",
+      "blob": "28dc4fe77b848c4f736f9b21e7744316195f57d6",
+      "imports": [
+        "react",
+        "../picture",
+        "../../components/style-modules/all.module.scss"
+      ],
+      "bytes": 1860
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-8.js",
+      "blob": "c2b0f7469696847296ed8b64c71efb113edb4cdc",
+      "imports": [
+        "react",
+        "gatsby",
+        "../../components/style-modules/all.module.scss"
+      ],
+      "bytes": 7159
+    },
+    {
+      "path": "gatsby-site/src/components/ad/ad-9.js",
+      "blob": "67bf9577779474e32208c3c54c917df1cae65f27",
+      "imports": [
+        "react",
+        "gatsby",
+        "../../components/style-modules/all.module.scss"
+      ],
+      "bytes": 2431
+    },
+    {
+      "path": "gatsby-site/src/components/advanced-link.js",
+      "blob": "5b8e38d29a6efa141dc42f9547de018857fa72bf",
+      "imports": [
+        "react",
+        "gatsby"
+      ],
+      "bytes": 643
+    },
+    {
+      "path": "gatsby-site/src/components/author.js",
+      "blob": "9f8cf36501df68d399b2d0884a11aa15153879b1",
+      "imports": [
+        "react",
+        "./style-modules/all.module.scss"
+      ],
+      "bytes": 800
+    },
+    {
+      "path": "gatsby-site/src/components/auto-row.js",
+      "blob": "a4bc78898592980a690377a3408e7d1d8c936e22",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 582
+    },
+    {
+      "path": "gatsby-site/src/components/avatar.js",
+      "blob": "6b00e4f103bd1007894fa69d93a490cfe16ff02c",
+      "imports": [
+        "react",
+        "../core/webp-cheack",
+        "../core/get-ref-offset",
+        "./style-modules/avatar.module.scss"
+      ],
+      "bytes": 3765
+    },
+    {
+      "path": "gatsby-site/src/components/big-aside.js",
+      "blob": "4836241a490e18c383652c33ef29ca854655d563",
+      "imports": [
+        "react",
+        "../components/style-modules/all.module.scss"
+      ],
+      "bytes": 430
+    },
+    {
+      "path": "gatsby-site/src/components/breadcrumb.js",
+      "blob": "b303a0d7923ec26c74137616b1de205708b760a8",
+      "imports": [
+        "react",
+        "gatsby",
+        "../hooks/use-site-metadata",
+        "./style-modules/breadcrumb.module.scss"
+      ],
+      "bytes": 2922
+    },
+    {
+      "path": "gatsby-site/src/components/breaking.js",
+      "blob": "57b31cf06a513ef934be45f37748c0265956d2f0",
+      "imports": [],
+      "bytes": 1945
+    }
+  ]
+}
