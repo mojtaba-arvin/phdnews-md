@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 128,
+  "created_blob_count": 136,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1123,16 +1123,15 @@
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
       "occurrences": 11,
       "destination_blob_sha": "b171f8b02eb58a4efd467fe89e612f07b57d66d6"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
       "source_blob_sha": "8cc72c2d2ba2d0a1ccc41843e297edeb4bdc84bb",
       "size_bytes": 50952,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "8cc72c2d2ba2d0a1ccc41843e297edeb4bdc84bb"
     },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.jpg",
@@ -1140,7 +1139,8 @@
       "source_blob_sha": "4530dffbf7f2cd644f6384704ebc100a05af8122",
       "size_bytes": 39954,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "4530dffbf7f2cd644f6384704ebc100a05af8122"
     },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.webp",
@@ -1148,7 +1148,8 @@
       "source_blob_sha": "c0c0e1d5c0243a13401c0dfaf00ea32c0b60ca25",
       "size_bytes": 28446,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "c0c0e1d5c0243a13401c0dfaf00ea32c0b60ca25"
     },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.jpg",
@@ -1156,7 +1157,8 @@
       "source_blob_sha": "0544413398b032d609d031e586daa3c7552ba45e",
       "size_bytes": 61604,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.jpg",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "0544413398b032d609d031e586daa3c7552ba45e"
     },
     {
       "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.webp",
@@ -1164,7 +1166,8 @@
       "source_blob_sha": "96425ecda8a5110872e2662a7cd9673ba2c0bb1c",
       "size_bytes": 46262,
       "url": "https://phdnews.github.io/m/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/%D9%86%D8%AA%D8%A7%DB%8C%D8%AD-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D8%B3%D9%86%D8%AC%D8%B4.webp",
-      "occurrences": 11
+      "occurrences": 11,
+      "destination_blob_sha": "96425ecda8a5110872e2662a7cd9673ba2c0bb1c"
     },
     {
       "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.jpg",
@@ -1172,7 +1175,8 @@
       "source_blob_sha": "4234f9eee7b380e1f7c0dbe95f62c23647f83cf0",
       "size_bytes": 35580,
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "4234f9eee7b380e1f7c0dbe95f62c23647f83cf0"
     },
     {
       "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.webp",
@@ -1180,7 +1184,8 @@
       "source_blob_sha": "58d5cf7c62a0663bb323a546906f10368651e07c",
       "size_bytes": 17890,
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "58d5cf7c62a0663bb323a546906f10368651e07c"
     },
     {
       "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.jpg",
@@ -1188,8 +1193,11 @@
       "source_blob_sha": "57f20a15444026755b8211cf314254d963875608",
       "size_bytes": 29049,
       "url": "https://phdnews.github.io/m/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
-    },
+      "occurrences": 10,
+      "destination_blob_sha": "57f20a15444026755b8211cf314254d963875608"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",

@@ -60,7 +60,7 @@ completed:
   - eight_media_render_selection_and_fallback_rules_documented
   - Picture_webp_source_mime_type_legacy_risk_recorded
   - all_421_page_data_payload_content_media_urls_extracted_and_reconciled
-  - 128_content_media_binary_assets_copied_with_exact_source_blob_sha
+  - 136_content_media_binary_assets_copied_with_exact_source_blob_sha
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads_fetched_and_reconciled: 298
@@ -106,9 +106,9 @@ progress:
   media_rendition_rows_mapped: 122
   media_rendition_unique_source_paths: 42
   media_rendition_render_contract_rules: 8
-  content_media_binary_assets_copied: 128
-  content_media_binary_bytes_copied: 5521926
-  content_media_binary_source_blob_sha_matches: 128
+  content_media_binary_assets_copied: 136
+  content_media_binary_bytes_copied: 5831663
+  content_media_binary_source_blob_sha_matches: 136
   field_disposition_counts:
     direct: 1077
     retained_raw: 270
@@ -196,7 +196,7 @@ validation:
   taxonomy_field_map_unmapped_rows: 0
   taxonomy_render_derived_rules: 13
   taxonomy_seo_schema_json_parse_failures: 0
-next_step: copy the remaining 138 of 266 planned content media binaries, resolve the three missing source paths with explicit evidence, reconcile every asset URL and rendition; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database generation
+next_step: copy the remaining 130 of 266 planned content media binaries, resolve the three missing source paths with explicit evidence, reconcile every asset URL and rendition; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database generation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 
 content_media_copy_checkpoint:
@@ -211,9 +211,9 @@ content_media_copy_checkpoint:
   missing_source_paths: 3
   assets_already_present_before_copy: 8
   assets_planned_for_copy: 266
-  assets_copied_total: 128
-  bytes_copied_total: 5521926
-  source_blob_sha_matches_total: 128
-  remaining_planned_assets: 138
-  latest_copy_batch: 016
+  assets_copied_total: 136
+  bytes_copied_total: 5831663
+  source_blob_sha_matches_total: 136
+  remaining_planned_assets: 130
+  latest_copy_batch: 017
   ci: intentionally_disabled_by_repository_owner
