@@ -1,0 +1,2387 @@
+{
+  "schema": "phdnews-build-topic-archive-ir/v1",
+  "status": "provisional_build_projection",
+  "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+  "template": "gatsby-site/src/templates/topics-archive.js",
+  "query": "GET_TOPICS_PAGE",
+  "page_count": 8,
+  "entity_count": 31,
+  "pages": [
+    {
+      "path": "gatsby-site/public/page-data/topics/page-data.json",
+      "page_context": {
+        "offset": 0,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/2/",
+        "previousPagePath": null,
+        "pageNumber": 1,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "738649",
+        "cc3795",
+        "93cb89",
+        "8585b7"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/2/page-data.json",
+      "page_context": {
+        "offset": 4,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/3/",
+        "previousPagePath": "/topics/",
+        "pageNumber": 2,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "325255",
+        "58f8ed",
+        "1d3b0d",
+        "7a014f"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/3/page-data.json",
+      "page_context": {
+        "offset": 8,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/4/",
+        "previousPagePath": "/topics/page/2/",
+        "pageNumber": 3,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "07cf6f",
+        "47821e",
+        "23275d",
+        "326151"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/4/page-data.json",
+      "page_context": {
+        "offset": 12,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/5/",
+        "previousPagePath": "/topics/page/3/",
+        "pageNumber": 4,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "db92f7",
+        "52483e",
+        "f88c46",
+        "e47650"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/5/page-data.json",
+      "page_context": {
+        "offset": 16,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/6/",
+        "previousPagePath": "/topics/page/4/",
+        "pageNumber": 5,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "c960f1",
+        "179747",
+        "2c502f",
+        "8f4e21"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/6/page-data.json",
+      "page_context": {
+        "offset": 20,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/7/",
+        "previousPagePath": "/topics/page/5/",
+        "pageNumber": 6,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "c3c75c",
+        "92f01a",
+        "37bb1e",
+        "a6559f"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/7/page-data.json",
+      "page_context": {
+        "offset": 24,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/8/",
+        "previousPagePath": "/topics/page/6/",
+        "pageNumber": 7,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "8f683e",
+        "a1c50d",
+        "2b41be",
+        "6d4eae"
+      ]
+    },
+    {
+      "path": "gatsby-site/public/page-data/topics/page/8/page-data.json",
+      "page_context": {
+        "offset": 28,
+        "topicsPerPage": 4,
+        "nextPagePath": null,
+        "previousPagePath": "/topics/page/7/",
+        "pageNumber": 8,
+        "totalPages": 8
+      },
+      "topic_keys": [
+        "ae4527",
+        "b09298",
+        "563ff1"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "permalink_key": "738649",
+      "record": {
+        "pk": "738649",
+        "content": "<p>سلام سازمان سنجش اسامی رتبه های برتر را اعلام میکند؟</p>\n",
+        "dt": "2022-04-WeT05:23:55+00:00",
+        "hm": "05:23",
+        "jd": "24 فروردین 1401",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "اسامی نفرات برتر دکتری ۱۴۰۱",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%a7%d9%85%db%8c_%d9%86%d9%81%d8%b1%d8%a7%d8%aa_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b1/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json",
+      "page_context": {
+        "offset": 0,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/2/",
+        "previousPagePath": null,
+        "pageNumber": 1,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "cc3795",
+      "record": {
+        "pk": "cc3795",
+        "content": "<p>داشتن سابقه تدریس برای مصاحبه دکتری مهم است؟ امتیاز تدریس چقدر است؟</p>\n",
+        "dt": "2022-03-MoT15:48:41+00:00",
+        "hm": "15:48",
+        "jd": "1 فروردین 1401",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 2,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "امتیاز تدریس مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "کسب امتیاز از مصاحبه دکتری",
+              "uri": "/hashtags/%da%a9%d8%b3%d8%a8_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نحوه امتیاز دهی در مصاحبه دکتری",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%af%d9%87%db%8c_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر سابقه تدریس در آزمون دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b3%d8%a7%d8%a8%d9%82%d9%87_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json",
+      "page_context": {
+        "offset": 0,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/2/",
+        "previousPagePath": null,
+        "pageNumber": 1,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "93cb89",
+      "record": {
+        "pk": "93cb89",
+        "content": "<p>بهترین منابع زبان دکتری از نظر شما چیست؟</p>\n",
+        "dt": "2022-01-SuT15:49:03+00:00",
+        "hm": "15:49",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "بهترین منابع زبان دکتری",
+              "uri": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "منابع زبان دکتری 1400",
+              "uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1400/",
+              "tu": 1
+            },
+            {
+              "tn": "آزمون زبان انگلیسی دکتری",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "منابع آزمون دکتری چیست",
+              "uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json",
+      "page_context": {
+        "offset": 0,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/2/",
+        "previousPagePath": null,
+        "pageNumber": 1,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "8585b7",
+      "record": {
+        "pk": "8585b7",
+        "content": "<p>جزوه استعداد تحصیلی چه استادی خوبه؟</p>\n",
+        "dt": "2022-01-SuT15:34:31+00:00",
+        "hm": "15:34",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "جزوه استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "جزوه استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d8%ac%d8%b2%d9%88%d9%87_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی استاد استعداد تحصیلی",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json",
+      "page_context": {
+        "offset": 0,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/2/",
+        "previousPagePath": null,
+        "pageNumber": 1,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "325255",
+      "record": {
+        "pk": "325255",
+        "content": "<p>مدرک آزمون زبان دانشگاه تهران UTEPT برای کجا قابل ارائه است و چقدر معتبره؟</p>\n",
+        "dt": "2022-01-SuT15:24:39+00:00",
+        "hm": "15:24",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "آزمون زبان دانشگاه تهران UTEPT",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_utept/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک  زبان utept مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_-%d8%b2%d8%a8%d8%a7%d9%86_utept_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک آزمون زبان دانشگاه تهران",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک معتبر زبان مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d9%85%d8%b9%d8%aa%d8%a8%d8%b1_%d8%b2%d8%a8%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json",
+      "page_context": {
+        "offset": 4,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/3/",
+        "previousPagePath": "/topics/",
+        "pageNumber": 2,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "58f8ed",
+      "record": {
+        "pk": "58f8ed",
+        "content": "<p>مصاحبه دکتری چند درصد در قبولی تاثیر دارد؟</p>\n",
+        "dt": "2022-01-SuT14:48:22+00:00",
+        "hm": "14:48",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "درصد تاثیر مصاحبه دکتری",
+              "uri": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قبولی در آزمون دکتری 1402",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر مصاحبه در آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر نمره مصاحبه در قبولی دکتری",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json",
+      "page_context": {
+        "offset": 4,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/3/",
+        "previousPagePath": "/topics/",
+        "pageNumber": 2,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "1d3b0d",
+      "record": {
+        "pk": "1d3b0d",
+        "content": "<p>سهم طرح واره دکتری در قبولی آزمون دکتری پژوهش محور چقدره؟</p>\n",
+        "dt": "2022-01-SuT14:47:10+00:00",
+        "hm": "14:47",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "طرح اولیه رساله دکتری",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3
+            },
+            {
+              "tn": "قبولی در آزمون دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "تاثیر طرح واره دکتری برای قبولی",
+              "uri": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json",
+      "page_context": {
+        "offset": 4,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/3/",
+        "previousPagePath": "/topics/",
+        "pageNumber": 2,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "7a014f",
+      "record": {
+        "pk": "7a014f",
+        "content": "<p>ارزش مقاله کنفرانسی چقدره و آیا تاثیری برای تقویت رزومه دکتری دارد؟</p>\n",
+        "dt": "2022-01-SuT14:44:11+00:00",
+        "hm": "14:44",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تقویت رزومه مصاحبه دکتری",
+              "uri": "/hashtags/%d8%aa%d9%82%d9%88%db%8c%d8%aa_%d8%b1%d8%b2%d9%88%d9%85%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 3
+            },
+            {
+              "tn": "امتیاز مقاله برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "ارزش مقاله کنفرانسی برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json",
+      "page_context": {
+        "offset": 4,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/3/",
+        "previousPagePath": "/topics/",
+        "pageNumber": 2,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "07cf6f",
+      "record": {
+        "pk": "07cf6f",
+        "content": "<p>معایب دکتری پژوهش محور چیه؟ ثبت نام دکتری پژوهش محور ارزش داره و آیا کسی مشکلات دکتری پژوهش محور را می دونه؟</p>\n",
+        "dt": "2022-01-SuT13:35:55+00:00",
+        "hm": "13:35",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "معایب دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%a7%db%8c%d8%a8_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربه مشکلات دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%d9%85%d8%b4%da%a9%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "ارزش دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%a7%d8%b1%d8%b2%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json",
+      "page_context": {
+        "offset": 8,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/4/",
+        "previousPagePath": "/topics/page/2/",
+        "pageNumber": 3,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "47821e",
+      "record": {
+        "pk": "47821e",
+        "content": "<p>کسی درباره نحوه تهیه طرح واره برای دکتری پژوهش محور یا طرح اولیه رساله اطلاعات داره؟</p>\n",
+        "dt": "2022-01-SuT12:23:37+00:00",
+        "hm": "12:23",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "نحوه تهیه طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%aa%d9%87%db%8c%d9%87_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح واره دکتری چیست",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "طرح اولیه رساله دکتری",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%b1%d8%b3%d8%a7%d9%84%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "طرح واره دکتری پژوهش محور",
+              "uri": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+              "tu": 3
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json",
+      "page_context": {
+        "offset": 8,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/4/",
+        "previousPagePath": "/topics/page/2/",
+        "pageNumber": 3,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "23275d",
+      "record": {
+        "pk": "23275d",
+        "content": "<p>کسی درباره دکتری بدون آزمون پیام نور امارات اطلاعات داره؟ گرفتن ویزای دکتری امارات سخته؟</p>\n",
+        "dt": "2022-01-SuT11:15:05+00:00",
+        "hm": "11:15",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "تحصیل دکتری پیام نور امارات",
+              "uri": "/hashtags/%d8%aa%d8%ad%d8%b5%db%8c%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "دکتری بدون آزمون پیام نور",
+              "uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "شرایط دکتری بدون آزمون پیام نور",
+              "uri": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام دکتری بدون آزمون پیام نور",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+              "tu": 2
+            },
+            {
+              "tn": "گرفتن ویزای دکتری امارات",
+              "uri": "/hashtags/%da%af%d8%b1%d9%81%d8%aa%d9%86_%d9%88%db%8c%d8%b2%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a7%d9%85%d8%a7%d8%b1%d8%a7%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json",
+      "page_context": {
+        "offset": 8,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/4/",
+        "previousPagePath": "/topics/page/2/",
+        "pageNumber": 3,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "326151",
+      "record": {
+        "pk": "326151",
+        "content": "<p>آزمون زبان تافل paper base با IBT چه فرقی دارند و کدوم برای آزمون دکتری پیشنهاد میشه؟</p>\n",
+        "dt": "2022-01-SuT11:12:20+00:00",
+        "hm": "11:12",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "مدرک زبان تافل مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d8%a7%d9%81%d9%84_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "فرق مدرک ibt با paper base",
+              "uri": "/hashtags/%d9%81%d8%b1%d9%82_%d9%85%d8%af%d8%b1%da%a9_ibt_%d8%a8%d8%a7_paper_base/",
+              "tu": 1
+            },
+            {
+              "tn": "آزمون زبان انگلیسی تافل TOFEL",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%aa%d8%a7%d9%81%d9%84_tofel/",
+              "tu": 1
+            },
+            {
+              "tn": "پیشنهاد مدرک زبان مصاحبه دکتری",
+              "uri": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json",
+      "page_context": {
+        "offset": 8,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/4/",
+        "previousPagePath": "/topics/page/2/",
+        "pageNumber": 3,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "db92f7",
+      "record": {
+        "pk": "db92f7",
+        "content": "<p> امتیاز چاپ کتاب مرجع برای مصاحبه دکتری چقدره؟ و چطور یک کتاب مرجع محسوب میشه؟ کسی تجربه چاپ کتاب مرجع برای دکتری را داشته؟</p>\n",
+        "dt": "2022-01-SuT10:12:01+00:00",
+        "hm": "10:12",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "چاپ کتاب مرجع برای مصاحبه دکتری",
+              "uri": "/hashtags/%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "امتیاز کتاب مرجع در مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "کتاب مرجع در مصاحبه دکتری چیست",
+              "uri": "/hashtags/%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربه چاپ کتاب مرجع برای دکتری",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json",
+      "page_context": {
+        "offset": 12,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/5/",
+        "previousPagePath": "/topics/page/3/",
+        "pageNumber": 4,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "52483e",
+      "record": {
+        "pk": "52483e",
+        "content": "<p>تفاوت مقاله کنفرانسی با مقاله ژورنالی چیه؟</p>\n",
+        "dt": "2022-01-SuT09:08:40+00:00",
+        "hm": "09:08",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "مقاله کنفرانسی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 3
+            },
+            {
+              "tn": "تفاوت مقاله ژورنال با کنفرانس",
+              "uri": "/hashtags/%d8%aa%d9%81%d8%a7%d9%88%d8%aa_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a8%d8%a7_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "تشخیص مقاله ژورنال از کنفرانس",
+              "uri": "/hashtags/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5_%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84_%d8%a7%d8%b2_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مقاله ژورنالی چیست",
+              "uri": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json",
+      "page_context": {
+        "offset": 12,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/5/",
+        "previousPagePath": "/topics/page/3/",
+        "pageNumber": 4,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "f88c46",
+      "record": {
+        "pk": "f88c46",
+        "content": "<p>کسی برای شهریه دکتری وام گرفته؟ از صندوق رفاه چطور میشه وام گرفت؟</p>\n",
+        "dt": "2022-01-SuT08:35:09+00:00",
+        "hm": "08:35",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "وام شهریه دکتری 1402",
+              "uri": "/hashtags/%d9%88%d8%a7%d9%85_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "وام صندوق رفاه دانشجویان دکتری",
+              "uri": "/hashtags/%d9%88%d8%a7%d9%85_%d8%b5%d9%86%d8%af%d9%88%d9%82_%d8%b1%d9%81%d8%a7%d9%87_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "وام دانشجویان دکتری بانک ملی",
+              "uri": "/hashtags/%d9%88%d8%a7%d9%85_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%a7%d9%86%da%a9_%d9%85%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نحوه دریافت وام دکتری آزاد",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%d9%88%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json",
+      "page_context": {
+        "offset": 12,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/5/",
+        "previousPagePath": "/topics/page/3/",
+        "pageNumber": 4,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "e47650",
+      "record": {
+        "pk": "e47650",
+        "content": "<p>برای انتخاب واحد دکتری دانشگاه آزاد، حتما باید شهریه متغیر هم پرداخت بشه؟</p>\n",
+        "dt": "2022-01-SuT07:34:52+00:00",
+        "hm": "07:34",
+        "jd": "19 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "تقسیط شهریه دکتری آزاد 1402",
+              "uri": "/hashtags/%d8%aa%d9%82%d8%b3%db%8c%d8%b7_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "قسط بندی شهریه دکتری آزاد",
+              "uri": "/hashtags/%d9%82%d8%b3%d8%b7_%d8%a8%d9%86%d8%af%db%8c_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            },
+            {
+              "tn": "شهریه متغیر دکتری آزاد 1402",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+              "tu": 3
+            },
+            {
+              "tn": "شهریه انتخاب واحد دکتری آزاد",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d9%88%d8%a7%d8%ad%d8%af_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json",
+      "page_context": {
+        "offset": 12,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/5/",
+        "previousPagePath": "/topics/page/3/",
+        "pageNumber": 4,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "c960f1",
+      "record": {
+        "pk": "c960f1",
+        "content": "<p>شهریه دکتری آزاد به تفکیک شهریه ثابت و متغیر برای سال 1402 چقدره؟</p>\n",
+        "dt": "2022-01-SaT23:12:34+00:00",
+        "hm": "23:12",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "شهریه متغیر دکتری آزاد 1402",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d9%85%d8%aa%d8%ba%db%8c%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+              "tu": 3
+            },
+            {
+              "tn": "شهریه دکتری آزاد سال 1402",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+              "tu": 2
+            },
+            {
+              "tn": "هزینه دکتری آزاد علوم تحقیقات",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "شهریه دکتری دانشگاه آزاد تهران مرکز",
+              "uri": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+              "tu": 3
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json",
+      "page_context": {
+        "offset": 16,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/6/",
+        "previousPagePath": "/topics/page/4/",
+        "pageNumber": 5,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "179747",
+      "record": {
+        "pk": "179747",
+        "content": "<p>برای مصاحبه دکتری دانشگاه دولتی هم پول می گیرند؟</p>\n",
+        "dt": "2022-01-SaT22:26:18+00:00",
+        "hm": "22:26",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "پرداخت هزینه مصاحبه دکتری 1402",
+              "uri": "/hashtags/%d9%be%d8%b1%d8%af%d8%a7%d8%ae%d8%aa_%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "هزینه ثبت نام مصاحبه دکتری 1402",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "هزینه مصاحبه دکتری دانشگاه دولتی",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%af%d9%88%d9%84%d8%aa%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "هزینه مصاحبه دکتری دانشگاه تهران",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json",
+      "page_context": {
+        "offset": 16,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/6/",
+        "previousPagePath": "/topics/page/4/",
+        "pageNumber": 5,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "2c502f",
+      "record": {
+        "pk": "2c502f",
+        "content": "<p>چه سوالاتی در مصاحبه دکتری پرسیده می شوند؟</p>\n",
+        "dt": "2022-01-SaT21:40:53+00:00",
+        "hm": "21:40",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "سوالات مصاحبه دکتری آزاد",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            },
+            {
+              "tn": "سوالات مصاحبه دکتری زبان انگلیسی",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "سوالات مصاحبه دکتری حسابداری",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%ad%d8%b3%d8%a7%d8%a8%d8%af%d8%a7%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "سوالات مصاحبه دکتری مدیریت",
+              "uri": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json",
+      "page_context": {
+        "offset": 16,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/6/",
+        "previousPagePath": "/topics/page/4/",
+        "pageNumber": 5,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "8f4e21",
+      "record": {
+        "pk": "8f4e21",
+        "content": "<p>کتابی که همه برای آزمون زبان انگلیسی دکتری تهیه می کنند چیه و قیمتش چقدره؟</p>\n",
+        "dt": "2022-01-SaT21:03:32+00:00",
+        "hm": "21:03",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "قیمت کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "پرفروش ترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d9%be%d8%b1%d9%81%d8%b1%d9%88%d8%b4_%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی کتاب زبان دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بهترین کتاب زبان دکتری",
+              "uri": "/hashtags/%d8%a8%d9%87%d8%aa%d8%b1%db%8c%d9%86_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json",
+      "page_context": {
+        "offset": 16,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/6/",
+        "previousPagePath": "/topics/page/4/",
+        "pageNumber": 5,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "c3c75c",
+      "record": {
+        "pk": "c3c75c",
+        "content": "<p>مصاحبه دکتری آزاد هم مجازی برگزار میشه؟</p>\n",
+        "dt": "2022-01-SaT20:32:35+00:00",
+        "hm": "20:32",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "نحوه برگزاری مصاحبه دکتری آزاد",
+              "uri": "/hashtags/%d9%86%d8%ad%d9%88%d9%87_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه مجازی دکتری آزاد",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            },
+            {
+              "tn": "برگزاری مصاحبه مجازی دکتری آزاد",
+              "uri": "/hashtags/%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه دکتری مجازی آزاد 1402",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json",
+      "page_context": {
+        "offset": 20,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/7/",
+        "previousPagePath": "/topics/page/5/",
+        "pageNumber": 6,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "92f01a",
+      "record": {
+        "pk": "92f01a",
+        "content": "<p>تجربه تون از مشکلات مصاحبه مجازی دکتری</p>\n",
+        "dt": "2022-01-SaT19:25:19+00:00",
+        "hm": "19:25",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "نرم افزار مصاحبه مجازی دکتری 1402",
+              "uri": "/hashtags/%d9%86%d8%b1%d9%85-%d8%a7%d9%81%d8%b2%d8%a7%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربیات مصاحبه دکتری مجازی",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json",
+      "page_context": {
+        "offset": 20,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/7/",
+        "previousPagePath": "/topics/page/5/",
+        "pageNumber": 6,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "37bb1e",
+      "record": {
+        "pk": "37bb1e",
+        "content": "<p>کدام مدارک امتیاز بیشتری برای مصاحبه دکتری دارند؟</p>\n",
+        "dt": "2022-01-SaT18:55:04+00:00",
+        "hm": "18:55",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "امتیاز مدرک زبان برای مصاحبه دکتری",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "نداشتن مقاله در مصاحبه دکتری",
+              "uri": "/hashtags/%d9%86%d8%af%d8%a7%d8%b4%d8%aa%d9%86_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            },
+            {
+              "tn": "امتیاز مصاحبه دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "بیشترین امتیاز مصاحبه دکتری چیست",
+              "uri": "/hashtags/%d8%a8%db%8c%d8%b4%d8%aa%d8%b1%db%8c%d9%86_%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json",
+      "page_context": {
+        "offset": 20,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/7/",
+        "previousPagePath": "/topics/page/5/",
+        "pageNumber": 6,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "a6559f",
+      "record": {
+        "pk": "a6559f",
+        "content": "<p>قیمت کارگاه های استعداد تحصیلی چقدره و تاثیری هم داره؟</p>\n",
+        "dt": "2022-01-SaT17:45:23+00:00",
+        "hm": "17:45",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "قیمت کارگاه استعداد تحصیلی",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استاد استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قیمت کلاس استعداد تحصیلی",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json",
+      "page_context": {
+        "offset": 20,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/7/",
+        "previousPagePath": "/topics/page/5/",
+        "pageNumber": 6,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "8f683e",
+      "record": {
+        "pk": "8f683e",
+        "content": "<p>کتاب و منابع استعداد تحصیلی پیشنهاد بدید</p>\n",
+        "dt": "2022-01-SaT17:32:06+00:00",
+        "hm": "17:32",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "پیشنهاد منابع استعداد تحصیلی 1402",
+              "uri": "/hashtags/%d9%be%db%8c%d8%b4%d9%86%d9%87%d8%a7%d8%af_%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "منابع آزمون دکتری چیست",
+              "uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 2
+            },
+            {
+              "tn": "استعداد تحصیلی آزمون دکتری 1402",
+              "uri": "/hashtags/%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 2
+            },
+            {
+              "tn": "معرفی کتاب استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json",
+      "page_context": {
+        "offset": 24,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/8/",
+        "previousPagePath": "/topics/page/6/",
+        "pageNumber": 7,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "a1c50d",
+      "record": {
+        "pk": "a1c50d",
+        "content": "<p>آزمون زبان EPT دانشگاه آزاد به چه درد می خوره وقتی فقط دانشجوهای دکتری حق ثبت نام دارند؟</p>\n",
+        "dt": "2022-01-SaT16:42:12+00:00",
+        "hm": "16:42",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "ثبت نام آزمون ept 1402",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_ept_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "نمره قبولی آزمون ept",
+              "uri": "/hashtags/%d9%86%d9%85%d8%b1%d9%87_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_ept/",
+              "tu": 1
+            },
+            {
+              "tn": "آزمون زبان دانشگاه آزاد ept",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_ept/",
+              "tu": 1
+            },
+            {
+              "tn": "آزمون زبان انگلیسی دکتری",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json",
+      "page_context": {
+        "offset": 24,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/8/",
+        "previousPagePath": "/topics/page/6/",
+        "pageNumber": 7,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "2b41be",
+      "record": {
+        "pk": "2b41be",
+        "content": "<p>کسی آزمون زبان اینترنتی تولیمو سازمان سنجش را برای دکتری شرکت کرده؟ برای مصاحبه دکتری</p>\n",
+        "dt": "2022-01-SaT15:35:53+00:00",
+        "hm": "15:35",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "آزمون زبان تولیمو چیست",
+              "uri": "/hashtags/%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88_%da%86%db%8c%d8%b3%d8%aa/",
+              "tu": 1
+            },
+            {
+              "tn": "قیمت آزمون زبان تولیمو",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام آزمون زبان تولیمو",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک زبان تولیمو مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json",
+      "page_context": {
+        "offset": 24,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/8/",
+        "previousPagePath": "/topics/page/6/",
+        "pageNumber": 7,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    },
+    {
+      "permalink_key": "6d4eae",
+      "record": {
+        "pk": "6d4eae",
+        "content": "<p>حداقل نمره مدرک آیلتس و تافل برای ثبت نام در آزمون دکتری آزاد چقدره؟</p>\n",
+        "dt": "2022-01-SaT10:19:54+00:00",
+        "hm": "10:19",
+        "jd": "18 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 0,
+        "cc": 0,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "حداقل نمره مدرک آیلتس دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "ثبت نام آزمون زبان آیلتس",
+              "uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+              "tu": 1
+            },
+            {
+              "tn": "مدرک زبان آیلتس مصاحبه دکتری",
+              "uri": "/hashtags/%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "حداقل نمره مدرک تافل دکتری",
+              "uri": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 2
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json",
+      "page_context": {
+        "offset": 24,
+        "topicsPerPage": 4,
+        "nextPagePath": "/topics/page/8/",
+        "previousPagePath": "/topics/page/6/",
+        "pageNumber": 7,
+        "totalPages": 8
+      },
+      "position_in_page": 4
+    },
+    {
+      "permalink_key": "ae4527",
+      "record": {
+        "pk": "ae4527",
+        "content": "<p>کلاس آنلاین استعداد تحصیلی که جمعه ها برگزار بشه</p>\n",
+        "dt": "2022-01-FrT17:31:51+00:00",
+        "hm": "17:31",
+        "jd": "17 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "کلاس آنلاین استعداد تحصیلی",
+              "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a2%d9%86%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "کلاس مجازی استعداد تحصیلی",
+              "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "کلاس استعداد تحصیلی جمعه ها",
+              "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%ac%d9%85%d8%b9%d9%87_%d9%87%d8%a7/",
+              "tu": 1
+            },
+            {
+              "tn": "کلاس استعداد تحصیلی دکتری",
+              "uri": "/hashtags/%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json",
+      "page_context": {
+        "offset": 28,
+        "topicsPerPage": 4,
+        "nextPagePath": null,
+        "previousPagePath": "/topics/page/7/",
+        "pageNumber": 8,
+        "totalPages": 8
+      },
+      "position_in_page": 1
+    },
+    {
+      "permalink_key": "b09298",
+      "record": {
+        "pk": "b09298",
+        "content": "<p>برای زبان دکتری، دوره آموزشی که بشه بصورت اقساطی هزینه اش را پرداخت کرد می شناسید؟</p>\n",
+        "dt": "2022-01-FrT09:18:08+00:00",
+        "hm": "09:18",
+        "jd": "17 دی 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "دوره زبان دکتری بصورت قسطی",
+              "uri": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%82%d8%b3%d8%b7%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "هزینه دوره آموزشی زبان آزمون دکتری",
+              "uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%85%d9%88%d8%b2%d8%b4%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "قیمت کلاس زبان آزمون دکتری",
+              "uri": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "معرفی کلاس زبان آزمون دکتری",
+              "uri": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json",
+      "page_context": {
+        "offset": 28,
+        "topicsPerPage": 4,
+        "nextPagePath": null,
+        "previousPagePath": "/topics/page/7/",
+        "pageNumber": 8,
+        "totalPages": 8
+      },
+      "position_in_page": 2
+    },
+    {
+      "permalink_key": "563ff1",
+      "record": {
+        "pk": "563ff1",
+        "content": "<p>مصاحبه مجازی دکتری حتما باید تصویری باشه؟ یا فقط همون اولش صورت رو ببینند کافیه؟</p>\n",
+        "dt": "2021-11-ThT13:48:06+00:00",
+        "hm": "13:48",
+        "jd": "27 آبان 1400",
+        "prk": null,
+        "hasParent": false,
+        "rc": 1,
+        "cc": 1,
+        "ct": "topic",
+        "usr": {
+          "node": {
+            "fn": null
+          }
+        },
+        "tags": {
+          "nodes": [
+            {
+              "tn": "امکان مصاحبه دکتری بصورت مجازی",
+              "uri": "/hashtags/%d8%a7%d9%85%da%a9%d8%a7%d9%86_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            },
+            {
+              "tn": "مصاحبه مجازی دکتری 1402",
+              "uri": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+              "tu": 1
+            },
+            {
+              "tn": "تجربیات از مصاحبه دکتری مجازی",
+              "uri": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%db%8c%d8%a7%d8%aa_%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c/",
+              "tu": 1
+            }
+          ]
+        },
+        "pf": {
+          "pn": null,
+          "hl": null,
+          "ic": null,
+          "ac": null,
+          "ir": null,
+          "sj": null,
+          "sw": null,
+          "sj1": null,
+          "sw1": null,
+          "tw": null,
+          "in": null
+        },
+        "co": {
+          "node": {
+            "pk": "964e",
+            "sl": "topics"
+          }
+        }
+      },
+      "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json",
+      "page_context": {
+        "offset": 28,
+        "topicsPerPage": 4,
+        "nextPagePath": null,
+        "previousPagePath": "/topics/page/7/",
+        "pageNumber": 8,
+        "totalPages": 8
+      },
+      "position_in_page": 3
+    }
+  ]
+}
