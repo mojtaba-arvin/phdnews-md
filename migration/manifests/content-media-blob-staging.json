@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 160,
+  "created_blob_count": 168,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1411,16 +1411,15 @@
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
       "occurrences": 10,
       "destination_blob_sha": "fc815b442038ed6ad8256fa947cec0422e3beb12"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.jpg",
       "source_blob_sha": "65b05be80b91e607b4ecf7dbae6cd05cffb14bdd",
       "size_bytes": 39524,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "65b05be80b91e607b4ecf7dbae6cd05cffb14bdd"
     },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.webp",
@@ -1428,7 +1427,8 @@
       "source_blob_sha": "505820f4e46775c482fdd4f3e615682ae8ef67c6",
       "size_bytes": 33568,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "505820f4e46775c482fdd4f3e615682ae8ef67c6"
     },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.jpg",
@@ -1436,7 +1436,8 @@
       "source_blob_sha": "1a8612f23b586f29151073db6606cccc7a214405",
       "size_bytes": 22122,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "1a8612f23b586f29151073db6606cccc7a214405"
     },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.webp",
@@ -1444,7 +1445,8 @@
       "source_blob_sha": "dd343caf0ac982cb5a226859978378dd041f6ef9",
       "size_bytes": 24186,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "dd343caf0ac982cb5a226859978378dd041f6ef9"
     },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.jpg",
@@ -1452,7 +1454,8 @@
       "source_blob_sha": "d2a0747ec5e8125d3c1d2e348b6dbd346bfabbe5",
       "size_bytes": 45363,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "d2a0747ec5e8125d3c1d2e348b6dbd346bfabbe5"
     },
     {
       "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.webp",
@@ -1460,7 +1463,8 @@
       "source_blob_sha": "3bd6fcb87f79f167c14082079f39ad9cb3740f16",
       "size_bytes": 33888,
       "url": "https://phdnews.github.io/m/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/%DA%A9%D9%84%DB%8C%D8%AF-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "3bd6fcb87f79f167c14082079f39ad9cb3740f16"
     },
     {
       "source_path": "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.jpg",
@@ -1468,7 +1472,8 @@
       "source_blob_sha": "2eb53417df650bad01fe806434011a3e1ef47e9e",
       "size_bytes": 58605,
       "url": "https://phdnews.github.io/m/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/%D9%81%D8%B1%D9%88%D8%B4-%D9%85%D8%AF%D8%B1%DA%A9-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA.jpg",
-      "occurrences": 6
+      "occurrences": 6,
+      "destination_blob_sha": "2eb53417df650bad01fe806434011a3e1ef47e9e"
     },
     {
       "source_path": "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.webp",
@@ -1476,8 +1481,11 @@
       "source_blob_sha": "fa2860e106e9f7c10269a76cefc0e972f4aadb25",
       "size_bytes": 33484,
       "url": "https://phdnews.github.io/m/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/%D9%81%D8%B1%D9%88%D8%B4-%D9%85%D8%AF%D8%B1%DA%A9-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA.webp",
-      "occurrences": 6
-    },
+      "occurrences": 6,
+      "destination_blob_sha": "fa2860e106e9f7c10269a76cefc0e972f4aadb25"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.jpg",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.jpg",
