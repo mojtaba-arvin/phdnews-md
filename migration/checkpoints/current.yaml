@@ -1,5 +1,5 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261212-008
+run_id: phdnews-migration-20261213-001
 state: pinned_source_structural_scan_complete_other_migration_work_incomplete
 destination:
   repository: mojtaba-arvin/phdnews-md
@@ -28,7 +28,10 @@ completed:
   - page_data_structural_scan_batches_001_to_043
   - deterministic_page_data_extractor_added
   - page_data_extractor_runbook_added
-  - page_data_extractor_tests_added_not_executed
+  - page_data_extractor_tests_passed_locally_four_cases
+  - page_data_extractor_manifest_reconciliation_added
+  - page_data_route_classification_fixed_for_root_relative_paths
+  - extractor_report_machine_path_removed_for_reproducibility
   - all_14_ad_component_files_semantically_classified_at_static_source_level
 progress:
   legacy_tree_entries: 3122
@@ -56,7 +59,8 @@ incomplete:
   - canonical_markdown_generation
   - content_reconciliation
   - reverse_validation_and_rendering_comparison
-  - extractor_unit_test_execution
+  - extractor_full_432_file_run_and_manifest_reconciliation
+  - extractor_ci_execution
 ci:
   pull_request_policy_jobs: failed_before_any_steps_started
   latest_observed_run_id: 49013227432
@@ -66,5 +70,5 @@ ci:
   job_steps: []
   cause: undetermined
   bypassed_or_weakened: false
-next_step: reconcile_ad_component_call_sites_and_navigation_then_execute_extractor_tests_and_prepare_protected_full_payload_extraction
+next_step: complete_ad_call_site_and_navigation_inventory_then_run_extractor_against_protected_432_file_snapshot
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
