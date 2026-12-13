@@ -59,6 +59,8 @@ completed:
   - 42_unique_media_rendition_source_paths_and_dimensions_mapped
   - eight_media_render_selection_and_fallback_rules_documented
   - Picture_webp_source_mime_type_legacy_risk_recorded
+  - all_421_page_data_payload_content_media_urls_extracted_and_reconciled
+  - 104_content_media_binary_assets_copied_with_exact_source_blob_sha
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads_fetched_and_reconciled: 298
@@ -104,7 +106,9 @@ progress:
   media_rendition_rows_mapped: 122
   media_rendition_unique_source_paths: 42
   media_rendition_render_contract_rules: 8
-  content_media_binary_assets_copied: 0
+  content_media_binary_assets_copied: 104
+  content_media_binary_bytes_copied: 4397843
+  content_media_binary_source_blob_sha_matches: 104
   field_disposition_counts:
     direct: 1077
     retained_raw: 270
@@ -160,7 +164,6 @@ incomplete:
   - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
-  - extract_all_per_record_content_media_urls_from_pinned_build_payloads
   - resolve_content_media_urls_to_source_repository_paths_and_copy_binary_renditions
   - map_129_non_taxonomy_seo_field_occurrences
   - map_24_subscription_settings_field_occurrences
@@ -195,3 +198,21 @@ validation:
   taxonomy_seo_schema_json_parse_failures: 0
 next_step: extract every per-record content media URL from the pinned Build payloads, resolve URLs to source media repository blobs, copy/hash all required content renditions and reconcile each asset family; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
+
+content_media_copy_checkpoint:
+  source_repository: phdnews/m
+  source_commit: 6584e2c43e3fb81e7c1d1195af5d415eee057870
+  source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+  route_payloads_processed: 421
+  media_url_occurrences: 3352
+  unique_media_urls: 277
+  unique_source_paths: 277
+  exact_source_path_matches: 274
+  missing_source_paths: 3
+  assets_already_present_before_copy: 8
+  assets_planned_for_copy: 266
+  assets_copied_this_commit: 104
+  bytes_copied_this_commit: 4397843
+  source_blob_sha_matches: 104
+  remaining_planned_assets: 162
+  ci: intentionally_disabled_by_repository_owner
