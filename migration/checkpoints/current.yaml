@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-017
-state: provenance_preserving_graphql_field_path_ledger_created
+run_id: phdnews-migration-20261213-018
+state: provenance_preserving_graphql_field_ledger_merged
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 95d656231857f977aaa7fbb3b507b045d89c644f
-  working_branch: feat/provenance-field-path-ledger
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25]
-  latest_merge_commit: 95d656231857f977aaa7fbb3b507b045d89c644f
+  base_commit: 59114e3f1605a36b32146f8f7dd29b204a42360c
+  working_branch: docs/checkpoint-field-ledger-merged
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26]
+  latest_merge_commit: 59114e3f1605a36b32146f8f7dd29b204a42360c
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -18,9 +18,9 @@ completed:
   - 13_template_graphql_operations_expanded
   - ten_active_static_queries_parsed_and_reconciled
   - ten_template_operations_sampled_against_build
-  - route_generation_semantics_for_three_pagination_templates_documented
+  - three_pagination_only_operations_explained_from_pinned_route_generation_source
   - static_query_hook_consumers_mapped
-  - provenance_preserving_field_path_ledger_generated
+  - provenance_preserving_combined_field_path_ledger_created_and_merged
 progress:
   page_data_json_files: 432
   page_data_exact_path_and_git_blob_sha_matches: 432
