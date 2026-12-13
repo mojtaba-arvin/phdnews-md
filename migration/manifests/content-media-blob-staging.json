@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 56,
+  "created_blob_count": 64,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -507,6 +507,78 @@
       "size_bytes": 15788,
       "url": "https://phdnews.github.io/m/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/%D8%AD%D8%AF%D9%86%D8%B5%D8%A7%D8%A8-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
       "occurrences": 10
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "source_blob_sha": "bd6cd2d832d5b5c073caa5289f206ca217cd49a1",
+      "destination_blob_sha": "bd6cd2d832d5b5c073caa5289f206ca217cd49a1",
+      "size_bytes": 138008,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.webp",
+      "source_blob_sha": "1e438c65fad063790a148eada6fe72d4a9c7c4f0",
+      "destination_blob_sha": "1e438c65fad063790a148eada6fe72d4a9c7c4f0",
+      "size_bytes": 96160,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "source_blob_sha": "de933ed2cb88cbc4ad6ffce44e6df14a2f6dd874",
+      "destination_blob_sha": "de933ed2cb88cbc4ad6ffce44e6df14a2f6dd874",
+      "size_bytes": 107672,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.webp",
+      "source_blob_sha": "354f5e5285d64e8f2f72a8a1f9db8a8fc2d4c331",
+      "destination_blob_sha": "354f5e5285d64e8f2f72a8a1f9db8a8fc2d4c331",
+      "size_bytes": 74414,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "source_blob_sha": "4d60e08c48755c6c7bde95b5dea5d62e0349eda9",
+      "destination_blob_sha": "4d60e08c48755c6c7bde95b5dea5d62e0349eda9",
+      "size_bytes": 54416,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.webp",
+      "source_blob_sha": "0e5c02a052297171efd37a9d06735c3668de8b00",
+      "destination_blob_sha": "0e5c02a052297171efd37a9d06735c3668de8b00",
+      "size_bytes": 33420,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.jpg",
+      "source_blob_sha": "6570258a5596775229d47b5b8ae6b8b6839d15c8",
+      "destination_blob_sha": "6570258a5596775229d47b5b8ae6b8b6839d15c8",
+      "size_bytes": 36522,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.jpg",
+      "occurrences": 13
+    },
+    {
+      "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.webp",
+      "source_blob_sha": "d15e47486f37cb78aec6c817d2a457c6a407189c",
+      "destination_blob_sha": "d15e47486f37cb78aec6c817d2a457c6a407189c",
+      "size_bytes": 27338,
+      "url": "https://phdnews.github.io/m/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1402.webp",
+      "occurrences": 13
     }
   ],
   "planned_assets": [
