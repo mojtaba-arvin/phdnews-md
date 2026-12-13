@@ -88,3 +88,12 @@ No bulk `direct`, `transformed`, `derived`, `retained_raw`, `excluded`, or `unav
 The article/discussion Build relationship slice identified a WordPress post with `permalinkKey=964e` and `slug=topics`. All 45 discussion entries reference it through `commentedOn`. The pinned `create-posts.js` generation query excludes the `topics` slug from ordinary individual post routes. Preserve this source object as `WpPost` with `post_role=discussion_container`; it is not an ordinary article route, but it is a required target for discussion relationships. Do not drop the post merely because no ordinary `post.js` route exists.
 
 The Build snapshot does not expose a stable author database ID in the selected projections. Author display names/profile fields remain values, not join keys. Likewise, tag relationships are currently observed through URI locators, not verified WordPress taxonomy IDs.
+
+
+## Build-confirmed taxonomy projection
+
+The 298 category/hashtag route payloads yield 13 category terms and 255 hashtag terms. Their GraphQL term projections expose `slug`, `uri`, `name`, `description`, `count`, `topicCount`, `replyCount`, and `totalUsed` through aliases `sl`, `uri`, `tn`, `des`, `pc`, `tc`, `rc`, and `tu`. These alias-to-source-field mappings are verified in the expanded field ledger. Full raw term projections also contain SEO, FAQ, subscription, and presentation settings and are retained.
+
+The public Build exposes no stable database identifier on the category/tag root objects. The current Build evidence index therefore uses `(term_type, uri)` as a locator while retaining slug and all raw fields; it does not assert URI as a WordPress primary key. Across all pagination views, overlapping non-null term fields were consistent for all 268 unique terms.
+
+The 298 taxonomy route payloads yield 298 term-to-article edges, 149 term-to-topic edges, 9 term-to-reply edges, and 235 article-to-hashtag edges. The 235 article-to-hashtag edges match the independent article/shared route projection. These are Build-projection memberships, not database FK verification. Source-provided count aliases remain preserved and are not recomputed from page membership arrays.
