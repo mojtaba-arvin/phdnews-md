@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 50,
+  "to_copy": 42,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -3493,7 +3493,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json\",\"gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/page-data.json\",\"gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[2].ss.s1\",\"result.data.pq.posts[1].ss.s1\",\"result.data.pq.posts[0].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
@@ -3509,7 +3509,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s2\",\"result.data.post.ss.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
@@ -3525,7 +3525,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s3\",\"result.data.post.ss.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
@@ -3541,7 +3541,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s2\",\"result.data.post.hs.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
@@ -3557,7 +3557,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s3\",\"result.data.post.hs.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
@@ -3573,7 +3573,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
@@ -3589,7 +3589,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg",
@@ -3605,7 +3605,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json\",\"gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json\",\"gatsby-site/public/page-data/shared/c798/page-data.json\",\"gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 216,
-  "remaining_to_copy": 50
+  "copied": 224,
+  "remaining_to_copy": 42
 }
