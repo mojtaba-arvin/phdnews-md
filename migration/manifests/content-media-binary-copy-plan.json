@@ -4,7 +4,7 @@
   "destination_repository": "mojtaba-arvin/phdnews-md",
   "source_path_exact_matches": 274,
   "already_copied": 8,
-  "to_copy": 82,
+  "to_copy": 74,
   "missing_source_assets": [
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -2981,7 +2981,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s3\",\"result.data.pq.posts[1].hs.s3\",\"result.data.post.hs.s3\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -2997,7 +2997,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s0\",\"result.data.pq.posts[1].vs.s0\",\"result.data.post.vs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -3013,7 +3013,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].vs.s1\",\"result.data.pq.posts[1].vs.s1\",\"result.data.post.vs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -3029,7 +3029,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s0\",\"result.data.pq.posts[1].hs.s0\",\"result.data.post.hs.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -3045,7 +3045,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].hs.s1\",\"result.data.pq.posts[1].hs.s1\",\"result.data.post.hs.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
@@ -3061,7 +3061,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s0\",\"result.data.pq.posts[1].ss.s0\",\"result.data.post.ss.s0\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
@@ -3077,7 +3077,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json\",\"gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json\",\"gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/page-data.json\",\"gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s1\",\"result.data.pq.posts[1].ss.s1\",\"result.data.post.ss.s1\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.webp",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.jpg",
@@ -3093,7 +3093,7 @@
       "payload_paths_json": "[\"gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json\",\"gatsby-site/public/page-data/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/page-data.json\",\"gatsby-site/public/page-data/index/page-data.json\",\"gatsby-site/public/page-data/shared/bef4/page-data.json\",\"gatsby-site/public/page-data/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/page-data.json\"]",
       "json_paths_json": "[\"result.data.pq.posts[0].ss.s2\",\"result.data.pq.posts[2].ss.s2\",\"result.data.post.ss.s2\"]",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.jpg",
-      "copy_status": "planned"
+      "copy_status": "copied"
     },
     {
       "url": "https://phdnews.github.io/m/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C.webp",
@@ -4408,6 +4408,6 @@
       "copy_status": "planned"
     }
   ],
-  "copied": 184,
-  "remaining_to_copy": 82
+  "copied": 192,
+  "remaining_to_copy": 74
 }
