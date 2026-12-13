@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261213-012
-state: graphql_operation_build_reconciliation_and_route_semantics_documented
+run_id: phdnews-migration-20261213-013
+state: static_query_hashes_mapped_to_pinned_source_hooks
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 7fdfe7247a66d086f3cd83ba34cace06f30f0e90
-  working_branch: docs/template-route-generation-reconciliation
-  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20]
-  latest_merge_commit: 7fdfe7247a66d086f3cd83ba34cace06f30f0e90
+  base_commit: b38530d9151187e7138555a139d425c873c15219
+  working_branch: docs/static-query-hash-reconciliation
+  merged_pull_requests: [6, 8, 12, 14, 15, 19, 20, 21]
+  latest_merge_commit: b38530d9151187e7138555a139d425c873c15219
   current_pull_request: pending
 source_pins:
   legacy_repository: p1458/phdnews
@@ -18,13 +18,12 @@ source_pins:
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
   - public_page_data_manifest_exact_git_blob_reconciliation_432_of_432
-  - all_13_template_graphql_documents_parsed_and_expanded
-  - four_fragment_definitions_resolved_and_duplicate_definitions_verified
-  - graphql_expanded_field_path_report_added
+  - all_13_template_graphql_operations_parsed_and_expanded
   - ten_operations_reconciled_against_representative_build_documents
   - three_pagination_only_operations_explained_from_pinned_route_generation_source
-  - category_and_tag_first_page_topic_reply_data_mapped_to_index_templates
-  - individual_status_route_generation_mapped_to_create_comments
+  - ten_static_query_payloads_retrieved_and_json_parsed
+  - ten_active_static_query_hashes_mapped_to_pinned_source_hooks_and_root_fields
+  - one_commented_out_static_query_identified_as_inactive
 progress:
   legacy_tree_entries: 3122
   gatsby_source_files: 160
@@ -32,17 +31,21 @@ progress:
   page_data_json_files: 432
   page_data_exact_path_and_git_blob_sha_matches: 432
   graphql_template_documents: 13
-  graphql_operations: 13
   graphql_unique_response_field_paths: 604
-  operations_with_representative_build_samples: 10
-  pagination_only_operations_without_second_page_routes: [GET_CAT_REPLIES, GET_TAG_REPLIES, GET_TAG_TOPICS]
+  template_operations_with_build_samples: 10
+  active_static_query_hooks: 10
+  static_query_payload_files: 10
+  static_query_hashes_mapped: 10
+  static_query_path_counts_are_structural_patterns_only: true
   field_disposition_mapping_completed: false
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - inspect_nonempty_array_examples_for_nested_response_paths
-  - reconcile_static_query_page_data_documents
+  - expand_all_ten_active_static_queries_into_nested_response_paths
+  - map_static_query_hook_call_sites_to_components_and_page_families
+  - reconcile_static_query_paths_against_build_payloads_and_template_fields
+  - inspect_all_nonempty_array_shapes_and_nested_field_variants
   - full_432_document_payload_extraction_and_json_reconciliation
   - assign_field_dispositions_and_exceptions_for_all_source_fields
   - complete_semantic_source_inventory
@@ -56,5 +59,5 @@ ci:
   reason: private_repository_on_free_plan
   validation_policy: deterministic_static_reports_and_local_tests
   no_checks_bypassed_or_weakened: true
-next_step: inspect_all_static_query_documents_and_map_their_query_hashes_to_source_static_queries; continue_nonempty_array_sample_coverage
+next_step: parse_ten_active_static_query_documents_and_map_hook_call_sites_then_compare_response_paths_with_the_ten_sq_d_payloads
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
