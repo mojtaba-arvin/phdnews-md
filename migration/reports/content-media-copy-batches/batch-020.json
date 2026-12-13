@@ -1,0 +1,71 @@
+{
+  "batch": 20,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 305762,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "source_blob_sha": "0556e0930cebbed27ba0cd6fc8121eb52ae229ea",
+      "destination_blob_sha": "0556e0930cebbed27ba0cd6fc8121eb52ae229ea",
+      "size_bytes": 45779
+    },
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "source_blob_sha": "343fb7ee5db12ece90c5c6f366cac21928a77aaa",
+      "destination_blob_sha": "343fb7ee5db12ece90c5c6f366cac21928a77aaa",
+      "size_bytes": 24730
+    },
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "source_blob_sha": "6611e3135304acc62c78f7c47227baa74854a257",
+      "destination_blob_sha": "6611e3135304acc62c78f7c47227baa74854a257",
+      "size_bytes": 32897
+    },
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "source_blob_sha": "a82ee3622a59c1ec626994e328b216263e70d7db",
+      "destination_blob_sha": "a82ee3622a59c1ec626994e328b216263e70d7db",
+      "size_bytes": 19564
+    },
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+      "source_blob_sha": "12a21ffb10759b6645aa9b7f888debdfb17250b9",
+      "destination_blob_sha": "12a21ffb10759b6645aa9b7f888debdfb17250b9",
+      "size_bytes": 35033
+    },
+    {
+      "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+      "source_blob_sha": "70deb91a79f2aa88e8ee530803245c6b5781cd42",
+      "destination_blob_sha": "70deb91a79f2aa88e8ee530803245c6b5781cd42",
+      "size_bytes": 25542
+    },
+    {
+      "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+      "source_blob_sha": "00b8bf89622c50910ea9cda54d7611c3c5a94b25",
+      "destination_blob_sha": "00b8bf89622c50910ea9cda54d7611c3c5a94b25",
+      "size_bytes": 61177
+    },
+    {
+      "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.webp",
+      "source_blob_sha": "fc815b442038ed6ad8256fa947cec0422e3beb12",
+      "destination_blob_sha": "fc815b442038ed6ad8256fa947cec0422e3beb12",
+      "size_bytes": 61040
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}
