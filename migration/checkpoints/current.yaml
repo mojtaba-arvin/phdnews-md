@@ -16,7 +16,7 @@ source_pins:
   build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
 completed:
   - all_421_route_page_data_paths_inventoried
-  - all_298_taxonomy_route_payloads_preserved
+  - all_298_taxonomy_route_payloads_fetched_and_reconciled
   - all_33_full_article_post_payloads_preserved
   - all_33_shared_landing_payloads_preserved
   - all_33_shared_landing_article_projections_match_full_article_ir
@@ -31,7 +31,8 @@ completed:
   - all_12_remaining_route_payloads_preserved
 progress:
   route_page_data_manifest_paths: 421
-  taxonomy_route_payloads: 298
+  taxonomy_route_payloads_fetched_and_reconciled: 298
+  full_raw_taxonomy_route_payloads_materialized: false
   article_nested_post_payloads: 33
   shared_landing_payloads: 33
   status_payloads: 45
@@ -60,6 +61,7 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
+  - full_raw_taxonomy_route_payload_bytes_not_materialized
   - full_special_topics_discussion_container_post_content
   - stable_author_database_identity_and_relationships
   - resolve_taxonomy_uri_locators_to_database_identity
