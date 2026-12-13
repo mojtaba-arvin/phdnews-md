@@ -1,0 +1,15 @@
+source_file,line,tag,target,title,label_text,has_dynamic_target
+gatsby-site/src/components/top-nav.js,164,Link,`/#${latestNewsHashId,h1Span,,true
+gatsby-site/src/components/top-nav.js,193,a,`#${latestNewsHashId,h1Span,} className= $ $ $ $ $ $ $ $ $ h-100 css-v`} >,true
+gatsby-site/src/components/top-nav.js,228,a,`#${latestNewsHashId,h1Span,} className= $ $ $ $ $ $ $ $ $ h-100 css-v`} >,true
+gatsby-site/src/components/top-nav.js,243,a,`#استعداد-تحصیلی-دکتری`,`استعداد تحصیلی دکتری ۱۴۰۲`,} className= $ $ $ $ $ $ $ $ $ h-100 css-v`} > استعداد تحصیلی دکتری ۱۴۰۲,false
+gatsby-site/src/components/top-nav.js,257,a,`#تبادل-نظر-استعداد-تحصیلی-دکتری`,`استعداد تحصیلی دکتری ۱۴۰۲`,} className= $ $ $ $ $ $ $ $ $ h-100 css-v`} > تبادل نظر استعداد تحصیلی دکتری ۱۴۰۲,false
+gatsby-site/src/components/top-nav.js,290,a,social.href,social.title,,false
+gatsby-site/src/components/footer.js,363,a,https://www.linkedin.com/company/phdnews,اخبار دکتری بدون آزمون در لینکدین پی اچ دی نیوز,پیگیری اخبار دکتری بدون آزمون ، عضو صفحه لینکدین پی اچ دی نیوز,false
+gatsby-site/src/components/footer.js,367,a,https://www.instagram.com/phdnews.ir/,اینستاگرام دکتری - صفحه اینستاگرام اخبار دکتری پی اچ دی نیوز,اخبار دکتری,false
+gatsby-site/src/components/footer.js,508,a,,,شهریه دکتری پردیس,false
+gatsby-site/src/components/footer.js,554,a,,,شهریه دکتری پردیس,false
+gatsby-site/src/components/footer.js,600,a,,,شهریه دکتری پردیس,false
+gatsby-site/src/components/footer.js,616,a,instagram,`اخبار آزمون دکتری را در اینستاگرام پی اچ دی نیوز دنبال کنید`,اینستا گرام,false
+gatsby-site/src/components/footer.js,626,a,`https://twitter.com/${twitterSite,`اخبار آزمون دکتری را در توئیتر پی اچ دی نیوز دنبال کنید`,توئیتر,true
+gatsby-site/src/components/footer.js,636,a,`#install-phd-news-app`,`نحوه نصب اپ پی اچ دی نیوز`,} > نحوه نصب اپلیکیشن,false
