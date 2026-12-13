@@ -1,0 +1,109 @@
+run_id: phdnews-migration-20261212-002
+protocol_version: "1.0"
+target:
+  repository: mojtaba-arvin/phdnews-md
+  base_branch: main
+  base_commit: 09026b41714c4ef2507a3535bea40384562188ff
+  working_branch: docs/issue-5-pinned-legacy-source-inventory
+  pull_request: 6
+  supersedes_pull_request: 4
+sources:
+  legacy:
+    repository: p1458/phdnews
+    project_id: 32649120
+    source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+    recursive_tree: {entries: 3122, directories: 947, files: 2175, pages: 32, status: complete}
+    gatsby_source:
+      path: gatsby-site/src
+      entries: 170
+      directories: 10
+      files: 160
+      classification:
+        ui_components: 74
+        advertising_components: 14
+        page_templates: 13
+        content_presentation_transforms: 10
+        runtime_hooks: 17
+        styles_design_system: 31
+        static_routes: 1
+      manifest: migration/inventory/gatsby-src-file-manifest.yaml
+      semantics_report: migration/inventory/gatsby-source-semantics.md
+      graphql_template_manifest: migration/inventory/graphql-template-operation-manifest.yaml
+      graphql_template_count: 13
+      graphql_documents: 13
+      status: enumerated_and_partially_inspected
+    public_build:
+      commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+      recursive_tree: {entries: 2798, directories: 906, files: 1892, status: complete}
+      page_data:
+        recursive_tree: {entries: 883, directories: 451, json_files: 432, status: complete}
+        path_manifest: migration/inventory/public-page-data-manifest.yaml
+        manifest_entries: 432
+        route_kinds:
+          channel_route: 30
+          hashtag_route: 268
+          article_route: 66
+          discussion_route: 45
+          topics_index: 8
+          error_route: 2
+          runtime_app_metadata: 1
+          other: 12
+        extraction_status: partial_structural_scan
+        structural_scan:
+          files_parsed: 200
+          valid_json: 200
+          invalid_json: 0
+          batches: 20
+          reports: migration/reports/page-data-structure-batch-001.md through migration/reports/page-data-structure-batch-020.md
+          payload_values_committed: false
+        extractor: tools/migration/extract_page_data.py
+        runbook: docs/phdnews/migration/page-data-extraction-runbook.md
+  database:
+    schema_and_rows: blocked_access
+    graph_ql_endpoint: blocked_access
+  runtime:
+    observed_behaviors: source_inspected_not_browser_observed
+coverage:
+  source_tree_enumeration: complete
+  public_build_tree_enumeration: complete
+  page_data_path_and_blob_manifest: complete
+  gatsby_src_file_manifest: complete
+  gatsby_route_generation_inventory: partial
+  template_graphql_operation_inventory: complete_for_13_templates
+  graphql_schema_and_field_mapping: partial
+  navigation_and_layout_behavior_inventory: partial
+  ad_component_semantics: not_started
+  page_data_json_extraction: partial_structural_scan_200_of_432
+  page_data_extractor_implementation: complete
+  extractor_syntax_check: passed
+  extractor_unit_tests: added_not_executed
+  destination_ci:
+    workflow_run_id: 49011015782
+    head_sha: d747d426ed9a76adda20c3d24c9459ab6bfee05a
+    checks: {total: 5, failed: 5, queued_or_pending: 0}
+    log_retrieval: unavailable_blob_not_found
+    root_cause: undetermined
+  extractor_end_to_end_test: not_run
+  database_schema_and_rows: blocked_access
+  field_mapping: not_started
+  relationship_ledger: not_started
+  asset_usage_mapping: not_started
+next:
+  - "Continue structural scan for remaining 232 page-data JSON files, then run the full extractor against a protected pinned source snapshot and verify all 432 Git blob IDs."
+  - "Complete the GraphQL query and schema catalog from source and extract field-level mappings from the page-data IR; the 13 template documents are inventoried, but nested component queries and full field traversal remain."
+  - "Extract all 14 ad component contracts, targeting/visibility rules, and complete hardcoded menu/footer content."
+  - "Enumerate all asset usages, fonts, icon classes, and design tokens."
+  - "Acquire an authorized consistent WordPress database export or reachable read-only GraphQL endpoint."
+security:
+  raw_database_exports_in_git: prohibited
+  generated_page_data_ir_in_git: prohibited
+  credentials_in_git: prohibited
+  personal_data_in_git: prohibited
+notes:
+  - "The 432-entry page-data manifest contains only paths and Git blob IDs, not payload data."
+  - "A connector-based structural scan parsed 200 of 432 page-data JSON files successfully in 20 batches; only routes, component identifiers, top-level data keys and object shapes were committed, not payload values."
+  - "Unit tests for the extractor were added but have not yet been executed."
+  - "The extractor is syntax-checked but not executed end-to-end because the pinned source snapshot is not mounted in the execution workspace."
+  - "The source semantics report distinguishes inspected source behavior from browser-observed runtime behavior."
+  - "The destination GitHub Actions run 49011015782 reports five failed checks; fetching the job logs returned BlobNotFound, so the failure cause is undetermined and has not been attributed to quota or code."
+  - "Tree counts and path coverage do not prove complete coverage of remote database content or runtime behavior."

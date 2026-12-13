@@ -1,0 +1,83 @@
+source:
+  repository: p1458/phdnews
+  commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+root: gatsby-site/src/templates
+status: template-level GraphQL operation and component-import scan
+summary:
+  templates: 13
+  graphql_documents: 13
+  operations_and_fragments:
+    GET_CAT_INDEX: 1
+    termSeoFields: 2
+    GET_CAT_POSTS: 1
+    GET_CAT_REPLIES: 1
+    GET_CAT_TOPICS: 1
+    GET_POSTS: 1
+    PostSummaryFields: 1
+    CommentFields: 1
+    postSeoFields: 2
+    GET_POST: 1
+    GET_SHARED: 1
+    GET_STATUS: 1
+    GET_TAG_INDEX: 1
+    GET_TAG_POSTS: 1
+    GET_TAG_REPLIES: 1
+    GET_TAG_TOPICS: 1
+    GET_TOPICS_PAGE: 1
+templates:
+  - path: gatsby-site/src/templates/cat-index.js
+    git_blob_sha: a12e4524545a12599dc0ea288a7e77d80e02fff9
+    operations: [GET_CAT_INDEX, termSeoFields]
+    component_imports: [term-index]
+  - path: gatsby-site/src/templates/cat-posts.js
+    git_blob_sha: ff737d8f46f732f5aa9df5bfbd013dfc425451bd
+    operations: [GET_CAT_POSTS]
+    component_imports: [term-posts]
+  - path: gatsby-site/src/templates/cat-replies.js
+    git_blob_sha: e86caa586c8585a3a6e5da9e7ec29dac13726cd4
+    operations: [GET_CAT_REPLIES]
+    component_imports: [term-replies]
+  - path: gatsby-site/src/templates/cat-topics.js
+    git_blob_sha: 74aaf3c335addff9e6a8246e958c558c7acb8682
+    operations: [GET_CAT_TOPICS]
+    component_imports: [term-topics]
+  - path: gatsby-site/src/templates/index.js
+    git_blob_sha: 0f46c3fe483d8bced998aecbe22f1b09f34fb782
+    operations: [GET_POSTS, PostSummaryFields, CommentFields, postSeoFields]
+    component_imports: [seo, compose-reply-form, layout, top-latest, content-aside, tab-item, primary-col, relative-container, auto-row, sticky-box, news-widget, posts, topics, ol, wide-btn, sidebar-tags, big-aside, ad-container, ad/ad-1, ad/ad-2, ad/ad-3, ad/ad-5, ad/ad-7, ad/ad-8, ad/ad-9, ad/ad-10, ad/ad-11, ad/ad-12, ad/ad-13, id-offset, content-footer, nav-aside, picture]
+  - path: gatsby-site/src/templates/post.js
+    git_blob_sha: ab1300b29d18aad50b5b2366232a15f48bfb3be7
+    operations: [GET_POST]
+    component_imports: [seo, layout, post-entry]
+  - path: gatsby-site/src/templates/shared.js
+    git_blob_sha: 65aba473b56f4391a89e0fc7e799e3f6c69eda65
+    operations: [GET_SHARED, postSeoFields]
+    component_imports: [seo, layout, post-summary, compose-reply-form, status-summary, content-footer, sidebar-tags, ol, ad/ad-6]
+  - path: gatsby-site/src/templates/status.js
+    git_blob_sha: 68a236a3c272c04597ed83e047f0b1415dae0b16
+    operations: [GET_STATUS]
+    component_imports: [layout, status-entry, post-summary, status-summary, seo, content-footer, sidebar-tags, ad/ad-6]
+  - path: gatsby-site/src/templates/tag-index.js
+    git_blob_sha: 3e0f9f1ed5526379673478edf5d043cc2ed5b090
+    operations: [GET_TAG_INDEX, termSeoFields]
+    component_imports: [term-index]
+  - path: gatsby-site/src/templates/tag-posts.js
+    git_blob_sha: d574de92e2047fe812bece27920c40c5e8d77ea8
+    operations: [GET_TAG_POSTS]
+    component_imports: [term-posts]
+  - path: gatsby-site/src/templates/tag-replies.js
+    git_blob_sha: bfc1be1ceb43bb6f6c20415b3c2d887c98da3d29
+    operations: [GET_TAG_REPLIES]
+    component_imports: [term-replies]
+  - path: gatsby-site/src/templates/tag-topics.js
+    git_blob_sha: a6d8eb2efbd54bcf862055367f84b47c1f677725
+    operations: [GET_TAG_TOPICS]
+    component_imports: [term-topics]
+  - path: gatsby-site/src/templates/topics-archive.js
+    git_blob_sha: 7f5016b6072130244d9cc57d12939e9c7cadc54f
+    operations: [GET_TOPICS_PAGE]
+    component_imports: [seo, layout, pagination, compose-reply-form, ol, topics, wide-btn, auto-row, ad/ad-5, ad/ad-6, ad/ad-8, ad/ad-9, ad/ad-10, sidebar-tags, content-footer]
+notes:
+  - "This scan records named operations/fragments and direct component imports, not a complete schema field map."
+  - "Nested component imports and runtime conditional rendering require separate traversal."
+  - "GraphQL server introspection remains unavailable; source-defined operations are still accessible."

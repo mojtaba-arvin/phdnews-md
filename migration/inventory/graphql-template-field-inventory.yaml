@@ -1,0 +1,80 @@
+inventory_version: "0.1"
+source:
+  repository: p1458/phdnews
+  commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+  root: gatsby-site/src/templates
+method:
+  type: lexical_graphql_selection_scan
+  documents_scanned: 13
+  limitations:
+    - field_names_are_deduplicated_per_template_not_full_nested_paths
+    - aliases_are_recorded_as_alias_to_source_field_pairs
+    - imported_or_generated_fragments_may_add_fields_not_visible_in_template_documents
+    - this is not a GraphQL schema introspection result
+    - runtime GraphQL schema and result access remain unavailable
+templates:
+  - path: gatsby-site/src/templates/cat-index.js
+    git_blob_sha: a12e4524545a12599dc0ea288a7e77d80e02fff9
+    operations: [GET_CAT_INDEX, "fragment termSeoFields on WpTaxonomySEO"]
+    fields: [addToBody, allWpComment, allWpPost, altText, answerHtml, breadcrumbs, canonical, commentedOn, count, description, faqBlock, faqGroup, metaDesc, name, node, nodes, opengraphDescription, opengraphImage, opengraphTitle, pageShortTitle, permalinkKey, questionText, raw, readingTime, replyCount, schema, seo, shortTitle, slug, sourceUrl, subscriptionTitle, text, title, topicCount, totalUsed, twitterDescription, twitterImage, twitterTitle, uri, url, wpCategory]
+    aliases: ["ah: answerHtml", "at: altText", "atb: addToBody", "bc: breadcrumbs", "ca: canonical", "cat: wpCategory", "co: commentedOn", "des: description", "fb: faqBlock", "fg: faqGroup", "md: metaDesc", "od: opengraphDescription", "oi: opengraphImage", "ot: opengraphTitle", "pc: count", "pk: permalinkKey", "posts: nodes", "pq: allWpPost", "ps: pageShortTitle", "qt: questionText", "rc: replyCount", "replies: nodes", "rp: allWpComment", "rt: readingTime", "sTitle: shortTitle", "sc: schema", "sl: slug", "st: subscriptionTitle", "su: sourceUrl", "tc: topicCount", "td: twitterDescription", "ti: twitterImage", "tn: name", "topics: nodes", "tp: allWpComment", "tt: twitterTitle", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/cat-posts.js
+    git_blob_sha: ff737d8f46f732f5aa9df5bfbd013dfc425451bd
+    operations: [GET_CAT_POSTS]
+    fields: [allWpPost, count, description, name, nodes, readingTime, replyCount, seo, slug, subscriptionTitle, title, topicCount, totalUsed, uri, wpCategory]
+    aliases: ["cat: wpCategory", "des: description", "pc: count", "posts: nodes", "pq: allWpPost", "rc: replyCount", "rt: readingTime", "sl: slug", "st: subscriptionTitle", "tc: topicCount", "tn: name", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/cat-replies.js
+    git_blob_sha: e86caa586c8585a3a6e5da9e7ec29dac13726cd4
+    operations: [GET_CAT_REPLIES]
+    fields: [allWpComment, commentedOn, count, description, name, node, nodes, readingTime, replyCount, seo, slug, subscriptionTitle, title, topicCount, totalUsed, uri, wpCategory]
+    aliases: ["cat: wpCategory", "co: commentedOn", "des: description", "pc: count", "rc: replyCount", "replies: nodes", "rp: allWpComment", "rt: readingTime", "sl: slug", "st: subscriptionTitle", "tc: topicCount", "tn: name", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/cat-topics.js
+    git_blob_sha: 74aaf3c335addff9e6a8246e958c558c7acb8682
+    operations: [GET_CAT_TOPICS]
+    fields: [allWpComment, commentedOn, count, description, name, node, nodes, permalinkKey, replyCount, seo, slug, subscriptionTitle, topicCount, totalUsed, uri, wpCategory]
+    aliases: ["cat: wpCategory", "co: commentedOn", "des: description", "pc: count", "pk: permalinkKey", "rc: replyCount", "sl: slug", "st: subscriptionTitle", "tc: topicCount", "tn: name", "topics: nodes", "tp: allWpComment", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/index.js
+    git_blob_sha: 0f46c3fe483d8bced998aecbe22f1b09f34fb782
+    operations: [GET_POSTS, "fragment PostSummaryFields on WpPost", "fragment CommentFields on WpComment", "fragment postSeoFields on WpPostTypeSEO"]
+    fields: [allWpComment, allWpPost, alt, altText, author, avatarClass, backgroundColor, breadcrumbs, canonical, commentCount, commentType, commentedOn, content, date, figcaption, hasParent, hashtag, hashtags, headline, horizontalSources, iconClass, imgText, instagram, isRoyal, jalaliDate, metaDesc, name, node, nodes, opengraphDescription, opengraphImage, opengraphTitle, parentPermalinkKey, permalinkKey, profile, profileName, quote, raw, readingTime, repliesCount, schema, seo, slug, sourceUrl, squareSources, src1280x1280Jpg, src1280x1280Webp, src1280x720Jpg, src1280x720Webp, src320x320Jpg, src320x320Webp, src48x48Jpg, src48x48Webp, src500x889Jpg, src500x889Webp, src640x360Jpg, src640x360Webp, src640x640Jpg, src640x640Webp, tags, text, title, totalUsed, twitter, twitterDescription, twitterImage, twitterTitle, uri, url, verticalSources]
+    aliases: ["ac: avatarClass", "at: altText", "bc: backgroundColor", "bc: breadcrumbs", "ca: canonical", "cc: commentCount", "co: commentedOn", "ct: commentType", "dt: date", "fc: figcaption", "fn: name", "hl: headline", "hm: date", "hs: horizontalSources", "ic: iconClass", "in: instagram", "ir: isRoyal", "it: imgText", "jd: jalaliDate", "md: metaDesc", "od: opengraphDescription", "oi: opengraphImage", "ot: opengraphTitle", "pf: profile", "pk: permalinkKey", "pn: profileName", "posts: nodes", "pq: allWpPost", "prk: parentPermalinkKey", "qt: quote", "rc: repliesCount", "rt: readingTime", "s0: src500x889Jpg", "s0: src640x360Jpg", "s0: src640x640Jpg", "s1: src500x889Webp", "s1: src640x360Webp", "s1: src640x640Webp", "s2: src1280x1280Jpg", "s2: src1280x720Jpg", "s3: src1280x1280Webp", "s3: src1280x720Webp", "sc: schema", "sj1: src320x320Jpg", "sj: src48x48Jpg", "sl: slug", "ss: squareSources", "su: sourceUrl", "sw1: src320x320Webp", "sw: src48x48Webp", "tags: hashtags", "td: twitterDescription", "ti: twitterImage", "tn: name", "topics: nodes", "tp: allWpComment", "tt: twitterTitle", "tu: totalUsed", "ud: date", "usr: author", "vs: verticalSources"]
+  - path: gatsby-site/src/templates/post.js
+    git_blob_sha: ab1300b29d18aad50b5b2366232a15f48bfb3be7
+    operations: [GET_POST]
+    fields: [addToBody, allWpComment, answerHtml, articlesection, content, faqBlock, faqGroup, googleNews, nodes, questionText, replies, seo, subscriptionTitle, tableOfContents, title, videoDuration, videoObject, videoUrl, wpPost]
+    aliases: ["ah: answerHtml", "allComments: allWpComment", "as: articlesection", "atb: addToBody", "comments: nodes", "fb: faqBlock", "fg: faqGroup", "gn: googleNews", "post: wpPost", "qt: questionText", "st: subscriptionTitle", "toc: tableOfContents", "vd: videoDuration", "vo: videoObject", "vu: videoUrl"]
+  - path: gatsby-site/src/templates/shared.js
+    git_blob_sha: 65aba473b56f4391a89e0fc7e799e3f6c69eda65
+    operations: [GET_SHARED, "fragment postSeoFields on WpPostTypeSEO"]
+    fields: [allWpComment, altText, breadcrumbs, canonical, metaDesc, nodes, opengraphDescription, opengraphImage, opengraphTitle, raw, readingTime, replies, schema, seo, sourceUrl, subscriptionTitle, text, title, twitterDescription, twitterImage, twitterTitle, url, wpPost]
+    aliases: ["allComments: allWpComment", "at: altText", "bc: breadcrumbs", "ca: canonical", "comments: nodes", "md: metaDesc", "od: opengraphDescription", "oi: opengraphImage", "ot: opengraphTitle", "post: wpPost", "rt: readingTime", "sc: schema", "st: subscriptionTitle", "su: sourceUrl", "td: twitterDescription", "ti: twitterImage", "tt: twitterTitle"]
+  - path: gatsby-site/src/templates/status.js
+    git_blob_sha: 68a236a3c272c04597ed83e047f0b1415dae0b16
+    operations: [GET_STATUS]
+    fields: [allWpComment, commentedOn, node, nodes, permalinkKey, replies, seo, subscriptionTitle, wpComment, wpParent]
+    aliases: ["allComments: allWpComment", "co: commentedOn", "comments: nodes", "parent: wpParent", "pk: permalinkKey", "st: subscriptionTitle", "status: wpComment", "topic: wpComment"]
+  - path: gatsby-site/src/templates/tag-index.js
+    git_blob_sha: 3e0f9f1ed5526379673478edf5d043cc2ed5b090
+    operations: [GET_TAG_INDEX, "fragment termSeoFields on WpTaxonomySEO"]
+    fields: [addToBody, allWpComment, allWpPost, altText, answerHtml, breadcrumbs, canonical, commentedOn, count, description, faqBlock, faqGroup, metaDesc, name, node, nodes, opengraphDescription, opengraphImage, opengraphTitle, pageShortTitle, permalinkKey, questionText, raw, readingTime, replyCount, schema, seo, shortTitle, slug, sourceUrl, subscriptionTitle, text, title, topicCount, totalUsed, twitterDescription, twitterImage, twitterTitle, uri, url, wpTag]
+    aliases: ["ah: answerHtml", "at: altText", "atb: addToBody", "bc: breadcrumbs", "ca: canonical", "co: commentedOn", "des: description", "fb: faqBlock", "fg: faqGroup", "md: metaDesc", "od: opengraphDescription", "oi: opengraphImage", "ot: opengraphTitle", "pc: count", "pk: permalinkKey", "posts: nodes", "pq: allWpPost", "ps: pageShortTitle", "qt: questionText", "rc: replyCount", "replies: nodes", "rp: allWpComment", "rt: readingTime", "sTitle: shortTitle", "sc: schema", "sl: slug", "st: subscriptionTitle", "su: sourceUrl", "tag: wpTag", "tc: topicCount", "td: twitterDescription", "ti: twitterImage", "tn: name", "topics: nodes", "tp: allWpComment", "tt: twitterTitle", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/tag-posts.js
+    git_blob_sha: d574de92e2047fe812bece27920c40c5e8d77ea8
+    operations: [GET_TAG_POSTS]
+    fields: [allWpPost, count, description, name, nodes, readingTime, replyCount, seo, slug, subscriptionTitle, title, topicCount, totalUsed, uri, wpTag]
+    aliases: ["des: description", "pc: count", "posts: nodes", "pq: allWpPost", "rc: replyCount", "rt: readingTime", "sl: slug", "st: subscriptionTitle", "tag: wpTag", "tc: topicCount", "tn: name", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/tag-replies.js
+    git_blob_sha: bfc1be1ceb43bb6f6c20415b3c2d887c98da3d29
+    operations: [GET_TAG_REPLIES]
+    fields: [allWpComment, commentedOn, count, description, name, node, nodes, readingTime, replyCount, seo, slug, subscriptionTitle, title, topicCount, totalUsed, uri, wpTag]
+    aliases: ["co: commentedOn", "des: description", "pc: count", "rc: replyCount", "replies: nodes", "rp: allWpComment", "rt: readingTime", "sl: slug", "st: subscriptionTitle", "tag: wpTag", "tc: topicCount", "tn: name", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/tag-topics.js
+    git_blob_sha: a6d8eb2efbd54bcf862055367f84b47c1f677725
+    operations: [GET_TAG_TOPICS]
+    fields: [allWpComment, commentedOn, count, description, name, node, nodes, permalinkKey, replyCount, seo, slug, subscriptionTitle, topicCount, totalUsed, uri, wpTag]
+    aliases: ["co: commentedOn", "des: description", "pc: count", "pk: permalinkKey", "rc: replyCount", "sl: slug", "st: subscriptionTitle", "tag: wpTag", "tc: topicCount", "tn: name", "topics: nodes", "tp: allWpComment", "tu: totalUsed"]
+  - path: gatsby-site/src/templates/topics-archive.js
+    git_blob_sha: 7f5016b6072130244d9cc57d12939e9c7cadc54f
+    operations: [GET_TOPICS_PAGE]
+    fields: [allWpComment, commentedOn, node, nodes, permalinkKey, slug]
+    aliases: ["co: commentedOn", "pk: permalinkKey", "sl: slug", "tp: allWpComment"]
