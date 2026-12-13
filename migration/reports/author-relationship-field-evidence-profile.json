@@ -79,5 +79,10 @@
     "faq_content": 8,
     "topic_configuration": 7,
     "site_configuration": 21
+  },
+  "author_relationship_dispositions": {
+    "direct": 259,
+    "retained_raw": 92,
+    "unavailable": 0
   }
 }
