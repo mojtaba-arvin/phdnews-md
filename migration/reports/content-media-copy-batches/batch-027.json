@@ -1,0 +1,71 @@
+{
+  "batch": 27,
+  "source_repository": "phdnews/m",
+  "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "assets_copied": 8,
+  "bytes_copied": 230689,
+  "source_blob_sha_matches": 8,
+  "assets": [
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454",
+      "destination_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454",
+      "size_bytes": 19098
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+      "source_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90",
+      "destination_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90",
+      "size_bytes": 36128
+    },
+    {
+      "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+      "source_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c",
+      "destination_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c",
+      "size_bytes": 26366
+    },
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
+      "source_blob_sha": "4280d9bcd9e3b4ba44acc837cb8f3c75da118502",
+      "destination_blob_sha": "4280d9bcd9e3b4ba44acc837cb8f3c75da118502",
+      "size_bytes": 37553
+    },
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
+      "source_blob_sha": "d1c054954639fcb9f215ed5f985ce8212dd8bac2",
+      "destination_blob_sha": "d1c054954639fcb9f215ed5f985ce8212dd8bac2",
+      "size_bytes": 23812
+    },
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
+      "source_blob_sha": "2ad7a3fa53720aee0fb0d625e394e86edf4acc9a",
+      "destination_blob_sha": "2ad7a3fa53720aee0fb0d625e394e86edf4acc9a",
+      "size_bytes": 32179
+    },
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
+      "source_blob_sha": "d45dc60906d8bd3b9943f098553aeae3f79912f9",
+      "destination_blob_sha": "d45dc60906d8bd3b9943f098553aeae3f79912f9",
+      "size_bytes": 19570
+    },
+    {
+      "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
+      "source_blob_sha": "4ebecb2d617fe599370aab02eaf365047c9a682a",
+      "destination_blob_sha": "4ebecb2d617fe599370aab02eaf365047c9a682a",
+      "size_bytes": 35983
+    }
+  ],
+  "validation": {
+    "all_destination_tree_entries_match_source_blob_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}

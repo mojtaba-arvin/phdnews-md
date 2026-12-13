@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 208,
+  "created_blob_count": 216,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -1843,16 +1843,15 @@
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
       "occurrences": 10,
       "destination_blob_sha": "49e35f636f50f955e174e4cc2405c37bb38338ae"
-    }
-  ],
-  "planned_assets": [
+    },
     {
       "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
       "source_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454",
       "size_bytes": 19098,
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "f4c0caa900b64228400975f924a2d8fa74704454"
     },
     {
       "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
@@ -1860,7 +1859,8 @@
       "source_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90",
       "size_bytes": 36128,
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.jpg",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "b162323d649f719df8a37ff4c12e81585f337b90"
     },
     {
       "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
@@ -1868,7 +1868,8 @@
       "source_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c",
       "size_bytes": 26366,
       "url": "https://phdnews.github.io/m/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/%D9%85%D9%86%D8%A7%D8%A8%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D9%BE%DB%8C-%D8%A7%DA%86-%D8%AF%DB%8C-%D9%86%DB%8C%D9%88%D8%B2.webp",
-      "occurrences": 10
+      "occurrences": 10,
+      "destination_blob_sha": "11fd6714cac8b1e50ca4716c299006f85685840c"
     },
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
@@ -1876,7 +1877,8 @@
       "source_blob_sha": "4280d9bcd9e3b4ba44acc837cb8f3c75da118502",
       "size_bytes": 37553,
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
-      "occurrences": 12
+      "occurrences": 12,
+      "destination_blob_sha": "4280d9bcd9e3b4ba44acc837cb8f3c75da118502"
     },
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
@@ -1884,7 +1886,8 @@
       "source_blob_sha": "d1c054954639fcb9f215ed5f985ce8212dd8bac2",
       "size_bytes": 23812,
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
-      "occurrences": 12
+      "occurrences": 12,
+      "destination_blob_sha": "d1c054954639fcb9f215ed5f985ce8212dd8bac2"
     },
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
@@ -1892,7 +1895,8 @@
       "source_blob_sha": "2ad7a3fa53720aee0fb0d625e394e86edf4acc9a",
       "size_bytes": 32179,
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
-      "occurrences": 12
+      "occurrences": 12,
+      "destination_blob_sha": "2ad7a3fa53720aee0fb0d625e394e86edf4acc9a"
     },
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
@@ -1900,7 +1904,8 @@
       "source_blob_sha": "d45dc60906d8bd3b9943f098553aeae3f79912f9",
       "size_bytes": 19570,
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.webp",
-      "occurrences": 12
+      "occurrences": 12,
+      "destination_blob_sha": "d45dc60906d8bd3b9943f098553aeae3f79912f9"
     },
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
@@ -1908,8 +1913,11 @@
       "source_blob_sha": "4ebecb2d617fe599370aab02eaf365047c9a682a",
       "size_bytes": 35983,
       "url": "https://phdnews.github.io/m/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402.jpg",
-      "occurrences": 12
-    },
+      "occurrences": 12,
+      "destination_blob_sha": "4ebecb2d617fe599370aab02eaf365047c9a682a"
+    }
+  ],
+  "planned_assets": [
     {
       "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
       "destination_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
