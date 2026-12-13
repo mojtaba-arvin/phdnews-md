@@ -2,7 +2,7 @@
   "source_repository": "phdnews/m",
   "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
   "destination_repository": "mojtaba-arvin/phdnews-md",
-  "created_blob_count": 24,
+  "created_blob_count": 32,
   "assets": [
     {
       "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
@@ -219,6 +219,78 @@
       "size_bytes": 68573,
       "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.jpg",
       "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "source_blob_sha": "051230595bca16a83a8cca439bfec205296f442a",
+      "destination_blob_sha": "051230595bca16a83a8cca439bfec205296f442a",
+      "size_bytes": 46614,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.webp",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "source_blob_sha": "775d84b43fff312cc03efd290deb53b040af831b",
+      "destination_blob_sha": "775d84b43fff312cc03efd290deb53b040af831b",
+      "size_bytes": 49113,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.jpg",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "source_blob_sha": "632eda76dfe3e278d8d02ebdb19022d244ae533f",
+      "destination_blob_sha": "632eda76dfe3e278d8d02ebdb19022d244ae533f",
+      "size_bytes": 27308,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.webp",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "source_blob_sha": "272250507ad9af201d7f81b0c0c31f8a7e5f1590",
+      "destination_blob_sha": "272250507ad9af201d7f81b0c0c31f8a7e5f1590",
+      "size_bytes": 33777,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.jpg",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "source_blob_sha": "05c711511011321a8f64053ae84d48cdd042cb9b",
+      "destination_blob_sha": "05c711511011321a8f64053ae84d48cdd042cb9b",
+      "size_bytes": 22766,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.webp",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.jpg",
+      "source_blob_sha": "d8848b136eb2e9538c48289c90c86871d6f8632f",
+      "destination_blob_sha": "d8848b136eb2e9538c48289c90c86871d6f8632f",
+      "size_bytes": 42322,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.jpg",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.webp",
+      "source_blob_sha": "2acf8d8782ce41b0c5141b03430d371cb88512c2",
+      "destination_blob_sha": "2acf8d8782ce41b0c5141b03430d371cb88512c2",
+      "size_bytes": 28196,
+      "url": "https://phdnews.github.io/m/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF.webp",
+      "occurrences": 11
+    },
+    {
+      "source_path": "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+      "destination_path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+      "source_blob_sha": "0cebdfb46d9470b97453ea441a2766bc8abe1833",
+      "destination_blob_sha": "0cebdfb46d9470b97453ea441a2766bc8abe1833",
+      "size_bytes": 103168,
+      "url": "https://phdnews.github.io/m/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/%D8%AA%DA%A9%D9%85%DB%8C%D9%84-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1400.jpg",
+      "occurrences": 12
     }
   ],
   "planned_assets": [
