@@ -34,7 +34,7 @@ The 14 advertising components are a distinct inventory class; they must not be c
 - `utils/create-tags-archive.js`: tag archives and associated post/topic/reply pagination.
 - `utils/create-cats-archive.js`: category index and separate post/topic/reply archives. It excludes the slugs `uncategorized`, `topics`, `news`, `articles`, `sponsored-content`, `phdtest`, and `phdtest-1401` from its used-category query.
 
-These are route-generation rules, not merely presentation hints. The underlying source queries and page contexts must be preserved in the mapping model. Full query field enumeration is still pending.
+These are route-generation rules, not merely presentation hints. The underlying source queries and page contexts must be preserved in the mapping model. A preliminary lexical field/alias inventory for all 13 template query documents is recorded in `migration/inventory/graphql-template-field-inventory.yaml`. Nested field paths, fragment closure, complete schema types and server introspection are still pending.
 
 ## Observed navigation behavior
 
