@@ -1,0 +1,66 @@
+{
+  "source_pins": {
+    "gatsby_source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "public_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "ledger": {
+    "total_rows": 1719,
+    "mapped_rows": 1505,
+    "unmapped_rows": 214,
+    "media_rendition_rows": 122,
+    "media_rendition_rows_mapped": 122,
+    "media_rendition_unmapped": 0
+  },
+  "rendition_fields": {
+    "unique_source_field_paths": 42,
+    "by_group": {
+      "vertical": 24,
+      "horizontal": 50,
+      "square": 48
+    },
+    "by_format": {
+      "jpg": 61,
+      "webp": 61
+    },
+    "by_owner": {
+      "article": 70,
+      "related_article_projection": 50,
+      "site_topic_configuration": 2
+    },
+    "source_aliases": [
+      "s0",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "dimensions": {
+      "vertical": [
+        "500x889"
+      ],
+      "horizontal": [
+        "640x360",
+        "1280x720"
+      ],
+      "square": [
+        "640x640",
+        "1280x1280"
+      ]
+    }
+  },
+  "render_contract_rules": 8,
+  "asset_bytes": {
+    "media_rendition_field_values_extracted": 0,
+    "content_rendition_binaries_copied": 0,
+    "creative_binaries_copied_separately": 30,
+    "content_rendition_asset_url_mapping_completed": false,
+    "notes": "The 122 GraphQL field occurrences identify rendition URL fields and dimensions. They do not contain the per-record URL values in this field ledger. The 30 previously copied binary assets are static ad/brand creatives, not proof of content rendition migration."
+  },
+  "remaining_unmapped_candidates": {
+    "seo_metadata": 129,
+    "subscription_settings": 24,
+    "query_connection": 25,
+    "faq_content": 8,
+    "topic_configuration": 7,
+    "site_configuration": 21
+  }
+}
