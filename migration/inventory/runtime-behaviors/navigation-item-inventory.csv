@@ -1,0 +1,25 @@
+source_file,line,itemTitle,itemPath,toId,hoverTitle,iconClass,activeClass,containerClass,self_closing
+gatsby-site/src/components/top-nav.js,269,اخبار فوق دکتری,/channels/postdoctoral-research/,news,,i-de pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/top-nav.js,277,اخبار آزمون دکتری,/channels/phd-test/,news,,i-lc pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/top-nav.js,285,اخبار دکتری بدون آزمون,/channels/دکتری-بدون-آزمون/,news,,i-id pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/top-nav.js,293,اخبار مصاحبه دکتری,/channels/phd-interview/,news,,i-rb pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/top-nav.js,301,بحث ها (تبادل نظرات),/topics/,,,i-ua pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/top-nav.js,308,منابع استعداد تحصیلی,/channels/phd-academic-aptitude/,topics,,i-df pl-3,,${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3,true
+gatsby-site/src/components/footer.js,166,اخبار مصاحبه دکتری ۱۴۰۱,/channels/phd-interview/,news,,i-rb,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,true
+gatsby-site/src/components/footer.js,183,اخبار مصاحبه دکتری 1401,/channels/phd-interview/,news,,i-rb,,,true
+gatsby-site/src/components/footer.js,197,منابع و کلاس استعداد تحصیلی دکتری ۱۴۰۲,/channels/phd-academic-aptitude/,description,,i-df,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,true
+gatsby-site/src/components/footer.js,214,استعداد تحصیلی دکتری,/,استعداد-تحصیلی-دکتری,استعداد تحصیلی دکتری ۱۴۰۲ چیست و شامل چه نوع سوالاتی است؟,,,,true
+gatsby-site/src/components/footer.js,226,منابع استعداد تحصیلی آزمون دکتری ۱۴۰۲,/channels/phd-academic-aptitude/,description,,i-rb,,,true
+gatsby-site/src/components/footer.js,236,تبادل نظر استعداد تحصیلی دکتری ۱۴۰۲ چگونه است؟,/,تبادل-نظر-استعداد-تحصیلی-دکتری,تبادل نظر دکتری ۱۴۰۲ - تبادل نظر استعداد تحصیلی,i-rb,,,true
+gatsby-site/src/components/footer.js,250,آزمون دکتری ۱۴۰۲ به همراه تبادل نظر آزمون دکتری ۱۴۰۱,/channels/phd-test/,,,i-sc,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,false
+gatsby-site/src/components/footer.js,262,پسادکتری چیست و اخبار فوق دکتری در ایران,/channels/postdoctoral-research/,news,,i-de,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,true
+gatsby-site/src/components/footer.js,272,اخبار دکتری بدون آزمون ۱۴۰۱,/channels/دکتری-بدون-آزمون/,topics,,i-id,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,true
+gatsby-site/src/components/footer.js,289,سایت آزمون,/,about-phdnews,سایت آزمون دکتری - آزمون دکتری آزاد,i-rb,,fw-400 ${styleDInline} ${styleTextBlack},true
+gatsby-site/src/components/footer.js,298,دانشگاه آزاد azmoon.org برای انتخاب رشته,/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/,about-phdnews,دانشگاه آزاد azmoon.org - سایت انتخاب رشته دکتری دانشگاه آزاد,i-rb,,fw-400 ${styleDInline} ${styleTextDarkBlue},true
+gatsby-site/src/components/footer.js,311,سایت پی اچ,/,about-phdnews,سایت پی اچ دی نیوز - سایت دکتری,i-rb,,fw-400 ${styleDInline} ${styleTextBlack},true
+gatsby-site/src/components/footer.js,330,زمان ثبت نام دکتری بدون آزمون,/,تقویم-دکتری-بدون-آزمون,تقویم زمان ثبت نام دکتری بدون آزمون در دانشگاه های مختلف به صورت جدول,i-rb,,${styleDInline},true
+gatsby-site/src/components/footer.js,341,دکتری بدون آزمون چیست؟,/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/,تقویم-دکتری-بدون-آزمون,دکتری بدون آزمون چیست و نحوه محاسبه امتیازات مصاحبه دکتری بدون آزمون چگونه است؟,i-rb,,${styleDInline},true
+gatsby-site/src/components/footer.js,356,مهلت انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱,/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/,topics,,i-cb,,${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3,true
+gatsby-site/src/components/footer.js,372,سایت آزمون دکتری,/,phdnews,سایت آزمون دکتری - کنکور دکترا,i-rb,,fw-400 ${styleDInline} ${styleTextBlack},true
+gatsby-site/src/components/footer.js,383,اخبار ثبت نام مصاحبه دکتری دانشگاه آزاد,/,phd-interview-news,اخبار مصاحبه دکتری ۱۴۰۱,i-rb,,fw-400 ${styleDInline},true
+gatsby-site/src/components/footer.js,392,سایت پی اچ دی,/,آخرین-اخبار-آزمون-دکتری,سایت پی اچ دی نیوز,i-rb,,fw-400 ${styleDInline} ${styleTextBlack},true
