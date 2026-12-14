@@ -2263,3 +2263,7 @@ No parse errors.
 
 ## Interpretation limits
 This is static query-document expansion, not validation against a live GraphQL schema or proof that fields are present in every Build payload. It does not infer DB types, nullability, runtime directive behavior, or semantic field dispositions. Field mapping still requires page-data family reconciliation and source/database evidence. The 432/432 Build manifest-to-Git-blob check is a separate completed gate.
+
+## Reproducibility status (2026-12-14)
+
+The 604-path inventory above predates the committed parser implementation. The reproducible parser is now available at `tools/migration/parse_graphql_templates.py`; its seven unit tests are in `tests/test_parse_graphql_templates.py`. The parser has not yet been executed against the pinned snapshot in this environment, so this report remains prior evidence until the documented regeneration and comparison pass. Do not treat the existing counts as a successful run of the committed parser.
