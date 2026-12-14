@@ -31,6 +31,12 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "discussion": load_schema("discussion-entry-v1.schema.json"),
             "relationship": load_schema("relationship-v1.schema.json"),
             "block": load_schema("block-v1.schema.json"),
+            "author": load_schema("author-v1.schema.json"),
+            "taxonomy": load_schema("taxonomy-term-v1.schema.json"),
+            "media": load_schema("media-asset-v1.schema.json"),
+            "page": load_schema("page-definition-v1.schema.json"),
+            "component": load_schema("component-definition-v1.schema.json"),
+            "menu": load_schema("menu-v1.schema.json"),
         }
         Draft202012Validator.check_schema(load_schema("record-envelope-v1.schema.json"))
         for schema in cls.schemas.values():
@@ -139,6 +145,84 @@ class PhdNewsSchemaTests(unittest.TestCase):
         self.assertEqual(list(self.validator("block").iter_errors(accepted)), [])
         self.assertTrue(list(self.validator("block").iter_errors(rejected)))
 
+
+    def test_author_schema_keeps_identity_status_explicit(self):
+        record = {
+            "id": "author:legacy-123",
+            "type": "author",
+            "schema_version": 1,
+            "display_name": "Example Author",
+            "identity_status": "unresolved",
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("author").iter_errors(record)), [])
+
+    def test_taxonomy_schema_accepts_distinct_category_identity(self):
+        record = {
+            "id": "category:legacy-42",
+            "type": "category",
+            "schema_version": 1,
+            "name": "Research",
+            "slug": "research",
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("taxonomy").iter_errors(record)), [])
+
+    def test_media_schema_preserves_integrity_and_rendition_metadata(self):
+        record = {
+            "id": "media_asset:01JIMAGE",
+            "type": "media_asset",
+            "schema_version": 1,
+            "media_type": "image",
+            "original_filename": "cover.webp",
+            "mime_type": "image/webp",
+            "byte_size": 1024,
+            "sha256": "a" * 64,
+            "git_blob_sha1": "b" * 40,
+            "asset_path": "assets/media/cover.webp",
+            "variants": [{"rendition": "640x360", "asset_path": "assets/media/cover-640.webp"}],
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("media").iter_errors(record)), [])
+
+    def test_page_definition_requires_route_and_typed_layout(self):
+        record = {
+            "id": "page_definition:home",
+            "type": "page_definition",
+            "schema_version": 1,
+            "route": "/",
+            "layout_id": "layout:default",
+            "template_id": "template:home",
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("page").iter_errors(record)), [])
+
+    def test_component_definition_requires_versioned_renderer_key(self):
+        record = {
+            "id": "component_definition:article-card",
+            "type": "component_definition",
+            "schema_version": 1,
+            "component_version": 1,
+            "renderer_key": "article.card",
+            "props_schema": {"type": "object"},
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("component").iter_errors(record)), [])
+
+    def test_menu_requires_typed_destination_and_position(self):
+        record = {
+            "id": "menu:primary",
+            "type": "menu",
+            "schema_version": 1,
+            "items": [{
+                "id": "menu_item:home",
+                "label": "Home",
+                "position": 0,
+                "destination": {"kind": "internal", "target_id": "page:home", "target_type": "page"}
+            }],
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("menu").iter_errors(record)), [])
 
 if __name__ == "__main__":
     unittest.main()
