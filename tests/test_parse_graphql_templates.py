@@ -27,7 +27,8 @@ class GraphQLParserTests(unittest.TestCase):
         """
         definitions = Parser(query).document()
         operation = next(item for item in definitions if item["kind"] == "operation")
-        fragments = {"UserFields": next(item for item in definitions if item["kind"] == "fragment")}
+        fragment = next(item for item in definitions if item["kind"] == "fragment")
+        fragments = {"UserFields": {**fragment, "source_file": "fragment.js", "source_blob_sha": "b" * 40}}
         fields, unresolved = expand(operation, fragments, set(), "query.js", "a" * 40)
         by_path = {field["response_path"]: field for field in fields}
         self.assertEqual(unresolved, [])
