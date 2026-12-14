@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:menu:v1",
+  "title": "PhDNews navigation menu v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "menu"
+    },
+    "location": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "position",
+          "destination"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^menu_item:"
+          },
+          "label": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "parent_id": {
+            "type": "string",
+            "pattern": "^menu_item:"
+          },
+          "icon_id": {
+            "type": "string",
+            "pattern": "^icon:"
+          },
+          "destination": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "target_id",
+                  "target_type"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "internal"
+                  },
+                  "target_id": {
+                    "type": "string"
+                  },
+                  "target_type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "external"
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "visibility": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "accessibility_label": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "items"
+  ],
+  "unevaluatedProperties": false
+}

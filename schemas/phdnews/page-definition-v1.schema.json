@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:page-definition:v1",
+  "title": "PhDNews dynamic page definition v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "page_definition"
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route_pattern": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "layout_id": {
+      "type": "string",
+      "pattern": "^layout:"
+    },
+    "template_id": {
+      "type": "string",
+      "pattern": "^template:"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "scheduled",
+        "private",
+        "archived",
+        "deleted",
+        "unknown"
+      ]
+    },
+    "data_binding": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "entity",
+            "relationship",
+            "route_parameter",
+            "site_setting",
+            "approved_query"
+          ]
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "query_id": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "component_instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "component_id",
+          "position",
+          "region"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "pattern": "^component_definition:"
+          },
+          "component_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "region": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "props": {
+            "type": "object"
+          },
+          "visibility": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "route"
+      ],
+      "not": {
+        "required": [
+          "route_pattern"
+        ]
+      }
+    },
+    {
+      "required": [
+        "route_pattern"
+      ],
+      "not": {
+        "required": [
+          "route"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

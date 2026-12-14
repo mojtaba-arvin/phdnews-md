@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:discussion-entry:v1",
+  "title": "PhDNews discussion entry frontmatter v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "discussion_entry"
+    },
+    "permalink_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "comment_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_format": {
+      "type": "string",
+      "enum": [
+        "markdown",
+        "legacy_html"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^discussion_entry:"
+    },
+    "parent_permalink_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thread_root_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^discussion_entry:"
+    },
+    "commented_on_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(article|page|discussion_entry):"
+    },
+    "has_parent": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "reply_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "comment_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "moderation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "spam",
+        "trash",
+        "unknown"
+      ]
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "identity_status"
+      ],
+      "properties": {
+        "author_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^author:"
+        },
+        "identity_status": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "unresolved",
+            "not_exposed"
+          ]
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_projection": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "permalink_key",
+    "body_format",
+    "author"
+  ],
+  "unevaluatedProperties": false
+}
