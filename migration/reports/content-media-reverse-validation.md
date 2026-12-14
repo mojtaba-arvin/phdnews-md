@@ -2,9 +2,9 @@
 
 ## Pinned trees
 - Source: `phdnews/m@6584e2c43e3fb81e7c1d1195af5d415eee057870`
-- Source Git tree: `6584e2c43e3fb81e7c1d1195af5d415eee057870`
+- Source Git tree: `159c80f5c743a4937675f704b4945e605efddccd`
 - Destination: `mojtaba-arvin/phdnews-md@d6ff5d52831ff9698dc1493540b762f80d904941`
-- Destination Git tree: `d6ff5d52831ff9698dc1493540b762f80d904941`
+- Destination Git tree: `261847da53b2b2ce8df88885d52e7f238094d017`
 
 ## Results
 - Exact source paths in copy plan: 274
