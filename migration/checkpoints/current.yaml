@@ -206,7 +206,7 @@ validation:
   discussion_author_name_based_joins: 0
   non_taxonomy_graphql_field_disposition_rows: 214
   non_taxonomy_graphql_field_disposition_gaps: 0
-next_step: execute the committed GraphQL parser and nine tests locally; regenerate and compare the 604-path inventory; verify duplicate comparison against Gatsby GraphQL.js print semantics; execute the 13 Markdown schema tests; implement the Markdown directive parser, reference resolver, canonical record generator, and remaining entity schemas; preserve the three exact media source-path exceptions and complete database author/FK reconciliation
+next_step: execute the committed GraphQL parser and ten tests locally; regenerate and compare the 604-path inventory; verify duplicate comparison against Gatsby GraphQL.js print semantics; execute the 13 Markdown schema tests; implement the Markdown directive parser, reference resolver, canonical record generator, and remaining entity schemas; preserve the three exact media source-path exceptions and complete database author/FK reconciliation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
