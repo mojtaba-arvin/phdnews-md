@@ -1,0 +1,125 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "006",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 51,
+    "end_row": 60,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the UTF-8 URI locator; deterministic provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-ed46b28cace0e00c5e5a93faa90261bb",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ed46b28cace0e00c5e5a93faa90261bb.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاثیر_طرح_واره_دکتری_برای_قبولی/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-b2b2912feb58013cf4c67b42159092c3",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-b2b2912feb58013cf4c67b42159092c3.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاثیر_مصاحبه_در_آزمون_دکتری_1402/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-2a917a11244a761b8ddf16803884b818",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%d8%b1_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-2a917a11244a761b8ddf16803884b818.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاثیر_نمره_مصاحبه_در_قبولی_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-1d371e9ed43675bf4cebd3e3eab5f1d0",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-1d371e9ed43675bf4cebd3e3eab5f1d0.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-a3185132da28e9864427cbcc5aa54d0d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-a3185132da28e9864427cbcc5aa54d0d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاریخ_برگزاری_دکتری_1401/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-f19b555fced73f135886b61f098cf880",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a7%d8%b1%db%8c%d8%ae_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-f19b555fced73f135886b61f098cf880.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-6968755c2c4fe69be608bc89d1291c7e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%d9%85%d9%82%d8%a7%d9%84%d9%87/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-6968755c2c4fe69be608bc89d1291c7e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_مقاله/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-c515573a2d474533a89963ba3908f292",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-c515573a2d474533a89963ba3908f292.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-76b7aaf33ab826df00d8aa7f1522af1e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%d9%85%d8%b4%da%a9%d9%84%d8%a7%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-76b7aaf33ab826df00d8aa7f1522af1e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تجربه_مشکلات_دکتری_پژوهش_محور/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-2b5febbc0f19094653a9d5f09b328629",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%aa%d8%ac%d8%b1%d8%a8%d9%87_%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-2b5febbc0f19094653a9d5f09b328629.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/تجربه_چاپ_کتاب_مرجع_برای_دکتری/page-data.json"
+      ]
+    }
+  ],
+  "validation": {
+    "frontmatter_json_round_trip": true,
+    "required_envelope_fields_present": true,
+    "raw_projection_json_parse_checked": true,
+    "batch_id_uniqueness": true,
+    "full_json_schema_validation": "deferred",
+    "canonical_content_written": false
+  }
+}
