@@ -152,6 +152,9 @@ progress:
     unavailable: 36
   taxonomy_unmapped_field_rows: 0
   non_taxonomy_field_rows_still_unresolved: 0
+  phdnews_schema_v1_documents: 5
+  phdnews_schema_contract_tests: 7
+  phdnews_schema_contract_tests_executed: false
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
   taxonomy_faq_items_profiled: 92
@@ -203,7 +206,7 @@ validation:
   discussion_author_name_based_joins: 0
   non_taxonomy_graphql_field_disposition_rows: 214
   non_taxonomy_graphql_field_disposition_gaps: 0
-next_step: implement and validate the canonical Markdown schema and database generator; preserve the three exact media source-path exceptions without substitution; then complete database relationship/content reconciliation, renderer parity, and end-to-end reverse validation; separately resolve remaining external Vazir font provenance and runtime/provider contracts where source evidence is available
+next_step: implement the GraphQL tokenizer/parser and reproducible inventory tests; execute the new schema tests locally and add remaining taxonomy, author, media, presentation, navigation, advertising, and site-configuration schemas from reconciled source evidence; then implement the Markdown directive parser, reference resolver, canonical record generator, and full 432-document page-data reconciliation
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
@@ -226,6 +229,9 @@ content_media_copy_checkpoint:
   reverse_validation_source_blob_sha_matches: 274
   reverse_validation_destination_blob_sha_matches: 274
   reverse_validation_mismatches: 0
+  schema_json_documents_parse: true
+  schema_validation_tests_added: 7
+  schema_validation_tests_executed: false
   reverse_validation_source_git_tree_sha: 159c80f5c743a4937675f704b4945e605efddccd
   reverse_validation_destination_git_tree_sha: 261847da53b2b2ce8df88885d52e7f238094d017
   unresolved_exact_source_paths: 3
