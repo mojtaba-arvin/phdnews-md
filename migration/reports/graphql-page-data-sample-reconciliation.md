@@ -46,3 +46,7 @@ This is a Build-manifest observation only. It does not prove the templates are u
 
 ## Explicitly not concluded
 This report does not establish full GraphQL schema validity, full payload extraction, database field coverage, relationship integrity, or semantic field dispositions. It does not interpret nulls as data loss. No article bodies, user details, or other payload values are reproduced.
+
+## Superseded by full-corpus reconciliation
+
+This document records the earlier ten-operation sample inspection only. The full structural comparison now covers all 421 route page-data documents, all 10 static-query payloads, and the 1 app-data document (432 total). See `migration/reports/graphql-page-data-full-corpus-reconciliation.md` for the path-by-path aggregate classification. The 298 ledger rows for three pagination-only operations remain explicitly `no_matching_route_family`; they are not treated as missing fields or dead queries.
