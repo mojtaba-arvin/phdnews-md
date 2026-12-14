@@ -2,40 +2,203 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:phdnews:schema:article:v1",
   "title": "PhDNews article frontmatter v1",
-  "allOf": [{ "$ref": "./record-envelope-v1.schema.json" }],
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
   "properties": {
-    "type": { "const": "article" },
-    "title": { "type": "string", "minLength": 1 },
-    "body_format": { "type": "string", "enum": ["markdown", "legacy_html"] },
-    "excerpt": { "type": "string" },
-    "summary": { "type": "string" },
-    "published_at": { "type": "string", "format": "date-time" },
-    "modified_at": { "type": "string", "format": "date-time" },
-    "reading_time_minutes": { "type": "integer", "minimum": 0 },
-    "author_ids": { "type": "array", "items": { "type": "string", "pattern": "^author:" }, "uniqueItems": true },
-    "category_ids": { "type": "array", "items": { "type": "string", "pattern": "^category:" }, "uniqueItems": true },
-    "tag_ids": { "type": "array", "items": { "type": "string", "pattern": "^tag:" }, "uniqueItems": true },
-    "topic_ids": { "type": "array", "items": { "type": "string", "pattern": "^topic:" }, "uniqueItems": true },
-    "featured_media_id": { "type": "string", "pattern": "^media_asset:" },
-    "media_ids": { "type": "array", "items": { "type": "string", "pattern": "^media_asset:" }, "uniqueItems": true },
-    "seo": { "$ref": "#/$defs/seo" },
-    "legacy": { "type": "object", "description": "Explicitly retained source projection; raw values remain distinct from normalized target fields.", "additionalProperties": true }
+    "type": {
+      "const": "article"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body_format": {
+      "type": "string",
+      "enum": [
+        "markdown",
+        "legacy_html"
+      ]
+    },
+    "excerpt": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "modified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reading_time_minutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "author_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^author:"
+      },
+      "uniqueItems": true
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^category:"
+      },
+      "uniqueItems": true
+    },
+    "tag_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^tag:"
+      },
+      "uniqueItems": true
+    },
+    "topic_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^topic:"
+      },
+      "uniqueItems": true
+    },
+    "featured_media_id": {
+      "type": "string",
+      "pattern": "^media_asset:"
+    },
+    "media_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^media_asset:"
+      },
+      "uniqueItems": true
+    },
+    "seo": {
+      "$ref": "#/$defs/seo"
+    },
+    "legacy": {
+      "type": "object",
+      "description": "Explicitly retained source projection; raw values remain distinct from normalized target fields.",
+      "additionalProperties": true
+    }
   },
   "$defs": {
     "seo": {
       "type": "object",
       "properties": {
-        "title": { "type": ["string", "null"] },
-        "meta_description": { "type": ["string", "null"] },
-        "canonical_url": { "type": ["string", "null"], "format": "uri-reference" },
-        "open_graph": { "type": "object", "properties": { "title": { "type": ["string", "null"] }, "description": { "type": ["string", "null"] }, "image_id": { "type": ["string", "null"], "pattern": "^media_asset:" } }, "additionalProperties": false },
-        "twitter": { "type": "object", "properties": { "title": { "type": ["string", "null"] }, "description": { "type": ["string", "null"] }, "image_id": { "type": ["string", "null"], "pattern": "^media_asset:" } }, "additionalProperties": false },
-        "structured_data_raw": { "type": ["string", "null"] },
-        "breadcrumbs": { "type": "array", "items": { "type": "object", "required": ["label", "url"], "properties": { "label": { "type": "string" }, "url": { "type": "string" } }, "additionalProperties": false } }
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "meta_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri-reference"
+        },
+        "open_graph": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^media_asset:"
+            }
+          },
+          "additionalProperties": false
+        },
+        "twitter": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^media_asset:"
+            }
+          },
+          "additionalProperties": false
+        },
+        "structured_data_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "breadcrumbs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
       },
       "additionalProperties": false
     }
   },
-  "required": ["type", "title", "body_format"],
+  "required": [
+    "type",
+    "title",
+    "body_format"
+  ],
   "unevaluatedProperties": false
 }
