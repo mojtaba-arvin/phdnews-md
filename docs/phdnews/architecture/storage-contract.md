@@ -4,6 +4,8 @@
 
 ## 1. Canonical record format
 
+The v1 frontmatter and block contracts are defined in [schemas/phdnews](../../../schemas/phdnews/README.md). The versioned Markdown body grammar and canonical directory layout are specified in [Markdown grammar v1](markdown-grammar-v1.md).
+
 One logical entity per UTF-8 `.md` file, using YAML frontmatter for compact metadata and Markdown body for prose and structured directives. Keep binary assets outside Markdown. Use LF line endings and deterministic serialization.
 
 Example:
@@ -13,6 +15,7 @@ Example:
 id: article:01JEXAMPLE
 type: article
 schema_version: 1
+body_grammar_version: 1
 status: published
 slug: example-story
 title: Example story
