@@ -1,6 +1,6 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: taxonomy_markdown_batch_009_corpus_validation_pending
+state: taxonomy_markdown_batch_010_corpus_validation_pending
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -77,6 +77,8 @@ completed:
   - taxonomy_markdown_draft_batch_007_rows_61_through_70_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_008_rows_71_through_80_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_009_rows_81_through_90_generated_without_identity_collisions
+  - taxonomy_markdown_draft_batch_010_rows_91_through_100_generated_without_identity_collisions
+  - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
 progress:
   route_page_data_manifest_paths: 421
@@ -171,18 +173,18 @@ progress:
   phdnews_schema_contract_tests_executed: true
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
-  taxonomy_markdown_draft_entities: 90
-  taxonomy_markdown_draft_batches: 9
+  taxonomy_markdown_draft_entities: 100
+  taxonomy_markdown_draft_batches: 10
   taxonomy_markdown_draft_categories: 13
-  taxonomy_markdown_draft_tags: 77
-  taxonomy_markdown_draft_next_source_row: 91
+  taxonomy_markdown_draft_tags: 87
+  taxonomy_markdown_draft_next_source_row: 101
   taxonomy_markdown_draft_id_collisions: 0
   taxonomy_markdown_draft_schema_validation_executed: true
   taxonomy_markdown_parser_implemented: true
   taxonomy_markdown_reference_resolver_implemented: true
   taxonomy_markdown_parser_unit_tests_added: 15
   taxonomy_markdown_draft_corpus_validation_executed: true
-  taxonomy_markdown_draft_corpus_validated_entities: 80
+  taxonomy_markdown_draft_corpus_validated_entities: 90
   taxonomy_markdown_parser_unit_tests_executed: true
   taxonomy_markdown_schema_contract_tests_executed: true
   taxonomy_markdown_reference_resolution_executed: true
@@ -209,8 +211,8 @@ incomplete:
   - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
-  - taxonomy_markdown_draft_batch_009_validation_pending_for_90_document_corpus
-  - remaining_178_taxonomy_markdown_drafts_not_generated
+  - taxonomy_markdown_draft_batch_010_validation_pending_for_100_document_corpus
+  - remaining_168_taxonomy_markdown_drafts_not_generated
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
   - full_274_path_media_git_tree_reverse_validation_completed
@@ -240,9 +242,9 @@ validation:
   non_taxonomy_graphql_field_disposition_gaps: 0
   repository_unit_tests_passed: true
   repository_unit_test_count: 515
-  taxonomy_markdown_draft_validation_success_for_80: true
-  taxonomy_markdown_draft_validation_documents: 80
-next_step: execute python3 -m unittest discover -s tests -v and python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 90 --report migration/reports/taxonomy-markdown-draft-validation.json in a checked-out repository runtime; fix every parser, schema, uniqueness, or reference-resolution failure and commit the updated validation JSON report; only after the 90-document corpus passes, continue extraction from source entity row 91 (Batch 010) and reconcile taxonomy membership without inventing WordPress IDs or foreign keys
+  taxonomy_markdown_draft_validation_success_for_90: true
+  taxonomy_markdown_draft_validation_documents: 90
+next_step: execute python3 -m unittest discover -s tests -v and python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 100 --report migration/reports/taxonomy-markdown-draft-validation.json in a checked-out repository runtime; fix every parser, schema, uniqueness, or reference-resolution failure and commit the updated validation JSON report; only after the 100-document corpus passes, continue extraction from source entity row 101 (Batch 011) and reconcile taxonomy membership without inventing WordPress IDs or foreign keys
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
