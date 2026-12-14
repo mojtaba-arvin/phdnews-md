@@ -152,8 +152,8 @@ progress:
     unavailable: 36
   taxonomy_unmapped_field_rows: 0
   non_taxonomy_field_rows_still_unresolved: 0
-  phdnews_schema_v1_documents: 5
-  phdnews_schema_contract_tests: 7
+  phdnews_schema_v1_documents: 11
+  phdnews_schema_contract_tests: 13
   phdnews_schema_contract_tests_executed: false
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
@@ -230,7 +230,7 @@ content_media_copy_checkpoint:
   reverse_validation_destination_blob_sha_matches: 274
   reverse_validation_mismatches: 0
   schema_json_documents_parse: true
-  schema_validation_tests_added: 7
+  schema_validation_tests_added: 13
   schema_validation_tests_executed: false
   reverse_validation_source_git_tree_sha: 159c80f5c743a4937675f704b4945e605efddccd
   reverse_validation_destination_git_tree_sha: 261847da53b2b2ce8df88885d52e7f238094d017
