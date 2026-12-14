@@ -1,0 +1,52 @@
+{
+  "schema": "phdnews-content-media-reverse-validation/v1",
+  "source": {
+    "repository": "phdnews/m",
+    "commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+    "git_tree_sha": "159c80f5c743a4937675f704b4945e605efddccd",
+    "tree_truncated": false
+  },
+  "destination": {
+    "repository": "mojtaba-arvin/phdnews-md",
+    "commit": "d6ff5d52831ff9698dc1493540b762f80d904941",
+    "git_tree_sha": "261847da53b2b2ce8df88885d52e7f238094d017",
+    "tree_truncated": false
+  },
+  "summary": {
+    "exact_source_paths": 274,
+    "assets_copied_in_batches": 266,
+    "assets_already_present": 8,
+    "source_blob_sha_matches": 274,
+    "destination_blob_sha_matches": 274,
+    "source_mismatches": 0,
+    "destination_mismatches": 0,
+    "planned_assets_remaining": 0,
+    "unresolved_exact_source_paths": 3,
+    "unresolved_url_occurrences": 30
+  },
+  "method": "Compared the pinned source Git tree and destination main Git tree. For every one of the 274 exact source-path matches in the copy plan, verified the source path resolves to the recorded source blob SHA and the destination path resolves to the same SHA. This is Git object/tree read-back validation; it does not claim an independent byte download from the CDN.",
+  "exceptions": [
+    {
+      "source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
+      "occurrences": 3,
+      "disposition": "unresolved_no_substitution"
+    },
+    {
+      "source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+      "occurrences": 14,
+      "disposition": "unresolved_no_substitution"
+    },
+    {
+      "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "occurrences": 13,
+      "disposition": "unresolved_no_substitution"
+    }
+  ],
+  "validation": {
+    "source_tree_truncated": false,
+    "destination_tree_truncated": false,
+    "all_274_plan_entries_have_source_sha": true,
+    "all_274_plan_entries_have_destination_sha": true,
+    "github_actions": "intentionally_disabled_by_repository_owner"
+  }
+}

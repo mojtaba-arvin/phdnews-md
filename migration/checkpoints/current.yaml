@@ -151,7 +151,7 @@ progress:
     retained_raw: 79
     unavailable: 36
   taxonomy_unmapped_field_rows: 0
-  non_taxonomy_field_rows_still_unresolved: 214
+  non_taxonomy_field_rows_still_unresolved: 0
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
   taxonomy_faq_items_profiled: 92
@@ -173,19 +173,12 @@ incomplete:
   - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
-  - resolve_content_media_urls_to_source_repository_paths_and_copy_binary_renditions
-  - map_129_non_taxonomy_seo_field_occurrences
-  - map_24_subscription_settings_field_occurrences
-  - map_25_query_connection_field_occurrences
-  - map_8_non_taxonomy_faq_field_occurrences
-  - map_7_topic_configuration_field_occurrences
-  - map_21_site_configuration_field_occurrences
-  - reconcile_all_remaining_nested_fields_and_page_families_to_final_dispositions
+  - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
-  - reverse_validation_and_rendering_verification
+  - full_274_path_media_git_tree_reverse_validation_completed
 ci:
   github_actions: intentionally_disabled_by_repository_owner
   reason: private_repository_on_free_plan
@@ -210,9 +203,8 @@ validation:
   discussion_author_name_based_joins: 0
   non_taxonomy_graphql_field_disposition_rows: 214
   non_taxonomy_graphql_field_disposition_gaps: 0
-next_step: complete full 274-path destination read-back, reconcile the 3 exact source-path exceptions, then finish the canonical Markdown schema/parser and reverse validation, resolve the three missing source paths with explicit evidence, reconcile every asset URL and rendition; then map 129 non-taxonomy SEO, 24 subscription, 25 query-connection, 8 non-taxonomy FAQ, 7 topic-configuration and 21 site-configuration rows; acquire eight external Vazir font variants; then complete normalized IR and canonical Markdown database generation
+next_step: implement and validate the canonical Markdown schema and database generator; preserve the three exact media source-path exceptions without substitution; then complete database relationship/content reconciliation, renderer parity, and end-to-end reverse validation; separately resolve remaining external Vazir font provenance and runtime/provider contracts where source evidence is available
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
-
 content_media_copy_checkpoint:
   source_repository: phdnews/m
   source_commit: 6584e2c43e3fb81e7c1d1195af5d415eee057870
@@ -230,4 +222,12 @@ content_media_copy_checkpoint:
   source_blob_sha_matches_total: 266
   remaining_planned_assets: 0
   latest_copy_batch: 034
+  reverse_validation_exact_paths: 274
+  reverse_validation_source_blob_sha_matches: 274
+  reverse_validation_destination_blob_sha_matches: 274
+  reverse_validation_mismatches: 0
+  reverse_validation_source_git_tree_sha: 159c80f5c743a4937675f704b4945e605efddccd
+  reverse_validation_destination_git_tree_sha: 261847da53b2b2ce8df88885d52e7f238094d017
+  unresolved_exact_source_paths: 3
+  unresolved_url_occurrences: 30
   ci: intentionally_disabled_by_repository_owner
