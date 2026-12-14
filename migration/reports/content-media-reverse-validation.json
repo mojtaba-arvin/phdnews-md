@@ -3,13 +3,13 @@
   "source": {
     "repository": "phdnews/m",
     "commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
-    "git_tree_sha": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+    "git_tree_sha": "159c80f5c743a4937675f704b4945e605efddccd",
     "tree_truncated": false
   },
   "destination": {
     "repository": "mojtaba-arvin/phdnews-md",
     "commit": "d6ff5d52831ff9698dc1493540b762f80d904941",
-    "git_tree_sha": "d6ff5d52831ff9698dc1493540b762f80d904941",
+    "git_tree_sha": "261847da53b2b2ce8df88885d52e7f238094d017",
     "tree_truncated": false
   },
   "summary": {
