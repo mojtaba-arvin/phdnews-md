@@ -1,10 +1,10 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261214-040
-state: taxonomy_markdown_parser_and_resolver_implemented
+run_id: phdnews-migration-20261214-041
+state: taxonomy_markdown_conformance_suite_expanded
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 15a7b695489c3253882eedfce8981dba03f27a82
+  base_commit: 1d80babd7a5ebd8ffcb521b8aaf3319a80f20fe4
   working_branch: main
   merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 86]
   latest_merge_commit: 15a7b695489c3253882eedfce8981dba03f27a82
@@ -52,6 +52,7 @@ completed:
   - first_60_taxonomy_entities_provisional_markdown_drafts_generated
   - taxonomy_markdown_parser_and_stable_id_reference_resolver_implemented
   - taxonomy_markdown_parser_cli_and_local_make_target_added
+  - taxonomy_markdown_parser_resolver_and_schema_conformance_cases_expanded_to_15
   - all_162_article_field_occurrences_assigned_dispositions
   - all_475_discussion_entry_field_occurrences_assigned_dispositions
   - 15_article_discussion_render_time_derived_rules_documented
@@ -170,8 +171,9 @@ progress:
   taxonomy_markdown_draft_schema_validation_executed: false
   taxonomy_markdown_parser_implemented: true
   taxonomy_markdown_reference_resolver_implemented: true
-  taxonomy_markdown_parser_unit_tests_added: 13
+  taxonomy_markdown_parser_unit_tests_added: 15
   taxonomy_markdown_parser_unit_tests_executed: false
+  taxonomy_markdown_schema_contract_tests_executed: false
   taxonomy_markdown_reference_resolution_executed: false
   taxonomy_markdown_draft_canonical_records_promoted: 0
   taxonomy_faq_items_profiled: 92

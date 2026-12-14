@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_taxonomy_markdown_drafts import DraftError, parse_document, resolve_references
+from validate_taxonomy_markdown_drafts import DraftError, parse_document, resolve_references, _load_schemas
+from jsonschema import Draft202012Validator
 
 
 class TaxonomyMarkdownParserTests(unittest.TestCase):
@@ -91,6 +92,29 @@ class TaxonomyMarkdownParserTests(unittest.TestCase):
         result = resolve_references(records)
         self.assertEqual(len(result["unresolved_internal_references"]), 1)
 
+
+
+    def test_yaml_12_boolean_and_timestamp_resolution(self):
+        record, _ = parse_document('---\nlegacy_word: on\nrecorded_at: 2026-12-14T00:00:00Z\nflag: true\n---\n')
+        self.assertEqual(record["legacy_word"], "on")
+        self.assertEqual(record["recorded_at"], "2026-12-14T00:00:00Z")
+        self.assertIs(record["flag"], True)
+
+    def test_duplicate_stable_ids_and_uri_locators_are_reported(self):
+        records = [
+            {"id": "tag:one", "type": "tag", "uri_locator": "/hashtags/one/"},
+            {"id": "tag:one", "type": "tag", "uri_locator": "/hashtags/one/"},
+        ]
+        result = resolve_references(records)
+        self.assertEqual(result["duplicate_stable_ids"], ["tag:one"])
+        self.assertEqual(result["duplicate_uri_locators"], ["/hashtags/one/"])
+
+    def test_existing_taxonomy_and_block_schemas_are_valid_draft_2020_12(self):
+        schemas, registry = _load_schemas()
+        self.assertIsInstance(schemas["taxonomy"], dict)
+        self.assertIsInstance(schemas["block"], dict)
+        Draft202012Validator.check_schema(schemas["taxonomy"])
+        Draft202012Validator.check_schema(schemas["block"])
 
 if __name__ == "__main__":
     unittest.main()
