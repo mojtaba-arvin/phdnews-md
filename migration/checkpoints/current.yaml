@@ -232,7 +232,7 @@ content_media_copy_checkpoint:
   schema_json_documents_parse: true
   schema_validation_tests_added: 13
   schema_validation_tests_executed: false
-  graphql_parser_tests_added: 9
+  graphql_parser_tests_added: 10
   graphql_parser_tests_executed: false
   graphql_parser_source_committed: true
   gatsby_fragment_compiler_semantics_verified: true
