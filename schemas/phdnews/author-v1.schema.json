@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:author:v1",
+  "title": "PhDNews author record v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "author"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "biography_format": {
+      "type": "string",
+      "enum": [
+        "markdown",
+        "legacy_html"
+      ]
+    },
+    "profile_media_id": {
+      "type": "string",
+      "pattern": "^media_asset:"
+    },
+    "biography": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "external_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "rel": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "identity_status": {
+      "type": "string",
+      "enum": [
+        "source_id_verified",
+        "unresolved",
+        "unknown"
+      ]
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "display_name"
+  ],
+  "unevaluatedProperties": false
+}
