@@ -284,7 +284,7 @@ def canonical(value: Any) -> str:
         if isinstance(item, list):
             return [clean(v) for v in item]
         return item
-    return json.dumps(clean(value),ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    return json.dumps(clean(value),ensure_ascii=False,sort_keys=False,separators=(",",":"))
 
 
 def expand(operation, fragments, conflicts, operation_file, operation_blob):
@@ -334,7 +334,10 @@ def parse_snapshot(snapshot):
         op_count += len(operations)
         for frag in [d for d in definitions if d["kind"] == "fragment"]:
             fragment_sites.setdefault(frag["name"],[]).append({**frag,"source_file":path,"source_blob_sha":item.get("blob")})
-        docs.append({"source_file":path,"source_blob_sha":item.get("blob"),"operations":operations})
+        document_errors = []
+        if len(operations) > 1:
+            document_errors.append({"kind":"multiple_root_operations","operation_names":[op["name"] for op in operations]})
+        docs.append({"source_file":path,"source_blob_sha":item.get("blob"),"operations":operations,"document_errors":document_errors})
 
     fragments, duplicates, conflicts = {}, [], set()
     for name, sites in fragment_sites.items():
@@ -353,12 +356,29 @@ def parse_snapshot(snapshot):
             unresolved_count += len(unresolved)
             paths.update(f["response_path"] for f in fields)
             ops.append({"name":operation["name"],"operation":operation["operation"],"variables":operation["variables"],"directives":operation["directives"],"fields":fields,"unresolved_fragment_references":unresolved})
-        expanded.append({"source_file":doc["source_file"],"source_blob_sha":doc["source_blob_sha"],"operations":ops})
+        expanded.append({"source_file":doc["source_file"],"source_blob_sha":doc["source_blob_sha"],"document_errors":doc["document_errors"],"operations":ops})
 
     return {
         "schema":"phdnews-graphql-selection-ir/v1",
         "source":{"repository":source.get("repository","p1458/phdnews"),"commit":commit,"root":source.get("root","gatsby-site/src/templates")},
-        "summary":{"documents_parsed":len(docs),"operations_parsed":op_count,"unique_fragment_names":len(fragment_sites),"fragment_definition_sites":sum(len(x) for x in fragment_sites.values()),"duplicate_fragment_names":len(duplicates),"conflicting_duplicate_fragment_names":len(conflicts),"unresolved_fragment_references":unresolved_count,"unique_expanded_response_paths":len(paths)},
+        "summary":{"documents_parsed":len(docs),"operations_parsed":op_count,"documents_with_multiple_root_operations":sum(bool(doc["document_errors"]) for doc in docs),"unique_fragment_names":len(fragment_sites),"fragment_definition_sites":sum(len(x) for x in fragment_sites.values()),"duplicate_fragment_names":len(duplicates),"conflicting_duplicate_fragment_names":len(conflicts),"unresolved_fragment_references":unresolved_count,"unique_expanded_response_paths":len(paths)},
+        "compiler_semantics":{
+            "fragment_scope":"global_across_parsed_files",
+            "identical_duplicate":"retain_first_registered_definition_and_ignore_later_identical_definition",
+            "conflicting_duplicate":"report_conflict_and_remove_name_from_registry",
+            "fragment_spreads":"resolve_recursive_global_fragment_closure",
+            "cycle_handling":"report_cycle_without_infinite_recursion",
+            "missing_fragment":"report_unresolved_reference",
+            "root_operations_per_file":"at_most_one",
+            "reference":"Gatsby 3.14.5 query compiler processQueries/extractOperations/processDefinitions"
+        },
+        "fragment_definitions":[
+            {"name":name,"definitions":[
+                {"source_file":site["source_file"],"source_blob_sha":site["source_blob_sha"],"source_location":site["loc"],"type_condition":site["type_condition"],"directives":site["directives"],"selections":site["selections"]}
+                for site in sites
+            ]}
+            for name,sites in fragment_sites.items()
+        ],
         "duplicate_fragment_definitions":duplicates,
         "documents":expanded,
     }
