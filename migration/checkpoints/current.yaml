@@ -1,13 +1,13 @@
 checkpoint_version: "2"
-run_id: phdnews-migration-20261214-038
-state: taxonomy_markdown_draft_batches_001_005_merged
+run_id: phdnews-migration-20261214-039
+state: taxonomy_markdown_draft_batch_006_merged
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: aa60978bb3a3cccdda35aff061c27d92568f8920
+  base_commit: d51109b6946f53851af1fdeaf505587805cf978a
   working_branch: main
-  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81]
-  latest_merge_commit: aa60978bb3a3cccdda35aff061c27d92568f8920
+  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83]
+  latest_merge_commit: d51109b6946f53851af1fdeaf505587805cf978a
   current_pull_request: null
 source_pins:
   legacy_repository: p1458/phdnews
@@ -49,6 +49,7 @@ completed:
   - 13_taxonomy_render_time_derived_field_rules_documented
   - all_268_taxonomy_entities_nested_field_nullability_profiled
   - first_50_taxonomy_entities_provisional_markdown_drafts_generated
+  - first_60_taxonomy_entities_provisional_markdown_drafts_generated
   - all_162_article_field_occurrences_assigned_dispositions
   - all_475_discussion_entry_field_occurrences_assigned_dispositions
   - 15_article_discussion_render_time_derived_rules_documented
@@ -158,11 +159,11 @@ progress:
   phdnews_schema_contract_tests_executed: false
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
-  taxonomy_markdown_draft_entities: 50
-  taxonomy_markdown_draft_batches: 5
+  taxonomy_markdown_draft_entities: 60
+  taxonomy_markdown_draft_batches: 6
   taxonomy_markdown_draft_categories: 13
-  taxonomy_markdown_draft_tags: 37
-  taxonomy_markdown_draft_next_source_row: 51
+  taxonomy_markdown_draft_tags: 47
+  taxonomy_markdown_draft_next_source_row: 61
   taxonomy_markdown_draft_id_collisions: 0
   taxonomy_markdown_draft_schema_validation_executed: false
   taxonomy_markdown_draft_canonical_records_promoted: 0
@@ -188,7 +189,7 @@ incomplete:
   - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
-  - remaining_218_taxonomy_markdown_drafts_not_generated
+  - remaining_208_taxonomy_markdown_drafts_not_generated
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
   - full_274_path_media_git_tree_reverse_validation_completed
@@ -216,7 +217,7 @@ validation:
   discussion_author_name_based_joins: 0
   non_taxonomy_graphql_field_disposition_rows: 214
   non_taxonomy_graphql_field_disposition_gaps: 0
-next_step: continue taxonomy Markdown draft extraction from source entity row 51 (Batch 006); implement and execute the Markdown YAML/directive parser, schema validator, and stable-ID reference resolver; validate the first 50 drafts against the taxonomy schema before generating the remaining 218; then reconcile taxonomy membership and canonical records without inventing WordPress IDs or foreign keys
+next_step: validate the first 60 provisional taxonomy drafts against the Markdown YAML/directive grammar and taxonomy schema; implement and execute the parser, schema validator, and stable-ID reference resolver; then continue extraction from source entity row 61 (Batch 007) and reconcile taxonomy membership and canonical records without inventing WordPress IDs or foreign keys
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
