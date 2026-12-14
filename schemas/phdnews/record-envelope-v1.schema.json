@@ -297,6 +297,5 @@
       ],
       "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  }
 }
