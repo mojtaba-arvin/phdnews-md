@@ -1,0 +1,69 @@
+{
+  "schema": "phdnews-graphql-page-data-full-corpus-reconciliation/v1",
+  "source": {
+    "repository": "p1458/phdnews",
+    "gatsby_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "corpus": {
+    "all_json_documents": 432,
+    "route_page_data_documents": 421,
+    "static_query_payloads": 10,
+    "app_data_documents": 1,
+    "route_page_data_parse_errors": 0,
+    "route_page_data_manifest_paths": 421,
+    "all_432_manifest_path_and_blob_matches": 432
+  },
+  "template_query_reconciliation": {
+    "source_inventory": "migration/reports/graphql-expanded-field-path-inventory.md",
+    "operations": 13,
+    "unique_response_paths": 604,
+    "path_status_counts": {
+      "present_in_build_corpus": 577,
+      "blocked_by_null_parent": 19,
+      "blocked_by_empty_array": 8
+    },
+    "unaccounted_paths": 0,
+    "route_page_data_files_examined": 421,
+    "object_shape_paths": 138,
+    "array_shape_paths": 25
+  },
+  "static_query_reconciliation": {
+    "source_inventory": "migration/reports/static-query-exhaustive-array-reconciliation.md",
+    "active_queries": 10,
+    "response_path_occurrences": 116,
+    "present": 116,
+    "null_or_absent": 0,
+    "array_paths": 14,
+    "array_instances": 38,
+    "array_elements_inspected": 304,
+    "empty_arrays": 0
+  },
+  "route_family_exceptions": {
+    "operations": [
+      "GET_CAT_REPLIES",
+      "GET_TAG_REPLIES",
+      "GET_TAG_TOPICS"
+    ],
+    "ledger_rows": 298,
+    "interpretation": "No matching route family exists in this pinned Build. These are pagination-only templates; absence is not evidence that the source query or template is dead."
+  },
+  "ledger": {
+    "rows": 1719,
+    "unmapped": 0,
+    "sample_status_counts": {
+      "present_in_build_corpus": 1252,
+      "blocked_by_null_parent": 41,
+      "blocked_by_empty_array": 12,
+      "no_matching_route_family": 298,
+      "all_elements_inspected": 116
+    }
+  },
+  "method": "Compared every unique response path in the committed 13-template expanded path inventory against the aggregate structural shape of all 421 route page-data documents. Array boundaries were expanded using [] paths. Nested fields whose parent object is null or whose ancestor array is empty are retained as explicit blocked observations, not classified as schema-wide absent. The ten static-query payloads were reconciled separately across all array elements. The 432-entry source manifest/path/blob reconciliation is a separate exact Git tree gate.",
+  "limitations": [
+    "The committed GraphQL parser implementation has not yet been executed; the 604-path inventory used here is the existing pinned expanded-path artifact and must be regenerated/compared under #11.",
+    "The route-page-data aggregate is corpus-wide, not a per-record assertion that every route contains every selected field.",
+    "The 298 rows for three pagination-only operations retain no_matching_route_family status; no matching route is present in this pinned Build.",
+    "The one app-data document contains runtime/build metadata rather than a template GraphQL response."
+  ]
+}
