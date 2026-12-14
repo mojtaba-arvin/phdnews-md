@@ -1,0 +1,136 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "011",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 101,
+    "end_row": 110,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-8993a9ad2fd8cbb8a55bf2c374ccfd07",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-8993a9ad2fd8cbb8a55bf2c374ccfd07.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/page-data.json"
+      ],
+      "source_row": 101
+    },
+    {
+      "id": "tag:build-uri-b31c23764e1638c21ae2eec8d09a64ef",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-b31c23764e1638c21ae2eec8d09a64ef.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 102
+    },
+    {
+      "id": "tag:build-uri-0e19cb92fd31f6a04d617a32e3a5bb37",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-0e19cb92fd31f6a04d617a32e3a5bb37.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json"
+      ],
+      "source_row": 103
+    },
+    {
+      "id": "tag:build-uri-040877fe62ec7e7fe6928ada5e59b1fc",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%84%db%8c%d9%84_%d8%b9%d8%af%d9%85_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%aa%da%a9%d9%85%db%8c%d9%84_%d8%b8%d8%b1%d9%81%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-040877fe62ec7e7fe6928ada5e59b1fc.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/page-data.json"
+      ],
+      "source_row": 104
+    },
+    {
+      "id": "tag:build-uri-cc8a1a7d50c6216c66ae0bcfa2069d93",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%81%d9%84%d8%a7%db%8c%d9%86_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-cc8a1a7d50c6216c66ae0bcfa2069d93.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دوره_آفلاین_استعداد_تحصیلی/page-data.json"
+      ],
+      "source_row": 105
+    },
+    {
+      "id": "tag:build-uri-adae5a6e055d27c0da1fec55a25bc0dd",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b5%d9%88%d8%b1%d8%aa_%d9%82%d8%b3%d8%b7%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-adae5a6e055d27c0da1fec55a25bc0dd.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دوره_زبان_دکتری_بصورت_قسطی/page-data.json"
+      ],
+      "source_row": 106
+    },
+    {
+      "id": "tag:build-uri-5de818e963533c75b973578869965daa",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%88%d8%b1%d9%87_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%a7%db%8c%d8%b1%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-5de818e963533c75b973578869965daa.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دوره_پسادکتری_در_ایران/page-data.json"
+      ],
+      "source_row": 107
+    },
+    {
+      "id": "tag:build-uri-024b0008d4a78d530974bf561f3b451e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a8%db%8c%d8%b1%d8%ac%d9%86%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-024b0008d4a78d530974bf561f3b451e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/page-data.json"
+      ],
+      "source_row": 108
+    },
+    {
+      "id": "tag:build-uri-f3ed883b031dd385f8d86341b65dfad8",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%85%d8%af%d9%86%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-f3ed883b031dd385f8d86341b65dfad8.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json"
+      ],
+      "source_row": 109
+    },
+    {
+      "id": "tag:build-uri-ca75cb2638e7e8e213640be8ae22425b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ca75cb2638e7e8e213640be8ae22425b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/page-data.json"
+      ],
+      "source_row": 110
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "raw_projection_json_parse_checked": true,
+    "frontmatter_json_serialization_checked": true,
+    "cross_batch_stable_id_uniqueness_checked": true,
+    "cross_batch_uri_locator_uniqueness_checked": true,
+    "full_json_schema_validation": "pending corpus validation after batch 011",
+    "canonical_content_written": false
+  }
+}
