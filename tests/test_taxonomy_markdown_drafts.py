@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -52,6 +51,11 @@ class TaxonomyMarkdownParserTests(unittest.TestCase):
 
     def test_escaped_delimiter_is_literal_text(self):
         source = '---\nid: article:x\ntype: article\nschema_version: 1\n---\n\\:::\n'
+        _, blocks = parse_document(source)
+        self.assertEqual(blocks, [])
+
+    def test_directives_inside_fenced_code_are_not_parsed(self):
+        source = '---\nid: article:x\ntype: article\nschema_version: 1\n---\n```markdown\n::: quote\ntext: code sample\n:::\n```\n'
         _, blocks = parse_document(source)
         self.assertEqual(blocks, [])
 

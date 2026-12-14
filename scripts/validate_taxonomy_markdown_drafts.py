@@ -114,8 +114,23 @@ def parse_document(text: str, *, label: str = "<document>") -> tuple[dict[str, A
     body = lines[end + 1:]
     blocks: list[dict[str, Any]] = []
     index = 0
+    fence_char: str | None = None
+    fence_length = 0
     while index < len(body):
         line = body[index]
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence_char is not None:
+            closing = re.match(r"^ {0,3}([`~]+)\s*$", line)
+            if closing and closing.group(1)[0] == fence_char and len(closing.group(1)) >= fence_length:
+                fence_char = None
+                fence_length = 0
+            index += 1
+            continue
+        if fence:
+            fence_char = fence.group(1)[0]
+            fence_length = len(fence.group(1))
+            index += 1
+            continue
         if line.startswith("\\:::"):
             index += 1
             continue
