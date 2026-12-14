@@ -53,3 +53,27 @@ All spread names are represented by a fragment definition in the inspected templ
 ## Next implementation step
 
 Implement and test a comment/string-aware GraphQL tokenizer and selection parser. Build a global fragment registry, detect duplicate-name conflicts and cycles, expand nested response paths while preserving aliases and original field names, then reconcile those paths with page-data template families. Assign each field an explicit disposition only after that comparison.
+
+
+## Gatsby 3.14.5 compiler semantics (verified against source)
+
+The pinned Gatsby source manifest declares `gatsby: ^3.14.5` and `babel-plugin-remove-graphql-queries: ^4.2.0-next.0` at source commit `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`. The compiler behavior was checked against Gatsby tag `gatsby@3.14.5`, `packages/gatsby/src/query/query-compiler.js`.
+
+- Gatsby builds one global `definitionsByName` registry across parsed files; fragment definitions have global scope and may be spread by other queries/fragments.
+- When a fragment name is already registered, Gatsby compares `print(def)`. An identical printed definition is treated as an accidental duplicate and ignored after the first registration.
+- A different printed definition with the same name emits `duplicateFragmentError` and removes the name from the registry; the compiler does not silently choose one.
+- Fragment spreads are resolved recursively against the global registry. Missing fragments are reported. Cycles are guarded during traversal and then rejected by full GraphQL document validation.
+- More than one root query for the same source file produces `multipleRootQueriesError`.
+
+### Duplicate declarations in this source
+
+| Fragment | Declaration sites | Observed structure | Gatsby interpretation |
+|---|---|---|---|
+| `termSeoFields` | `cat-index.js`, `tag-index.js` | Identical | First registered definition retained; later identical definition ignored |
+| `postSeoFields` | `index.js`, `shared.js` | Identical | First registered definition retained; later identical definition ignored |
+
+These are global duplicate declaration sites, not per-file fragment scopes. Both source sites remain in the inventory and in the parser IR.
+
+### Parser fidelity boundary
+
+The Python parser mirrors the verified global registry, identical/conflicting duplicate handling, spread closure, missing-fragment detection, cycle detection, and one-root-operation-per-file rule. Its duplicate comparison uses a location-free, order-preserving normalized AST representation rather than executing Gatsby's JavaScript `graphql.print` implementation. For the two pinned duplicate pairs, the source ASTs are identical; exact cross-language printer equivalence remains a parser limitation and is not claimed. Full Gatsby schema validation is also not replaced by this inventory parser.
