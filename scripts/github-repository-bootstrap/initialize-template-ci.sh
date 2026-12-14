@@ -117,7 +117,8 @@ unexpected_paths=""
 while IFS= read -r changed_path; do
   case "$changed_path" in
     "$POLICY"|"$MANIFEST"|"") ;;
-    *) unexpected_paths+="$changed_path"$'\n' ;;
+    *) unexpected_paths="${unexpected_paths}${changed_path}
+" ;;
   esac
 done < <(git diff --name-only "origin/$DEFAULT_BRANCH")
 if [[ -n "$unexpected_paths" ]]; then
