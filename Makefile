@@ -1,7 +1,10 @@
-.PHONY: test manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: test taxonomy-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
+
+taxonomy-validate:
+	python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 60 --report migration/reports/taxonomy-markdown-draft-validation.json
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate

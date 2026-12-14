@@ -5,15 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import sys
-from collections import defaultdict
+import re
 from pathlib import Path
 from typing import Any
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
-from yaml.events import AliasEvent
 from yaml.tokens import AnchorToken, AliasToken, TagToken
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +29,20 @@ class DraftError(ValueError):
 
 class UniqueKeyLoader(yaml.SafeLoader):
     pass
+
+
+# PyYAML defaults to YAML 1.1. Use YAML 1.2 boolean spelling and keep
+# timestamps as strings rather than implicitly constructing datetime values.
+UniqueKeyLoader.yaml_implicit_resolvers = {
+    key: [(tag, pattern) for tag, pattern in resolvers
+          if tag not in {"tag:yaml.org,2002:bool", "tag:yaml.org,2002:timestamp"}]
+    for key, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+UniqueKeyLoader.add_implicit_resolver(
+    "tag:yaml.org,2002:bool",
+    re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"),
+    list("tTfF"),
+)
 
 
 def _unique_mapping(loader: UniqueKeyLoader, node: yaml.MappingNode, deep: bool = False):
@@ -139,6 +151,55 @@ def _load_schemas() -> tuple[dict[str, dict[str, Any]], Registry]:
     return {"taxonomy": taxonomy, "block": block}, registry
 
 
+
+def resolve_references(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Resolve only explicit stable IDs; URI locators are lookup metadata, never identity."""
+    id_index: dict[str, dict[str, Any]] = {}
+    uri_index: dict[str, str] = {}
+    duplicate_ids: set[str] = set()
+    duplicate_uris: set[str] = set()
+    for record in records:
+        stable_id = record["id"]
+        if stable_id in id_index:
+            duplicate_ids.add(stable_id)
+        else:
+            id_index[stable_id] = record
+        locator = record.get("uri_locator")
+        if locator:
+            if locator in uri_index:
+                duplicate_uris.add(locator)
+            else:
+                uri_index[locator] = stable_id
+
+    unresolved: list[dict[str, str]] = []
+    wrong_type: list[dict[str, str]] = []
+    for record in records:
+        for parent_id in record.get("parent_ids", []):
+            target = id_index.get(parent_id)
+            if target is None:
+                unresolved.append({"source": record["id"], "target": parent_id, "field": "parent_ids"})
+            elif target.get("type") != parent_id.split(":", 1)[0]:
+                wrong_type.append({"source": record["id"], "target": parent_id, "field": "parent_ids"})
+        for reference in record.get("references", []):
+            if reference.get("external") is True:
+                continue
+            target_id = reference.get("target_id")
+            target = id_index.get(target_id)
+            if target is None:
+                unresolved.append({"source": record["id"], "target": str(target_id), "field": "references"})
+            elif target.get("type") != reference.get("target_type"):
+                wrong_type.append({"source": record["id"], "target": str(target_id), "field": "references"})
+
+    return {
+        "unique_stable_ids": len(id_index),
+        "duplicate_stable_ids": sorted(duplicate_ids),
+        "unique_uri_locators": len(uri_index),
+        "duplicate_uri_locators": sorted(duplicate_uris),
+        "unresolved_internal_references": unresolved,
+        "wrong_type_internal_references": wrong_type,
+    }
+
+
 def validate_documents(paths: list[Path]) -> dict[str, Any]:
     schemas, registry = _load_schemas()
     taxonomy_validator = Draft202012Validator(
@@ -152,7 +213,8 @@ def validate_documents(paths: list[Path]) -> dict[str, Any]:
     for path in sorted(paths):
         try:
             raw = path.read_text(encoding="utf-8")
-            record, blocks = parse_document(raw, label=str(path.relative_to(ROOT)))
+            label = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+            record, blocks = parse_document(raw, label=label)
             for error in taxonomy_validator.iter_errors(record):
                 location = ".".join(str(part) for part in error.absolute_path) or "$"
                 raise DraftError(f"schema {location}: {error.message}")
@@ -180,55 +242,21 @@ def validate_documents(paths: list[Path]) -> dict[str, Any]:
         except (OSError, UnicodeError, json.JSONDecodeError, DraftError, yaml.YAMLError) as exc:
             errors.append({"path": str(path), "error": str(exc)})
 
-    id_index: dict[str, tuple[Path, dict[str, Any]]] = {}
-    uri_index: dict[str, str] = {}
-    duplicate_ids: list[str] = []
-    duplicate_uris: list[str] = []
-    for path, record in records:
-        stable_id = record["id"]
-        if stable_id in id_index:
-            duplicate_ids.append(stable_id)
-        else:
-            id_index[stable_id] = (path, record)
-        locator = record.get("uri_locator")
-        if locator:
-            if locator in uri_index:
-                duplicate_uris.append(locator)
-            else:
-                uri_index[locator] = stable_id
-
-    unresolved: list[dict[str, str]] = []
-    wrong_type: list[dict[str, str]] = []
-    for path, record in records:
-        for parent_id in record.get("parent_ids", []):
-            target = id_index.get(parent_id)
-            if target is None:
-                unresolved.append({"source": record["id"], "target": parent_id, "field": "parent_ids"})
-            elif target[1].get("type") != parent_id.split(":", 1)[0]:
-                wrong_type.append({"source": record["id"], "target": parent_id, "field": "parent_ids"})
-        for reference in record.get("references", []):
-            if reference.get("external") is True:
-                continue
-            target_id = reference.get("target_id")
-            target = id_index.get(target_id)
-            if target is None:
-                unresolved.append({"source": record["id"], "target": str(target_id), "field": "references"})
-            elif target[1].get("type") != reference.get("target_type"):
-                wrong_type.append({"source": record["id"], "target": str(target_id), "field": "references"})
+    resolution = resolve_references([record for _, record in records])
 
     return {
         "documents_seen": len(paths),
         "documents_parsed_and_schema_valid": len(records),
         "document_errors": errors,
-        "unique_stable_ids": len(id_index),
-        "duplicate_stable_ids": sorted(set(duplicate_ids)),
-        "unique_uri_locators": len(uri_index),
-        "duplicate_uri_locators": sorted(set(duplicate_uris)),
-        "unresolved_internal_references": unresolved,
-        "wrong_type_internal_references": wrong_type,
+        "unique_stable_ids": resolution["unique_stable_ids"],
+        "duplicate_stable_ids": resolution["duplicate_stable_ids"],
+        "unique_uri_locators": resolution["unique_uri_locators"],
+        "duplicate_uri_locators": resolution["duplicate_uri_locators"],
+        "unresolved_internal_references": resolution["unresolved_internal_references"],
+        "wrong_type_internal_references": resolution["wrong_type_internal_references"],
         "canonical_records_promoted": 0,
         "reference_resolution_policy": "stable IDs only; URI locators are indexed but never treated as identity",
-        "success": not (errors or duplicate_ids or duplicate_uris or unresolved or wrong_type),
+        "success": not (errors or resolution["duplicate_stable_ids"] or resolution["duplicate_uri_locators"] or resolution["unresolved_internal_references"] or resolution["wrong_type_internal_references"]),
     }
 
 

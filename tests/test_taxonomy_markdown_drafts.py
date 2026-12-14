@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_taxonomy_markdown_drafts import DraftError, parse_document
+from validate_taxonomy_markdown_drafts import DraftError, parse_document, resolve_references
 
 
 class TaxonomyMarkdownParserTests(unittest.TestCase):
@@ -54,6 +54,38 @@ class TaxonomyMarkdownParserTests(unittest.TestCase):
         source = '---\nid: article:x\ntype: article\nschema_version: 1\n---\n\\:::\n'
         _, blocks = parse_document(source)
         self.assertEqual(blocks, [])
+
+    def test_reference_resolver_uses_stable_ids_and_checks_target_types(self):
+        records = [
+            {"id": "category:one", "type": "category", "uri_locator": "/channels/one/"},
+            {"id": "tag:two", "type": "tag", "uri_locator": "/hashtags/two/"},
+            {"id": "tag:three", "type": "tag", "parent_ids": ["category:one"],
+             "references": [{"target_id": "category:one", "target_type": "category"}]},
+        ]
+        result = resolve_references(records)
+        self.assertEqual(result["unique_stable_ids"], 3)
+        self.assertEqual(result["unresolved_internal_references"], [])
+        self.assertEqual(result["wrong_type_internal_references"], [])
+
+    def test_reference_resolver_reports_missing_and_wrong_type_targets(self):
+        records = [
+            {"id": "tag:one", "type": "tag",
+             "parent_ids": ["category:missing"],
+             "references": [{"target_id": "tag:one", "target_type": "category"}]},
+        ]
+        result = resolve_references(records)
+        self.assertEqual(len(result["unresolved_internal_references"]), 1)
+        self.assertEqual(len(result["wrong_type_internal_references"]), 1)
+
+    def test_reference_resolver_never_uses_uri_locator_as_identity(self):
+        records = [
+            {"id": "category:one", "type": "category", "uri_locator": "/channels/one/"},
+            {"id": "tag:two", "type": "tag", "references": [
+                {"target_id": "/channels/one/", "target_type": "category"}
+            ]},
+        ]
+        result = resolve_references(records)
+        self.assertEqual(len(result["unresolved_internal_references"]), 1)
 
 
 if __name__ == "__main__":
