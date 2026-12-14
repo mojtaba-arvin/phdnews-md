@@ -37,6 +37,8 @@ class GraphQLParserTests(unittest.TestCase):
         self.assertEqual(by_path["userAlias.name"]["source_field_path"], "user.name")
         self.assertEqual(by_path["userAlias"]["directives"][0]["name"], "include")
         self.assertEqual(by_path["userAlias.name"]["fragment_trace"][0]["name"], "UserFields")
+        self.assertEqual(by_path["userAlias.name"]["source_file"], "fragment.js")
+        self.assertEqual(by_path["userAlias.name"]["source_blob_sha"], "b" * 40)
         self.assertEqual(operation["variables"][0]["type"], "ID!")
 
     def test_comments_and_quoted_or_block_strings_are_not_tokenized_as_comments(self):
@@ -66,6 +68,7 @@ class GraphQLParserTests(unittest.TestCase):
         self.assertEqual(result["summary"]["conflicting_duplicate_fragment_names"], 0)
         self.assertTrue(result["duplicate_fragment_definitions"][0]["structurally_identical"])
         self.assertEqual(result["summary"]["unresolved_fragment_references"], 0)
+        self.assertEqual(len(result["fragment_definitions"][0]["definitions"]), 2)
 
     def test_conflicting_duplicate_fragment_is_not_silently_selected(self):
         snapshot = {
@@ -114,6 +117,41 @@ class GraphQLParserTests(unittest.TestCase):
         self.assertGreaterEqual(summary["unique_expanded_response_paths"], 600)
         self.assertEqual(result["source"]["commit"], "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4")
 
+
+    def test_object_value_field_order_is_preserved_for_duplicate_comparison(self):
+        snapshot = {
+            "source": {"commit": "1" * 40},
+            "files": [
+                snapshot_file("one.js", "query One { user { ...FilterFields } } fragment FilterFields on User { posts(where: {a: 1, b: 2}) { id } }"),
+                snapshot_file("two.js", "fragment FilterFields on User { posts(where: {b: 2, a: 1}) { id } }", "b" * 40),
+            ],
+        }
+        result = parse_snapshot(snapshot)
+        self.assertEqual(result["summary"]["conflicting_duplicate_fragment_names"], 1)
+
+    def test_multiple_root_operations_in_one_file_are_reported(self):
+        snapshot = {
+            "source": {"commit": "1" * 40},
+            "files": [snapshot_file("two-queries.js", "query First { one } query Second { two }")],
+        }
+        result = parse_snapshot(snapshot)
+        self.assertEqual(result["documents"][0]["document_errors"][0]["kind"], "multiple_root_operations")
+        self.assertEqual(result["summary"]["documents_with_multiple_root_operations"], 1)
+
+    def test_fragment_scope_is_global_across_source_files(self):
+        snapshot = {
+            "source": {"commit": "1" * 40},
+            "files": [
+                snapshot_file("shared.js", "fragment SharedFields on User { name }"),
+                snapshot_file("page.js", "query Page { user { ...SharedFields } }", "b" * 40),
+            ],
+        }
+        result = parse_snapshot(snapshot)
+        fields = result["documents"][1]["operations"][0]["fields"]
+        self.assertIn("user.name", [field["response_path"] for field in fields])
+        name_field = next(field for field in fields if field["response_path"] == "user.name")
+        self.assertEqual(name_field["source_file"], "shared.js")
+        self.assertEqual(name_field["fragment_trace"][0]["definition_source_file"], "shared.js")
 
 if __name__ == "__main__":
     unittest.main()
