@@ -138,5 +138,20 @@ class GraphQLParserTests(unittest.TestCase):
         self.assertEqual(result["documents"][0]["document_errors"][0]["kind"], "multiple_root_operations")
         self.assertEqual(result["summary"]["documents_with_multiple_root_operations"], 1)
 
+    def test_fragment_scope_is_global_across_source_files(self):
+        snapshot = {
+            "source": {"commit": "1" * 40},
+            "files": [
+                snapshot_file("shared.js", "fragment SharedFields on User { name }"),
+                snapshot_file("page.js", "query Page { user { ...SharedFields } }", "b" * 40),
+            ],
+        }
+        result = parse_snapshot(snapshot)
+        fields = result["documents"][1]["operations"][0]["fields"]
+        self.assertIn("user.name", [field["response_path"] for field in fields])
+        name_field = next(field for field in fields if field["response_path"] == "user.name")
+        self.assertEqual(name_field["source_file"], "shared.js")
+        self.assertEqual(name_field["fragment_trace"][0]["definition_source_file"], "shared.js")
+
 if __name__ == "__main__":
     unittest.main()
