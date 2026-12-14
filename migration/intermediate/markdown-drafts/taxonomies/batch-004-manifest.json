@@ -1,0 +1,125 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "004",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 31,
+    "end_row": 40,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the UTF-8 URI locator; deterministic provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-6688ac919801703896e2469bfb158e9f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%af%d8%b1%db%8c%d8%b3_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-6688ac919801703896e2469bfb158e9f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_تدریس_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-e5aaf8318b1d6903a6349c584f46b868",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%aa%d8%b1%d8%ac%d9%85%d9%87_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-e5aaf8318b1d6903a6349c584f46b868.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-3effe6e056506a2308a7f7bcdf9f394c",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%ab%d8%a8%d8%aa_%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-3effe6e056506a2308a7f7bcdf9f394c.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-d00e0d5f74675ac4a04d738bb096e97d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-d00e0d5f74675ac4a04d738bb096e97d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-08f2740d040311c6997379ab32949f91",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%af%d8%b1%da%a9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-08f2740d040311c6997379ab32949f91.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-bad24a8dc315eb195063c266cf31e23e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-bad24a8dc315eb195063c266cf31e23e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_مصاحبه_دکتری_1402/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-3569f9f7198c375a87538fda46ab8b83",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%d9%85%d9%82%d8%a7%d9%84%d9%87_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-3569f9f7198c375a87538fda46ab8b83.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-4f1b0d61e97c58f9a46182c7685657ea",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%da%86%d8%a7%d9%be_%da%a9%d8%aa%d8%a7%d8%a8_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-4f1b0d61e97c58f9a46182c7685657ea.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-ba99f1cae628a188104fe20d59c7b06f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%aa%db%8c%d8%a7%d8%b2_%da%a9%d8%aa%d8%a7%d8%a8_%d9%85%d8%b1%d8%ac%d8%b9_%d8%af%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ba99f1cae628a188104fe20d59c7b06f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/page-data.json"
+      ]
+    },
+    {
+      "id": "tag:build-uri-3ddf8fca1b56c15453ad0bc26178ad8d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%a7%d9%85%d8%b1%db%8c%d9%87_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-3ddf8fca1b56c15453ad0bc26178ad8d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json"
+      ]
+    }
+  ],
+  "validation": {
+    "frontmatter_json_round_trip": true,
+    "required_envelope_fields_present": true,
+    "stable_id_pattern_checked": true,
+    "raw_projection_json_parse_checked": true,
+    "json_schema_validation": "deferred_until_markdown_parser_and_validator_are_implemented",
+    "canonical_content_written": false
+  }
+}
