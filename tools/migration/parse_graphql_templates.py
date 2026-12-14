@@ -284,18 +284,18 @@ def canonical(value: Any) -> str:
     return json.dumps(clean(value),ensure_ascii=False,sort_keys=True,separators=(",",":"))
 
 
-def expand(operation, fragments, conflicts):
+def expand(operation, fragments, conflicts, operation_file, operation_blob):
     fields, unresolved = [], []
 
-    def walk(selections, response, source, trace, conditions, stack):
+    def walk(selections, response, source, trace, conditions, stack, current_file, current_blob):
         for item in selections:
             if item["kind"] == "field":
                 rp, sp = response + [item["alias"] or item["name"]], source + [item["name"]]
-                fields.append({"response_path":".".join(rp),"source_field_path":".".join(sp),"field_name":item["name"],"alias":item["alias"],"arguments":item["arguments"],"directives":item["directives"],"type_conditions":conditions,"fragment_trace":trace,"source_location":item["loc"]})
+                fields.append({"response_path":".".join(rp),"source_field_path":".".join(sp),"field_name":item["name"],"alias":item["alias"],"arguments":item["arguments"],"directives":item["directives"],"type_conditions":conditions,"fragment_trace":trace,"source_location":item["loc"],"source_file":current_file,"source_blob_sha":current_blob})
                 if item["selections"]:
-                    walk(item["selections"],rp,sp,trace,conditions,stack)
+                    walk(item["selections"],rp,sp,trace,conditions,stack,current_file,current_blob)
             elif item["kind"] == "inline":
-                walk(item["selections"],response,source,trace,conditions+([item["condition"]] if item["condition"] else []),stack)
+                walk(item["selections"],response,source,trace,conditions+([item["condition"]] if item["condition"] else []),stack,current_file,current_blob)
             else:
                 name = item["name"]
                 if name in stack:
@@ -308,10 +308,10 @@ def expand(operation, fragments, conflicts):
                 if fragment is None:
                     unresolved.append({"kind":"unresolved_fragment","name":name,"source_location":item["loc"]})
                     continue
-                trace2 = trace + [{"name":name,"spread_location":item["loc"],"definition_location":fragment["loc"],"directives":item["directives"]}]
-                walk(fragment["selections"],response,source,trace2,conditions+[fragment["type_condition"]],stack+[name])
+                trace2 = trace + [{"name":name,"spread_location":item["loc"],"spread_source_file":current_file,"definition_location":fragment["loc"],"definition_source_file":fragment["source_file"],"definition_blob_sha":fragment["source_blob_sha"],"directives":item["directives"]}]
+                walk(fragment["selections"],response,source,trace2,conditions+[fragment["type_condition"]],stack+[name],fragment["source_file"],fragment["source_blob_sha"])
 
-    walk(operation["selections"],[],[],[],[],[])
+    walk(operation["selections"],[],[],[],[],[],operation_file,operation_blob)
     return fields, unresolved
 
 
@@ -346,7 +346,7 @@ def parse_snapshot(snapshot):
     for doc in docs:
         ops = []
         for operation in doc["operations"]:
-            fields, unresolved = expand(operation,fragments,conflicts)
+            fields, unresolved = expand(operation,fragments,conflicts,doc["source_file"],doc["source_blob_sha"])
             unresolved_count += len(unresolved)
             paths.update(f["response_path"] for f in fields)
             ops.append({"name":operation["name"],"operation":operation["operation"],"variables":operation["variables"],"directives":operation["directives"],"fields":fields,"unresolved_fragment_references":unresolved})
