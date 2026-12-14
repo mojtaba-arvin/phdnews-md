@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -304,7 +305,7 @@ class GatewayInstallContractTests(unittest.TestCase):
 
     def test_manifest_state_cli_accepts_the_current_template_manifest(self):
         result = subprocess.run(
-            ["python", "scripts/github-repository-bootstrap/manifest_state.py", "validate"],
+            [sys.executable, "scripts/github-repository-bootstrap/manifest_state.py", "validate"],
             cwd=ROOT,
             capture_output=True,
             text=True,
