@@ -226,7 +226,7 @@
       },
       "scripts/github-repository-bootstrap/initialize-template-ci.sh": {
         "owner": "bootstrap-managed",
-        "sha256": "749a192e8ab634a54297806397f38b4a2cf40726de0de460fd719b5eb3875092",
+        "sha256": "f768595ea00b11e2d5276dc7dfbf8337204281108b062dd62c2cb0ba510d2db5",
         "source_path": "scripts/github-repository-bootstrap/initialize-template-ci.sh"
       },
       "scripts/github-repository-bootstrap/initialize_template.py": {
@@ -290,7 +290,7 @@
       ".agents/skills/README.md": {
         "owner": "bootstrap-managed",
         "source_path": ".agents/skills/README.md",
-        "sha256": "8331bd87a315aa6e00a6b501d66984b5bf882d884bf87fb74932ef8ee174cfef"
+        "sha256": "a197607bb287a314f68ec1a4bcbb4142e757d6bb394f29e9c1c53d1f7fc366ca"
       },
       ".agents/skills/fast-code-review/SKILL.md": {
         "owner": "bootstrap-managed",
