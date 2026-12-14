@@ -17,17 +17,13 @@ The parser tokenizes comments, quoted and block strings, names, values, argument
 ## Execution status
 - Parser source committed: yes.
 - Unit tests committed: 10.
-- Parser executed against the pinned 13-file snapshot in this environment: no.
-- Generated IR present at the expected output path: no.
-- Unit tests executed in this environment: no.
-- Existing expanded-field report: prior generated evidence (13 documents, 13 operations, 4 fragment names, 6 definition sites, 2 identical duplicates, 0 conflicts, 0 unresolved spreads, 604 unique response paths). It is not yet asserted to be reproduced by the committed parser.
+- Parser executed against the pinned 13-file snapshot locally: yes (user-reported command completed successfully).
+- Generated IR generated locally at the expected output path: yes; `--check` verified the generated file against the committed parser.
+- Unit tests executed locally: yes (`Ran 10 tests ... OK`).
+- Parser check result: `verified 13 documents and 604 paths`, matching the document and unique-path totals in the existing expanded-field inventory.
 
-## Required completion
-1. Run `python tools/migration/parse_graphql_templates.py`.
-2. Run `python -m unittest tests.test_parse_graphql_templates`.
-3. Run `python tools/migration/parse_graphql_templates.py --check`.
-4. Compare the generated IR against the existing 604-path report and reconcile any differences.
-5. Keep #11 open until all three commands pass and the regenerated output is committed or deterministically checked.
+## Validation evidence
+The repository owner ran the generation, unit-test, and deterministic-check commands locally. The reported results were 10 passing tests and `verified 13 documents and 604 paths`. The generated IR is reproducible and present in the owner's local working tree; it is not committed as a repository artifact in this change. This validates parser execution and deterministic output checking, but does not constitute a field-by-field set comparison with the separately maintained full-corpus page-data reconciliation.
 
 
 ## Compiler behavior verified
