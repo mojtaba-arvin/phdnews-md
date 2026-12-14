@@ -10,14 +10,15 @@
 - Parser: `tools/migration/parse_graphql_templates.py`
 - Tests: `tests/test_parse_graphql_templates.py`
 - Test cases: 10
-- Output: `migration/intermediate/graphql-template-selection-ir.json`
+- Expected output: `migration/intermediate/graphql-template-selection-ir.json` (not yet generated or committed)
 
 The parser tokenizes comments, quoted and block strings, names, values, arguments, directives, aliases, and selection punctuation. It parses operations and fragment definitions, nested selection sets, inline fragments, variable definitions, and fragment spreads. Expansion retains response paths and source field paths separately, with source file/blob provenance, locations, fragment trace, arguments, directives, and type conditions. Duplicate definitions are compared structurally; conflicts, cycles, and unresolved spreads are reported rather than silently resolved.
 
 ## Execution status
 - Parser source committed: yes.
-- Unit tests committed: 7.
+- Unit tests committed: 10.
 - Parser executed against the pinned 13-file snapshot in this environment: no.
+- Generated IR present at the expected output path: no.
 - Unit tests executed in this environment: no.
 - Existing expanded-field report: prior generated evidence (13 documents, 13 operations, 4 fragment names, 6 definition sites, 2 identical duplicates, 0 conflicts, 0 unresolved spreads, 604 unique response paths). It is not yet asserted to be reproduced by the committed parser.
 
