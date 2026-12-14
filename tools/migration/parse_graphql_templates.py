@@ -269,7 +269,10 @@ def extract_query(source: str) -> str:
         elif c == "\\":
             escaped = True
         elif c == chr(96):
-            return source[start:i]
+            body = source[start:i]
+            if chr(36) + "{" in body:
+                raise GraphQLSyntaxError("GraphQL template interpolation is not supported")
+            return body
         i += 1
     raise GraphQLSyntaxError("Unterminated graphql tagged template")
 
