@@ -4,48 +4,297 @@
   "title": "PhDNews canonical record envelope v1",
   "description": "Shared YAML frontmatter contract. Markdown body syntax is defined separately by markdown-grammar-v1.",
   "type": "object",
-  "required": ["id", "type", "schema_version", "provenance"],
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "provenance"
+  ],
   "properties": {
-    "id": { "$ref": "#/$defs/stableId" },
-    "type": { "type": "string", "enum": ["article", "page", "author", "discussion_entry", "category", "tag", "topic", "media_asset", "document", "menu", "menu_item", "page_definition", "layout", "template", "region", "component_definition", "component_instance", "widget_definition", "block_definition", "site_setting", "redirect", "advertiser", "campaign", "creative", "placement", "design_token", "theme", "icon", "icon_map", "relationship", "source_record", "extraction_run", "migration_exception"] },
-    "schema_version": { "const": 1 },
-    "status": { "type": "string", "enum": ["draft", "published", "scheduled", "private", "archived", "deleted", "unknown"] },
-    "locale": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
-    "slug": { "type": "string", "minLength": 1 },
-    "route": { "type": "string", "minLength": 1 },
-    "title": { "type": "string" },
-    "created_at": { "type": "string", "format": "date-time" },
-    "updated_at": { "type": "string", "format": "date-time" },
-    "source_ids": { "type": "array", "items": { "$ref": "#/$defs/sourceId" }, "uniqueItems": true },
-    "identifiers": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
-    "references": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
-    "provenance": { "$ref": "#/$defs/provenance" },
-    "extensions": { "type": "object", "description": "Namespaced retained source-specific values; not a substitute for mapping known fields.", "propertyNames": { "pattern": "^[a-z][a-z0-9_.-]*$" }, "additionalProperties": true }
+    "id": {
+      "$ref": "#/$defs/stableId"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "article",
+        "page",
+        "author",
+        "discussion_entry",
+        "category",
+        "tag",
+        "topic",
+        "media_asset",
+        "document",
+        "menu",
+        "menu_item",
+        "page_definition",
+        "layout",
+        "template",
+        "region",
+        "component_definition",
+        "component_instance",
+        "widget_definition",
+        "block_definition",
+        "site_setting",
+        "redirect",
+        "advertiser",
+        "campaign",
+        "creative",
+        "placement",
+        "design_token",
+        "theme",
+        "icon",
+        "icon_map",
+        "relationship",
+        "source_record",
+        "extraction_run",
+        "migration_exception"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "scheduled",
+        "private",
+        "archived",
+        "deleted",
+        "unknown"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceId"
+      },
+      "uniqueItems": true
+    },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced retained source-specific values; not a substitute for mapping known fields.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_.-]*$"
+      },
+      "additionalProperties": true
+    },
+    "body_grammar_version": {
+      "const": 1
+    }
   },
   "$defs": {
-    "stableId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[A-Za-z0-9][A-Za-z0-9._-]*$" },
-    "sourceId": { "type": "object", "required": ["source", "namespace", "value"], "properties": { "source": { "type": "string", "minLength": 1 }, "namespace": { "type": "string", "minLength": 1 }, "value": { "type": ["string", "integer"] }, "locator": { "type": "string" } }, "additionalProperties": false },
-    "identifier": { "type": "object", "required": ["scheme", "value"], "properties": { "scheme": { "type": "string", "minLength": 1 }, "value": { "type": "string", "minLength": 1 }, "preferred": { "type": "boolean" } }, "additionalProperties": false },
-    "reference": { "type": "object", "required": ["target_id", "target_type"], "properties": { "target_id": { "$ref": "#/$defs/stableId" }, "target_type": { "type": "string", "minLength": 1 }, "role": { "type": "string" }, "position": { "type": "integer", "minimum": 0 }, "locale": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" }, "external": { "type": "boolean", "default": false } }, "additionalProperties": false },
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "sourceId": {
+      "type": "object",
+      "required": [
+        "source",
+        "namespace",
+        "value"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "locator": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "identifier": {
+      "type": "object",
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preferred": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "target_id",
+        "target_type"
+      ],
+      "properties": {
+        "target_id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "target_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+        },
+        "external": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
     "provenance": {
       "type": "object",
-      "required": ["origin", "recorded_at"],
+      "required": [
+        "origin",
+        "recorded_at"
+      ],
       "properties": {
-        "origin": { "type": "string", "enum": ["legacy_migration", "editorial", "system_generated"] },
-        "recorded_at": { "type": "string", "format": "date-time" },
-        "extraction_run": { "type": "string" },
-        "source_repository": { "type": "string" },
-        "source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "source_build_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "source_snapshot_digest": { "type": "string" },
-        "source_path": { "type": "string" },
-        "source_table": { "type": "string" },
-        "source_key": { "type": ["string", "integer"] },
-        "extractor_version": { "type": "string" },
-        "mapping_rule_version": { "type": "string" },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "origin": {
+          "type": "string",
+          "enum": [
+            "legacy_migration",
+            "editorial",
+            "system_generated"
+          ]
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "extraction_run": {
+          "type": "string"
+        },
+        "source_repository": {
+          "type": "string"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_build_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_snapshot_digest": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "source_table": {
+          "type": "string"
+        },
+        "source_key": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "extractor_version": {
+          "type": "string"
+        },
+        "mapping_rule_version": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "allOf": [{ "if": { "properties": { "origin": { "const": "legacy_migration" } }, "required": ["origin"] }, "then": { "required": ["extraction_run", "source_repository", "source_commit", "extractor_version", "mapping_rule_version"] } }],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "legacy_migration"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "extraction_run",
+              "source_repository",
+              "source_commit",
+              "extractor_version",
+              "mapping_rule_version"
+            ]
+          }
+        }
+      ],
       "additionalProperties": false
     }
   },
