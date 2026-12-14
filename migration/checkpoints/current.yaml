@@ -174,13 +174,6 @@ incomplete:
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
   - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
-
-
-
-
-
-
-
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
@@ -212,7 +205,6 @@ validation:
   non_taxonomy_graphql_field_disposition_gaps: 0
 next_step: implement and validate the canonical Markdown schema and database generator; preserve the three exact media source-path exceptions without substitution; then complete database relationship/content reconciliation, renderer parity, and end-to-end reverse validation; separately resolve remaining external Vazir font provenance and runtime/provider contracts where source evidence is available
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
-
 content_media_copy_checkpoint:
   source_repository: phdnews/m
   source_commit: 6584e2c43e3fb81e7c1d1195af5d415eee057870
