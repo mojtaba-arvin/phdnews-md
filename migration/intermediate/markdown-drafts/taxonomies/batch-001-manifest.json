@@ -1,0 +1,138 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "001",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 1,
+    "end_row": 10,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 10,
+    "tags": 0,
+    "unique_ids": 10,
+    "duplicate_ids": 0,
+    "raw_projection_parse_failures": 0
+  },
+  "records": [
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00006100007a00006100006400002d00007500006e00006900007600006500007200007300006900007400007900002d00007000006800006400007400006500007300007400002f",
+      "type": "category",
+      "uri_locator": "/channels/azad-university-phdtest/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00006100007a00006100006400002d00007500006e00006900007600006500007200007300006900007400007900002d00007000006800006400007400006500007300007400002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json",
+        "gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json",
+        "gatsby-site/public/page-data/channels/azad-university-phdtest/page/3/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00006500006e00006700006c00006900007300006800002d00006c00006100006e00006700007500006100006700006500002d00007400006500007300007400002f",
+      "type": "category",
+      "uri_locator": "/channels/english-language-test/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00006500006e00006700006c00006900007300006800002d00006c00006100006e00006700007500006100006700006500002d00007400006500007300007400002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/english-language-test/page-data.json",
+        "gatsby-site/public/page-data/channels/english-language-test/topics/page/2/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006100006300006100006400006500006d00006900006300002d00006100007000007400006900007400007500006400006500002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-academic-aptitude/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006100006300006100006400006500006d00006900006300002d00006100007000007400006900007400007500006400006500002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006900006e00002d00006200007500007300006900006e00006500007300007300002d00006100006400006d00006900006e00006900007300007400007200006100007400006900006f00006e00002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-in-business-administration/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006900006e00002d00006200007500007300006900006e00006500007300007300002d00006100006400006d00006900006e00006900007300007400007200006100007400006900006f00006e00002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006900006e00007400006500007200007600006900006500007700002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-interview/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00006900006e00007400006500007200007600006900006500007700002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-interview/topics/page/2/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-interview/topics/page/3/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007300007400007500006400007900002d00006100006200007200006f00006100006400002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-study-abroad/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007300007400007500006400007900002d00006100006200007200006f00006100006400002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-study-abroad/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007400006500007300007400002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-test/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007400006500007300007400002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-test/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json",
+        "gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007400007500006900007400006900006f00006e00002f",
+      "type": "category",
+      "uri_locator": "/channels/phd-tuition/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006800006400002d00007400007500006900007400006900006f00006e00002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/phd-tuition/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006f00007300007400006400006f00006300007400006f00007200006100006c00002d00007200006500007300006500006100007200006300006800002f",
+      "type": "category",
+      "uri_locator": "/channels/postdoctoral-research/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007000006f00007300007400006400006f00006300007400006f00007200006100006c00002d00007200006500007300006500006100007200006300006800002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json"
+      ]
+    },
+    {
+      "id": "category:build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007200006500007300006500006100007200006300006800002d00006200006100007300006500006400002d00007000006800006400002f",
+      "type": "category",
+      "uri_locator": "/channels/research-based-phd/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/categories/build-uri-00002f00006300006800006100006e00006e00006500006c00007300002f00007200006500007300006500006100007200006300006800002d00006200006100007300006500006400002d00007000006800006400002f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/channels/research-based-phd/page-data.json"
+      ]
+    }
+  ],
+  "validation": {
+    "frontmatter_json_round_trip": true,
+    "required_envelope_fields_present": true,
+    "stable_id_pattern_checked": true,
+    "raw_projection_json_parse_checked": true,
+    "json_schema_validation": "deferred_until_markdown_parser_and_validator_are_implemented",
+    "canonical_content_written": false
+  }
+}
