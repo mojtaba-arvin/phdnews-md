@@ -10,6 +10,12 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 | `article-v1.schema.json` | Article-specific frontmatter |
 | `discussion-entry-v1.schema.json` | Comment/reply identity, parent/root references, and author projection boundary |
 | `relationship-v1.schema.json` | Typed directed relationship records with explicit endpoints and ordering |
+| `author-v1.schema.json` | Author profile and identity-status contract; display names are not join keys |
+| `taxonomy-term-v1.schema.json` | Category, tag, and topic records with explicit parent IDs |
+| `media-asset-v1.schema.json` | Media binary integrity, dimensions, rights, and rendition variants |
+| `page-definition-v1.schema.json` | Route-to-layout/template composition and ordered component instances |
+| `component-definition-v1.schema.json` | Versioned renderer key, props, slots, and compatibility contract |
+| `menu-v1.schema.json` | Ordered navigation items with typed internal/external destinations |
 | `block-v1.schema.json` | Versioned props contracts for image, quote, table, embed, FAQ, related content, subscription, source, form, gallery, and untrusted legacy HTML blocks |
 
 ## Normative rules
