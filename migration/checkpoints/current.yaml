@@ -234,6 +234,8 @@ content_media_copy_checkpoint:
   reverse_validation_source_blob_sha_matches: 274
   reverse_validation_destination_blob_sha_matches: 274
   reverse_validation_mismatches: 0
+  reverse_validation_source_git_tree_sha: 159c80f5c743a4937675f704b4945e605efddccd
+  reverse_validation_destination_git_tree_sha: 261847da53b2b2ce8df88885d52e7f238094d017
   unresolved_exact_source_paths: 3
   unresolved_url_occurrences: 30
   ci: intentionally_disabled_by_repository_owner
