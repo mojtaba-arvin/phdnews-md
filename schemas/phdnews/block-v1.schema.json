@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:content-block:v1",
+  "title": "PhDNews typed Markdown content block v1",
+  "type": "object",
+  "required": ["block_type", "version", "props"],
+  "properties": {
+    "block_type": { "type": "string", "enum": ["image", "quote", "table", "embed", "faq", "related_content", "subscription", "source", "form", "gallery", "legacy_html"] },
+    "version": { "const": 1 },
+    "props": { "type": "object" }
+  },
+  "allOf": [
+    { "if": { "properties": { "block_type": { "const": "image" } } }, "then": { "properties": { "props": { "type": "object", "required": ["media_id"], "properties": { "media_id": { "type": "string", "pattern": "^media_asset:" }, "alt": { "type": "string" }, "caption": { "type": "string" }, "credit": { "type": "string" }, "focal_point": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false }, "link_url": { "type": "string", "format": "uri-reference" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "quote" } } }, "then": { "properties": { "props": { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" }, "attribution": { "type": "string" }, "source_url": { "type": "string", "format": "uri-reference" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "table" } } }, "then": { "properties": { "props": { "type": "object", "required": ["columns", "rows"], "properties": { "columns": { "type": "array", "items": { "type": "string" }, "minItems": 1 }, "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["string", "number", "boolean", "null"] } } } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "embed" } } }, "then": { "properties": { "props": { "type": "object", "required": ["provider", "url"], "properties": { "provider": { "type": "string" }, "url": { "type": "string", "pattern": "^https?://" }, "title": { "type": "string" }, "caption": { "type": "string" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "faq" } } }, "then": { "properties": { "props": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["question", "answer"], "properties": { "question": { "type": "string" }, "answer": { "type": "string" }, "add_to_body": { "type": "boolean" } }, "additionalProperties": false } } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "related_content" } } }, "then": { "properties": { "props": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "string", "pattern": "^(article|page|discussion_entry):" } } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "subscription" } } }, "then": { "properties": { "props": { "type": "object", "required": ["offer_id"], "properties": { "offer_id": { "type": "string" }, "heading": { "type": "string" }, "body": { "type": "string" }, "cta_label": { "type": "string" }, "cta_url": { "type": "string", "format": "uri-reference" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "source" } } }, "then": { "properties": { "props": { "type": "object", "required": ["label", "url"], "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri-reference" }, "accessed_at": { "type": "string", "format": "date-time" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "form" } } }, "then": { "properties": { "props": { "type": "object", "required": ["form_id"], "properties": { "form_id": { "type": "string" }, "title": { "type": "string" }, "description": { "type": "string" } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "gallery" } } }, "then": { "properties": { "props": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "items": { "type": "object", "required": ["media_id"], "properties": { "media_id": { "type": "string", "pattern": "^media_asset:" }, "alt": { "type": "string" }, "caption": { "type": "string" } }, "additionalProperties": false } } }, "additionalProperties": false } } } },
+    { "if": { "properties": { "block_type": { "const": "legacy_html" } } }, "then": { "properties": { "props": { "type": "object", "required": ["html", "trust"], "properties": { "html": { "type": "string" }, "trust": { "const": "untrusted" } }, "additionalProperties": false } } } }
+  ],
+  "additionalProperties": false
+}
