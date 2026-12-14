@@ -1,0 +1,136 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "010",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 91,
+    "end_row": 100,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-9047176e9d1b0e06ee00dd4773d26475",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a8%d8%b1%d8%a7%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-9047176e9d1b0e06ee00dd4773d26475.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حداقل_نمره_زبان_برای_مصاحبه_دکتری/page-data.json"
+      ],
+      "source_row": 91
+    },
+    {
+      "id": "tag:build-uri-fee8d37c2de56452eb2c7f6a026d0d1b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%a2%db%8c%d9%84%d8%aa%d8%b3_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-fee8d37c2de56452eb2c7f6a026d0d1b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حداقل_نمره_مدرک_آیلتس_دکتری/page-data.json"
+      ],
+      "source_row": 92
+    },
+    {
+      "id": "tag:build-uri-af668c9ffb20b02957b2ec15bcac5534",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d8%a7%d9%82%d9%84_%d9%86%d9%85%d8%b1%d9%87_%d9%85%d8%af%d8%b1%da%a9_%d8%aa%d8%a7%d9%81%d9%84_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-af668c9ffb20b02957b2ec15bcac5534.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حداقل_نمره_مدرک_تافل_دکتری/page-data.json"
+      ],
+      "source_row": 93
+    },
+    {
+      "id": "tag:build-uri-04bc4b0ee1babc49a39b9396d219f24e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d8%a7%da%a9%d8%ab%d8%b1_%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-04bc4b0ee1babc49a39b9396d219f24e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حداکثر_تعداد_انتخاب_رشته_دکتری_آزاد/page-data.json"
+      ],
+      "source_row": 94
+    },
+    {
+      "id": "tag:build-uri-a3c2963627bd1a7965cf6363c98af2c6",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-a3c2963627bd1a7965cf6363c98af2c6.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حدنصاب_نمره_زبان_دکتری/page-data.json"
+      ],
+      "source_row": 95
+    },
+    {
+      "id": "tag:build-uri-dffcf9c04f0ac43549f3c8497b259d7a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%86%d9%85%d8%b1%d9%87_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-dffcf9c04f0ac43549f3c8497b259d7a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حدنصاب_نمره_زبان_دکتری_دانشگاه_اصفهان/page-data.json"
+      ],
+      "source_row": 96
+    },
+    {
+      "id": "tag:build-uri-aea19fb06a0494ceab94b550afb3008d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%ad%d8%b0%d9%81_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-aea19fb06a0494ceab94b550afb3008d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json"
+      ],
+      "source_row": 97
+    },
+    {
+      "id": "tag:build-uri-3553175d1838bce243e23c7854d063d1",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d8%b1%d8%b5%d8%af_%d8%aa%d8%a7%d8%ab%db%8c%d8%b1_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-3553175d1838bce243e23c7854d063d1.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/درصد_تاثیر_مصاحبه_دکتری/page-data.json"
+      ],
+      "source_row": 98
+    },
+    {
+      "id": "tag:build-uri-30f73016bc05f948f0fb5e4737f9f62f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%b3%d8%a7%db%8c%d8%aa_%d8%b3%d9%86%d8%ac%d8%b4/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-30f73016bc05f948f0fb5e4737f9f62f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json"
+      ],
+      "source_row": 99
+    },
+    {
+      "id": "tag:build-uri-50619918cef4245fcb94aecb26f172a2",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-50619918cef4245fcb94aecb26f172a2.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/page-data.json"
+      ],
+      "source_row": 100
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "raw_projection_json_parse_checked": true,
+    "frontmatter_json_serialization_checked": true,
+    "cross_batch_stable_id_uniqueness_checked": true,
+    "cross_batch_uri_locator_uniqueness_checked": true,
+    "full_json_schema_validation": "pending corpus validation after batch 010",
+    "canonical_content_written": false
+  }
+}
