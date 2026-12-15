@@ -1,0 +1,137 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "017",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 161,
+    "end_row": 170,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-993f3bed804890ccef7927cdb66903fd",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/993f3bed804890ccef7927cdb66903fd.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_پژوهش_محور/page-data.json"
+      ],
+      "source_row": 161
+    },
+    {
+      "id": "tag:build-uri-9077a7d882c8111806be15726147930b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%88%d8%a7%d8%b1%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/9077a7d882c8111806be15726147930b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_چیست/page-data.json"
+      ],
+      "source_row": 162
+    },
+    {
+      "id": "tag:build-uri-2ef10303fff899b8811efc692937b857",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%be%d8%b3%d8%a7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/2ef10303fff899b8811efc692937b857.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/طرح_پسا_دکتری_سربازی/page-data.json"
+      ],
+      "source_row": 163
+    },
+    {
+      "id": "tag:build-uri-7668dcd6ab2cd7d9470d92e21e4f7c44",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b7%d8%b1%d8%ad_%d9%be%d8%b3%d8%a7%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d8%ae%d8%af%d9%85%d8%aa_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/7668dcd6ab2cd7d9470d92e21e4f7c44.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json"
+      ],
+      "source_row": 164
+    },
+    {
+      "id": "tag:build-uri-d2e77d91bf1e789aca47bea96a3f79cb",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b8%d8%b1%d9%81%db%8c%d8%aa_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/d2e77d91bf1e789aca47bea96a3f79cb.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/page-data.json"
+      ],
+      "source_row": 165
+    },
+    {
+      "id": "tag:build-uri-2ddc5655c276bfa1c8c1a91a1d9a3e82",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%81%d8%b1%d8%a7%d8%ae%d9%88%d8%a7%d9%86_%d9%be%d8%b0%db%8c%d8%b1%d8%b4_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/2ddc5655c276bfa1c8c1a91a1d9a3e82.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json"
+      ],
+      "source_row": 166
+    },
+    {
+      "id": "tag:build-uri-494b240bed67fe8ad4784558c83213f1",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%81%d8%b1%d9%82_%d9%85%d8%af%d8%b1%da%a9_ibt_%d8%a8%d8%a7_paper_base/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/494b240bed67fe8ad4784558c83213f1.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/فرق_مدرک_ibt_با_paper_base/page-data.json"
+      ],
+      "source_row": 167
+    },
+    {
+      "id": "tag:build-uri-8be4b708f31d3e1f4ee317e3edfb646a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%a7%d9%86%d9%88%d9%86_%d8%ad%d8%af%d9%86%d8%b5%d8%a7%d8%a8_%d9%85%d8%b1%d8%ad%d9%84%d9%87_%d8%af%d9%88%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/8be4b708f31d3e1f4ee317e3edfb646a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json"
+      ],
+      "source_row": 168
+    },
+    {
+      "id": "tag:build-uri-3e4dad271094327a972c79565f8c94b1",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%a2%db%8c%d9%84%d8%aa%d8%b3/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/3e4dad271094327a972c79565f8c94b1.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_آیلتس/page-data.json"
+      ],
+      "source_row": 169
+    },
+    {
+      "id": "tag:build-uri-3c9d86c5a6ca9aa2c2d36ff9bbd45e1b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/3c9d86c5a6ca9aa2c2d36ff9bbd45e1b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_1402/page-data.json"
+      ],
+      "source_row": 170
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_170": true,
+    "uri_locators_unique_across_source_rows_1_through_170": true,
+    "full_json_schema_validation": "pending corpus validation after batch 017",
+    "reference_resolution": "pending corpus validation after batch 017",
+    "canonical_content_written": false
+  }
+}
