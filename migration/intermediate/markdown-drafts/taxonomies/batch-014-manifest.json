@@ -1,0 +1,138 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "014",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 131,
+    "end_row": 140,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-f5c61ba2ee1916ceffc4dee2aa3a15e9",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/f5c61ba2ee1916ceffc4dee2aa3a15e9.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json"
+      ],
+      "source_row": 131
+    },
+    {
+      "id": "tag:build-uri-55d167d25a6500a3eb67c2ad0de3417c",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402_1403/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/55d167d25a6500a3eb67c2ad0de3417c.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json"
+      ],
+      "source_row": 132
+    },
+    {
+      "id": "tag:build-uri-ff56f94a887769f4027e74896eb55ccd",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/ff56f94a887769f4027e74896eb55ccd.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json",
+        "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page/2/page-data.json"
+      ],
+      "source_row": 133
+    },
+    {
+      "id": "tag:build-uri-ee6c463550efae91f815e5d8715e58ee",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%aa%d8%ae%d8%b5%d8%b5%db%8c_%d8%b3%d9%86%d8%ac%d8%b4_%d9%be%d8%b2%d8%b4%da%a9%db%8c_sanjeshp/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/ee6c463550efae91f815e5d8715e58ee.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json"
+      ],
+      "source_row": 134
+    },
+    {
+      "id": "tag:build-uri-4c1ffbded28f1197f3a47e4a8dd512ce",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%87%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/4c1ffbded28f1197f3a47e4a8dd512ce.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سهم_مصاحبه_دکتری_برای_قبولی/page-data.json"
+      ],
+      "source_row": 135
+    },
+    {
+      "id": "tag:build-uri-6df8689a9d7d942674c1dd1082868015",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/6df8689a9d7d942674c1dd1082868015.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_آزمون_دکتری_1401/page-data.json"
+      ],
+      "source_row": 136
+    },
+    {
+      "id": "tag:build-uri-c0db246714dc902cdb9ec3845e49a8a3",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/c0db246714dc902cdb9ec3845e49a8a3.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_زبان_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 137
+    },
+    {
+      "id": "tag:build-uri-b7caadd27f46872299b0483bfcb5e97d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/b7caadd27f46872299b0483bfcb5e97d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_آزاد/page-data.json"
+      ],
+      "source_row": 138
+    },
+    {
+      "id": "tag:build-uri-1bd32c2ef700b17c36dcf43de7eb7efb",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%ad%d8%b3%d8%a7%d8%a8%d8%af%d8%a7%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/1bd32c2ef700b17c36dcf43de7eb7efb.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_حسابداری/page-data.json"
+      ],
+      "source_row": 139
+    },
+    {
+      "id": "tag:build-uri-b04e18758df1fefecbdd6bac6f3d159f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a7%d9%86%da%af%d9%84%db%8c%d8%b3%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/b04e18758df1fefecbdd6bac6f3d159f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_زبان_انگلیسی/page-data.json"
+      ],
+      "source_row": 140
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_140": true,
+    "uri_locators_unique_across_source_rows_1_through_140": true,
+    "full_json_schema_validation": "pending corpus validation after batch 014",
+    "reference_resolution": "pending corpus validation after batch 014",
+    "canonical_content_written": false
+  }
+}
