@@ -1,0 +1,138 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "024",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 231,
+    "end_row": 240,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-efb8f28d1b6d1fb36323d326ad6a4e38",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/efb8f28d1b6d1fb36323d326ad6a4e38.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json",
+        "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json"
+      ],
+      "source_row": 231
+    },
+    {
+      "id": "tag:build-uri-a2c553dc2221c7185a4187a58f3212bb",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%aa%d8%a8%d8%af%db%8c%d9%84_%d9%be%d8%a7%db%8c%d8%a7%d9%86_%d9%86%d8%a7%d9%85%d9%87_%d8%a8%d9%87_%da%a9%d8%aa%d8%a7%d8%a8/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/a2c553dc2221c7185a4187a58f3212bb.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/page-data.json"
+      ],
+      "source_row": 232
+    },
+    {
+      "id": "tag:build-uri-b3e5d9637f47819be0641c26b24d878c",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/b3e5d9637f47819be0641c26b24d878c.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/page-data.json"
+      ],
+      "source_row": 233
+    },
+    {
+      "id": "tag:build-uri-293fd0c78ace187dcad202fdbd69d856",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%d9%88%d8%b1%d9%87_%d8%a2%d9%85%d9%88%d8%b2%d8%b4%db%8c_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/293fd0c78ace187dcad202fdbd69d856.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 234
+    },
+    {
+      "id": "tag:build-uri-5e4f518c8ba6286a83de4a7d0dd8ea8f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b9%d9%84%d9%88%d9%85_%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/5e4f518c8ba6286a83de4a7d0dd8ea8f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/page-data.json"
+      ],
+      "source_row": 235
+    },
+    {
+      "id": "tag:build-uri-777c43abfb6397d64da8c38013ba4ab3",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/777c43abfb6397d64da8c38013ba4ab3.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/page-data.json"
+      ],
+      "source_row": 236
+    },
+    {
+      "id": "tag:build-uri-74c777fcb5efba604880e6c6ac33d7a5",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%af%d9%88%d9%84%d8%aa%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/74c777fcb5efba604880e6c6ac33d7a5.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/page-data.json"
+      ],
+      "source_row": 237
+    },
+    {
+      "id": "tag:build-uri-9fb88deef5dcfbbede921e71525eec7b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%88%d8%a7%d9%85_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%a7%d9%86%da%a9_%d9%85%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/9fb88deef5dcfbbede921e71525eec7b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/وام_دانشجویان_دکتری_بانک_ملی/page-data.json"
+      ],
+      "source_row": 238
+    },
+    {
+      "id": "tag:build-uri-0bc0c7e02427574427c41e9326b30cf7",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%88%d8%a7%d9%85_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/0bc0c7e02427574427c41e9326b30cf7.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/وام_شهریه_دکتری_1402/page-data.json"
+      ],
+      "source_row": 239
+    },
+    {
+      "id": "tag:build-uri-26206feef00cd145b9131a1c3edf174c",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%88%d8%a7%d9%85_%d8%b5%d9%86%d8%af%d9%88%d9%82_%d8%b1%d9%81%d8%a7%d9%87_%d8%af%d8%a7%d9%86%d8%b4%d8%ac%d9%88%db%8c%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/26206feef00cd145b9131a1c3edf174c.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/page-data.json"
+      ],
+      "source_row": 240
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_240": true,
+    "uri_locators_unique_across_source_rows_1_through_240": true,
+    "full_json_schema_validation": "pending corpus validation after batch 024",
+    "reference_resolution": "pending corpus validation after batch 024",
+    "canonical_content_written": false
+  }
+}
