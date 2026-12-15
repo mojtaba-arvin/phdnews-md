@@ -1,0 +1,137 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "020",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 191,
+    "end_row": 200,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-8c22ece91753d864fb0387e6e6dc1801",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b4%da%a9%d9%84%d8%a7%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/8c22ece91753d864fb0387e6e6dc1801.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مشکلات_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 191
+    },
+    {
+      "id": "tag:build-uri-e85c338c1d13213a4f5b069071ef956d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%a8%d8%a7_%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/e85c338c1d13213a4f5b069071ef956d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json"
+      ],
+      "source_row": 192
+    },
+    {
+      "id": "tag:build-uri-704ce7b66043f672f1e45cf8751eb5bf",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/704ce7b66043f672f1e45cf8751eb5bf.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصاحبه_دکتری_مجازی_آزاد_1402/page-data.json"
+      ],
+      "source_row": 193
+    },
+    {
+      "id": "tag:build-uri-a837bb8ccc48b4513bfa4308c8e20cda",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/a837bb8ccc48b4513bfa4308c8e20cda.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_1402/page-data.json"
+      ],
+      "source_row": 194
+    },
+    {
+      "id": "tag:build-uri-82c485e95e4548c4532a485396801173",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/82c485e95e4548c4532a485396801173.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_آزاد/page-data.json"
+      ],
+      "source_row": 195
+    },
+    {
+      "id": "tag:build-uri-8220c810b21449b13006c3e6269eadd0",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d9%85%d8%ac%d8%a7%d8%b2%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%aa%d9%87%d8%b1%d8%a7%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/8220c810b21449b13006c3e6269eadd0.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/page-data.json"
+      ],
+      "source_row": 196
+    },
+    {
+      "id": "tag:build-uri-3367167a6e530ca808cd64d96a1c86e7",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b5%d9%88%d8%a8%d9%87_%d8%aa%da%a9%d9%85%db%8c%d9%84_%d8%b8%d8%b1%d9%81%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/3367167a6e530ca808cd64d96a1c86e7.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/page-data.json"
+      ],
+      "source_row": 197
+    },
+    {
+      "id": "tag:build-uri-938cb0a7a1330f8d39868bfc06b0ffd8",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%a7%db%8c%d8%a8_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%86%db%8c%d9%85%d9%87_%d9%85%d8%aa%d9%85%d8%b1%da%a9%d8%b2/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/938cb0a7a1330f8d39868bfc06b0ffd8.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/page-data.json"
+      ],
+      "source_row": 198
+    },
+    {
+      "id": "tag:build-uri-df1302f6ccd63af9c6c54bdf65e2957a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%a7%db%8c%d8%a8_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/df1302f6ccd63af9c6c54bdf65e2957a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معایب_دکتری_پژوهش_محور/page-data.json"
+      ],
+      "source_row": 199
+    },
+    {
+      "id": "tag:build-uri-761caa5cb77330867c81cb67dcb6885d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%d8%a7%d8%b3%d8%aa%d8%a7%d8%af_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/761caa5cb77330867c81cb67dcb6885d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معرفی_استاد_استعداد_تحصیلی/page-data.json"
+      ],
+      "source_row": 200
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_200": true,
+    "uri_locators_unique_across_source_rows_1_through_200": true,
+    "full_json_schema_validation": "pending corpus validation after batch 020",
+    "reference_resolution": "pending corpus validation after batch 020",
+    "canonical_content_written": false
+  }
+}
