@@ -1,0 +1,138 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "013",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 121,
+    "end_row": 130,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-6f994eef0b3f098dfd2c69699dd8d89a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%a7%d9%84/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-6f994eef0b3f098dfd2c69699dd8d89a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json"
+      ],
+      "source_row": 121
+    },
+    {
+      "id": "tag:build-uri-72e32d9f0ce92ae3c65f9c38b6d658ee",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%aa%da%a9_%d8%b1%d9%82%d9%85%db%8c_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-72e32d9f0ce92ae3c65f9c38b6d658ee.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json"
+      ],
+      "source_row": 122
+    },
+    {
+      "id": "tag:build-uri-ff590257026c4af86be9ffa99f55d54d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b1%d8%b4%d8%aa%d9%87_%d9%87%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b4%d9%87%db%8c%d8%af_%d9%85%d8%af%d9%86%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ff590257026c4af86be9ffa99f55d54d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json"
+      ],
+      "source_row": 123
+    },
+    {
+      "id": "tag:build-uri-ca7e9d646d59dfd60ae000d8ec50aa5d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ca7e9d646d59dfd60ae000d8ec50aa5d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json"
+      ],
+      "source_row": 124
+    },
+    {
+      "id": "tag:build-uri-3281101d74181682cde4f504b28c8ef7",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-3281101d74181682cde4f504b28c8ef7.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json"
+      ],
+      "source_row": 125
+    },
+    {
+      "id": "tag:build-uri-f513598b71531fdf6d033e4f7a080aea",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-f513598b71531fdf6d033e4f7a080aea.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json",
+        "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json"
+      ],
+      "source_row": 126
+    },
+    {
+      "id": "tag:build-uri-e6a93f5f5e0416a24e3618c33d58ec1d",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-e6a93f5f5e0416a24e3618c33d58ec1d.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json",
+        "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/page-data.json"
+      ],
+      "source_row": 127
+    },
+    {
+      "id": "tag:build-uri-ac175524cb5755db8755644a3742525e",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-ac175524cb5755db8755644a3742525e.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json"
+      ],
+      "source_row": 128
+    },
+    {
+      "id": "tag:build-uri-7e925dc462bea58e34ba693fe9156b9f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-7e925dc462bea58e34ba693fe9156b9f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json"
+      ],
+      "source_row": 129
+    },
+    {
+      "id": "tag:build-uri-d19216faf86743284018e5b939732c6f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%aa%da%a9%d9%85%db%8c%d9%84_%d8%b8%d8%b1%d9%81%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/build-uri-d19216faf86743284018e5b939732c6f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/زمان_تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/page-data.json"
+      ],
+      "source_row": 130
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "raw_projection_json_parse_checked": true,
+    "frontmatter_json_serialization_checked": true,
+    "cross_batch_stable_id_uniqueness_checked": true,
+    "cross_batch_uri_locator_uniqueness_checked": true,
+    "full_json_schema_validation": "pending corpus validation after batch 013",
+    "canonical_content_written": false
+  }
+}
