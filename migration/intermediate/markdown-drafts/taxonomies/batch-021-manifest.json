@@ -1,0 +1,137 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "021",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 201,
+    "end_row": 210,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-92e8547ed497f33df46d27dc77bfd5c8",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/92e8547ed497f33df46d27dc77bfd5c8.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/page-data.json"
+      ],
+      "source_row": 201
+    },
+    {
+      "id": "tag:build-uri-6568b8b0184c6a27115e0816d6031396",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/6568b8b0184c6a27115e0816d6031396.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معرفی_کتاب_زبان_دکتری_1402/page-data.json"
+      ],
+      "source_row": 202
+    },
+    {
+      "id": "tag:build-uri-23ae7e134994f35a17ef72a1815c4957",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%b9%d8%b1%d9%81%db%8c_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/23ae7e134994f35a17ef72a1815c4957.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 203
+    },
+    {
+      "id": "tag:build-uri-aacaaa60f088e08d28c9992e9607cca0",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%98%d9%88%d8%b1%d9%86%d8%a7%d9%84%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/aacaaa60f088e08d28c9992e9607cca0.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مقاله_ژورنالی_چیست/page-data.json"
+      ],
+      "source_row": 204
+    },
+    {
+      "id": "tag:build-uri-b8dac2c0c5f06a96265cb75b8f24cfe3",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%82%d8%a7%d9%84%d9%87_%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/b8dac2c0c5f06a96265cb75b8f24cfe3.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مقاله_کنفرانسی_چیست/page-data.json"
+      ],
+      "source_row": 205
+    },
+    {
+      "id": "tag:build-uri-02b5e7091d3748dd1c6cd62456acfd2a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%da%86%db%8c%d8%b3%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/02b5e7091d3748dd1c6cd62456acfd2a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/منابع_آزمون_دکتری_چیست/page-data.json"
+      ],
+      "source_row": 206
+    },
+    {
+      "id": "tag:build-uri-683b734b304e259de0ac3116408ea00a",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%be%db%8c_%d8%a7%da%86_%d8%af%db%8c_%d9%86%db%8c%d9%88%d8%b2_%d8%b3%d8%a7%d9%84/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/683b734b304e259de0ac3116408ea00a.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json"
+      ],
+      "source_row": 207
+    },
+    {
+      "id": "tag:build-uri-62d80948b8678d544b5dcb11e43a20ab",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1400/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/62d80948b8678d544b5dcb11e43a20ab.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/منابع_زبان_دکتری_1400/page-data.json"
+      ],
+      "source_row": 208
+    },
+    {
+      "id": "tag:build-uri-e586dfa3475b6671b7e1152f1567de20",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d8%aa_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/e586dfa3475b6671b7e1152f1567de20.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مهاجرت_برای_دکتری/page-data.json"
+      ],
+      "source_row": 209
+    },
+    {
+      "id": "tag:build-uri-f13665ab7d51236620251ee3fc44643f",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d9%87%d8%a7%d8%ac%d8%b1%d8%aa_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d8%af%d8%b1_%d9%85%d9%82%d8%b7%d8%b9_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/f13665ab7d51236620251ee3fc44643f.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/page-data.json"
+      ],
+      "source_row": 210
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_210": true,
+    "uri_locators_unique_across_source_rows_1_through_210": true,
+    "full_json_schema_validation": "pending corpus validation after batch 021",
+    "reference_resolution": "pending corpus validation after batch 021",
+    "canonical_content_written": false
+  }
+}
