@@ -1,0 +1,137 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "018",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 171,
+    "end_row": 180,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-04c3f7f0bc470bd02e5ec333320b4707",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%d8%b1_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%be%da%98%d9%88%d9%87%d8%b4_%d9%85%d8%ad%d9%88%d8%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/04c3f7f0bc470bd02e5ec333320b4707.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/page-data.json"
+      ],
+      "source_row": 171
+    },
+    {
+      "id": "tag:build-uri-cf47fc4e5b6c9a08b936309987173905",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%a8%d9%88%d9%84%db%8c_%d9%85%d8%b1%d8%ad%d9%84%d9%87_%d8%af%d9%88%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/cf47fc4e5b6c9a08b936309987173905.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 172
+    },
+    {
+      "id": "tag:build-uri-7ca818f4070ba6a430741b0a38468dd9",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%d8%b3%d8%b7_%d8%a8%d9%86%d8%af%db%8c_%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/7ca818f4070ba6a430741b0a38468dd9.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قسط_بندی_شهریه_دکتری_آزاد/page-data.json"
+      ],
+      "source_row": 173
+    },
+    {
+      "id": "tag:build-uri-c7007800caee236faa8495a27eae6dc8",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%b2%d8%a8%d8%a7%d9%86_%d8%aa%d9%88%d9%84%db%8c%d9%85%d9%88/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/c7007800caee236faa8495a27eae6dc8.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قیمت_آزمون_زبان_تولیمو/page-data.json"
+      ],
+      "source_row": 174
+    },
+    {
+      "id": "tag:build-uri-7b2577cba81adce3229cc17347e9e1b4",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%a7%d8%b1%da%af%d8%a7%d9%87_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/7b2577cba81adce3229cc17347e9e1b4.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قیمت_کارگاه_استعداد_تحصیلی/page-data.json"
+      ],
+      "source_row": 175
+    },
+    {
+      "id": "tag:build-uri-d3eaa96d67682d5c53cd5ec2b86e2713",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d8%aa%d8%a7%d8%a8_%d8%b2%d8%a8%d8%a7%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/d3eaa96d67682d5c53cd5ec2b86e2713.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قیمت_کتاب_زبان_دکتری/page-data.json"
+      ],
+      "source_row": 176
+    },
+    {
+      "id": "tag:build-uri-9a797ef594dd62d0b6a532c2a25acd67",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/9a797ef594dd62d0b6a532c2a25acd67.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قیمت_کلاس_استعداد_تحصیلی/page-data.json"
+      ],
+      "source_row": 177
+    },
+    {
+      "id": "tag:build-uri-0cacd2a59251968915f4d483a6113104",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%82%db%8c%d9%85%d8%aa_%da%a9%d9%84%d8%a7%d8%b3_%d8%b2%d8%a8%d8%a7%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/0cacd2a59251968915f4d483a6113104.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/page-data.json"
+      ],
+      "source_row": 178
+    },
+    {
+      "id": "tag:build-uri-53979847de91eb1e435fc5f7e9dc8d57",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87_%d9%86%d9%85%d8%b1%d9%87_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/53979847de91eb1e435fc5f7e9dc8d57.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json"
+      ],
+      "source_row": 179
+    },
+    {
+      "id": "tag:build-uri-cc08912a438a4ac4964e385ff5cd2a45",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d9%85%d8%ad%d8%a7%d8%b3%d8%a8%d9%87_%d9%86%d9%85%d8%b1%d9%87_%d9%86%d9%87%d8%a7%db%8c%db%8c_%d9%82%d8%a8%d9%88%d9%84%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/cc08912a438a4ac4964e385ff5cd2a45.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json"
+      ],
+      "source_row": 180
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_180": true,
+    "uri_locators_unique_across_source_rows_1_through_180": true,
+    "full_json_schema_validation": "pending corpus validation after batch 018",
+    "reference_resolution": "pending corpus validation after batch 018",
+    "canonical_content_written": false
+  }
+}
