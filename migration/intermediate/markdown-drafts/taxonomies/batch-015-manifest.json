@@ -1,0 +1,137 @@
+{
+  "schema": "phdnews-taxonomy-markdown-draft-batch/v1",
+  "batch": "015",
+  "status": "provisional_intermediate_drafts",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "range": {
+    "start_row": 141,
+    "end_row": 150,
+    "total_source_entities": 268
+  },
+  "summary": {
+    "records": 10,
+    "categories": 0,
+    "tags": 10,
+    "unique_ids": 10,
+    "duplicate_ids": 0
+  },
+  "id_strategy": "Two independently seeded 64-bit FNV-1a hashes over the URI locator UTF-16 code units, matching the established deterministic draft-ID implementation; provisional IDs, not WordPress database IDs.",
+  "records": [
+    {
+      "id": "tag:build-uri-9c12dd8a9c762d20828c0945617098f7",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/9c12dd8a9c762d20828c0945617098f7.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_مدیریت/page-data.json"
+      ],
+      "source_row": 141
+    },
+    {
+      "id": "tag:build-uri-78d17cb91c23d0b67311ff843165e79b",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/78d17cb91c23d0b67311ff843165e79b.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json"
+      ],
+      "source_row": 142
+    },
+    {
+      "id": "tag:build-uri-6132639d5e4634df5793706f7309ca98",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/6132639d5e4634df5793706f7309ca98.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_بدون_آزمون/page-data.json"
+      ],
+      "source_row": 143
+    },
+    {
+      "id": "tag:build-uri-5e7c77d2ec763c897699219fa70e1f40",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%d8%b9%d9%88%d8%aa_%d8%a8%d9%87_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/5e7c77d2ec763c897699219fa70e1f40.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json"
+      ],
+      "source_row": 144
+    },
+    {
+      "id": "tag:build-uri-74ab105c23a1a308b5c0f9feb80302fb",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d8%b1%d8%a7%db%8c%d8%b7_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/74ab105c23a1a308b5c0f9feb80302fb.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شرایط_دکتری_بدون_آزمون_پیام_نور/page-data.json"
+      ],
+      "source_row": 145
+    },
+    {
+      "id": "tag:build-uri-04679d924c09ba82387c5b74e4de8ca3",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d9%88%d8%a7%d8%ad%d8%af_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/04679d924c09ba82387c5b74e4de8ca3.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/page-data.json"
+      ],
+      "source_row": 146
+    },
+    {
+      "id": "tag:build-uri-a5cde6f02986395dea4851e0d8208b02",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/a5cde6f02986395dea4851e0d8208b02.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/page-data.json"
+      ],
+      "source_row": 147
+    },
+    {
+      "id": "tag:build-uri-d8cb221c5bcfee94a5aa310df77e1bc1",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%d8%b3%d8%a7%d9%84_1402/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/d8cb221c5bcfee94a5aa310df77e1bc1.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شهریه_دکتری_آزاد_سال_1402/page-data.json"
+      ],
+      "source_row": 148
+    },
+    {
+      "id": "tag:build-uri-a786c427a3fb0f1d128de76de2c758f4",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/a786c427a3fb0f1d128de76de2c758f4.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/page-data.json"
+      ],
+      "source_row": 149
+    },
+    {
+      "id": "tag:build-uri-aef5d17438de73024cf1e7990effec81",
+      "type": "tag",
+      "uri_locator": "/hashtags/%d8%b4%d9%87%d8%b1%db%8c%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%d8%aa%d9%87%d8%b1%d8%a7%d9%86_%d9%85%d8%b1%da%a9%d8%b2/",
+      "file_path": "migration/intermediate/markdown-drafts/taxonomies/tags/aef5d17438de73024cf1e7990effec81.md",
+      "source_paths": [
+        "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/page-data.json"
+      ],
+      "source_row": 150
+    }
+  ],
+  "validation": {
+    "source_rows_parsed": 10,
+    "source_json_documents_parsed": 10,
+    "ids_unique_within_batch": true,
+    "ids_unique_across_source_rows_1_through_150": true,
+    "uri_locators_unique_across_source_rows_1_through_150": true,
+    "full_json_schema_validation": "pending corpus validation after batch 015",
+    "reference_resolution": "pending corpus validation after batch 015",
+    "canonical_content_written": false
+  }
+}
