@@ -1,6 +1,6 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: taxonomy_markdown_batch_015_corpus_validation_pending
+state: taxonomy_markdown_batch_016_corpus_validation_pending
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -83,6 +83,7 @@ completed:
   - taxonomy_markdown_draft_batch_013_rows_121_through_130_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_014_rows_131_through_140_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_015_rows_141_through_150_generated_without_identity_collisions
+  - taxonomy_markdown_draft_batch_016_rows_151_through_160_generated_without_identity_collisions
   - 100_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
@@ -179,11 +180,11 @@ progress:
   phdnews_schema_contract_tests_executed: true
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
-  taxonomy_markdown_draft_entities: 150
-  taxonomy_markdown_draft_batches: 15
+  taxonomy_markdown_draft_entities: 160
+  taxonomy_markdown_draft_batches: 16
   taxonomy_markdown_draft_categories: 13
-  taxonomy_markdown_draft_tags: 137
-  taxonomy_markdown_draft_next_source_row: 151
+  taxonomy_markdown_draft_tags: 147
+  taxonomy_markdown_draft_next_source_row: 161
   taxonomy_markdown_draft_id_collisions: 0
   taxonomy_markdown_draft_schema_validation_executed: true
   taxonomy_markdown_parser_implemented: true
@@ -217,7 +218,7 @@ incomplete:
   - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
-  - taxonomy_markdown_draft_batch_015_validation_pending_for_150_document_corpus
+  - taxonomy_markdown_draft_batch_016_validation_pending_for_160_document_corpus
   - remaining_158_taxonomy_markdown_drafts_not_generated
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
@@ -250,7 +251,7 @@ validation:
   repository_unit_test_count: 515
   taxonomy_markdown_draft_validation_success_for_100: true
   taxonomy_markdown_draft_validation_documents: 100
-next_step: validate the 150-document taxonomy Markdown draft corpus and full repository test suite in the local checkout; fix every parser, schema, uniqueness, or reference-resolution failure and commit the updated validation JSON report; then continue extraction from source entity row 151 (Batch 016) and reconcile taxonomy membership without inventing WordPress IDs or foreign keys
+next_step: validate the 160-document taxonomy Markdown draft corpus and full repository test suite in the local checkout; fix every parser, schema, uniqueness, or reference-resolution failure and commit the updated validation JSON report; then continue extraction from source entity row 161 (Batch 017) and reconcile taxonomy membership without inventing WordPress IDs or foreign keys
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
