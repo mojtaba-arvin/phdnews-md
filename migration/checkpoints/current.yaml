@@ -261,7 +261,7 @@ validation:
   repository_unit_test_count: 515
   taxonomy_markdown_draft_validation_success_for_100: true
   taxonomy_markdown_draft_validation_documents: 100
-next_step: validate the 268-document taxonomy Markdown draft corpus and full repository test suite in the local checkout; fix every parser, schema, uniqueness, or reference-resolution failure and commit the updated validation JSON report; then continue extraction from all 268 taxonomy source entities are now represented by provisional Markdown drafts; run full-corpus validation and the repository test suite and reconcile taxonomy membership without inventing WordPress IDs or foreign keys
+next_step: run full-corpus schema validation and reference resolution for all 268 provisional taxonomy Markdown drafts, then run the full repository test suite in the local checkout; fix any failures and commit the updated validation report; after validation, continue taxonomy membership reconciliation without inventing WordPress IDs or foreign keys
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
