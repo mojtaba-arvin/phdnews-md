@@ -95,6 +95,8 @@ completed:
   - taxonomy_markdown_draft_batch_025_rows_241_through_250_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_026_rows_251_through_260_generated_without_identity_collisions
   - taxonomy_markdown_draft_batch_027_rows_261_through_268_generated_without_identity_collisions
+  - 208_taxonomy_draft_provenance_timestamps_normalized_to_record_envelope_date_time_contract
+  - 28_final_taxonomy_drafts_normalized_to_canonical_draft_schema_and_field_mapping
   - 100_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
@@ -192,6 +194,10 @@ progress:
   taxonomy_render_derived_rules: 13
   taxonomy_entities_profiled: 268
   taxonomy_markdown_draft_entities: 268
+  taxonomy_markdown_draft_provenance_timestamps_normalized: 208
+  taxonomy_markdown_draft_schema_contract_repairs: 28
+  taxonomy_markdown_draft_full_corpus_validation_executed: false
+  taxonomy_markdown_draft_full_corpus_validated_entities: 0
   taxonomy_markdown_draft_batches: 27
   taxonomy_markdown_draft_categories: 13
   taxonomy_markdown_draft_tags: 255

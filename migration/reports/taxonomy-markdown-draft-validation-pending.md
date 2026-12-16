@@ -14,7 +14,8 @@
 ## Current evidence
 
 - The prior committed JSON report validates only 100 documents and is not evidence for the complete corpus.
-- Drafts from source rows 241–268 have been normalized to the established schema/provenance contract in the current repair PR.
+- Drafts from source rows 241–268 have been normalized to the established schema/provenance contract.
+- Provenance timestamps for rows 61–268 have been normalized to RFC 3339 date-time values while preserving the original recorded calendar date.
 - Parser/resolver conformance tests are present in `tests/test_taxonomy_markdown_drafts.py`.
 - Test execution and full-corpus validation must be run in the repository checkout; no successful 268-document run is claimed here.
 - GitHub Actions remain intentionally disabled by repository owner; do not enable or modify workflows.
