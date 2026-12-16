@@ -32,7 +32,7 @@ make test
 make taxonomy-validate TAXONOMY_VALIDATION_REPORT=/tmp/taxonomy-markdown-draft-validation.json
 ```
 
-The corpus command writes `migration/reports/taxonomy-markdown-draft-validation.json` and expects exactly 268 documents.
+The corpus command writes `/tmp/taxonomy-markdown-draft-validation.json` and expects exactly 268 documents. The temporary output path avoids overwriting an existing local validation report.
 
 ## Pass criteria
 
