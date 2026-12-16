@@ -13,7 +13,7 @@
   },
   "provenance": {
     "origin": "legacy_migration",
-    "recorded_at": "2026-12-14",
+    "recorded_at": "2026-12-15T00:00:00Z",
     "extraction_run": "phdnews-migration-20261214-taxonomy-draft-batch-011",
     "source_repository": "p1458/phdnews",
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
@@ -27,7 +27,7 @@
     "database_identifier_present": false,
     "original_term_type": "hashtag",
     "counts": {
-      "post_count": null,
+      "post_count": 0,
       "topic_count": 1,
       "reply_count": 0,
       "total_used": 1
