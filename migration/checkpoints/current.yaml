@@ -1,6 +1,6 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: taxonomy_markdown_drafts_complete_corpus_validation_pending
+state: taxonomy_markdown_drafts_full_corpus_validated
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -98,6 +98,8 @@ completed:
   - 208_taxonomy_draft_provenance_timestamps_normalized_to_record_envelope_date_time_contract
   - 28_final_taxonomy_drafts_normalized_to_canonical_draft_schema_and_field_mapping
   - 100_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
+  - all_268_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
+  - all_515_repository_tests_rerun_and_passed_after_full_corpus_repairs
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
 progress:
@@ -196,8 +198,8 @@ progress:
   taxonomy_markdown_draft_entities: 268
   taxonomy_markdown_draft_provenance_timestamps_normalized: 208
   taxonomy_markdown_draft_schema_contract_repairs: 28
-  taxonomy_markdown_draft_full_corpus_validation_executed: false
-  taxonomy_markdown_draft_full_corpus_validated_entities: 0
+  taxonomy_markdown_draft_full_corpus_validation_executed: true
+  taxonomy_markdown_draft_full_corpus_validated_entities: 268
   taxonomy_markdown_draft_batches: 27
   taxonomy_markdown_draft_categories: 13
   taxonomy_markdown_draft_tags: 255
@@ -208,7 +210,7 @@ progress:
   taxonomy_markdown_reference_resolver_implemented: true
   taxonomy_markdown_parser_unit_tests_added: 15
   taxonomy_markdown_draft_corpus_validation_executed: true
-  taxonomy_markdown_draft_corpus_validated_entities: 100
+  taxonomy_markdown_draft_corpus_validated_entities: 268
   taxonomy_markdown_parser_unit_tests_executed: true
   taxonomy_markdown_schema_contract_tests_executed: true
   taxonomy_markdown_reference_resolution_executed: true
@@ -235,7 +237,6 @@ incomplete:
   - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
-  - taxonomy_markdown_draft_corpus_validation_pending_for_268_document_corpus
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
   - full_274_path_media_git_tree_reverse_validation_completed
@@ -265,9 +266,9 @@ validation:
   non_taxonomy_graphql_field_disposition_gaps: 0
   repository_unit_tests_passed: true
   repository_unit_test_count: 515
-  taxonomy_markdown_draft_validation_success_for_100: true
-  taxonomy_markdown_draft_validation_documents: 100
-next_step: run full-corpus schema validation and reference resolution for all 268 provisional taxonomy Markdown drafts, then run the full repository test suite in the local checkout; fix any failures and commit the updated validation report; after validation, continue taxonomy membership reconciliation without inventing WordPress IDs or foreign keys
+  taxonomy_markdown_draft_validation_success_for_268: true
+  taxonomy_markdown_draft_validation_documents: 268
+next_step: continue taxonomy membership reconciliation without inventing WordPress IDs or foreign keys; retain the 268-document validation report and 515-test local suite result as completed evidence
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m

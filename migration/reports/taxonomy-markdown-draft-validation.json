@@ -1,16 +1,16 @@
 {
-  "documents_seen": 100,
-  "documents_parsed_and_schema_valid": 100,
+  "documents_seen": 268,
+  "documents_parsed_and_schema_valid": 268,
   "document_errors": [],
-  "unique_stable_ids": 100,
+  "unique_stable_ids": 268,
   "duplicate_stable_ids": [],
-  "unique_uri_locators": 100,
+  "unique_uri_locators": 268,
   "duplicate_uri_locators": [],
   "unresolved_internal_references": [],
   "wrong_type_internal_references": [],
   "canonical_records_promoted": 0,
   "reference_resolution_policy": "stable IDs only; URI locators are indexed but never treated as identity",
   "success": true,
-  "expected_documents": 100,
+  "expected_documents": 268,
   "count_matches_expected": true
 }
