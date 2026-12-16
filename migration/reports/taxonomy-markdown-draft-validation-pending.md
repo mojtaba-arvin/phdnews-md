@@ -28,8 +28,8 @@ From the latest `main` checkout:
 ```sh
 git switch main && git pull --ff-only origin main
 python3 -m pip install -r requirements-test.txt
-python3 -m unittest discover -s tests -v
-make taxonomy-validate
+make test
+make taxonomy-validate TAXONOMY_VALIDATION_REPORT=/tmp/taxonomy-markdown-draft-validation.json
 ```
 
 The corpus command writes `migration/reports/taxonomy-markdown-draft-validation.json` and expects exactly 268 documents.
