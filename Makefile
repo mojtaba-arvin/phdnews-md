@@ -4,7 +4,7 @@ test:
 	python3 -m unittest discover -s tests -v
 
 taxonomy-validate:
-	python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 60 --report migration/reports/taxonomy-markdown-draft-validation.json
+	python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 268 --report migration/reports/taxonomy-markdown-draft-validation.json
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate

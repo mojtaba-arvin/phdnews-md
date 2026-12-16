@@ -1,10 +1,10 @@
 # Taxonomy Markdown validation gate — pending
 
-**Status:** NOT EXECUTED. No pass/fail result is asserted.
+**Status:** NOT EXECUTED for the complete 268-document corpus. No full-corpus pass/fail result is asserted.
 
 ## Scope
 
-- 60 provisional taxonomy Markdown drafts from Batch 001–006.
+- All 268 provisional taxonomy Markdown drafts from Batch 001–027 (255 tags and 13 categories).
 - Markdown envelope and YAML 1.2 subset parser.
 - Typed directive parser and block schema.
 - Taxonomy Draft 2020-12 schema.
@@ -13,34 +13,35 @@
 
 ## Current evidence
 
-- Parser/resolver conformance suite: 15 test methods are present in `tests/test_taxonomy_markdown_drafts.py`.
-- Test execution: not performed in this connector-only session; no repository checkout/runtime is available here.
-- Corpus validation: not performed.
-- GitHub Actions: intentionally disabled by repository owner; no workflow was enabled or modified.
+- The prior committed JSON report validates only 100 documents and is not evidence for the complete corpus.
+- Drafts from source rows 241–268 have been normalized to the established schema/provenance contract in the current repair PR.
+- Parser/resolver conformance tests are present in `tests/test_taxonomy_markdown_drafts.py`.
+- Test execution and full-corpus validation must be run in the repository checkout; no successful 268-document run is claimed here.
+- GitHub Actions remain intentionally disabled by repository owner; do not enable or modify workflows.
 - Canonical records promoted: 0.
-- Batch 007: not started; next source row remains 61.
 
 ## Required local execution
 
-From a clean checkout of `main`:
+From the latest `main` checkout:
 
 ```sh
+git switch main && git pull --ff-only origin main
 python3 -m pip install -r requirements-test.txt
 python3 -m unittest discover -s tests -v
 make taxonomy-validate
 ```
 
-The corpus command writes `migration/reports/taxonomy-markdown-draft-validation.json`.
+The corpus command writes `migration/reports/taxonomy-markdown-draft-validation.json` and expects exactly 268 documents.
 
 ## Pass criteria
 
 Do not mark this gate complete unless:
 
 1. The full unittest suite exits successfully.
-2. Exactly 60 documents are discovered.
-3. All 60 documents parse and pass the taxonomy schema.
+2. Exactly 268 documents are discovered.
+3. All 268 documents parse and pass the taxonomy schema.
 4. There are no duplicate stable IDs or URI locators.
 5. There are no unresolved or wrong-type internal references.
-6. The JSON report records `success: true`.
+6. The JSON report records `success: true` and `count_matches_expected: true`.
 
-If any criterion fails, preserve the failure evidence, correct the parser/schema/data mapping, and rerun. Do not generate Batch 007 or promote provisional records until the gate passes.
+If any criterion fails, preserve the failure evidence, correct the parser/schema/data mapping, and rerun. Do not promote provisional records until the gate passes.
