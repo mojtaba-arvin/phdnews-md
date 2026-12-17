@@ -49,3 +49,6 @@ TAXONOMY_PAYLOAD_SOURCE_ROOT ?=
 taxonomy-payload-materialize:
 	@test -n "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" || (echo "Set TAXONOMY_PAYLOAD_SOURCE_ROOT to the pinned source checkout root" >&2; exit 2)
 	python3 scripts/materialize_taxonomy_route_payloads.py --source-root "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" --apply
+
+relationship-generate:
+	python3 scripts/generate_build_relationship_records.py
