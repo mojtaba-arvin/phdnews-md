@@ -35,3 +35,8 @@ template-migrate:
 	@test -n "$(TARGET_REPOSITORY)" || (echo "Set TARGET_REPOSITORY=OWNER/REPOSITORY" >&2; exit 2)
 	@test -n "$(SOURCE_SHA)" || (echo "Set SOURCE_SHA to a full immutable Bootstrap commit SHA" >&2; exit 2)
 	python3 scripts/github-repository-bootstrap/adoption.py --migrate --target-repository "$(TARGET_REPOSITORY)" --source-sha "$(SOURCE_SHA)" --client cli $(if $(filter true,$(APPLY)),--apply,)
+
+TAXONOMY_MEMBERSHIP_REPORT ?= migration/reports/taxonomy-membership-reconciliation.json
+
+taxonomy-membership-reconcile:
+	python3 scripts/reconcile_taxonomy_memberships.py --report "$(TAXONOMY_MEMBERSHIP_REPORT)"
