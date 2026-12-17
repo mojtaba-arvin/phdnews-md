@@ -100,6 +100,7 @@ completed:
   - 100_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - all_268_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - all_515_repository_tests_rerun_and_passed_after_full_corpus_repairs
+  - all_274_content_media_source_and_destination_git_blob_shas_reverse_validated_without_mismatches
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
 progress:
@@ -239,7 +240,6 @@ incomplete:
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
   - full_renderer_check_against_local_checkout
-  - full_274_path_media_git_tree_reverse_validation_completed
 ci:
   github_actions: intentionally_disabled_by_repository_owner
   reason: private_repository_on_free_plan
