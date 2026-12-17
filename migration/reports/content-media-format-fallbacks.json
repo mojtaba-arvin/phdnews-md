@@ -1,0 +1,62 @@
+{
+  "schema": "phdnews-content-media-format-fallbacks/v1",
+  "source": {
+    "repository": "phdnews/m",
+    "commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870"
+  },
+  "destination": {
+    "repository": "mojtaba-arvin/phdnews-md",
+    "commit": "47b2098ef3078f1ac7bbafbe63d8558f9b1949cd"
+  },
+  "method": "A fallback is accepted only when the alternate rendition has the same media UUID, exact rendition directory, and basename stem, and its Git blob SHA is identical in the pinned source tree and destination tree. The missing original path is never represented as recovered.",
+  "summary": {
+    "missing_exact_paths": 3,
+    "affected_url_occurrences": 30,
+    "verified_same_identity_alternate_renditions": 3,
+    "fully_covered_by_jpeg_fallback": 2,
+    "webp_only_fallbacks": 1,
+    "exact_missing_paths_recovered": 0
+  },
+  "fallbacks": [
+    {
+      "missing_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
+      "media_id": "2dd67fca-3527-4804-a849-5e345691f615",
+      "rendition": "1280x1280",
+      "occurrences": 3,
+      "fallback_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "source_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "destination_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "size_bytes": 97054,
+      "browser_coverage": "all_browsers",
+      "disposition": "same_identity_jpeg_fallback"
+    },
+    {
+      "missing_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+      "media_id": "628dc425-b5ac-48cd-a4f2-c382d06bb153",
+      "rendition": "500x889",
+      "occurrences": 14,
+      "fallback_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "source_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "destination_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "size_bytes": 14774,
+      "browser_coverage": "webp_capable_browsers_only",
+      "disposition": "same_identity_webp_only_fallback"
+    },
+    {
+      "missing_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+      "media_id": "afb07567-511e-4468-818f-558354987a5e",
+      "rendition": "1280x1280",
+      "occurrences": 13,
+      "fallback_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "source_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "destination_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "size_bytes": 94226,
+      "browser_coverage": "all_browsers",
+      "disposition": "same_identity_jpeg_fallback"
+    }
+  ],
+  "boundary": "All three exact source variants remain absent from the pinned source tree. These mappings document same-identity alternate-format renditions; they do not claim byte identity with the missing variants. The 500x889 entry has no verified JPEG rendition and remains incomplete for browsers without WebP support."
+}

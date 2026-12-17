@@ -1,4 +1,4 @@
-.PHONY: test taxonomy-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: test taxonomy-validate media-fallback-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -35,3 +35,6 @@ template-migrate:
 	@test -n "$(TARGET_REPOSITORY)" || (echo "Set TARGET_REPOSITORY=OWNER/REPOSITORY" >&2; exit 2)
 	@test -n "$(SOURCE_SHA)" || (echo "Set SOURCE_SHA to a full immutable Bootstrap commit SHA" >&2; exit 2)
 	python3 scripts/github-repository-bootstrap/adoption.py --migrate --target-repository "$(TARGET_REPOSITORY)" --source-sha "$(SOURCE_SHA)" --client cli $(if $(filter true,$(APPLY)),--apply,)
+
+media-fallback-validate:
+	python3 scripts/validate_content_media_fallbacks.py

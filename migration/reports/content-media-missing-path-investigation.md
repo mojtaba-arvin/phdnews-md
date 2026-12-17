@@ -1,18 +1,30 @@
-# Missing content-media source path investigation
+# Content-media missing-path investigation (reconciled)
 
-## Pinned source
-- Repository: `phdnews/m`
-- Commit: `6584e2c43e3fb81e7c1d1195af5d415eee057870`
+## Pinned source and destination evidence
 
-## Results
+- Source: `phdnews/m@6584e2c43e3fb81e7c1d1195af5d415eee057870`.
+- Destination verification commit: `mojtaba-arvin/phdnews-md@47b2098ef3078f1ac7bbafbe63d8558f9b1949cd`.
+- The source commit is the current `main` branch commit of the correct public source repository. The three exact missing paths are absent from its complete, non-truncated Git tree.
+- The previous note about a same-stem `.webp` for the first item and a generic `1280x1280.webp` for the third was not supported by the exact tree paths; this document supersedes that candidate list.
 
-| Missing exact source path | Nearby candidate(s) | Disposition |
-|---|---|---|
-| `2dd67fca…/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp` | Same stem/dimensions with `.webp`, blob `f60c4f6ff936c6fda380222cbce2c4a8f0a1be6e` | Unresolved; extension differs |
-| `628dc425…/500x889/نتایج-دکتری-1401.jpg` | `.webp` blob `39615e1b28d884fc368266e50b795df0dd431b3d`; `.webp.jpg` blob `4c9187e04482d72bb53c2d82c3c51f0247276f33` | Unresolved; neither exact path |
-| `afb07567…/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp` | Generic `1280x1280.webp`, blob `4601d4880a557d97226740f80699ff47854b8fe0` | Unresolved; basename differs |
+## Verified same-identity alternate renditions
 
-## Decision
-All three exact paths are absent from the pinned source tree. The nearby files are recorded as candidates only. None was copied, renamed, or substituted because the pinned evidence does not establish byte identity or the intended source path.
+| Missing exact path | Verified fallback | Occurrences | Source/destination blob SHA |
+|---|---|---:|---|
+| `2dd67fca…/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp` | Same UUID, dimensions and stem, `.jpg` | 3 | `5a34692891260057f6147fab5e2053e746fc976d` |
+| `628dc425…/500x889/نتایج-دکتری-1401.jpg` | Same UUID, dimensions and stem, `.webp` | 14 | `39615e1b28d884fc368266e50b795df0dd431b3d` |
+| `afb07567…/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp` | Same UUID, dimensions and stem, `.jpg` | 13 | `3fc41145611b0a3c64729322d2a6515403baaa58` |
 
-The original 30 URL occurrences remain linked to their exact payload paths and JSON paths in `content-media-unresolved-assets.json`. This preserves the discrepancy rather than silently changing the migration input.
+For each fallback, the exact source Git blob SHA equals the destination Git blob SHA. The fallback is constrained to the same media UUID, rendition directory, and basename stem; no visually similar or cross-identity asset is used.
+
+## Disposition
+
+- The three original source paths remain absent; **zero exact missing variants were recovered**.
+- Two missing WebP-like variants have same-size JPEG fallbacks usable across browsers.
+- The missing 500×889 JPEG has only a same-size WebP fallback. Browsers without WebP support still lack a verified same-size JPEG fallback; this remains an explicit incomplete condition.
+- Do not rename a sibling file to impersonate the missing original or claim the sibling has the missing file's digest.
+- The machine-readable fallback map and validator are in `content-media-format-fallbacks.json` and `scripts/validate_content_media_fallbacks.py`.
+
+## Remaining verification
+
+Run `make media-fallback-validate` and the renderer/MIME tests on a complete checkout. This static source/destination Git-tree evidence does not claim browser rendering has been executed.
