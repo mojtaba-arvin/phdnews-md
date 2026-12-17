@@ -11,4 +11,4 @@
 
 The six tests cover Unicode/HTML preservation, metadata preservation, no body duplication, deterministic output, unsafe key rejection and duplicate key rejection. GitHub Actions remain intentionally disabled; no CI workflow was enabled or bypassed.
 
-The renderer's full-repository `--check` mode has not yet been executed against a local checkout in this run. The 45 draft paths were independently counted from the Git tree.
+Thread hierarchy validation and a deterministic thread index preserve all 45 status-to-root links, 14 unique parent links, 14 ordered child observations, one nested-reply projection, and 45 commented-on links to the special `964e` container. Eighteen roots have no replies; empty threads remain explicit. Author identity remains unavailable when the source projection is null. The complete Python `--check` invocation still requires a complete local checkout.

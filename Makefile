@@ -1,4 +1,4 @@
-.PHONY: test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -52,3 +52,6 @@ taxonomy-payload-materialize:
 
 relationship-generate:
 	python3 scripts/generate_build_relationship_records.py
+
+discussion-render-check:
+	python3 tools/migration/render_build_discussion_markdown.py --check
