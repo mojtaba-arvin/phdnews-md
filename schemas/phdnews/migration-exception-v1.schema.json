@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:migration-exception:v1",
+  "title": "PhDNews migration exception v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "migration_exception"
+    },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:"
+    },
+    "source_path": {
+      "type": "string"
+    },
+    "field_path": {
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "unresolved",
+        "ambiguous",
+        "unavailable",
+        "withheld",
+        "wrong_type",
+        "conflicting"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_status": {
+      "enum": [
+        "open",
+        "resolved",
+        "accepted",
+        "superseded"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_path": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "disposition",
+    "reason",
+    "resolution_status"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:placement:v1",
+  "title": "PhDNews advertising placement v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "placement"
+    },
+    "slot_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "disabled",
+        "commented_out",
+        "unknown"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page_scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "visibility_conditions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "campaign_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^campaign:"
+      },
+      "uniqueItems": true
+    },
+    "creative_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^creative:"
+      },
+      "uniqueItems": true
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "slot_key",
+    "status"
+  ],
+  "unevaluatedProperties": false
+}

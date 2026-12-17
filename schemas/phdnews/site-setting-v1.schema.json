@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:site-setting:v1",
+  "title": "PhDNews site setting v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "site_setting"
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value_type": {
+      "enum": [
+        "string",
+        "number",
+        "boolean",
+        "object",
+        "array",
+        "url",
+        "html",
+        "unknown"
+      ]
+    },
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "object",
+        "array",
+        "null"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "locale",
+        "route",
+        "component",
+        "unknown"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "disabled",
+        "unknown"
+      ]
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "key",
+    "value_type",
+    "value"
+  ],
+  "unevaluatedProperties": false
+}

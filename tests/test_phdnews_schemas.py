@@ -37,6 +37,16 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "page": load_schema("page-definition-v1.schema.json"),
             "component": load_schema("component-definition-v1.schema.json"),
             "menu": load_schema("menu-v1.schema.json"),
+            "advertiser": load_schema("advertiser-v1.schema.json"),
+            "campaign": load_schema("campaign-v1.schema.json"),
+            "creative": load_schema("creative-v1.schema.json"),
+            "placement": load_schema("placement-v1.schema.json"),
+            "design_token": load_schema("design-token-v1.schema.json"),
+            "theme": load_schema("theme-v1.schema.json"),
+            "icon": load_schema("icon-v1.schema.json"),
+            "icon_map": load_schema("icon-map-v1.schema.json"),
+            "site_setting": load_schema("site-setting-v1.schema.json"),
+            "migration_exception": load_schema("migration-exception-v1.schema.json"),
         }
         Draft202012Validator.check_schema(load_schema("record-envelope-v1.schema.json"))
         for schema in cls.schemas.values():
@@ -223,6 +233,38 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "provenance": self.editorial_provenance(),
         }
         self.assertEqual(list(self.validator("menu").iter_errors(record)), [])
+
+
+    def test_advertising_design_and_site_schema_contracts(self):
+        base = {"schema_version": 1, "provenance": self.editorial_provenance()}
+        fixtures = {
+            "advertiser": {**base, "id": "advertiser:provisional-1", "type": "advertiser", "display_name": "Legacy advertiser", "identity_status": "provisional"},
+            "campaign": {**base, "id": "campaign:legacy-1", "type": "campaign", "status": "unknown"},
+            "creative": {**base, "id": "creative:legacy-1", "type": "creative", "creative_kind": "html", "html": "<div>legacy</div>", "html_trust": "untrusted"},
+            "placement": {**base, "id": "placement:legacy-1", "type": "placement", "slot_key": "article.sidebar", "status": "active"},
+            "design_token": {**base, "id": "design_token:color-primary", "type": "design_token", "token_name": "color.primary", "category": "color", "value": "#123456"},
+            "theme": {**base, "id": "theme:default", "type": "theme", "name": "Default", "mode": "light", "token_values": [{"token_id": "design_token:color-primary", "value": "#123456"}]},
+            "icon": {**base, "id": "icon:search", "type": "icon", "name": "Search", "source_kind": "svg_asset", "asset_path": "assets/icons/search.svg"},
+            "icon_map": {**base, "id": "icon_map:navigation", "type": "icon_map", "mappings": [{"semantic_key": "navigation.search", "icon_id": "icon:search"}]},
+            "site_setting": {**base, "id": "site_setting:site-title", "type": "site_setting", "key": "site.title", "value_type": "string", "value": "PhDNews"},
+            "migration_exception": {**base, "id": "migration_exception:taxonomy-unknown-1", "type": "migration_exception", "disposition": "unavailable", "reason": "Source identity is not present in the pinned snapshot", "resolution_status": "open"},
+        }
+        for name, record in fixtures.items():
+            with self.subTest(schema=name):
+                self.assertEqual(list(self.validator(name).iter_errors(record)), [])
+
+    def test_html_creative_must_remain_explicitly_untrusted(self):
+        record = {"id": "creative:legacy-2", "type": "creative", "schema_version": 1,
+                  "creative_kind": "html", "html": "<script>unsafe</script>",
+                  "provenance": self.editorial_provenance()}
+        self.assertTrue(list(self.validator("creative").iter_errors(record)))
+
+    def test_icon_map_rejects_non_icon_target(self):
+        record = {"id": "icon_map:bad", "type": "icon_map", "schema_version": 1,
+                  "mappings": [{"semantic_key": "search", "icon_id": "article:wrong"}],
+                  "provenance": self.editorial_provenance()}
+        self.assertTrue(list(self.validator("icon_map").iter_errors(record)))
+
 
 if __name__ == "__main__":
     unittest.main()
