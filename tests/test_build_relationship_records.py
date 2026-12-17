@@ -86,5 +86,13 @@ class BuildRelationshipRecordTests(unittest.TestCase):
         self.assertTrue(any("parent cardinality" in error for error in errors))
 
 
+
+    def test_missing_discussion_relationship_cardinality_is_rejected(self):
+        registry = self.registry()
+        records, _, _ = build_relationship_records([], registry, {})
+        errors = validate_integrity(records, registry)
+        self.assertTrue(any("commented_on cardinality" in error for error in errors))
+        self.assertTrue(any("thread_root cardinality" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()
