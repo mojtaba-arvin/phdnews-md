@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:creative:v1",
+  "title": "PhDNews advertising creative v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    },
+    {
+      "if": {
+        "required": [
+          "html"
+        ]
+      },
+      "then": {
+        "required": [
+          "html_trust"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "creative"
+    },
+    "creative_kind": {
+      "enum": [
+        "image",
+        "text",
+        "html",
+        "native",
+        "unknown"
+      ]
+    },
+    "media_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^media_asset:"
+      },
+      "uniqueItems": true
+    },
+    "text": {
+      "type": "string"
+    },
+    "html": {
+      "type": "string"
+    },
+    "html_trust": {
+      "const": "untrusted"
+    },
+    "destination_url": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "alt_text": {
+      "type": "string"
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "creative_kind"
+  ],
+  "unevaluatedProperties": false
+}

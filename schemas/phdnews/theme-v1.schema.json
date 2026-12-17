@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:theme:v1",
+  "title": "PhDNews theme v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "theme"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "light",
+        "dark",
+        "high_contrast",
+        "system",
+        "unknown"
+      ]
+    },
+    "token_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "token_id",
+          "value"
+        ],
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "pattern": "^design_token:"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "object",
+              "array",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "name"
+  ],
+  "unevaluatedProperties": false
+}

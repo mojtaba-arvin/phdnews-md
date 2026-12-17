@@ -17,6 +17,11 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 | `component-definition-v1.schema.json` | Versioned renderer key, props, slots, and compatibility contract |
 | `menu-v1.schema.json` | Ordered navigation items with typed internal/external destinations |
 | `block-v1.schema.json` | Versioned props contracts for image, quote, table, embed, FAQ, related content, subscription, source, form, gallery, and untrusted legacy HTML blocks |
+| `advertiser-v1.schema.json`, `campaign-v1.schema.json`, `creative-v1.schema.json`, `placement-v1.schema.json` | Advertising identities, campaign status, creative payloads, and conditional placements |
+| `design-token-v1.schema.json`, `theme-v1.schema.json` | Design token values and theme-to-token assignments |
+| `icon-v1.schema.json`, `icon-map-v1.schema.json` | Icon assets and semantic icon mappings |
+| `site-setting-v1.schema.json` | Typed global, locale, route, and component settings |
+| `migration-exception-v1.schema.json` | Explicit unresolved, ambiguous, unavailable, and conflicting migration evidence |
 
 ## Normative rules
 
@@ -30,6 +35,6 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 
 ## Scope boundary
 
-Schemas for additional entity families (taxonomy, media asset, page composition, navigation, advertising, design tokens, site settings, and migration exceptions) will be added from their reconciled field inventories. This initial set intentionally avoids inventing unverified legacy columns, database constraints, or stable author IDs.
+Taxonomy, media, page composition, navigation, advertising, design tokens, themes, icons, site settings, and migration exceptions now have versioned schema contracts. These are target contracts, not evidence that every source field or identity has been reconciled. Unknown values remain in namespaced legacy/extensions fields, and source-dependent IDs remain provisional until authoritative identity evidence exists.
 
 The JSON Schemas do not themselves implement YAML parsing, directive parsing, reference resolution, uniqueness across files, or deterministic projections. Those are validator/parser responsibilities tracked separately.

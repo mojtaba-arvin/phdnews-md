@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:design-token:v1",
+  "title": "PhDNews design token v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "design_token"
+    },
+    "token_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "color",
+        "typography",
+        "spacing",
+        "sizing",
+        "border",
+        "radius",
+        "shadow",
+        "breakpoint",
+        "z_index",
+        "other"
+      ]
+    },
+    "value": {
+      "type": [
+        "string",
+        "number",
+        "object",
+        "array",
+        "boolean",
+        "null"
+      ]
+    },
+    "value_type": {
+      "enum": [
+        "color",
+        "length",
+        "font_family",
+        "font_size",
+        "font_weight",
+        "number",
+        "string",
+        "shadow",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "source_selector": {
+      "type": "string"
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "token_name",
+    "category",
+    "value"
+  ],
+  "unevaluatedProperties": false
+}

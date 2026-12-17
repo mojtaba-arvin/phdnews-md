@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:advertiser:v1",
+  "title": "PhDNews advertiser v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "advertiser"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity_status": {
+      "enum": [
+        "provisional",
+        "verified",
+        "unavailable",
+        "unresolved"
+      ]
+    },
+    "website": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "contact_channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "display_name",
+    "identity_status"
+  ],
+  "unevaluatedProperties": false
+}

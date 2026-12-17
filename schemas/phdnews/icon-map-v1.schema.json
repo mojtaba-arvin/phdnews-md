@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:icon-map:v1",
+  "title": "PhDNews semantic icon mapping v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "icon_map"
+    },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "semantic_key",
+          "icon_id"
+        ],
+        "properties": {
+          "semantic_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon_id": {
+            "type": "string",
+            "pattern": "^icon:"
+          },
+          "context": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "mappings"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:campaign:v1",
+  "title": "PhDNews advertising campaign v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "campaign"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "paused",
+        "ended",
+        "disabled",
+        "unknown"
+      ]
+    },
+    "advertiser_id": {
+      "type": "string",
+      "pattern": "^advertiser:"
+    },
+    "creative_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^creative:"
+      },
+      "uniqueItems": true
+    },
+    "placement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^placement:"
+      },
+      "uniqueItems": true
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "visibility_conditions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "status"
+  ],
+  "unevaluatedProperties": false
+}
