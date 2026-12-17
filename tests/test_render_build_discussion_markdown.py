@@ -20,6 +20,11 @@ def fixture():
         "summary": {
             "source_commit": "source-sha",
             "source_build_commit": "build-sha",
+            "container_permalink_key": "964e",
+            "container_uri": "/shared/964e/topics/",
+            "container_title": "Discussion container",
+            "container_content_present": False,
+            "container_comment_count": 1,
         },
         "relationship_observations": {
             "status_page_root": [
