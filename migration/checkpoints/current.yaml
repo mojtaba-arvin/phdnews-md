@@ -1,6 +1,6 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: taxonomy_markdown_drafts_full_corpus_validated
+state: taxonomy_route_payloads_materialized_and_taxonomy_markdown_drafts_full_corpus_validated
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -17,6 +17,7 @@ source_pins:
 completed:
   - all_421_route_page_data_paths_inventoried
   - all_298_taxonomy_route_payloads_fetched_and_reconciled
+  - all_298_taxonomy_route_payloads_materialized_with_source_destination_blob_sha_matches
   - all_33_full_article_post_payloads_preserved
   - all_33_shared_landing_payloads_preserved
   - all_33_shared_landing_article_projections_match_full_article_ir
@@ -108,7 +109,11 @@ completed:
 progress:
   route_page_data_manifest_paths: 421
   taxonomy_route_payloads_fetched_and_reconciled: 298
-  full_raw_taxonomy_route_payloads_materialized: false
+  full_raw_taxonomy_route_payloads_materialized: true
+  taxonomy_route_payloads_materialized: 298
+  taxonomy_route_payload_source_blob_sha_matches: 298
+  taxonomy_route_payload_missing: 0
+  taxonomy_route_payload_digest_mismatches: 0
   article_entities: 33
   discussion_entities: 45
   discussion_root_topics: 31
@@ -234,7 +239,6 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 incomplete:
-  - full_raw_taxonomy_route_payload_bytes_not_materialized
   - full_special_topics_discussion_container_post_content
   - stable_author_database_identity_and_relationships
   - resolve_taxonomy_uri_locators_to_database_identity

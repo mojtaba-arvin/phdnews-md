@@ -1,0 +1,16 @@
+{
+  "schema": "phdnews-taxonomy-route-payload-materialization-report/v1",
+  "source_repository": "p1458/phdnews",
+  "source_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+  "destination_repository": "mojtaba-arvin/phdnews-md",
+  "destination_base_commit": "5c6c56c5da91c2e22a7aed94115fc9c94d90d335",
+  "summary": {
+    "expected_payloads": 298,
+    "source_paths_found": 298,
+    "materialized_payloads": 298,
+    "source_destination_blob_sha_matches": 298,
+    "missing_payloads": 0,
+    "digest_mismatches": 0
+  },
+  "verification": "All 298 source paths were read from the pinned GitLab Build commit and stored as GitHub blobs. Every created destination blob SHA matched the source tree blob SHA exactly. Payload JSON bytes are preserved; normalized projections remain separate."
+}
