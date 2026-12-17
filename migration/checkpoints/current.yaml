@@ -7,7 +7,7 @@ destination:
   base_commit: 97b64b2cef840bcf8f86047d1c58886bdc0242de
   working_branch: main
   merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108]
-  latest_merge_commit: 75f29c8c4cf7d35808bb2fc9112ede17464ead8c
+  latest_merge_commit: 551c2d8b0754844215ab2d65e1ae64022db2c05d
   current_pull_request: null
 source_pins:
   legacy_repository: p1458/phdnews
@@ -101,6 +101,8 @@ completed:
   - all_268_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - all_515_repository_tests_rerun_and_passed_after_full_corpus_repairs
   - all_274_content_media_source_and_destination_git_blob_shas_reverse_validated_without_mismatches
+  - all_three_missing_content_media_variants_have_verified_same_identity_fallback_evidence
+  - taxonomy_membership_reconciliation_generator_and_six_contract_tests_implemented
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
 progress:
@@ -149,6 +151,10 @@ progress:
   media_rendition_unique_source_paths: 42
   media_rendition_render_contract_rules: 8
   content_media_binary_assets_copied: 266
+  content_media_same_identity_rendition_fallbacks: 3
+  content_media_fallback_url_occurrences: 30
+  content_media_jpeg_fallbacks: 2
+  content_media_webp_only_fallbacks: 1
   content_media_binary_bytes_copied: 10801259
   content_media_binary_source_blob_sha_matches: 266
   field_disposition_counts:
@@ -216,6 +222,9 @@ progress:
   taxonomy_markdown_schema_contract_tests_executed: true
   taxonomy_markdown_reference_resolution_executed: true
   taxonomy_markdown_draft_canonical_records_promoted: 0
+  taxonomy_membership_reconciliation_generator_implemented: true
+  taxonomy_membership_contract_tests_added: 6
+  taxonomy_membership_full_corpus_reconciliation_executed: false
   taxonomy_faq_items_profiled: 92
   taxonomy_seo_schema_json_parse_success: 268
   article_discussion_field_map_rows: 637
@@ -229,13 +238,14 @@ incomplete:
   - full_special_topics_discussion_container_post_content
   - stable_author_database_identity_and_relationships
   - resolve_taxonomy_uri_locators_to_database_identity
+  - full_268_draft_taxonomy_membership_reconciliation_report_not_yet_generated
   - semantic_review_of_all_general_components_and_hooks
   - map_all_ad_creative_content_and_tracking_and_all_conditional_visibility
   - download_and_hash_vazir_cdn_font_variants
   - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
   - validate_comment_worker_and_follow_it_provider_contracts
   - inspect_external_font_and_remote_media_binary_provenance
-  - three_exact_content_media_source_paths_remain_unresolved_and_documented_without_substitution
+  - three_exact_content_media_source_variants_remain_missing_with_same_identity_fallbacks_recorded
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
