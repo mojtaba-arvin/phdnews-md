@@ -1,4 +1,4 @@
-.PHONY: test taxonomy-validate media-fallback-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -38,3 +38,8 @@ template-migrate:
 
 media-fallback-validate:
 	python3 scripts/validate_content_media_fallbacks.py
+
+TAXONOMY_MEMBERSHIP_REPORT ?= migration/reports/taxonomy-membership-reconciliation.json
+
+taxonomy-membership-reconcile:
+	python3 scripts/reconcile_taxonomy_memberships.py --report "$(TAXONOMY_MEMBERSHIP_REPORT)"
