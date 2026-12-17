@@ -181,6 +181,7 @@ def build_thread_index(ir: dict[str, Any]) -> dict[str, Any]:
             "parent_evidence": validated["parent_evidence"].get(key, []),
             "root_evidence": validated["root_evidence"].get(key, []),
             "nested_reply_projection_present": key in validated["nested_keys"],
+            "observed_projections": [{"projection": item["projection"], "source_payload_path": item["source"]} for item in entity["observations"]],
         })
 
     root_records = []
