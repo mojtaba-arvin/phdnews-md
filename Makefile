@@ -1,4 +1,4 @@
-.PHONY: test taxonomy-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: test taxonomy-validate media-fallback-validate manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
