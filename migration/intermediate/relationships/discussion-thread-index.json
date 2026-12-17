@@ -360,7 +360,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/017110/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/017110/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/47821e/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "47821e",
@@ -394,7 +404,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/47821e/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/017110/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/017110/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/47821e/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/47821e/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "07cf6f",
@@ -422,7 +454,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "1779d1",
@@ -459,7 +505,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/1779d1/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/1779d1/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/b09298/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "b09298",
@@ -493,7 +549,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/b09298/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/1779d1/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/1779d1/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/b09298/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/b09298/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "179747",
@@ -521,7 +599,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/179747/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/179747/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/179747/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "1d3b0d",
@@ -555,7 +647,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json"
+        },
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "91cf4c",
@@ -592,7 +706,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "22afcb",
@@ -629,7 +753,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/22afcb/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/22afcb/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/563ff1/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "563ff1",
@@ -663,7 +797,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/563ff1/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/22afcb/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/22afcb/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/563ff1/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/563ff1/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "23275d",
@@ -691,7 +847,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/23275d/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/23275d/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/23275d/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "237fe6",
@@ -728,7 +898,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/237fe6/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/237fe6/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/325255/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "325255",
@@ -762,7 +942,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/325255/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/237fe6/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/237fe6/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/325255/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/325255/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "248b90",
@@ -799,7 +1001,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/248b90/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/248b90/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/8f683e/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "8f683e",
@@ -833,7 +1045,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/8f683e/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/248b90/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/248b90/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/8f683e/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/8f683e/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "2b41be",
@@ -861,7 +1095,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/2b41be/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/2b41be/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/2b41be/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "2c502f",
@@ -889,7 +1137,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/2c502f/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/2c502f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/2c502f/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "30601f",
@@ -936,7 +1198,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
+        },
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "cc3795",
@@ -970,7 +1246,33 @@
           "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "4bbab5",
@@ -1011,7 +1313,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json"
         }
       ],
-      "nested_reply_projection_present": true
+      "nested_reply_projection_present": true,
+      "observed_projections": [
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0].replies.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "326151",
@@ -1039,7 +1355,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/326151/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/326151/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/326151/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/3/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "37bb1e",
@@ -1067,7 +1397,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/37bb1e/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/37bb1e/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/37bb1e/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "4b7ce3",
@@ -1104,7 +1448,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/8585b7/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "8585b7",
@@ -1138,7 +1492,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/8585b7/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/8585b7/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/8585b7/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "52483e",
@@ -1166,7 +1542,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/52483e/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/52483e/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/52483e/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "58f8ed",
@@ -1200,7 +1590,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json"
+        },
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/8b8813/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/8b8813/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "8b8813",
@@ -1237,7 +1649,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/8b8813/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/8b8813/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "6d4eae",
@@ -1265,7 +1687,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/6d4eae/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/6d4eae/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/6d4eae/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "738649",
@@ -1299,7 +1735,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/738649/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/738649/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/738649/page-data.json"
+        },
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "f17e3b",
@@ -1336,7 +1794,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/738649/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "7a014f",
@@ -1364,7 +1832,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/7a014f/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/7a014f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/7a014f/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/2/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "7d67c0",
@@ -1401,7 +1883,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/c960f1/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "c960f1",
@@ -1435,7 +1927,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/c960f1/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/c960f1/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/c960f1/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "8f4e21",
@@ -1463,7 +1977,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/8f4e21/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/8f4e21/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/8f4e21/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/5/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "924b76",
@@ -1500,7 +2028,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/924b76/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/924b76/page-data.json"
+        },
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/93cb89/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "93cb89",
@@ -1534,7 +2072,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/93cb89/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/924b76/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/924b76/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/93cb89/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/93cb89/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "92f01a",
@@ -1562,7 +2122,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/92f01a/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/92f01a/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/92f01a/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "a1c50d",
@@ -1590,7 +2164,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/a1c50d/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/a1c50d/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/a1c50d/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/7/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "a6559f",
@@ -1618,7 +2206,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/a6559f/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/a6559f/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/a6559f/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "ae4527",
@@ -1652,7 +2254,29 @@
           "source_payload_path": "gatsby-site/public/page-data/status/ae4527/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/ae4527/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/ae4527/page-data.json"
+        },
+        {
+          "projection": "status.parent.node",
+          "source_payload_path": "gatsby-site/public/page-data/status/e9832a/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/e9832a/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/8/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "e9832a",
@@ -1689,7 +2313,17 @@
           "source_payload_path": "gatsby-site/public/page-data/status/e9832a/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "allComments.comments[0]",
+          "source_payload_path": "gatsby-site/public/page-data/status/ae4527/page-data.json"
+        },
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/e9832a/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "c3c75c",
@@ -1717,7 +2351,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/c3c75c/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/c3c75c/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/c3c75c/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/6/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "db92f7",
@@ -1745,7 +2393,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/db92f7/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/db92f7/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/db92f7/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "e47650",
@@ -1773,7 +2435,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/e47650/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/e47650/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/e47650/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json"
+        }
+      ]
     },
     {
       "permalink_key": "f88c46",
@@ -1801,7 +2477,21 @@
           "source_payload_path": "gatsby-site/public/page-data/status/f88c46/page-data.json"
         }
       ],
-      "nested_reply_projection_present": false
+      "nested_reply_projection_present": false,
+      "observed_projections": [
+        {
+          "projection": "status",
+          "source_payload_path": "gatsby-site/public/page-data/status/f88c46/page-data.json"
+        },
+        {
+          "projection": "topic",
+          "source_payload_path": "gatsby-site/public/page-data/status/f88c46/page-data.json"
+        },
+        {
+          "projection": "topic_archive",
+          "source_payload_path": "gatsby-site/public/page-data/topics/page/4/page-data.json"
+        }
+      ]
     }
   ],
   "identity_boundary": "Permalink keys are provisional Build identities; author names are projections only and are not identity joins."
