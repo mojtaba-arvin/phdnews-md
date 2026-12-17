@@ -37,7 +37,7 @@ def load_endpoint_registry(article_root: Path, discussion_root: Path, taxonomy_r
     for path in sorted(article_root.rglob("*.md")):
         key = path.stem
         record_id = f"article:{key}"
-        registry[( "article", key)] = {"id": record_id, "type": "article", "path": str(path), "identity_status": "provisional_build_permalink_key"}
+        registry[( "article", key)] = {"id": record_id, "type": "article", "path": str(path), "source_key": key, "identity_status": "provisional_build_permalink_key"}
     for path in sorted(discussion_root.rglob("*.md")):
         key = path.stem
         record_id = f"discussion_entry:{key}"
@@ -46,7 +46,7 @@ def load_endpoint_registry(article_root: Path, discussion_root: Path, taxonomy_r
         frontmatter, _ = parse_document(path.read_text(encoding="utf-8"), label=str(path))
         if frontmatter.get("type") != "tag":
             continue
-        record = {"id": frontmatter["id"], "type": "tag", "path": str(path), "identity_status": "provisional_build_uri_locator"}
+        record = {"id": frontmatter["id"], "type": "tag", "path": str(path), "source_key": frontmatter.get("uri_locator"), "identity_status": "provisional_build_uri_locator"}
         registry[("tag", record["id"])] = record
         for locator in [frontmatter.get("uri_locator"), *frontmatter.get("aliases", [])]:
             if isinstance(locator, str) and locator.strip().startswith("/"):
@@ -54,6 +54,8 @@ def load_endpoint_registry(article_root: Path, discussion_root: Path, taxonomy_r
     special = {
         "id": "source_record:wp-post-964e", "type": "source_record",
         "path": "Build evidence: special discussion-container post permalinkKey=964e",
+        "source_key": SPECIAL_DISCUSSION_POST_KEY,
+        "role": "discussion_container",
         "identity_status": "provisional_special_discussion_container",
     }
     registry[("source_record", SPECIAL_DISCUSSION_POST_KEY)] = special
@@ -221,12 +223,24 @@ def validate_integrity(records: list[dict], registry: dict):
             parent_root = thread_roots.get(parent)
             if child_root and parent_root and child_root != parent_root:
                 errors.append(f"parent/thread_root inconsistency: {child} -> {parent}")
-    for source_id, relation in [(key[0], key[1]) for key in relation_counts]:
-        targets = relation_counts[(source_id, relation)]
-        if relation in {"commented_on", "thread_root"} and len(targets) != 1:
-            errors.append(f"{relation} cardinality must be exactly one for {source_id}")
-        if relation == "parent" and len(targets) > 1:
+    for (endpoint_type, _), endpoint in registry.items():
+        if endpoint_type != "discussion_entry":
+            continue
+        source_id = endpoint["id"]
+        commented_targets = relation_counts.get((source_id, "commented_on"), {})
+        root_targets = relation_counts.get((source_id, "thread_root"), {})
+        parent_targets = relation_counts.get((source_id, "parent"), {})
+        if sum(commented_targets.values()) != 1:
+            errors.append(f"commented_on cardinality must be exactly one for {source_id}")
+        if sum(root_targets.values()) != 1:
+            errors.append(f"thread_root cardinality must be exactly one for {source_id}")
+        if sum(parent_targets.values()) > 1:
             errors.append(f"parent cardinality exceeds one for {source_id}")
+        root_id = next(iter(root_targets), None)
+        if parent_targets and root_id == source_id:
+            errors.append(f"reply cannot identify itself as thread root: {source_id}")
+        if not parent_targets and root_id is not None and root_id != source_id:
+            errors.append(f"root topic must point to itself: {source_id}")
     return sorted(set(errors))
 
 
@@ -256,6 +270,8 @@ def main() -> int:
         "duplicate_source_edge_count": len(duplicates),
         "relationship_counts": dict(sorted(counts.items())),
         "index_counts": {"forward_sources": len(forward), "reverse_targets": len(reverse), "adjacency_nodes": len(adjacency)},
+        "endpoint_registry_count": len(registry),
+        "endpoint_registry_type_counts": dict(sorted(Counter(item["type"] for item in registry.values()).items())),
         "integrity_errors": errors,
         "identity_boundary": "All endpoint IDs are Build-evidence provisional identities. No WordPress database primary keys or foreign keys are inferred.",
         "success": len(records) + len(exceptions) == len(rows) and not duplicates and not errors,
@@ -265,6 +281,8 @@ def main() -> int:
         "".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in records), encoding="utf-8")
     (args.output_dir / "relationship-exceptions.jsonl").write_text(
         "".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in exceptions), encoding="utf-8")
+    endpoint_registry = sorted(registry.values(), key=lambda item: item["id"])
+    (args.output_dir / "endpoint-registry.json").write_text(json.dumps(endpoint_registry, ensure_ascii=False, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     for name, value in (("forward-index.json", forward), ("reverse-index.json", reverse), ("adjacency-index.json", adjacency)):
         (args.output_dir / name).write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     args.report.parent.mkdir(parents=True, exist_ok=True)
