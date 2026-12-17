@@ -17,6 +17,7 @@ source_pins:
 completed:
   - all_421_route_page_data_paths_inventoried
   - all_298_taxonomy_route_payloads_fetched_and_reconciled
+  - all_298_taxonomy_route_payloads_materialized_with_source_destination_blob_sha_matches
   - all_33_full_article_post_payloads_preserved
   - all_33_shared_landing_payloads_preserved
   - all_33_shared_landing_article_projections_match_full_article_ir
