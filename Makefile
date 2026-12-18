@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -7,6 +7,15 @@ TAXONOMY_VALIDATION_REPORT ?= migration/reports/taxonomy-markdown-draft-validati
 
 taxonomy-validate:
 	python3 scripts/validate_taxonomy_markdown_drafts.py --expected-count 268 --report "$(TAXONOMY_VALIDATION_REPORT)"
+
+TAXONOMY_HTML_OUTPUT_DIR ?= migration/intermediate/markdown-converted/taxonomies
+TAXONOMY_HTML_REPORT ?= migration/reconciliation/taxonomy-html-conversion-report.json
+
+taxonomy-html-stage:
+	python3 scripts/convert_taxonomy_html_descriptions.py --write --output-dir "$(TAXONOMY_HTML_OUTPUT_DIR)" --report "$(TAXONOMY_HTML_REPORT)"
+
+taxonomy-html-check:
+	python3 scripts/convert_taxonomy_html_descriptions.py --check --output-dir "$(TAXONOMY_HTML_OUTPUT_DIR)" --report "$(TAXONOMY_HTML_REPORT)"
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate

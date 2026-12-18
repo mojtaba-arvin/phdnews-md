@@ -1,0 +1,556 @@
+#!/usr/bin/env python3
+"""Convert legacy taxonomy HTML descriptions into renderer-neutral Markdown staging files."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+
+SOURCE_REPOSITORY = "p1458/phdnews"
+SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+SOURCE_BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.0"
+MAPPING_RULE_VERSION = "taxonomy-canonicalization/1"
+
+
+def normalize_route(value: str) -> tuple[str, str]:
+    parsed = urlsplit(value)
+    path = unicodedata.normalize("NFC", unquote(parsed.path))
+    if not path.startswith("/"):
+        path = "/" + path
+    if path != "/" and not path.endswith("/"):
+        path += "/"
+    return path, parsed.fragment
+
+
+def canonical_taxonomy_id(row: dict) -> str:
+    if row["term_type"] == "hashtag":
+        kind = "tag"
+    elif row["term_type"] == "category":
+        kind = "category"
+    else:
+        raise ValueError(f"unsupported taxonomy source type: {row.get('term_type')!r}")
+    identity = unicodedata.normalize("NFC", unquote(row["term_uri"]))
+    digest = hashlib.sha256(
+        (SOURCE_REPOSITORY + "\0build_uri\0" + identity).encode("utf-8")
+    ).hexdigest()[:26]
+    return f"{kind}:{digest}"
+
+
+def build_route_map(taxonomy_rows: list[dict], article_rows: list[dict]) -> dict:
+    routes = {}
+    for row in taxonomy_rows:
+        identity = canonical_taxonomy_id(row)
+        kind, suffix = identity.split(":", 1)
+        route, _fragment = normalize_route(row["term_uri"])
+        target = (kind, suffix)
+        if route in routes and routes[route] != target:
+            raise ValueError(f"duplicate taxonomy route: {route}")
+        routes[route] = target
+
+    for row in article_rows:
+        key = str(row.get("permalink_key", "")).strip()
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
+            raise ValueError(f"unsafe article permalink key: {key!r}")
+        route, _fragment = normalize_route(row["uri"])
+        target = ("article", key)
+        if route in routes and routes[route] != target:
+            raise ValueError(f"duplicate article route: {route}")
+        routes[route] = target
+    return routes
+
+
+class LinkResolver:
+    def __init__(self, routes: dict, base_url: str):
+        self.routes = routes
+        self.base_url = base_url.rstrip("/") + "/"
+        self.exceptions = []
+        self.counts = Counter()
+
+    def resolve_href(self, href: str, owner: str):
+        if not href:
+            return None
+        parsed = urlsplit(href)
+        if parsed.scheme in {"http", "https", "mailto", "tel"}:
+            self.counts["external_preserved"] += 1
+            return href
+        if parsed.scheme:
+            self.exceptions.append({
+                "kind": "unsafe_link_scheme", "owner": owner, "value": href
+            })
+            self.counts["unsafe_links_dropped"] += 1
+            return None
+        if href.startswith("//"):
+            self.counts["protocol_relative_preserved"] += 1
+            return "https:" + href
+        if href.startswith("#"):
+            self.counts["fragment_preserved"] += 1
+            return href
+        if parsed.query:
+            self.exceptions.append({
+                "kind": "query_bearing_internal_link", "owner": owner, "value": href
+            })
+            self.counts["query_links_externalized"] += 1
+            return urljoin(self.base_url, href)
+
+        route, fragment = normalize_route(href)
+        target = self.routes.get(route)
+        if target:
+            kind, suffix = target
+            self.counts["typed_internal_resolved"] += 1
+            return f"phdnews://{kind}/{suffix}" + (f"#{fragment}" if fragment else "")
+
+        if route.startswith("/hashtags/") or route.startswith("/channels/"):
+            kind = "taxonomy"
+        elif route.startswith("/shared/"):
+            kind = "article"
+        elif route.startswith("/"):
+            kind = "root_relative"
+        else:
+            kind = "relative"
+
+        exception_kind = {
+            "taxonomy": "unresolved_taxonomy_route",
+            "article": "unresolved_internal_article_route",
+            "root_relative": "unmapped_root_relative_link",
+            "relative": "unresolved_relative_link",
+        }[kind]
+        self.exceptions.append({
+            "kind": exception_kind, "owner": owner, "value": href
+        })
+        self.counts[kind + "_externalized"] += 1
+        return urljoin(self.base_url, href)
+
+    def resolve_image(self, src: str, alt: str, owner: str):
+        if not src:
+            return None
+        parsed = urlsplit(src)
+        if parsed.scheme in {"http", "https"}:
+            self.exceptions.append({
+                "kind": "external_media_pending_mapping",
+                "owner": owner, "value": src, "alt": alt
+            })
+            self.counts["external_images_preserved_pending_mapping"] += 1
+            return src
+        if parsed.scheme:
+            self.exceptions.append({
+                "kind": "unsafe_image_scheme", "owner": owner, "value": src
+            })
+            self.counts["unsafe_images_dropped"] += 1
+            return None
+        self.exceptions.append({
+            "kind": "unresolved_media_reference",
+            "owner": owner, "value": src, "alt": alt
+        })
+        self.counts["unresolved_media_references"] += 1
+        return urljoin(self.base_url, src)
+
+
+class HtmlToMarkdown(HTMLParser):
+    KNOWN_TAGS = {
+        "h2", "h3", "p", "ul", "ol", "li", "strong", "b", "em", "i",
+        "cite", "a", "blockquote", "br", "figure", "figcaption", "img",
+        "span", "table", "thead", "tbody", "tr", "td", "th", "caption",
+        "script", "style",
+    }
+
+    def __init__(self, resolver: LinkResolver, owner: str):
+        super().__init__(convert_charrefs=True)
+        self.resolver = resolver
+        self.owner = owner
+        self.parts = []
+        self.links = []
+        self.list_stack = []
+        self.blockquote_depth = 0
+        self.suppress_depth = 0
+        self.table_rows = None
+        self.table_row = None
+        self.table_cell = None
+        self.table_links = []
+        self.table_caption = []
+        self.in_table_caption = False
+        self.table_has_thead = False
+        self.table_has_th = False
+        self.exceptions = []
+
+    def blank(self):
+        if self.parts and not self.parts[-1].endswith("\n\n"):
+            self.parts.append("\n" if self.parts[-1].endswith("\n") else "\n\n")
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in {"script", "style"}:
+            self.suppress_depth += 1
+            return
+        if self.suppress_depth:
+            return
+
+        if self.table_rows is not None:
+            if tag == "thead":
+                self.table_has_thead = True
+            elif tag == "tr":
+                self.table_row = []
+            elif tag in {"td", "th"}:
+                self.table_cell = []
+                if tag == "th":
+                    self.table_has_th = True
+            elif tag == "caption":
+                self.in_table_caption = True
+                self.table_caption = []
+            elif tag == "br" and self.table_cell is not None:
+                self.table_cell.append(" ")
+            elif tag in {"strong", "b"} and self.table_cell is not None:
+                self.table_cell.append("**")
+            elif tag in {"em", "i", "cite"} and self.table_cell is not None:
+                self.table_cell.append("*")
+            elif tag == "a" and self.table_cell is not None:
+                target = self.resolver.resolve_href(attrs.get("href", ""), self.owner)
+                self.table_links.append(target)
+                if target:
+                    self.table_cell.append("[")
+            elif tag == "img" and self.table_cell is not None:
+                alt = attrs.get("alt", "").replace("]", r"\]")
+                src = self.resolver.resolve_image(attrs.get("src", ""), alt, self.owner)
+                if src:
+                    self.table_cell.append(f"![{alt}]({src})")
+            elif tag not in self.KNOWN_TAGS:
+                self.exceptions.append({
+                    "kind": "unsupported_html_tag", "owner": self.owner, "tag": tag
+                })
+            return
+
+        if tag == "table":
+            self.blank()
+            self.table_rows = []
+            self.table_caption = []
+            self.table_has_thead = False
+            self.table_has_th = False
+        elif tag in {"h2", "h3"}:
+            self.blank()
+            self.parts.append("## " if tag == "h2" else "### ")
+        elif tag == "p":
+            if self.blockquote_depth:
+                if not self.parts or not self.parts[-1].endswith("> "):
+                    self.parts.append("\n> ")
+            else:
+                self.blank()
+        elif tag in {"strong", "b"}:
+            self.parts.append("**")
+        elif tag in {"em", "i", "cite"}:
+            self.parts.append("*")
+        elif tag == "a":
+            target = self.resolver.resolve_href(attrs.get("href", ""), self.owner)
+            self.links.append(target)
+            if target:
+                self.parts.append("[")
+        elif tag in {"ul", "ol"}:
+            self.blank()
+            start = attrs.get("start", "1")
+            start = int(start) if str(start).isdigit() else 1
+            self.list_stack.append({"kind": tag, "number": start - 1})
+        elif tag == "li":
+            if self.parts and not self.parts[-1].endswith("\n"):
+                self.parts.append("\n")
+            depth = max(0, len(self.list_stack) - 1)
+            if self.list_stack and self.list_stack[-1]["kind"] == "ol":
+                self.list_stack[-1]["number"] += 1
+                marker = f"{self.list_stack[-1]['number']}. "
+            else:
+                marker = "- "
+            self.parts.append("  " * depth + marker)
+        elif tag == "blockquote":
+            self.blank()
+            self.blockquote_depth += 1
+            self.parts.append("> ")
+        elif tag == "br":
+            self.parts.append("\n> " if self.blockquote_depth else "  \n")
+        elif tag == "figure":
+            self.blank()
+        elif tag == "figcaption":
+            self.blank()
+            self.parts.append("*")
+        elif tag == "img":
+            alt = attrs.get("alt", "").replace("]", r"\]")
+            src = self.resolver.resolve_image(attrs.get("src", ""), alt, self.owner)
+            if src:
+                self.parts.append(f"![{alt}]({src})")
+        elif tag == "span":
+            pass
+        elif tag not in self.KNOWN_TAGS:
+            self.exceptions.append({
+                "kind": "unsupported_html_tag", "owner": self.owner, "tag": tag
+            })
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"} and self.suppress_depth:
+            self.suppress_depth -= 1
+            return
+        if self.suppress_depth:
+            return
+
+        if self.table_rows is not None:
+            if tag in {"td", "th"} and self.table_cell is not None:
+                self.table_row.append("".join(self.table_cell).strip())
+                self.table_cell = None
+            elif tag == "tr" and self.table_row is not None:
+                self.table_rows.append(self.table_row)
+                self.table_row = None
+            elif tag == "caption":
+                self.in_table_caption = False
+            elif tag == "table":
+                self.render_table()
+            elif tag in {"strong", "b"} and self.table_cell is not None:
+                self.table_cell.append("**")
+            elif tag in {"em", "i", "cite"} and self.table_cell is not None:
+                self.table_cell.append("*")
+            elif tag == "a" and self.table_cell is not None:
+                target = self.table_links.pop() if self.table_links else None
+                if target:
+                    self.table_cell.append(f"]({target})")
+            return
+
+        if tag in {"ul", "ol"}:
+            if self.list_stack:
+                self.list_stack.pop()
+            self.blank()
+        elif tag in {"h2", "h3", "p", "figure"}:
+            self.blank()
+        elif tag == "li":
+            if self.parts and not self.parts[-1].endswith("\n"):
+                self.parts.append("\n")
+        elif tag in {"strong", "b"}:
+            self.parts.append("**")
+        elif tag in {"em", "i", "cite"}:
+            self.parts.append("*")
+        elif tag == "a":
+            target = self.links.pop() if self.links else None
+            if target:
+                self.parts.append(f"]({target})")
+        elif tag == "blockquote":
+            self.blockquote_depth = max(0, self.blockquote_depth - 1)
+            self.blank()
+        elif tag == "figcaption":
+            self.parts.append("*")
+            self.blank()
+
+    def handle_data(self, data):
+        if self.suppress_depth:
+            return
+        if self.table_rows is not None:
+            if self.table_cell is not None:
+                self.table_cell.append(re.sub(r"\s+", " ", data))
+            elif self.in_table_caption:
+                self.table_caption.append(re.sub(r"\s+", " ", data))
+            return
+        value = re.sub(r"\s+", " ", data)
+        if value:
+            self.parts.append(value)
+
+    def render_table(self):
+        rows = self.table_rows or []
+        caption = " ".join(self.table_caption or []).strip()
+        if rows and not self.table_has_th and not self.table_has_thead:
+            self.exceptions.append({
+                "kind": "table_header_inferred", "owner": self.owner
+            })
+        self.table_rows = None
+        self.table_row = None
+        self.table_cell = None
+        self.table_links = []
+        self.in_table_caption = False
+        self.table_caption = None
+        if caption:
+            self.parts.append(f"\n\n*{caption}*\n\n")
+        if not rows:
+            return
+        width = max(len(row) for row in rows)
+        normalized = [row + [""] * (width - len(row)) for row in rows]
+
+        def cell(value):
+            return re.sub(r"\s+", " ", value).replace("|", r"\|").strip()
+
+        self.parts.append("| " + " | ".join(cell(v) for v in normalized[0]) + " |\n")
+        self.parts.append("| " + " | ".join("---" for _ in range(width)) + " |\n")
+        for row in normalized[1:]:
+            self.parts.append("| " + " | ".join(cell(v) for v in row) + " |\n")
+        self.parts.append("\n")
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def finish(self):
+        if self.table_rows is not None:
+            self.render_table()
+        raw = "".join(self.parts).replace("\xa0", " ")
+        raw = re.sub(r"[ \t]+\n", "\n", raw)
+        lines = [line.rstrip() for line in raw.splitlines()]
+        output = []
+        previous_blank = False
+        for line in lines:
+            if not line.strip():
+                if not previous_blank:
+                    output.append("")
+                previous_blank = True
+            else:
+                output.append(line)
+                previous_blank = False
+        return "\n".join(output).strip() + "\n" if any(x.strip() for x in output) else ""
+
+
+def convert_html_description(html: str, resolver: LinkResolver, owner: str):
+    parser = HtmlToMarkdown(resolver, owner)
+    parser.feed(html or "")
+    parser.close()
+    return parser.finish(), parser.exceptions
+
+
+def load_csv(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def convert_all(taxonomy_rows, article_rows, base_url):
+    routes = build_route_map(taxonomy_rows, article_rows)
+    resolver = LinkResolver(routes, base_url)
+    outputs = {}
+    record_report = []
+    parser_exceptions = []
+
+    for row in taxonomy_rows:
+        html = row.get("description_des", "")
+        if not html.strip():
+            continue
+        identity = canonical_taxonomy_id(row)
+        kind, suffix = identity.split(":", 1)
+        body, exceptions = convert_html_description(html, resolver, identity)
+        parser_exceptions.extend(exceptions)
+        if not body:
+            parser_exceptions.append({
+                "kind": "empty_conversion_output", "owner": identity,
+                "source_uri": row.get("term_uri", "")
+            })
+            continue
+        family = "tags" if kind == "tag" else "categories"
+        output_path = f"{family}/{suffix}.md"
+        outputs[output_path] = body
+        record_report.append({
+            "id": identity,
+            "name": row.get("term_name_tn", ""),
+            "source_uri": row.get("term_uri", ""),
+            "output_path": output_path,
+            "body_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+        })
+
+    exceptions = resolver.exceptions + parser_exceptions
+    exceptions.sort(key=lambda item: (
+        item.get("kind", ""), item.get("owner", ""),
+        item.get("value", ""), item.get("tag", "")
+    ))
+    exception_counts = dict(sorted(Counter(item["kind"] for item in exceptions).items()))
+    report = {
+        "schema_version": 1,
+        "status": "staged_pending_article_import_and_exception_review",
+        "converter_version": CONVERTER_VERSION,
+        "mapping_rule_version": MAPPING_RULE_VERSION,
+        "source": {
+            "repository": SOURCE_REPOSITORY,
+            "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+            "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+            "source_commit": SOURCE_COMMIT,
+            "source_build_commit": SOURCE_BUILD_COMMIT,
+        },
+        "inventory": {
+            "taxonomy_entities": len(taxonomy_rows),
+            "article_routes": len(article_rows),
+            "description_records": len(record_report),
+            "tag_descriptions": sum(1 for item in record_report if item["id"].startswith("tag:")),
+            "category_descriptions": sum(1 for item in record_report if item["id"].startswith("category:")),
+        },
+        "conversion": {
+            "output_files": len(outputs),
+            "link_counts": dict(sorted(resolver.counts.items())),
+            "exception_counts": exception_counts,
+            "exceptions": exceptions,
+        },
+        "records": sorted(record_report, key=lambda item: item["id"]),
+    }
+    return outputs, report
+
+
+def resolve_path(root: Path, value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else root / path
+
+
+def main(argv=None):
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--taxonomy-index", default="migration/intermediate/build-taxonomy-entity-index.csv")
+    parser.add_argument("--article-index", default="migration/intermediate/build-article-entity-index.csv")
+    parser.add_argument("--output-dir", default="migration/intermediate/markdown-converted/taxonomies")
+    parser.add_argument("--report", default="migration/reconciliation/taxonomy-html-conversion-report.json")
+    parser.add_argument("--base-url", default="https://phdnews.ir/")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="write staging Markdown and report")
+    mode.add_argument("--check", action="store_true", help="verify staging files match deterministic output")
+    args = parser.parse_args(argv)
+
+    taxonomy_path = resolve_path(root, args.taxonomy_index)
+    article_path = resolve_path(root, args.article_index)
+    output_dir = resolve_path(root, args.output_dir)
+    report_path = resolve_path(root, args.report)
+    taxonomy_rows = load_csv(taxonomy_path)
+    article_rows = load_csv(article_path)
+    outputs, report = convert_all(taxonomy_rows, article_rows, args.base_url)
+    report["source"]["taxonomy_index_sha256"] = hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
+    report["source"]["article_index_sha256"] = hashlib.sha256(article_path.read_bytes()).hexdigest()
+    report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+    if args.write:
+        for relative, body in sorted(outputs.items()):
+            destination = output_dir / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open("w", encoding="utf-8", newline="\n") as handle:
+                handle.write(body)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        with report_path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(report_text)
+    elif args.check:
+        errors = []
+        expected = set()
+        for relative, body in sorted(outputs.items()):
+            destination = output_dir / relative
+            expected.add(destination)
+            if not destination.exists() or destination.read_text(encoding="utf-8") != body:
+                errors.append(f"staging output differs: {destination}")
+        if output_dir.exists():
+            actual = set(output_dir.rglob("*.md"))
+            for stale in sorted(actual - expected):
+                errors.append(f"stale staging output: {stale}")
+        if not report_path.exists() or report_path.read_text(encoding="utf-8") != report_text:
+            errors.append(f"conversion report differs: {report_path}")
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            return 1
+    print(json.dumps({
+        "output_files": len(outputs),
+        "description_records": report["inventory"]["description_records"],
+        "link_counts": report["conversion"]["link_counts"],
+        "exception_counts": report["conversion"]["exception_counts"],
+        "status": report["status"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

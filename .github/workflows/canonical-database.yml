@@ -15,6 +15,7 @@ on:
       - "scripts/promote_build_markdown_records.py"
       - "scripts/build_database_acceptance_report.py"
       - "scripts/promote_additional_canonical_records.py"
+      - "scripts/convert_taxonomy_html_descriptions.py"
       - "migration/inventory/**"
       - "migration/snapshots/source/**"
       - "migration/intermediate/navigation-structure.json"
@@ -69,6 +70,12 @@ jobs:
       - name: Validate all taxonomy Markdown drafts
         run: make taxonomy-validate
 
+      - name: Stage deterministic taxonomy HTML descriptions
+        run: make taxonomy-html-stage
+
+      - name: Verify deterministic taxonomy HTML conversion
+        run: make taxonomy-html-check
+
       - name: Verify discussion Markdown against pinned Build projections
         run: make discussion-render-check
 
@@ -114,7 +121,9 @@ jobs:
             migration/reports/taxonomy-markdown-draft-validation.json \
             migration/reports/taxonomy-membership-reconciliation.json \
             migration/reports/database-acceptance.json \
-            migration/reports/additional-canonical-promotion.json
+            migration/reports/additional-canonical-promotion.json \
+            migration/intermediate/markdown-converted/taxonomies/ \
+            migration/reconciliation/taxonomy-html-conversion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."

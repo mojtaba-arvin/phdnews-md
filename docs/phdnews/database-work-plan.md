@@ -70,3 +70,12 @@ The project is not complete because extraction counts are high or all existing f
 - The source taxonomy index contains 268 unique names and 268 unique slugs: 13 categories and 255 tags. No duplicate name/slug groups, metadata conflicts, or verified WordPress database identifiers were found.
 - Thirty-six description-bearing tags and nine description-bearing categories remain held. One description-bearing tag is present in the canary with its HTML description intentionally omitted.
 - Article, author, discussion, media, presentation, and relationship families still require independent canonicalization.
+
+
+## HTML description conversion progress — 2026-12-18
+
+- Audited all 46 non-empty taxonomy descriptions (37 tags, nine categories) and 310 link occurrences.
+- The 268 taxonomy routes and 33 article routes resolve 213 of 221 typed internal link occurrences. Eight occurrences across two shared article routes are absent from the article index and must remain explicit exceptions.
+- Added a deterministic standard-library HTML-to-Markdown staging converter with typed `phdnews://` links, external link preservation, unsafe-scheme removal, table/list/figure handling, output hashes, and an exception ledger.
+- Added converter unit fixtures. The converter has not yet been run against the pinned source snapshot; Actions are disabled, so the unit suite has not been executed.
+- Staged output must not be promoted until the 33 article targets exist in the clean database, media references are reconciled, and all exceptions are reviewed.
