@@ -64,6 +64,15 @@ class EditorialCliTests(unittest.TestCase):
         _records, errors = content.load_dataset()
         self.assertTrue(any("duplicate id article:one" in e for e in errors))
 
+    def test_clean_database_rejects_unregistered_record_types(self):
+        record = {"id": "future_record:one", "type": "future_record",
+                  "schema_version": 1, "provenance": self.provenance()}
+        path = self.content_dir / "articles" / "unknown.md"
+        path.write_text(content.serialize_document(record, ""), encoding="utf-8")
+        self.assertTrue(any("unsupported record type" in error
+                            for error in content.validate_dataset()))
+        self.assertEqual(content.validate_dataset(allow_unknown_types=True), [])
+
     def test_record_scanner_ignores_readme_files(self):
         (self.content_dir / "README.md").write_text("# Collection notes", encoding="utf-8")
         records, errors = content.load_dataset()
