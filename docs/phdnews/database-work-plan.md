@@ -78,7 +78,7 @@ The project is not complete because extraction counts are high or all existing f
 - The 268 taxonomy routes and 33 article routes resolve all 221 of 221 typed internal link occurrences when article links use the stable `permalink_key`. Eight links contain stale slug segments for existing article keys `2ef6` and `56a4`; they resolve to those canonical article IDs.
 - Added a deterministic standard-library HTML-to-Markdown staging converter with typed `phdnews://` links, external link preservation, unsafe-scheme removal, table/list/figure handling, output hashes, and an exception ledger.
 - Added media-rendition lookup: the 277-row media URL index maps 38 image asset UUIDs; the taxonomy-description image resolves to its `media_asset` identity. The three missing source variants and any unindexed video remain explicit media exceptions until the clean media records are imported.
-- Added converter unit fixtures. The converter has not yet been run against the pinned source snapshot; Actions are disabled, so the unit suite has not been executed.
+- Added converter unit fixtures. The taxonomy converter has now run against the pinned source snapshot in GitHub Actions, and its deterministic check passed.
 - Staged output must not be promoted until the 33 article targets exist in the clean database, media references are reconciled, and all exceptions are reviewed.
 
 
@@ -86,7 +86,7 @@ The project is not complete because extraction counts are high or all existing f
 
 - Audited all 33 extracted article bodies: 277,919 HTML characters, 480 links, 32 tables, 38 figures, five images, and one video.
 - All 220 typed internal links (113 article, 47 tag, 60 category) resolve through stable article permalink keys and the complete taxonomy route index. Sixty root-relative links and 196 external links remain ordinary links; four fragment-only links remain fragments.
-- Article tag IDs can be remapped from the ordered `tag_ids` arrays to the aligned `legacy.raw_non_body_projection.tags.nodes` URIs. Category IDs map through the 13 extracted category records.
+- Article tag IDs are mapped through the extracted tag records' stable IDs and `uri_locator` values; category IDs map through the 13 extracted category records. This avoids inferring identity from array order.
 - Article author IDs are source aliases, not the canonical author record IDs. The converter maps each alias through the author's `schema_org_person_uri` source identifier to one of the three canonical author records.
 - One of five article body images resolves through the current media index; four images and one video remain explicit media crosswalk exceptions. The article converter stages clean Markdown article and author records without writing to `database/records/`.
-- Article staging and full schema validation have not yet been executed because repository Actions are disabled. The generated outputs remain pending review and taxonomy/media promotion.
+- The article/author staging command and its deterministic check both passed in GitHub Actions. The first full workflow run then exposed a missing `database-promote` Make target alias; this PR adds that alias so the canonical promotion and acceptance stages can proceed. Media reconciliation and promotion into the clean database remain separate acceptance gates.
