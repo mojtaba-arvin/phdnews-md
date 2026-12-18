@@ -21,6 +21,8 @@ The migration product is a Git-based Markdown content database. It is not a webs
 - `generated/relationships/adjacency-index.json`
 - `generated/relationships/taxonomy-membership-by-source.json`
 - `generated/relationships/taxonomy-membership-by-target.json`
+
+The taxonomy membership indexes include all four membership edge types: `has_article`, `tag_reference`, `has_topic`, and `has_reply`. This preserves category/tag associations with articles as well as tag associations with discussion topics and replies.
 - `migration/reports/author-identity-candidates.jsonl`
 - `migration/reports/canonical-database-exceptions.jsonl`
 - `migration/reports/canonical-database-promotion.json`
