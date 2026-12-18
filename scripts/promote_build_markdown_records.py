@@ -597,6 +597,9 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
             target = relationship[side]
             if type_by_id.get(target["id"]) != target["type"]:
                 reference_errors.append(f"{relationship['id']}: dangling/wrong-type {side} endpoint {target}")
+    from generate_build_relationship_records import validate_integrity as validate_relationship_integrity
+    endpoint_registry = {(record["type"], record_id): record for record_id, record in records_by_id.items()}
+    reference_errors.extend(validate_relationship_integrity(relationships, endpoint_registry))
     if reference_errors:
         raise ValueError("canonical referential-integrity failures: " + "; ".join(reference_errors[:20]))
 
