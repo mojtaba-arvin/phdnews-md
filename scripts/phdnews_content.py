@@ -170,10 +170,14 @@ def validate_references(record, records, path):
                 errors.append(f"{path}: relationship endpoint {target_id} has type {target[0].get('type')}, expected {expected}")
     return errors
 
-def validate_dataset():
+def validate_dataset(allow_unknown_types=False):
     schemas, registry = load_schema_registry()
     records, errors = load_dataset()
     for record, path, _body in records.values():
+        kind = record.get("type")
+        if kind not in schemas and not allow_unknown_types:
+            errors.append(f"{path}: unsupported record type {kind!r}; add a versioned schema before import")
+            continue
         errors.extend(validate_record(record, path, schemas, registry))
         errors.extend(validate_references(record, records, path))
     return errors
@@ -223,8 +227,8 @@ def command_show(args):
     record, path, body = records[args.id]
     print(json.dumps({"record": record, "body": body, "path": str(path.relative_to(ROOT))}, ensure_ascii=False, indent=2))
 
-def command_validate(_args):
-    errors = validate_dataset()
+def command_validate(args):
+    errors = validate_dataset(allow_unknown_types=args.allow_unknown_types)
     if errors:
         print("\n".join(errors), file=sys.stderr); raise SystemExit(1)
     print("Clean database validation passed.")
@@ -309,7 +313,7 @@ def build_parser():
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list"); listing.add_argument("--type", choices=sorted(SCHEMA_FILES)); listing.add_argument("--tag-id"); listing.set_defaults(func=command_list)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
-    validate = sub.add_parser("validate"); validate.set_defaults(func=command_validate)
+    validate = sub.add_parser("validate"); validate.add_argument("--allow-unknown-types", action="store_true", help="Migration-only compatibility mode; never use for clean database acceptance"); validate.set_defaults(func=command_validate)
     article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.set_defaults(func=command_create_article)
     tag = sub.add_parser("create-tag"); tag.add_argument("--name", required=True); tag.add_argument("--slug"); tag.set_defaults(func=command_create_tag)
     update = sub.add_parser("update-article"); update.add_argument("--id", required=True); update.add_argument("--expected-sha256", required=True); update.add_argument("--input", required=True); update.set_defaults(func=command_update_article)
