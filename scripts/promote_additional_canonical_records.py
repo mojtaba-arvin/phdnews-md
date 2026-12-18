@@ -960,6 +960,12 @@ def promote() -> tuple[dict[str, str], dict]:
             for media_id in (item.get("action") or {}).get("media_ids", []):
                 link(menu["id"], "menu", "uses_media", media_id, "media_asset",
                      menu["legacy"]["source_file"], {"menu_item_id": item["id"], "action_kind": (item.get("action") or {}).get("kind")})
+        for control in menu.get("legacy", {}).get("controls", []):
+            icon_class = control.get("icon")
+            icon_id = "icon:" + icon_class if icon_class else None
+            if icon_id and all_records.get(icon_id, {}).get("type") == "icon":
+                link(menu["id"], "menu", "uses_icon", icon_id, "icon",
+                     menu["legacy"]["source_file"], {"control_kind": control.get("kind")})
     for mapping in icon_map["mappings"]:
         link(icon_map["id"], "icon_map", "maps_icon", mapping["icon_id"], "icon",
              "migration/inventory/assets/icon-font-glyph-map.csv", {"semantic_key": mapping["semantic_key"]})
