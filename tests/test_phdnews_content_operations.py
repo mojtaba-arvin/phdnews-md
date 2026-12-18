@@ -54,6 +54,21 @@ class EditorialOperationTests(unittest.TestCase):
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return str(path)
 
+    def test_clean_dataset_validates_author_media_and_article_references(self):
+        author = {"id": "author:verified", "type": "author", "schema_version": 1,
+                  "display_name": "Example Author", "identity_status": "source_id_verified",
+                  "provenance": self.provenance()}
+        media = {"id": "media_asset:verified", "type": "media_asset", "schema_version": 1,
+                 "media_type": "image", "provenance": self.provenance()}
+        article = {"id": "article:linked", "type": "article", "schema_version": 1,
+                   "title": "Linked article", "body_format": "markdown",
+                   "author_ids": ["author:verified"], "media_ids": ["media_asset:verified"],
+                   "provenance": self.provenance()}
+        self.save_record("authors", author)
+        self.save_record("media-assets", media)
+        self.save_record("articles", article, "Body")
+        self.assertEqual(content.validate_dataset(), [])
+
     def test_create_article_persists_body_and_existing_tag_reference(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
