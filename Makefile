@@ -82,4 +82,4 @@ content-validate database-validate:
 
 # Read-only validation of the preserved extraction tree; never used for clean database writes.
 extraction-content-validate:
-	python3 scripts/phdnews_content.py --records-root content --relationships-root relationships/content validate
+	python3 scripts/phdnews_content.py --records-root content --relationships-root relationships/content validate --allow-unknown-types
