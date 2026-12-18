@@ -98,6 +98,7 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["canonical_records"]["menus"], 4)
         self.assertEqual(report["canonical_records"]["creatives"], 14)
         self.assertEqual(report["canonical_records"]["media_assets"], 70)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 1373)
         self.assertEqual(report["relationship_indexes"]["canonical_unique_edges"], 923)
         self.assertEqual(report["explicit_identity_and_source_boundaries"]["unresolved_graphql_author_projections"], 204)
 
