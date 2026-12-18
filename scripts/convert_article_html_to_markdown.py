@@ -271,8 +271,7 @@ def build_article_record(
     if not isinstance(excerpt, str) or not excerpt.strip():
         excerpt = None
 
-    provenance = dict(front.get("provenance", {}))
-    provenance.update({
+    provenance = {
         "origin": "legacy_migration",
         "recorded_at": RECORDED_AT,
         "extraction_run": EXTRACTION_RUN,
@@ -282,7 +281,7 @@ def build_article_record(
         "source_path": source_path,
         "extractor_version": ARTICLE_CONVERTER_VERSION,
         "mapping_rule_version": ARTICLE_MAPPING_RULE_VERSION,
-    })
+    }
 
     record = {
         "id": identity,
@@ -484,7 +483,7 @@ def convert_all(
             "author_records": len(author_outputs),
             "category_source_records": len(category_id_map),
             "legacy_tag_ids_mapped": len(tag_id_map),
-            "author_id_aliases_mapped": len(author_id_map),
+            "author_id_aliases_mapped": len(author_id_map) - len(author_fronts),
             "media_url_mappings": len(media_urls),
             "media_asset_ids_mapped": len(set(media_urls.values())),
         },
