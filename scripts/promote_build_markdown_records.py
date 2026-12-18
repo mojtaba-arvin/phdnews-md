@@ -86,7 +86,7 @@ def parse_frontmatter(path: Path) -> tuple[dict, str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         raise ValueError(f"{path}: missing frontmatter opener")
-    parts = re.split(r"(?m)^---[ \\t]*$", text, maxsplit=2)
+    parts = re.split(r"(?m)^---[ \t]*$", text, maxsplit=2)
     if len(parts) != 3:
         raise ValueError(f"{path}: malformed frontmatter delimiters")
     value = yaml.safe_load(parts[1])
