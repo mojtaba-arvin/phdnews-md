@@ -103,7 +103,10 @@ def serialize_document(record: dict[str, Any], body: str) -> str:
         record, allow_unicode=True, sort_keys=False,
         default_flow_style=False, width=1000
     )
-    return "---\n" + frontmatter + "---\n\n" + body.rstrip() + "\n"
+    document = "---\n" + frontmatter + "---\n"
+    if not body.strip():
+        return document
+    return document + "\n" + body.rstrip() + "\n"
 
 def load_schema_registry():
     envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
@@ -143,10 +146,14 @@ def reference_fields(record):
     refs = []
     for field in ("author_ids", "category_ids", "tag_ids", "topic_ids", "media_ids", "parent_ids"):
         refs.extend((field, value) for value in (record.get(field) or []))
-    for field in ("featured_media_id", "parent_id", "thread_root_id", "commented_on_id"):
+    for field in ("featured_media_id", "profile_media_id", "parent_id", "thread_root_id", "commented_on_id"):
         if record.get(field): refs.append((field, record[field]))
     author_id = (record.get("author") or {}).get("author_id")
     if author_id: refs.append(("author.author_id", author_id))
+    seo = record.get("seo") or {}
+    for channel in ("open_graph", "twitter"):
+        image_id = (seo.get(channel) or {}).get("image_id")
+        if image_id: refs.append((f"seo.{channel}.image_id", image_id))
     if record.get("type") == "relationship":
         refs.extend((f"relationship.{side}", (record.get(side) or {}).get("id")) for side in ("from", "to"))
     return refs
@@ -156,6 +163,8 @@ def validate_references(record, records, path):
     prefixes = {
         "author_ids": "author:", "category_ids": "category:", "tag_ids": "tag:",
         "topic_ids": "topic:", "media_ids": "media_asset:", "featured_media_id": "media_asset:",
+        "profile_media_id": "media_asset:", "seo.open_graph.image_id": "media_asset:",
+        "seo.twitter.image_id": "media_asset:",
         "parent_id": "discussion_entry:", "thread_root_id": "discussion_entry:",
         "author.author_id": "author:",
     }

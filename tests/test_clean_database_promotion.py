@@ -1,0 +1,154 @@
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import phdnews_content as content
+from scripts.promote_clean_database_records import (
+    PromotionError,
+    apply_plan,
+    build_plan,
+    check_plan,
+)
+from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
+
+
+class CleanDatabasePromotionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        for directory in (
+            "content/taxonomies/tags",
+            "content/taxonomies/categories",
+            "content/media-assets",
+            "migration/intermediate/markdown-converted/taxonomies/tags",
+            "migration/intermediate/markdown-converted/taxonomies/categories",
+            "migration/intermediate/markdown-converted/articles",
+            "migration/intermediate/markdown-converted/authors",
+            "database/records/articles",
+            "database/records/authors",
+            "database/records/media",
+            "database/records/taxonomy/tags",
+            "database/records/taxonomy/categories",
+            "database/relationships",
+            "schemas/phdnews",
+        ):
+            (self.root / directory).mkdir(parents=True, exist_ok=True)
+        for name in (
+            "record-envelope-v1.schema.json",
+            "article-v1.schema.json",
+            "author-v1.schema.json",
+            "media-asset-v1.schema.json",
+            "discussion-entry-v1.schema.json",
+            "taxonomy-term-v1.schema.json",
+            "relationship-v1.schema.json",
+        ):
+            (self.root / "schemas/phdnews" / name).write_bytes((content.SCHEMAS / name).read_bytes())
+        self.patchers = [
+            patch.object(content, "ROOT", self.root),
+            patch.object(content, "CONTENT", self.root / "database/records"),
+            patch.object(content, "RELATIONSHIPS", self.root / "database/relationships"),
+            patch.object(content, "SCHEMAS", self.root / "schemas/phdnews"),
+        ]
+        for item in self.patchers:
+            item.start()
+        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(lambda: [item.stop() for item in reversed(self.patchers)])
+        self.provenance = {"origin": "editorial", "recorded_at": "2026-12-18T00:00:00Z"}
+        self.tag_id = canonical_taxonomy_id({"term_type": "hashtag", "term_uri": "/hashtags/example/"})
+        self.tag_suffix = self.tag_id.split(":", 1)[1]
+        self.write_source_taxonomy()
+        self.write_staged_core_records()
+
+    def write_document(self, relative_path: str, record: dict, body: str = ""):
+        path = self.root / relative_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content.serialize_document(record, body), encoding="utf-8")
+        return path
+
+    def write_source_taxonomy(self):
+        source = {
+            "id": "tag:source-example",
+            "type": "tag",
+            "schema_version": 1,
+            "name": "Example tag",
+            "slug": "example",
+            "uri_locator": "/hashtags/example/",
+            "seo": {"title": "Example SEO title", "schema_raw": "{\"raw\":true}"},
+            "source_ids": [{"source": "p1458/phdnews", "namespace": "build_uri_locator",
+                            "value": "/hashtags/example/"}],
+            "identifiers": [{"scheme": "legacy_build_uri", "value": "/hashtags/example/",
+                             "preferred": True}],
+            "provenance": self.provenance,
+            "legacy": {"raw_projection": {"must": "not be promoted"}},
+        }
+        self.write_document("content/taxonomies/tags/source.md", source)
+        (self.root / "migration/intermediate/markdown-converted/taxonomies/tags" /
+         f"{self.tag_suffix}.md").write_text("[article](phdnews://article/story)\n", encoding="utf-8")
+
+    def write_staged_core_records(self):
+        author = {
+            "id": "author:one", "type": "author", "schema_version": 1,
+            "display_name": "Example Author", "identity_status": "source_id_verified",
+            "provenance": self.provenance,
+        }
+        media = {
+            "id": "media_asset:image-one", "type": "media_asset", "schema_version": 1,
+            "media_type": "image", "provenance": self.provenance,
+        }
+        article = {
+            "id": "article:story", "type": "article", "schema_version": 1,
+            "title": "Example story", "body_format": "markdown",
+            "author_ids": ["author:one"], "tag_ids": [self.tag_id],
+            "media_ids": ["media_asset:image-one"], "provenance": self.provenance,
+        }
+        self.write_document("migration/intermediate/markdown-converted/authors/one.md", author)
+        self.write_document("content/media-assets/image-one.md", media)
+        self.write_document("migration/intermediate/markdown-converted/articles/story.md",
+                            article, f"[tag](phdnews://tag/{self.tag_suffix})")
+
+    def test_dry_run_plans_all_core_records_without_writing(self):
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["canonical_record_count_after"], 4)
+        self.assertEqual(actions, {"create": 4})
+        self.assertEqual(len(outputs), 4)
+        self.assertEqual(list((self.root / "database/records").rglob("*.md")), [])
+
+    def test_write_then_check_is_deterministic_and_idempotent(self):
+        report, outputs, actions = build_plan(self.root)
+        report_path = self.root / "migration/reconciliation/clean-database-promotion.json"
+        apply_plan(report, outputs, report_path)
+        second_report, second_outputs, second_actions = build_plan(self.root)
+        self.assertEqual(second_report, report)
+        self.assertEqual(second_actions, {"unchanged": 4})
+        self.assertEqual(check_plan(second_report, second_outputs, report_path), [])
+
+    def test_existing_curated_taxonomy_fields_are_preserved(self):
+        existing = {
+            "id": self.tag_id, "type": "tag", "schema_version": 1,
+            "name": "Curated name", "slug": "curated",
+            "uri_locator": "/hashtags/example/",
+            "provenance": self.provenance,
+        }
+        self.write_document(f"database/records/taxonomy/tags/{self.tag_suffix}.md", existing)
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(actions["update"], 1)
+        rendered = outputs[self.root / f"database/records/taxonomy/tags/{self.tag_suffix}.md"]
+        self.assertIn("Curated name", rendered)
+        self.assertNotIn("Example tag", rendered)
+
+    def test_unresolved_typed_body_link_aborts_before_any_write(self):
+        article_path = self.root / "migration/intermediate/markdown-converted/articles/story.md"
+        article, _body = content.parse_document(article_path)
+        self.write_document(article_path.relative_to(self.root).as_posix(),
+                            article, "[missing](phdnews://article/not-present)")
+        with self.assertRaises(PromotionError):
+            build_plan(self.root)
+        self.assertEqual(list((self.root / "database/records").rglob("*.md")), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

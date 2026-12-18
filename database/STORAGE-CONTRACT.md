@@ -1,6 +1,6 @@
 # Canonical Markdown storage contract
 
-**Status:** Target contract for the clean database. Implementation and conformance acceptance are pending.
+**Status:** Core article, author, media-asset, and taxonomy records have passed schema/reference validation. Full storage-contract and dataset conformance remain in progress.
 
 ## Record format
 
