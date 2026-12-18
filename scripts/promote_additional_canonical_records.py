@@ -615,7 +615,8 @@ def promote() -> tuple[dict[str, str], dict]:
     def make_menu_item(item_id: str, label: str, position: int, path: str | None,
                        anchor: str | None = None, icon_class: str | None = None, parent_id: str | None = None,
                        state: str = "active", call_site: dict | None = None, extra: dict | None = None):
-        icon_class = (icon_class or "").split()[0]
+        icon_parts = (icon_class or "").split()
+        icon_class = icon_parts[0] if icon_parts else ""
         icon_id = "icon:" + icon_class if icon_class else None
         if call_site and call_site.get("toId"):
             anchor = call_site.get("toId")
