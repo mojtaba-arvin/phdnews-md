@@ -3,6 +3,7 @@ import unittest
 
 from scripts.convert_article_html_to_markdown import (
     build_article_record,
+    build_author_id_map,
     build_tag_id_map,
     clean_author_record,
     extract_dates,
@@ -39,6 +40,21 @@ class ArticleHtmlConverterTests(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             build_tag_id_map([front], set())
+
+    def test_author_source_uri_alias_maps_to_canonical_author_record(self):
+        authors = [{
+            "id": "author:jsonld-58594465e409706e",
+            "source_ids": [{
+                "source": "p1458/phdnews",
+                "namespace": "schema_org_person_uri",
+                "value": "https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac",
+            }],
+        }]
+        mapping = build_author_id_map(authors)
+        self.assertEqual(
+            mapping["author:jsonld-f0b32410b095226c884700ebe0e738ac"],
+            "author:jsonld-58594465e409706e",
+        )
 
     def test_relationship_mapping_rejects_unknown_ids(self):
         self.assertEqual(
@@ -113,14 +129,14 @@ class ArticleHtmlConverterTests(unittest.TestCase):
             "content/articles/1982.md",
             {"category:old": "category:new"},
             {"tag:old": "tag:new"},
-            {"author:one"},
+            {"author:one": "author:canonical"},
             {},
         )
         self.assertEqual(record["id"], "article:1982")
         self.assertEqual(record["body_format"], "markdown")
         self.assertEqual(record["body_grammar_version"], 1)
         self.assertEqual(record["status"], "draft")
-        self.assertEqual(record["author_ids"], ["author:one"])
+        self.assertEqual(record["author_ids"], ["author:canonical"])
         self.assertEqual(record["category_ids"], ["category:new"])
         self.assertEqual(record["tag_ids"], ["tag:new"])
         self.assertEqual(record["published_at"], "2022-01-15T13:55:14+00:00")
