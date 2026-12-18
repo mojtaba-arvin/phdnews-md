@@ -56,32 +56,13 @@
     "taxonomy_route_index": 268,
     "article_route_index": 33,
     "internal_typed_link_occurrences": 221,
-    "matched_internal_link_occurrences": 213,
-    "unmatched_internal_link_occurrences": 8,
+    "matched_internal_link_occurrences": 221,
+    "unmatched_internal_link_occurrences": 0,
     "fragment_only_links": 5,
     "internal_links_with_fragments": 9,
-    "unmatched_unique_uris": [
-      {
-        "uri": "/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-۱۴۰۱-چیست-1646904983116/",
-        "occurrences": 5,
-        "owners": [
-          "آزمون دکتری تخصصی PhD",
-          "اعلام نتایج آزمون دکتری 1401",
-          "رتبه های برتر کنکور دکتری ۱۴۰۱",
-          "کارنامه اولیه آزمون دکتری 1401",
-          "کارنامه رتبه برتر دکتری 1401"
-        ]
-      },
-      {
-        "uri": "/shared/56a4/نتایج-دکتری-۱۴۰۱-چه-زمانی-اعلام-می-شود-1646576717744/",
-        "occurrences": 3,
-        "owners": [
-          "اعلام نتایج آزمون دکتری 1401",
-          "انتخاب رشته دکتری آزاد 1401",
-          "مهلت انتخاب رشته دکتری 1401"
-        ]
-      }
-    ]
+    "unmatched_unique_uris": [],
+    "stale_slug_resolved_by_permalink_key": 8,
+    "article_route_identity": "permalink_key; slug segment is a mutable alias"
   },
   "policy": {
     "convert_semantic_html_to_markdown": true,
