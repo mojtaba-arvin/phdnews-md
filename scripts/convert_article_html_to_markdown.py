@@ -80,53 +80,18 @@ def build_category_id_map(category_dir: Path) -> dict:
     return mapping
 
 
-def build_tag_id_map(article_fronts: list[dict], taxonomy_routes: dict) -> dict:
+def build_tag_id_map(tag_files: list[Path]) -> dict:
     mapping = {}
-    for front in article_fronts:
-        old_ids = front.get("tag_ids", [])
-        nodes = (
-            front.get("legacy", {})
-            .get("raw_non_body_projection", {})
-            .get("tags", {})
-            .get("nodes", [])
-        )
-        if len(old_ids) != len(nodes):
-            raise ValueError(
-                f"tag_ids and legacy tag nodes differ in {front.get('id')}: "
-                f"{len(old_ids)} != {len(nodes)}"
-            )
-        for old_id, node in zip(old_ids, nodes):
-            uri = node.get("uri") if isinstance(node, dict) else None
-            if not uri:
-                raise ValueError(f"tag node lacks URI in {front.get('id')}: {node!r}")
-            route, _fragment = normalize_route(uri)
-            if route not in taxonomy_routes:
-                raise ValueError(f"article tag URI is absent from taxonomy index: {uri}")
-            new_id = canonical_taxonomy_id({"term_type": "hashtag", "term_uri": uri})
-            if old_id in mapping and mapping[old_id] != new_id:
-                raise ValueError(f"legacy tag ID maps to multiple canonical IDs: {old_id}")
-            mapping[old_id] = new_id
-    return mapping
-
-
-def build_author_id_map(author_fronts: list[dict]) -> dict:
-    mapping = {}
-    for front in author_fronts:
-        canonical_id = front.get("id", "")
-        if not canonical_id.startswith("author:"):
-            raise ValueError(f"unexpected author identity: {canonical_id!r}")
-        mapping[canonical_id] = canonical_id
-        for source_id in front.get("source_ids", []):
-            if source_id.get("namespace") != "schema_org_person_uri":
-                continue
-            value = str(source_id.get("value", ""))
-            match = re.search(r"/person/([0-9a-f]{32})$", value)
-            if not match:
-                continue
-            legacy_alias = "author:jsonld-" + match.group(1)
-            if legacy_alias in mapping and mapping[legacy_alias] != canonical_id:
-                raise ValueError(f"author source URI maps to multiple canonical records: {legacy_alias}")
-            mapping[legacy_alias] = canonical_id
+    for path in sorted(tag_files):
+        front, _body = read_frontmatter(path)
+        old_id = front.get("id")
+        uri = front.get("uri_locator")
+        if not isinstance(old_id, str) or not old_id.startswith("tag:") or not uri:
+            raise ValueError(f"tag record lacks a stable tag ID or uri_locator: {path}")
+        new_id = canonical_taxonomy_id({"term_type": "hashtag", "term_uri": uri})
+        if old_id in mapping and mapping[old_id] != new_id:
+            raise ValueError(f"extracted tag ID maps to multiple canonical IDs: {old_id}")
+        mapping[old_id] = new_id
     return mapping
 
 
@@ -367,6 +332,7 @@ def clean_author_record(front: dict, source_path: str) -> dict:
 def convert_all(
     article_files,
     category_files,
+    tag_files,
     author_files,
     article_rows,
     taxonomy_rows,
@@ -392,20 +358,10 @@ def convert_all(
             f"index_only={sorted(set(article_index) - file_keys)}"
         )
 
-    category_id_map = {}
-    for path in category_files:
-        front, _body = read_frontmatter(path)
-        old_id = front.get("id")
-        uri = front.get("uri_locator")
-        if not old_id or not uri:
-            raise ValueError(f"category record lacks id or uri_locator: {path}")
-        category_id_map[old_id] = canonical_taxonomy_id({
-            "term_type": "category",
-            "term_uri": uri,
-        })
+    category_id_map = build_category_id_map(category_dir)
 
     taxonomy_routes = {normalize_route(row["term_uri"])[0] for row in taxonomy_rows}
-    tag_id_map = build_tag_id_map(article_fronts, taxonomy_routes)
+    tag_id_map = build_tag_id_map(tag_files)
 
     author_fronts = []
     author_outputs = {}
@@ -494,6 +450,7 @@ def convert_all(
             "article_records": len(article_outputs),
             "author_records": len(author_outputs),
             "category_source_records": len(category_id_map),
+            "tag_source_records": len(tag_id_map),
             "legacy_tag_ids_mapped": len(tag_id_map),
             "author_id_aliases_mapped": len(author_id_map) - len(author_fronts),
             "media_url_mappings": len(media_urls),
@@ -560,6 +517,8 @@ def main(argv=None):
 
     article_files = sorted(article_dir.glob("*.md"))
     category_files = sorted(category_dir.glob("*.md"))
+    tag_dir = resolve_path(ROOT, "content/taxonomies/tags")
+    tag_files = sorted(tag_dir.glob("*.md"))
     author_files = sorted(author_dir.glob("*.md"))
     article_rows = load_csv(article_index_path)
     taxonomy_rows = load_csv(taxonomy_index_path)
@@ -569,6 +528,7 @@ def main(argv=None):
     article_outputs, author_outputs, report = convert_all(
         article_files,
         category_files,
+        tag_files,
         author_files,
         article_rows,
         taxonomy_rows,
@@ -581,6 +541,7 @@ def main(argv=None):
     report["source"]["media_index_sha256"] = hashlib.sha256(media_index_path.read_bytes()).hexdigest()
     report["source"]["article_files_sha256"] = digest_paths(article_files)
     report["source"]["category_files_sha256"] = digest_paths(category_files)
+    report["source"]["tag_files_sha256"] = digest_paths(tag_files)
     report["source"]["author_files_sha256"] = digest_paths(author_files)
     report["source"]["media_records_sha256"] = digest_paths(sorted(media_records_dir.glob("*.md")))
     report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
