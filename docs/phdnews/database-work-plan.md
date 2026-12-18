@@ -77,5 +77,6 @@ The project is not complete because extraction counts are high or all existing f
 - Audited all 46 non-empty taxonomy descriptions (37 tags, nine categories) and 310 link occurrences.
 - The 268 taxonomy routes and 33 article routes resolve all 221 of 221 typed internal link occurrences when article links use the stable `permalink_key`. Eight links contain stale slug segments for existing article keys `2ef6` and `56a4`; they resolve to those canonical article IDs.
 - Added a deterministic standard-library HTML-to-Markdown staging converter with typed `phdnews://` links, external link preservation, unsafe-scheme removal, table/list/figure handling, output hashes, and an exception ledger.
+- Added media-rendition lookup: the 277-row media URL index maps 38 image asset UUIDs; the taxonomy-description image resolves to its `media_asset` identity. The three missing source variants and any unindexed video remain explicit media exceptions until the clean media records are imported.
 - Added converter unit fixtures. The converter has not yet been run against the pinned source snapshot; Actions are disabled, so the unit suite has not been executed.
 - Staged output must not be promoted until the 33 article targets exist in the clean database, media references are reconciled, and all exceptions are reviewed.
