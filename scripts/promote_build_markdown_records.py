@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -459,7 +459,13 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     for entity in discussion_ir["entities"]:
         key = str(entity["permalink_key"])
         record_id = "discussion_entry:" + key
+        if key in discussion_ids:
+            raise ValueError(f"duplicate discussion permalink key: {key}")
         discussion_ids[key] = record_id
+    if set(roots) != set(discussion_ids):
+        raise ValueError("discussion root projection coverage does not match the 45 canonical discussion entries")
+    if len(roots) != 45 or discussion_ir["summary"].get("root_topic_count") != 31 or discussion_ir["summary"].get("reply_count") != 14:
+        raise ValueError("pinned discussion corpus must contain 31 roots and 14 replies")
     for entity in discussion_ir["entities"]:
         key = str(entity["permalink_key"])
         record_id = discussion_ids[key]
@@ -468,6 +474,17 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
             raise ValueError(f"discussion {key} has no full status projection")
         source_record = status["record"]
         parent_key = source_record.get("prk")
+        root_key = roots.get(key)
+        if parent_key and str(parent_key) not in discussion_ids:
+            raise ValueError(f"discussion {key} has an unresolved parent key {parent_key}")
+        if root_key not in discussion_ids:
+            raise ValueError(f"discussion {key} has an unresolved thread root {root_key}")
+        if bool(source_record.get("hasParent")) != bool(parent_key):
+            raise ValueError(f"discussion {key} has inconsistent hasParent and parent key")
+        if parent_key and (roots.get(str(parent_key)) != root_key or root_key == key):
+            raise ValueError(f"discussion {key} has inconsistent parent/thread-root evidence")
+        if not parent_key and root_key != key:
+            raise ValueError(f"root discussion {key} must point to itself")
         author_node = ((source_record.get("usr") or {}).get("node") or {})
         display_name = author_node.get("fn")
         author = {
@@ -531,6 +548,8 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
 
     build_rows = load_csv(ROOT / "migration/mappings/build-evidence-relationship-ledger.deduplicated.csv")
     membership_rows = load_csv(ROOT / "migration/mappings/build-taxonomy-membership-ledger.csv")
+    if len(build_rows) != 467 or len(membership_rows) != 691:
+        raise ValueError(f"pinned relationship ledger counts changed: Build={len(build_rows)}, taxonomy-membership={len(membership_rows)}")
     relationships, relationship_exceptions = build_relationships(
         build_rows, membership_rows, article_ids, discussion_ids, taxonomy_uri)
 
@@ -616,6 +635,7 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     files["migration/reports/canonical-database-exceptions.jsonl"] = "".join(
         json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in exceptions)
     digests = {path: hashlib.sha256(content.encode("utf-8")).hexdigest() for path, content in sorted(files.items())}
+    relationship_counts = dict(sorted(Counter(item["relationship_type"] for item in relationships).items()))
     report = {
         "schema_version": 1,
         "source": {"repository": "p1458/phdnews", "source_commit": SOURCE_COMMIT, "build_commit": BUILD_COMMIT},
@@ -628,10 +648,13 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                         "replies": discussion_ir["summary"]["reply_count"], "container_record": 1,
                         "author_ids_linked_by_name": 0},
         "relationships": {"build_ledger_rows": len(build_rows), "membership_ledger_rows": len(membership_rows),
-                          "canonical_unique_edges": len(relationships), "exceptions": len(relationship_exceptions),
+                          "canonical_unique_edges": len(relationships), "relationship_type_counts": relationship_counts,
+                          "exceptions": len(relationship_exceptions),
                           "forward_sources": len(forward), "reverse_targets": len(reverse), "adjacency_nodes": len(adjacency)},
-        "integrity": {"reference_errors": len(reference_errors), "schema_validated_records": len(records_by_id),
-                      "success": not reference_errors},
+        "integrity": {"reference_errors": len(reference_errors), "relationship_endpoint_exceptions": len(relationship_exceptions),
+                      "schema_validated_records": len(records_by_id),
+                      "canonical_record_count": len(records_by_id),
+                      "success": not reference_errors and not relationship_exceptions},
         "outputs": {"file_count": len(files) + 1, "sha256": digests},
         "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",
         "renderer_scope": "website renderer is not part of this database build",
@@ -661,7 +684,7 @@ def main() -> int:
         print(json.dumps({"success": False, "mismatches": mismatches}, ensure_ascii=False, indent=2))
         return 1
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0
+    return 0 if report["integrity"]["success"] else 1
 
 
 if __name__ == "__main__":
