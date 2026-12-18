@@ -1,6 +1,6 @@
 # Legacy HTML description conversion contract
 
-**Status:** Design contract; converter and conformance tests are not yet implemented.
+**Status:** Converter script and unit fixtures are implemented. The staging run against the pinned source snapshot, full test execution, and link-resolution acceptance are still pending.
 
 ## Scope
 
@@ -60,6 +60,18 @@ The audit also found 67 external links, 17 root-relative links, five fragment-on
 6. Parse the generated Markdown again and validate every typed link.
 7. Re-running the converter with identical source snapshots and mapping versions must produce byte-identical Markdown.
 8. Keep original HTML unchanged under migration evidence; never overwrite it during conversion.
+
+## Staging command
+
+The converter writes body-only Markdown files under `migration/intermediate/markdown-converted/taxonomies/`; it never writes to `database/records/`.
+
+```sh
+python scripts/convert_taxonomy_html_descriptions.py
+python scripts/convert_taxonomy_html_descriptions.py --write
+python scripts/convert_taxonomy_html_descriptions.py --check
+```
+
+The generated report records link counts, output digests, and every unresolved route or media reference. It is not safe to promote the staged bodies yet: the 33 article targets are still in extraction output rather than the clean database, and two shared routes are absent from the article index.
 
 ## Acceptance
 
