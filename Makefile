@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -26,6 +26,11 @@ article-html-stage:
 
 article-html-check:
 	python3 scripts/convert_article_html_to_markdown.py --check --output-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-output-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_HTML_REPORT)"
+
+ARTICLE_STAGING_VALIDATION_REPORT ?= migration/reconciliation/article-staging-validation.json
+
+article-html-validate:
+	python3 scripts/validate_article_staging.py --article-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_STAGING_VALIDATION_REPORT)"
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate
