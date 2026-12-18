@@ -67,11 +67,6 @@ jobs:
       - name: Install pinned dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-test.txt
 
-      - name: Run the complete repository test suite
-        run: |
-          set -euo pipefail
-          make test 2>&1 | tee "$RUNNER_TEMP/repository-tests.log"
-
       - name: Validate all taxonomy Markdown drafts
         run: make taxonomy-validate
 
@@ -92,6 +87,11 @@ jobs:
 
       - name: Check generated changes for whitespace errors
         run: git diff --check
+
+      - name: Run the complete repository test suite
+        run: |
+          set -euo pipefail
+          make test 2>&1 | tee "$RUNNER_TEMP/repository-tests.log"
 
       - name: Build consolidated migration acceptance report
         run: make database-acceptance TEST_LOG="$RUNNER_TEMP/repository-tests.log"
