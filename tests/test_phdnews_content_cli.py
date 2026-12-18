@@ -10,6 +10,7 @@ class EditorialCliTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.content_dir = self.root / "content"
         self.schema_dir = self.root / "schemas" / "phdnews"
+        self.relationships_dir = self.root / "relationships" / "content"
         (self.content_dir / "articles").mkdir(parents=True)
         (self.schema_dir).mkdir(parents=True)
         (self.root / "relationships" / "content").mkdir(parents=True)
@@ -19,6 +20,7 @@ class EditorialCliTests(unittest.TestCase):
             (self.schema_dir / name).write_bytes((content.SCHEMAS / name).read_bytes())
         self.patchers = [patch.object(content, "ROOT", self.root),
                          patch.object(content, "CONTENT", self.content_dir),
+                         patch.object(content, "RELATIONSHIPS", self.relationships_dir),
                          patch.object(content, "SCHEMAS", self.schema_dir)]
         for p in self.patchers: p.start()
         self.addCleanup(self.temp.cleanup)
@@ -31,7 +33,10 @@ class EditorialCliTests(unittest.TestCase):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance()}
         path = self.content_dir / "articles" / "one.md"
-        path.write_text(content.serialize_document(record, "# Body"), encoding="utf-8")
+        serialized = content.serialize_document(record, "# Body")
+        self.assertIn("id: article:one", serialized)
+        self.assertNotIn('{\n  "id"', serialized)
+        path.write_text(serialized, encoding="utf-8")
         loaded, body = content.parse_document(path)
         self.assertEqual(loaded, record)
         self.assertEqual(body, "# Body\n")
