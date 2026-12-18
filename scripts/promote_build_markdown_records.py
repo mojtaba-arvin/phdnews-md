@@ -92,7 +92,7 @@ def parse_frontmatter(path: Path) -> tuple[dict, str]:
     value = yaml.safe_load(parts[1])
     if not isinstance(value, dict):
         raise ValueError(f"{path}: frontmatter must be a mapping")
-    return value, parts[2].lstrip("\\r\\n")
+    return value, parts[2].lstrip("\r\n")
 
 
 def load_taxonomy(draft_root: Path) -> tuple[list[dict], dict[str, dict], dict[str, list[dict]]]:
@@ -194,7 +194,7 @@ def jsonld_webpage(post: dict) -> dict:
         return {}
     graph = payload.get("@graph", []) if isinstance(payload, dict) else []
     for node in graph if isinstance(graph, list) else []:
-        if isinstance(node, dict) and node.get("@type") in {"WebPage", "Article", "NewsArticle"}:
+        if isinstance(node, dict) and (node.get("@type") in {"WebPage", "Article", "NewsArticle"} or (isinstance(node.get("@type"), list) and set(node["@type"]) & {"WebPage", "Article", "NewsArticle"})):
             return node
     return {}
 
@@ -611,7 +611,7 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     author_candidates = [row for row in author_field_rows if row.get("canonical_entity") == "author_projection"]
     files["migration/reports/author-identity-candidates.jsonl"] = "".join(
         json.dumps({**row, "identity_status": "unresolved_no_stable_wordpress_user_id_in_selected_projection"},
-                   ensure_ascii=False, sort_keys=True) + "\\n" for row in author_candidates)
+                   ensure_ascii=False, sort_keys=True) + "\n" for row in author_candidates)
     exceptions = relationship_exceptions + author_exceptions
     files["migration/reports/canonical-database-exceptions.jsonl"] = "".join(
         json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in exceptions)
