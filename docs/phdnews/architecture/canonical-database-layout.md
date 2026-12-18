@@ -50,8 +50,9 @@ None of these values is asserted to be a WordPress database primary key. The 204
 
 ## Reproducible commands
 
-- `make database-promote` generates canonical records and indexes.
-- `make database-check` compares the generated output byte-for-byte without writing.
+- `make migration-database-promote` regenerates preserved extraction outputs from pinned Build evidence; it does not populate the clean database.
+- `make database-check` validates the clean database and checks extraction-output reproducibility.
+- `make extraction-content-validate` separately checks the preserved extraction tree.
 - `make test` runs the repository's local unit suite.
 
 A promotion with unresolved relationship endpoints or failed referential-integrity checks exits non-zero. GitHub Actions remain disabled by repository-owner policy.
