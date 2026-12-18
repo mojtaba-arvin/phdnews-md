@@ -194,6 +194,11 @@
         },
         {
           "kind": "path",
+          "path": "docs/phdnews/architecture/markdown-grammar-v1.md",
+          "requirement": "required"
+        },
+        {
+          "kind": "path",
           "path": "docs/phdnews/architecture/presentation-model.md",
           "requirement": "required"
         },
@@ -210,6 +215,11 @@
         {
           "kind": "path",
           "path": "schemas/adoption-execution-v1.schema.json",
+          "requirement": "required"
+        },
+        {
+          "kind": "path",
+          "path": "schemas/phdnews/README.md",
           "requirement": "required"
         }
       ]
