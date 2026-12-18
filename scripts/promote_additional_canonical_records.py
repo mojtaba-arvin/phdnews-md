@@ -581,7 +581,7 @@ def promote() -> tuple[dict[str, str], dict]:
         if icon_id and icon_id not in icon_ids:
             errors.append(f"menu icon class is unresolved: {icon_class}")
             icon_id = None
-        destination = destination_for(path, anchor, allow_missing=state != "commented_out")
+        destination = destination_for(path, anchor, allow_missing=False)
         item = {
             "id": item_id, "label": label, "position": position,
             "visibility": {"state": state, "active": state == "active"},
@@ -642,7 +642,7 @@ def promote() -> tuple[dict[str, str], dict]:
             extra={"source_order": group.get("order"), "group": True},
         ))
         footer_position += 1
-        parent_target = destination_for(group.get("path"), group.get("to_id"), allow_missing=True)
+        parent_target = destination_for(group.get("path"), group.get("to_id"), allow_missing=False)
         for disclosure_index, disclosure in enumerate(group.get("disclosures", []), 1):
             disclosure_id = f"{group_id}-disclosure-{disclosure_index:02d}"
             footer_items.append({
@@ -685,8 +685,11 @@ def promote() -> tuple[dict[str, str], dict]:
         },
     })
 
-    unmatched_calls = [row for index, row in enumerate(nav_calls) if index not in used_calls]
-    for row in unmatched_calls:
+    unmatched_calls = []
+    for call_index, row in enumerate(nav_calls):
+        if call_index in used_calls:
+            continue
+        unmatched_calls.append(row)
         source_file = row.get("source_file", "")
         menu = next((item for item in menu_records if
                      ("top-nav" in source_file and item["id"] == "menu:primary") or
@@ -700,7 +703,7 @@ def promote() -> tuple[dict[str, str], dict]:
             row.get("itemPath") or None, row.get("toId") or None, row.get("iconClass"),
             call_site=row, extra={"callsite_parent_unresolved": True},
         ))
-        used_calls.add(nav_calls.index(row))
+        used_calls.add(call_index)
     for menu in menu_records:
         add_record(menu, "menu-v1.schema.json", "menus", menu["id"].split(":", 1)[1])
 
@@ -812,6 +815,22 @@ def promote() -> tuple[dict[str, str], dict]:
     for mapping in icon_map["mappings"]:
         link(icon_map["id"], "icon_map", "maps_icon", mapping["icon_id"], "icon",
              "migration/inventory/assets/icon-font-glyph-map.csv", {"semantic_key": mapping["semantic_key"]})
+
+    def collect_urls(value):
+        if isinstance(value, str):
+            return re.findall(r"https?://[^\s\"'<>]+", value)
+        if isinstance(value, list):
+            return [url for item in value for url in collect_urls(item)]
+        if isinstance(value, dict):
+            return [url for item in value.values() for url in collect_urls(item)]
+        return []
+
+    for url in sorted(set(collect_urls(footer.get("footer_actions", [])))):
+        media_id = media_ids_by_url.get(url)
+        if media_id:
+            link("menu:footer", "menu", "uses_media", media_id, "media_asset",
+                 footer.get("source_file"), {"footer_action_asset_url": url})
+
     for placement in placement_records:
         for creative_id in placement.get("creative_ids", []):
             link(placement["id"], "placement", "uses_creative", creative_id, "creative",
@@ -886,6 +905,11 @@ def promote() -> tuple[dict[str, str], dict]:
                 "migration/inventory/assets/remote-creative-asset-snapshot.json",
                 {"local_font_binaries_verified": False, "font_count": len(remote_report.get("unresolved_external_fonts", []))})
 
+    site_image_id = media_ids_by_url.get(metadata.get("siteImage"))
+    if site_image_id:
+        link("site_setting:" + slug("siteImage"), "site_setting", "uses_media", site_image_id, "media_asset",
+             config_file["path"], {"setting_key": "siteImage"})
+
     design_tokens, breakpoints, style_file_count = extract_design_tokens()
     for token in design_tokens:
         add_record(token, "design-token-v1.schema.json", "design-tokens", token["id"].split(":", 1)[1])
@@ -897,6 +921,9 @@ def promote() -> tuple[dict[str, str], dict]:
         "legacy": {"source_style_file_count": style_file_count, "breakpoints": breakpoints, "theme_mode_not_explicitly_defined": True},
     }
     add_record(theme, "theme-v1.schema.json", "themes", "legacy-default")
+    for token in design_tokens:
+        link(theme["id"], "theme", "uses_design_token", token["id"], "design_token",
+             "migration/snapshots/source/styles-part-001.json", {"token_name": token["token_name"]})
 
     for item in fallback_report.get("fallbacks", []):
         resolution = "open" if item.get("browser_coverage") == "webp_capable_browsers_only" else "accepted"
