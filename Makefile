@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -56,7 +56,6 @@ relationship-generate:
 discussion-render-check:
 	python3 tools/migration/render_build_discussion_markdown.py --check
 
-
 # Generate canonical Markdown records and typed relationship indexes from pinned Build evidence.
 database-promote:
 	python3 scripts/promote_build_markdown_records.py
@@ -66,9 +65,14 @@ database-check:
 	python3 scripts/promote_build_markdown_records.py --check
 	python3 scripts/promote_additional_canonical_records.py --check
 
-
 # TEST_LOG must point to the successful full-suite log; run after database-check and git diff --check.
 TEST_LOG ?=
 database-acceptance:
 	@test -n "$(TEST_LOG)" || (echo "Set TEST_LOG to the successful make test log" >&2; exit 2)
 	python3 scripts/build_database_acceptance_report.py --test-log "$(TEST_LOG)" --deterministic-check-passed --whitespace-check-passed
+
+content-list:
+	python3 scripts/phdnews_content.py list
+
+content-validate:
+	python3 scripts/phdnews_content.py validate

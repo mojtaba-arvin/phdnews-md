@@ -1,0 +1,69 @@
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import scripts.phdnews_content as content
+
+class EditorialCliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.content_dir = self.root / "content"
+        self.schema_dir = self.root / "schemas" / "phdnews"
+        (self.content_dir / "articles").mkdir(parents=True)
+        (self.schema_dir).mkdir(parents=True)
+        (self.root / "relationships" / "content").mkdir(parents=True)
+        for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
+                     "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
+                     "relationship-v1.schema.json"):
+            (self.schema_dir / name).write_bytes((content.SCHEMAS / name).read_bytes())
+        self.patchers = [patch.object(content, "ROOT", self.root),
+                         patch.object(content, "CONTENT", self.content_dir),
+                         patch.object(content, "SCHEMAS", self.schema_dir)]
+        for p in self.patchers: p.start()
+        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(lambda: [p.stop() for p in reversed(self.patchers)])
+
+    def provenance(self):
+        return {"origin": "editorial", "recorded_at": "2026-12-18T00:00:00Z"}
+
+    def test_frontmatter_round_trip(self):
+        record = {"id":"article:one","type":"article","schema_version":1,
+                  "title":"Test","body_format":"markdown","provenance":self.provenance()}
+        path = self.content_dir / "articles" / "one.md"
+        path.write_text(content.serialize_document(record, "# Body"), encoding="utf-8")
+        loaded, body = content.parse_document(path)
+        self.assertEqual(loaded, record)
+        self.assertEqual(body, "# Body\n")
+
+    def test_unknown_schema_field_rejected(self):
+        record = {"id":"article:one","type":"article","schema_version":1,
+                  "title":"Test","body_format":"markdown","provenance":self.provenance(),
+                  "unknown_field":True}
+        schemas, registry = content.load_schema_registry()
+        self.assertTrue(content.validate_record(record, Path("one.md"), schemas, registry))
+
+    def test_missing_reference_rejected(self):
+        article = {"id":"article:one","type":"article","schema_version":1,
+                   "title":"Test","body_format":"markdown","tag_ids":["tag:missing"],
+                   "provenance":self.provenance()}
+        self.assertTrue(content.validate_references(article, {}, Path("one.md")))
+
+    def test_duplicate_identity_rejected(self):
+        record = {"id":"article:one","type":"article","schema_version":1,
+                  "title":"Test","body_format":"markdown","provenance":self.provenance()}
+        path = self.content_dir / "articles" / "one.md"
+        path.write_text(content.serialize_document(record, "one"), encoding="utf-8")
+        duplicate = self.content_dir / "articles" / "two.md"
+        duplicate.write_text(content.serialize_document(record, "two"), encoding="utf-8")
+        _records, errors = content.load_dataset()
+        self.assertTrue(any("duplicate id article:one" in e for e in errors))
+
+    def test_serialization_is_deterministic(self):
+        record = {"id":"article:one","type":"article","schema_version":1,
+                  "title":"Test","body_format":"markdown","provenance":self.provenance()}
+        self.assertEqual(content.serialize_document(record, "Body"),
+                         content.serialize_document(record, "Body"))
+
+if __name__ == "__main__":
+    unittest.main()
