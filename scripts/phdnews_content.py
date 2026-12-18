@@ -162,7 +162,9 @@ def validate_references(record, records, path):
     errors = []
     prefixes = {
         "author_ids": "author:", "category_ids": "category:", "tag_ids": "tag:",
-        "topic_ids": "topic:", "media_ids": "media_asset:", "featured_media_id": "media_asset:",\n        "profile_media_id": "media_asset:", "seo.open_graph.image_id": "media_asset:",\n        "seo.twitter.image_id": "media_asset:",
+        "topic_ids": "topic:", "media_ids": "media_asset:", "featured_media_id": "media_asset:",
+        "profile_media_id": "media_asset:", "seo.open_graph.image_id": "media_asset:",
+        "seo.twitter.image_id": "media_asset:",
         "parent_id": "discussion_entry:", "thread_root_id": "discussion_entry:",
         "author.author_id": "author:",
     }
