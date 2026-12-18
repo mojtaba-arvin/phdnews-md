@@ -419,7 +419,8 @@ def convert_all(
     author_id_map = build_author_id_map(author_fronts)
 
     routes = build_route_map(taxonomy_rows, article_rows)
-    media_urls = build_media_map(media_rows, media_records)
+    media_mapping_exceptions = []
+    media_urls = build_media_map(media_rows, media_records, media_mapping_exceptions)
     resolver = LinkResolver(routes, base_url, media_urls)
 
     article_outputs = {}
@@ -464,7 +465,7 @@ def convert_all(
             "body_sha256": hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
         })
 
-    exceptions = resolver.exceptions + parser_exceptions
+    exceptions = resolver.exceptions + parser_exceptions + media_mapping_exceptions
     exceptions.sort(key=lambda item: (
         item.get("kind", ""),
         item.get("owner", ""),
