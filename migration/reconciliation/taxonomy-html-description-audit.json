@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source": {
+    "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "taxonomy_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5",
+    "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+    "article_index_blob_sha": "01b1c227b245fa3a0358859eb46a19e18aeff92e",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "inventory": {
+    "taxonomy_entities": 268,
+    "tag_descriptions": 37,
+    "category_descriptions": 9,
+    "total_description_records": 46
+  },
+  "html": {
+    "href_count": 310,
+    "tag_occurrences": {
+      "h2": 102,
+      "p": 276,
+      "strong": 255,
+      "a": 310,
+      "ol": 10,
+      "li": 102,
+      "h3": 17,
+      "figure": 2,
+      "img": 1,
+      "figcaption": 2,
+      "ul": 19,
+      "blockquote": 2,
+      "cite": 1,
+      "table": 1,
+      "caption": 1,
+      "thead": 1,
+      "tr": 6,
+      "td": 18,
+      "tbody": 1,
+      "span": 3,
+      "i": 1,
+      "b": 1
+    },
+    "href_types": {
+      "fragment-or-other": 5,
+      "other-internal": 17,
+      "external": 67,
+      "shared": 40,
+      "channel": 18,
+      "hashtag": 163
+    },
+    "images": 1,
+    "tables": 1,
+    "figures": 2
+  },
+  "resolution": {
+    "taxonomy_route_index": 268,
+    "article_route_index": 33,
+    "internal_typed_link_occurrences": 221,
+    "matched_internal_link_occurrences": 213,
+    "unmatched_internal_link_occurrences": 8,
+    "fragment_only_links": 5,
+    "internal_links_with_fragments": 9,
+    "unmatched_unique_uris": [
+      {
+        "uri": "/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-۱۴۰۱-چیست-1646904983116/",
+        "occurrences": 5,
+        "owners": [
+          "آزمون دکتری تخصصی PhD",
+          "اعلام نتایج آزمون دکتری 1401",
+          "رتبه های برتر کنکور دکتری ۱۴۰۱",
+          "کارنامه اولیه آزمون دکتری 1401",
+          "کارنامه رتبه برتر دکتری 1401"
+        ]
+      },
+      {
+        "uri": "/shared/56a4/نتایج-دکتری-۱۴۰۱-چه-زمانی-اعلام-می-شود-1646576717744/",
+        "occurrences": 3,
+        "owners": [
+          "اعلام نتایج آزمون دکتری 1401",
+          "انتخاب رشته دکتری آزاد 1401",
+          "مهلت انتخاب رشته دکتری 1401"
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "convert_semantic_html_to_markdown": true,
+    "resolve_taxonomy_routes_to_typed_ids": true,
+    "resolve_article_routes_to_typed_ids": true,
+    "preserve_external_http_https_links": true,
+    "preserve_local_fragment_anchors": true,
+    "unresolved_internal_routes_require_explicit_exceptions": true,
+    "drop_style_and_renderer_attributes": true,
+    "never_copy_raw_html_as_canonical_body": true
+  }
+}
