@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "audited_conversion_pending",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+    "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "article_records_path": "content/articles/"
+  },
+  "inventory": {
+    "article_records": 33,
+    "body_format_legacy_html": 33,
+    "total_body_characters": 277919,
+    "authors": 3,
+    "source_categories": 13,
+    "source_taxonomy_entities": 268
+  },
+  "html": {
+    "href_occurrences": 480,
+    "href_types": {
+      "shared": 113,
+      "hashtag": 47,
+      "channel": 60,
+      "root_relative": 60,
+      "external_http_https": 196,
+      "fragment": 4
+    },
+    "tag_occurrences": {
+      "h2": 130,
+      "h3": 98,
+      "h4": 8,
+      "p": 783,
+      "strong": 524,
+      "em": 1,
+      "a": 480,
+      "ul": 48,
+      "ol": 9,
+      "li": 252,
+      "blockquote": 90,
+      "cite": 84,
+      "figure": 38,
+      "figcaption": 38,
+      "img": 5,
+      "video": 1,
+      "table": 32,
+      "thead": 30,
+      "tbody": 32,
+      "tr": 177,
+      "th": 5,
+      "td": 454,
+      "br": 101,
+      "hr": 5,
+      "address": 1,
+      "sup": 1,
+      "span": 8,
+      "caption": 2
+    }
+  },
+  "resolution": {
+    "internal_typed_link_occurrences": 220,
+    "shared_article_links": 113,
+    "hashtag_links": 47,
+    "channel_links": 60,
+    "resolved_internal_link_occurrences": 220,
+    "unresolved_internal_link_occurrences": 0,
+    "article_identity_basis": "article:<permalink_key>; mutable slug segments do not define identity",
+    "taxonomy_identity_basis": "canonical SHA-256 ID derived from normalized build URI",
+    "tag_id_mapping_basis": "extracted tag record id maps to canonical taxonomy SHA-256 ID derived from that record's uri_locator",
+    "category_id_mapping_basis": "old category IDs map through the 13 extracted category records and their uri_locator values",
+    "author_id_mapping_basis": "article author_ids are extraction aliases derived from the Schema.org Person @id; map them through the extracted author record source_ids entry with namespace schema_org_person_uri to the canonical author record ID",
+    "canonical_author_record_ids_preserved": true,
+    "author_id_aliases_remapped": true,
+    "source_person_uris_preserved": true,
+    "tag_id_mapping_authority": "content/taxonomies/tags/*.md"
+  },
+  "media": {
+    "media_url_index_rows": 277,
+    "indexed_image_asset_ids": 38,
+    "media_source_path_status": {
+      "found": 274,
+      "missing": 3
+    },
+    "article_body_images": 5,
+    "article_images_resolved_to_media_id": 1,
+    "article_videos": 1,
+    "policy": "mapped images become phdnews://media/<id>; four images and one video are not resolved by the current media index and remain explicit source-URL exceptions pending a crosswalk against all extracted media records",
+    "article_images_not_resolved_by_current_index": 4,
+    "article_videos_not_resolved_by_current_index": 1
+  },
+  "canonicalization": {
+    "preserve_article_id": "article:<permalink_key>",
+    "remap_tag_ids": true,
+    "remap_category_ids": true,
+    "body_format": "markdown",
+    "exclude_legacy_projection": true,
+    "exclude_raw_schema_org_graph": true,
+    "stage_status": "draft_until_review",
+    "remap_author_ids": true
+  }
+}
