@@ -843,11 +843,21 @@ def promote() -> tuple[dict[str, str], dict]:
             errors.append(f"ad implementation snapshot missing for {component}")
             continue
         source_content = source_file.get("content") or ""
-        matched_media = sorted({
+        matched_media = {
             media_ids_by_url[url]
             for url in re.findall(r"https?://[^\s\"'<>]+", source_content)
             if url in media_ids_by_url
-        })
+        }
+        component_number = re.search(r"(\d+)$", component)
+        family_matches = []
+        if component_number:
+            family_pattern = re.compile(r"ad[-_]?0*" + re.escape(component_number.group(1)) + r"(?:-|$)", re.I)
+            for media_record in media_records:
+                family = str(media_record.get("legacy", {}).get("asset_family", ""))
+                if family_pattern.search(family):
+                    matched_media.add(media_record["id"])
+                    family_matches.append({"media_asset_id": media_record["id"], "asset_family": family})
+        matched_media = sorted(matched_media)
         creative_id = "creative:" + component.lower().replace("ad", "ad-")
         creative_ids[component] = creative_id
         record = {
@@ -863,6 +873,10 @@ def promote() -> tuple[dict[str, str], dict]:
                 "route_target": semantic.get("route_target"), "event_date_copy": semantic.get("event_date_copy"),
                 "dependencies": semantic.get("dependencies", []),
                 "semantic_evidence": semantic,
+                "media_resolution_basis": {
+                    "direct_source_url_matches": True,
+                    "asset_family_matches": family_matches,
+                },
                 "tracking_metrics_observed": False,
             },
         }
