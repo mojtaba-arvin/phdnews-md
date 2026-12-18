@@ -1,6 +1,6 @@
 # Article HTML conversion and canonicalization contract
 
-**Status:** Source audit, article/author staging converter, and unit fixtures are implemented. The first GitHub Actions run successfully staged and deterministically checked all article/author outputs; full canonical promotion and schema/reference acceptance remain pending.
+**Status:** Source audit, converter, deterministic staging, and schema/reference validation passed in GitHub Actions. Promotion into `database/records/` remains pending review of the documented media and semantic-conversion exceptions and integration with the remaining entity families.
 
 ## Source inventory
 
@@ -15,6 +15,18 @@ The content is not a Gatsby runtime dependency. Gatsby-generated HTML is migrati
 - Existing `category_ids` must be remapped through the 13 extracted category records and their `uri_locator` values.
 - Article `author_ids` are extraction aliases derived from the Schema.org Person `@id`. Map each alias through the extracted author record's `source_ids` entry with namespace `schema_org_person_uri` to the canonical author record ID. Preserve the canonical author IDs and source URI provenance; do not copy the aliases unchanged.
 - Internal article, tag, and category links resolve through the complete pinned indexes. All 220 typed internal link occurrences in the 33 article bodies resolve.
+
+## Verified staging result — 2026-12-18
+
+The pinned-source GitHub Actions run passed:
+- 33 article records and three author records staged as Markdown.
+- 255 extracted tag records and 13 category records mapped to canonical taxonomy IDs.
+- 78 media records and 268 taxonomy records loaded as typed reference targets.
+- 114 records schema-validated (33 articles, three authors, 78 media assets).
+- Zero schema errors, zero dangling references, and zero malformed/unresolved typed body links.
+- All 220 typed internal article/tag/category links resolve; one indexed body image resolves to a typed media ID.
+
+The staging report records these exceptions rather than hiding them: two ambiguous media-record source URLs, four images not mapped by the current rendition index, one unindexed video, one superscript semantic flattening, two inferred table headers, and 60 root-relative links preserved as absolute source-site links. These exceptions do not create dangling typed references, but they require editorial/media review before promotion.
 
 ## Semantic HTML conversion
 
