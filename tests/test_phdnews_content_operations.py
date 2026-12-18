@@ -25,6 +25,7 @@ class EditorialOperationTests(unittest.TestCase):
         (self.schema_dir).mkdir(parents=True)
         self.relationships_dir.mkdir(parents=True)
         for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
+                     "author-v1.schema.json", "media-asset-v1.schema.json",
                      "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
                      "relationship-v1.schema.json"):
             (self.schema_dir / name).write_bytes((content.SCHEMAS / name).read_bytes())
