@@ -105,4 +105,5 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - Promoted 46 Markdown taxonomy descriptions: 45 newly created taxonomy records and one body update to the existing canary. Existing curated taxonomy metadata was preserved.
 - The pinned input digest is `69f1776a5d8567900ba3c29bc3f71c3e45a0066f34f3e5c67e2ef2918e5cfb87`; source revision `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`, Build revision `31e75b2f20d89b7b19db34a005246ea83cd8fae3`.
 - Clean-database validation reported 382 validated records, zero schema errors, zero reference errors, and zero typed body-link errors. The deterministic check passed after promotion.
+- The shared reference validator also checks author profile-media IDs and nested Open Graph/Twitter image IDs, so these media references are included in both staging and clean-database validation.
 - Articles remain draft records with migration review state; no publication is inferred. Media exceptions remain documented. This increment does not complete discussion, presentation, navigation, advertising, design, or site-settings migration, nor does it complete the editorial read/write/export toolchain.
