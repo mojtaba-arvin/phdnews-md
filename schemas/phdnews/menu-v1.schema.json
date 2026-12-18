@@ -149,6 +149,10 @@
     "legacy": {
       "type": "object",
       "additionalProperties": true
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
