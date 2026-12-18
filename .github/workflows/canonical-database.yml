@@ -13,6 +13,7 @@ on:
       - "migration/reports/content-media-format-fallbacks.json"
       - "assets/**"
       - "scripts/promote_build_markdown_records.py"
+      - "scripts/build_database_acceptance_report.py"
       - "scripts/validate_taxonomy_markdown_drafts.py"
       - "scripts/reconcile_taxonomy_memberships.py"
       - "tools/migration/render_build_discussion_markdown.py"
@@ -56,7 +57,9 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-test.txt
 
       - name: Run the complete repository test suite
-        run: make test
+        run: |
+          set -euo pipefail
+          make test 2>&1 | tee "$RUNNER_TEMP/repository-tests.log"
 
       - name: Validate all taxonomy Markdown drafts
         run: make taxonomy-validate
@@ -79,6 +82,12 @@ jobs:
       - name: Check generated changes for whitespace errors
         run: git diff --check
 
+      - name: Build consolidated migration acceptance report
+        run: make database-acceptance TEST_LOG="$RUNNER_TEMP/repository-tests.log"
+
+      - name: Check all generated reports for whitespace errors
+        run: git diff --check
+
       - name: Commit generated database and reconciliation reports to this PR
         if: github.event_name == 'pull_request'
         env:
@@ -93,7 +102,8 @@ jobs:
             migration/reports/canonical-database-exceptions.jsonl \
             migration/reports/author-identity-candidates.jsonl \
             migration/reports/taxonomy-markdown-draft-validation.json \
-            migration/reports/taxonomy-membership-reconciliation.json
+            migration/reports/taxonomy-membership-reconciliation.json \
+            migration/reports/database-acceptance.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
