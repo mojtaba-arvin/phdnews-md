@@ -1,0 +1,471 @@
+{
+  "conversion": {
+    "exception_counts": {
+      "ambiguous_media_record_source_url": 2,
+      "unmapped_root_relative_link": 17
+    },
+    "exceptions": [
+      {
+        "candidate_asset_ids": [
+          "path-f1499e16d2dfa09f",
+          "remote-f6a80c6ec6ceab78fbb9"
+        ],
+        "kind": "ambiguous_media_record_source_url",
+        "value": "https|phdnews.github.io|/m/u/48-afshar.jpg"
+      },
+      {
+        "candidate_asset_ids": [
+          "path-7df784d1807d2b55",
+          "remote-db64493eb1c7b78a2286"
+        ],
+        "kind": "ambiguous_media_record_source_url",
+        "value": "https|phdnews.github.io|/m/u/48-afshar.webp"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:296b0b6d3e5b18c75446eb2247",
+        "value": "/status/cc3795/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:352342ebdd7d8eaf052a6685c5",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:352342ebdd7d8eaf052a6685c5",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:352342ebdd7d8eaf052a6685c5",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:352342ebdd7d8eaf052a6685c5",
+        "value": "/#دکتری-بدون-آزمون"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:d4f307e7a3b0c673c578e8b955",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:d4f307e7a3b0c673c578e8b955",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:d4f307e7a3b0c673c578e8b955",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "category:dadc11cdf3a186f9960ab3cf63",
+        "value": "/#کنکور-دکتری-سال-جدید"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:1ad1eec52d7abb36f23d8db14b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:1ad1eec52d7abb36f23d8db14b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:339d06297f4fb654b5adb7f33f",
+        "value": "/1643793958256/سایت-سازمان-سنجش-sanjesh.org/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:37244bbdf6d4cfcaf7c3e99a99",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:37244bbdf6d4cfcaf7c3e99a99",
+        "value": "/#تقویم-دکتری-بدون-آزمون"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:37244bbdf6d4cfcaf7c3e99a99",
+        "value": "/#دکتری-بدون-آزمون"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:4f24b909d3cd8d400401f26c26",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "tag:ea9b2add9625a2390b8859f354",
+        "value": "/"
+      }
+    ],
+    "link_counts": {
+      "external_preserved": 67,
+      "fragment_preserved": 5,
+      "root_relative_externalized": 17,
+      "typed_internal_resolved": 213,
+      "typed_internal_resolved_by_permalink_key": 8,
+      "typed_media_resolved": 1
+    },
+    "output_files": 46
+  },
+  "converter_version": "taxonomy-html-to-markdown/0.1.0",
+  "inventory": {
+    "article_routes": 33,
+    "category_descriptions": 9,
+    "description_records": 46,
+    "media_asset_ids": 68,
+    "media_records": 78,
+    "media_rendition_urls": 297,
+    "tag_descriptions": 37,
+    "taxonomy_entities": 268
+  },
+  "mapping_rule_version": "taxonomy-canonicalization/1",
+  "records": [
+    {
+      "body_sha256": "b6759dec686c8ab83a121d08c0ead5e7e6af87aa11f0232efc8422dffdd57bf4",
+      "id": "category:0b60260f0a8df47576414e0334",
+      "name": "تحصیل دکتری در خارج از کشور",
+      "output_path": "categories/0b60260f0a8df47576414e0334.md",
+      "source_uri": "/channels/phd-study-abroad/"
+    },
+    {
+      "body_sha256": "cfb2f54a5584a3db7b7fcc471bda04b2e2a91f2fb85b210bc423e7a7ca389375",
+      "id": "category:296b0b6d3e5b18c75446eb2247",
+      "name": "آزمون دکتری تخصصی PhD",
+      "output_path": "categories/296b0b6d3e5b18c75446eb2247.md",
+      "source_uri": "/channels/phd-test/"
+    },
+    {
+      "body_sha256": "47cfc91de6c4e520aa7c3c98b983cbb34ee0ba3c7fa666af20dc63e6c3b5e97c",
+      "id": "category:352342ebdd7d8eaf052a6685c5",
+      "name": "دکتری بدون آزمون",
+      "output_path": "categories/352342ebdd7d8eaf052a6685c5.md",
+      "source_uri": "/channels/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86/"
+    },
+    {
+      "body_sha256": "051d04474b45bc141d896bbd9e057e3bbced32c621ca7b4de8f6d2adc79de12e",
+      "id": "category:43c19606a3ea57734d64502743",
+      "name": "زبان دکتری",
+      "output_path": "categories/43c19606a3ea57734d64502743.md",
+      "source_uri": "/channels/english-language-test/"
+    },
+    {
+      "body_sha256": "7346cfd4d9e6e21263f24c74d4e0988dca2ab700f901f1301940db34c392ad0b",
+      "id": "category:641039554eed3254b4da23488d",
+      "name": "مصاحبه دکتری",
+      "output_path": "categories/641039554eed3254b4da23488d.md",
+      "source_uri": "/channels/phd-interview/"
+    },
+    {
+      "body_sha256": "ad19f16a97c30c83cbe875c5d2ccdcce78d812568494259b05ea1a3c87e5ad71",
+      "id": "category:a4d9835b23f48e3627de710f2a",
+      "name": "فوق دکتری چیست و اخبار پسادکترا برای حذف سربازی از طریق طرح امریه پست داک",
+      "output_path": "categories/a4d9835b23f48e3627de710f2a.md",
+      "source_uri": "/channels/postdoctoral-research/"
+    },
+    {
+      "body_sha256": "bf3e6de7d8b93507973eaf50747c0b92b692f5a29dfe4127f2e7feca026d536c",
+      "id": "category:a873eaf0e71aba17e677f947fb",
+      "name": "استعداد تحصیلی دکتری",
+      "output_path": "categories/a873eaf0e71aba17e677f947fb.md",
+      "source_uri": "/channels/phd-academic-aptitude/"
+    },
+    {
+      "body_sha256": "e67ac06fe4ff7b2825ef5d896c63305dcc9eac7b650a77de8e99a1fbfd34f8fc",
+      "id": "category:d4f307e7a3b0c673c578e8b955",
+      "name": "اخبار دکتری آزاد و تبادل نظر پی اچ دی نیوز درباره آزمون و مصاحبه دکترای دانشگاه آزاداسلامی",
+      "output_path": "categories/d4f307e7a3b0c673c578e8b955.md",
+      "source_uri": "/channels/azad-university-phdtest/"
+    },
+    {
+      "body_sha256": "703cbb20f54be3d18688d6b3dba354dd6080460b040b4af1f098f351bf4509ee",
+      "id": "category:dadc11cdf3a186f9960ab3cf63",
+      "name": "دکتری مدیریت کسب و کار ( دکترای مدیریت بازرگانی و راهبردی )",
+      "output_path": "categories/dadc11cdf3a186f9960ab3cf63.md",
+      "source_uri": "/channels/phd-in-business-administration/"
+    },
+    {
+      "body_sha256": "78603e0a112239d33a84e9e323c41934da2666d3a6af57b4ca042e15205fee26",
+      "id": "tag:02116086d763a86ac31cb29517",
+      "name": "نکات کلیدی آزمون استعداد تحصیلی دکتری نوشته مجید رضایی",
+      "output_path": "tags/02116086d763a86ac31cb29517.md",
+      "source_uri": "/hashtags/%d9%86%da%a9%d8%a7%d8%aa_%da%a9%d9%84%db%8c%d8%af%db%8c_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%85%d8%ac%db%8c%d8%af_%d8%b1%d8%b6%d8%a7%db%8c%db%8c/"
+    },
+    {
+      "body_sha256": "01af562eb851412072fac5ba30c2abef1ab4cdc82a60a39ca57819c44ae8ff25",
+      "id": "tag:041c5ba7e1ba7913b63e59d8cf",
+      "name": "کارنامه اولیه آزمون دکتری 1401",
+      "output_path": "tags/041c5ba7e1ba7913b63e59d8cf.md",
+      "source_uri": "/hashtags/%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%a7%d9%88%d9%84%db%8c%d9%87_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "1c3c8f56f368e09d8e93f059518fe075dbf8b91d06e3878381d2be350d7badca",
+      "id": "tag:070b0adbbb0cd7372ac79e3867",
+      "name": "حداکثر تعداد انتخاب رشته دکتری آزاد",
+      "output_path": "tags/070b0adbbb0cd7372ac79e3867.md",
+      "source_uri": "/hashtags/%d8%ad%d8%af%d8%a7%da%a9%d8%ab%d8%b1_%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "f9ed0da31b446fcb9108059f6b5f563f8b930482a6cb9985a78ff63e394e7810",
+      "id": "tag:0d60db0ee62dd0d5d55a1f1cf8",
+      "name": "کد دسترسی انتخاب رشته دکتری آزاد",
+      "output_path": "tags/0d60db0ee62dd0d5d55a1f1cf8.md",
+      "source_uri": "/hashtags/%da%a9%d8%af_%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "bf2a882ca0f264c7b72f5885137938534476cdc0395e532c34f0e0a8fadff7fb",
+      "id": "tag:0ddaa709b8491cc5044c0b2043",
+      "name": "نتایج دکتری 1401 کی میاد",
+      "output_path": "tags/0ddaa709b8491cc5044c0b2043.md",
+      "source_uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401_%da%a9%db%8c_%d9%85%db%8c%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "7d09791c3cfb974757c640712826d43cf969bb494fdb00966029f6e13bd53b73",
+      "id": "tag:1ad1eec52d7abb36f23d8db14b",
+      "name": "رتبه های برتر کنکور دکتری ۱۴۰۱",
+      "output_path": "tags/1ad1eec52d7abb36f23d8db14b.md",
+      "source_uri": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%a7%d9%84/"
+    },
+    {
+      "body_sha256": "bae8abfa5417f86cb3e24266e1d22679d18acb0e44dc02e684bd14cc4998279a",
+      "id": "tag:3027861e5f3fd1ea9b32c59eff",
+      "name": "مهلت انتخاب رشته دکتری 1401",
+      "output_path": "tags/3027861e5f3fd1ea9b32c59eff.md",
+      "source_uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "50ab1d0ce138649d390253c35e3543876b3b9ba29e39059d627cb2949e20d692",
+      "id": "tag:329c6c09bcb21e26b6a5cb7810",
+      "name": "سایت دکتری تخصصی وزارت بهداشت sanjeshp.ir",
+      "output_path": "tags/329c6c09bcb21e26b6a5cb7810.md",
+      "source_uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%aa%d8%ae%d8%b5%d8%b5%db%8c_%d8%b3%d9%86%d8%ac%d8%b4_%d9%be%d8%b2%d8%b4%da%a9%db%8c_sanjeshp/"
+    },
+    {
+      "body_sha256": "8a46172771e541c94291431dbb10cb88871e44e20d131c33b4fcfef640388bef",
+      "id": "tag:339d06297f4fb654b5adb7f33f",
+      "name": "زمان برگزاری آزمون دکتری ۱۴۰۲",
+      "output_path": "tags/339d06297f4fb654b5adb7f33f.md",
+      "source_uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/"
+    },
+    {
+      "body_sha256": "ca7c7591acd912ed2865c3abcb0a9c925184a436adc4a251aab2116477d9fc8b",
+      "id": "tag:37244bbdf6d4cfcaf7c3e99a99",
+      "name": "دکتری بدون آزمون پردیس",
+      "output_path": "tags/37244bbdf6d4cfcaf7c3e99a99.md",
+      "source_uri": "/hashtags/%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d9%be%d8%b1%d8%af%db%8c%d8%b3/"
+    },
+    {
+      "body_sha256": "1414d2e8c143cfc3dc66767411a11c868346b5a58fcc93fcd2b002387ea53419",
+      "id": "tag:3df8e8e8622dfb5356974280c9",
+      "name": "منابع استعداد تحصیلی پی اچ دی نیوز ۱۴۰۲",
+      "output_path": "tags/3df8e8e8622dfb5356974280c9.md",
+      "source_uri": "/hashtags/%d9%85%d9%86%d8%a7%d8%a8%d8%b9_%d8%a7%d8%b3%d8%aa%d8%b9%d8%af%d8%a7%d8%af_%d8%aa%d8%ad%d8%b5%db%8c%d9%84%db%8c_%d9%be%db%8c_%d8%a7%da%86_%d8%af%db%8c_%d9%86%db%8c%d9%88%d8%b2_%d8%b3%d8%a7%d9%84/"
+    },
+    {
+      "body_sha256": "3ff9745694294c8bfdba130eca73d9cf1619be89388261456caac406450b5bb9",
+      "id": "tag:44940d67e1484dc6090451e446",
+      "name": "دریافت کارنامه دکتری در سایت سنجش",
+      "output_path": "tags/44940d67e1484dc6090451e446.md",
+      "source_uri": "/hashtags/%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%b3%d8%a7%db%8c%d8%aa_%d8%b3%d9%86%d8%ac%d8%b4/"
+    },
+    {
+      "body_sha256": "5e07a06d9d5f1a16ccae8522e2388542e4fa44b0f3590e410e6f8fa47dcec38c",
+      "id": "tag:4c80ef026061418abb1a4c9c94",
+      "name": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
+      "output_path": "tags/4c80ef026061418abb1a4c9c94.md",
+      "source_uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a8%d8%af%d9%88%d9%86_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "cb00a0b7d36033f20e1fc9d67dbb030a49ee2ad56ea3a5fb37627d190ac3f8ce",
+      "id": "tag:4f24b909d3cd8d400401f26c26",
+      "name": "تحقیقات بازاریابی پیشرفته در دکتری مدیریت مارکتینگ",
+      "output_path": "tags/4f24b909d3cd8d400401f26c26.md",
+      "source_uri": "/hashtags/%d8%aa%d8%ad%d9%82%db%8c%d9%82%d8%a7%d8%aa_%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c_%d9%be%db%8c%d8%b4%d8%b1%d9%81%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+    },
+    {
+      "body_sha256": "6bde3700b38eb50286fc69dc45604546764d804b6e89178e7b32c2f90c114206",
+      "id": "tag:54edf75e4dd118d0b5aee40963",
+      "name": "اعلام نتایج آزمون دکتری 1401",
+      "output_path": "tags/54edf75e4dd118d0b5aee40963.md",
+      "source_uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "67822d59a946679257886b17db2bc57a5f2263932cef4857a13eeccba6c70488",
+      "id": "tag:62b3ea6a1e9bbf177afce3e0f4",
+      "name": "اعلام نتایج دکتری آزاد 1401",
+      "output_path": "tags/62b3ea6a1e9bbf177afce3e0f4.md",
+      "source_uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
+    },
+    {
+      "body_sha256": "85f23759a7e032751a174180e01f72793526dde7e49fa19ef55287e8cb667c75",
+      "id": "tag:681fab4bb11e8f24eef0276b7c",
+      "name": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+      "output_path": "tags/681fab4bb11e8f24eef0276b7c.md",
+      "source_uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
+    },
+    {
+      "body_sha256": "c3c5ce2c3dc5d4adc9b0db737f983fb914db41e9a3ea0fb144f42931395059c9",
+      "id": "tag:6ac3148476c9ec4a79899fee0a",
+      "name": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+      "output_path": "tags/6ac3148476c9ec4a79899fee0a.md",
+      "source_uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+    },
+    {
+      "body_sha256": "9b28363b7114dc7048ec5882e25d2ffc51d457c8ea4f124fc20cda68bc21f35c",
+      "id": "tag:6b5197edb957365c4195a7329b",
+      "name": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+      "output_path": "tags/6b5197edb957365c4195a7329b.md",
+      "source_uri": "/hashtags/%d9%87%d8%b2%db%8c%d9%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "b45c8450a4c58a83141038c64248c8b5eaed58b4cc9cff86635761a69638036d",
+      "id": "tag:6d00a3c920425dd3113d6ed400",
+      "name": "حذف سربازی برای دکتری",
+      "output_path": "tags/6d00a3c920425dd3113d6ed400.md",
+      "source_uri": "/hashtags/%d8%ad%d8%b0%d9%81_%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2%db%8c_%d8%a8%d8%b1%d8%a7%db%8c_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+    },
+    {
+      "body_sha256": "b41f5944821a1c4e71d531778044b362d0e03664e0236c60dcae7bd0b0d52d9e",
+      "id": "tag:6ee9e81f8feae18b68f2985c5d",
+      "name": "دفترچه ثبت نام آزمون دکتری ۱۴۰۲",
+      "output_path": "tags/6ee9e81f8feae18b68f2985c5d.md",
+      "source_uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/"
+    },
+    {
+      "body_sha256": "11004f8908e7c9b6ee062b8581b62946314dedc4365a8b20d21de842321cb73e",
+      "id": "tag:76e569a7b755062f041b8f39aa",
+      "name": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+      "output_path": "tags/76e569a7b755062f041b8f39aa.md",
+      "source_uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+    },
+    {
+      "body_sha256": "1d1f6eb21c28ae5ffc36e2f7979b94d13978ea6256f892218881ba26eed33fc9",
+      "id": "tag:76e7cadb39fbcae5022611c35a",
+      "name": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+      "output_path": "tags/76e7cadb39fbcae5022611c35a.md",
+      "source_uri": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "7db813a13d84af18c98c4d2b8e28c832d8c2ffa22178cf29dda5faa6906659a5",
+      "id": "tag:789d11c740b9d1d3a6376abbc7",
+      "name": "انتخاب رشته دکتری آزاد 1401",
+      "output_path": "tags/789d11c740b9d1d3a6376abbc7.md",
+      "source_uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
+    },
+    {
+      "body_sha256": "70686b3c95e6f165ed398bf4f115bdd2dde478a486102b8c9ac41c3c4bdb5dc8",
+      "id": "tag:83171e354ef07de8d628618cde",
+      "name": "انتخاب رشته دکتری دانشگاه پیام نور",
+      "output_path": "tags/83171e354ef07de8d628618cde.md",
+      "source_uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d9%be%db%8c%d8%a7%d9%85_%d9%86%d9%88%d8%b1/"
+    },
+    {
+      "body_sha256": "25d0a28904cb58702e0e15dda2f0ce65d0bbebdf5c38fd8189cf6575fcdeb396",
+      "id": "tag:85034b7f0d5dd346630ab622f0",
+      "name": "سایت انتخاب رشته دکتری دانشگاه آزاد",
+      "output_path": "tags/85034b7f0d5dd346630ab622f0.md",
+      "source_uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "c8ce9c790dc0c981b1a9147107c1ebb3688b2242126dec2bc05a190748128e2d",
+      "id": "tag:870cd2906e458e9551682bedda",
+      "name": "ثبت نام مصاحبه دکتری دانشگاه آزاد ۱۴۰۱",
+      "output_path": "tags/870cd2906e458e9551682bedda.md",
+      "source_uri": "/hashtags/%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "1b5362cd003ae36fbfbe33ecd684555d456d4cf489279a38d6e4503641308102",
+      "id": "tag:8ac2395f111153d6f70765699f",
+      "name": "زمان انتخاب رشته دکتری 1401",
+      "output_path": "tags/8ac2395f111153d6f70765699f.md",
+      "source_uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "7a80006f0ee8ee14dd4f2e11f3d3cb41f72028fe09d3ef83ad3221235f8f562b",
+      "id": "tag:8fd8a4f7ad6bba986630575704",
+      "name": "کد شناسه انتخاب رشته دکتری",
+      "output_path": "tags/8fd8a4f7ad6bba986630575704.md",
+      "source_uri": "/hashtags/%da%a9%d8%af_%d8%b4%d9%86%d8%a7%d8%b3%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c/"
+    },
+    {
+      "body_sha256": "9adc6369709146aaf3b2aa1402492ae5dedb13908ac47b63c29173268d75812a",
+      "id": "tag:bea7b72e60c8ef96cf057b1a08",
+      "name": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+      "output_path": "tags/bea7b72e60c8ef96cf057b1a08.md",
+      "source_uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+    },
+    {
+      "body_sha256": "a7d11037a9fe50208e0674032dad17ccef4ea0a3d87e48a892ff272fe9fbc3e2",
+      "id": "tag:c78f18481a0626dfaf9da66554",
+      "name": "اعلام نتایج دکتری سنجش",
+      "output_path": "tags/c78f18481a0626dfaf9da66554.md",
+      "source_uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d9%86%d8%ac%d8%b4/"
+    },
+    {
+      "body_sha256": "47f7967a90c7229a08e611b2e6ce35a5aa35d1569d5dd70a37c65a1f0fa773d4",
+      "id": "tag:ca21a5e59fe9f04cc33d5706d1",
+      "name": "مشاوره انتخاب رشته دکتری دانشگاه آزاد",
+      "output_path": "tags/ca21a5e59fe9f04cc33d5706d1.md",
+      "source_uri": "/hashtags/%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/"
+    },
+    {
+      "body_sha256": "b90577a119bfe520ecfc6fd73422c6f1ad2ac922d16c46d6ca0ba82431c2a9cb",
+      "id": "tag:d2f5dc07bad7c5ba7fc33a5176",
+      "name": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+      "output_path": "tags/d2f5dc07bad7c5ba7fc33a5176.md",
+      "source_uri": "/hashtags/%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_%db%b1%db%b4%db%b0%db%b1/"
+    },
+    {
+      "body_sha256": "f52b649646c3316d40a546d1959a056e8c12994b1076f04fca1de3385802c062",
+      "id": "tag:e7c98e4c612e6efd630b65faab",
+      "name": "دفترچه انتخاب رشته دکتری 1401",
+      "output_path": "tags/e7c98e4c612e6efd630b65faab.md",
+      "source_uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "55c65024bddebde9476c28e540cdafdd3796cc20cbc40ea54250a3547ac60c9a",
+      "id": "tag:ea9b2add9625a2390b8859f354",
+      "name": "دفترچه انتخاب رشته دکتری آزاد 1401",
+      "output_path": "tags/ea9b2add9625a2390b8859f354.md",
+      "source_uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
+    },
+    {
+      "body_sha256": "f16bf8382ab4f844ee128252e93458ffb2c90bdc1a054a85a8a2960f4eb7e961",
+      "id": "tag:ec62dbc66b0516ed60e0b2733c",
+      "name": "کارنامه رتبه برتر دکتری 1401",
+      "output_path": "tags/ec62dbc66b0516ed60e0b2733c.md",
+      "source_uri": "/hashtags/%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%b1%d8%aa%d8%a8%d9%87_%d8%a8%d8%b1%d8%aa%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    },
+    {
+      "body_sha256": "aee988e5b4d3604971ec2126666ed58a521dc74a696efc90c35bd17e3455ef88",
+      "id": "tag:fee450a195f55c14aa0227050b",
+      "name": "زمان اعلام نتایج دکتری 1401",
+      "output_path": "tags/fee450a195f55c14aa0227050b.md",
+      "source_uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_1401/"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+    "article_index_sha256": "341faa540c10be278638246d40798a982b22561dfe39e2f319c1aa4fc5ef2b51",
+    "media_index_path": "migration/mappings/content-media-asset-index.csv",
+    "media_index_sha256": "3d5f398220f303dfb30a84630574b1c5f7cad353851cf6eefd97bf296b724271",
+    "media_records_dir": "content/media-assets",
+    "media_records_sha256": "64a7d5544659ae5722f64f8abce45d23288376836356ce5f63a500a563185064",
+    "repository": "p1458/phdnews",
+    "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "taxonomy_index_sha256": "db947799180e831afd6a0d9dedf9c614950277bcd6ad69edb6515c98d305b754"
+  },
+  "status": "staged_pending_article_import_and_exception_review"
+}
