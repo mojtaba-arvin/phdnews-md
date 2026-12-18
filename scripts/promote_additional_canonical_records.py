@@ -456,7 +456,7 @@ def call_site_match(rows: list[dict], used: set[int], label: str, path: str | No
             continue
         if normalize_uri(row.get("itemPath") or "/") != normalize_uri(path or "/"):
             continue
-        if (row.get("toId") or "").strip() != (anchor or "").strip():
+        if anchor and (row.get("toId") or "").strip() != anchor.strip():
             continue
         row_icon = (row.get("iconClass") or "").split()[0]
         requested_icon = (icon_class or "").split()[0]
@@ -543,7 +543,7 @@ def promote() -> tuple[dict[str, str], dict]:
         route_map[normalize_uri(record["route"])] = {"id": record["id"], "type": record["type"]}
 
     nav = load_json(ROOT / "migration/intermediate/navigation-structure.json")
-    nav_calls = parse_menu_call_sites(ROOT / "migration/inventory/runtime-behaviors/navigation-link-call-sites.csv")
+    nav_calls = parse_menu_call_sites(ROOT / "migration/inventory/runtime-behaviors/navigation-item-inventory.csv")
     used_calls: set[int] = set()
     icon_ids = {record["id"] for record in icon_records}
     menu_records = []
@@ -578,6 +578,8 @@ def promote() -> tuple[dict[str, str], dict]:
                        state: str = "active", call_site: dict | None = None, extra: dict | None = None):
         icon_class = (icon_class or "").split()[0]
         icon_id = "icon:" + icon_class if icon_class else None
+        if call_site and call_site.get("toId"):
+            anchor = call_site.get("toId")
         if icon_id and icon_id not in icon_ids:
             errors.append(f"menu icon class is unresolved: {icon_class}")
             icon_id = None
@@ -626,6 +628,9 @@ def promote() -> tuple[dict[str, str], dict]:
         "legacy": {
             "source_file": top.get("source_file"), "source_blob": top.get("source_blob"),
             "nav_item_contract": nav.get("nav_item_contract"),
+            "controls": top.get("controls", []),
+            "social_links": top.get("social_links", []),
+            "share_url_rule": top.get("share_url_rule"),
             "responsive_evidence": top.get("responsive_evidence"),
             "unresolved_source_notes": nav.get("unresolved", []),
         },
@@ -996,6 +1001,8 @@ def promote() -> tuple[dict[str, str], dict]:
             errors.append(f"theme token missing: {token['id']}")
     if len(nav_calls) != 24:
         errors.append(f"expected 24 active NavItem call sites, found {len(nav_calls)}")
+    if len(ad_calls) != 29:
+        errors.append(f"expected 29 active ad-component call sites, found {len(ad_calls)}")
     if len(icon_records) != 154 or sum(int(x["legacy"]["source_occurrences"]) > 0 for x in icon_records) != 68:
         errors.append("icon-font inventory count drifted from 154 mappings / 68 used classes")
     if len(creative_records) != 14 or len(placement_records) != 38 or active_placements != 33 or inactive_placements != 5:
@@ -1056,6 +1063,7 @@ def promote() -> tuple[dict[str, str], dict]:
         "advertising": {
             "creative_records": len(creative_records), "placement_records": len(placement_records),
             "active_placements": active_placements, "inactive_placements": inactive_placements,
+            "active_component_call_sites": len(ad_calls),
             "advertiser_records": 0, "campaign_records": 0, "tracking_metrics_observed": False,
             "ad13_active_placement_unconfirmed": True,
         },
