@@ -72,6 +72,7 @@ def build_route_map(taxonomy_rows: list[dict], article_rows: list[dict]) -> dict
 class LinkResolver:
     def __init__(self, routes: dict, base_url: str):
         self.routes = routes
+        self.article_keys = {suffix for kind, suffix in routes.values() if kind == "article"}
         self.base_url = base_url.rstrip("/") + "/"
         self.exceptions = []
         self.counts = Counter()
@@ -108,6 +109,12 @@ class LinkResolver:
             kind, suffix = target
             self.counts["typed_internal_resolved"] += 1
             return f"phdnews://{kind}/{suffix}" + (f"#{fragment}" if fragment else "")
+
+        if route.startswith("/shared/"):
+            parts = route.split("/")
+            if len(parts) > 2 and parts[2] in self.article_keys:
+                self.counts["typed_internal_resolved_by_permalink_key"] += 1
+                return f"phdnews://article/{parts[2]}" + (f"#{fragment}" if fragment else "")
 
         if route.startswith("/hashtags/") or route.startswith("/channels/"):
             kind = "taxonomy"
