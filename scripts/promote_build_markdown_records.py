@@ -34,7 +34,8 @@ def json_bytes(value: object) -> str:
 
 def markdown_document(record: dict, body: str = "") -> str:
     # JSON is a valid YAML 1.2 mapping and avoids serializer-dependent quoting.
-    return "---\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n---\n\n" + body
+    frontmatter = "---\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n---\n"
+    return frontmatter + ("\n" + body if body else "")
 
 
 def source_provenance(source_path: str | None, recorded_at: str = "2026-12-18T00:00:00Z") -> dict:
