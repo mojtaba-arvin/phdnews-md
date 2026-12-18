@@ -1,0 +1,902 @@
+{
+  "authors": [
+    {
+      "id": "author:jsonld-58594465e409706e",
+      "output_path": "authors/jsonld-58594465e409706e.md"
+    },
+    {
+      "id": "author:jsonld-be8dbd08ac6c119a",
+      "output_path": "authors/jsonld-be8dbd08ac6c119a.md"
+    },
+    {
+      "id": "author:jsonld-ee34ff02c8c7d607",
+      "output_path": "authors/jsonld-ee34ff02c8c7d607.md"
+    }
+  ],
+  "conversion": {
+    "article_output_files": 33,
+    "author_output_files": 3,
+    "exception_counts": {
+      "ambiguous_media_record_source_url": 2,
+      "external_media_pending_mapping": 4,
+      "external_video_pending_mapping": 1,
+      "superscript_semantics_flattened": 1,
+      "table_header_inferred": 2,
+      "unmapped_root_relative_link": 60
+    },
+    "exceptions": [
+      {
+        "candidate_asset_ids": [
+          "path-f1499e16d2dfa09f",
+          "remote-f6a80c6ec6ceab78fbb9"
+        ],
+        "kind": "ambiguous_media_record_source_url",
+        "value": "https|phdnews.github.io|/m/u/48-afshar.jpg"
+      },
+      {
+        "candidate_asset_ids": [
+          "path-7df784d1807d2b55",
+          "remote-db64493eb1c7b78a2286"
+        ],
+        "kind": "ambiguous_media_record_source_url",
+        "value": "https|phdnews.github.io|/m/u/48-afshar.webp"
+      },
+      {
+        "alt": "رتبه یک دکتری دانشگاه تهران و تربیت مدرس",
+        "kind": "external_media_pending_mapping",
+        "owner": "article:93cf",
+        "value": "https://phdnews.github.io/m/i/6b07541c-3f63-45ce-b273-9f0f8277df16/1024x506/%D8%B1%D8%AA%D8%A8%D9%87-%DB%8C%DA%A9-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D9%87%D8%B1%D8%A7%D9%86.webp"
+      },
+      {
+        "alt": "اعتراض به نتایج دکتری",
+        "kind": "external_media_pending_mapping",
+        "owner": "article:93cf",
+        "value": "https://phdnews.github.io/m/i/a3b3e699-0129-4c78-a2fa-2c2d4951ef6f/720x3400/%D9%86%D8%AD%D9%88%D9%87-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%A8%D9%87-%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jpg"
+      },
+      {
+        "alt": "دکتری بدون آزمون دانشگاه هرمزگان 1401-1402",
+        "kind": "external_media_pending_mapping",
+        "owner": "article:cf3a",
+        "value": "https://phdnews.github.io/m/i/a3a875a5-1280-4106-b0aa-eaa0ac912b68/1080x1080/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp"
+      },
+      {
+        "alt": "دکتری بدون آزمون دانشگاه بیرجند",
+        "kind": "external_media_pending_mapping",
+        "owner": "article:e1e1",
+        "value": "https://phdnews.github.io/m/i/bba1884c-e796-4a3a-967c-0ff82546d596/600x849/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF.webp"
+      },
+      {
+        "kind": "external_video_pending_mapping",
+        "owner": "article:c798",
+        "value": "https://phdnews.github.io/m/v/24dfb6f7-3417-49fb-ba63-487a2d07e69d/416x184.mp4"
+      },
+      {
+        "kind": "superscript_semantics_flattened",
+        "owner": "article:dc05"
+      },
+      {
+        "kind": "table_header_inferred",
+        "owner": "article:38f1"
+      },
+      {
+        "kind": "table_header_inferred",
+        "owner": "article:3cc0"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:01e9",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:01e9",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:01e9",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:01e9",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:2ef6",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:38f1",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:38f1",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:38f1",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:38f1",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:3fa2",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:3fa2",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:41a0",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:5135",
+        "value": "/status/47821e/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:56a4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:56a4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:647f",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:647f",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:647f",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:647f",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:647f",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:6af2",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:6af2",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:6af2",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:6af2",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:8f90",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:93cf",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:9bbe",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:b058",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:bef4",
+        "value": "/topics/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c798",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:c91b",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:ca00",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:ca00",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:ca00",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:ca00",
+        "value": "/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:cf56",
+        "value": "/status/db92f7/"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:dc05",
+        "value": "/#about-phdnews"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:dc05",
+        "value": "/#phd-test-news"
+      },
+      {
+        "kind": "unmapped_root_relative_link",
+        "owner": "article:f531",
+        "value": "/"
+      }
+    ],
+    "link_counts": {
+      "external_images_preserved_pending_mapping": 4,
+      "external_preserved": 196,
+      "external_videos_preserved_pending_mapping": 1,
+      "fragment_preserved": 4,
+      "root_relative_externalized": 60,
+      "typed_internal_resolved": 198,
+      "typed_internal_resolved_by_permalink_key": 22,
+      "typed_media_resolved": 1
+    }
+  },
+  "converter_version": "article-html-to-markdown/0.1.0",
+  "inventory": {
+    "article_records": 33,
+    "author_id_aliases_mapped": 3,
+    "author_records": 3,
+    "category_source_records": 13,
+    "legacy_tag_ids_mapped": 255,
+    "media_asset_ids_mapped": 68,
+    "media_url_mappings": 297,
+    "tag_source_records": 255
+  },
+  "mapping_rule_version": "article-canonicalization/1",
+  "records": [
+    {
+      "author_count": 1,
+      "body_sha256": "5bc82ead4b75293682e164271484cccc9ccde0882479834a9502d09339110a7b",
+      "category_count": 1,
+      "id": "article:01e9",
+      "markdown_body_characters": 2058,
+      "media_ids": [
+        "media_asset:a92dab8d-da54-4363-9253-ae3c73cd4a39"
+      ],
+      "output_path": "articles/01e9.md",
+      "source_body_characters": 3142,
+      "source_path": "content/articles/01e9.md",
+      "tag_count": 8
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "00e4c7008a39397b7d8f43d125adf76ae317597351120da9570db2c10df0d2c8",
+      "category_count": 1,
+      "id": "article:1982",
+      "markdown_body_characters": 7018,
+      "media_ids": [
+        "media_asset:8127efc6-da58-475c-8952-20b7a25f67b1"
+      ],
+      "output_path": "articles/1982.md",
+      "source_body_characters": 9534,
+      "source_path": "content/articles/1982.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "53ab7c363ee7cc375dd4ecb5c6b57bb06fc5b6170d1fdc066346b79e07867922",
+      "category_count": 1,
+      "id": "article:2ef6",
+      "markdown_body_characters": 14783,
+      "media_ids": [
+        "media_asset:9bd505e2-38a2-447a-9e00-7a463320dbcf"
+      ],
+      "output_path": "articles/2ef6.md",
+      "source_body_characters": 18017,
+      "source_path": "content/articles/2ef6.md",
+      "tag_count": 7
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "a00e399562a5da687225eb783b6ddbfa96a1daf0d83e2219af29b8821586fa86",
+      "category_count": 4,
+      "id": "article:3312",
+      "markdown_body_characters": 3304,
+      "media_ids": [
+        "media_asset:308d2659-0aab-45a8-a838-0fe9959b40f7"
+      ],
+      "output_path": "articles/3312.md",
+      "source_body_characters": 4210,
+      "source_path": "content/articles/3312.md",
+      "tag_count": 4
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "52f38c51ac8b6c8f98e22eb93b94c1f94287826ceeeefc38153a5d1c94a862c4",
+      "category_count": 4,
+      "id": "article:38f1",
+      "markdown_body_characters": 7031,
+      "media_ids": [
+        "media_asset:c4f3a681-ca40-4b95-8464-4c5553c9e362"
+      ],
+      "output_path": "articles/38f1.md",
+      "source_body_characters": 9590,
+      "source_path": "content/articles/38f1.md",
+      "tag_count": 15
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "7ab4673b9b02fc88d6aa220d42a3be0d46f1939a2df59eb82c288c8bc2ef1127",
+      "category_count": 1,
+      "id": "article:3cc0",
+      "markdown_body_characters": 1582,
+      "media_ids": [
+        "media_asset:660f5e2b-4462-4abf-aeb5-a27ed39a7317"
+      ],
+      "output_path": "articles/3cc0.md",
+      "source_body_characters": 1872,
+      "source_path": "content/articles/3cc0.md",
+      "tag_count": 5
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "500e86245c74b477f5b79a2572c396f08fb6b99601a9dd4bd5a372573d620184",
+      "category_count": 1,
+      "id": "article:3fa2",
+      "markdown_body_characters": 5749,
+      "media_ids": [
+        "media_asset:24916c8f-4eb3-43fe-937d-731a95b85c22"
+      ],
+      "output_path": "articles/3fa2.md",
+      "source_body_characters": 7062,
+      "source_path": "content/articles/3fa2.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "91e6b6bfbba3c09a4ff55048b35801c612057b803b77e38cfe944219d4aa1fea",
+      "category_count": 3,
+      "id": "article:41a0",
+      "markdown_body_characters": 6834,
+      "media_ids": [
+        "media_asset:bcea6639-f0d7-4b35-a8c4-cde37e502ac8"
+      ],
+      "output_path": "articles/41a0.md",
+      "source_body_characters": 10160,
+      "source_path": "content/articles/41a0.md",
+      "tag_count": 5
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "12ce00cd717b0f0ba25676ee588edc4336201dedbce6c581fc11f6c93cdb2267",
+      "category_count": 1,
+      "id": "article:44d4",
+      "markdown_body_characters": 3101,
+      "media_ids": [
+        "media_asset:ab276f7f-88df-4eb3-918c-d1c4431e27b9"
+      ],
+      "output_path": "articles/44d4.md",
+      "source_body_characters": 4730,
+      "source_path": "content/articles/44d4.md",
+      "tag_count": 7
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "4c0098c95649830224aaa0ac54ce99ce8c9f618f89c5d4af0f48654a52ed7b90",
+      "category_count": 1,
+      "id": "article:48ce",
+      "markdown_body_characters": 5265,
+      "media_ids": [
+        "media_asset:c6a68c06-1c4d-42e7-b133-1b6d404a0c1f"
+      ],
+      "output_path": "articles/48ce.md",
+      "source_body_characters": 7066,
+      "source_path": "content/articles/48ce.md",
+      "tag_count": 6
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "699f8af484e842e1c938117f14e83c3e35900515e486dac7be2f589556fcdd5f",
+      "category_count": 1,
+      "id": "article:5135",
+      "markdown_body_characters": 5847,
+      "media_ids": [
+        "media_asset:107da4e3-e6b6-4e19-bac2-2b7e9448e364"
+      ],
+      "output_path": "articles/5135.md",
+      "source_body_characters": 8120,
+      "source_path": "content/articles/5135.md",
+      "tag_count": 7
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "8cb5431268a36029d4feb38704cb1ca42c66fe23ff1c4e50878f1cfb7d2cee20",
+      "category_count": 4,
+      "id": "article:56a4",
+      "markdown_body_characters": 6903,
+      "media_ids": [
+        "media_asset:628dc425-b5ac-48cd-a4f2-c382d06bb153"
+      ],
+      "output_path": "articles/56a4.md",
+      "source_body_characters": 9117,
+      "source_path": "content/articles/56a4.md",
+      "tag_count": 8
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "79df3218b32a82d912615330373e709e0be7f734e8b6cfc9586050c9cf8d04fd",
+      "category_count": 4,
+      "id": "article:647f",
+      "markdown_body_characters": 16856,
+      "media_ids": [
+        "media_asset:87b3781c-ff45-4027-ae3b-50320eb4357e"
+      ],
+      "output_path": "articles/647f.md",
+      "source_body_characters": 22405,
+      "source_path": "content/articles/647f.md",
+      "tag_count": 2
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "e67a8eb9b8e937e360103cb4226a1e3dcb1b4a722d55d52b423fc45035a21512",
+      "category_count": 3,
+      "id": "article:6af2",
+      "markdown_body_characters": 3957,
+      "media_ids": [
+        "media_asset:f6b80ea5-a0c5-4859-a6ad-266cf952052d"
+      ],
+      "output_path": "articles/6af2.md",
+      "source_body_characters": 5127,
+      "source_path": "content/articles/6af2.md",
+      "tag_count": 13
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "e02c5166ccda2b6f6b213bdadaf39e7e0665ad71b9fe754a0fc4ef0c77bd1297",
+      "category_count": 2,
+      "id": "article:6bd2",
+      "markdown_body_characters": 3075,
+      "media_ids": [
+        "media_asset:df2f960a-6b3b-4a97-877a-b4f82fb75b46"
+      ],
+      "output_path": "articles/6bd2.md",
+      "source_body_characters": 4107,
+      "source_path": "content/articles/6bd2.md",
+      "tag_count": 7
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "5ee224bdbedf4f29713ac376dcdf283fcfcb187a24ec9815bc5b4bf13e934293",
+      "category_count": 1,
+      "id": "article:7d13",
+      "markdown_body_characters": 2657,
+      "media_ids": [
+        "media_asset:dfafb7f1-9049-4647-97cb-38a84dddb9c6"
+      ],
+      "output_path": "articles/7d13.md",
+      "source_body_characters": 3194,
+      "source_path": "content/articles/7d13.md",
+      "tag_count": 3
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "2e15e9811eba10ab1ecbf2a64bbc3e220d4f97497a58269448ac50c3c4797c84",
+      "category_count": 5,
+      "id": "article:8f90",
+      "markdown_body_characters": 6357,
+      "media_ids": [
+        "media_asset:b04973c9-a522-4f63-8d9c-4e2030835ea9"
+      ],
+      "output_path": "articles/8f90.md",
+      "source_body_characters": 9714,
+      "source_path": "content/articles/8f90.md",
+      "tag_count": 13
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "353aa4734425f253ee5449bfccbe70b26394b2559f16fd379a097341ccc21b14",
+      "category_count": 1,
+      "id": "article:93cf",
+      "markdown_body_characters": 14745,
+      "media_ids": [
+        "media_asset:afb07567-511e-4468-818f-558354987a5e"
+      ],
+      "output_path": "articles/93cf.md",
+      "source_body_characters": 20054,
+      "source_path": "content/articles/93cf.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "cd4518426b5439a3c395367c251c13afebb29ce4f12cf3e9dbb261a9f4c4c5ee",
+      "category_count": 1,
+      "id": "article:981b",
+      "markdown_body_characters": 1492,
+      "media_ids": [
+        "media_asset:bef072af-4757-4f8a-a10a-c505b145bbcf"
+      ],
+      "output_path": "articles/981b.md",
+      "source_body_characters": 1922,
+      "source_path": "content/articles/981b.md",
+      "tag_count": 3
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "fca4c8f016edd925fb0a2a485a2e653bde54e682dd86ff9f4c3ec494a71dfdd9",
+      "category_count": 1,
+      "id": "article:983a",
+      "markdown_body_characters": 2257,
+      "media_ids": [
+        "media_asset:d6f008c5-f53c-466c-b9fa-16791614475d"
+      ],
+      "output_path": "articles/983a.md",
+      "source_body_characters": 2929,
+      "source_path": "content/articles/983a.md",
+      "tag_count": 6
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "4c4ed7845a786fa736275e2365357654b0bb1e1846b6b46bff5696d21aa02d42",
+      "category_count": 2,
+      "id": "article:9bbe",
+      "markdown_body_characters": 7879,
+      "media_ids": [
+        "media_asset:2dd67fca-3527-4804-a849-5e345691f615"
+      ],
+      "output_path": "articles/9bbe.md",
+      "source_body_characters": 10417,
+      "source_path": "content/articles/9bbe.md",
+      "tag_count": 1
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "77c0b0c11be44756888df857585c54ef0397d4d70aacf730029dccd96726d660",
+      "category_count": 2,
+      "id": "article:b058",
+      "markdown_body_characters": 6140,
+      "media_ids": [
+        "media_asset:f0e8087d-b268-42c6-af5a-4c0bc1cdf09b"
+      ],
+      "output_path": "articles/b058.md",
+      "source_body_characters": 9423,
+      "source_path": "content/articles/b058.md",
+      "tag_count": 10
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "fe578b114fbda5f793c0037f702b9b205c02b08cf64d6ae025c76a0494b96e2b",
+      "category_count": 1,
+      "id": "article:bef4",
+      "markdown_body_characters": 8906,
+      "media_ids": [
+        "media_asset:61402624-6568-4443-b79d-bb8cc430e754",
+        "media_asset:c7f0722b-4fac-4b4a-bb5a-b955bff19623"
+      ],
+      "output_path": "articles/bef4.md",
+      "source_body_characters": 11188,
+      "source_path": "content/articles/bef4.md",
+      "tag_count": 1
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "6b30a9646b33c7b98ad7f64c21796199fcbbf0130a4523b3bf6d28d06fbffcba",
+      "category_count": 1,
+      "id": "article:c798",
+      "markdown_body_characters": 4014,
+      "media_ids": [
+        "media_asset:c9a8344d-e601-4709-8cfe-1e9d5b75bd6b"
+      ],
+      "output_path": "articles/c798.md",
+      "source_body_characters": 5355,
+      "source_path": "content/articles/c798.md",
+      "tag_count": 2
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "ccfe1d9e8888cd469b20aa6aa8fe9f36ccd073fb63966076fc4b1ca21fa8bd4f",
+      "category_count": 1,
+      "id": "article:c91b",
+      "markdown_body_characters": 6244,
+      "media_ids": [
+        "media_asset:1619e613-5d3b-4352-8175-55a3b9a662e2"
+      ],
+      "output_path": "articles/c91b.md",
+      "source_body_characters": 8562,
+      "source_path": "content/articles/c91b.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "f66996615a8c567d8c544e3922185f4872d64781a11209f045d01a80dbf799f3",
+      "category_count": 2,
+      "id": "article:ca00",
+      "markdown_body_characters": 4736,
+      "media_ids": [
+        "media_asset:0b8358a2-b5a0-4d07-a1d1-19017862887e"
+      ],
+      "output_path": "articles/ca00.md",
+      "source_body_characters": 6136,
+      "source_path": "content/articles/ca00.md",
+      "tag_count": 15
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "59534f0ec5c0a7d089773338bfeb371eb60a224147aa03d4266a1b1c278af625",
+      "category_count": 2,
+      "id": "article:cf3a",
+      "markdown_body_characters": 4224,
+      "media_ids": [
+        "media_asset:4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9"
+      ],
+      "output_path": "articles/cf3a.md",
+      "source_body_characters": 5527,
+      "source_path": "content/articles/cf3a.md",
+      "tag_count": 6
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "b7856c6f2253951cb2531b66bee2166158b7d46b059003f1ca22eb66b01df0c6",
+      "category_count": 1,
+      "id": "article:cf56",
+      "markdown_body_characters": 1900,
+      "media_ids": [
+        "media_asset:5bdd7279-4518-4d19-b275-ef6fbc42679f"
+      ],
+      "output_path": "articles/cf56.md",
+      "source_body_characters": 2127,
+      "source_path": "content/articles/cf56.md",
+      "tag_count": 10
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "1b2fe8aa97955da0b9e04b597436174ef034d47aa8e4e1bf78bbe097e79ebf19",
+      "category_count": 2,
+      "id": "article:d657",
+      "markdown_body_characters": 2868,
+      "media_ids": [
+        "media_asset:1b7b003a-4e01-41a7-a72f-288881832eb0"
+      ],
+      "output_path": "articles/d657.md",
+      "source_body_characters": 3722,
+      "source_path": "content/articles/d657.md",
+      "tag_count": 7
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "acfd538eed541699f497075bdb40ec85a2d5cff73707afa2adef4d2bfed239ce",
+      "category_count": 2,
+      "id": "article:dc05",
+      "markdown_body_characters": 11950,
+      "media_ids": [
+        "media_asset:c8f543c2-824b-4e5b-a02e-b870dc47ffa7"
+      ],
+      "output_path": "articles/dc05.md",
+      "source_body_characters": 14355,
+      "source_path": "content/articles/dc05.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "235795004c43679fa7b4d8d392930f8af8f7d954205308bdabf117c26b9cd770",
+      "category_count": 2,
+      "id": "article:e1e1",
+      "markdown_body_characters": 5146,
+      "media_ids": [
+        "media_asset:748c32a3-ed66-4824-9f65-5fd3f1fe4206"
+      ],
+      "output_path": "articles/e1e1.md",
+      "source_body_characters": 6412,
+      "source_path": "content/articles/e1e1.md",
+      "tag_count": 4
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "4ee127ad6aee1992170fab30fe7f5fcae16c5d380034dc0b1f954e1d85c299f9",
+      "category_count": 2,
+      "id": "article:ed5f",
+      "markdown_body_characters": 6158,
+      "media_ids": [
+        "media_asset:3f440bdc-c077-48dd-911f-40a82775ad48"
+      ],
+      "output_path": "articles/ed5f.md",
+      "source_body_characters": 8389,
+      "source_path": "content/articles/ed5f.md",
+      "tag_count": 9
+    },
+    {
+      "author_count": 1,
+      "body_sha256": "d45326dc1ace7531bbd52a0b16abb46962926a5241f99a2237eac2202447b459",
+      "category_count": 2,
+      "id": "article:f531",
+      "markdown_body_characters": 19577,
+      "media_ids": [
+        "media_asset:c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1"
+      ],
+      "output_path": "articles/f531.md",
+      "source_body_characters": 24192,
+      "source_path": "content/articles/f531.md",
+      "tag_count": 6
+    }
+  ],
+  "relationships": {
+    "author_references": 33,
+    "category_references": 63,
+    "media_references": 34,
+    "tag_references": 235
+  },
+  "schema_version": 1,
+  "source": {
+    "article_files_sha256": "899d0461d0ee7f501aba143a9594ce5c8e02d396e86fb549c416080701e2b238",
+    "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+    "article_index_sha256": "341faa540c10be278638246d40798a982b22561dfe39e2f319c1aa4fc5ef2b51",
+    "article_source_dir": "content/articles",
+    "author_files_sha256": "4ae89ba473cc80a009548c53ac046816fd149782406ab4a4ef82502b8dad899f",
+    "author_source_dir": "content/authors",
+    "category_files_sha256": "351ae079a32039fd8ac486c8ec528fc75f75093be70254142e999391b7b4e388",
+    "category_source_dir": "content/taxonomies/categories",
+    "media_index_path": "migration/mappings/content-media-asset-index.csv",
+    "media_index_sha256": "3d5f398220f303dfb30a84630574b1c5f7cad353851cf6eefd97bf296b724271",
+    "media_records_dir": "content/media-assets",
+    "media_records_sha256": "64a7d5544659ae5722f64f8abce45d23288376836356ce5f63a500a563185064",
+    "repository": "p1458/phdnews",
+    "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "tag_files_sha256": "12c81f11792dc93e6203b21d8d77f72061c0f411f8ea9ac38d61ea21a7003a9f",
+    "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "taxonomy_index_sha256": "db947799180e831afd6a0d9dedf9c614950277bcd6ad69edb6515c98d305b754"
+  },
+  "status": "staged_pending_taxonomy_media_and_content_review"
+}

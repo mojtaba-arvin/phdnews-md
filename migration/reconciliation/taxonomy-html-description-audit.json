@@ -62,7 +62,15 @@
     "internal_links_with_fragments": 9,
     "unmatched_unique_uris": [],
     "stale_slug_resolved_by_permalink_key": 8,
-    "article_route_identity": "permalink_key; slug segment is a mutable alias"
+    "article_route_identity": "permalink_key; slug segment is a mutable alias",
+    "media_rendition_index_rows": 277,
+    "indexed_media_asset_ids": 38,
+    "media_source_path_status": {
+      "found": 274,
+      "missing": 3
+    },
+    "description_images": 1,
+    "description_images_resolvable_by_media_uuid": 1
   },
   "policy": {
     "convert_semantic_html_to_markdown": true,

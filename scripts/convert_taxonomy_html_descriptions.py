@@ -32,6 +32,81 @@ def normalize_route(value: str) -> tuple[str, str]:
     return path, parsed.fragment
 
 
+def normalize_media_url(value: str):
+    parsed = urlsplit(value)
+    return (
+        parsed.scheme.lower(),
+        parsed.netloc.lower(),
+        unicodedata.normalize("NFC", unquote(parsed.path)),
+    )
+
+
+def build_media_map(
+    media_rows: list[dict],
+    media_records: list[dict] | None = None,
+    ambiguities: list[dict] | None = None,
+) -> dict:
+    # The rendition index is the authoritative URL-to-asset crosswalk.
+    media_urls = {}
+
+    def add_index_url(value, media_id):
+        if not isinstance(value, str) or not value:
+            return
+        key = normalize_media_url(value)
+        if key in media_urls and media_urls[key] != media_id:
+            raise ValueError(f"rendition index URL maps to multiple asset IDs: {value}")
+        media_urls[key] = media_id
+
+    for row in media_rows:
+        match = re.search(r"(?:^|/)docs/i/([0-9a-f-]{36})/", row.get("source_repo_path", ""))
+        if not match:
+            continue
+        media_id = match.group(1)
+        add_index_url(row.get("url", ""), media_id)
+        add_index_url(row.get("decoded_url", ""), media_id)
+
+    # Record-level source URLs are a fallback only. If multiple records claim
+    # the same URL, leave it unresolved rather than selecting an arbitrary asset.
+    record_claims = {}
+    for record in media_records or []:
+        identity = str(record.get("id", ""))
+        if not identity.startswith("media_asset:"):
+            continue
+        media_id = identity.split(":", 1)[1]
+        for value in (record.get("source_url"), record.get("url"), record.get("uri")):
+            if isinstance(value, str) and value:
+                record_claims.setdefault(normalize_media_url(value), set()).add(media_id)
+
+    for key, media_ids in record_claims.items():
+        if key in media_urls:
+            continue
+        if len(media_ids) == 1:
+            media_urls[key] = next(iter(media_ids))
+        elif ambiguities is not None:
+            ambiguities.append({
+                "kind": "ambiguous_media_record_source_url",
+                "value": "|".join(key),
+                "candidate_asset_ids": sorted(media_ids),
+            })
+    return media_urls
+
+
+def load_media_records(directory: Path) -> list[dict]:
+    records = []
+    if not directory.exists():
+        return records
+    for path in sorted(directory.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        match = re.match(r"^---\n([\s\S]*?)\n---(?:\n|$)", text)
+        if not match:
+            raise ValueError(f"invalid media record frontmatter: {path}")
+        record = json.loads(match.group(1))
+        if record.get("type") != "media_asset":
+            raise ValueError(f"unexpected record type in media directory: {path}")
+        records.append(record)
+    return records
+
+
 def canonical_taxonomy_id(row: dict) -> str:
     if row["term_type"] == "hashtag":
         kind = "tag"
@@ -70,9 +145,10 @@ def build_route_map(taxonomy_rows: list[dict], article_rows: list[dict]) -> dict
 
 
 class LinkResolver:
-    def __init__(self, routes: dict, base_url: str):
+    def __init__(self, routes: dict, base_url: str, media_urls: dict | None = None):
         self.routes = routes
         self.article_keys = {suffix for kind, suffix in routes.values() if kind == "article"}
+        self.media_urls = media_urls or {}
         self.base_url = base_url.rstrip("/") + "/"
         self.exceptions = []
         self.counts = Counter()
@@ -141,6 +217,11 @@ class LinkResolver:
         if not src:
             return None
         parsed = urlsplit(src)
+        candidate = src if parsed.scheme else urljoin(self.base_url, src)
+        media_id = self.media_urls.get(normalize_media_url(candidate))
+        if media_id:
+            self.counts["typed_media_resolved"] += 1
+            return f"phdnews://media/{media_id}"
         if parsed.scheme in {"http", "https"}:
             self.exceptions.append({
                 "kind": "external_media_pending_mapping",
@@ -159,15 +240,44 @@ class LinkResolver:
             "owner": owner, "value": src, "alt": alt
         })
         self.counts["unresolved_media_references"] += 1
+        return candidate
+
+    def resolve_video(self, src: str, owner: str):
+        if not src:
+            self.exceptions.append({"kind": "video_without_source", "owner": owner})
+            self.counts["videos_without_source"] += 1
+            return None
+        parsed = urlsplit(src)
+        candidate = src if parsed.scheme else urljoin(self.base_url, src)
+        media_id = self.media_urls.get(normalize_media_url(candidate))
+        if media_id:
+            self.counts["typed_media_resolved"] += 1
+            return f"phdnews://media/{media_id}"
+        if parsed.scheme in {"http", "https"}:
+            self.exceptions.append({
+                "kind": "external_video_pending_mapping", "owner": owner, "value": src
+            })
+            self.counts["external_videos_preserved_pending_mapping"] += 1
+            return src
+        if parsed.scheme:
+            self.exceptions.append({
+                "kind": "unsafe_video_scheme", "owner": owner, "value": src
+            })
+            self.counts["unsafe_videos_dropped"] += 1
+            return None
+        self.exceptions.append({
+            "kind": "unresolved_video_reference", "owner": owner, "value": src
+        })
+        self.counts["unresolved_video_references"] += 1
         return urljoin(self.base_url, src)
 
 
 class HtmlToMarkdown(HTMLParser):
     KNOWN_TAGS = {
-        "h2", "h3", "p", "ul", "ol", "li", "strong", "b", "em", "i",
-        "cite", "a", "blockquote", "br", "figure", "figcaption", "img",
-        "span", "table", "thead", "tbody", "tr", "td", "th", "caption",
-        "script", "style",
+        "h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i",
+        "cite", "a", "blockquote", "address", "br", "hr", "figure", "figcaption",
+        "img", "video", "source", "sup", "span", "table", "thead", "tbody",
+        "tr", "td", "th", "caption", "script", "style",
     }
 
     def __init__(self, resolver: LinkResolver, owner: str):
@@ -241,9 +351,9 @@ class HtmlToMarkdown(HTMLParser):
             self.table_caption = []
             self.table_has_thead = False
             self.table_has_th = False
-        elif tag in {"h2", "h3"}:
+        elif tag in {"h2", "h3", "h4"}:
             self.blank()
-            self.parts.append("## " if tag == "h2" else "### ")
+            self.parts.append({"h2": "## ", "h3": "### ", "h4": "#### "}[tag])
         elif tag == "p":
             if self.blockquote_depth:
                 if not self.parts or not self.parts[-1].endswith("> "):
@@ -274,12 +384,23 @@ class HtmlToMarkdown(HTMLParser):
             else:
                 marker = "- "
             self.parts.append("  " * depth + marker)
-        elif tag == "blockquote":
+        elif tag in {"blockquote", "address"}:
             self.blank()
             self.blockquote_depth += 1
             self.parts.append("> ")
         elif tag == "br":
             self.parts.append("\n> " if self.blockquote_depth else "  \n")
+        elif tag == "hr":
+            self.blank()
+            self.parts.append("---\n\n")
+        elif tag == "sup":
+            self.exceptions.append({
+                "kind": "superscript_semantics_flattened", "owner": self.owner
+            })
+        elif tag == "video":
+            target = self.resolver.resolve_video(attrs.get("src", ""), self.owner)
+            if target:
+                self.parts.append(f"[Video]({target})")
         elif tag == "figure":
             self.blank()
         elif tag == "figcaption":
@@ -329,7 +450,7 @@ class HtmlToMarkdown(HTMLParser):
             if self.list_stack:
                 self.list_stack.pop()
             self.blank()
-        elif tag in {"h2", "h3", "p", "figure"}:
+        elif tag in {"h2", "h3", "h4", "p", "figure"}:
             self.blank()
         elif tag == "li":
             if self.parts and not self.parts[-1].endswith("\n"):
@@ -342,7 +463,7 @@ class HtmlToMarkdown(HTMLParser):
             target = self.links.pop() if self.links else None
             if target:
                 self.parts.append(f"]({target})")
-        elif tag == "blockquote":
+        elif tag in {"blockquote", "address"}:
             self.blockquote_depth = max(0, self.blockquote_depth - 1)
             self.blank()
         elif tag == "figcaption":
@@ -426,9 +547,11 @@ def load_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def convert_all(taxonomy_rows, article_rows, base_url):
+def convert_all(taxonomy_rows, article_rows, media_rows, media_records, base_url):
     routes = build_route_map(taxonomy_rows, article_rows)
-    resolver = LinkResolver(routes, base_url)
+    media_mapping_exceptions = []
+    media_urls = build_media_map(media_rows, media_records, media_mapping_exceptions)
+    resolver = LinkResolver(routes, base_url, media_urls)
     outputs = {}
     record_report = []
     parser_exceptions = []
@@ -458,7 +581,7 @@ def convert_all(taxonomy_rows, article_rows, base_url):
             "body_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
         })
 
-    exceptions = resolver.exceptions + parser_exceptions
+    exceptions = resolver.exceptions + parser_exceptions + media_mapping_exceptions
     exceptions.sort(key=lambda item: (
         item.get("kind", ""), item.get("owner", ""),
         item.get("value", ""), item.get("tag", "")
@@ -473,12 +596,17 @@ def convert_all(taxonomy_rows, article_rows, base_url):
             "repository": SOURCE_REPOSITORY,
             "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
             "article_index_path": "migration/intermediate/build-article-entity-index.csv",
+            "media_index_path": "migration/mappings/content-media-asset-index.csv",
+            "media_records_dir": "content/media-assets",
             "source_commit": SOURCE_COMMIT,
             "source_build_commit": SOURCE_BUILD_COMMIT,
         },
         "inventory": {
             "taxonomy_entities": len(taxonomy_rows),
             "article_routes": len(article_rows),
+            "media_rendition_urls": len(media_urls),
+            "media_asset_ids": len(set(media_urls.values())),
+            "media_records": len(media_records),
             "description_records": len(record_report),
             "tag_descriptions": sum(1 for item in record_report if item["id"].startswith("tag:")),
             "category_descriptions": sum(1 for item in record_report if item["id"].startswith("category:")),
@@ -504,6 +632,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--taxonomy-index", default="migration/intermediate/build-taxonomy-entity-index.csv")
     parser.add_argument("--article-index", default="migration/intermediate/build-article-entity-index.csv")
+    parser.add_argument("--media-index", default="migration/mappings/content-media-asset-index.csv")
+    parser.add_argument("--media-records-dir", default="content/media-assets")
     parser.add_argument("--output-dir", default="migration/intermediate/markdown-converted/taxonomies")
     parser.add_argument("--report", default="migration/reconciliation/taxonomy-html-conversion-report.json")
     parser.add_argument("--base-url", default="https://phdnews.ir/")
@@ -514,13 +644,23 @@ def main(argv=None):
 
     taxonomy_path = resolve_path(root, args.taxonomy_index)
     article_path = resolve_path(root, args.article_index)
+    media_path = resolve_path(root, args.media_index)
+    media_records_dir = resolve_path(root, args.media_records_dir)
     output_dir = resolve_path(root, args.output_dir)
     report_path = resolve_path(root, args.report)
     taxonomy_rows = load_csv(taxonomy_path)
     article_rows = load_csv(article_path)
-    outputs, report = convert_all(taxonomy_rows, article_rows, args.base_url)
+    media_rows = load_csv(media_path)
+    media_records = load_media_records(media_records_dir)
+    outputs, report = convert_all(taxonomy_rows, article_rows, media_rows, media_records, args.base_url)
     report["source"]["taxonomy_index_sha256"] = hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
     report["source"]["article_index_sha256"] = hashlib.sha256(article_path.read_bytes()).hexdigest()
+    report["source"]["media_index_sha256"] = hashlib.sha256(media_path.read_bytes()).hexdigest()
+    media_records_digest = hashlib.sha256()
+    for media_record_path in sorted(media_records_dir.glob("*.md")):
+        media_records_digest.update(media_record_path.name.encode("utf-8"))
+        media_records_digest.update(media_record_path.read_bytes())
+    report["source"]["media_records_sha256"] = media_records_digest.hexdigest()
     report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
     if args.write:
