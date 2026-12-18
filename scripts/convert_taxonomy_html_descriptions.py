@@ -41,15 +41,20 @@ def normalize_media_url(value: str):
     )
 
 
-def build_media_map(media_rows: list[dict], media_records: list[dict] | None = None) -> dict:
+def build_media_map(
+    media_rows: list[dict],
+    media_records: list[dict] | None = None,
+    ambiguities: list[dict] | None = None,
+) -> dict:
+    # The rendition index is the authoritative URL-to-asset crosswalk.
     media_urls = {}
 
-    def add(value, media_id):
+    def add_index_url(value, media_id):
         if not isinstance(value, str) or not value:
             return
         key = normalize_media_url(value)
         if key in media_urls and media_urls[key] != media_id:
-            raise ValueError(f"media URL maps to multiple asset IDs: {value}")
+            raise ValueError(f"rendition index URL maps to multiple asset IDs: {value}")
         media_urls[key] = media_id
 
     for row in media_rows:
@@ -57,20 +62,32 @@ def build_media_map(media_rows: list[dict], media_records: list[dict] | None = N
         if not match:
             continue
         media_id = match.group(1)
-        add(row.get("url", ""), media_id)
-        add(row.get("decoded_url", ""), media_id)
+        add_index_url(row.get("url", ""), media_id)
+        add_index_url(row.get("decoded_url", ""), media_id)
 
+    # Record-level source URLs are a fallback only. If multiple records claim
+    # the same URL, leave it unresolved rather than selecting an arbitrary asset.
+    record_claims = {}
     for record in media_records or []:
         identity = str(record.get("id", ""))
         if not identity.startswith("media_asset:"):
             continue
         media_id = identity.split(":", 1)[1]
-        for field in ("source_url", "url", "uri"):
-            add(record.get(field), media_id)
-        for variant in record.get("variants", []):
-            if isinstance(variant, dict):
-                for field in ("source_url", "url", "uri"):
-                    add(variant.get(field), media_id)
+        for value in (record.get("source_url"), record.get("url"), record.get("uri")):
+            if isinstance(value, str) and value:
+                record_claims.setdefault(normalize_media_url(value), set()).add(media_id)
+
+    for key, media_ids in record_claims.items():
+        if key in media_urls:
+            continue
+        if len(media_ids) == 1:
+            media_urls[key] = next(iter(media_ids))
+        elif ambiguities is not None:
+            ambiguities.append({
+                "kind": "ambiguous_media_record_source_url",
+                "value": list(sorted(media_ids)),
+                "normalized_url": list(key),
+            })
     return media_urls
 
 
@@ -532,7 +549,8 @@ def load_csv(path: Path) -> list[dict]:
 
 def convert_all(taxonomy_rows, article_rows, media_rows, media_records, base_url):
     routes = build_route_map(taxonomy_rows, article_rows)
-    media_urls = build_media_map(media_rows, media_records)
+    media_mapping_exceptions = []
+    media_urls = build_media_map(media_rows, media_records, media_mapping_exceptions)
     resolver = LinkResolver(routes, base_url, media_urls)
     outputs = {}
     record_report = []
@@ -563,7 +581,7 @@ def convert_all(taxonomy_rows, article_rows, media_rows, media_records, base_url
             "body_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
         })
 
-    exceptions = resolver.exceptions + parser_exceptions
+    exceptions = resolver.exceptions + parser_exceptions + media_mapping_exceptions
     exceptions.sort(key=lambda item: (
         item.get("kind", ""), item.get("owner", ""),
         item.get("value", ""), item.get("tag", "")
