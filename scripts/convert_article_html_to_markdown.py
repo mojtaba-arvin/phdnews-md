@@ -341,7 +341,7 @@ def clean_author_record(front: dict, source_path: str) -> dict:
         raise ValueError(f"unexpected author identity: {record.get('id')!r}")
     if not record.get("display_name"):
         raise ValueError(f"author lacks display_name: {source_path}")
-    source_provenance = record.get("provenance", {})
+    source_provenance = record.get("provenance", {}) or {}
     allowed = {
         "origin", "recorded_at", "extraction_run", "source_repository",
         "source_commit", "source_build_commit", "source_snapshot_digest",
@@ -508,7 +508,7 @@ def convert_all(
         },
         "records": sorted(record_report, key=lambda item: item["id"]),
         "authors": sorted(
-            [{"id": key.split(".md")[0], "output_path": f"authors/{key}"} for key in author_outputs],
+            [{"id": "author:" + key[:-3], "output_path": f"authors/{key}"} for key in author_outputs],
             key=lambda item: item["id"],
         ),
     }
