@@ -68,6 +68,18 @@ class EditorialCliTests(unittest.TestCase):
         self.assertEqual(content.validate_record(author, Path("author.md"), schemas, registry), [])
         self.assertEqual(content.validate_record(media, Path("media.md"), schemas, registry), [])
 
+    def test_nested_media_references_are_checked(self):
+        author = {"type": "author", "profile_media_id": "media_asset:missing-profile"}
+        article = {"type": "article", "seo": {
+            "open_graph": {"image_id": "media_asset:missing-og"},
+            "twitter": {"image_id": "media_asset:missing-twitter"},
+        }}
+        errors = content.validate_references(author, {}, Path("author.md"))
+        errors += content.validate_references(article, {}, Path("article.md"))
+        self.assertTrue(any("profile_media_id reference media_asset:missing-profile" in e for e in errors))
+        self.assertTrue(any("seo.open_graph.image_id reference media_asset:missing-og" in e for e in errors))
+        self.assertTrue(any("seo.twitter.image_id reference media_asset:missing-twitter" in e for e in errors))
+
     def test_unknown_schema_field_rejected(self):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance(),
