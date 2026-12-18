@@ -765,7 +765,14 @@ def promote() -> tuple[dict[str, str], dict]:
             inactive_placements += 1
         callsite = placement.get("source_call_site", "")
         match = re.search(r"(.+\.js):(\d+)$", callsite)
-        source_path = ("gatsby-site/src/components/" + match.group(1)) if match else ("gatsby-site/src/templates/" + callsite.split(":")[0])
+        matching_call_rows = [
+            row for row in ad_calls
+            if row.get("ad_component") == component and match and str(row.get("line") or "") == match.group(2)
+            and Path(row.get("source_file", "")).name == match.group(1)
+        ]
+        source_path = matching_call_rows[0]["source_file"] if matching_call_rows else (
+            ("gatsby-site/src/components/" + match.group(1)) if match else ("gatsby-site/src/templates/" + callsite.split(":")[0])
+        )
         record = {
             "id": "placement:" + placement["placement_id"].lower(),
             "type": "placement", "schema_version": 1,
@@ -780,9 +787,7 @@ def promote() -> tuple[dict[str, str], dict]:
                 "placement_id": placement["placement_id"], "source_call_site": callsite,
                 "source_component": component,
                 "active_placement_unconfirmed": component == "Ad13" and source_state != "active",
-                "call_site_inventory_rows": [
-                    row for row in ad_calls if row.get("component") == component and str(row.get("line") or "") in callsite
-                ],
+                "call_site_inventory_rows": matching_call_rows,
             },
         }
         placement_records.append(record)
