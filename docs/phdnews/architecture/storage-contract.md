@@ -1,6 +1,6 @@
 # Markdown storage and schema contract
 
-**Status:** Versioned v1 record and block schemas are defined. Parser, reference resolver, and conformance tests remain required before production records are written at scale.
+**Status:** Versioned v1 record and block schemas are defined. A safe YAML frontmatter parser, deterministic YAML serializer, schema validator, and basic stable-ID reference resolver are implemented for the clean database CLI. Full typed-body directive parsing, complete entity-schema coverage, graph-wide invariants, and conformance/round-trip tests remain required before production-scale import.
 
 ## 1. Canonical record format
 
@@ -56,37 +56,34 @@ The v1 layout and record placement rules are specified in [Markdown grammar v1](
 
 ## 3a. Logical directory layout
 
+The clean canonical store is rooted at `database/`. Create only directories backed by an evidenced record family; do not create speculative empty collections.
+
 ```text
-content/
-  articles/ pages/ authors/ comments/ replies/
-  categories/ tags/ topics/ media/ documents/
-  structured/                 # FAQ, quote, source, subscription, etc.
-presentation/
-  pages/ layouts/ templates/ regions/
-  components/ widgets/ blocks/ page-rules/
-navigation/
-  menus/ menu-items/ breadcrumbs/ link-groups/
-advertising/
-  advertisers/ campaigns/ creatives/ placements/ targeting/
-design-system/
-  tokens/ themes/ icons/ icon-maps/ assets/
-site/
-  settings/ metadata/ localization/ redirects/ seo/ integrations/ policies/
-relationships/
-  content/ taxonomy/ navigation/ media/ presentation/ advertising/
-schemas/
-  entities/ components/ layouts/ blocks/ relationships/ common/
-indexes/                       # generated only; see .gitignore/build policy
-migration/
-  source-inventory/ source-snapshots/ field-mappings/
-  extraction-manifests/ reconciliation/ exceptions/ reports/
-assets/                        # binary assets or pointers with integrity metadata
 database/
-  DATABASE.md ENTITY-MODEL.md PRESENTATION-MODEL.md
-  RELATIONSHIP-MODEL.md STORAGE-CONTRACT.md VERSIONING.md
+  records/
+    articles/ pages/ authors/ discussions/ documents/ media/
+    taxonomy/
+      categories/ tags/ topics/
+    presentation/
+      page-definitions/ layouts/ components/ widgets/
+    navigation/ menus/
+    advertising/
+      advertisers/ campaigns/ creatives/ placements/
+    design/
+      tokens/ themes/ icons/
+    site/ settings/
+  relationships/
+    content/ taxonomy/ media/ presentation/ navigation/ advertising/
+  README.md ENTITY-MODEL.md STORAGE-CONTRACT.md
+migration/
+  inventory/ snapshots/ mappings/ manifests/
+  intermediate/ reconciliation/ exceptions/ reports/
+schemas/
+generated/                       # disposable projections only
+assets/                          # binary assets or content-addressed pointers
 ```
 
-Choose one canonical home for each record type; the diagram is a logical target, not a requirement to create every empty directory at once.
+The existing top-level `content/` and `relationships/` directories are preserved migration/extraction outputs, not the clean canonical store. A record family moves into `database/records/` only through a reviewed, deterministic import and reconciliation gate. See ADR-008 and the clean database work plan.
 
 ## 4. Naming and paths
 
