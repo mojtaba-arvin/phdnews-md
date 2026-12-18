@@ -1,5 +1,7 @@
 import json
 import unittest
+import tempfile
+from pathlib import Path
 
 from scripts.convert_article_html_to_markdown import (
     build_article_record,
@@ -13,33 +15,43 @@ from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
 
 
 class ArticleHtmlConverterTests(unittest.TestCase):
-    def test_tag_ids_are_remapped_by_aligned_legacy_tag_nodes(self):
-        front = {
-            "id": "article:1982",
-            "tag_ids": ["tag:old-one"],
-            "legacy": {
-                "raw_non_body_projection": {
-                    "tags": {
-                        "nodes": [{"uri": "/hashtags/example/"}]
-                    }
-                }
-            },
+    def test_tag_ids_are_remapped_through_extracted_taxonomy_records(self):
+        record = {
+            "id": "tag:old-one",
+            "type": "tag",
+            "schema_version": 1,
+            "uri_locator": "/hashtags/example/",
         }
-        mapping = build_tag_id_map([front], {"/hashtags/example/"})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tag.md"
+            path.write_text(
+                "---\n" + json.dumps(record, ensure_ascii=False) + "\n---\n",
+                encoding="utf-8",
+            )
+            mapping = build_tag_id_map([path])
         expected = canonical_taxonomy_id({
             "term_type": "hashtag",
             "term_uri": "/hashtags/example/",
         })
         self.assertEqual(mapping["tag:old-one"], expected)
 
-    def test_tag_id_and_node_count_mismatch_is_rejected(self):
-        front = {
-            "id": "article:1982",
-            "tag_ids": ["tag:old-one"],
-            "legacy": {"raw_non_body_projection": {"tags": {"nodes": []}}},
-        }
-        with self.assertRaises(ValueError):
-            build_tag_id_map([front], set())
+    def test_duplicate_extracted_tag_ids_with_conflicting_uris_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "a.md"
+            second = Path(directory) / "b.md"
+            for path, uri in ((first, "/hashtags/one/"), (second, "/hashtags/two/")):
+                record = {
+                    "id": "tag:old-one",
+                    "type": "tag",
+                    "schema_version": 1,
+                    "uri_locator": uri,
+                }
+                path.write_text(
+                    "---\n" + json.dumps(record, ensure_ascii=False) + "\n---\n",
+                    encoding="utf-8",
+                )
+            with self.assertRaises(ValueError):
+                build_tag_id_map([first, second])
 
     def test_author_source_uri_alias_maps_to_canonical_author_record(self):
         authors = [{
