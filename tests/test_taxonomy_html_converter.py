@@ -91,6 +91,20 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         }])
         self.assertEqual(mapping[normalize_media_url(url)], media_id)
 
+    def test_media_records_crosswalk_source_urls(self):
+        media_id = "remote-asset-42"
+        url = "https://phdnews.github.io/m/i/asset-42/original.jpg"
+        mapping = build_media_map([], [{
+            "id": "media_asset:" + media_id,
+            "source_url": url,
+            "variants": [{"source_url": "https://cdn.example/asset-42.jpg"}],
+        }])
+        self.assertEqual(mapping[normalize_media_url(url)], media_id)
+        self.assertEqual(
+            mapping[normalize_media_url("https://cdn.example/asset-42.jpg")],
+            media_id,
+        )
+
     def test_media_url_map_resolves_image_to_typed_asset(self):
         image_url = "https://cdn.example/image.png"
         resolver = LinkResolver(
