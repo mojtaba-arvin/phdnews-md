@@ -273,7 +273,6 @@ incomplete:
   - stable_author_database_identity_and_relationships
   - resolve_taxonomy_uri_locators_to_database_identity
   - full_268_draft_taxonomy_membership_reconciliation_report_not_yet_generated
-  - semantic_review_of_all_general_components_and_hooks
   - map_all_ad_creative_content_and_tracking_and_all_conditional_visibility
   - download_and_hash_vazir_cdn_font_variants
   - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
@@ -362,7 +361,10 @@ content_media_copy_checkpoint:
 scope_decision:
   product_goal: git_based_markdown_content_database
   website_renderer: explicitly_out_of_scope
+  frontend_component_registry_and_page_call_graph: explicitly_out_of_scope
+  closed_out_of_scope_issues: [141, 142]
   renderer_contract_status: historical_source_analysis_only_not_a_database_acceptance_gate
+  component_registry_status: historical_source_analysis_only_not_a_database_acceptance_gate
   retained_source_material: route_payloads_templates_components_and_page_data_are_evidence_inputs_only
   database_acceptance:
     - canonical_records_and_versioned_schemas
