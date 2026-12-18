@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "batch_id": "taxonomy-category-batch-001",
+  "status": "generated_for_review",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "entity_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+    "entity_index_blob_sha": "9e948cfda31b5ac2af20a89ea1af3b4c8f1fa6d5"
+  },
+  "identity": {
+    "algorithm": "SHA-256 first 26 hex over p1458/phdnews + NUL + build_uri + NUL + NFC(percent_decode(uri_locator))"
+  },
+  "inventory": {
+    "categories": 13,
+    "categories_without_html_description": 4,
+    "categories_with_html_description": 9,
+    "unique_names": 13,
+    "unique_slugs": 13
+  },
+  "outputs": {
+    "new_category_records": 4,
+    "canonical_tag_records": 219,
+    "canonical_category_records": 4,
+    "clean_taxonomy_records": 223
+  },
+  "held": {
+    "categories_with_html_description": 9,
+    "internal_links_require_resolution": true
+  }
+}
