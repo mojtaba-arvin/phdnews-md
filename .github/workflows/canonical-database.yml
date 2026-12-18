@@ -60,6 +60,9 @@ jobs:
       - name: Verify discussion Markdown against pinned Build projections
         run: make discussion-render-check
 
+      - name: Validate source-backed media fallback identities and digests
+        run: make media-fallback-validate
+
       - name: Reconcile taxonomy memberships
         run: make taxonomy-membership-reconcile
 
