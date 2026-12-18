@@ -4,10 +4,10 @@ state: canonical_markdown_database_generated_and_validated_renderer_explicitly_o
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: eecc09ad70a29e40ee145ee10b34d1e6f3533987
+  base_commit: 4727e735f4a10525a063abbee7da217280dbc78c
   working_branch: main
-  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 172]
-  latest_merge_commit: eecc09ad70a29e40ee145ee10b34d1e6f3533987
+  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 172, 175]
+  latest_merge_commit: 4727e735f4a10525a063abbee7da217280dbc78c
   current_pull_request: null
 source_pins:
   legacy_repository: p1458/phdnews
@@ -273,7 +273,7 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 implementation_progress:
-  latest_main_commit: eecc09ad70a29e40ee145ee10b34d1e6f3533987
+  latest_main_commit: 4727e735f4a10525a063abbee7da217280dbc78c
   merged_pull_requests:
     - number: 153
       outcome: deterministic taxonomy membership reconciliation generator and forward/reverse index outputs added; full 268-draft/691-edge report not yet generated
