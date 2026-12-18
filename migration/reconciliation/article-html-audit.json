@@ -80,10 +80,10 @@
     },
     "article_body_images": 5,
     "article_images_resolved_to_media_id": 1,
-    "article_images_unindexed_external": 4,
     "article_videos": 1,
-    "article_videos_unindexed_external": 1,
-    "policy": "mapped images become phdnews://media/<id>; unindexed images and video remain external Markdown links with explicit exceptions"
+    "policy": "mapped images become phdnews://media/<id>; four images and one video are not resolved by the current media index and remain explicit source-URL exceptions pending a crosswalk against all extracted media records",
+    "article_images_not_resolved_by_current_index": 4,
+    "article_videos_not_resolved_by_current_index": 1
   },
   "canonicalization": {
     "preserve_article_id": "article:<permalink_key>",
