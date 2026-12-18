@@ -11,7 +11,7 @@ The content is not a Gatsby runtime dependency. Gatsby-generated HTML is migrati
 ## Stable identities and relationship mapping
 
 - Article identity is `article:<permalink_key>`. The slug portion of `/shared/<key>/<slug>/` is a mutable alias and must not affect identity.
-- Existing `tag_ids` use extraction-era `build-uri` IDs. They must be remapped by pairing the ordered `tag_ids` array with `legacy.raw_non_body_projection.tags.nodes`; the audit found equal cardinality in all 33 article records. Each node URI maps to the new canonical taxonomy SHA-256 ID.
+- Existing `tag_ids` use extraction-era `build-uri` IDs. Map each ID through the extracted tag record's `id` and `uri_locator` to the canonical taxonomy SHA-256 ID. This is the authoritative one-to-one crosswalk; do not infer identity from array order.
 - Existing `category_ids` must be remapped through the 13 extracted category records and their `uri_locator` values.
 - Article `author_ids` are extraction aliases derived from the Schema.org Person `@id`. Map each alias through the extracted author record's `source_ids` entry with namespace `schema_org_person_uri` to the canonical author record ID. Preserve the canonical author IDs and source URI provenance; do not copy the aliases unchanged.
 - Internal article, tag, and category links resolve through the complete pinned indexes. All 220 typed internal link occurrences in the 33 article bodies resolve.
