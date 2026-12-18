@@ -597,6 +597,11 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                 for target_id in record.get(field, []):
                     if type_by_id.get(target_id) != expected:
                         reference_errors.append(f"{record_id}: missing/wrong {field} reference {target_id}")
+        elif record["type"] in {"category", "tag", "topic"}:
+            for target_id in record.get("parent_ids", []):
+                expected = target_id.split(":", 1)[0]
+                if type_by_id.get(target_id) != expected or expected not in {"category", "tag", "topic"}:
+                    reference_errors.append(f"{record_id}: missing/wrong taxonomy parent reference {target_id}")
         elif record["type"] == "discussion_entry":
             for field, expected in (("parent_id", "discussion_entry"), ("thread_root_id", "discussion_entry"),
                                     ("commented_on_id", "source_record")):
