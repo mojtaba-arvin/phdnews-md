@@ -42,9 +42,11 @@ The taxonomy membership indexes include all four membership edge types: `has_art
 - `migration/reports/canonical-database-exceptions.jsonl`
 - `migration/reports/canonical-database-promotion.json`
 
-## Identity rules
+## Extraction identity rules
 
-Repository-local IDs are deterministic identities for this Markdown database. Article and discussion IDs are derived from pinned Build permalink keys; taxonomy IDs retain their validated URI-derived IDs; author IDs are derived only from explicit JSON-LD Person URIs.
+The following rules describe existing migration/extraction records only; they are not automatically the clean database identity policy. The clean database uses its versioned canonical ID namespace and retains source IDs as aliases/provenance.
+
+Repository-local IDs are deterministic identities for the extraction output. Article and discussion IDs are derived from pinned Build permalink keys; taxonomy IDs retain their validated URI-derived IDs; author IDs are derived only from explicit JSON-LD Person URIs.
 
 None of these values is asserted to be a WordPress database primary key. The 204 author GraphQL field occurrences that lack stable user IDs remain unresolved candidate evidence. Display names are never used as joins. The special discussion container is modeled as a source-backed auxiliary record because its body is absent from the pinned Build payload.
 
