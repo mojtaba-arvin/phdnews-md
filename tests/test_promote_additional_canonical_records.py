@@ -39,8 +39,9 @@ module.exports = {
         self.assertEqual(values["postsPerPage"], 3)
         self.assertIn("siteUrl", evidence["expressions"])
 
-    def test_js_value_resolves_constants(self):
-        constants = {"domain": '"phdnews.ir"', "siteUrl": '"https://phdnews.ir"'}
+    def test_js_value_resolves_environment_default_template(self):
+        template = chr(96) + "https://" + "$" + "{domain}" + chr(96)
+        constants = {"domain": '"phdnews.ir"', "siteUrl": "process.env.SITE_URL || " + template}
         self.assertEqual(resolve_js_value("siteUrl", constants), "https://phdnews.ir")
 
     def test_media_dimensions_and_mime_types_are_normalized(self):
