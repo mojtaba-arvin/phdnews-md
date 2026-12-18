@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Read and safely author PhDNews canonical Markdown records."""
 from __future__ import annotations
-import argparse, hashlib, json, re, sys, uuid
+import argparse, copy, hashlib, json, math, re, sys, uuid
+import yaml
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,47 @@ EDITABLE_ARTICLE_FIELDS = {
 class ContentError(ValueError):
     pass
 
+class StrictSafeLoader(yaml.SafeLoader):
+    yaml_implicit_resolvers = copy.deepcopy(yaml.SafeLoader.yaml_implicit_resolvers)
+
+    def construct_mapping(self, node, deep=False):
+        if not isinstance(node, yaml.MappingNode):
+            raise ContentError("frontmatter mappings must use YAML mapping syntax")
+        mapping = {}
+        for key_node, value_node in node.value:
+            if key_node.value == "<<":
+                raise ContentError("YAML merge keys are forbidden")
+            key = self.construct_object(key_node, deep=deep)
+            if not isinstance(key, str):
+                raise ContentError("frontmatter mapping keys must be strings")
+            if key in mapping:
+                raise ContentError(f"duplicate YAML mapping key: {key}")
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+for _resolver_key, _resolvers in list(StrictSafeLoader.yaml_implicit_resolvers.items()):
+    StrictSafeLoader.yaml_implicit_resolvers[_resolver_key] = [
+        (_tag, _regexp) for _tag, _regexp in _resolvers
+        if _tag not in {"tag:yaml.org,2002:timestamp", "tag:yaml.org,2002:bool"}
+    ]
+StrictSafeLoader.add_implicit_resolver(
+    "tag:yaml.org,2002:bool",
+    re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"),
+    list("tTfF"),
+)
+
+def _validate_yaml_values(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ContentError("non-finite YAML numbers are forbidden")
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if not isinstance(key, str):
+                raise ContentError("frontmatter mapping keys must be strings")
+            _validate_yaml_values(item)
+    elif isinstance(value, list):
+        for item in value:
+            _validate_yaml_values(item)
+
 def now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -39,12 +81,17 @@ def parse_document(path: Path) -> tuple[dict[str, Any], str]:
     parts = raw.split("\n---\n", 1)
     if len(parts) != 2:
         raise ContentError(f"{path}: missing frontmatter closing delimiter")
+    frontmatter = parts[0][4:]
     try:
-        record = json.loads(parts[0][4:])
-    except json.JSONDecodeError as exc:
-        raise ContentError(f"{path}: frontmatter must be JSON (a valid YAML 1.2 subset): {exc}") from exc
+        for token in yaml.scan(frontmatter):
+            if isinstance(token, (yaml.tokens.AliasToken, yaml.tokens.AnchorToken, yaml.tokens.TagToken)):
+                raise ContentError(f"{path}: YAML aliases, anchors, and explicit tags are forbidden")
+        record = yaml.load(frontmatter, Loader=StrictSafeLoader)
+    except (yaml.YAMLError, ValueError) as exc:
+        raise ContentError(f"{path}: invalid safe YAML frontmatter: {exc}") from exc
     if not isinstance(record, dict):
         raise ContentError(f"{path}: frontmatter must be an object")
+    _validate_yaml_values(record)
     body = parts[1][1:] if parts[1].startswith("\n") else parts[1]
     return record, body
 
