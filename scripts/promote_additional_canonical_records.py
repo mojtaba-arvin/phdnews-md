@@ -449,7 +449,7 @@ def extract_icon_records(icon_csv: Path, icon_font_asset_id: str | None) -> tupl
         })
     icon_map = {
         "id": "icon_map:legacy-css-font", "type": "icon_map", "schema_version": 1,
-        "name": "Legacy CSS icon-font glyph map", "mappings": mappings,
+        "mappings": mappings,
         "provenance": source_provenance("migration/inventory/assets/icon-font-glyph-map.csv"),
         "legacy": {
             "source_row_count": len(rows),
