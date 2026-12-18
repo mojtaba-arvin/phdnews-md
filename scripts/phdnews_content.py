@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read and safely author PhDNews canonical Markdown records."""
+"""Read and safely author PhDNews clean canonical Markdown records."""
 from __future__ import annotations
 import argparse, copy, hashlib, json, math, re, sys, uuid
 import yaml
@@ -10,7 +10,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content"
+CONTENT = ROOT / "database" / "records"
+RELATIONSHIPS = ROOT / "database" / "relationships"
 SCHEMAS = ROOT / "schemas" / "phdnews"
 SCHEMA_FILES = {
     "article": "article-v1.schema.json",
@@ -96,7 +97,7 @@ def parse_document(path: Path) -> tuple[dict[str, Any], str]:
     return record, body
 
 def serialize_document(record: dict[str, Any], body: str) -> str:
-    return "---\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n---\n\n" + body.rstrip() + "\n"
+    frontmatter = yaml.safe_dump(record, allow_unicode=True, sort_keys=False, default_flow_style=False, width=1000)\n    return "---\\n" + frontmatter + "---\\n\\n" + body.rstrip() + "\\n"
 
 def load_schema_registry():
     envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
@@ -176,7 +177,7 @@ def validate_dataset():
 
 def target_path(kind, suffix):
     folders = {"article": "articles", "discussion_entry": "discussions",
-               "tag": "taxonomies/tags", "category": "taxonomies/categories", "topic": "taxonomies/topics"}
+               "tag": "taxonomy/tags", "category": "taxonomy/categories", "topic": "taxonomy/topics"}
     if kind not in folders: raise ContentError(f"unsupported create type: {kind}")
     return CONTENT / folders[kind] / f"{suffix}.md"
 
@@ -223,7 +224,7 @@ def command_validate(_args):
     errors = validate_dataset()
     if errors:
         print("\n".join(errors), file=sys.stderr); raise SystemExit(1)
-    print("Editorial content validation passed.")
+    print("Clean database validation passed.")
 
 def command_create_article(args):
     payload = read_input(args.input)
