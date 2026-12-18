@@ -72,6 +72,18 @@ class EditorialOperationTests(unittest.TestCase):
         self.assertEqual(body, "# New story\n\nText.\n")
         self.assertTrue(path.is_file())
 
+    def test_create_tag_writes_yaml_record_to_clean_taxonomy_directory(self):
+        args = argparse.Namespace(name="New canonical tag", slug="new-canonical-tag")
+        with contextlib.redirect_stdout(io.StringIO()):
+            content.command_create_tag(args)
+        records, errors = content.load_dataset()
+        self.assertEqual(errors, [])
+        created = next(record for record, _path, _body in records.values()
+                       if record.get("name") == "New canonical tag")
+        path = records[created["id"]][1]
+        self.assertEqual(path.parent, self.content_dir / "taxonomy" / "tags")
+        self.assertTrue(path.read_text(encoding="utf-8").startswith("---\\nid: tag:"))
+
     def test_create_tag_rejects_match_in_uncurated_extraction_tree(self):
         legacy_dir = self.root / "content" / "taxonomies" / "tags"
         legacy_dir.mkdir(parents=True)
