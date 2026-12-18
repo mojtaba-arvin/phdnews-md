@@ -130,3 +130,8 @@ Git history is the audit log for canonical text/config. Large binary assets may 
 ## 10. Serialization determinism
 
 Sort map keys and generated collections consistently; use explicit ordering fields for user-visible order; normalize timestamps to ISO 8601 with timezone; preserve original raw timestamps in provenance when normalization changes representation. Ensure repeated parse/serialize cycles are idempotent and do not create noisy diffs.
+
+
+## Typed Markdown links
+
+Internal Markdown links use `phdnews://tag/<id-suffix>`, `phdnews://category/<id-suffix>`, `phdnews://article/<id-suffix>`, and `phdnews://media/<id-suffix>`. The validator resolves the stable ID and verifies the target entity type. External HTTP/HTTPS links and local fragments remain ordinary Markdown links.
