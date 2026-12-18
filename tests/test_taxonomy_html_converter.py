@@ -33,6 +33,19 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         markdown, _ = convert_html_description(html, self.resolver, "tag:owner")
         self.assertIn("[مقاله](phdnews://article/1982)", markdown)
 
+    def test_article_route_resolves_by_key_when_slug_is_stale(self):
+        resolver = LinkResolver(
+            {"/shared/1982/current-slug/": ("article", "1982")},
+            "https://phdnews.ir/",
+        )
+        markdown, _ = convert_html_description(
+            '<a href="/shared/1982/old-slug/">مقاله</a>',
+            resolver,
+            "tag:owner",
+        )
+        self.assertIn("[مقاله](phdnews://article/1982)", markdown)
+        self.assertEqual(resolver.counts["typed_internal_resolved_by_permalink_key"], 1)
+
     def test_unresolved_article_route_is_preserved_and_reported(self):
         html = '<p><a href="/shared/missing/story/">پیوند</a></p>'
         markdown, _ = convert_html_description(html, self.resolver, "tag:owner")
