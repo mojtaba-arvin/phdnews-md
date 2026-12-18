@@ -33,8 +33,11 @@ def normalize_route(value: str) -> tuple[str, str]:
 
 
 def canonical_taxonomy_id(row: dict) -> str:
-    kind = "tag" if row["term_type"] == "hashtag" else "category"
-    if kind not in {"tag", "category"}:
+    if row["term_type"] == "hashtag":
+        kind = "tag"
+    elif row["term_type"] == "category":
+        kind = "category"
+    else:
         raise ValueError(f"unsupported taxonomy source type: {row.get('term_type')!r}")
     identity = unicodedata.normalize("NFC", unquote(row["term_uri"]))
     digest = hashlib.sha256(
@@ -461,6 +464,8 @@ def convert_all(taxonomy_rows, article_rows, base_url):
         "mapping_rule_version": MAPPING_RULE_VERSION,
         "source": {
             "repository": SOURCE_REPOSITORY,
+            "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
+            "article_index_path": "migration/intermediate/build-article-entity-index.csv",
             "source_commit": SOURCE_COMMIT,
             "source_build_commit": SOURCE_BUILD_COMMIT,
         },
@@ -515,9 +520,11 @@ def main(argv=None):
         for relative, body in sorted(outputs.items()):
             destination = output_dir / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(body, encoding="utf-8", newline="\n")
+            with destination.open("w", encoding="utf-8", newline="\n") as handle:
+                handle.write(body)
         report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(report_text, encoding="utf-8", newline="\n")
+        with report_path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(report_text)
     elif args.check:
         errors = []
         expected = set()
@@ -525,13 +532,13 @@ def main(argv=None):
             destination = output_dir / relative
             expected.add(destination)
             if not destination.exists() or destination.read_text(encoding="utf-8") != body:
-                errors.append(f"staging output differs: {destination.relative_to(root)}")
+                errors.append(f"staging output differs: {destination}")
         if output_dir.exists():
             actual = set(output_dir.rglob("*.md"))
             for stale in sorted(actual - expected):
-                errors.append(f"stale staging output: {stale.relative_to(root)}")
+                errors.append(f"stale staging output: {stale}")
         if not report_path.exists() or report_path.read_text(encoding="utf-8") != report_text:
-            errors.append(f"conversion report differs: {report_path.relative_to(root)}")
+            errors.append(f"conversion report differs: {report_path}")
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
