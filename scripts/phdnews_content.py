@@ -117,7 +117,7 @@ def validate_record(record, path, schemas, registry):
     return [f"{path}: {error.message} at {list(error.absolute_path)}" for error in validator.iter_errors(record)]
 
 def record_files():
-    paths = list(CONTENT.rglob("*.md"))
+    paths = [path for path in CONTENT.rglob("*.md") if path.name.lower() != "readme.md"]
     if RELATIONSHIPS.exists():
         paths.extend(RELATIONSHIPS.rglob("*.md"))
     return sorted(paths)
