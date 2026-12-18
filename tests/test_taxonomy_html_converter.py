@@ -3,6 +3,7 @@ import unittest
 from scripts.convert_taxonomy_html_descriptions import (
     LinkResolver,
     build_route_map,
+    build_media_map,
     canonical_taxonomy_id,
     convert_html_description,
     normalize_media_url,
@@ -79,6 +80,16 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         self.assertIn("*جدول*", markdown)
         self.assertIn("| **نام** | شرح |", markdown)
         self.assertIn("[تگ](phdnews://tag/abc123)", markdown)
+
+    def test_media_index_builds_stable_uuid_mapping(self):
+        media_id = "0b8358a2-b5a0-4d07-a1d1-19017862887e"
+        url = "https://phdnews.github.io/m/i/" + media_id + "/1280x1280/image.jpg"
+        mapping = build_media_map([{
+            "url": url,
+            "decoded_url": url,
+            "source_repo_path": "docs/i/" + media_id + "/1280x1280/image.jpg",
+        }])
+        self.assertEqual(mapping[normalize_media_url(url)], media_id)
 
     def test_media_url_map_resolves_image_to_typed_asset(self):
         image_url = "https://cdn.example/image.png"
