@@ -42,6 +42,19 @@ class EditorialCliTests(unittest.TestCase):
         self.assertEqual(loaded, record)
         self.assertEqual(body, "# Body\n")
 
+    def test_empty_body_serialization_has_no_trailing_blank_line(self):
+        record = {"id": "article:empty", "type": "article", "schema_version": 1,
+                  "title": "Empty body", "body_format": "markdown",
+                  "provenance": self.provenance()}
+        serialized = content.serialize_document(record, "")
+        self.assertTrue(serialized.endswith("---\n"))
+        self.assertFalse(serialized.endswith("---\n\n"))
+        path = self.content_dir / "articles" / "empty.md"
+        path.write_text(serialized, encoding="utf-8")
+        loaded, body = content.parse_document(path)
+        self.assertEqual(loaded, record)
+        self.assertEqual(body, "")
+
     def test_author_and_media_schemas_are_registered_for_clean_database_validation(self):
         schemas, registry = content.load_schema_registry()
         self.assertIn("author", schemas)

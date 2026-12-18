@@ -103,7 +103,7 @@ def serialize_document(record: dict[str, Any], body: str) -> str:
         record, allow_unicode=True, sort_keys=False,
         default_flow_style=False, width=1000
     )
-    return "---\n" + frontmatter + "---\n\n" + body.rstrip() + "\n"
+    document = "---\n" + frontmatter + "---\n"\n    if not body.strip():\n        return document\n    return document + "\n" + body.rstrip() + "\n"
 
 def load_schema_registry():
     envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
