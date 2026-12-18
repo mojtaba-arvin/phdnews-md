@@ -9,8 +9,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from scripts.convert_article_html_to_markdown import canonical_taxonomy_id
-from scripts.phdnews_content import (
+from convert_article_html_to_markdown import canonical_taxonomy_id
+from phdnews_content import (
     ROOT,
     load_schema_registry,
     parse_document,
