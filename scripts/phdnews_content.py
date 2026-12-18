@@ -173,7 +173,7 @@ def validate_references(record, records, path):
 def validate_body_links(body, records, path):
     errors = []
     target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
-    pattern = re.compile(r"\]\((phdnews://[^)\s]+)\)")
+    pattern = re.compile(r'\]\((phdnews://[^)\s]+)(?:\s+"[^"]*")?\)')
     for match in pattern.finditer(body or ""):
         destination = match.group(1)
         parsed = re.fullmatch(r"phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?", destination)
@@ -328,6 +328,7 @@ def command_update_article(args):
     schemas, registry = load_schema_registry()
     validation = validate_record(updated, path, schemas, registry)
     validation.extend(validate_references(updated, records, path))
+    validation.extend(validate_body_links(new_body, records, path))
     if validation: raise ContentError("\n".join(validation))
     path.write_text(serialize_document(updated, new_body), encoding="utf-8", newline="\n")
     print(json.dumps({"id": args.id, "path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}, ensure_ascii=False))
