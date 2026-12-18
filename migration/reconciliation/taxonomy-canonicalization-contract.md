@@ -78,6 +78,6 @@ A taxonomy batch may be promoted only if all of these are true:
 
 ## Batch rollout
 
-Promote in reviewable batches only after the importer and fixture tests exist. The five-record canary was accepted as an identity/metadata pilot. Four canary tags have no HTML description; one canary tag has a source HTML description intentionally withheld pending semantic conversion. Batch 001 imports the remaining 214 tags without HTML descriptions. The other 36 description-bearing tags and all 13 categories remain held until HTML conversion and internal-link reconciliation are implemented and reviewed.
+Promote in reviewable batches only after the importer and fixture tests exist. The five-record tag canary was accepted as an identity/metadata pilot. Four canary tags have no HTML description; one canary tag has a source HTML description intentionally withheld pending semantic conversion. Tag batch 001 imports 214 additional description-free tags, bringing the canonical tag count to 219. Category batch 001 imports four categories without HTML descriptions. Thirty-six description-bearing tags and nine description-bearing categories remain held until HTML conversion and internal-link reconciliation are implemented and reviewed.
 
 Do not copy the existing 268 Markdown files wholesale. Do not delete the source drafts or current `content/taxonomies/` records after import; preserve them until cutover acceptance and a separately reviewed archival change.
