@@ -6,8 +6,8 @@ destination:
   base_branch: main
   base_commit: 97b64b2cef840bcf8f86047d1c58886bdc0242de
   working_branch: main
-  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108]
-  latest_merge_commit: 551c2d8b0754844215ab2d65e1ae64022db2c05d
+  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160]
+  latest_merge_commit: b2b71ce4d3bcf4b0dbc39272bcb3e07bfda9b507
   current_pull_request: null
 source_pins:
   legacy_repository: p1458/phdnews
@@ -238,6 +238,28 @@ progress:
 blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
+implementation_progress:
+  latest_main_commit: b2b71ce4d3bcf4b0dbc39272bcb3e07bfda9b507
+  merged_pull_requests:
+    - number: 153
+      outcome: deterministic taxonomy membership reconciliation generator and forward/reverse index outputs added; full 268-draft/691-edge report not yet generated
+    - number: 154
+      outcome: content-media checkpoint reverse-validation evidence corrected; exact missing-variant investigation advanced
+    - number: 155
+      outcome: same-identity media rendition mappings added; browser/MIME validation remains open
+    - number: 157
+      outcome: 298 raw taxonomy route payloads materialized with source/destination blob SHA matches
+    - number: 158
+      outcome: ten versioned advertising, design, and site configuration schemas added; canonical generation remains open
+    - number: 159
+      outcome: provisional typed relationship generator and integrity indexes added; full 467-edge report remains pending
+    - number: 160
+      outcome: discussion renderer output and thread index updated; 45/45 byte comparison recorded; full local check and suite remain pending
+  verification_boundary:
+    latest_full_repository_test_run_predates_pull_requests: [153, 154, 155, 157, 158, 159, 160]
+    github_actions: intentionally_disabled_by_repository_owner
+    full_suite_after_latest_merges: not_run_in_current_execution_context
+    do_not_claim_new_implementations_are_full_suite_verified: true
 incomplete:
   - full_special_topics_discussion_container_post_content
   - stable_author_database_identity_and_relationships
