@@ -478,8 +478,10 @@ def call_site_match(rows: list[dict], used: set[int], label: str, path: str | No
             continue
         if anchor and (row.get("toId") or "").strip() != anchor.strip():
             continue
-        row_icon = (row.get("iconClass") or "").split()[0]
-        requested_icon = (icon_class or "").split()[0]
+        row_icon_parts = (row.get("iconClass") or "").split()
+        requested_icon_parts = (icon_class or "").split()
+        row_icon = row_icon_parts[0] if row_icon_parts else ""
+        requested_icon = requested_icon_parts[0] if requested_icon_parts else ""
         if requested_icon and row_icon and requested_icon != row_icon:
             continue
         used.add(index)
