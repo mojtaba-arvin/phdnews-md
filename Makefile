@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -63,3 +63,10 @@ database-promote:
 
 database-check:
 	python3 scripts/promote_build_markdown_records.py --check
+
+
+# TEST_LOG must point to the successful full-suite log; run after database-check and git diff --check.
+TEST_LOG ?=
+database-acceptance:
+	@test -n "$(TEST_LOG)" || (echo "Set TEST_LOG to the successful make test log" >&2; exit 2)
+	python3 scripts/build_database_acceptance_report.py --test-log "$(TEST_LOG)" --deterministic-check-passed --whitespace-check-passed
