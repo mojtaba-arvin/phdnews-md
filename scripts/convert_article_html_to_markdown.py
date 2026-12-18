@@ -65,9 +65,9 @@ def source_relative_path(path: Path) -> str:
         return path.as_posix()
 
 
-def build_category_id_map(category_dir: Path) -> dict:
+def build_category_id_map(category_files: list[Path]) -> dict:
     mapping = {}
-    for path in sorted(category_dir.glob("*.md")):
+    for path in sorted(category_files):
         record, _body = read_frontmatter(path)
         old_id = record.get("id")
         uri = record.get("uri_locator")
@@ -92,6 +92,29 @@ def build_tag_id_map(tag_files: list[Path]) -> dict:
         if old_id in mapping and mapping[old_id] != new_id:
             raise ValueError(f"extracted tag ID maps to multiple canonical IDs: {old_id}")
         mapping[old_id] = new_id
+    return mapping
+
+
+def build_author_id_map(author_fronts: list[dict]) -> dict:
+    mapping = {}
+    for front in author_fronts:
+        canonical_id = front.get("id", "")
+        if not canonical_id.startswith("author:"):
+            raise ValueError(f"unexpected author identity: {canonical_id!r}")
+        mapping[canonical_id] = canonical_id
+        for source_id in front.get("source_ids", []):
+            if source_id.get("namespace") != "schema_org_person_uri":
+                continue
+            value = str(source_id.get("value", ""))
+            match = re.search(r"/person/([0-9a-f]{32})$", value)
+            if not match:
+                continue
+            legacy_alias = "author:jsonld-" + match.group(1)
+            if legacy_alias in mapping and mapping[legacy_alias] != canonical_id:
+                raise ValueError(
+                    f"author source URI maps to multiple canonical records: {legacy_alias}"
+                )
+            mapping[legacy_alias] = canonical_id
     return mapping
 
 
@@ -358,7 +381,7 @@ def convert_all(
             f"index_only={sorted(set(article_index) - file_keys)}"
         )
 
-    category_id_map = build_category_id_map(category_dir)
+    category_id_map = build_category_id_map(category_files)
 
     taxonomy_routes = {normalize_route(row["term_uri"])[0] for row in taxonomy_rows}
     tag_id_map = build_tag_id_map(tag_files)
