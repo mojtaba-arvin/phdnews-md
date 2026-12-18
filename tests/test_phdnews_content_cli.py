@@ -8,17 +8,19 @@ class EditorialCliTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.content_dir = self.root / "content"
+        self.content_dir = self.root / "database" / "records"
         self.schema_dir = self.root / "schemas" / "phdnews"
+        self.relationships_dir = self.root / "database" / "relationships"
         (self.content_dir / "articles").mkdir(parents=True)
         (self.schema_dir).mkdir(parents=True)
-        (self.root / "relationships" / "content").mkdir(parents=True)
+        self.relationships_dir.mkdir(parents=True)
         for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
                      "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
                      "relationship-v1.schema.json"):
             (self.schema_dir / name).write_bytes((content.SCHEMAS / name).read_bytes())
         self.patchers = [patch.object(content, "ROOT", self.root),
                          patch.object(content, "CONTENT", self.content_dir),
+                         patch.object(content, "RELATIONSHIPS", self.relationships_dir),
                          patch.object(content, "SCHEMAS", self.schema_dir)]
         for p in self.patchers: p.start()
         self.addCleanup(self.temp.cleanup)
@@ -31,7 +33,10 @@ class EditorialCliTests(unittest.TestCase):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance()}
         path = self.content_dir / "articles" / "one.md"
-        path.write_text(content.serialize_document(record, "# Body"), encoding="utf-8")
+        serialized = content.serialize_document(record, "# Body")
+        self.assertIn("id: article:one", serialized)
+        self.assertNotIn('{\n  "id"', serialized)
+        path.write_text(serialized, encoding="utf-8")
         loaded, body = content.parse_document(path)
         self.assertEqual(loaded, record)
         self.assertEqual(body, "# Body\n")
@@ -58,6 +63,21 @@ class EditorialCliTests(unittest.TestCase):
         duplicate.write_text(content.serialize_document(record, "two"), encoding="utf-8")
         _records, errors = content.load_dataset()
         self.assertTrue(any("duplicate id article:one" in e for e in errors))
+
+    def test_clean_database_rejects_unregistered_record_types(self):
+        record = {"id": "future_record:one", "type": "future_record",
+                  "schema_version": 1, "provenance": self.provenance()}
+        path = self.content_dir / "articles" / "unknown.md"
+        path.write_text(content.serialize_document(record, ""), encoding="utf-8")
+        self.assertTrue(any("unsupported record type" in error
+                            for error in content.validate_dataset()))
+        self.assertEqual(content.validate_dataset(allow_unknown_types=True), [])
+
+    def test_record_scanner_ignores_readme_files(self):
+        (self.content_dir / "README.md").write_text("# Collection notes", encoding="utf-8")
+        records, errors = content.load_dataset()
+        self.assertEqual(records, {})
+        self.assertEqual(errors, [])
 
     def test_serialization_is_deterministic(self):
         record = {"id":"article:one","type":"article","schema_version":1,

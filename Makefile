@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -56,14 +56,17 @@ relationship-generate:
 discussion-render-check:
 	python3 tools/migration/render_build_discussion_markdown.py --check
 
-# Generate canonical Markdown records and typed relationship indexes from pinned Build evidence.
-database-promote:
+# Legacy extraction promotion. These commands write/check migration outputs under content/ and relationships/; they do not populate database/.
+migration-database-promote:
 	python3 scripts/promote_build_markdown_records.py
 	python3 scripts/promote_additional_canonical_records.py
 
-database-check:
+migration-database-check:
 	python3 scripts/promote_build_markdown_records.py --check
 	python3 scripts/promote_additional_canonical_records.py --check
+
+# Validate the clean database and independently verify reproducible extraction outputs.
+database-check: database-validate migration-database-check
 
 # TEST_LOG must point to the successful full-suite log; run after database-check and git diff --check.
 TEST_LOG ?=
@@ -74,5 +77,9 @@ database-acceptance:
 content-list:
 	python3 scripts/phdnews_content.py list
 
-content-validate:
+content-validate database-validate:
 	python3 scripts/phdnews_content.py validate
+
+# Read-only validation of the preserved extraction tree; never used for clean database writes.
+extraction-content-validate:
+	python3 scripts/phdnews_content.py --records-root content --relationships-root relationships/content validate --allow-unknown-types

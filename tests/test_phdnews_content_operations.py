@@ -17,12 +17,13 @@ class EditorialOperationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.content_dir = self.root / "content"
+        self.content_dir = self.root / "database" / "records"
         self.schema_dir = self.root / "schemas" / "phdnews"
+        self.relationships_dir = self.root / "database" / "relationships"
         (self.content_dir / "articles").mkdir(parents=True)
         (self.content_dir / "discussions").mkdir(parents=True)
         (self.schema_dir).mkdir(parents=True)
-        (self.root / "relationships" / "content").mkdir(parents=True)
+        self.relationships_dir.mkdir(parents=True)
         for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
                      "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
                      "relationship-v1.schema.json"):
@@ -30,6 +31,7 @@ class EditorialOperationTests(unittest.TestCase):
         self.patchers = [
             patch.object(content, "ROOT", self.root),
             patch.object(content, "CONTENT", self.content_dir),
+            patch.object(content, "RELATIONSHIPS", self.relationships_dir),
             patch.object(content, "SCHEMAS", self.schema_dir),
         ]
         for item in self.patchers:
@@ -54,7 +56,7 @@ class EditorialOperationTests(unittest.TestCase):
     def test_create_article_persists_body_and_existing_tag_reference(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
-        self.save_record("taxonomies/tags", tag)
+        self.save_record("taxonomy/tags", tag)
         args = argparse.Namespace(input=self.input_file("article.json", {
             "title": "New story", "body": "# New story\n\nText.",
             "tag_ids": ["tag:known"]
@@ -69,6 +71,35 @@ class EditorialOperationTests(unittest.TestCase):
         _record, path, body = records[article["id"]]
         self.assertEqual(body, "# New story\n\nText.\n")
         self.assertTrue(path.is_file())
+
+    def test_create_tag_writes_yaml_record_to_clean_taxonomy_directory(self):
+        args = argparse.Namespace(name="New canonical tag", slug="new-canonical-tag")
+        with contextlib.redirect_stdout(io.StringIO()):
+            content.command_create_tag(args)
+        records, errors = content.load_dataset()
+        self.assertEqual(errors, [])
+        created = next(record for record, _path, _body in records.values()
+                       if record.get("name") == "New canonical tag")
+        path = records[created["id"]][1]
+        self.assertEqual(path.parent, self.content_dir / "taxonomy" / "tags")
+        self.assertTrue(path.read_text(encoding="utf-8").startswith("---"))
+        self.assertIn("type: tag", path.read_text(encoding="utf-8"))
+
+    def test_create_tag_rejects_match_in_uncurated_extraction_tree(self):
+        legacy_dir = self.root / "content" / "taxonomies" / "tags"
+        legacy_dir.mkdir(parents=True)
+        legacy = {"id": "tag:legacy", "type": "tag", "schema_version": 1,
+                  "name": "Existing source tag", "slug": "existing-source-tag",
+                  "provenance": {"origin": "legacy_migration",
+                                 "recorded_at": "2026-12-18T00:00:00Z",
+                                 "extraction_run": "migration:fixture",
+                                 "source_repository": "p1458/phdnews",
+                                 "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+                                 "extractor_version": "fixture/1",
+                                 "mapping_rule_version": "fixture/1"}}
+        (legacy_dir / "legacy.md").write_text(content.serialize_document(legacy, ""), encoding="utf-8")
+        with self.assertRaisesRegex(content.ContentError, "uncurated extraction output"):
+            content.command_create_tag(argparse.Namespace(name="Existing source tag", slug=None))
 
     def test_create_tag_rejects_case_insensitive_duplicate(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,

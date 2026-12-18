@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read and safely author PhDNews canonical Markdown records."""
+"""Read and safely author PhDNews clean canonical Markdown records."""
 from __future__ import annotations
 import argparse, copy, hashlib, json, math, re, sys, uuid
 import yaml
@@ -10,7 +10,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content"
+CONTENT = ROOT / "database" / "records"
+RELATIONSHIPS = ROOT / "database" / "relationships"
 SCHEMAS = ROOT / "schemas" / "phdnews"
 SCHEMA_FILES = {
     "article": "article-v1.schema.json",
@@ -96,7 +97,11 @@ def parse_document(path: Path) -> tuple[dict[str, Any], str]:
     return record, body
 
 def serialize_document(record: dict[str, Any], body: str) -> str:
-    return "---\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n---\n\n" + body.rstrip() + "\n"
+    frontmatter = yaml.safe_dump(
+        record, allow_unicode=True, sort_keys=False,
+        default_flow_style=False, width=1000
+    )
+    return "---\n" + frontmatter + "---\n\n" + body.rstrip() + "\n"
 
 def load_schema_registry():
     envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
@@ -112,10 +117,9 @@ def validate_record(record, path, schemas, registry):
     return [f"{path}: {error.message} at {list(error.absolute_path)}" for error in validator.iter_errors(record)]
 
 def record_files():
-    paths = list(CONTENT.rglob("*.md"))
-    relationship_dir = ROOT / "relationships" / "content"
-    if relationship_dir.exists():
-        paths.extend(relationship_dir.rglob("*.md"))
+    paths = [path for path in CONTENT.rglob("*.md") if path.name.lower() != "readme.md"]
+    if RELATIONSHIPS.exists():
+        paths.extend(RELATIONSHIPS.rglob("*.md"))
     return sorted(paths)
 
 def load_dataset():
@@ -166,17 +170,21 @@ def validate_references(record, records, path):
                 errors.append(f"{path}: relationship endpoint {target_id} has type {target[0].get('type')}, expected {expected}")
     return errors
 
-def validate_dataset():
+def validate_dataset(allow_unknown_types=False):
     schemas, registry = load_schema_registry()
     records, errors = load_dataset()
     for record, path, _body in records.values():
+        kind = record.get("type")
+        if kind not in schemas and not allow_unknown_types:
+            errors.append(f"{path}: unsupported record type {kind!r}; add a versioned schema before import")
+            continue
         errors.extend(validate_record(record, path, schemas, registry))
         errors.extend(validate_references(record, records, path))
     return errors
 
 def target_path(kind, suffix):
     folders = {"article": "articles", "discussion_entry": "discussions",
-               "tag": "taxonomies/tags", "category": "taxonomies/categories", "topic": "taxonomies/topics"}
+               "tag": "taxonomy/tags", "category": "taxonomy/categories", "topic": "taxonomy/topics"}
     if kind not in folders: raise ContentError(f"unsupported create type: {kind}")
     return CONTENT / folders[kind] / f"{suffix}.md"
 
@@ -219,11 +227,11 @@ def command_show(args):
     record, path, body = records[args.id]
     print(json.dumps({"record": record, "body": body, "path": str(path.relative_to(ROOT))}, ensure_ascii=False, indent=2))
 
-def command_validate(_args):
-    errors = validate_dataset()
+def command_validate(args):
+    errors = validate_dataset(allow_unknown_types=args.allow_unknown_types)
     if errors:
         print("\n".join(errors), file=sys.stderr); raise SystemExit(1)
-    print("Editorial content validation passed.")
+    print("Clean database validation passed.")
 
 def command_create_article(args):
     payload = read_input(args.input)
@@ -239,6 +247,23 @@ def command_create_article(args):
         if field in payload: record[field] = payload[field]
     write_new(record, body, target_path("article", suffix))
 
+def find_extraction_tag_candidate(name, slug=None):
+    extraction_tags = ROOT / "content" / "taxonomies" / "tags"
+    if not extraction_tags.exists():
+        return None
+    for path in sorted(extraction_tags.rglob("*.md")):
+        try:
+            record, _body = parse_document(path)
+        except (OSError, ContentError) as exc:
+            raise ContentError(f"cannot safely inspect extraction taxonomy record {path}: {exc}") from exc
+        if record.get("type") != "tag":
+            continue
+        same_name = isinstance(record.get("name"), str) and record["name"].casefold() == name.casefold()
+        same_slug = bool(slug) and record.get("slug") == slug
+        if same_name or same_slug:
+            return path
+    return None
+
 def command_create_tag(args):
     name = args.name.strip()
     if not name: raise ContentError("tag name cannot be empty")
@@ -246,6 +271,12 @@ def command_create_tag(args):
     if errors: raise ContentError("\n".join(errors[:30]))
     matches = [r[0] for r in records.values() if r[0].get("type") == "tag" and r[0].get("name", "").casefold() == name.casefold()]
     if matches: raise ContentError(f"tag already exists; use stable ID {matches[0]['id']}")
+    extraction_match = find_extraction_tag_candidate(name, args.slug)
+    if extraction_match:
+        raise ContentError(
+            f"matching tag exists in uncurated extraction output at {extraction_match}; "
+            "reconcile/import that source term instead of creating a duplicate"
+        )
     suffix = uuid.uuid4().hex
     record = {"id": f"tag:{suffix}", "type": "tag", "schema_version": 1,
               "name": name, "provenance": {"origin": "editorial", "recorded_at": now()}}
@@ -298,10 +329,14 @@ def command_reply(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--records-root", type=Path, default=CONTENT,
+                        help="Record root; defaults to database/records")
+    parser.add_argument("--relationships-root", type=Path, default=RELATIONSHIPS,
+                        help="Relationship root; defaults to database/relationships")
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list"); listing.add_argument("--type", choices=sorted(SCHEMA_FILES)); listing.add_argument("--tag-id"); listing.set_defaults(func=command_list)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
-    validate = sub.add_parser("validate"); validate.set_defaults(func=command_validate)
+    validate = sub.add_parser("validate"); validate.add_argument("--allow-unknown-types", action="store_true", help="Migration-only compatibility mode; never use for clean database acceptance"); validate.set_defaults(func=command_validate)
     article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.set_defaults(func=command_create_article)
     tag = sub.add_parser("create-tag"); tag.add_argument("--name", required=True); tag.add_argument("--slug"); tag.set_defaults(func=command_create_tag)
     update = sub.add_parser("update-article"); update.add_argument("--id", required=True); update.add_argument("--expected-sha256", required=True); update.add_argument("--input", required=True); update.set_defaults(func=command_update_article)
@@ -309,7 +344,10 @@ def build_parser():
     return parser
 
 def main():
+    global CONTENT, RELATIONSHIPS
     args = build_parser().parse_args()
+    CONTENT = args.records_root if args.records_root.is_absolute() else ROOT / args.records_root
+    RELATIONSHIPS = args.relationships_root if args.relationships_root.is_absolute() else ROOT / args.relationships_root
     try: args.func(args)
     except (ContentError, OSError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr); return 2
