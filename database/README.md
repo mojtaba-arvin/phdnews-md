@@ -88,6 +88,6 @@ A consumer receives a repository revision or exported snapshot and declares supp
 
 ## Current population
 
-The clean taxonomy now contains 219 canonical tag records: five canary records plus 214 description-free tags from batch 001. See the [canary notes](../docs/phdnews/taxonomy-canary.md) and [batch report](../migration/reconciliation/taxonomy-tag-batch-001.json). Raw legacy projections are excluded. Thirty-six tags with HTML descriptions and all thirteen categories remain held for semantic conversion and internal-link reconciliation.
+The clean taxonomy now contains 223 canonical records: 219 tags and four categories. The 219 tags include the five-record canary and 214 description-free tags from batch 001; four description-free categories were added in category batch 001. See the [canary notes](../docs/phdnews/taxonomy-canary.md), [tag batch report](../migration/reconciliation/taxonomy-tag-batch-001.json), and [category batch report](../migration/reconciliation/taxonomy-category-batch-001.json). Raw legacy projections are excluded. Thirty-six tags and nine categories with HTML descriptions remain held for semantic conversion and internal-link reconciliation.
 
 This first increment establishes the boundary, target format, and a small real-data canary. It does **not** claim that the full dataset has been curated, normalized, moved, or accepted. See [the database work plan](../docs/phdnews/database-work-plan.md) for staged implementation and acceptance gates.
