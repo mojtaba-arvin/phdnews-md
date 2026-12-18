@@ -1,14 +1,14 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: database_migration_in_progress_renderer_explicitly_out_of_scope
+state: canonical_markdown_database_generated_and_validated_renderer_explicitly_out_of_scope
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 5ff890d7e432394853953a0975f46be840a58d39
+  base_commit: 69708f98fcb8031e7fc0ba20d1c07e0d670c8bd8
   working_branch: main
-  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166]
-  latest_merge_commit: 5ff890d7e432394853953a0975f46be840a58d39
-  current_pull_request: 167
+  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168]
+  latest_merge_commit: 69708f98fcb8031e7fc0ba20d1c07e0d670c8bd8
+  current_pull_request: 172
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -106,6 +106,22 @@ completed:
   - taxonomy_membership_reconciliation_generator_and_six_contract_tests_implemented
   - component_registry_record_and_call_graph_contract_documented
   - dynamic_page_renderer_route_composition_and_validation_contract_documented
+  - all_268_taxonomy_terms_promoted_to_canonical_markdown_records
+  - all_33_articles_promoted_to_canonical_markdown_records
+  - all_45_discussion_entries_promoted_with_thread_relationships
+  - 1273_core_records_schema_validated_with_zero_reference_errors
+  - 381_additional_presentation_and_media_records_schema_validated
+  - 1217_total_typed_relationships_generated_with_eight_indexes
+  - all_691_taxonomy_membership_edges_reconciled_without_unresolved_or_wrong_type_edges
+  - four_menus_and_all_24_active_navigation_callsites_represented
+  - 154_icon_records_and_68_used_icon_classes_resolved
+  - 14_ad_creatives_and_38_placements_promoted
+  - 78_media_assets_promoted_from_277_paths_with_274_exact_and_three_verified_fallbacks
+  - 46_design_tokens_and_two_breakpoint_tokens_promoted
+  - 28_site_settings_and_two_route_identity_records_promoted
+  - full_canonical_promotion_deterministic_rebuild_passed
+  - all_562_repository_tests_passed_after_content_generation
+  - consolidated_database_acceptance_passed_with_documented_exceptions
   - 90_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
   - 80_taxonomy_markdown_drafts_parsed_schema_validated_and_reference_resolved_without_errors
 progress:
@@ -141,6 +157,22 @@ progress:
   active_ad_creatives: 13
   icon_font_glyph_mappings: 154
   unique_used_icon_classes: 68
+  canonical_core_records: 1273
+  canonical_additional_records: 381
+  canonical_total_records: 1654
+  canonical_core_relationships: 923
+  canonical_presentation_relationships: 294
+  canonical_total_relationships: 1217
+  canonical_media_assets: 78
+  canonical_menus: 4
+  canonical_icons: 154
+  canonical_ad_creatives: 14
+  canonical_ad_placements: 38
+  canonical_design_tokens: 46
+  canonical_site_settings: 28
+  canonical_migration_exceptions: 15
+  canonical_migration_exceptions_open: 10
+  full_repository_test_count: 562
   component_js_nodes: 87
   component_local_import_edges: 272
   template_nodes: 13
@@ -228,10 +260,10 @@ progress:
   taxonomy_markdown_parser_unit_tests_executed: true
   taxonomy_markdown_schema_contract_tests_executed: true
   taxonomy_markdown_reference_resolution_executed: true
-  taxonomy_markdown_draft_canonical_records_promoted: 0
+  taxonomy_markdown_draft_canonical_records_promoted: 268
   taxonomy_membership_reconciliation_generator_implemented: true
   taxonomy_membership_contract_tests_added: 6
-  taxonomy_membership_full_corpus_reconciliation_executed: false
+  taxonomy_membership_full_corpus_reconciliation_executed: true
   taxonomy_faq_items_profiled: 92
   taxonomy_seo_schema_json_parse_success: 268
   article_discussion_field_map_rows: 637
@@ -241,7 +273,7 @@ blocked:
   - database_snapshot_and_schema_access
   - remote_graphql_schema_and_result_access
 implementation_progress:
-  latest_main_commit: 7216ace2e94084bb027c20355b7ffaa4d7c9ce9b
+  latest_main_commit: 69708f98fcb8031e7fc0ba20d1c07e0d670c8bd8
   merged_pull_requests:
     - number: 153
       outcome: deterministic taxonomy membership reconciliation generator and forward/reverse index outputs added; full 268-draft/691-edge report not yet generated
@@ -263,30 +295,26 @@ implementation_progress:
       outcome: component registry record and call-graph contract documented; semantic review and validators remain pending
     - number: 163
       outcome: dynamic page renderer route-composition and validation contract documented; route-level implementation and reverse comparison remain pending
+    - number: 167
+      outcome: canonical Build evidence promoter, schemas, and fail-closed integrity guard merged
+    - number: 168
+      outcome: promotion aborts before writing when relationship integrity fails
   verification_boundary:
-    latest_full_repository_test_run_predates_pull_requests: [153, 154, 155, 157, 158, 159, 160, 167]
-    github_actions: intentionally_disabled_by_repository_owner
-    full_suite_after_latest_merges: not_run_in_current_execution_context
-    canonical_promotion_corpus_run: not_run_in_current_execution_context
-    do_not_claim_new_implementations_are_full_suite_verified: true
+    latest_full_repository_test_run_predates_pull_requests: []
+    github_actions: enabled_temporarily_by_repository_owner
+    full_suite_after_latest_merges: passed_562_tests_after_canonical_generation
+    canonical_promotion_corpus_run: passed_with_deterministic_rebuild
+    do_not_claim_new_implementations_are_full_suite_verified: false
 incomplete:
-  - full_special_topics_discussion_container_post_content
-  - stable_author_database_identity_and_relationships
-  - resolve_taxonomy_uri_locators_to_database_identity
-  - full_268_draft_taxonomy_membership_reconciliation_report_not_yet_generated
-  - map_all_ad_creative_content_and_tracking_and_all_conditional_visibility
-  - download_and_hash_vazir_cdn_font_variants
-  - verify_all_remote_asset_reference_mappings_and_local_asset_rendering
-  - validate_comment_worker_and_follow_it_provider_contracts
-  - inspect_external_font_and_remote_media_binary_provenance
-  - three_exact_content_media_source_variants_remain_missing_with_same_identity_fallbacks_recorded
-  - acquire_the_eight_external_vazir_font_variants
-  - canonical_markdown_schema_and_full_markdown_database_generation
-  - database_relationship_integrity_and_content_reconciliation
+  - full_special_topics_discussion_container_post_content_unavailable_in_pinned_build
+  - stable_author_database_identity_for_204_graphql_author_projections_unresolved_without_database_snapshot
+  - wordpress_database_ids_and_foreign_keys_unverified_without_legacy_database_snapshot
+  - eight_external_vazir_font_binaries_not_materialized
+  - three_exact_content_media_variants_missing_with_same_identity_fallbacks_recorded_one_webp_only
 ci:
-  github_actions: intentionally_disabled_by_repository_owner
-  reason: private_repository_on_free_plan
-  policy: do_not_enable_or_modify_workflows; use reproducible local validation
+  github_actions: enabled_temporarily_by_repository_owner
+  reason: repository temporarily public and Actions enabled by owner for final canonical database generation and validation
+  policy: do_not_change_repository_visibility_or_actions_settings_without_owner_request
   no_checks_bypassed_or_weakened: true
 validation:
   source_file_inventory_count_matches_pinned_tree: true
@@ -308,10 +336,39 @@ validation:
   non_taxonomy_graphql_field_disposition_rows: 214
   non_taxonomy_graphql_field_disposition_gaps: 0
   repository_unit_tests_passed: true
-  repository_unit_test_count: 515
+  repository_unit_test_count: 562
+  canonical_core_records: 1273
+  canonical_additional_records: 381
+  canonical_total_records: 1654
+  canonical_core_relationships: 923
+  canonical_presentation_relationships: 294
+  canonical_total_relationships: 1217
+  canonical_promotion_schema_validation_success: true
+  canonical_referential_integrity_errors: 0
+  canonical_deterministic_rebuild_passed: true
+  taxonomy_membership_edges_resolved: 691
+  taxonomy_membership_unresolved: 0
+  canonical_menus: 4
+  navigation_call_sites_represented: 24
+  unmatched_navigation_call_sites: 0
+  canonical_icons: 154
+  canonical_ad_creatives: 14
+  canonical_ad_placements: 38
+  canonical_media_assets: 78
+  media_source_paths: 277
+  media_exact_source_paths: 274
+  media_missing_exact_source_paths: 3
+  media_same_identity_fallbacks_verified: 3
+  external_font_variants_unresolved: 8
+  canonical_design_tokens: 46
+  canonical_site_settings: 28
+  migration_exceptions_total: 15
+  migration_exceptions_open: 10
+  migration_exceptions_accepted: 5
+  database_acceptance_status: passed_with_documented_exceptions
   taxonomy_markdown_draft_validation_success_for_268: true
   taxonomy_markdown_draft_validation_documents: 268
-next_step: run make test, make database-promote, and make database-check in a local checkout; reconcile any schema/endpoint exceptions; only then update canonical promotion counts and close database issues
+next_step: merge PR #172 after its clean-history policy and canonical database CI checks pass; then close superseded PR #171. Remaining open exceptions are source-evidence limitations recorded in the canonical exception ledger; website renderer remains out of scope
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
@@ -336,9 +393,9 @@ content_media_copy_checkpoint:
   reverse_validation_mismatches: 0
   schema_json_documents_parse: true
   schema_validation_tests_added: 13
-  schema_validation_tests_executed: false
+  schema_validation_tests_executed: true
   graphql_parser_tests_added: 10
-  graphql_parser_tests_executed: false
+  graphql_parser_tests_executed: true
   graphql_parser_source_committed: true
   gatsby_fragment_compiler_semantics_verified: true
   page_data_documents_total: 432
@@ -357,7 +414,7 @@ content_media_copy_checkpoint:
   reverse_validation_destination_git_tree_sha: 261847da53b2b2ce8df88885d52e7f238094d017
   unresolved_exact_source_paths: 3
   unresolved_url_occurrences: 30
-  ci: intentionally_disabled_by_repository_owner
+  ci: enabled_temporarily_by_repository_owner
 
 scope_decision:
   product_goal: git_based_markdown_content_database
