@@ -777,7 +777,9 @@ def promote() -> tuple[dict[str, str], dict]:
                 "source_snapshot_blob": source_file.get("blob"),
                 "source_content_sha256": hashlib.sha256(source_content.encode("utf-8")).hexdigest(),
                 "route_target": semantic.get("route_target"), "event_date_copy": semantic.get("event_date_copy"),
-                "dependencies": semantic.get("dependencies", []), "tracking_metrics_observed": False,
+                "dependencies": semantic.get("dependencies", []),
+                "semantic_evidence": semantic,
+                "tracking_metrics_observed": False,
             },
         }
         if semantic.get("route_target"):
@@ -800,13 +802,14 @@ def promote() -> tuple[dict[str, str], dict]:
             inactive_placements += 1
         callsite = placement.get("source_call_site", "")
         match = re.search(r"(.+\.js):(\d+)$", callsite)
+        call_file = Path(match.group(1)).name if match else callsite.split(":")[0]
         matching_call_rows = [
             row for row in ad_calls
             if row.get("ad_component") == component and match and str(row.get("line") or "") == match.group(2)
-            and Path(row.get("source_file", "")).name == match.group(1)
+            and Path(row.get("source_file", "")).name == call_file
         ]
         source_path = matching_call_rows[0]["source_file"] if matching_call_rows else (
-            ("gatsby-site/src/components/" + match.group(1)) if match else ("gatsby-site/src/templates/" + callsite.split(":")[0])
+            (match.group(1) if match and match.group(1).startswith("gatsby-site/") else "gatsby-site/src/components/" + call_file)
         )
         record = {
             "id": "placement:" + placement["placement_id"].lower(),
