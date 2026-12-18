@@ -558,6 +558,21 @@ def promote() -> tuple[dict[str, str], dict]:
         route_map[normalize_uri(record["route"])] = {"id": record["id"], "type": record["type"]}
 
     nav = load_json(ROOT / "migration/intermediate/navigation-structure.json")
+    source_validation = load_json(ROOT / "migration/reports/navigation-ad-placement-validation.json")
+    nav_validation = source_validation.get("navigation", {})
+    advertising_validation = source_validation.get("advertising", {})
+    if source_validation.get("source_commit") != SOURCE_COMMIT or source_validation.get("build_commit") != BUILD_COMMIT:
+        errors.append("navigation/ad validation report is pinned to different source or Build commits")
+    if not nav_validation.get("all_primary_menu_paths_resolve"):
+        errors.append("navigation source validation does not resolve every primary menu route")
+    if any(not item.get("matches") for item in nav_validation.get("source_blob_matches", [])):
+        errors.append("one or more navigation source blob checks failed")
+    if not advertising_validation.get("implementation_source_blobs_match"):
+        errors.append("one or more advertising implementation source blob checks failed")
+    if not advertising_validation.get("placement_ids_unique") or not advertising_validation.get("placement_ids_contiguous"):
+        errors.append("advertising placement ID sequence is not unique and contiguous")
+    if not advertising_validation.get("all_placement_components_valid"):
+        errors.append("advertising placement refers to an unknown component")
     nav_calls = parse_menu_call_sites(ROOT / "migration/inventory/runtime-behaviors/navigation-item-inventory.csv")
     used_calls: set[int] = set()
     icon_ids = {record["id"] for record in icon_records}
@@ -1105,6 +1120,13 @@ def promote() -> tuple[dict[str, str], dict]:
         "source_pins": {
             "source_repository": "p1458/phdnews", "source_commit": SOURCE_COMMIT,
             "build_commit": BUILD_COMMIT, "media_repository": "phdnews/m", "media_commit": MEDIA_COMMIT,
+        },
+        "source_validation": {
+            "navigation_routes_resolve": bool(nav_validation.get("all_primary_menu_paths_resolve")),
+            "navigation_source_blobs_match": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
+            "advertising_source_blobs_match": bool(advertising_validation.get("implementation_source_blobs_match")),
+            "advertising_placement_ids_unique": bool(advertising_validation.get("placement_ids_unique")),
+            "advertising_placement_ids_contiguous": bool(advertising_validation.get("placement_ids_contiguous")),
         },
         "menus": {
             "canonical_records": len(menu_records),
