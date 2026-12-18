@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate database-validate extraction-content-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -74,5 +74,9 @@ database-acceptance:
 content-list:
 	python3 scripts/phdnews_content.py list
 
-content-validate:
+content-validate database-validate:
 	python3 scripts/phdnews_content.py validate
+
+# Read-only validation of the preserved extraction tree; never used for clean database writes.
+extraction-content-validate:
+	python3 scripts/phdnews_content.py --records-root content --relationships-root relationships/content validate
