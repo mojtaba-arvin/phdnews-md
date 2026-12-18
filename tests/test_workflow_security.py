@@ -57,7 +57,7 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("persist-credentials: false", initialization)
 
         database = (ROOT / ".github/workflows/canonical-database.yml").read_text(encoding="utf-8")
-        self.assertIn("permissions:\\n  contents: read", database)
+        self.assertIn("permissions:\n  contents: read", database)
         self.assertEqual(database.count("contents: write"), 1)
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
         self.assertIn("github.event.pull_request.head.ref == 'ci/issue-138-canonical-database-build'", database)
