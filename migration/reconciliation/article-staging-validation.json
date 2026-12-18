@@ -1,0 +1,21 @@
+{
+  "body_link_errors": [],
+  "counts": {
+    "articles": 33,
+    "authors": 3,
+    "media_reference_records": 78,
+    "schema_validated_staged_records": 114,
+    "taxonomy_reference_records": 268
+  },
+  "reference_errors": [],
+  "schema_errors": [],
+  "schema_version": 1,
+  "source_roots": {
+    "articles": "migration/intermediate/markdown-converted/articles",
+    "authors": "migration/intermediate/markdown-converted/authors",
+    "categories": "content/taxonomies/categories",
+    "media_assets": "content/media-assets",
+    "tags": "content/taxonomies/tags"
+  },
+  "status": "passed"
+}
