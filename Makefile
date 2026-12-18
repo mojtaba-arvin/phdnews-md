@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -16,6 +16,16 @@ taxonomy-html-stage:
 
 taxonomy-html-check:
 	python3 scripts/convert_taxonomy_html_descriptions.py --check --output-dir "$(TAXONOMY_HTML_OUTPUT_DIR)" --report "$(TAXONOMY_HTML_REPORT)"
+
+ARTICLE_HTML_OUTPUT_DIR ?= migration/intermediate/markdown-converted/articles
+ARTICLE_AUTHOR_OUTPUT_DIR ?= migration/intermediate/markdown-converted/authors
+ARTICLE_HTML_REPORT ?= migration/reconciliation/article-html-conversion-report.json
+
+article-html-stage:
+	python3 scripts/convert_article_html_to_markdown.py --write --output-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-output-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_HTML_REPORT)"
+
+article-html-check:
+	python3 scripts/convert_article_html_to_markdown.py --check --output-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-output-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_HTML_REPORT)"
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate
