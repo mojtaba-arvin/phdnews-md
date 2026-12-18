@@ -64,6 +64,12 @@ class EditorialCliTests(unittest.TestCase):
         _records, errors = content.load_dataset()
         self.assertTrue(any("duplicate id article:one" in e for e in errors))
 
+    def test_record_scanner_ignores_readme_files(self):
+        (self.content_dir / "README.md").write_text("# Collection notes", encoding="utf-8")
+        records, errors = content.load_dataset()
+        self.assertEqual(records, {})
+        self.assertEqual(errors, [])
+
     def test_serialization_is_deterministic(self):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance()}
