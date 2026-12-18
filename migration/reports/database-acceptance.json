@@ -1,0 +1,90 @@
+{
+  "canonical_records": {
+    "articles": 33,
+    "authors": 3,
+    "categories": 13,
+    "discussion_container_records": 1,
+    "discussion_replies": 14,
+    "discussion_roots": 31,
+    "discussions": 45,
+    "tags": 255,
+    "taxonomy_total": 268
+  },
+  "checks": {
+    "canonical_promotion": {
+      "output_file_count": 1281,
+      "record_count": 1273,
+      "reference_errors": 0,
+      "relationship_count": 923,
+      "relationship_exceptions": 0,
+      "schema_validated_records": 1273,
+      "status": "passed"
+    },
+    "deterministic_rebuild": {
+      "command": "make database-check",
+      "status": "passed"
+    },
+    "media_fallbacks": {
+      "affected_url_occurrences": 30,
+      "fallback_count": 3,
+      "status": "passed",
+      "validation_errors": []
+    },
+    "repository_test_suite": {
+      "status": "passed",
+      "test_count": 556
+    },
+    "taxonomy_drafts": {
+      "documents": 268,
+      "status": "passed"
+    },
+    "taxonomy_membership": {
+      "dispositions": {
+        "ambiguous": 0,
+        "duplicate_edges": 0,
+        "resolved": 691,
+        "unavailable": 0,
+        "unresolved": 0,
+        "wrong_type": 0
+      },
+      "edge_count": 691,
+      "status": "passed"
+    },
+    "whitespace_validation": {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  },
+  "explicit_identity_and_source_boundaries": {
+    "author_identity_basis": "explicit JSON-LD Person @id",
+    "discussion_author_ids_linked_by_name": 0,
+    "missing_exact_media_variants": 3,
+    "same_identity_media_fallbacks_verified": 3,
+    "special_discussion_container_body": "unavailable_in_pinned_build",
+    "unresolved_graphql_author_projections": 204,
+    "wordpress_database_ids_verified": 0
+  },
+  "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",
+  "relationship_indexes": {
+    "adjacency_nodes": 347,
+    "canonical_unique_edges": 923,
+    "forward_sources": 346,
+    "index_files": 5,
+    "reverse_targets": 324
+  },
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "status": "passed",
+  "supporting_reports": [
+    "migration/reports/taxonomy-markdown-draft-validation.json",
+    "migration/reports/taxonomy-membership-reconciliation.json",
+    "migration/reports/content-media-format-fallbacks.json",
+    "migration/reports/canonical-database-promotion.json",
+    "migration/reports/canonical-database-exceptions.jsonl",
+    "migration/reports/author-identity-candidates.jsonl"
+  ]
+}
