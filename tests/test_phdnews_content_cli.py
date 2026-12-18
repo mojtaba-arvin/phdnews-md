@@ -15,6 +15,7 @@ class EditorialCliTests(unittest.TestCase):
         (self.schema_dir).mkdir(parents=True)
         self.relationships_dir.mkdir(parents=True)
         for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
+                     "author-v1.schema.json", "media-asset-v1.schema.json",
                      "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
                      "relationship-v1.schema.json"):
             (self.schema_dir / name).write_bytes((content.SCHEMAS / name).read_bytes())
@@ -41,6 +42,19 @@ class EditorialCliTests(unittest.TestCase):
         self.assertEqual(loaded, record)
         self.assertEqual(body, "# Body\n")
 
+    def test_author_and_media_schemas_are_registered_for_clean_database_validation(self):
+        schemas, registry = content.load_schema_registry()
+        self.assertIn("author", schemas)
+        self.assertIn("media_asset", schemas)
+        author = {"id": "author:verified", "type": "author", "schema_version": 1,
+                  "display_name": "Example Author",
+                  "provenance": self.provenance()}
+        media = {"id": "media_asset:verified", "type": "media_asset",
+                 "schema_version": 1, "media_type": "image",
+                 "provenance": self.provenance()}
+        self.assertEqual(content.validate_record(author, Path("author.md"), schemas, registry), [])
+        self.assertEqual(content.validate_record(media, Path("media.md"), schemas, registry), [])
+
     def test_unknown_schema_field_rejected(self):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance(),
@@ -53,6 +67,14 @@ class EditorialCliTests(unittest.TestCase):
                    "title":"Test","body_format":"markdown","tag_ids":["tag:missing"],
                    "provenance":self.provenance()}
         self.assertTrue(content.validate_references(article, {}, Path("one.md")))
+
+    def test_author_and_media_references_are_checked_in_clean_database(self):
+        article = {"id": "article:one", "type": "article",
+                   "author_ids": ["author:missing"],
+                   "media_ids": ["media_asset:missing"]}
+        errors = content.validate_references(article, {}, Path("article.md"))
+        self.assertTrue(any("unresolved author_ids reference author:missing" in e for e in errors))
+        self.assertTrue(any("unresolved media_ids reference media_asset:missing" in e for e in errors))
 
     def test_duplicate_identity_rejected(self):
         record = {"id":"article:one","type":"article","schema_version":1,

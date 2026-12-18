@@ -15,6 +15,8 @@ RELATIONSHIPS = ROOT / "database" / "relationships"
 SCHEMAS = ROOT / "schemas" / "phdnews"
 SCHEMA_FILES = {
     "article": "article-v1.schema.json",
+    "author": "author-v1.schema.json",
+    "media_asset": "media-asset-v1.schema.json",
     "discussion_entry": "discussion-entry-v1.schema.json",
     "category": "taxonomy-term-v1.schema.json",
     "tag": "taxonomy-term-v1.schema.json",

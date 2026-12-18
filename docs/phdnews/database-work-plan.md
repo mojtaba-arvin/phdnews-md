@@ -90,3 +90,9 @@ The project is not complete because extraction counts are high or all existing f
 - Article author IDs are source aliases, not the canonical author record IDs. The converter maps each alias through the author's `schema_org_person_uri` source identifier to one of the three canonical author records.
 - One of five article body images resolves through the current media index; four images and one video remain explicit media crosswalk exceptions. The article converter stages clean Markdown article and author records without writing to `database/records/`.
 - The article/author staging command, deterministic check, and schema/reference validator passed in GitHub Actions: 33 articles, three authors, 78 media targets, and 268 taxonomy targets; 114 staged/source-reference records were schema-validated with zero schema, reference, or typed-body-link errors. The full canonical promotion, deterministic rebuild, 612-test suite, and consolidated acceptance report also passed. Media/semantic exceptions remain documented and must be reviewed before promoting these staged article records into `database/records/`.
+
+## Canonical CLI schema registry prerequisite — 2026-12-18
+
+PR #206 adds the versioned author and media-asset schemas to the clean database CLI registry. The CLI test fixtures now load both schemas, and regression tests verify schema validation plus author/media reference validation through the full clean-dataset validator. This enables canonical dataset validation to recognize these record families; it does not itself promote staged records into `database/records/`.
+
+The canonical promotion work remains open under issue #205. The next implementation gate is a deterministic dry-run importer that reconciles taxonomy, articles, authors, media identities, and every internal reference against the canonical dataset before writing.
