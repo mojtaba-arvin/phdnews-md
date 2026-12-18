@@ -67,12 +67,13 @@
     "unresolved_internal_link_occurrences": 0,
     "article_identity_basis": "article:<permalink_key>; mutable slug segments do not define identity",
     "taxonomy_identity_basis": "canonical SHA-256 ID derived from normalized build URI",
-    "tag_id_mapping_basis": "frontmatter tag_ids are positionally aligned with legacy.raw_non_body_projection.tags.nodes for all 33 records",
+    "tag_id_mapping_basis": "extracted tag record id maps to canonical taxonomy SHA-256 ID derived from that record's uri_locator",
     "category_id_mapping_basis": "old category IDs map through the 13 extracted category records and their uri_locator values",
     "author_id_mapping_basis": "article author_ids are extraction aliases derived from the Schema.org Person @id; map them through the extracted author record source_ids entry with namespace schema_org_person_uri to the canonical author record ID",
     "canonical_author_record_ids_preserved": true,
     "author_id_aliases_remapped": true,
-    "source_person_uris_preserved": true
+    "source_person_uris_preserved": true,
+    "tag_id_mapping_authority": "content/taxonomies/tags/*.md"
   },
   "media": {
     "media_url_index_rows": 277,
