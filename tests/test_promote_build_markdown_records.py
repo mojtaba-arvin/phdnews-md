@@ -47,8 +47,8 @@ class CanonicalMarkdownPromotionTests(unittest.TestCase):
 
     def test_empty_markdown_body_has_no_trailing_blank_line(self):
         rendered = markdown_document({"id": "source_record:empty", "type": "source_record"})
-        self.assertTrue(rendered.endswith("\\n"))
-        self.assertFalse(rendered.endswith("\\n\\n"))
+        self.assertTrue(rendered.endswith("\n"))
+        self.assertFalse(rendered.endswith("\n\n"))
 
     def test_relationship_ledgers_merge_same_typed_edge_once(self):
         article_ids = {"a1": "article:a1"}
