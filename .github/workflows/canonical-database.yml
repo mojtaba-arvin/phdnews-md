@@ -105,6 +105,12 @@ jobs:
       - name: Verify deterministic canonical regeneration
         run: make database-check
 
+      - name: Promote validated records into the clean canonical database
+        run: make clean-database-promote
+
+      - name: Verify deterministic clean database promotion
+        run: make clean-database-check
+
       - name: Check generated changes for whitespace errors
         run: git diff --check
 
@@ -128,7 +134,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content relationships generated \
+          git add content relationships generated database/records \
             migration/reports/canonical-database-promotion.json \
             migration/reports/canonical-database-exceptions.jsonl \
             migration/reports/author-identity-candidates.jsonl \
@@ -141,7 +147,8 @@ jobs:
             migration/intermediate/markdown-converted/articles/ \
             migration/intermediate/markdown-converted/authors/ \
             migration/reconciliation/article-html-conversion-report.json \
-            migration/reconciliation/article-staging-validation.json \\\n            migration/reconciliation/clean-database-promotion.json
+            migration/reconciliation/article-staging-validation.json \
+            migration/reconciliation/clean-database-promotion.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."

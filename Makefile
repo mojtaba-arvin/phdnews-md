@@ -110,8 +110,6 @@ content-validate database-validate:
 extraction-content-validate:
 	python3 scripts/phdnews_content.py --records-root content --relationships-root relationships/content validate --allow-unknown-types
 
-CLEAN_DATABASE_PROMOTION_REPORT ?= migration/reconciliation/clean-database-promotion.json
-
 clean-database-promote:
 	python3 scripts/promote_clean_database_records.py --write
 
