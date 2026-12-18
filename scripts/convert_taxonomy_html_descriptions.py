@@ -221,9 +221,9 @@ class LinkResolver:
 class HtmlToMarkdown(HTMLParser):
     KNOWN_TAGS = {
         "h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i",
-        "cite", "a", "blockquote", "address", "br", "hr", "figure", "figcaption", "img", "video", "source", "sup",
-        "span", "table", "thead", "tbody", "tr", "td", "th", "caption",
-        "script", "style",
+        "cite", "a", "blockquote", "address", "br", "hr", "figure", "figcaption",
+        "img", "video", "source", "sup", "span", "table", "thead", "tbody",
+        "tr", "td", "th", "caption", "script", "style",
     }
 
     def __init__(self, resolver: LinkResolver, owner: str):
@@ -336,6 +336,17 @@ class HtmlToMarkdown(HTMLParser):
             self.parts.append("> ")
         elif tag == "br":
             self.parts.append("\n> " if self.blockquote_depth else "  \n")
+        elif tag == "hr":
+            self.blank()
+            self.parts.append("---\\n\\n")
+        elif tag == "sup":
+            self.exceptions.append({
+                "kind": "superscript_semantics_flattened", "owner": self.owner
+            })
+        elif tag == "video":
+            target = self.resolver.resolve_video(attrs.get("src", ""), self.owner)
+            if target:
+                self.parts.append(f"[Video]({target})")
         elif tag == "figure":
             self.blank()
         elif tag == "figcaption":
