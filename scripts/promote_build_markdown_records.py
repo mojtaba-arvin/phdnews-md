@@ -100,7 +100,14 @@ def load_taxonomy(draft_root: Path) -> tuple[list[dict], dict[str, dict], dict[s
 
     paths = sorted(draft_root.rglob("*.md"))
     validation = validate_documents(paths)
-    if not validation["success"] or len(paths) != 268:
+    validation_ok = not (
+        validation["document_errors"]
+        or validation["duplicate_stable_ids"]
+        or validation["duplicate_uri_locators"]
+        or validation["unresolved_internal_references"]
+        or validation["wrong_type_internal_references"]
+    )
+    if not validation_ok or len(paths) != 268 or validation["documents_parsed_and_schema_valid"] != 268:
         raise ValueError("taxonomy draft corpus must contain exactly 268 fully validated documents")
     records, by_id, uri_index = [], {}, defaultdict(list)
     for path in paths:
