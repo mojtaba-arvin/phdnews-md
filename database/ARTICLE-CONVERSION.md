@@ -29,7 +29,7 @@ The converter must support the audited elements: headings h2-h4, paragraphs, bol
 
 ## Media findings
 
-The media rendition index contains 277 URL rows and 38 image asset IDs (274 source paths found, three missing). Of the five images embedded in article bodies, one resolves to a media asset ID and four are not in the index. One video is also not indexed. Keep those five unresolved media references explicit; do not invent media records or silently discard them.
+The media rendition index contains 277 URL rows and 38 image asset IDs (274 source paths found, three missing). Of the five images embedded in article bodies, one resolves to a media asset ID and four are not resolved by the current index. One video is also not resolved by that index. Retain the source URLs as explicit exceptions pending a full crosswalk against all extracted media records; do not invent media records or silently discard them.
 
 ## Metadata mapping
 
