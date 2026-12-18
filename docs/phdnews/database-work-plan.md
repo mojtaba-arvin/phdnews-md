@@ -1,0 +1,63 @@
+# Clean Markdown database implementation work plan
+
+**Goal:** Replace the current extraction-shaped record tree with a curated, renderer-independent Markdown database. Gatsby is not a target runtime or compatibility requirement.
+
+## Current verified baseline
+
+At the inspected `main` revision, canonical-promotion outputs are stored under top-level `content/` and `relationships/`. Article and discussion examples use JSON-formatted frontmatter and retain extensive `legacy`/raw non-body projections, source build paths, and `legacy_html` bodies. The current content CLI also reads from the top-level `content/` directory and its serializer emits JSON frontmatter. These are useful migration artifacts and operational prototypes, but they are not yet the clean YAML-first database defined by the target storage contract.
+
+The repository already has versioned JSON Schemas and architectural documents for domain, presentation, relationships, and loss-aware migration. Their existence does not prove that the source fields have been reconciled or that the records are clean.
+
+## Workstreams and gates
+
+### W0 — Boundary and inventory
+
+- Freeze the meaning of current `content/` and `relationships/` as migration/extraction outputs.
+- Establish `database/` as the clean canonical target.
+- Inventory record families, counts, formats, body types, raw legacy payloads, duplicate identities, unresolved references, and source provenance.
+- Identify records that are editorial content versus presentation configuration versus migration evidence.
+- **Exit:** reproducible inventory with exact revision, counts, representative samples, and no silent reclassification.
+
+### W1 — Canonical model and format
+
+- Reconcile the current schemas with the clean entity model.
+- Freeze YAML 1.2 frontmatter and a renderer-neutral body grammar.
+- Define stable canonical ID strategy and deterministic file naming.
+- Define taxonomy normalization, author identity, media, discussion trees, and typed relationship rules.
+- **Exit:** parser/serializer conformance fixtures, round-trip determinism, schema validation, and migration mapping rules.
+
+### W2 — Curated migration
+
+- Import each entity family into `database/records/` through a versioned, idempotent importer.
+- Normalize article bodies from legacy HTML to semantic Markdown and typed blocks.
+- Deduplicate entities using source identity and reviewed equivalence rules, never display labels alone.
+- Reconcile taxonomy memberships, author attribution, discussion parentage, media references, page/presentation contracts, and source exceptions.
+- Preserve raw source evidence separately; never place bulky GraphQL/page-data wrappers into canonical records.
+- **Exit:** every source record has an explicit disposition; all canonical references resolve; critical exceptions are closed or explicitly accepted with owner rationale.
+
+### W3 — Database operations
+
+- Make `read/list/search/create/update/reply/validate/export` operate only on `database/`.
+- Require optimistic concurrency and PR-based writes.
+- Generate indexes deterministically from the clean records.
+- **Exit:** full integration tests against fixtures and a representative migrated dataset.
+
+### W4 — Consumer contract
+
+- Export a pinned database snapshot with its exact Git SHA and schema versions.
+- Define a consumer adapter independent of a particular framework.
+- Add Fastfeed/Astra integration only as a separate consumer adapter; it must not alter canonical records or introduce runtime dependence on Gatsby.
+- **Exit:** consumer conformance test proving that the same pinned database revision can be consumed without writing back into the source database.
+
+## Acceptance criteria
+
+The project is not complete because extraction counts are high or all existing files pass their current validator. Completion requires:
+1. a clean YAML-first canonical database with renderer-neutral Markdown bodies;
+2. a complete source-to-canonical disposition ledger;
+3. no duplicate canonical identities;
+4. zero dangling internal references;
+5. documented and tested body grammar and parser round trips;
+6. traceable provenance and explicit unresolved exceptions;
+7. deterministic projections from an exact commit SHA;
+8. operational content read/write tools targeting the clean database only;
+9. consumer independence demonstrated without Gatsby.
