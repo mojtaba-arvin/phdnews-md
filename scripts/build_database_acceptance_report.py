@@ -189,6 +189,11 @@ def build_report(
         ],
         "identity_boundary": promotion.get("identity_boundary"),
         "additional_scope_boundary": additional.get("scope_boundary"),
+        "source_validation": additional.get("source_validation", {}),
+        "navigation_call_sites": additional.get("menus", {}),
+        "advertising_inventory": additional.get("advertising", {}),
+        "media_inventory": additional.get("media", {}),
+        "design_inventory": additional.get("design", {}),
     }
 
 
