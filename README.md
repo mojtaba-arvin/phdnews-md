@@ -37,7 +37,7 @@ See the [clean database work plan](docs/phdnews/database-work-plan.md), [databas
 
 The public Agent Skill catalog is maintained at [`.agents/skills/README.md`](.agents/skills/README.md). Read [Gateway operation routing](docs/gateway-operation-routing.md) before privileged repository administration; routine GitHub collaboration should use the connected GitHub integration when it supports the exact action.
 
-Use this template to create a repository with the managed baseline. The initializer binds trusted identity to the numeric GitHub user ID; no Organization is required for a personal repository. The template must be enabled before adopters can use it. Organization Projects v2 (GH-018) is an optional organization capability, not a prerequisite for personal repositories.
+Use this template to create a repository with the managed baseline. The initializer binds trusted identity to the numeric GitHub user ID; no Organization is required for a personal repository. Template enabled is a prerequisite before adopters can use it. Organization Projects v2 (GH-018) is an optional organization capability, not a prerequisite for personal repositories.
 
 The standard Gateway path supports both Personal and Organization-owned destinations. Keep any emergency/developer fallback explicitly separate from the standard Gateway path and subject to the target repository's permissions and governance.
 
