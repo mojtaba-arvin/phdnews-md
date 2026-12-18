@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from promote_build_markdown_records import (
     author_id_from_uri,
     build_relationships,
+    build_taxonomy_membership_indexes,
     markdown_document,
     normalize_uri,
     parse_frontmatter,
@@ -67,6 +68,30 @@ class CanonicalMarkdownPromotionTests(unittest.TestCase):
         self.assertEqual(records[0]["relationship_metadata"]["observation_counts_by_ledger"], {
             "build_relationship_ledger": 2,
             "taxonomy_membership_ledger": 3,
+        })
+
+    def test_taxonomy_membership_indexes_include_topic_and_reply_edges(self):
+        relationships = [
+            {"relationship_type": relation, "from": {"id": source}, "to": {"id": target}}
+            for relation, source, target in (
+                ("has_article", "category:c1", "article:a1"),
+                ("tag_reference", "article:a1", "tag:t1"),
+                ("has_topic", "tag:t1", "discussion_entry:d1"),
+                ("has_reply", "tag:t1", "discussion_entry:d2"),
+                ("commented_on", "discussion_entry:d1", "source_record:s1"),
+            )
+        ]
+        forward, reverse = build_taxonomy_membership_indexes(relationships)
+        self.assertEqual(forward, {
+            "article:a1": ["tag:t1"],
+            "category:c1": ["article:a1"],
+            "tag:t1": ["discussion_entry:d1", "discussion_entry:d2"],
+        })
+        self.assertEqual(reverse, {
+            "article:a1": ["category:c1"],
+            "discussion_entry:d1": ["tag:t1"],
+            "discussion_entry:d2": ["tag:t1"],
+            "tag:t1": ["article:a1"],
         })
 
     def test_unresolved_endpoint_is_preserved_as_exception(self):
