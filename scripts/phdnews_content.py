@@ -97,7 +97,11 @@ def parse_document(path: Path) -> tuple[dict[str, Any], str]:
     return record, body
 
 def serialize_document(record: dict[str, Any], body: str) -> str:
-    frontmatter = yaml.safe_dump(record, allow_unicode=True, sort_keys=False, default_flow_style=False, width=1000)\n    return "---\\n" + frontmatter + "---\\n\\n" + body.rstrip() + "\\n"
+    frontmatter = yaml.safe_dump(
+        record, allow_unicode=True, sort_keys=False,
+        default_flow_style=False, width=1000
+    )
+    return "---\n" + frontmatter + "---\n\n" + body.rstrip() + "\n"
 
 def load_schema_registry():
     envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
@@ -114,9 +118,8 @@ def validate_record(record, path, schemas, registry):
 
 def record_files():
     paths = list(CONTENT.rglob("*.md"))
-    relationship_dir = ROOT / "relationships" / "content"
-    if relationship_dir.exists():
-        paths.extend(relationship_dir.rglob("*.md"))
+    if RELATIONSHIPS.exists():
+        paths.extend(RELATIONSHIPS.rglob("*.md"))
     return sorted(paths)
 
 def load_dataset():
@@ -299,6 +302,10 @@ def command_reply(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--records-root", type=Path, default=CONTENT,
+                        help="Record root; defaults to database/records")
+    parser.add_argument("--relationships-root", type=Path, default=RELATIONSHIPS,
+                        help="Relationship root; defaults to database/relationships")
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list"); listing.add_argument("--type", choices=sorted(SCHEMA_FILES)); listing.add_argument("--tag-id"); listing.set_defaults(func=command_list)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
@@ -310,7 +317,10 @@ def build_parser():
     return parser
 
 def main():
+    global CONTENT, RELATIONSHIPS
     args = build_parser().parse_args()
+    CONTENT = args.records_root if args.records_root.is_absolute() else ROOT / args.records_root
+    RELATIONSHIPS = args.relationships_root if args.relationships_root.is_absolute() else ROOT / args.relationships_root
     try: args.func(args)
     except (ContentError, OSError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr); return 2
