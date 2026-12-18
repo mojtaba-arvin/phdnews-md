@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -60,8 +60,6 @@ discussion-render-check:
 migration-database-promote:
 	python3 scripts/promote_build_markdown_records.py
 	python3 scripts/promote_additional_canonical_records.py
-
-database-promote: migration-database-promote
 
 migration-database-check:
 	python3 scripts/promote_build_markdown_records.py --check
