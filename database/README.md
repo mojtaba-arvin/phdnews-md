@@ -86,6 +86,8 @@ A record family is cut over only after its schema, parser, reference validation,
 
 A consumer receives a repository revision or exported snapshot and declares supported schema/body-grammar versions. It may generate HTML, API data, search indexes, feeds, or other projections. A consumer must not write renderer-specific state back into canonical records. Gatsby is not a target dependency. Fastfeed/Astra integration is a separate adapter and must pin the exact database SHA it consumes.
 
-## Current milestone
+## Current population
 
-This first architecture increment establishes the boundary and target format. It does **not** claim that records have already been curated, normalized, moved, or accepted. See [the database work plan](../docs/phdnews/database-work-plan.md) for staged implementation and acceptance gates.
+The initial taxonomy canary contains five curated tag records under `records/taxonomy/tags/`. They use YAML frontmatter, deterministic canonical IDs, source aliases, and concise provenance. The canary intentionally excludes raw legacy projections and empty SEO fields. It is not yet a complete taxonomy migration; categories and the remaining tags are still awaiting reconciliation and import.
+
+This first increment establishes the boundary, target format, and a small real-data canary. It does **not** claim that the full dataset has been curated, normalized, moved, or accepted. See [the database work plan](../docs/phdnews/database-work-plan.md) for staged implementation and acceptance gates.
