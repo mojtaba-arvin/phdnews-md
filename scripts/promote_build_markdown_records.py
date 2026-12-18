@@ -333,6 +333,24 @@ def build_relationships(build_rows: list[dict], membership_rows: list[dict],
     return records, exceptions
 
 
+def build_taxonomy_membership_indexes(relationships: list[dict]) -> tuple[dict, dict]:
+    # The membership ledger contains both article taxonomy and discussion topic/reply
+    # associations. Keep all four typed membership relations in both directions.
+    membership_types = {"has_article", "tag_reference", "has_topic", "has_reply"}
+    forward, reverse = defaultdict(set), defaultdict(set)
+    for relationship in relationships:
+        if relationship["relationship_type"] not in membership_types:
+            continue
+        source_id = relationship["from"]["id"]
+        target_id = relationship["to"]["id"]
+        forward[source_id].add(target_id)
+        reverse[target_id].add(source_id)
+    return (
+        {key: sorted(value) for key, value in sorted(forward.items())},
+        {key: sorted(value) for key, value in sorted(reverse.items())},
+    )
+
+
 def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[dict[str, str], dict]:
     taxonomy, taxonomy_by_id, taxonomy_uri = load_taxonomy(taxonomy_root)
     article_ir = json.loads((input_dir / "build-article-records.json").read_text(encoding="utf-8"))
@@ -632,18 +650,12 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     adjacency = {key: {"outgoing": sorted(value["outgoing"]), "incoming": sorted(value["incoming"])}
                  for key, value in sorted(adjacency.items())}
 
-    taxonomy_forward, taxonomy_reverse = defaultdict(list), defaultdict(list)
-    for relationship in relationships:
-        if relationship["relationship_type"] in {"tag_reference", "has_article"}:
-            taxonomy_forward[relationship["from"]["id"]].append(relationship["to"]["id"])
-            taxonomy_reverse[relationship["to"]["id"]].append(relationship["from"]["id"])
+    taxonomy_forward, taxonomy_reverse = build_taxonomy_membership_indexes(relationships)
     files["generated/relationships/forward-index.json"] = json_bytes(forward)
     files["generated/relationships/reverse-index.json"] = json_bytes(reverse)
     files["generated/relationships/adjacency-index.json"] = json_bytes(adjacency)
-    files["generated/relationships/taxonomy-membership-by-source.json"] = json_bytes(
-        {key: sorted(set(value)) for key, value in sorted(taxonomy_forward.items())})
-    files["generated/relationships/taxonomy-membership-by-target.json"] = json_bytes(
-        {key: sorted(set(value)) for key, value in sorted(taxonomy_reverse.items())})
+    files["generated/relationships/taxonomy-membership-by-source.json"] = json_bytes(taxonomy_forward)
+    files["generated/relationships/taxonomy-membership-by-target.json"] = json_bytes(taxonomy_reverse)
 
     author_field_rows = load_csv(ROOT / "migration/mappings/author-relationship-build-field-map.csv")
     author_candidates = [row for row in author_field_rows if row.get("canonical_entity") == "author_projection"]
