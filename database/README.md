@@ -1,6 +1,6 @@
 # PhDNews Markdown Database
 
-**Status:** Clean database implementation in progress. This directory is the future canonical data store; the existing extracted records are not promoted to it merely by being Markdown files.
+**Status:** Core canonical records are implemented and validated; the full database migration remains in progress. This directory is the renderer-independent source of truth for record families that have passed their promotion gates.
 
 ## Purpose
 
@@ -88,6 +88,6 @@ A consumer receives a repository revision or exported snapshot and declares supp
 
 ## Current population
 
-The clean taxonomy now contains 223 canonical records: 219 tags and four categories. The 219 tags include the five-record canary and 214 description-free tags from batch 001; four description-free categories were added in category batch 001. See the [canary notes](../docs/phdnews/taxonomy-canary.md), [tag batch report](../migration/reconciliation/taxonomy-tag-batch-001.json), and [category batch report](../migration/reconciliation/taxonomy-category-batch-001.json). Raw legacy projections are excluded. Thirty-six tags and nine categories with HTML descriptions remain held for semantic conversion and internal-link reconciliation.
+The clean database currently contains 382 canonical core records: 33 articles, three authors, 78 media assets, 255 tags, and 13 categories. All 268 taxonomy terms are represented. Forty-six taxonomy descriptions were converted to Markdown and promoted (45 new taxonomy records plus one description added to the existing canary). The deterministic promotion report records the pinned source/build revisions and input digest at [clean-database-promotion.json](../migration/reconciliation/clean-database-promotion.json).
 
-This first increment establishes the boundary, target format, and a small real-data canary. It does **not** claim that the full dataset has been curated, normalized, moved, or accepted. See [the database work plan](../docs/phdnews/database-work-plan.md) for staged implementation and acceptance gates.
+The importer validated all 382 records with zero schema errors, zero dangling references, and zero malformed or unresolved typed body links. Article records remain in draft status for editorial review. Media records preserve source identity and rights/provenance metadata; unresolved renditions and external media exceptions remain documented rather than guessed. Discussions and other non-core record families are not included in this 382-record count. See [the database work plan](../docs/phdnews/database-work-plan.md) for remaining migration gates.

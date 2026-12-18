@@ -89,10 +89,20 @@ The project is not complete because extraction counts are high or all existing f
 - Article tag IDs are mapped through the extracted tag records' stable IDs and `uri_locator` values; category IDs map through the 13 extracted category records. This avoids inferring identity from array order.
 - Article author IDs are source aliases, not the canonical author record IDs. The converter maps each alias through the author's `schema_org_person_uri` source identifier to one of the three canonical author records.
 - One of five article body images resolves through the current media index; four images and one video remain explicit media crosswalk exceptions. The article converter stages clean Markdown article and author records without writing to `database/records/`.
-- The article/author staging command, deterministic check, and schema/reference validator passed in GitHub Actions: 33 articles, three authors, 78 media targets, and 268 taxonomy targets; 114 staged/source-reference records were schema-validated with zero schema, reference, or typed-body-link errors. The full canonical promotion, deterministic rebuild, 612-test suite, and consolidated acceptance report also passed. Media/semantic exceptions remain documented and must be reviewed before promoting these staged article records into `database/records/`.
+- The article/author staging command, deterministic check, and schema/reference validator passed in GitHub Actions: 33 articles, three authors, 78 media targets, and 268 taxonomy targets; 114 staged/source-reference records were schema-validated with zero schema, reference, or typed-body-link errors. The extraction-shaped promotion, deterministic rebuild, repository test suite, and consolidated acceptance report also passed. Media/semantic exceptions remain documented; the staged articles were subsequently promoted as draft records only after the clean-database importer validated their references.
 
 ## Canonical CLI schema registry prerequisite — 2026-12-18
 
 PR #206 adds the versioned author and media-asset schemas to the clean database CLI registry. The CLI test fixtures now load both schemas, and regression tests verify schema validation plus author/media reference validation through the full clean-dataset validator. This enables canonical dataset validation to recognize these record families; it does not itself promote staged records into `database/records/`.
 
-The canonical promotion work remains open under issue #205. The next implementation gate is a deterministic dry-run importer that reconciles taxonomy, articles, authors, media identities, and every internal reference against the canonical dataset before writing.
+The schema-registry prerequisite was merged in PR #206 and tracked by issue #205. The complete core-record importer and promotion are tracked under issue #207.
+
+
+## Core canonical record promotion — PR #208
+
+- Added `scripts/promote_clean_database_records.py` with dry-run, atomic write, and deterministic check modes. It reconciles source taxonomy IDs, staged taxonomy descriptions, articles, authors, and media assets against the existing canonical dataset before writing.
+- Promoted 382 records into `database/records/`: 33 articles, three authors, 78 media assets, 255 tags, and 13 categories.
+- Promoted 46 Markdown taxonomy descriptions: 45 newly created taxonomy records and one body update to the existing canary. Existing curated taxonomy metadata was preserved.
+- The pinned input digest is `69f1776a5d8567900ba3c29bc3f71c3e45a0066f34f3e5c67e2ef2918e5cfb87`; source revision `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`, Build revision `31e75b2f20d89b7b19db34a005246ea83cd8fae3`.
+- Clean-database validation reported 382 validated records, zero schema errors, zero reference errors, and zero typed body-link errors. The deterministic check passed after promotion.
+- Articles remain draft records with migration review state; no publication is inferred. Media exceptions remain documented. This increment does not complete discussion, presentation, navigation, advertising, design, or site-settings migration, nor does it complete the editorial read/write/export toolchain.
