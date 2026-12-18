@@ -173,7 +173,7 @@ def validate_references(record, records, path):
 def validate_body_links(body, records, path):
     errors = []
     target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
-    pattern = re.compile(r"\\]\\((phdnews://[^)\\s]+)(?:\\s+\\\"[^\\\"]*\\\")?\\)")
+    pattern = re.compile(r"\]\((phdnews://[^)\s]+)\)")
     for match in pattern.finditer(body or ""):
         destination = match.group(1)
         parsed = re.fullmatch(r"phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?", destination)
