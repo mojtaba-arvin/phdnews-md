@@ -42,9 +42,10 @@ Do not copy the extraction-only `legacy` object, raw GraphQL projections, raw Sc
 ```sh
 make article-html-stage
 make article-html-check
+make article-html-validate
 ```
 
-These commands create clean-format article and author records only under `migration/intermediate/markdown-converted/`. They do not update `database/records/` or publish articles. The canonical database workflow runs both commands, checks the complete repository suite and deterministic promotion, and commits the generated staging records and reports to the PR branch.
+These commands create clean-format article and author records only under `migration/intermediate/markdown-converted/`. They do not update `database/records/` or publish articles. The canonical database workflow runs these commands, validates staged article/author schemas and all available typed references, checks the complete repository suite and deterministic promotion, and commits the generated staging records and reports to the PR branch.
 
 ## Staging and acceptance
 
