@@ -91,6 +91,17 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         }])
         self.assertEqual(mapping[normalize_media_url(url)], media_id)
 
+    def test_ambiguous_media_record_urls_are_not_guessed(self):
+        url = "https://cdn.example/shared-image.jpg"
+        ambiguities = []
+        mapping = build_media_map([], [
+            {"id": "media_asset:asset-a", "source_url": url},
+            {"id": "media_asset:asset-b", "source_url": url},
+        ], ambiguities)
+        self.assertNotIn(normalize_media_url(url), mapping)
+        self.assertEqual(len(ambiguities), 1)
+        self.assertEqual(ambiguities[0]["kind"], "ambiguous_media_record_source_url")
+
     def test_media_records_crosswalk_source_urls(self):
         media_id = "remote-asset-42"
         url = "https://phdnews.github.io/m/i/asset-42/original.jpg"
