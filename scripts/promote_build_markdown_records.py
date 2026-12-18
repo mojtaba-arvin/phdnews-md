@@ -133,6 +133,8 @@ def load_taxonomy(draft_root: Path) -> tuple[list[dict], dict[str, dict], dict[s
             "slug": draft.get("slug"),
             "description": draft.get("description"),
             "uri_locator": uri,
+            "aliases": draft.get("aliases"),
+            "parent_ids": draft.get("parent_ids"),
             "seo": {
                 "title": (draft.get("seo") or {}).get("title"),
                 "meta_description": (draft.get("seo") or {}).get("meta_description"),
