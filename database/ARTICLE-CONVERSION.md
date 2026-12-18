@@ -1,6 +1,6 @@
 # Article HTML conversion and canonicalization contract
 
-**Status:** Source audit, article/author staging converter, and unit fixtures are implemented. The full staging run, test execution, and schema/reference validation remain pending.
+**Status:** Source audit, article/author staging converter, and unit fixtures are implemented. The first GitHub Actions run successfully staged and deterministically checked all article/author outputs; full canonical promotion and schema/reference acceptance remain pending.
 
 ## Source inventory
 
