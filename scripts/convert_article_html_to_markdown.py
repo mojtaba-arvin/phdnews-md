@@ -109,6 +109,27 @@ def build_tag_id_map(article_fronts: list[dict], taxonomy_routes: dict) -> dict:
     return mapping
 
 
+def build_author_id_map(author_fronts: list[dict]) -> dict:
+    mapping = {}
+    for front in author_fronts:
+        canonical_id = front.get("id", "")
+        if not canonical_id.startswith("author:"):
+            raise ValueError(f"unexpected author identity: {canonical_id!r}")
+        mapping[canonical_id] = canonical_id
+        for source_id in front.get("source_ids", []):
+            if source_id.get("namespace") != "schema_org_person_uri":
+                continue
+            value = str(source_id.get("value", ""))
+            match = re.search(r"/person/([0-9a-f]{32})$", value)
+            if not match:
+                continue
+            legacy_alias = "author:jsonld-" + match.group(1)
+            if legacy_alias in mapping and mapping[legacy_alias] != canonical_id:
+                raise ValueError(f"author source URI maps to multiple canonical records: {legacy_alias}")
+            mapping[legacy_alias] = canonical_id
+    return mapping
+
+
 def map_relationship_ids(values: list[str], mapping: dict, owner: str, kind: str) -> list[str]:
     result = []
     for value in values:
@@ -220,7 +241,7 @@ def build_article_record(
     source_path: str,
     category_id_map: dict,
     tag_id_map: dict,
-    author_ids: set,
+    author_id_map: dict,
     media_urls: dict,
 ):
     identity = front.get("id", "")
@@ -230,10 +251,9 @@ def build_article_record(
     if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
         raise ValueError(f"unsafe article permalink key: {key!r}")
 
-    author_refs = list(front.get("author_ids", []))
-    missing_authors = sorted(set(author_refs) - author_ids)
-    if missing_authors:
-        raise ValueError(f"unmapped author references in {identity}: {missing_authors}")
+    author_refs = map_relationship_ids(
+        list(front.get("author_ids", [])), author_id_map, identity, "author"
+    )
 
     categories = map_relationship_ids(
         list(front.get("category_ids", [])), category_id_map, identity, "category"
@@ -411,7 +431,7 @@ def convert_all(
             source_path,
             category_id_map,
             tag_id_map,
-            author_ids,
+            author_id_map,
             media_urls,
         )
         parser_exceptions.extend(seo_exceptions)
@@ -464,6 +484,7 @@ def convert_all(
             "author_records": len(author_outputs),
             "category_source_records": len(category_id_map),
             "legacy_tag_ids_mapped": len(tag_id_map),
+            "author_id_aliases_mapped": len(author_id_map),
             "media_url_mappings": len(media_urls),
             "media_asset_ids_mapped": len(set(media_urls.values())),
         },
