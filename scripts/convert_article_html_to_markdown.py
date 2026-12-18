@@ -28,6 +28,7 @@ from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     load_csv,
     load_media_records,
     normalize_media_url,
+    normalize_route,
 )
 
 ARTICLE_CONVERTER_VERSION = "article-html-to-markdown/0.1.0"
@@ -98,9 +99,7 @@ def build_tag_id_map(article_fronts: list[dict], taxonomy_routes: dict) -> dict:
             uri = node.get("uri") if isinstance(node, dict) else None
             if not uri:
                 raise ValueError(f"tag node lacks URI in {front.get('id')}: {node!r}")
-            route = "/" + uri.lstrip("/")
-            if not route.endswith("/"):
-                route += "/"
+            route, _fragment = normalize_route(uri)
             if route not in taxonomy_routes:
                 raise ValueError(f"article tag URI is absent from taxonomy index: {uri}")
             new_id = canonical_taxonomy_id({"term_type": "hashtag", "term_uri": uri})
@@ -378,13 +377,9 @@ def convert_all(
             "term_uri": uri,
         })
 
-    taxonomy_routes = {
-        "/" + row["term_uri"].lstrip("/").rstrip("/") + "/"
-        for row in taxonomy_rows
-    }
+    taxonomy_routes = {normalize_route(row["term_uri"])[0] for row in taxonomy_rows}
     tag_id_map = build_tag_id_map(article_fronts, taxonomy_routes)
 
-    author_fronts = []
     author_outputs = {}
     author_ids = set()
     for path in author_files:
