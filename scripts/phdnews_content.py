@@ -247,6 +247,23 @@ def command_create_article(args):
         if field in payload: record[field] = payload[field]
     write_new(record, body, target_path("article", suffix))
 
+def find_extraction_tag_candidate(name, slug=None):
+    extraction_tags = ROOT / "content" / "taxonomies" / "tags"
+    if not extraction_tags.exists():
+        return None
+    for path in sorted(extraction_tags.rglob("*.md")):
+        try:
+            record, _body = parse_document(path)
+        except (OSError, ContentError) as exc:
+            raise ContentError(f"cannot safely inspect extraction taxonomy record {path}: {exc}") from exc
+        if record.get("type") != "tag":
+            continue
+        same_name = isinstance(record.get("name"), str) and record["name"].casefold() == name.casefold()
+        same_slug = bool(slug) and record.get("slug") == slug
+        if same_name or same_slug:
+            return path
+    return None
+
 def command_create_tag(args):
     name = args.name.strip()
     if not name: raise ContentError("tag name cannot be empty")
@@ -254,6 +271,12 @@ def command_create_tag(args):
     if errors: raise ContentError("\n".join(errors[:30]))
     matches = [r[0] for r in records.values() if r[0].get("type") == "tag" and r[0].get("name", "").casefold() == name.casefold()]
     if matches: raise ContentError(f"tag already exists; use stable ID {matches[0]['id']}")
+    extraction_match = find_extraction_tag_candidate(name, args.slug)
+    if extraction_match:
+        raise ContentError(
+            f"matching tag exists in uncurated extraction output at {extraction_match}; "
+            "reconcile/import that source term instead of creating a duplicate"
+        )
     suffix = uuid.uuid4().hex
     record = {"id": f"tag:{suffix}", "type": "tag", "schema_version": 1,
               "name": name, "provenance": {"origin": "editorial", "recorded_at": now()}}
