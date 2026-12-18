@@ -60,9 +60,11 @@ discussion-render-check:
 # Generate canonical Markdown records and typed relationship indexes from pinned Build evidence.
 database-promote:
 	python3 scripts/promote_build_markdown_records.py
+	python3 scripts/promote_additional_canonical_records.py
 
 database-check:
 	python3 scripts/promote_build_markdown_records.py --check
+	python3 scripts/promote_additional_canonical_records.py --check
 
 
 # TEST_LOG must point to the successful full-suite log; run after database-check and git diff --check.
