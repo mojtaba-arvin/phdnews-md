@@ -1,6 +1,6 @@
 checkpoint_version: "2"
 run_id: phdnews-migration-20261214-044
-state: taxonomy_route_payloads_materialized_and_taxonomy_markdown_drafts_full_corpus_validated
+state: database_migration_in_progress_renderer_explicitly_out_of_scope
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
@@ -283,7 +283,6 @@ incomplete:
   - acquire_the_eight_external_vazir_font_variants
   - canonical_markdown_schema_and_full_markdown_database_generation
   - database_relationship_integrity_and_content_reconciliation
-  - full_renderer_check_against_local_checkout
 ci:
   github_actions: intentionally_disabled_by_repository_owner
   reason: private_repository_on_free_plan
@@ -312,7 +311,7 @@ validation:
   repository_unit_test_count: 515
   taxonomy_markdown_draft_validation_success_for_268: true
   taxonomy_markdown_draft_validation_documents: 268
-next_step: continue taxonomy membership reconciliation without inventing WordPress IDs or foreign keys; retain the 268-document validation report and 515-test local suite result as completed evidence
+next_step: complete database-only work: reconcile typed relationships, author identity boundaries, canonical Markdown generation and referential-integrity indexes; do not implement a website renderer
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
@@ -359,3 +358,15 @@ content_media_copy_checkpoint:
   unresolved_exact_source_paths: 3
   unresolved_url_occurrences: 30
   ci: intentionally_disabled_by_repository_owner
+
+scope_decision:
+  product_goal: git_based_markdown_content_database
+  website_renderer: explicitly_out_of_scope
+  renderer_contract_status: historical_source_analysis_only_not_a_database_acceptance_gate
+  retained_source_material: route_payloads_templates_components_and_page_data_are_evidence_inputs_only
+  database_acceptance:
+    - canonical_records_and_versioned_schemas
+    - stable_author_identity_without_name_based_joins
+    - typed_relationship_records_and_integrity_indexes
+    - deterministic_rebuild_and_validation
+    - unresolved_external_database_ids_recorded_as_explicit_exceptions
