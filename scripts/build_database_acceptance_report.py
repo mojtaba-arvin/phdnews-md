@@ -19,6 +19,7 @@ def build_report(
     taxonomy: dict[str, Any],
     membership: dict[str, Any],
     media: dict[str, Any],
+    additional: dict[str, Any],
     test_log: str,
     media_errors: list[str],
     deterministic_check_passed: bool,
@@ -67,6 +68,13 @@ def build_report(
         and media_summary.get("affected_url_occurrences") == 30
     )
 
+    additional_integrity = additional.get("integrity", {})
+    additional_passed = bool(additional_integrity.get("success"))
+    webp_only_fallbacks = media_summary.get("webp_only_fallbacks", 0)
+    media_status = "passed_with_documented_exception" if media_passed and webp_only_fallbacks else (
+        "passed" if media_passed else "failed"
+    )
+
     checks = {
         "repository_test_suite": {"status": "passed" if tests_passed else "failed", "test_count": test_count},
         "taxonomy_drafts": {"status": "passed" if taxonomy_passed else "failed", "documents": taxonomy_count},
@@ -76,10 +84,21 @@ def build_report(
             "dispositions": dispositions,
         },
         "media_fallbacks": {
-            "status": "passed" if media_passed else "failed",
+            "status": media_status,
             "fallback_count": fallback_count,
             "affected_url_occurrences": media_summary.get("affected_url_occurrences", 0),
             "validation_errors": media_errors,
+        },
+        "additional_canonical_promotion": {
+            "status": "passed" if additional_passed else "failed",
+            "schema_validated_records": additional_integrity.get("schema_validated_records", 0),
+            "reference_errors": additional_integrity.get("reference_errors", 0),
+            "menus": additional.get("menus", {}).get("canonical_records", 0),
+            "icons": additional.get("icons", {}).get("canonical_records", 0),
+            "creatives": additional.get("advertising", {}).get("creative_records", 0),
+            "placements": additional.get("advertising", {}).get("placement_records", 0),
+            "media_assets": additional.get("media", {}).get("canonical_records", 0),
+            "design_tokens": additional.get("design", {}).get("design_token_records", 0),
         },
         "canonical_promotion": {
             "status": "passed" if promotion_passed else "failed",
@@ -99,12 +118,19 @@ def build_report(
             "command": "git diff --check",
         },
     }
-    success = all(item["status"] == "passed" for item in checks.values())
+    allowed_statuses = {"passed", "passed_with_documented_exception"}
+    success = all(item["status"] in allowed_statuses for item in checks.values())
     authors = promotion.get("authors", {})
     discussions = promotion.get("discussions", {})
+    additional_open_exceptions = additional.get("exceptions", {}).get("open", 0)
+    report_status = "passed_with_documented_exceptions" if success and (additional_open_exceptions or media_status != "passed") else (
+        "passed" if success else "failed"
+    )
+    additional_relationships = additional.get("relationships", {}).get("canonical_records", 0)
+    additional_record_count = max(0, additional_integrity.get("schema_validated_records", 0) - additional_relationships)
     return {
         "schema_version": 1,
-        "status": "passed" if success else "failed",
+        "status": report_status,
         "source": promotion.get("source", {}),
         "checks": checks,
         "canonical_records": {
@@ -117,13 +143,25 @@ def build_report(
             "discussion_roots": discussions.get("roots", 0),
             "discussion_replies": discussions.get("replies", 0),
             "discussion_container_records": discussions.get("container_record", 0),
+            "menus": additional.get("menus", {}).get("canonical_records", 0),
+            "icons": additional.get("icons", {}).get("canonical_records", 0),
+            "icon_maps": additional.get("icons", {}).get("icon_map_records", 0),
+            "creatives": additional.get("advertising", {}).get("creative_records", 0),
+            "placements": additional.get("advertising", {}).get("placement_records", 0),
+            "media_assets": additional.get("media", {}).get("canonical_records", 0),
+            "site_settings": additional.get("site_settings", {}).get("canonical_records", 0),
+            "design_tokens": additional.get("design", {}).get("design_token_records", 0),
+            "themes": additional.get("design", {}).get("theme_records", 0),
+            "additional_records_excluding_relationships": additional_record_count,
+            "total_canonical_records_excluding_relationships": 1273 + additional_record_count,
         },
         "relationship_indexes": {
             "canonical_unique_edges": relationships.get("canonical_unique_edges", 0),
             "forward_sources": relationships.get("forward_sources", 0),
             "reverse_targets": relationships.get("reverse_targets", 0),
             "adjacency_nodes": relationships.get("adjacency_nodes", 0),
-            "index_files": 5,
+            "index_files": 5 + 3,
+            "presentation_relationships": additional_relationships,
         },
         "explicit_identity_and_source_boundaries": {
             "wordpress_database_ids_verified": authors.get("wordpress_database_ids_verified", 0),
@@ -133,7 +171,13 @@ def build_report(
             "special_discussion_container_body": "unavailable_in_pinned_build",
             "missing_exact_media_variants": media_summary.get("missing_exact_paths", 0),
             "same_identity_media_fallbacks_verified": fallback_count,
+            "webp_only_fallbacks": webp_only_fallbacks,
+            "external_fonts_unresolved": additional.get("media", {}).get("external_fonts_unresolved", 0),
+            "advertiser_records_not_inferred": additional.get("advertising", {}).get("advertiser_records", 0),
+            "campaign_records_not_inferred": additional.get("advertising", {}).get("campaign_records", 0),
+            "ad13_active_placement_unconfirmed": additional.get("advertising", {}).get("ad13_active_placement_unconfirmed", True),
         },
+        "exception_counts": additional.get("exceptions", {}),
         "supporting_reports": [
             "migration/reports/taxonomy-markdown-draft-validation.json",
             "migration/reports/taxonomy-membership-reconciliation.json",
@@ -141,8 +185,10 @@ def build_report(
             "migration/reports/canonical-database-promotion.json",
             "migration/reports/canonical-database-exceptions.jsonl",
             "migration/reports/author-identity-candidates.jsonl",
+            "migration/reports/additional-canonical-promotion.json",
         ],
         "identity_boundary": promotion.get("identity_boundary"),
+        "additional_scope_boundary": additional.get("scope_boundary"),
     }
 
 
@@ -159,16 +205,17 @@ def main() -> int:
     taxonomy = load(ROOT / "migration/reports/taxonomy-markdown-draft-validation.json")
     membership = load(ROOT / "migration/reports/taxonomy-membership-reconciliation.json")
     media = load(ROOT / "migration/reports/content-media-format-fallbacks.json")
+    additional = load(ROOT / "migration/reports/additional-canonical-promotion.json")
     media_errors = validate_media_fallbacks(media, ROOT)
     report = build_report(
-        promotion, taxonomy, membership, media,
+        promotion, taxonomy, membership, media, additional,
         args.test_log.read_text(encoding="utf-8"),
         media_errors, args.deterministic_check_passed, args.whitespace_check_passed,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
-    return 0 if report["status"] == "passed" else 1
+    return 0 if report["status"] in {"passed", "passed_with_documented_exceptions"} else 1
 
 
 if __name__ == "__main__":
