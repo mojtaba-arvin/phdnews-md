@@ -338,7 +338,7 @@ class HtmlToMarkdown(HTMLParser):
             self.parts.append("\n> " if self.blockquote_depth else "  \n")
         elif tag == "hr":
             self.blank()
-            self.parts.append("---\\n\\n")
+            self.parts.append("---\n\n")
         elif tag == "sup":
             self.exceptions.append({
                 "kind": "superscript_semantics_flattened", "owner": self.owner
