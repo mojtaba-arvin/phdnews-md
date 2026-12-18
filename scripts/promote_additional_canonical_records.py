@@ -390,7 +390,7 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
             "id": asset_id, "type": "media_asset", "schema_version": 1,
             "media_type": media_type_for_mime(mime_type), "asset_path": asset["destination_path"],
             "original_filename": Path(asset["destination_path"]).name, "mime_type": mime_type,
-            "byte_size": asset["size_bytes"], "git_blob_sha1": actual_sha, "source_url": asset.get("source_url"),
+            "byte_size": asset["size_bytes"], "git_blob_sha1": actual_sha,
             "rights": {"permission_status": "unknown"}, "provenance": source_provenance(asset["source_path"]),
             "legacy": {
                 "source_repository": asset["source_repository"], "source_commit": asset["source_commit"],
@@ -398,6 +398,8 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
                 "copy_integrity": asset["copy_integrity"],
             },
         }
+        if asset.get("source_url"):
+            record["source_url"] = asset["source_url"]
         records.append(record)
         if asset.get("source_url"):
             remote_ids[asset["source_url"]] = asset_id
@@ -728,7 +730,12 @@ def promote() -> tuple[dict[str, str], dict]:
     ad_structure = load_json(ROOT / "migration/intermediate/ad-placement-structure.json")
     ad_snapshot = load_json(ROOT / "migration/snapshots/source/ad-implementations.json")
     ad_calls = load_csv(ROOT / "migration/inventory/runtime-behaviors/ad-placement-call-sites.csv")
-    ad_files = {Path(item["path"]).stem: item for item in ad_snapshot.get("files", [])}
+    ad_files = {}
+    for item in ad_snapshot.get("files", []):
+        stem = Path(item["path"]).stem
+        ad_match = re.fullmatch(r"ad-(\d+)", stem, re.I)
+        key = "Ad" + ad_match.group(1) if ad_match else stem
+        ad_files[key] = item
     semantics = {item["component"]: item for item in ad_structure.get("implementation_semantics", [])}
     creative_ids, creative_records = {}, []
     for component, semantic in sorted(semantics.items()):
