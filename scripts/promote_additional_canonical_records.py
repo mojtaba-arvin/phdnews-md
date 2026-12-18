@@ -149,16 +149,16 @@ def token_category(name: str, value: str) -> str:
 
 def token_value_type(name: str, value: str, category: str) -> str:
     n, v = name.lower(), value.lower()
+    if "font-family" in n or n.startswith("font-family"):
+        return "font_family"
+    if "font-weight" in n or ".fw-" in n or n.startswith("fw-"):
+        return "font_weight"
+    if "font-size" in n or ".fs-" in n or n.startswith("fs-"):
+        return "font_size"
     if category == "breakpoint" or re.fullmatch(r"-?\d+(?:\.\d+)?(?:px|rem|em|vh|vw|%)", v):
         return "length"
     if category == "color":
         return "color"
-    if "font-family" in n or n.startswith("font-family"):
-        return "font_family"
-    if "font-weight" in n or n.startswith("fw-"):
-        return "font_weight"
-    if "font-size" in n or n.startswith("fs-"):
-        return "font_size"
     if re.fullmatch(r"-?\d+(?:\.\d+)?", v):
         return "number"
     if category == "shadow":
