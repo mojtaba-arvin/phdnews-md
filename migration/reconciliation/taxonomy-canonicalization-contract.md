@@ -78,6 +78,6 @@ A taxonomy batch may be promoted only if all of these are true:
 
 ## Batch rollout
 
-Promote in reviewable batches only after the importer and fixture tests exist. The first canary should contain a small set of tags with no descriptions and a small set of categories with descriptions, so the two different transformation paths are exercised. Expand to all 268 only after the canary diff and validation are accepted.
+Promote in reviewable batches only after the importer and fixture tests exist. The five-record canary was accepted as an identity/metadata pilot. Four canary tags have no HTML description; one canary tag has a source HTML description intentionally withheld pending semantic conversion. Batch 001 imports the remaining 214 tags without HTML descriptions. The other 36 description-bearing tags and all 13 categories remain held until HTML conversion and internal-link reconciliation are implemented and reviewed.
 
 Do not copy the existing 268 Markdown files wholesale. Do not delete the source drafts or current `content/taxonomies/` records after import; preserve them until cutover acceptance and a separately reviewed archival change.

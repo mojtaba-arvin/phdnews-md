@@ -34,3 +34,8 @@ The original URI locator remains an explicit source identifier. This digest is a
 | `tag:d4ac08f487cbaa07fa26bd7753` | `0bc0c7e02427574427c41e9326b30cf7.md` |
 
 The source draft directory and the extracted `content/taxonomies/tags/` records remain unchanged. Membership edges are not yet imported into the clean relationship store; that follows after all counterpart entity families have canonical IDs.
+
+
+## Description disposition
+
+One of the five canary tags (`نتایج انتخاب رشته دکتری آزاد ۱۴۰۱`) has a legacy HTML description in the source snapshot. The canary imported its identity and non-empty SEO metadata only; the HTML description was intentionally omitted from the canonical body and remains preserved in extraction evidence. It is counted among the 37 source tags with HTML descriptions, leaving 36 such tags not yet imported.
