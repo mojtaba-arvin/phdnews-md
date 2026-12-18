@@ -86,13 +86,13 @@ def parse_frontmatter(path: Path) -> tuple[dict, str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         raise ValueError(f"{path}: missing frontmatter opener")
-    parts = text.split("---", 2)
+    parts = re.split(r"(?m)^---[ \\t]*$", text, maxsplit=2)
     if len(parts) != 3:
         raise ValueError(f"{path}: malformed frontmatter delimiters")
     value = yaml.safe_load(parts[1])
     if not isinstance(value, dict):
         raise ValueError(f"{path}: frontmatter must be a mapping")
-    return value, parts[2].lstrip("\r\n")
+    return value, parts[2].lstrip("\\r\\n")
 
 
 def load_taxonomy(draft_root: Path) -> tuple[list[dict], dict[str, dict], dict[str, list[dict]]]:
@@ -338,6 +338,7 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     records_by_id: dict[str, dict] = {}
     article_ids, discussion_ids = {}, {}
     authors_by_uri: dict[str, dict] = {}
+    author_ids_by_id: dict[str, str] = {}
     article_tag_ids: dict[str, set[str]] = defaultdict(set)
     article_category_ids: dict[str, set[str]] = defaultdict(set)
     author_exceptions = []
@@ -369,6 +370,10 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                                           "disposition": "unavailable", "reason": "JSON-LD Person has no usable name"})
                 continue
             author_id = author_id_from_uri(uri)
+            prior_uri = author_ids_by_id.get(author_id)
+            if prior_uri is not None and prior_uri != uri:
+                raise ValueError(f"author stable-ID collision between {prior_uri!r} and {uri!r}")
+            author_ids_by_id[author_id] = uri
             existing = authors_by_uri.get(uri)
             if existing and existing["display_name"] != name:
                 raise ValueError(f"conflicting names for the same JSON-LD author URI: {uri}")
@@ -602,6 +607,11 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
     files["generated/relationships/taxonomy-membership-by-target.json"] = json_bytes(
         {key: sorted(set(value)) for key, value in sorted(taxonomy_reverse.items())})
 
+    author_field_rows = load_csv(ROOT / "migration/mappings/author-relationship-build-field-map.csv")
+    author_candidates = [row for row in author_field_rows if row.get("canonical_entity") == "author_projection"]
+    files["migration/reports/author-identity-candidates.jsonl"] = "".join(
+        json.dumps({**row, "identity_status": "unresolved_no_stable_wordpress_user_id_in_selected_projection"},
+                   ensure_ascii=False, sort_keys=True) + "\\n" for row in author_candidates)
     exceptions = relationship_exceptions + author_exceptions
     files["migration/reports/canonical-database-exceptions.jsonl"] = "".join(
         json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in exceptions)
@@ -613,7 +623,7 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                      "tags": sum(x["record"]["type"] == "tag" for x in taxonomy)},
         "articles": {"canonical_records": len(article_ids)},
         "authors": {"canonical_records": len(authors_by_uri), "identity_basis": "explicit JSON-LD Person @id",
-                    "wordpress_database_ids_verified": 0, "unresolved_graphql_author_projections": 204},
+                    "wordpress_database_ids_verified": 0, "unresolved_graphql_author_projections": len(author_candidates), "author_candidate_field_rows": len(author_candidates)},
         "discussions": {"canonical_records": len(discussion_ids), "roots": discussion_ir["summary"]["root_topic_count"],
                         "replies": discussion_ir["summary"]["reply_count"], "container_record": 1,
                         "author_ids_linked_by_name": 0},
@@ -622,7 +632,7 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                           "forward_sources": len(forward), "reverse_targets": len(reverse), "adjacency_nodes": len(adjacency)},
         "integrity": {"reference_errors": len(reference_errors), "schema_validated_records": len(records_by_id),
                       "success": not reference_errors},
-        "outputs": {"file_count": len(files), "sha256": digests},
+        "outputs": {"file_count": len(files) + 1, "sha256": digests},
         "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",
         "renderer_scope": "website renderer is not part of this database build",
     }
