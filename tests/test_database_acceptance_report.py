@@ -12,7 +12,7 @@ from build_database_acceptance_report import build_report
 def fixture_additional():
     return {
         "integrity": {"success": True, "schema_validated_records": 400, "reference_errors": 0},
-        "menus": {"canonical_records": 2},
+        "menus": {"canonical_records": 4},
         "icons": {"canonical_records": 154, "icon_map_records": 1},
         "advertising": {
             "creative_records": 14, "placement_records": 38,
@@ -95,7 +95,7 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["checks"]["repository_test_suite"]["test_count"], 553)
         self.assertEqual(report["checks"]["taxonomy_membership"]["edge_count"], 691)
         self.assertEqual(report["canonical_records"]["discussions"], 45)
-        self.assertEqual(report["canonical_records"]["menus"], 2)
+        self.assertEqual(report["canonical_records"]["menus"], 4)
         self.assertEqual(report["canonical_records"]["creatives"], 14)
         self.assertEqual(report["canonical_records"]["media_assets"], 70)
         self.assertEqual(report["relationship_indexes"]["canonical_unique_edges"], 923)
