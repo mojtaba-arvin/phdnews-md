@@ -25,8 +25,7 @@
         "required": [
           "id",
           "label",
-          "position",
-          "destination"
+          "position"
         ],
         "properties": {
           "id": {
@@ -66,6 +65,9 @@
                   },
                   "target_type": {
                     "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string"
                   }
                 },
                 "additionalProperties": false
@@ -95,9 +97,40 @@
           },
           "accessibility_label": {
             "type": "string"
+          },
+          "legacy": {
+            "type": "object",
+            "additionalProperties": true
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "visibility": {
+                  "properties": {
+                    "state": {
+                      "const": "commented_out"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "visibility"
+              ]
+            },
+            "then": {},
+            "else": {
+              "required": [
+                "destination"
+              ]
+            }
+          }
+        ]
       }
     },
     "legacy": {
