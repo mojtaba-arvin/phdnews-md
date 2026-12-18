@@ -1,0 +1,67 @@
+# Canonical Markdown storage contract
+
+**Status:** Target contract for the clean database. Implementation and conformance acceptance are pending.
+
+## Record format
+
+Each record is a UTF-8 `.md` file with YAML 1.2 frontmatter delimited by `---` and a Markdown body. Canonical serialization uses LF line endings, deterministic key ordering, stable list ordering where order is semantic, and a final newline.
+
+Example:
+
+```markdown
+---
+id: article:01JEXAMPLE
+type: article
+schema_version: 1
+body_grammar_version: 1
+status: draft
+locale: fa-IR
+title: عنوان مقاله
+slug: example-story
+published_at: null
+author_ids: []
+category_ids: []
+tag_ids: []
+provenance:
+  origin: editorial
+---
+
+# عنوان مقاله
+
+متن مقاله در اینجا قرار می‌گیرد.
+```
+
+The example is illustrative. Entity-specific schemas define required fields and allowed values. Do not copy it as a valid record until the corresponding schema and parser fixture pass.
+
+## YAML rules
+
+- YAML 1.2 safe subset only.
+- Reject duplicate mapping keys, aliases, anchors, explicit tags, merge keys, non-finite numbers, and non-string mapping keys.
+- Treat timestamps and booleans according to YAML 1.2, not YAML 1.1 implicit coercions.
+- No custom constructors or arbitrary object deserialization.
+- Round-trip parse/serialize/parse must preserve semantic values and produce deterministic bytes.
+
+## Markdown body
+
+The body contains prose and versioned typed directives/blocks. It must not require Gatsby, JSX, React, executable templates, or arbitrary embedded scripts. Legacy HTML is untrusted migration input and must be converted to semantic Markdown/typed blocks where possible. If safe conversion is not possible, retain the original in migration evidence and create an explicit exception; do not silently make raw legacy HTML the preferred canonical format.
+
+## IDs, paths, and references
+
+- IDs are immutable, opaque, type-prefixed values.
+- Filenames are derived from stable IDs or a deterministic ID-to-path map, never mutable titles.
+- Internal references use canonical IDs, not source URLs, slugs, labels, or Gatsby keys.
+- External references are explicitly typed URLs.
+- Every reference must resolve to one record of the expected type.
+- File moves do not change record identity.
+
+## Provenance
+
+Imported records carry source repository, immutable source revision/snapshot, source locator, extraction run, extractor version, mapping version, and reconciliation status. Editorially created records carry their creation origin and authoring event without inventing legacy provenance.
+
+## Generated projections
+
+Indexes, JSON/JSONL exports, SQLite, search indexes, route maps, and build payloads are generated from a pinned database revision. They include the source database SHA and generator/schema versions. They are disposable and must be reproducible byte-for-byte.
+
+## Compatibility
+
+A consumer declares supported record schema and body grammar versions. Breaking schema changes require a version bump, migration, fixtures, and compatibility documentation. A renderer may reject unsupported contracts but must not silently reinterpret them.
