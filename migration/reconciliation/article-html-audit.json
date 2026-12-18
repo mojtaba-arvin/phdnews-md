@@ -92,10 +92,10 @@
     "preserve_article_id": "article:<permalink_key>",
     "remap_tag_ids": true,
     "remap_category_ids": true,
-    "preserve_author_ids": true,
     "body_format": "markdown",
     "exclude_legacy_projection": true,
     "exclude_raw_schema_org_graph": true,
-    "stage_status": "draft_until_review"
+    "stage_status": "draft_until_review",
+    "remap_author_ids": true
   }
 }
