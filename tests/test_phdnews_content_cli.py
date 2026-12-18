@@ -68,6 +68,14 @@ class EditorialCliTests(unittest.TestCase):
                    "provenance":self.provenance()}
         self.assertTrue(content.validate_references(article, {}, Path("one.md")))
 
+    def test_author_and_media_references_are_checked_in_clean_database(self):
+        article = {"id": "article:one", "type": "article",
+                   "author_ids": ["author:missing"],
+                   "media_ids": ["media_asset:missing"]}
+        errors = content.validate_references(article, {}, Path("article.md"))
+        self.assertTrue(any("unresolved author_ids reference author:missing" in e for e in errors))
+        self.assertTrue(any("unresolved media_ids reference media_asset:missing" in e for e in errors))
+
     def test_duplicate_identity_rejected(self):
         record = {"id":"article:one","type":"article","schema_version":1,
                   "title":"Test","body_format":"markdown","provenance":self.provenance()}
