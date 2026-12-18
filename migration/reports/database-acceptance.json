@@ -1,0 +1,172 @@
+{
+  "additional_scope_boundary": "No component runtime registry, page call graph, advertiser identity, campaign, or impression/click telemetry is inferred. Existing source snapshots remain evidence inputs only.",
+  "advertising_inventory": {
+    "active_component_call_sites": 29,
+    "active_placements": 33,
+    "ad13_active_placement_unconfirmed": true,
+    "advertiser_records": 0,
+    "campaign_records": 0,
+    "creative_records": 14,
+    "inactive_placements": 5,
+    "placement_records": 38,
+    "tracking_metrics_observed": false
+  },
+  "canonical_records": {
+    "additional_records_excluding_relationships": 381,
+    "articles": 33,
+    "authors": 3,
+    "categories": 13,
+    "creatives": 14,
+    "design_tokens": 46,
+    "discussion_container_records": 1,
+    "discussion_replies": 14,
+    "discussion_roots": 31,
+    "discussions": 45,
+    "icon_maps": 1,
+    "icons": 154,
+    "media_assets": 78,
+    "menus": 4,
+    "placements": 38,
+    "site_settings": 28,
+    "tags": 255,
+    "taxonomy_total": 268,
+    "themes": 1,
+    "total_canonical_records_excluding_relationships": 1654
+  },
+  "checks": {
+    "additional_canonical_promotion": {
+      "creatives": 14,
+      "design_tokens": 46,
+      "icons": 154,
+      "media_assets": 78,
+      "menus": 4,
+      "placements": 38,
+      "reference_errors": 0,
+      "schema_validated_records": 675,
+      "status": "passed"
+    },
+    "canonical_promotion": {
+      "output_file_count": 1281,
+      "record_count": 1273,
+      "reference_errors": 0,
+      "relationship_count": 923,
+      "relationship_exceptions": 0,
+      "schema_validated_records": 1273,
+      "status": "passed"
+    },
+    "deterministic_rebuild": {
+      "command": "make database-check",
+      "status": "passed"
+    },
+    "media_fallbacks": {
+      "affected_url_occurrences": 30,
+      "fallback_count": 3,
+      "status": "passed_with_documented_exception",
+      "validation_errors": []
+    },
+    "repository_test_suite": {
+      "status": "passed",
+      "test_count": 562
+    },
+    "taxonomy_drafts": {
+      "documents": 268,
+      "status": "passed"
+    },
+    "taxonomy_membership": {
+      "dispositions": {
+        "ambiguous": 0,
+        "duplicate_edges": 0,
+        "resolved": 691,
+        "unavailable": 0,
+        "unresolved": 0,
+        "wrong_type": 0
+      },
+      "edge_count": 691,
+      "status": "passed"
+    },
+    "whitespace_validation": {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  },
+  "design_inventory": {
+    "application_style_file_count": 9,
+    "breakpoint_tokens": 2,
+    "design_token_records": 46,
+    "source_style_file_count": 31,
+    "theme_records": 1,
+    "vendor_style_file_count_excluded": 22
+  },
+  "exception_counts": {
+    "accepted": 5,
+    "canonical_records": 15,
+    "open": 10
+  },
+  "explicit_identity_and_source_boundaries": {
+    "ad13_active_placement_unconfirmed": true,
+    "advertiser_records_not_inferred": 0,
+    "author_identity_basis": "explicit JSON-LD Person @id",
+    "campaign_records_not_inferred": 0,
+    "discussion_author_ids_linked_by_name": 0,
+    "external_fonts_unresolved": 8,
+    "missing_exact_media_variants": 3,
+    "same_identity_media_fallbacks_verified": 3,
+    "special_discussion_container_body": "unavailable_in_pinned_build",
+    "unresolved_graphql_author_projections": 204,
+    "webp_only_fallbacks": 1,
+    "wordpress_database_ids_verified": 0
+  },
+  "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",
+  "media_inventory": {
+    "blob_validation_errors": 0,
+    "canonical_records": 78,
+    "content_media_source_paths": 277,
+    "external_fonts_unresolved": 8,
+    "missing_exact_paths": 3,
+    "remote_creative_assets": 30,
+    "verified_same_identity_fallbacks": 3,
+    "webp_only_fallbacks": 1
+  },
+  "navigation_call_sites": {
+    "active_nav_item_call_sites": 24,
+    "canonical_records": 4,
+    "footer_active_groups": 6,
+    "footer_inactive_groups": 4,
+    "menu_item_count": 47,
+    "represented_nav_item_call_sites": 24,
+    "top_active_items": 6,
+    "top_inactive_items": 3,
+    "unmatched_call_sites": 0
+  },
+  "relationship_indexes": {
+    "adjacency_nodes": 347,
+    "canonical_unique_edges": 923,
+    "forward_sources": 346,
+    "index_files": 8,
+    "presentation_relationships": 294,
+    "reverse_targets": 324
+  },
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "source_validation": {
+    "advertising_placement_ids_contiguous": true,
+    "advertising_placement_ids_unique": true,
+    "advertising_source_blobs_match": true,
+    "navigation_routes_resolve": true,
+    "navigation_source_blobs_match": true
+  },
+  "status": "passed_with_documented_exceptions",
+  "supporting_reports": [
+    "migration/reports/taxonomy-markdown-draft-validation.json",
+    "migration/reports/taxonomy-membership-reconciliation.json",
+    "migration/reports/content-media-format-fallbacks.json",
+    "migration/reports/canonical-database-promotion.json",
+    "migration/reports/canonical-database-exceptions.jsonl",
+    "migration/reports/author-identity-candidates.jsonl",
+    "migration/reports/additional-canonical-promotion.json"
+  ]
+}

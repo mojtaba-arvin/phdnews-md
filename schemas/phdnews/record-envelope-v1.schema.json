@@ -64,7 +64,12 @@
         "private",
         "archived",
         "deleted",
-        "unknown"
+        "unknown",
+        "active",
+        "paused",
+        "ended",
+        "disabled",
+        "commented_out"
       ]
     },
     "locale": {

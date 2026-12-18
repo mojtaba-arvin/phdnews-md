@@ -4,10 +4,14 @@ import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import promote_build_markdown_records as promotion
 from promote_build_markdown_records import (
     author_id_from_uri,
     build_relationships,
@@ -44,6 +48,27 @@ class CanonicalMarkdownPromotionTests(unittest.TestCase):
             actual, body = parse_frontmatter(path)
         self.assertEqual(actual, expected)
         self.assertEqual(body, "body")
+
+    def test_empty_markdown_body_has_no_trailing_blank_line(self):
+        rendered = markdown_document({"id": "source_record:empty", "type": "source_record"})
+        self.assertTrue(rendered.endswith("\n"))
+        self.assertFalse(rendered.endswith("\n\n"))
+
+    def test_main_refuses_incomplete_promotion_before_writing_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = {"integrity": {"success": False}, "outputs": {"file_count": 1}}
+            argv = [
+                "promote_build_markdown_records",
+                "--input-dir", str(root / "inputs"),
+                "--taxonomy-root", str(root / "taxonomies"),
+                "--output-root", str(root),
+            ]
+            with patch.object(sys, "argv", argv), patch.object(
+                promotion, "promote", return_value=({"content/partial.md": "invalid"}, report)
+            ), redirect_stdout(StringIO()):
+                self.assertEqual(promotion.main(), 1)
+            self.assertFalse((root / "content/partial.md").exists())
 
     def test_relationship_ledgers_merge_same_typed_edge_once(self):
         article_ids = {"a1": "article:a1"}

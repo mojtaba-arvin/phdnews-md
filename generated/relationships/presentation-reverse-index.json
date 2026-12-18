@@ -1,0 +1,786 @@
+{
+  "article:647f": [
+    "relationship:d4700545d94f26aef3c6ecb2"
+  ],
+  "category:build-uri-4f612bef39827969ffc170e03e86c230": [
+    "relationship:1c86a60e57edc5ab55db226f",
+    "relationship:86e6e12dedc2d99a030df5a7"
+  ],
+  "category:build-uri-75b43c2c0c64b504b7c94e9651686cfb": [
+    "relationship:845ebbfb35c71c0bb0237723",
+    "relationship:eb856e0ec300e2197cdb6e5d"
+  ],
+  "category:build-uri-83eb290f35f2c07c9962fbab362c221b": [
+    "relationship:0e96796e00e397357c3e5f6f",
+    "relationship:99949db175649e8948c79721"
+  ],
+  "category:build-uri-ab96ca24c67b621aa7dea97294569b15": [
+    "relationship:2a84259ba891a5258c11e54b"
+  ],
+  "category:build-uri-c825e06032f1bbe787b6ffdc3e16d36e": [
+    "relationship:47e0158afd3c134ef834dc7e",
+    "relationship:89387a92be03a7384d3b6e98"
+  ],
+  "category:build-uri-dd9e572bd7b2cdc65f9e5e816b815b3f": [
+    "relationship:d49a581d9d9dc3fcf41177b6",
+    "relationship:f669fc7c8d592f57a6e3a9a9"
+  ],
+  "category:build-uri-e6f90e7af790fdbdc3833d249b212326": [
+    "relationship:42a41780845ec2f47f7e0c59",
+    "relationship:dbf862acafee73b8f384788b"
+  ],
+  "category:build-uri-f0159e93b2a2e409f76a2e427ce6c546": [
+    "relationship:0016c9fda331591f79ff62e5",
+    "relationship:3f2dee593b92b7649e6cce94"
+  ],
+  "creative:ad-1": [
+    "relationship:0b856d9421a8f767ef2dd8ac",
+    "relationship:9943690070890bc194d40106",
+    "relationship:c69ded597818583c016219e6"
+  ],
+  "creative:ad-10": [
+    "relationship:5c36dea0326319f316c335ae",
+    "relationship:72f95258533ec00f4f5de36f"
+  ],
+  "creative:ad-11": [
+    "relationship:2eb294591f6905641f60fed0",
+    "relationship:51f52fefff84cdd134cf1b6f",
+    "relationship:a5cbb696c7b7dc9a63b8a069"
+  ],
+  "creative:ad-12": [
+    "relationship:7a4e3b2f0d8bff457832fb0a",
+    "relationship:9aeaa351138187817ba9c4aa"
+  ],
+  "creative:ad-13": [
+    "relationship:90f2af1213c0f80270106d1d"
+  ],
+  "creative:ad-14": [
+    "relationship:4475b1597cb39d152e955f5a",
+    "relationship:f03c0e903e64d6c13d746da1"
+  ],
+  "creative:ad-2": [
+    "relationship:05f9118a8f8bde5a5150d405",
+    "relationship:12ac33dbfeea4e78b9d1a005",
+    "relationship:be0e03629312accba10718cc",
+    "relationship:e29f816d44060a3e874230a1"
+  ],
+  "creative:ad-3": [
+    "relationship:5cd0ce98b5606e6991d61bd4",
+    "relationship:bf6bb50058a2f454ab85daf2",
+    "relationship:ebce98538f717f448b0cfdfe"
+  ],
+  "creative:ad-4": [
+    "relationship:b669e80c462a787a05a405b4"
+  ],
+  "creative:ad-5": [
+    "relationship:1ac62d94dc0edf49cfacbe21",
+    "relationship:1c0ff6f63bbc7256640d8c12"
+  ],
+  "creative:ad-6": [
+    "relationship:2d95704bdfaa7ebbaf042dfd",
+    "relationship:6ac76b25e0c33899def99bae",
+    "relationship:6b641a49b79c8af8a97925a6",
+    "relationship:9174f295605be5e3903ccc7c",
+    "relationship:a3286488ad579ab346bd1dde",
+    "relationship:a86f48b7358c9aaa6d1c0ab7",
+    "relationship:b0f379feb51e881e21c57169",
+    "relationship:e57e8ff44bbc76a55d5b5902",
+    "relationship:ea38253bd6c7d506d3b6f97e"
+  ],
+  "creative:ad-7": [
+    "relationship:fb4a5762f21e21e305ad3647"
+  ],
+  "creative:ad-8": [
+    "relationship:69e2fe002c446640659feaa9",
+    "relationship:9c0d6de6ed524af8d9152017",
+    "relationship:e929e3052e00ea2aadedfdd1"
+  ],
+  "creative:ad-9": [
+    "relationship:10d7e6eda6a601c473ca09a7",
+    "relationship:c1a14217ee4958fd20f32b88"
+  ],
+  "design_token:breakpoint.max-width-1300px": [
+    "relationship:bd2b236e5abf3047f4fe6543"
+  ],
+  "design_token:breakpoint.max-width-600px": [
+    "relationship:6531af55ba97f41d09970298"
+  ],
+  "design_token:font-family.arial-sans-serif": [
+    "relationship:2e1e36f72c3ecbda6ad4af5b"
+  ],
+  "design_token:font-family.inherit": [
+    "relationship:2c2e3a6c2faec467c54c2b97"
+  ],
+  "design_token:font-family.monospace-monospace": [
+    "relationship:b1e135ff19cb1c7834458225"
+  ],
+  "design_token:font-family.vazir": [
+    "relationship:c40aaef04e600a5d1dc4177b"
+  ],
+  "design_token:sass.actions-buttons-z-index": [
+    "relationship:f9c996231505b103e81c09b5"
+  ],
+  "design_token:sass.banner-arrow-z-index": [
+    "relationship:a2eb7a06021e6540fb172c24"
+  ],
+  "design_token:sass.big-aside-z-index": [
+    "relationship:0b85b50d2ce90a80e7f8e7ca"
+  ],
+  "design_token:sass.border-gray-color": [
+    "relationship:d72f3bfc2ff882cee2b1b1b5"
+  ],
+  "design_token:sass.comment-actions-buttons-z-index": [
+    "relationship:c2cc62c97eef4cecba366b5b"
+  ],
+  "design_token:sass.comment-content-a-z-index": [
+    "relationship:2a048d684703318f42f74faf"
+  ],
+  "design_token:sass.comment-link-z-index": [
+    "relationship:2da2c03c83fa2133c814c77d"
+  ],
+  "design_token:sass.content-figure-z-index": [
+    "relationship:25f8521413cdc96a3be9b0b2"
+  ],
+  "design_token:sass.fs-12": [
+    "relationship:3fdce404c354341a894b9b2c"
+  ],
+  "design_token:sass.fs-128": [
+    "relationship:206a0113aed8453c6525b243"
+  ],
+  "design_token:sass.fs-14": [
+    "relationship:bf0955c2abaaf0df4350edd9"
+  ],
+  "design_token:sass.fs-16": [
+    "relationship:e92d68b755a76ce04773e718"
+  ],
+  "design_token:sass.fs-17": [
+    "relationship:441fdcf45bc2d9b328286446"
+  ],
+  "design_token:sass.fs-18": [
+    "relationship:2dafe91fd4888f6659ff1743"
+  ],
+  "design_token:sass.fs-20": [
+    "relationship:7b9458c78393929276397ad9"
+  ],
+  "design_token:sass.fs-22": [
+    "relationship:90c668ff5059e5e473aa9417"
+  ],
+  "design_token:sass.fs-24": [
+    "relationship:682406b3f10194e6aa451853"
+  ],
+  "design_token:sass.fs-26": [
+    "relationship:e959c631ce18511e41a12c79"
+  ],
+  "design_token:sass.fs-28": [
+    "relationship:99e01e3abdfd59c1bd6d842b"
+  ],
+  "design_token:sass.fs-32": [
+    "relationship:a48416994bb654dc112c5b0b"
+  ],
+  "design_token:sass.fs-48": [
+    "relationship:7ff074a8bd473eaf190517cc"
+  ],
+  "design_token:sass.fs-base-px": [
+    "relationship:d52a38fea518aa97c2b96542"
+  ],
+  "design_token:sass.fw-medium": [
+    "relationship:7cd0ca5ef0046f8a1d1096a8"
+  ],
+  "design_token:sass.header-z-index": [
+    "relationship:1e2a15e502bc10f743a9c31e"
+  ],
+  "design_token:sass.illuminated-background-z-index": [
+    "relationship:b5e93280f15bed348a563a22"
+  ],
+  "design_token:sass.main-z-index": [
+    "relationship:dd095799f693c5e03576e92a"
+  ],
+  "design_token:sass.modal-overlay-background": [
+    "relationship:c461164714469306a7b61076"
+  ],
+  "design_token:sass.more-hashtag-btn-z-index": [
+    "relationship:7b8548d48bf934b3b18afa82"
+  ],
+  "design_token:sass.nav-z-index": [
+    "relationship:1bbe6fddd1f57fa7beacf6e7"
+  ],
+  "design_token:sass.on-header-z-index": [
+    "relationship:642fdc60a6a194269336d538"
+  ],
+  "design_token:sass.page-container-max-width": [
+    "relationship:1d2f06d3474b4610c4d8a0ff"
+  ],
+  "design_token:sass.post-sidebar-index": [
+    "relationship:a06e6b25c6adc0956d57ab29"
+  ],
+  "design_token:sass.primary-col-z-index": [
+    "relationship:f52d9a377f94c8eecc6a12ba"
+  ],
+  "design_token:sass.reply-model-z-index": [
+    "relationship:97c87f54a01bc869b3695671"
+  ],
+  "design_token:sass.second-aside-z-index": [
+    "relationship:c562a6c7e2016e3b890a853e"
+  ],
+  "design_token:sass.send-comment-loading-z-index": [
+    "relationship:36b841aa1989cb5efac1286b"
+  ],
+  "design_token:sass.tabs-z-index": [
+    "relationship:42ec241f94fee623a6696085"
+  ],
+  "design_token:sass.term-article-z-index": [
+    "relationship:14d5de01587d8c8b6ce6c5e9"
+  ],
+  "design_token:sass.timeline-container-max-width": [
+    "relationship:5f585ad55e51194e4538c8e0"
+  ],
+  "design_token:sass.website-background-color": [
+    "relationship:29954d8370acbaf02367b50d"
+  ],
+  "icon:i-aa": [
+    "relationship:85e910ad88f0737465780995"
+  ],
+  "icon:i-ab": [
+    "relationship:5db6df6ec9ff9820de39b013"
+  ],
+  "icon:i-ac": [
+    "relationship:7253ea2d580c1944e1667144"
+  ],
+  "icon:i-ad": [
+    "relationship:eb320418775b553bded1a413"
+  ],
+  "icon:i-ae": [
+    "relationship:53d10fc586821dda731e2bd8"
+  ],
+  "icon:i-ah": [
+    "relationship:492fe1bce2668a7aebb60770"
+  ],
+  "icon:i-ai": [
+    "relationship:5bd8147c86e31d0c24e21ea0"
+  ],
+  "icon:i-al": [
+    "relationship:f99665970c5746e92fe40bff"
+  ],
+  "icon:i-av": [
+    "relationship:9477daf2e74ed7708dc415e8"
+  ],
+  "icon:i-ba": [
+    "relationship:908e4d050aff29c9d7f12cc5"
+  ],
+  "icon:i-bb": [
+    "relationship:dc122f0d7bdc601e73a30f33"
+  ],
+  "icon:i-bc": [
+    "relationship:1c785da6018addbdef76b228"
+  ],
+  "icon:i-bd": [
+    "relationship:e54dbf0b94dd6f593b00e1f9"
+  ],
+  "icon:i-be": [
+    "relationship:d984225823a463f2dc40437f"
+  ],
+  "icon:i-ca": [
+    "relationship:522549c2ee8fa2b9aaba9cd0"
+  ],
+  "icon:i-cb": [
+    "relationship:03a69338be9b09230947a164",
+    "relationship:55102806a833ed991ad45220"
+  ],
+  "icon:i-cc": [
+    "relationship:90039430231383924b94fe79"
+  ],
+  "icon:i-cd": [
+    "relationship:26d82244d684c78d926f3bc4"
+  ],
+  "icon:i-ce": [
+    "relationship:305dfa3e1d76ba4170c4d406"
+  ],
+  "icon:i-cf": [
+    "relationship:16f1e61751e09bc91fba8c5d"
+  ],
+  "icon:i-ci": [
+    "relationship:dce0a754382b0cf4a218005e"
+  ],
+  "icon:i-ck": [
+    "relationship:04274dcbdb7eb1a491c0e80e"
+  ],
+  "icon:i-cl": [
+    "relationship:8c16b89394241296b9130131"
+  ],
+  "icon:i-cm": [
+    "relationship:7171d2c4f544756dd94c234d"
+  ],
+  "icon:i-co": [
+    "relationship:ee2c65f7098a187a13601f7f"
+  ],
+  "icon:i-cr": [
+    "relationship:8b2e6724fdea369dc8119069"
+  ],
+  "icon:i-ct": [
+    "relationship:cd9f3d6919326087f2b6db06"
+  ],
+  "icon:i-cu": [
+    "relationship:89f0d53e72d959bfffa12309"
+  ],
+  "icon:i-da": [
+    "relationship:2561eb3284a04d505b4f637a"
+  ],
+  "icon:i-db": [
+    "relationship:16a41737d14d4c445f82c6b3"
+  ],
+  "icon:i-dc": [
+    "relationship:a4f2e2d998b3f3f060039dfb"
+  ],
+  "icon:i-dd": [
+    "relationship:642adbfa8eeea9e063361175"
+  ],
+  "icon:i-de": [
+    "relationship:7e41e5cf39e780b3b6f3ad1e",
+    "relationship:bd488d3515867e291f3f4bf2",
+    "relationship:fb999672f40acede66caa9cd"
+  ],
+  "icon:i-df": [
+    "relationship:10ce0fcc6825958d7863032d",
+    "relationship:1d19d372a28ad8c35aebea47",
+    "relationship:a66dce575b358308adea1f9d"
+  ],
+  "icon:i-ea": [
+    "relationship:0e35deddceb8b2beba20a2f3"
+  ],
+  "icon:i-eb": [
+    "relationship:42a0b18ab50769e5508dc262"
+  ],
+  "icon:i-ec": [
+    "relationship:3b8d1c8ed1647f4bac0992e2"
+  ],
+  "icon:i-ed": [
+    "relationship:cd3687b22106593be8f37fd7"
+  ],
+  "icon:i-ee": [
+    "relationship:592218cf1b0289b8fb08998b"
+  ],
+  "icon:i-ef": [
+    "relationship:19c9bff70286c77169620151"
+  ],
+  "icon:i-en": [
+    "relationship:d6c63b3129a7d7e4145bd523"
+  ],
+  "icon:i-fa": [
+    "relationship:5ff94aa0a1a179335d6577a2"
+  ],
+  "icon:i-fb": [
+    "relationship:3da0168514d5882a9b51a8c8"
+  ],
+  "icon:i-fc": [
+    "relationship:d43b2a8b47303d3a28b00280"
+  ],
+  "icon:i-fd": [
+    "relationship:90dc95608e78f522323becee"
+  ],
+  "icon:i-fe": [
+    "relationship:6037b6779a2c1f83a652d4f2"
+  ],
+  "icon:i-ff": [
+    "relationship:31490403aaa97300f3f71d73"
+  ],
+  "icon:i-ga": [
+    "relationship:d500db92afb5eb0f13233b6e"
+  ],
+  "icon:i-gb": [
+    "relationship:d2bbc729a9f3aafa6f86240b"
+  ],
+  "icon:i-gc": [
+    "relationship:5ebd5efc4105bdf4625055f2"
+  ],
+  "icon:i-gd": [
+    "relationship:bd0dba30fd88ff03ae739b72"
+  ],
+  "icon:i-ge": [
+    "relationship:5fca0217d1c0f0267469e4fe"
+  ],
+  "icon:i-gf": [
+    "relationship:e0b5155c80740ff62714c760"
+  ],
+  "icon:i-gl": [
+    "relationship:8039bad8418a002b9bb22932"
+  ],
+  "icon:i-ha": [
+    "relationship:e7ec3a77c63ece10b6d18b62"
+  ],
+  "icon:i-hc": [
+    "relationship:2f7771f005a3fedfc969f4e7"
+  ],
+  "icon:i-hd": [
+    "relationship:453d39253e97758a2f020edf"
+  ],
+  "icon:i-he": [
+    "relationship:7d8852b9e4366143ea3cdb9f"
+  ],
+  "icon:i-hf": [
+    "relationship:bfe13c26f1906dd97ebdbe79"
+  ],
+  "icon:i-ho": [
+    "relationship:0a0b73672c329f78525b81f4"
+  ],
+  "icon:i-hr": [
+    "relationship:7122626e7584ffdc749d082e"
+  ],
+  "icon:i-ia": [
+    "relationship:44cec13c61cf067e889fb9fa"
+  ],
+  "icon:i-ic": [
+    "relationship:38156ff01a651efd516a5542"
+  ],
+  "icon:i-id": [
+    "relationship:0242f65a5cf6537b63983dc9",
+    "relationship:9bbdb962eef4eed07bbf42f4",
+    "relationship:9fe836aa5748cecd53a838d2"
+  ],
+  "icon:i-ie": [
+    "relationship:50d0f522e9082275e3bb0164"
+  ],
+  "icon:i-in": [
+    "relationship:db0643032937a2ddc335ab85"
+  ],
+  "icon:i-ja": [
+    "relationship:47fdc091f7df98512b81bb7a"
+  ],
+  "icon:i-jc": [
+    "relationship:25475c503d4dd731b65d91ea"
+  ],
+  "icon:i-jd": [
+    "relationship:19d926f465144eac17ceba86"
+  ],
+  "icon:i-je": [
+    "relationship:67d91495db0a471342c7b91c"
+  ],
+  "icon:i-ka": [
+    "relationship:eaf0ed85b541375e4999a99b"
+  ],
+  "icon:i-kc": [
+    "relationship:3f73ac1cd08dccaab9bf830b"
+  ],
+  "icon:i-kd": [
+    "relationship:ba552eaa6d9701fd35069391"
+  ],
+  "icon:i-ke": [
+    "relationship:d53313d224ecb61c54d19114"
+  ],
+  "icon:i-la": [
+    "relationship:11f993fe509bf65d35f847a8"
+  ],
+  "icon:i-lc": [
+    "relationship:54eb615916a1bb0a46a90fa1",
+    "relationship:aed1134b70feecd81b748efb"
+  ],
+  "icon:i-ld": [
+    "relationship:ba626eaef21508e34384bb19"
+  ],
+  "icon:i-le": [
+    "relationship:1698eeae15a19f619bfbb2aa"
+  ],
+  "icon:i-lk": [
+    "relationship:2e4f145ba3fa185cd0d0a0e7"
+  ],
+  "icon:i-ma": [
+    "relationship:0610dde1706c5fd901849f44"
+  ],
+  "icon:i-mc": [
+    "relationship:ff1084382b7a6d5e48151a30"
+  ],
+  "icon:i-md": [
+    "relationship:03f8daaf32b7b35bd63e03ad"
+  ],
+  "icon:i-me": [
+    "relationship:3f4c6bb662df0c1ff12f62e1"
+  ],
+  "icon:i-na": [
+    "relationship:e8fa0ec90c60c0d92bdbbcfa"
+  ],
+  "icon:i-nc": [
+    "relationship:0c87234a62e5e32fe64d1ef4"
+  ],
+  "icon:i-nd": [
+    "relationship:89858b923ad62b2d2d440857"
+  ],
+  "icon:i-ne": [
+    "relationship:941f6f11829e1db7adbb1311"
+  ],
+  "icon:i-oa": [
+    "relationship:1c2ca32012c6c434a37611b7"
+  ],
+  "icon:i-oc": [
+    "relationship:a3f7999eb15e966ccc6e1d48"
+  ],
+  "icon:i-od": [
+    "relationship:e1edcd355490694303f80e59"
+  ],
+  "icon:i-oe": [
+    "relationship:68f2d056b67101edbf384862"
+  ],
+  "icon:i-pa": [
+    "relationship:219f9467fcb96a923c9bc3d3"
+  ],
+  "icon:i-pc": [
+    "relationship:9c8fbe7afcf8521e8ab9eb91"
+  ],
+  "icon:i-pd": [
+    "relationship:b2e741d98409536c26c077f3"
+  ],
+  "icon:i-pe": [
+    "relationship:d12cbf63153e69c2c9110dcd"
+  ],
+  "icon:i-pi": [
+    "relationship:e9e898ce109d00989caf6790"
+  ],
+  "icon:i-pr": [
+    "relationship:0102fd314e5ff371a3da30ee"
+  ],
+  "icon:i-qa": [
+    "relationship:0d0b8254d3ba4307fc34f3a5"
+  ],
+  "icon:i-qc": [
+    "relationship:9c0ac1953d7e4a5fdb4f8085",
+    "relationship:ac2ce8a92852c5f9683fbf6d"
+  ],
+  "icon:i-qd": [
+    "relationship:2653c9b7c7fc3688c71b0280"
+  ],
+  "icon:i-qe": [
+    "relationship:539d7398c974c2f24e074d77"
+  ],
+  "icon:i-ql": [
+    "relationship:4b85864aa4b7cab725c205de"
+  ],
+  "icon:i-qm": [
+    "relationship:a3be4a0f720e047f0d3b7f63"
+  ],
+  "icon:i-qr": [
+    "relationship:51efb5b5bba9cf472990f82f"
+  ],
+  "icon:i-ra": [
+    "relationship:51f6e3dd41e39de33c660fef"
+  ],
+  "icon:i-rb": [
+    "relationship:057ffd3c799c5cd9174d7939",
+    "relationship:983633aad945bd9f42c86e23",
+    "relationship:99064afe2d73076453535b88"
+  ],
+  "icon:i-rc": [
+    "relationship:488f0e94c9a5420be67b9084"
+  ],
+  "icon:i-rd": [
+    "relationship:62884165bdb78ac17d2fb36d"
+  ],
+  "icon:i-re": [
+    "relationship:00d1cebacbb63a5be0443182"
+  ],
+  "icon:i-rp": [
+    "relationship:d4d59a0c3d830964afe27d20"
+  ],
+  "icon:i-rs": [
+    "relationship:7ff101774d86e4c17d76c96e"
+  ],
+  "icon:i-rt": [
+    "relationship:0c1c9710640c8d590ba01f68"
+  ],
+  "icon:i-sa": [
+    "relationship:18adadef4f23f7a209cb909b"
+  ],
+  "icon:i-sb": [
+    "relationship:b5f8080588f10035c2f6dc9c"
+  ],
+  "icon:i-sc": [
+    "relationship:437284174475945a1ccd7b48",
+    "relationship:4afc7c2bdfc9609dce13bac3",
+    "relationship:c7569fa7fc76c8cc6589dadb"
+  ],
+  "icon:i-sd": [
+    "relationship:e4d1243f54f2f07d103b4289"
+  ],
+  "icon:i-se": [
+    "relationship:f772466ebcdf0d7b212f460a"
+  ],
+  "icon:i-sh": [
+    "relationship:2ad804bd788340b7e8097ae2"
+  ],
+  "icon:i-ta": [
+    "relationship:26080389c9b9c472ab7ad328",
+    "relationship:a93cb584013378088ca3e58f"
+  ],
+  "icon:i-tb": [
+    "relationship:a1cfb043ee29e535b8f0835b"
+  ],
+  "icon:i-tc": [
+    "relationship:fedd96414bf16a67cafce424"
+  ],
+  "icon:i-td": [
+    "relationship:312d26cf9146391a568e1090"
+  ],
+  "icon:i-te": [
+    "relationship:65e298c86d51aa1767cc883e"
+  ],
+  "icon:i-tw": [
+    "relationship:f5e4d75bf52e0eac070ac951"
+  ],
+  "icon:i-ua": [
+    "relationship:4d0f68616e157193c39f08d1",
+    "relationship:537c81c94221a267f34df738"
+  ],
+  "icon:i-ub": [
+    "relationship:deba4a92922129811c01b8d0"
+  ],
+  "icon:i-uc": [
+    "relationship:5c292e1333823ef9157103e7"
+  ],
+  "icon:i-ue": [
+    "relationship:c76a4dde68549a2b7d9fab10"
+  ],
+  "icon:i-ug": [
+    "relationship:4210ca420035d8845bbda7a8"
+  ],
+  "icon:i-va": [
+    "relationship:cab6b3f852e086e1308c3fe7"
+  ],
+  "icon:i-vb": [
+    "relationship:85467132263dc106d08f727e"
+  ],
+  "icon:i-vc": [
+    "relationship:a4ede4a34695f60c09e70dd4"
+  ],
+  "icon:i-vd": [
+    "relationship:62cf00c236186acc23efc6a6"
+  ],
+  "icon:i-ve": [
+    "relationship:5fd59180c6d40d09070987f4"
+  ],
+  "icon:i-wa": [
+    "relationship:1d7e4f53347dfc6df847e596"
+  ],
+  "icon:i-wb": [
+    "relationship:5e1b63d895e46a6d6941d5d5"
+  ],
+  "icon:i-wc": [
+    "relationship:58fc4a2d927eb2cae2a8be9a"
+  ],
+  "icon:i-wd": [
+    "relationship:77142e6f9f2a02fee37df361"
+  ],
+  "icon:i-we": [
+    "relationship:af5623ed2d801e95c029cb69"
+  ],
+  "icon:i-ws": [
+    "relationship:f5558f6feb568dfd8b8e1918"
+  ],
+  "icon:i-xb": [
+    "relationship:e40d0c975726914867d73390"
+  ],
+  "icon:i-xc": [
+    "relationship:6a3b72b16be5b2d15856efdf"
+  ],
+  "icon:i-xd": [
+    "relationship:2d3548b298ef556ce390e771"
+  ],
+  "icon:i-xe": [
+    "relationship:37e449c57e87533ca9f5cbfb"
+  ],
+  "icon:i-xm": [
+    "relationship:bda5de7e6020097473895c1b"
+  ],
+  "icon:i-ya": [
+    "relationship:678930d6bd37e47630268173"
+  ],
+  "icon:i-yb": [
+    "relationship:f56eebec066d134f88cc37b6"
+  ],
+  "icon:i-yc": [
+    "relationship:f6ba0399817406f12f4f56b2"
+  ],
+  "icon:i-yd": [
+    "relationship:905b5249ecec7a203a26e9b6"
+  ],
+  "icon:i-ye": [
+    "relationship:2555a844e49186d163580daa"
+  ],
+  "icon:i-za": [
+    "relationship:0d3b9f9c3d4f338b5a842ed0"
+  ],
+  "icon:i-zb": [
+    "relationship:15cfd09d28d7cf417df54741"
+  ],
+  "icon:i-zc": [
+    "relationship:a1b246fed9f8ff3f3acdc943"
+  ],
+  "icon:i-zd": [
+    "relationship:b5366c871e6176026b5e073f"
+  ],
+  "media_asset:remote-302270afb9341f9f1ce1": [
+    "relationship:27a9c60112971c78ac32b2cd"
+  ],
+  "media_asset:remote-321f59bd30c1a0d5c627": [
+    "relationship:938fd27dc6393546cf0afc5e",
+    "relationship:e029cc3982e4efbf13730be7"
+  ],
+  "media_asset:remote-3839b82f909ada5bd318": [
+    "relationship:ede585a151a607ccf5282276"
+  ],
+  "media_asset:remote-51b22d17b603219b4af6": [
+    "relationship:f28ac7af88fa93559ab04047"
+  ],
+  "media_asset:remote-53bafb3cda4084908d93": [
+    "relationship:ef6c967ccc0ab112eae7fc88"
+  ],
+  "media_asset:remote-74dc40bd22b64c6736c5": [
+    "relationship:74608117f3105ed33de82418"
+  ],
+  "media_asset:remote-758095027b103e09fe11": [
+    "relationship:0b3b5176b1c29c86e8d8309c"
+  ],
+  "media_asset:remote-7640612da88ae2a2d8e5": [
+    "relationship:b992d6eb8a452bff94d097fb"
+  ],
+  "media_asset:remote-7ff24fd350137683e2a9": [
+    "relationship:604a0b3c1fc5fec2efde8e0b"
+  ],
+  "media_asset:remote-aa25947f980c20f2a321": [
+    "relationship:e10d0922be99515f20a7e2d0"
+  ],
+  "media_asset:remote-c0a03869d209ae44409a": [
+    "relationship:5fd17c07f128caed188b4ea5"
+  ],
+  "media_asset:remote-d343e9cca29287d8171d": [
+    "relationship:afa25e5354552a458c7732a6"
+  ],
+  "media_asset:remote-db64493eb1c7b78a2286": [
+    "relationship:b6b4ad8ba49ac072631624b2"
+  ],
+  "media_asset:remote-df3394b065bec5203741": [
+    "relationship:106ef200ef7845eea1903310",
+    "relationship:ee87f3b1e40a185785544ddc"
+  ],
+  "media_asset:remote-e6b3077e83d88facb54f": [
+    "relationship:72c944ca2dfcfd947731dcd2"
+  ],
+  "media_asset:remote-f6a80c6ec6ceab78fbb9": [
+    "relationship:50c47d736790de6a127803f8"
+  ],
+  "page:home": [
+    "relationship:28f3b7f40077e8d4eff9b11f",
+    "relationship:8321b64ff0d14183c11b816d"
+  ],
+  "page:topics": [
+    "relationship:f6373648ff8e7094ce82c153"
+  ],
+  "site_setting:instagram": [
+    "relationship:0e5d08abc492a546f9ad2e82"
+  ],
+  "site_setting:twittersite": [
+    "relationship:05541c2902fb0879811a152a"
+  ],
+  "tag:build-uri-b685038c12997d985e47f4071853b49b": [
+    "relationship:7ec0045a3d40e8563005cd18"
+  ],
+  "tag:build-uri-ff56f94a887769f4027e74896eb55ccd": [
+    "relationship:695b42aa77b3057c438bdde3"
+  ]
+}

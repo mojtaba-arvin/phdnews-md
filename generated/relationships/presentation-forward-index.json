@@ -1,0 +1,388 @@
+{
+  "creative:ad-1": [
+    "relationship:0b3b5176b1c29c86e8d8309c",
+    "relationship:27a9c60112971c78ac32b2cd",
+    "relationship:50c47d736790de6a127803f8",
+    "relationship:604a0b3c1fc5fec2efde8e0b",
+    "relationship:72c944ca2dfcfd947731dcd2",
+    "relationship:74608117f3105ed33de82418",
+    "relationship:afa25e5354552a458c7732a6",
+    "relationship:b6b4ad8ba49ac072631624b2",
+    "relationship:e10d0922be99515f20a7e2d0",
+    "relationship:ede585a151a607ccf5282276",
+    "relationship:ef6c967ccc0ab112eae7fc88",
+    "relationship:f28ac7af88fa93559ab04047"
+  ],
+  "creative:ad-3": [
+    "relationship:5fd17c07f128caed188b4ea5"
+  ],
+  "icon_map:legacy-css-font": [
+    "relationship:00d1cebacbb63a5be0443182",
+    "relationship:0102fd314e5ff371a3da30ee",
+    "relationship:0242f65a5cf6537b63983dc9",
+    "relationship:03a69338be9b09230947a164",
+    "relationship:03f8daaf32b7b35bd63e03ad",
+    "relationship:04274dcbdb7eb1a491c0e80e",
+    "relationship:0610dde1706c5fd901849f44",
+    "relationship:0a0b73672c329f78525b81f4",
+    "relationship:0c1c9710640c8d590ba01f68",
+    "relationship:0c87234a62e5e32fe64d1ef4",
+    "relationship:0d0b8254d3ba4307fc34f3a5",
+    "relationship:0d3b9f9c3d4f338b5a842ed0",
+    "relationship:0e35deddceb8b2beba20a2f3",
+    "relationship:11f993fe509bf65d35f847a8",
+    "relationship:15cfd09d28d7cf417df54741",
+    "relationship:1698eeae15a19f619bfbb2aa",
+    "relationship:16a41737d14d4c445f82c6b3",
+    "relationship:16f1e61751e09bc91fba8c5d",
+    "relationship:18adadef4f23f7a209cb909b",
+    "relationship:19c9bff70286c77169620151",
+    "relationship:19d926f465144eac17ceba86",
+    "relationship:1c2ca32012c6c434a37611b7",
+    "relationship:1c785da6018addbdef76b228",
+    "relationship:1d19d372a28ad8c35aebea47",
+    "relationship:1d7e4f53347dfc6df847e596",
+    "relationship:219f9467fcb96a923c9bc3d3",
+    "relationship:25475c503d4dd731b65d91ea",
+    "relationship:2555a844e49186d163580daa",
+    "relationship:2561eb3284a04d505b4f637a",
+    "relationship:2653c9b7c7fc3688c71b0280",
+    "relationship:26d82244d684c78d926f3bc4",
+    "relationship:2ad804bd788340b7e8097ae2",
+    "relationship:2d3548b298ef556ce390e771",
+    "relationship:2e4f145ba3fa185cd0d0a0e7",
+    "relationship:2f7771f005a3fedfc969f4e7",
+    "relationship:305dfa3e1d76ba4170c4d406",
+    "relationship:312d26cf9146391a568e1090",
+    "relationship:31490403aaa97300f3f71d73",
+    "relationship:37e449c57e87533ca9f5cbfb",
+    "relationship:38156ff01a651efd516a5542",
+    "relationship:3b8d1c8ed1647f4bac0992e2",
+    "relationship:3da0168514d5882a9b51a8c8",
+    "relationship:3f4c6bb662df0c1ff12f62e1",
+    "relationship:3f73ac1cd08dccaab9bf830b",
+    "relationship:4210ca420035d8845bbda7a8",
+    "relationship:42a0b18ab50769e5508dc262",
+    "relationship:44cec13c61cf067e889fb9fa",
+    "relationship:453d39253e97758a2f020edf",
+    "relationship:47fdc091f7df98512b81bb7a",
+    "relationship:488f0e94c9a5420be67b9084",
+    "relationship:492fe1bce2668a7aebb60770",
+    "relationship:4afc7c2bdfc9609dce13bac3",
+    "relationship:4b85864aa4b7cab725c205de",
+    "relationship:4d0f68616e157193c39f08d1",
+    "relationship:50d0f522e9082275e3bb0164",
+    "relationship:51efb5b5bba9cf472990f82f",
+    "relationship:51f6e3dd41e39de33c660fef",
+    "relationship:522549c2ee8fa2b9aaba9cd0",
+    "relationship:539d7398c974c2f24e074d77",
+    "relationship:53d10fc586821dda731e2bd8",
+    "relationship:54eb615916a1bb0a46a90fa1",
+    "relationship:58fc4a2d927eb2cae2a8be9a",
+    "relationship:592218cf1b0289b8fb08998b",
+    "relationship:5bd8147c86e31d0c24e21ea0",
+    "relationship:5c292e1333823ef9157103e7",
+    "relationship:5db6df6ec9ff9820de39b013",
+    "relationship:5e1b63d895e46a6d6941d5d5",
+    "relationship:5ebd5efc4105bdf4625055f2",
+    "relationship:5fca0217d1c0f0267469e4fe",
+    "relationship:5fd59180c6d40d09070987f4",
+    "relationship:5ff94aa0a1a179335d6577a2",
+    "relationship:6037b6779a2c1f83a652d4f2",
+    "relationship:62884165bdb78ac17d2fb36d",
+    "relationship:62cf00c236186acc23efc6a6",
+    "relationship:642adbfa8eeea9e063361175",
+    "relationship:65e298c86d51aa1767cc883e",
+    "relationship:678930d6bd37e47630268173",
+    "relationship:67d91495db0a471342c7b91c",
+    "relationship:68f2d056b67101edbf384862",
+    "relationship:6a3b72b16be5b2d15856efdf",
+    "relationship:7122626e7584ffdc749d082e",
+    "relationship:7171d2c4f544756dd94c234d",
+    "relationship:7253ea2d580c1944e1667144",
+    "relationship:77142e6f9f2a02fee37df361",
+    "relationship:7d8852b9e4366143ea3cdb9f",
+    "relationship:7e41e5cf39e780b3b6f3ad1e",
+    "relationship:7ff101774d86e4c17d76c96e",
+    "relationship:8039bad8418a002b9bb22932",
+    "relationship:85467132263dc106d08f727e",
+    "relationship:85e910ad88f0737465780995",
+    "relationship:89858b923ad62b2d2d440857",
+    "relationship:89f0d53e72d959bfffa12309",
+    "relationship:8b2e6724fdea369dc8119069",
+    "relationship:8c16b89394241296b9130131",
+    "relationship:90039430231383924b94fe79",
+    "relationship:905b5249ecec7a203a26e9b6",
+    "relationship:908e4d050aff29c9d7f12cc5",
+    "relationship:90dc95608e78f522323becee",
+    "relationship:941f6f11829e1db7adbb1311",
+    "relationship:9477daf2e74ed7708dc415e8",
+    "relationship:99064afe2d73076453535b88",
+    "relationship:9c8fbe7afcf8521e8ab9eb91",
+    "relationship:a1b246fed9f8ff3f3acdc943",
+    "relationship:a1cfb043ee29e535b8f0835b",
+    "relationship:a3be4a0f720e047f0d3b7f63",
+    "relationship:a3f7999eb15e966ccc6e1d48",
+    "relationship:a4ede4a34695f60c09e70dd4",
+    "relationship:a4f2e2d998b3f3f060039dfb",
+    "relationship:a93cb584013378088ca3e58f",
+    "relationship:ac2ce8a92852c5f9683fbf6d",
+    "relationship:af5623ed2d801e95c029cb69",
+    "relationship:b2e741d98409536c26c077f3",
+    "relationship:b5366c871e6176026b5e073f",
+    "relationship:b5f8080588f10035c2f6dc9c",
+    "relationship:ba552eaa6d9701fd35069391",
+    "relationship:ba626eaef21508e34384bb19",
+    "relationship:bd0dba30fd88ff03ae739b72",
+    "relationship:bda5de7e6020097473895c1b",
+    "relationship:bfe13c26f1906dd97ebdbe79",
+    "relationship:c76a4dde68549a2b7d9fab10",
+    "relationship:cab6b3f852e086e1308c3fe7",
+    "relationship:cd3687b22106593be8f37fd7",
+    "relationship:cd9f3d6919326087f2b6db06",
+    "relationship:d12cbf63153e69c2c9110dcd",
+    "relationship:d2bbc729a9f3aafa6f86240b",
+    "relationship:d43b2a8b47303d3a28b00280",
+    "relationship:d4d59a0c3d830964afe27d20",
+    "relationship:d500db92afb5eb0f13233b6e",
+    "relationship:d53313d224ecb61c54d19114",
+    "relationship:d6c63b3129a7d7e4145bd523",
+    "relationship:d984225823a463f2dc40437f",
+    "relationship:db0643032937a2ddc335ab85",
+    "relationship:dc122f0d7bdc601e73a30f33",
+    "relationship:dce0a754382b0cf4a218005e",
+    "relationship:deba4a92922129811c01b8d0",
+    "relationship:e0b5155c80740ff62714c760",
+    "relationship:e1edcd355490694303f80e59",
+    "relationship:e40d0c975726914867d73390",
+    "relationship:e4d1243f54f2f07d103b4289",
+    "relationship:e54dbf0b94dd6f593b00e1f9",
+    "relationship:e7ec3a77c63ece10b6d18b62",
+    "relationship:e8fa0ec90c60c0d92bdbbcfa",
+    "relationship:e9e898ce109d00989caf6790",
+    "relationship:eaf0ed85b541375e4999a99b",
+    "relationship:eb320418775b553bded1a413",
+    "relationship:ee2c65f7098a187a13601f7f",
+    "relationship:f5558f6feb568dfd8b8e1918",
+    "relationship:f56eebec066d134f88cc37b6",
+    "relationship:f5e4d75bf52e0eac070ac951",
+    "relationship:f6ba0399817406f12f4f56b2",
+    "relationship:f772466ebcdf0d7b212f460a",
+    "relationship:f99665970c5746e92fe40bff",
+    "relationship:fedd96414bf16a67cafce424",
+    "relationship:ff1084382b7a6d5e48151a30"
+  ],
+  "menu:footer": [
+    "relationship:0016c9fda331591f79ff62e5",
+    "relationship:0e96796e00e397357c3e5f6f",
+    "relationship:28f3b7f40077e8d4eff9b11f",
+    "relationship:42a41780845ec2f47f7e0c59",
+    "relationship:55102806a833ed991ad45220",
+    "relationship:695b42aa77b3057c438bdde3",
+    "relationship:7ec0045a3d40e8563005cd18",
+    "relationship:86e6e12dedc2d99a030df5a7",
+    "relationship:89387a92be03a7384d3b6e98",
+    "relationship:938fd27dc6393546cf0afc5e",
+    "relationship:983633aad945bd9f42c86e23",
+    "relationship:9bbdb962eef4eed07bbf42f4",
+    "relationship:a66dce575b358308adea1f9d",
+    "relationship:c7569fa7fc76c8cc6589dadb",
+    "relationship:d4700545d94f26aef3c6ecb2",
+    "relationship:eb856e0ec300e2197cdb6e5d",
+    "relationship:ee87f3b1e40a185785544ddc",
+    "relationship:f669fc7c8d592f57a6e3a9a9",
+    "relationship:fb999672f40acede66caa9cd"
+  ],
+  "menu:footer-actions": [
+    "relationship:05541c2902fb0879811a152a",
+    "relationship:0e5d08abc492a546f9ad2e82",
+    "relationship:106ef200ef7845eea1903310",
+    "relationship:8321b64ff0d14183c11b816d",
+    "relationship:e029cc3982e4efbf13730be7"
+  ],
+  "menu:primary": [
+    "relationship:057ffd3c799c5cd9174d7939",
+    "relationship:10ce0fcc6825958d7863032d",
+    "relationship:1c86a60e57edc5ab55db226f",
+    "relationship:26080389c9b9c472ab7ad328",
+    "relationship:2a84259ba891a5258c11e54b",
+    "relationship:3f2dee593b92b7649e6cce94",
+    "relationship:437284174475945a1ccd7b48",
+    "relationship:47e0158afd3c134ef834dc7e",
+    "relationship:537c81c94221a267f34df738",
+    "relationship:845ebbfb35c71c0bb0237723",
+    "relationship:99949db175649e8948c79721",
+    "relationship:9c0ac1953d7e4a5fdb4f8085",
+    "relationship:9fe836aa5748cecd53a838d2",
+    "relationship:aed1134b70feecd81b748efb",
+    "relationship:bd488d3515867e291f3f4bf2",
+    "relationship:d49a581d9d9dc3fcf41177b6",
+    "relationship:dbf862acafee73b8f384788b",
+    "relationship:f6373648ff8e7094ce82c153"
+  ],
+  "placement:ap-001": [
+    "relationship:9943690070890bc194d40106"
+  ],
+  "placement:ap-002": [
+    "relationship:0b856d9421a8f767ef2dd8ac"
+  ],
+  "placement:ap-003": [
+    "relationship:be0e03629312accba10718cc"
+  ],
+  "placement:ap-004": [
+    "relationship:05f9118a8f8bde5a5150d405"
+  ],
+  "placement:ap-005": [
+    "relationship:12ac33dbfeea4e78b9d1a005"
+  ],
+  "placement:ap-006": [
+    "relationship:e29f816d44060a3e874230a1"
+  ],
+  "placement:ap-007": [
+    "relationship:5cd0ce98b5606e6991d61bd4"
+  ],
+  "placement:ap-008": [
+    "relationship:ebce98538f717f448b0cfdfe"
+  ],
+  "placement:ap-009": [
+    "relationship:b669e80c462a787a05a405b4"
+  ],
+  "placement:ap-010": [
+    "relationship:1ac62d94dc0edf49cfacbe21"
+  ],
+  "placement:ap-011": [
+    "relationship:1c0ff6f63bbc7256640d8c12"
+  ],
+  "placement:ap-012": [
+    "relationship:6b641a49b79c8af8a97925a6"
+  ],
+  "placement:ap-013": [
+    "relationship:6ac76b25e0c33899def99bae"
+  ],
+  "placement:ap-014": [
+    "relationship:9174f295605be5e3903ccc7c"
+  ],
+  "placement:ap-015": [
+    "relationship:e57e8ff44bbc76a55d5b5902"
+  ],
+  "placement:ap-016": [
+    "relationship:b0f379feb51e881e21c57169"
+  ],
+  "placement:ap-017": [
+    "relationship:ea38253bd6c7d506d3b6f97e"
+  ],
+  "placement:ap-018": [
+    "relationship:2d95704bdfaa7ebbaf042dfd"
+  ],
+  "placement:ap-019": [
+    "relationship:a86f48b7358c9aaa6d1c0ab7"
+  ],
+  "placement:ap-020": [
+    "relationship:fb4a5762f21e21e305ad3647"
+  ],
+  "placement:ap-021": [
+    "relationship:e929e3052e00ea2aadedfdd1"
+  ],
+  "placement:ap-022": [
+    "relationship:69e2fe002c446640659feaa9"
+  ],
+  "placement:ap-023": [
+    "relationship:9c0d6de6ed524af8d9152017"
+  ],
+  "placement:ap-024": [
+    "relationship:c1a14217ee4958fd20f32b88"
+  ],
+  "placement:ap-025": [
+    "relationship:10d7e6eda6a601c473ca09a7"
+  ],
+  "placement:ap-026": [
+    "relationship:72f95258533ec00f4f5de36f"
+  ],
+  "placement:ap-027": [
+    "relationship:5c36dea0326319f316c335ae"
+  ],
+  "placement:ap-028": [
+    "relationship:51f52fefff84cdd134cf1b6f"
+  ],
+  "placement:ap-029": [
+    "relationship:2eb294591f6905641f60fed0"
+  ],
+  "placement:ap-030": [
+    "relationship:9aeaa351138187817ba9c4aa"
+  ],
+  "placement:ap-031": [
+    "relationship:7a4e3b2f0d8bff457832fb0a"
+  ],
+  "placement:ap-032": [
+    "relationship:f03c0e903e64d6c13d746da1"
+  ],
+  "placement:ap-033": [
+    "relationship:4475b1597cb39d152e955f5a"
+  ],
+  "placement:ap-034": [
+    "relationship:c69ded597818583c016219e6"
+  ],
+  "placement:ap-035": [
+    "relationship:bf6bb50058a2f454ab85daf2"
+  ],
+  "placement:ap-036": [
+    "relationship:a3286488ad579ab346bd1dde"
+  ],
+  "placement:ap-037": [
+    "relationship:a5cbb696c7b7dc9a63b8a069"
+  ],
+  "placement:ap-038": [
+    "relationship:90f2af1213c0f80270106d1d"
+  ],
+  "site_setting:siteimage": [
+    "relationship:b992d6eb8a452bff94d097fb"
+  ],
+  "theme:legacy-default": [
+    "relationship:0b85b50d2ce90a80e7f8e7ca",
+    "relationship:14d5de01587d8c8b6ce6c5e9",
+    "relationship:1bbe6fddd1f57fa7beacf6e7",
+    "relationship:1d2f06d3474b4610c4d8a0ff",
+    "relationship:1e2a15e502bc10f743a9c31e",
+    "relationship:206a0113aed8453c6525b243",
+    "relationship:25f8521413cdc96a3be9b0b2",
+    "relationship:29954d8370acbaf02367b50d",
+    "relationship:2a048d684703318f42f74faf",
+    "relationship:2c2e3a6c2faec467c54c2b97",
+    "relationship:2da2c03c83fa2133c814c77d",
+    "relationship:2dafe91fd4888f6659ff1743",
+    "relationship:2e1e36f72c3ecbda6ad4af5b",
+    "relationship:36b841aa1989cb5efac1286b",
+    "relationship:3fdce404c354341a894b9b2c",
+    "relationship:42ec241f94fee623a6696085",
+    "relationship:441fdcf45bc2d9b328286446",
+    "relationship:5f585ad55e51194e4538c8e0",
+    "relationship:642fdc60a6a194269336d538",
+    "relationship:6531af55ba97f41d09970298",
+    "relationship:682406b3f10194e6aa451853",
+    "relationship:7b8548d48bf934b3b18afa82",
+    "relationship:7b9458c78393929276397ad9",
+    "relationship:7cd0ca5ef0046f8a1d1096a8",
+    "relationship:7ff074a8bd473eaf190517cc",
+    "relationship:90c668ff5059e5e473aa9417",
+    "relationship:97c87f54a01bc869b3695671",
+    "relationship:99e01e3abdfd59c1bd6d842b",
+    "relationship:a06e6b25c6adc0956d57ab29",
+    "relationship:a2eb7a06021e6540fb172c24",
+    "relationship:a48416994bb654dc112c5b0b",
+    "relationship:b1e135ff19cb1c7834458225",
+    "relationship:b5e93280f15bed348a563a22",
+    "relationship:bd2b236e5abf3047f4fe6543",
+    "relationship:bf0955c2abaaf0df4350edd9",
+    "relationship:c2cc62c97eef4cecba366b5b",
+    "relationship:c40aaef04e600a5d1dc4177b",
+    "relationship:c461164714469306a7b61076",
+    "relationship:c562a6c7e2016e3b890a853e",
+    "relationship:d52a38fea518aa97c2b96542",
+    "relationship:d72f3bfc2ff882cee2b1b1b5",
+    "relationship:dd095799f693c5e03576e92a",
+    "relationship:e92d68b755a76ce04773e718",
+    "relationship:e959c631ce18511e41a12c79",
+    "relationship:f52d9a377f94c8eecc6a12ba",
+    "relationship:f9c996231505b103e81c09b5"
+  ]
+}
