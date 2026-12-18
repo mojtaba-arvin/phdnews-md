@@ -93,7 +93,8 @@ def resolve_js_value(expression: str, constants: dict[str, str], seen: set[str] 
     if raw.startswith(chr(96)) and raw.endswith(chr(96)):
         value = raw[1:-1]
         for name in re.findall(r"\$\{([A-Za-z0-9_]+)\}", value):
-            value = value.replace(" + name + ", str(resolve_js_value(name, constants, seen)))
+            placeholder = "$" + "{" + name + "}"
+            value = value.replace(placeholder, str(resolve_js_value(name, constants, seen)))
         return value
     if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in {"'", '"'}:
         return raw[1:-1]
