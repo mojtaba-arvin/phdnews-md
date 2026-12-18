@@ -101,6 +101,10 @@
           "legacy": {
             "type": "object",
             "additionalProperties": true
+          },
+          "action": {
+            "type": "object",
+            "additionalProperties": true
           }
         },
         "additionalProperties": false,
@@ -125,8 +129,17 @@
             },
             "then": {},
             "else": {
-              "required": [
-                "destination"
+              "anyOf": [
+                {
+                  "required": [
+                    "destination"
+                  ]
+                },
+                {
+                  "required": [
+                    "action"
+                  ]
+                }
               ]
             }
           }
