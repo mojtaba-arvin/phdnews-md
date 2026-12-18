@@ -14,6 +14,13 @@ on:
       - "assets/**"
       - "scripts/promote_build_markdown_records.py"
       - "scripts/build_database_acceptance_report.py"
+      - "scripts/promote_additional_canonical_records.py"
+      - "migration/inventory/**"
+      - "migration/snapshots/source/**"
+      - "migration/intermediate/navigation-structure.json"
+      - "migration/intermediate/ad-placement-structure.json"
+      - "migration/reports/content-media-batches/**"
+      - "migration/reports/content-media-format-fallbacks.json"
       - "scripts/validate_taxonomy_markdown_drafts.py"
       - "scripts/reconcile_taxonomy_memberships.py"
       - "tools/migration/render_build_discussion_markdown.py"
@@ -103,7 +110,8 @@ jobs:
             migration/reports/author-identity-candidates.jsonl \
             migration/reports/taxonomy-markdown-draft-validation.json \
             migration/reports/taxonomy-membership-reconciliation.json \
-            migration/reports/database-acceptance.json
+            migration/reports/database-acceptance.json \
+            migration/reports/additional-canonical-promotion.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
