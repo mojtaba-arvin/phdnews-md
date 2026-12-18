@@ -18,6 +18,7 @@ on:
       - "scripts/convert_taxonomy_html_descriptions.py"
       - "scripts/convert_article_html_to_markdown.py"
       - "scripts/validate_article_staging.py"
+      - "scripts/promote_clean_database_records.py"
       - "database/ARTICLE-CONVERSION.md"
       - "migration/reconciliation/article-html-audit.json"
       - "migration/inventory/**"
@@ -140,7 +141,7 @@ jobs:
             migration/intermediate/markdown-converted/articles/ \
             migration/intermediate/markdown-converted/authors/ \
             migration/reconciliation/article-html-conversion-report.json \
-            migration/reconciliation/article-staging-validation.json
+            migration/reconciliation/article-staging-validation.json \\\n            migration/reconciliation/clean-database-promotion.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."

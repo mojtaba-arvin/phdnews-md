@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Promote validated migration records into the clean YAML-first database."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts import phdnews_content as content  # noqa: E402
+from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
+    SOURCE_BUILD_COMMIT,
+    SOURCE_COMMIT,
+    SOURCE_REPOSITORY,
+    canonical_taxonomy_id,
+)
+
+REPORT_RELATIVE = Path("migration/reconciliation/clean-database-promotion.json")
+SAFE_SUFFIX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+class PromotionError(ValueError):
+    pass
+
+
+def source_files(root: Path) -> dict[str, list[Path]]:
+    taxonomy = sorted(
+        list((root / "content/taxonomies/tags").glob("*.md"))
+        + list((root / "content/taxonomies/categories").glob("*.md"))
+    )
+    staged = root / "migration/intermediate/markdown-converted"
+    return {
+        "taxonomy": taxonomy,
+        "taxonomy_descriptions": sorted(
+            list((staged / "taxonomies/tags").glob("*.md"))
+            + list((staged / "taxonomies/categories").glob("*.md"))
+        ),
+        "articles": sorted((staged / "articles").glob("*.md")),
+        "authors": sorted((staged / "authors").glob("*.md")),
+        "media_assets": sorted((root / "content/media-assets").glob("*.md")),
+    }
+
+
+def taxonomy_record(source: dict, canonical_id: str, id_map: dict[str, str]) -> dict:
+    kind = source.get("type")
+    if kind not in {"tag", "category"} or not isinstance(source.get("name"), str) or not source["name"].strip():
+        raise PromotionError(f"invalid source taxonomy identity: {source.get('id')!r}")
+    record = {
+        "id": canonical_id,
+        "type": kind,
+        "schema_version": 1,
+        "locale": source.get("locale") or "fa-IR",
+        "name": source["name"],
+    }
+    for field in ("slug", "uri_locator", "aliases", "position", "source_ids", "identifiers", "provenance"):
+        if field in source:
+            record[field] = source[field]
+    if "parent_ids" in source:
+        mapped = []
+        for parent_id in source["parent_ids"]:
+            if parent_id not in id_map:
+                raise PromotionError(f"unmapped taxonomy parent {parent_id!r} for {canonical_id}")
+            mapped.append(id_map[parent_id])
+        record["parent_ids"] = mapped
+    source_seo = source.get("seo") or {}
+    seo = {
+        key: source_seo[key]
+        for key in ("title", "meta_description", "canonical_url")
+        if key in source_seo and source_seo[key] not in (None, "")
+    }
+    if seo:
+        record["seo"] = seo
+    if not isinstance(record.get("provenance"), dict):
+        raise PromotionError(f"taxonomy record lacks provenance: {canonical_id}")
+    return record
+
+
+def canonical_path(root: Path, identity: str) -> Path:
+    kind, separator, suffix = identity.partition(":")
+    if not separator or not SAFE_SUFFIX.fullmatch(suffix):
+        raise PromotionError(f"unsafe canonical record ID: {identity!r}")
+    folders = {
+        "article": "articles",
+        "author": "authors",
+        "media_asset": "media",
+        "tag": "taxonomy/tags",
+        "category": "taxonomy/categories",
+    }
+    if kind not in folders:
+        raise PromotionError(f"unsupported core record type: {kind}")
+    return root / "database/records" / folders[kind] / f"{suffix}.md"
+
+
+def digest_inputs(root: Path, paths: list[Path]) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(set(paths)):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
+    files = source_files(root)
+    if not files["taxonomy"] or not files["articles"] or not files["authors"] or not files["media_assets"]:
+        raise PromotionError("one or more pinned migration input directories are empty")
+
+    taxonomy_sources = []
+    id_map: dict[str, str] = {}
+    canonical_taxonomy_ids: set[str] = set()
+    for path in files["taxonomy"]:
+        source, _body = content.parse_document(path)
+        old_id = source.get("id")
+        uri = source.get("uri_locator")
+        if not isinstance(old_id, str) or not uri:
+            raise PromotionError(f"source taxonomy record lacks stable ID or uri_locator: {path}")
+        term_type = "hashtag" if source.get("type") == "tag" else source.get("type")
+        new_id = canonical_taxonomy_id({"term_type": term_type, "term_uri": uri})
+        if old_id in id_map and id_map[old_id] != new_id:
+            raise PromotionError(f"source taxonomy ID maps to multiple canonical IDs: {old_id}")
+        if new_id in canonical_taxonomy_ids:
+            raise PromotionError(f"duplicate canonical taxonomy identity: {new_id}")
+        id_map[old_id] = new_id
+        canonical_taxonomy_ids.add(new_id)
+        taxonomy_sources.append((path, source, new_id))
+
+    staged_descriptions: dict[str, str] = {}
+    for path in files["taxonomy_descriptions"]:
+        kind = "tag" if path.parent.name == "tags" else "category"
+        identity = f"{kind}:{path.stem}"
+        if identity not in canonical_taxonomy_ids:
+            raise PromotionError(f"staged taxonomy description has no source record: {path}")
+        if identity in staged_descriptions:
+            raise PromotionError(f"duplicate staged taxonomy description: {identity}")
+        staged_descriptions[identity] = path.read_text(encoding="utf-8").strip() + "\n"
+
+    existing, load_errors = content.load_dataset()
+    if load_errors:
+        raise PromotionError("existing canonical dataset is invalid:\n" + "\n".join(load_errors[:30]))
+
+    planned = dict(existing)
+    outputs: dict[Path, str] = {}
+    actions = Counter()
+    imported_ids: set[str] = set()
+
+    def register(record: dict, body: str, action: str, source_path: Path) -> None:
+        identity = record.get("id")
+        if not isinstance(identity, str) or identity in imported_ids:
+            raise PromotionError(f"duplicate imported record identity: {identity!r}")
+        imported_ids.add(identity)
+        target = canonical_path(root, identity)
+        prior = planned.get(identity)
+        if prior:
+            prior_record, prior_path, prior_body = prior
+            if prior_path != target:
+                raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
+            if prior_record != record or prior_body != body:
+                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+            actions["unchanged"] += 1
+            outputs[target] = target.read_text(encoding="utf-8")
+            return
+        planned[identity] = (record, target, body)
+        actions[action] += 1
+        outputs[target] = content.serialize_document(record, body)
+
+    for path, source, identity in taxonomy_sources:
+        candidate = taxonomy_record(source, identity, id_map)
+        body = staged_descriptions.get(identity, "")
+        prior = planned.get(identity)
+        if prior:
+            prior_record, prior_path, prior_body = prior
+            if prior_path != canonical_path(root, identity):
+                raise PromotionError(f"canonical path collision for {identity}")
+            if body and prior_body.strip() and prior_body != body:
+                raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
+            if body and not prior_body.strip():
+                planned[identity] = (prior_record, prior_path, body)
+                outputs[prior_path] = content.serialize_document(prior_record, body)
+                actions["update"] += 1
+            else:
+                outputs[prior_path] = prior_path.read_text(encoding="utf-8")
+                actions["unchanged"] += 1
+            imported_ids.add(identity)
+        else:
+            register(candidate, body, "create", path)
+
+    staged_suffixes = {f"{'tag' if p.parent.name == 'tags' else 'category'}:{p.stem}" for p in files["taxonomy_descriptions"]}
+    if staged_suffixes != set(staged_descriptions):
+        raise PromotionError("taxonomy description inventory is inconsistent")
+
+    for family in ("articles", "authors", "media_assets"):
+        for path in files[family]:
+            record, body = content.parse_document(path)
+            expected_kind = {"articles": "article", "authors": "author", "media_assets": "media_asset"}[family]
+            if record.get("type") != expected_kind:
+                raise PromotionError(f"{path}: expected {expected_kind}, got {record.get('type')!r}")
+            register(record, body, "create", path)
+
+    schemas, registry = content.load_schema_registry()
+    schema_errors, reference_errors, body_errors = [], [], []
+    for record, path, body in planned.values():
+        kind = record.get("type")
+        if kind not in schemas:
+            schema_errors.append(f"{path}: unsupported canonical record type {kind!r}")
+            continue
+        schema_errors.extend(content.validate_record(record, path, schemas, registry))
+        reference_errors.extend(content.validate_references(record, planned, path))
+        body_errors.extend(content.validate_body_links(body, planned, path))
+    errors = schema_errors + reference_errors + body_errors
+    if errors:
+        raise PromotionError("canonical promotion validation failed:\n" + "\n".join(errors[:100]))
+
+    input_paths = [p for group in files.values() for p in group]
+    type_counts = Counter(record.get("type", "unknown") for record, _path, _body in planned.values())
+    report = {
+        "schema_version": 1,
+        "status": "passed",
+        "source": {
+            "repository": SOURCE_REPOSITORY,
+            "source_commit": SOURCE_COMMIT,
+            "build_commit": SOURCE_BUILD_COMMIT,
+        },
+        "input_sha256": digest_inputs(root, input_paths),
+        "source_counts": {key: len(value) for key, value in sorted(files.items())},
+        "canonical_counts_after": dict(sorted(type_counts.items())),
+        "canonical_record_count_after": len(planned),
+        "promoted_record_count": len(imported_ids),
+        "generated_file_count": len(outputs),
+        "validation": {
+            "schema_errors": 0,
+            "reference_errors": 0,
+            "body_link_errors": 0,
+            "validated_records": len(planned),
+        },
+    }
+    return report, outputs, dict(sorted(actions.items()))
+
+
+def atomic_write(path: Path, value: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(value, encoding="utf-8", newline="\n")
+    os.replace(temporary, path)
+
+
+def report_bytes(report: dict) -> str:
+    return json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def apply_plan(report: dict, outputs: dict[Path, str], report_path: Path) -> None:
+    for path, value in sorted(outputs.items(), key=lambda item: item[0].as_posix()):
+        atomic_write(path, value)
+    atomic_write(report_path, report_bytes(report))
+
+
+def check_plan(report: dict, outputs: dict[Path, str], report_path: Path) -> list[str]:
+    errors = []
+    for path, expected in sorted(outputs.items(), key=lambda item: item[0].as_posix()):
+        if not path.is_file():
+            errors.append(f"missing canonical output: {path}")
+        elif path.read_text(encoding="utf-8") != expected:
+            errors.append(f"canonical output differs from deterministic plan: {path}")
+    if not report_path.is_file() or report_path.read_text(encoding="utf-8") != report_bytes(report):
+        errors.append(f"promotion report differs from deterministic plan: {report_path}")
+    return errors
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="atomically write validated canonical records and report")
+    mode.add_argument("--check", action="store_true", help="verify canonical records and report match the deterministic plan")
+    parser.add_argument("--report", default=REPORT_RELATIVE.as_posix())
+    args = parser.parse_args(argv)
+    report_path = Path(args.report)
+    if not report_path.is_absolute():
+        report_path = ROOT / report_path
+    try:
+        report, outputs, actions = build_plan(ROOT)
+        if args.write:
+            apply_plan(report, outputs, report_path)
+        elif args.check:
+            errors = check_plan(report, outputs, report_path)
+            if errors:
+                raise PromotionError("\n".join(errors[:100]))
+        print(json.dumps({
+            "status": report["status"],
+            "actions": actions,
+            "canonical_record_count_after": report["canonical_record_count_after"],
+            "generated_file_count": report["generated_file_count"],
+            "report": report_path.relative_to(ROOT).as_posix() if report_path.is_relative_to(ROOT) else str(report_path),
+            "mode": "write" if args.write else "check" if args.check else "dry_run",
+        }, ensure_ascii=False, indent=2))
+        return 0
+    except (PromotionError, OSError, content.ContentError) as exc:
+        print(f"clean database promotion failed: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
