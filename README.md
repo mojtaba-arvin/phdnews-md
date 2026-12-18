@@ -35,6 +35,8 @@ See the [clean database work plan](docs/phdnews/database-work-plan.md), [databas
 
 ## Development
 
+Applying requires destination Contents:write, Workflows:write, Issues:write, and Pull requests:write.
+
 Python 3 is required. Install test dependencies from `requirements-test.txt`.
 
 ```bash
