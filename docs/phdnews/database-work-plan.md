@@ -61,3 +61,12 @@ The project is not complete because extraction counts are high or all existing f
 7. deterministic projections from an exact commit SHA;
 8. operational content read/write tools targeting the clean database only;
 9. consumer independence demonstrated without Gatsby.
+
+
+## Progress — 2026-12-18
+
+- Clean database boundary accepted under ADR-008.
+- Five taxonomy canary records and 214 description-free taxonomy tags are present in the clean database branch (219 tags total after batch 001).
+- The source taxonomy index contains 268 unique names and 268 unique slugs: 13 categories and 255 tags. No duplicate name/slug groups, metadata conflicts, or verified WordPress database identifiers were found.
+- Thirty-six description-bearing tags and all 13 categories remain held. One description-bearing tag is present in the canary with its HTML description intentionally omitted.
+- Article, author, discussion, media, presentation, and relationship families still require independent canonicalization.
