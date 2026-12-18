@@ -61,9 +61,9 @@ def taxonomy_record(source: dict, canonical_id: str, id_map: dict[str, str]) -> 
         "name": source["name"],
     }
     for field in ("slug", "uri_locator", "aliases", "position", "source_ids", "identifiers", "provenance"):
-        if field in source:
+        if field in source and source[field] is not None:
             record[field] = source[field]
-    if "parent_ids" in source:
+    if source.get("parent_ids") is not None:
         mapped = []
         for parent_id in source["parent_ids"]:
             if parent_id not in id_map:
@@ -163,7 +163,7 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
-            if prior_record != record or prior_body != body:
+            if prior_record != record or prior_body.rstrip() != body.rstrip():
                 raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
             actions["unchanged"] += 1
             outputs[target] = target.read_text(encoding="utf-8")
@@ -180,7 +180,7 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != canonical_path(root, identity):
                 raise PromotionError(f"canonical path collision for {identity}")
-            if body and prior_body.strip() and prior_body != body:
+            if body and prior_body.strip() and prior_body.rstrip() != body.rstrip():
                 raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
             if body and not prior_body.strip():
                 planned[identity] = (prior_record, prior_path, body)
