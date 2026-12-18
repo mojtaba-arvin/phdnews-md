@@ -19,6 +19,7 @@ class EditorialOperationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.content_dir = self.root / "content"
         self.schema_dir = self.root / "schemas" / "phdnews"
+        self.relationships_dir = self.root / "relationships" / "content"
         (self.content_dir / "articles").mkdir(parents=True)
         (self.content_dir / "discussions").mkdir(parents=True)
         (self.schema_dir).mkdir(parents=True)
@@ -30,6 +31,7 @@ class EditorialOperationTests(unittest.TestCase):
         self.patchers = [
             patch.object(content, "ROOT", self.root),
             patch.object(content, "CONTENT", self.content_dir),
+            patch.object(content, "RELATIONSHIPS", self.relationships_dir),
             patch.object(content, "SCHEMAS", self.schema_dir),
         ]
         for item in self.patchers:
@@ -54,7 +56,7 @@ class EditorialOperationTests(unittest.TestCase):
     def test_create_article_persists_body_and_existing_tag_reference(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
-        self.save_record("taxonomies/tags", tag)
+        self.save_record("taxonomy/tags", tag)
         args = argparse.Namespace(input=self.input_file("article.json", {
             "title": "New story", "body": "# New story\n\nText.",
             "tag_ids": ["tag:known"]
