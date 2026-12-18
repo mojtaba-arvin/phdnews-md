@@ -170,6 +170,29 @@ def validate_references(record, records, path):
                 errors.append(f"{path}: relationship endpoint {target_id} has type {target[0].get('type')}, expected {expected}")
     return errors
 
+def validate_body_links(body, records, path):
+    errors = []
+    target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
+    pattern = re.compile(r'\]\((phdnews://[^)\s]+)(?:\s+"[^"]*")?\)')
+    for match in pattern.finditer(body or ""):
+        destination = match.group(1)
+        parsed = re.fullmatch(r"phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?", destination)
+        if not parsed:
+            errors.append(f"{path}: malformed typed internal link {destination}")
+            continue
+        kind, suffix = parsed.groups()
+        expected_type = target_types.get(kind)
+        if expected_type is None:
+            errors.append(f"{path}: unsupported typed internal link kind {kind!r}")
+            continue
+        target_id = f"{expected_type}:{suffix}"
+        target = records.get(target_id)
+        if target is None:
+            errors.append(f"{path}: unresolved typed body link {target_id}")
+        elif target[0].get("type") != expected_type:
+            errors.append(f"{path}: typed body link {target_id} has type {target[0].get('type')}, expected {expected_type}")
+    return errors
+
 def validate_dataset(allow_unknown_types=False):
     schemas, registry = load_schema_registry()
     records, errors = load_dataset()
@@ -180,6 +203,7 @@ def validate_dataset(allow_unknown_types=False):
             continue
         errors.extend(validate_record(record, path, schemas, registry))
         errors.extend(validate_references(record, records, path))
+        errors.extend(validate_body_links(_body, records, path))
     return errors
 
 def target_path(kind, suffix):
@@ -188,17 +212,18 @@ def target_path(kind, suffix):
     if kind not in folders: raise ContentError(f"unsupported create type: {kind}")
     return CONTENT / folders[kind] / f"{suffix}.md"
 
-def check_candidate(record, path):
+def check_candidate(record, path, body=""):
     schemas, registry = load_schema_registry()
     errors = validate_record(record, path, schemas, registry)
     records, load_errors = load_dataset()
     if load_errors: raise ContentError("dataset cannot be safely indexed:\n" + "\n".join(load_errors[:30]))
     if record["id"] in records: raise ContentError(f"duplicate stable id: {record['id']}")
     errors.extend(validate_references(record, records, path))
+    errors.extend(validate_body_links(body, records, path))
     if errors: raise ContentError("\n".join(errors))
 
 def write_new(record, body, path):
-    check_candidate(record, path)
+    check_candidate(record, path, body)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists(): raise ContentError(f"refusing to overwrite existing file: {path}")
     path.write_text(serialize_document(record, body), encoding="utf-8", newline="\n")
@@ -303,6 +328,7 @@ def command_update_article(args):
     schemas, registry = load_schema_registry()
     validation = validate_record(updated, path, schemas, registry)
     validation.extend(validate_references(updated, records, path))
+    validation.extend(validate_body_links(new_body, records, path))
     if validation: raise ContentError("\n".join(validation))
     path.write_text(serialize_document(updated, new_body), encoding="utf-8", newline="\n")
     print(json.dumps({"id": args.id, "path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}, ensure_ascii=False))

@@ -1,6 +1,6 @@
 # PhDNews Markdown document grammar v1
 
-**Status:** Versioned proposed contract. The record schemas are committed under `schemas/phdnews/`; the parser and conformance suite are still required before production canonicalization.
+**Status:** Versioned proposed contract. Safe YAML frontmatter parsing/serialization, schema validation, and stable-ID body-link validation are implemented in the clean database CLI. Typed block directive parsing and the full conformance/round-trip suite remain required before production-scale canonicalization.
 
 ## 1. Document envelope
 
@@ -101,80 +101,60 @@ Rules:
 
 ## 4. Legacy HTML and untrusted content
 
-Legacy HTML may be preserved in a `legacy_html` block with `trust: untrusted`. It is an evidence-preservation format, not permission to render unsanitized markup. Renderers must sanitize or transform it under an explicit, versioned policy. Do not silently convert HTML to Markdown when the conversion would lose semantics.
+Legacy HTML is retained unchanged under `migration/` as source evidence. It must not be copied into clean canonical record bodies. A `legacy_html` block with `trust: untrusted` is permitted only as an explicitly reviewed temporary compatibility record; it is not permission to render unsanitized markup. Prefer deterministic semantic HTML-to-Markdown conversion with a loss/exception ledger.
 
 User-generated discussion bodies and imported HTML are untrusted regardless of their storage format.
 
 ## 5. Identity, paths, and relationships
 
 - The immutable frontmatter `id` is the canonical identity. Slugs, titles, permalink keys, URLs, and filenames are not primary IDs.
-- The filename is the opaque ID suffix plus `.md`, not a mutable title or slug. Example: `content/articles/01JEXAMPLE.md` has `id: article:01JEXAMPLE`.
-- Every internal reference uses a stable ID and an expected target type. A reference resolver validates both.
+- The filename is the opaque ID suffix plus `.md`, not a mutable title or slug. Example: `database/records/articles/01JEXAMPLE.md` has `id: article:01JEXAMPLE`.
+- Frontmatter references use stable IDs and an expected target type. Markdown body links to canonical records use the renderer-neutral URI scheme `phdnews://tag/<id-suffix>`, `phdnews://category/<id-suffix>`, `phdnews://article/<id-suffix>`, or `phdnews://media/<id-suffix>`. The validator resolves each target and verifies its entity type. External HTTP/HTTPS links and local fragment anchors remain ordinary Markdown links.
 - Ordered or many-to-many relationships use dedicated relationship records with explicit `from`, `to`, `relationship_type`, and `position`.
 - Unknown author identity remains unknown. Display names and profile fields are not join keys.
 
 ## 6. Canonical repository layout
 
 ~~~text
-content/
-  articles/
-  pages/
-  authors/
-  discussions/
-  taxonomies/
-    categories/
-    tags/
-    topics/
-  media/
-  documents/
-presentation/
-  pages/
-  layouts/
-  templates/
-  regions/
-  components/
-  widgets/
-navigation/
-  menus/
-  link-groups/
-advertising/
-  advertisers/
-  campaigns/
-  creatives/
-  placements/
-design-system/
-  tokens/
-  themes/
-  icons/
-  icon-maps/
-site/
-  settings/
-  metadata/
-  locales/
-  redirects/
-relationships/
-  content/
-  taxonomy/
-  navigation/
-  media/
-  presentation/
-  advertising/
-assets/
-  media/
-schemas/
-  phdnews/
+database/
+  records/
+    articles/
+    pages/
+    authors/
+    discussions/
+    documents/
+    taxonomy/
+      categories/
+      tags/
+      topics/
+    media/
+    presentation/
+    navigation/
+    advertising/
+    design/
+    site/
+  relationships/
+    content/
+    taxonomy/
+    navigation/
+    media/
+    presentation/
+    advertising/
 migration/
   inventory/
   snapshots/
   intermediate/
   manifests/
   mappings/
+  reconciliation/
+  exceptions/
   reports/
+schemas/
 generated/                 # disposable projections; never canonical
+assets/                    # content-addressed binaries or verified pointers
 ~~~
 
-Create a directory only when at least one evidenced record belongs there. Migration snapshots, intermediate JSON, and Markdown drafts are not canonical records and must not be moved into `content/` without schema validation and reconciliation.
-
+The top-level `content/` and `relationships/` directories are preserved extraction/migration outputs, not the clean canonical store. A record enters `database/records/` only after a deterministic import, schema validation, duplicate review, and source disposition. Generated projections are disposable and must be reproducible from the clean database.
 ## 7. Versioning and deterministic serialization
 
 Keep these versions separate:
@@ -190,4 +170,4 @@ A parser/serializer pair must preserve prose, block order, explicit null/empty d
 
 ## 8. Validation status
 
-The v1 JSON Schemas define the common envelope, article, discussion-entry, relationship, and typed-block contracts. This does not yet freeze the syntax as production-ready: parser implementation, YAML/directive conformance fixtures, round-trip tests, reference resolution, and migration fixtures remain required. ADR-004 remains Proposed until those tests pass.
+The v1 JSON Schemas define the common envelope, article, discussion-entry, relationship, and typed-block contracts. Safe frontmatter parsing, YAML serialization, schema validation, and typed body-link resolution are implemented. Typed block directive parsing, schema coverage for every clean entity family, comprehensive YAML/directive conformance fixtures, round-trip tests, and migration fixtures remain required. ADR-004 remains Proposed until those tests pass.

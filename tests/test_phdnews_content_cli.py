@@ -73,6 +73,26 @@ class EditorialCliTests(unittest.TestCase):
                             for error in content.validate_dataset()))
         self.assertEqual(content.validate_dataset(allow_unknown_types=True), [])
 
+    def test_typed_internal_link_resolves_by_stable_id_and_type(self):
+        tag = {"id": "tag:abc123", "type": "tag"}
+        records = {"tag:abc123": (tag, Path("tag.md"), "")}
+        body = '[tag](phdnews://tag/abc123#details "taxonomy")'
+        self.assertEqual(content.validate_body_links(body, records, Path("article.md")), [])
+
+    def test_typed_internal_link_rejects_missing_target(self):
+        errors = content.validate_body_links('[tag](phdnews://tag/missing)', {}, Path("article.md"))
+        self.assertTrue(any("unresolved typed body link tag:missing" in error for error in errors))
+
+    def test_typed_internal_link_rejects_wrong_target_type(self):
+        category = {"id": "tag:abc123", "type": "category"}
+        records = {"tag:abc123": (category, Path("category.md"), "")}
+        errors = content.validate_body_links('[tag](phdnews://tag/abc123)', records, Path("article.md"))
+        self.assertTrue(any("expected tag" in error for error in errors))
+
+    def test_typed_internal_link_rejects_unknown_kind(self):
+        errors = content.validate_body_links('[x](phdnews://unknown/abc123)', {}, Path("article.md"))
+        self.assertTrue(any("unsupported typed internal link kind" in error for error in errors))
+
     def test_record_scanner_ignores_readme_files(self):
         (self.content_dir / "README.md").write_text("# Collection notes", encoding="utf-8")
         records, errors = content.load_dataset()

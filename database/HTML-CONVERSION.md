@@ -32,10 +32,10 @@ Drop inline styles, alignment attributes, CSS classes, target/rel attributes, re
 
 Canonical Markdown remains ordinary Markdown syntax, but internal targets use a renderer-neutral URI scheme:
 
-- `phdnews://tag/<canonical-id>`
-- `phdnews://category/<canonical-id>`
-- `phdnews://article/<canonical-id>`
-- `phdnews://media/<canonical-id>`
+- `phdnews://tag/<id-suffix>`
+- `phdnews://category/<id-suffix>`
+- `phdnews://article/<id-suffix>`
+- `phdnews://media/<id-suffix>`
 
 The database validator must resolve each typed target to exactly one record of the declared type. External HTTP/HTTPS links remain external Markdown links. Local fragment anchors such as `#news` remain local fragments.
 
