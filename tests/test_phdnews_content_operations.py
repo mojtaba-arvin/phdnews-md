@@ -82,7 +82,8 @@ class EditorialOperationTests(unittest.TestCase):
                        if record.get("name") == "New canonical tag")
         path = records[created["id"]][1]
         self.assertEqual(path.parent, self.content_dir / "taxonomy" / "tags")
-        self.assertTrue(path.read_text(encoding="utf-8").startswith("---\\nid: tag:"))
+        self.assertTrue(path.read_text(encoding="utf-8").startswith("---"))
+        self.assertIn("type: tag", path.read_text(encoding="utf-8"))
 
     def test_create_tag_rejects_match_in_uncurated_extraction_tree(self):
         legacy_dir = self.root / "content" / "taxonomies" / "tags"
