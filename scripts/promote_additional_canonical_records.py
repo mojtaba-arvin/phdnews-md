@@ -293,7 +293,7 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
                 "source_url": item.get("url"),
                 "mime_type": mimetypes.guess_type(source_path)[0] or "application/octet-stream",
                 "byte_size": destination.stat().st_size, "git_blob_sha1": actual_sha,
-                "width": width, "height": height, "rendition": rendition or Path(source_path).parent.name,
+                "width": width, "height": height, "rendition": rendition or "original",
             })
         elif status == "missing":
             fallback = fallback_by_missing.get(source_path)
@@ -365,9 +365,11 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
             "source_url": primary_url, "variants": variants, "rights": {"permission_status": "unknown"},
             "provenance": source_provenance(source_paths[0] if source_paths else missing[0]["missing_source_path"]),
             "legacy": {
-                "source_repository": "phdnews/m", "source_commit": MEDIA_COMMIT, "media_id": media_id,
+                "source_repository": "phdnews/m", "source_commit": MEDIA_COMMIT,
+                "source_path_identity": media_id,
+                "source_media_uuid": media_id if re.fullmatch(r"[0-9a-fA-F-]{36}", media_id) else None,
                 "exact_source_paths": sorted(source_paths), "missing_exact_variants": missing_paths,
-                "source_identity_basis": "media UUID in the source path",
+                "source_identity_basis": "media UUID in source path" if re.fullmatch(r"[0-9a-fA-F-]{36}", media_id) else "stable source repository path; no media UUID exposed",
             },
         }
         if primary_width:
