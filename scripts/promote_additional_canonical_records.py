@@ -727,6 +727,81 @@ def promote() -> tuple[dict[str, str], dict]:
         },
     })
 
+    header_social_items = []
+    for position, social in enumerate(top.get("social_links", [])):
+        header_social_items.append({
+            "id": f"menu_item:header-social-{position + 1:02d}",
+            "label": social["platform"],
+            "position": position,
+            "visibility": {"state": "active", "active": True},
+            "destination": {"kind": "external", "url": social["url"]},
+            "legacy": {"platform": social["platform"], "source_path": top.get("source_file")},
+        })
+    menu_records.append({
+        "id": "menu:header-social", "type": "menu", "schema_version": 1,
+        "name": "Header social links", "location": "primary", "locale": "fa",
+        "items": header_social_items, "provenance": source_provenance(top.get("source_file")),
+        "legacy": {"source_file": top.get("source_file"), "source_blob": top.get("source_blob")},
+    })
+
+    footer_action_items = []
+    for position, action in enumerate(footer.get("footer_actions", [])):
+        kind = action.get("kind")
+        labels = {
+            "back_to_top": "بازگشت به بالا",
+            "banner": "بنر پایانی",
+            "social_instagram": "اینستاگرام",
+            "social_twitter": "توییتر",
+            "pwa_install": "نصب اپلیکیشن",
+            "newsletter": "خبرنامه",
+            "logo": "لوگو",
+            "legal_notice": "اطلاعیه قانونی",
+        }
+        item = {
+            "id": f"menu_item:footer-action-{position + 1:02d}",
+            "label": labels.get(kind, kind or "Footer action"),
+            "position": position,
+            "visibility": {"state": "active", "active": True},
+            "legacy": {"source_action": action, "source_path": footer.get("source_file")},
+        }
+        if kind == "back_to_top":
+            item["action"] = {"kind": "scroll_to_top", "behavior": action.get("behavior")}
+        elif kind == "banner":
+            asset_ids = sorted({
+                media_ids_by_url[url] for url in action.get("images", []) if url in media_ids_by_url
+            })
+            item["action"] = {
+                "kind": "banner", "media_ids": asset_ids,
+                "dimensions": action.get("dimensions"), "also_renders": action.get("also_renders"),
+            }
+        elif kind == "social_instagram":
+            item["action"] = {"kind": "open_site_setting_url", "setting_id": "site_setting:instagram"}
+        elif kind == "social_twitter":
+            item["action"] = {
+                "kind": "url_template",
+                "template": "https://twitter.com/$" + "{twitterSite}",
+                "setting_id": "site_setting:twittersite",
+            }
+        elif kind == "pwa_install":
+            item["destination"] = {
+                "kind": "internal", "target_id": "page:home",
+                "target_type": "page_definition", "anchor": "install-phd-news-app",
+            }
+            item["action"] = {"kind": "navigate_anchor", "behavior": action.get("behavior")}
+        elif kind == "newsletter":
+            item["action"] = {"kind": "open_modal", "modal": "SubscribeModelForm", "behavior": action.get("behavior")}
+        elif kind == "logo":
+            item["action"] = {"kind": "visibility_condition", "condition": action.get("condition")}
+        elif kind == "legal_notice":
+            item["action"] = {"kind": "text", "text": action.get("text")}
+        footer_action_items.append(item)
+    menu_records.append({
+        "id": "menu:footer-actions", "type": "menu", "schema_version": 1,
+        "name": "Footer action strip", "location": "footer", "locale": "fa",
+        "items": footer_action_items, "provenance": source_provenance(footer.get("source_file")),
+        "legacy": {"source_file": footer.get("source_file"), "source_blob": footer.get("source_blob")},
+    })
+
     unmatched_calls = []
     for call_index, row in enumerate(nav_calls):
         if call_index in used_calls:
@@ -880,6 +955,9 @@ def promote() -> tuple[dict[str, str], dict]:
             if item.get("icon_id"):
                 link(menu["id"], "menu", "uses_icon", item["icon_id"], "icon",
                      menu["legacy"]["source_file"], {"menu_item_id": item["id"], "label": item["label"]})
+            for media_id in (item.get("action") or {}).get("media_ids", []):
+                link(menu["id"], "menu", "uses_media", media_id, "media_asset",
+                     menu["legacy"]["source_file"], {"menu_item_id": item["id"], "action_kind": (item.get("action") or {}).get("kind")})
     for mapping in icon_map["mappings"]:
         link(icon_map["id"], "icon_map", "maps_icon", mapping["icon_id"], "icon",
              "migration/inventory/assets/icon-font-glyph-map.csv", {"semantic_key": mapping["semantic_key"]})
@@ -983,6 +1061,12 @@ def promote() -> tuple[dict[str, str], dict]:
         "vendor_exclusions": ["FontAwesome 6 vendor SCSS", "legacy icon-font SCSS"],
     }, "migration/snapshots/source/styles-part-001.json", {"evidence_type": "style_system_inventory"})
 
+    for action_item in next((menu for menu in menu_records if menu["id"] == "menu:footer-actions"), {}).get("items", []):
+        setting_id = (action_item.get("action") or {}).get("setting_id")
+        if setting_id and setting_id in all_records:
+            link("menu:footer-actions", "menu", "uses_site_setting", setting_id, "site_setting",
+                 footer.get("source_file"), {"menu_item_id": action_item["id"], "action_kind": action_item["action"]["kind"]})
+
     site_image_id = media_ids_by_url.get(metadata.get("siteImage"))
     if site_image_id:
         link("site_setting:" + slug("siteImage"), "site_setting", "uses_media", site_image_id, "media_asset",
@@ -1081,8 +1165,13 @@ def promote() -> tuple[dict[str, str], dict]:
                 target = all_records.get(destination["target_id"])
                 if not target or target.get("type") != destination["target_type"]:
                     errors.append(f"{menu['id']}: invalid menu destination {destination}")
-            if item.get("visibility", {}).get("state") == "active" and not destination:
-                errors.append(f"{menu['id']}: active menu item has no destination {item['id']}")
+            action = item.get("action")
+            if item.get("visibility", {}).get("state") == "active" and not destination and not action:
+                errors.append(f"{menu['id']}: active menu item has neither destination nor action {item['id']}")
+            if action and action.get("media_ids"):
+                for media_id in action["media_ids"]:
+                    if all_records.get(media_id, {}).get("type") != "media_asset":
+                        errors.append(f"{menu['id']}: action references missing media asset {media_id}")
     for record in creative_records:
         for media_id in record.get("media_ids", []):
             if all_records.get(media_id, {}).get("type") != "media_asset":
