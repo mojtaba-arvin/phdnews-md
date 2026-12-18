@@ -128,6 +128,7 @@ def build_report(
     )
     additional_relationships = additional.get("relationships", {}).get("canonical_records", 0)
     additional_record_count = max(0, additional_integrity.get("schema_validated_records", 0) - additional_relationships)
+    core_record_count = promotion.get("integrity", {}).get("canonical_record_count", 0)
     return {
         "schema_version": 1,
         "status": report_status,
@@ -153,7 +154,7 @@ def build_report(
             "design_tokens": additional.get("design", {}).get("design_token_records", 0),
             "themes": additional.get("design", {}).get("theme_records", 0),
             "additional_records_excluding_relationships": additional_record_count,
-            "total_canonical_records_excluding_relationships": 1273 + additional_record_count,
+            "total_canonical_records_excluding_relationships": core_record_count + additional_record_count,
         },
         "relationship_indexes": {
             "canonical_unique_edges": relationships.get("canonical_unique_edges", 0),
