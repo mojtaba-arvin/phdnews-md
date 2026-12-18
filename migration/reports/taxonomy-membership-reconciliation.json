@@ -1,0 +1,45 @@
+{
+  "identity_policy": "URI locators resolve Build evidence only; they are not WordPress IDs or foreign keys.",
+  "indexes": {
+    "counterparts": 67,
+    "taxonomy_terms": 268
+  },
+  "inputs": {
+    "draft_count": 268,
+    "draft_validation": {
+      "canonical_records_promoted": 0,
+      "document_errors": [],
+      "documents_parsed_and_schema_valid": 268,
+      "documents_seen": 268,
+      "duplicate_stable_ids": [],
+      "duplicate_uri_locators": [],
+      "reference_resolution_policy": "stable IDs only; URI locators are indexed but never treated as identity",
+      "success": true,
+      "unique_stable_ids": 268,
+      "unique_uri_locators": 268,
+      "unresolved_internal_references": [],
+      "wrong_type_internal_references": []
+    },
+    "ledger": "migration/mappings/build-taxonomy-membership-ledger.csv",
+    "ledger_sha256": "2fe9baad4ad87f9775b83ee91e82aa98d6dfb9ac78431362e7c28f3cb6b72a78"
+  },
+  "outputs": [
+    "taxonomy-membership-by-counterpart.json",
+    "taxonomy-membership-by-term.json",
+    "taxonomy-membership-reconciliation.jsonl"
+  ],
+  "schema_version": 1,
+  "success": true,
+  "summary": {
+    "dispositions": {
+      "ambiguous": 0,
+      "duplicate_edges": 0,
+      "resolved": 691,
+      "unavailable": 0,
+      "unresolved": 0,
+      "wrong_type": 0
+    },
+    "duplicate_edge_signatures": [],
+    "edge_count": 691
+  }
+}
