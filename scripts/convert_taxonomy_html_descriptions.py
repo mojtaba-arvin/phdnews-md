@@ -41,21 +41,53 @@ def normalize_media_url(value: str):
     )
 
 
-def build_media_map(media_rows: list[dict]) -> dict:
+def build_media_map(media_rows: list[dict], media_records: list[dict] | None = None) -> dict:
     media_urls = {}
+
+    def add(value, media_id):
+        if not isinstance(value, str) or not value:
+            return
+        key = normalize_media_url(value)
+        if key in media_urls and media_urls[key] != media_id:
+            raise ValueError(f"media URL maps to multiple asset IDs: {value}")
+        media_urls[key] = media_id
+
     for row in media_rows:
         match = re.search(r"(?:^|/)docs/i/([0-9a-f-]{36})/", row.get("source_repo_path", ""))
         if not match:
             continue
         media_id = match.group(1)
-        for value in (row.get("url", ""), row.get("decoded_url", "")):
-            if not value:
-                continue
-            key = normalize_media_url(value)
-            if key in media_urls and media_urls[key] != media_id:
-                raise ValueError(f"media URL maps to multiple asset IDs: {value}")
-            media_urls[key] = media_id
+        add(row.get("url", ""), media_id)
+        add(row.get("decoded_url", ""), media_id)
+
+    for record in media_records or []:
+        identity = str(record.get("id", ""))
+        if not identity.startswith("media_asset:"):
+            continue
+        media_id = identity.split(":", 1)[1]
+        for field in ("source_url", "url", "uri"):
+            add(record.get(field), media_id)
+        for variant in record.get("variants", []):
+            if isinstance(variant, dict):
+                for field in ("source_url", "url", "uri"):
+                    add(variant.get(field), media_id)
     return media_urls
+
+
+def load_media_records(directory: Path) -> list[dict]:
+    records = []
+    if not directory.exists():
+        return records
+    for path in sorted(directory.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        match = re.match(r"^---\\n([\\s\\S]*?)\\n---(?:\\n|$)", text)
+        if not match:
+            raise ValueError(f"invalid media record frontmatter: {path}")
+        record = json.loads(match.group(1))
+        if record.get("type") != "media_asset":
+            raise ValueError(f"unexpected record type in media directory: {path}")
+        records.append(record)
+    return records
 
 
 def canonical_taxonomy_id(row: dict) -> str:
@@ -199,6 +231,11 @@ class LinkResolver:
             self.counts["videos_without_source"] += 1
             return None
         parsed = urlsplit(src)
+        candidate = src if parsed.scheme else urljoin(self.base_url, src)
+        media_id = self.media_urls.get(normalize_media_url(candidate))
+        if media_id:
+            self.counts["typed_media_resolved"] += 1
+            return f"phdnews://media/{media_id}"
         if parsed.scheme in {"http", "https"}:
             self.exceptions.append({
                 "kind": "external_video_pending_mapping", "owner": owner, "value": src
@@ -493,9 +530,9 @@ def load_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def convert_all(taxonomy_rows, article_rows, media_rows, base_url):
+def convert_all(taxonomy_rows, article_rows, media_rows, media_records, base_url):
     routes = build_route_map(taxonomy_rows, article_rows)
-    media_urls = build_media_map(media_rows)
+    media_urls = build_media_map(media_rows, media_records)
     resolver = LinkResolver(routes, base_url, media_urls)
     outputs = {}
     record_report = []
@@ -542,6 +579,7 @@ def convert_all(taxonomy_rows, article_rows, media_rows, base_url):
             "taxonomy_index_path": "migration/intermediate/build-taxonomy-entity-index.csv",
             "article_index_path": "migration/intermediate/build-article-entity-index.csv",
             "media_index_path": "migration/mappings/content-media-asset-index.csv",
+            "media_records_dir": "content/media-assets",
             "source_commit": SOURCE_COMMIT,
             "source_build_commit": SOURCE_BUILD_COMMIT,
         },
@@ -550,6 +588,7 @@ def convert_all(taxonomy_rows, article_rows, media_rows, base_url):
             "article_routes": len(article_rows),
             "media_rendition_urls": len(media_urls),
             "media_asset_ids": len(set(media_urls.values())),
+            "media_records": len(media_records),
             "description_records": len(record_report),
             "tag_descriptions": sum(1 for item in record_report if item["id"].startswith("tag:")),
             "category_descriptions": sum(1 for item in record_report if item["id"].startswith("category:")),
@@ -576,6 +615,7 @@ def main(argv=None):
     parser.add_argument("--taxonomy-index", default="migration/intermediate/build-taxonomy-entity-index.csv")
     parser.add_argument("--article-index", default="migration/intermediate/build-article-entity-index.csv")
     parser.add_argument("--media-index", default="migration/mappings/content-media-asset-index.csv")
+    parser.add_argument("--media-records-dir", default="content/media-assets")
     parser.add_argument("--output-dir", default="migration/intermediate/markdown-converted/taxonomies")
     parser.add_argument("--report", default="migration/reconciliation/taxonomy-html-conversion-report.json")
     parser.add_argument("--base-url", default="https://phdnews.ir/")
@@ -587,15 +627,22 @@ def main(argv=None):
     taxonomy_path = resolve_path(root, args.taxonomy_index)
     article_path = resolve_path(root, args.article_index)
     media_path = resolve_path(root, args.media_index)
+    media_records_dir = resolve_path(root, args.media_records_dir)
     output_dir = resolve_path(root, args.output_dir)
     report_path = resolve_path(root, args.report)
     taxonomy_rows = load_csv(taxonomy_path)
     article_rows = load_csv(article_path)
     media_rows = load_csv(media_path)
-    outputs, report = convert_all(taxonomy_rows, article_rows, media_rows, args.base_url)
+    media_records = load_media_records(media_records_dir)
+    outputs, report = convert_all(taxonomy_rows, article_rows, media_rows, media_records, args.base_url)
     report["source"]["taxonomy_index_sha256"] = hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
     report["source"]["article_index_sha256"] = hashlib.sha256(article_path.read_bytes()).hexdigest()
     report["source"]["media_index_sha256"] = hashlib.sha256(media_path.read_bytes()).hexdigest()
+    media_records_digest = hashlib.sha256()
+    for media_record_path in sorted(media_records_dir.glob("*.md")):
+        media_records_digest.update(media_record_path.name.encode("utf-8"))
+        media_records_digest.update(media_record_path.read_bytes())
+    report["source"]["media_records_sha256"] = media_records_digest.hexdigest()
     report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
     if args.write:
