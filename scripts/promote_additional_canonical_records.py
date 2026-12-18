@@ -952,10 +952,10 @@ def promote() -> tuple[dict[str, str], dict]:
         )
         prior = relationship_by_id.get(record["id"])
         if prior:
-            prior["relationship_metadata"].setdefault("observations", []).append(metadata)
+            prior["relationship_metadata"].setdefault("observations", []).append(dict(metadata))
             files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(prior)
             return
-        record["relationship_metadata"]["observations"] = [metadata]
+        record["relationship_metadata"] = {**metadata, "observations": [dict(metadata)]}
         validate_record(record, schemas["relationship-v1.schema.json"], registry, record["id"])
         relationship_by_id[record["id"]] = record
         relationship_records.append(record)
