@@ -72,6 +72,22 @@ class EditorialOperationTests(unittest.TestCase):
         self.assertEqual(body, "# New story\n\nText.\n")
         self.assertTrue(path.is_file())
 
+    def test_create_tag_rejects_match_in_uncurated_extraction_tree(self):
+        legacy_dir = self.root / "content" / "taxonomies" / "tags"
+        legacy_dir.mkdir(parents=True)
+        legacy = {"id": "tag:legacy", "type": "tag", "schema_version": 1,
+                  "name": "Existing source tag", "slug": "existing-source-tag",
+                  "provenance": {"origin": "legacy_migration",
+                                 "recorded_at": "2026-12-18T00:00:00Z",
+                                 "extraction_run": "migration:fixture",
+                                 "source_repository": "p1458/phdnews",
+                                 "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+                                 "extractor_version": "fixture/1",
+                                 "mapping_rule_version": "fixture/1"}}
+        (legacy_dir / "legacy.md").write_text(content.serialize_document(legacy, ""), encoding="utf-8")
+        with self.assertRaisesRegex(content.ContentError, "uncurated extraction output"):
+            content.command_create_tag(argparse.Namespace(name="Existing source tag", slug=None))
+
     def test_create_tag_rejects_case_insensitive_duplicate(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
