@@ -38,7 +38,7 @@ def markdown_document(record: dict, body: str = "") -> str:
 
 
 def source_provenance(source_path: str | None, recorded_at: str = "2026-12-18T00:00:00Z") -> dict:
-    return {
+    return {key: value for key, value in {
         "origin": "legacy_migration",
         "recorded_at": recorded_at,
         "extraction_run": EXTRACTION_RUN,
@@ -48,7 +48,7 @@ def source_provenance(source_path: str | None, recorded_at: str = "2026-12-18T00
         "source_path": source_path,
         "extractor_version": "canonical-markdown-promoter/1",
         "mapping_rule_version": "build-to-canonical/1",
-    }
+    }.items() if value is not None}
 
 
 def source_id(namespace: str, value: str, locator: str | None = None) -> dict:
