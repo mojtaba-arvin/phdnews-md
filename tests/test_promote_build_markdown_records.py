@@ -9,10 +9,9 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
-import promote_build_markdown_records as promotion
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import promote_build_markdown_records as promotion
 from promote_build_markdown_records import (
     author_id_from_uri,
     build_relationships,
