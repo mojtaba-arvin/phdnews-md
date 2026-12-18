@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -76,6 +76,8 @@ discussion-render-check:
 	python3 tools/migration/render_build_discussion_markdown.py --check
 
 # Legacy extraction promotion. These commands write/check migration outputs under content/ and relationships/; they do not populate database/.
+database-promote: migration-database-promote
+
 migration-database-promote:
 	python3 scripts/promote_build_markdown_records.py
 	python3 scripts/promote_additional_canonical_records.py
