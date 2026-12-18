@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile manifest-validate manifest-migrate template-update template-adopt template-migrate
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-promote database-check manifest-validate manifest-migrate template-update template-adopt template-migrate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -55,3 +55,11 @@ relationship-generate:
 
 discussion-render-check:
 	python3 tools/migration/render_build_discussion_markdown.py --check
+
+
+# Generate canonical Markdown records and typed relationship indexes from pinned Build evidence.
+database-promote:
+	python3 scripts/promote_build_markdown_records.py
+
+database-check:
+	python3 scripts/promote_build_markdown_records.py --check

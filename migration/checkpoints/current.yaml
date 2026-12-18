@@ -4,11 +4,11 @@ state: database_migration_in_progress_renderer_explicitly_out_of_scope
 destination:
   repository: mojtaba-arvin/phdnews-md
   base_branch: main
-  base_commit: 97b64b2cef840bcf8f86047d1c58886bdc0242de
+  base_commit: 5ff890d7e432394853953a0975f46be840a58d39
   working_branch: main
-  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163]
-  latest_merge_commit: 7216ace2e94084bb027c20355b7ffaa4d7c9ce9b
-  current_pull_request: null
+  merged_pull_requests: [2, 3, 6, 8, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 88, 90, 92, 94, 104, 106, 107, 108, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166]
+  latest_merge_commit: 5ff890d7e432394853953a0975f46be840a58d39
+  current_pull_request: 167
 source_pins:
   legacy_repository: p1458/phdnews
   project_id: 32649120
@@ -264,9 +264,10 @@ implementation_progress:
     - number: 163
       outcome: dynamic page renderer route-composition and validation contract documented; route-level implementation and reverse comparison remain pending
   verification_boundary:
-    latest_full_repository_test_run_predates_pull_requests: [153, 154, 155, 157, 158, 159, 160]
+    latest_full_repository_test_run_predates_pull_requests: [153, 154, 155, 157, 158, 159, 160, 167]
     github_actions: intentionally_disabled_by_repository_owner
     full_suite_after_latest_merges: not_run_in_current_execution_context
+    canonical_promotion_corpus_run: not_run_in_current_execution_context
     do_not_claim_new_implementations_are_full_suite_verified: true
 incomplete:
   - full_special_topics_discussion_container_post_content
@@ -310,7 +311,7 @@ validation:
   repository_unit_test_count: 515
   taxonomy_markdown_draft_validation_success_for_268: true
   taxonomy_markdown_draft_validation_documents: 268
-next_step: complete database-only work: reconcile typed relationships, author identity boundaries, canonical Markdown generation and referential-integrity indexes; do not implement a website renderer
+next_step: run make test, make database-promote, and make database-check in a local checkout; reconcile any schema/endpoint exceptions; only then update canonical promotion counts and close database issues
 resume_rule: "Revalidate the pinned refs before each run; create a new run ID whenever any source bytes, mapping version, schema version, or extractor version changes."
 content_media_copy_checkpoint:
   source_repository: phdnews/m
