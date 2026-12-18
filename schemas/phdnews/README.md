@@ -22,6 +22,7 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 | `icon-v1.schema.json`, `icon-map-v1.schema.json` | Icon assets and semantic icon mappings |
 | `site-setting-v1.schema.json` | Typed global, locale, route, and component settings |
 | `migration-exception-v1.schema.json` | Explicit unresolved, ambiguous, unavailable, and conflicting migration evidence |
+| `source-record-v1.schema.json` | Source-backed auxiliary records that are referenced by content but are not ordinary articles (for example the special discussion container) |
 
 ## Normative rules
 
