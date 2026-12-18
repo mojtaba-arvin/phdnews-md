@@ -27,7 +27,7 @@ Curated records are authored and validated under:
 - separate presentation, navigation, advertising, design, and site-setting record families as their imports are accepted
 - `database/relationships/`
 
-The clean database uses YAML 1.2 frontmatter and renderer-neutral Markdown bodies. Current population is intentionally small: five curated tag canary records. Existing extraction records are not automatically copied into this tree. See [the database work plan](../database-work-plan.md), [the taxonomy canary](../taxonomy-canary.md), and [ADR-008](decisions/ADR-008-clean-database-separation.md).
+The clean database uses YAML 1.2 frontmatter and renderer-neutral Markdown bodies. Current population is 219 curated tag records (five canary records plus 214 description-free records from taxonomy batch 001); 36 tags with HTML descriptions and all 13 categories remain held for semantic conversion and link reconciliation. Existing extraction records are not automatically copied into this tree. See [the database work plan](../database-work-plan.md), [the taxonomy canary](../taxonomy-canary.md), and [ADR-008](decisions/ADR-008-clean-database-separation.md).
 
 ## Generated indexes and evidence
 
