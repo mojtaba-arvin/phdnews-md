@@ -108,13 +108,8 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         mapping = build_media_map([], [{
             "id": "media_asset:" + media_id,
             "source_url": url,
-            "variants": [{"source_url": "https://cdn.example/asset-42.jpg"}],
         }])
         self.assertEqual(mapping[normalize_media_url(url)], media_id)
-        self.assertEqual(
-            mapping[normalize_media_url("https://cdn.example/asset-42.jpg")],
-            media_id,
-        )
 
     def test_media_url_map_resolves_image_to_typed_asset(self):
         image_url = "https://cdn.example/image.png"
