@@ -407,15 +407,16 @@ def convert_all(
     taxonomy_routes = {normalize_route(row["term_uri"])[0] for row in taxonomy_rows}
     tag_id_map = build_tag_id_map(article_fronts, taxonomy_routes)
 
+    author_fronts = []
     author_outputs = {}
-    author_ids = set()
     for path in author_files:
         front, _body = read_frontmatter(path)
+        author_fronts.append(front)
         clean = clean_author_record(front, source_relative_path(path))
         author_id = clean["id"]
-        author_ids.add(author_id)
         suffix = author_id.split(":", 1)[1]
         author_outputs[f"{suffix}.md"] = serialize_record(clean)
+    author_id_map = build_author_id_map(author_fronts)
 
     routes = build_route_map(taxonomy_rows, article_rows)
     media_urls = build_media_map(media_rows, media_records)
@@ -430,6 +431,8 @@ def convert_all(
         path, html_body = article_sources[front["id"]]
         identity = front["id"]
         markdown, exceptions = convert_html_description(html_body, resolver, identity)
+        if not markdown.strip():
+            raise ValueError(f"article body converted to empty Markdown: {identity}")
         parser_exceptions.extend(exceptions)
         source_path = source_relative_path(path)
         record, seo_exceptions = build_article_record(
