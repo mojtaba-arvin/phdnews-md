@@ -67,8 +67,8 @@ The converter writes body-only Markdown files under `migration/intermediate/mark
 
 ```sh
 python scripts/convert_taxonomy_html_descriptions.py
-python scripts/convert_taxonomy_html_descriptions.py --write
-python scripts/convert_taxonomy_html_descriptions.py --check
+make taxonomy-html-stage
+make taxonomy-html-check
 ```
 
 The generated report records link counts, output digests, and every unresolved route or media reference. It is not safe to promote the staged bodies yet: the 33 article targets are still in extraction output rather than the clean database, and two shared routes are absent from the article index.
