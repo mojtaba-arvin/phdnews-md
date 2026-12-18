@@ -829,6 +829,7 @@ def promote() -> tuple[dict[str, str], dict]:
         add_record(record, "placement-v1.schema.json", "advertising/placements", placement["placement_id"].lower())
 
     relationship_records = []
+    relationship_by_id = {}
 
     def link(source_id: str, source_type: str, relation: str, target_id: str, target_type: str,
              source_path: str, metadata: dict):
@@ -840,7 +841,14 @@ def promote() -> tuple[dict[str, str], dict]:
             {"id": source_id, "type": source_type}, relation,
             {"id": target_id, "type": target_type}, metadata, source_path,
         )
+        prior = relationship_by_id.get(record["id"])
+        if prior:
+            prior["relationship_metadata"].setdefault("observations", []).append(metadata)
+            files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(prior)
+            return
+        record["relationship_metadata"]["observations"] = [metadata]
         validate_record(record, schemas["relationship-v1.schema.json"], registry, record["id"])
+        relationship_by_id[record["id"]] = record
         relationship_records.append(record)
         files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(record)
 
