@@ -702,6 +702,9 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     files, report = promote(args.input_dir, args.taxonomy_root, args.output_root)
+    if not report["integrity"]["success"]:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 1
     mismatches = []
     for relative, content in files.items():
         target = args.output_root / relative
