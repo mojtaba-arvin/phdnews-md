@@ -5,6 +5,7 @@ from scripts.convert_taxonomy_html_descriptions import (
     build_route_map,
     canonical_taxonomy_id,
     convert_html_description,
+    normalize_media_url,
 )
 
 
@@ -78,6 +79,47 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         self.assertIn("*جدول*", markdown)
         self.assertIn("| **نام** | شرح |", markdown)
         self.assertIn("[تگ](phdnews://tag/abc123)", markdown)
+
+    def test_media_url_map_resolves_image_to_typed_asset(self):
+        image_url = "https://cdn.example/image.png"
+        resolver = LinkResolver(
+            {},
+            "https://phdnews.ir/",
+            {normalize_media_url(image_url): "0b8358a2-b5a0-4d07-a1d1-19017862887e"},
+        )
+        markdown, _ = convert_html_description(
+            f'<img src="{image_url}" alt="تصویر">',
+            resolver,
+            "article:1982",
+        )
+        self.assertIn(
+            "![تصویر](phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e)",
+            markdown,
+        )
+        self.assertEqual(resolver.exceptions, [])
+
+    def test_extended_article_elements_are_preserved_with_exceptions(self):
+        video_url = "https://cdn.example/video.mp4"
+        html = (
+            "<h4>بخش</h4><hr><address>نشانی</address>"
+            "<sup>1</sup><video src=\"" + video_url + "\"></video>"
+        )
+        markdown, exceptions = convert_html_description(
+            html, self.resolver, "article:1982"
+        )
+        self.assertIn("#### بخش", markdown)
+        self.assertIn("---", markdown)
+        self.assertIn("> نشانی", markdown)
+        self.assertIn("1", markdown)
+        self.assertIn(f"[Video]({video_url})", markdown)
+        self.assertTrue(any(
+            item["kind"] == "superscript_semantics_flattened"
+            for item in exceptions
+        ))
+        self.assertTrue(any(
+            item["kind"] == "external_video_pending_mapping"
+            for item in self.resolver.exceptions
+        ))
 
     def test_external_image_is_preserved_with_media_exception(self):
         html = '<figure><img src="https://cdn.example/image.png" alt="تصویر"></figure>'
