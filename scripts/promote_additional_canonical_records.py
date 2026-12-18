@@ -244,6 +244,9 @@ def load_core_registry() -> tuple[dict[str, dict], dict[str, dict]]:
         kind = record.get("type")
         if kind in {"category", "tag"} and record.get("uri_locator"):
             route_map[normalize_uri(record["uri_locator"])] = {"id": record_id, "type": kind}
+            for alias in record.get("aliases", []):
+                if isinstance(alias, str) and alias.startswith("/"):
+                    route_map[normalize_uri(alias)] = {"id": record_id, "type": kind}
         elif kind == "article" and record.get("route"):
             route_map[normalize_uri(record["route"])] = {"id": record_id, "type": kind}
         elif kind == "discussion_entry" and record.get("permalink_key"):
