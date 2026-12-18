@@ -49,12 +49,21 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("secrets.", content)
         self.assertNotIn("pull_request_target", content)
 
-    def test_only_initialization_write_job_has_repository_write_permissions(self):
-        content = (ROOT / ".github/workflows/initialize-template.yml").read_text(encoding="utf-8")
-        self.assertEqual(content.count("contents: write"), 1)
-        self.assertEqual(content.count("issues: write"), 1)
-        self.assertEqual(content.count("pull-requests: write"), 1)
-        self.assertIn("persist-credentials: false", content)
+    def test_only_explicitly_scoped_jobs_have_repository_write_permissions(self):
+        initialization = (ROOT / ".github/workflows/initialize-template.yml").read_text(encoding="utf-8")
+        self.assertEqual(initialization.count("contents: write"), 1)
+        self.assertEqual(initialization.count("issues: write"), 1)
+        self.assertEqual(initialization.count("pull-requests: write"), 1)
+        self.assertIn("persist-credentials: false", initialization)
+
+        database = (ROOT / ".github/workflows/canonical-database.yml").read_text(encoding="utf-8")
+        self.assertIn("permissions:\n  contents: read", database)
+        self.assertEqual(database.count("contents: write"), 1)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
+        self.assertIn("github.event.pull_request.head.ref == 'ci/issue-138-canonical-database-final'", database)
+        self.assertIn('if: github.event_name == \'pull_request\'', database)
+        self.assertIn('git push origin "HEAD:${BRANCH_NAME}"', database)
+        self.assertNotIn("pull_request_target", database)
 
 
 if __name__ == "__main__":

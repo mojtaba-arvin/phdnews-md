@@ -25,8 +25,7 @@
         "required": [
           "id",
           "label",
-          "position",
-          "destination"
+          "position"
         ],
         "properties": {
           "id": {
@@ -66,6 +65,9 @@
                   },
                   "target_type": {
                     "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string"
                   }
                 },
                 "additionalProperties": false
@@ -82,7 +84,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "pattern": "^https?://"
+                    "pattern": "^(https?://|mailto:)"
                   }
                 },
                 "additionalProperties": false
@@ -95,14 +97,62 @@
           },
           "accessibility_label": {
             "type": "string"
+          },
+          "legacy": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "action": {
+            "type": "object",
+            "additionalProperties": true
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "visibility": {
+                  "properties": {
+                    "state": {
+                      "const": "commented_out"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              },
+              "required": [
+                "visibility"
+              ]
+            },
+            "then": {},
+            "else": {
+              "anyOf": [
+                {
+                  "required": [
+                    "destination"
+                  ]
+                },
+                {
+                  "required": [
+                    "action"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "legacy": {
       "type": "object",
       "additionalProperties": true
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "required": [
