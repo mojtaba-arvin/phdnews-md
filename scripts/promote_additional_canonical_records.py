@@ -204,7 +204,11 @@ def extract_design_tokens() -> tuple[list[dict], list[str], int]:
         }
 
     breakpoints = set()
-    for path, item in sorted(unique_files.items()):
+    application_files = {
+        path: item for path, item in unique_files.items()
+        if "/fontawesome6/" not in path and "/ico/" not in path
+    }
+    for path, item in sorted(application_files.items()):
         content = item.get("content") or ""
         for line_no, line in enumerate(content.splitlines(), 1):
             stripped = line.lstrip()
@@ -398,7 +402,14 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
         if asset.get("source_url"):
             remote_ids[asset["source_url"]] = asset_id
     url_to_id.update(remote_ids)
-    return records, url_to_id, errors, {"content_media_source_paths": len(occurrences), "remote_assets": len(remote_report.get("assets", []))}
+    exact_count = sum(item.get("source_path_status") == "found" for item in occurrences.values())
+    missing_count = sum(item.get("source_path_status") == "missing" for item in occurrences.values())
+    return records, url_to_id, errors, {
+        "content_media_source_paths": len(occurrences),
+        "exact_content_paths": exact_count,
+        "missing_exact_content_paths": missing_count,
+        "remote_assets": len(remote_report.get("assets", [])),
+    }
 
 
 def extract_icon_records(icon_csv: Path, icon_font_asset_id: str | None) -> tuple[list[dict], dict]:
@@ -1014,6 +1025,10 @@ def promote() -> tuple[dict[str, str], dict]:
         errors.append("advertising inventory count drifted from 14 creatives / 38 placements / 33 active / 5 inactive")
     if len(media_records) < 30:
         errors.append("media asset promotion produced fewer than 30 records")
+    if media_counts["content_media_source_paths"] != 277 or media_counts["exact_content_paths"] != 274 or media_counts["missing_exact_content_paths"] != 3:
+        errors.append("content-media source path reconciliation drifted from 277 total / 274 exact / 3 missing")
+    if media_counts["remote_assets"] != 30:
+        errors.append("remote creative asset inventory drifted from 30 verified binaries")
     if not design_tokens:
         errors.append("no design tokens were extracted from pinned SCSS snapshots")
 
