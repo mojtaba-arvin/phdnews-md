@@ -37,6 +37,15 @@ Promote meaningful fields only: title, slug, route, publication/modification dat
 
 Do not copy the extraction-only `legacy` object, raw GraphQL projections, raw Schema.org graph, presentation breadcrumbs, or renderer-specific fields into canonical records. Preserve those values in migration evidence. The staging frontmatter uses `body_format: markdown`, `body_grammar_version: 1`, and `status: draft` until review.
 
+## Staging commands
+
+```sh
+make article-html-stage
+make article-html-check
+```
+
+These commands create clean-format article and author records only under `migration/intermediate/markdown-converted/`. They do not update `database/records/` or publish articles.
+
 ## Staging and acceptance
 
 Article staging must write only under `migration/intermediate/markdown-converted/articles/` and author records under the corresponding staging directory. It must not write directly to `database/records/`.
