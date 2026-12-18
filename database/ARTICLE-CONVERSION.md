@@ -1,6 +1,6 @@
 # Article HTML conversion and canonicalization contract
 
-**Status:** Source audit complete; article converter and canonical record staging are pending.
+**Status:** Source audit, article/author staging converter, and unit fixtures are implemented. The full staging run, test execution, and schema/reference validation remain pending.
 
 ## Source inventory
 
