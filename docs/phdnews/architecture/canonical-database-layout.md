@@ -1,18 +1,33 @@
 # Canonical Markdown database layout
 
-The migration product is a Git-based Markdown content database. It is not a website renderer.
+The product is a Git-based Markdown database, not a website renderer. Under ADR-008, the clean canonical store is `database/`; the top-level `content/` and `relationships/` trees are retained migration/extraction outputs until curated import and cutover.
 
-## Generated canonical records
+## Existing extraction outputs (not the clean database)
 
 | Path | Record type | Source identity |
 |---|---|---|
-| `content/taxonomies/categories/*.md` | Category | Pinned Build URI locator |
-| `content/taxonomies/tags/*.md` | Tag | Pinned Build URI locator |
-| `content/articles/*.md` | Article | Pinned Build permalink key |
-| `content/discussions/*.md` | Discussion entry (root or reply) | Pinned Build permalink key |
-| `content/authors/*.md` | Author | Explicit JSON-LD Person `@id` |
-| `content/documents/*.md` | Source-backed auxiliary record | Explicit source locator |
-| `relationships/content/*.md` | Typed relationship | Deterministic hash of typed endpoints and relation |
+| `content/taxonomies/categories/*.md` | Extracted category draft | Pinned Build URI locator |
+| `content/taxonomies/tags/*.md` | Extracted tag draft | Pinned Build URI locator |
+| `content/articles/*.md` | Extracted article record | Pinned Build permalink key |
+| `content/discussions/*.md` | Extracted discussion entry (root or reply) | Pinned Build permalink key |
+| `content/authors/*.md` | Extracted author candidate | Explicit JSON-LD Person `@id` |
+| `content/documents/*.md` | Extracted source-backed auxiliary record | Explicit source locator |
+| `relationships/content/*.md` | Extracted typed relationship | Deterministic hash of typed endpoints and relation |
+
+## Clean canonical database
+
+Curated records are authored and validated under:
+
+- `database/records/articles/`
+- `database/records/authors/`
+- `database/records/taxonomy/categories/`
+- `database/records/taxonomy/tags/`
+- `database/records/discussions/`
+- `database/records/media/`
+- separate presentation, navigation, advertising, design, and site-setting record families as their imports are accepted
+- `database/relationships/`
+
+The clean database uses YAML 1.2 frontmatter and renderer-neutral Markdown bodies. Current population is intentionally small: five curated tag canary records. Existing extraction records are not automatically copied into this tree. See [the database work plan](../database-work-plan.md), [the taxonomy canary](../taxonomy-canary.md), and [ADR-008](decisions/ADR-008-clean-database-separation.md).
 
 ## Generated indexes and evidence
 
