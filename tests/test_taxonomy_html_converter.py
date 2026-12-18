@@ -89,6 +89,13 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         self.assertIn("[خبر](#news)", markdown)
         self.assertIn("[خارجی](https://example.com/a)", markdown)
 
+    def test_unknown_taxonomy_source_type_is_rejected(self):
+        with self.assertRaises(ValueError):
+            canonical_taxonomy_id({
+                "term_type": "unknown",
+                "term_uri": "/unknown/example/",
+            })
+
     def test_taxonomy_id_and_route_map_are_deterministic(self):
         row = {
             "term_type": "hashtag",
