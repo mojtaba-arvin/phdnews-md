@@ -8,12 +8,12 @@ class EditorialCliTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.content_dir = self.root / "content"
+        self.content_dir = self.root / "database" / "records"
         self.schema_dir = self.root / "schemas" / "phdnews"
-        self.relationships_dir = self.root / "relationships" / "content"
+        self.relationships_dir = self.root / "database" / "relationships"
         (self.content_dir / "articles").mkdir(parents=True)
         (self.schema_dir).mkdir(parents=True)
-        (self.root / "relationships" / "content").mkdir(parents=True)
+        self.relationships_dir.mkdir(parents=True)
         for name in ("record-envelope-v1.schema.json", "article-v1.schema.json",
                      "discussion-entry-v1.schema.json", "taxonomy-term-v1.schema.json",
                      "relationship-v1.schema.json"):
