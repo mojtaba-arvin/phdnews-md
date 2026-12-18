@@ -80,7 +80,7 @@ def load_media_records(directory: Path) -> list[dict]:
         return records
     for path in sorted(directory.glob("*.md")):
         text = path.read_text(encoding="utf-8")
-        match = re.match(r"^---\\n([\\s\\S]*?)\\n---(?:\\n|$)", text)
+        match = re.match(r"^---\n([\s\S]*?)\n---(?:\n|$)", text)
         if not match:
             raise ValueError(f"invalid media record frontmatter: {path}")
         record = json.loads(match.group(1))
