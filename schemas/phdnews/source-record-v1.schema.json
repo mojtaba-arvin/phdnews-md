@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:source-record:v1",
+  "title": "PhDNews source-backed auxiliary record v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": { "const": "source_record" },
+    "title": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "uri_locator": { "type": "string" },
+    "content_state": { "type": "string", "enum": ["available", "unavailable_in_pinned_build", "not_requested"] },
+    "comment_count": { "type": ["integer", "null"], "minimum": 0 },
+    "legacy": { "type": "object", "additionalProperties": true }
+  },
+  "required": ["type", "title", "role", "content_state"],
+  "unevaluatedProperties": false
+}
