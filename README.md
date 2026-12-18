@@ -33,7 +33,51 @@ See the [clean database work plan](docs/phdnews/database-work-plan.md), [databas
 | `generated/` | Reproducible derived indexes and exports |
 | `tests/` | Unit, integration, and conformance tests |
 
-## Development
+## GitHub automation and agent guidance
+
+The public Agent Skill catalog is maintained at [`.agents/skills/README.md`](.agents/skills/README.md). Read [Gateway operation routing](docs/gateway-operation-routing.md) before privileged repository administration; routine GitHub collaboration should use the connected GitHub integration when it supports the exact action.
+
+Use this template to create a repository with the managed baseline. The initializer binds trusted identity to the numeric GitHub user ID; no Organization is required for a personal repository. Template enabled is a prerequisite before adopters can use it. Organization Projects v2 (GH-018) is an optional organization capability, not a prerequisite for personal repositories.
+
+The standard Gateway path supports both Personal and Organization-owned destinations. Keep any emergency/developer fallback explicitly separate from the standard Gateway path and subject to the target repository's permissions and governance.
+
+### Propose a shared baseline update
+
+Use the connected Gateway contract for shared baseline changes. Preview is read-only and returns the deterministic plan digest and destination base SHA. Apply must reuse those exact values and the deterministic idempotency key returned by Preview; it must also inspect an existing PR before creating another one. Applying requires destination Contents:write, Workflows:write, Issues:write, and Pull requests:write.
+
+Bootstrap adoption uses the registered operation:
+
+```json
+{
+  "operation": "bootstrap.adoption",
+  "destination_repository": "OWNER/REPOSITORY"
+}
+```
+
+For an existing adopter, request Preview:
+
+```json
+{
+  "operation": "template_update_preview",
+  "destination_repository": "OWNER/REPOSITORY",
+  "destination_base_sha": "FULL_BASE_SHA"
+}
+```
+
+Apply only the plan returned by Preview:
+
+```json
+{
+  "operation": "template_update_apply",
+  "destination_repository": "OWNER/REPOSITORY",
+  "destination_base_sha": "FULL_BASE_SHA",
+  "plan_digest": "EXACT_PLAN_DIGEST_FROM_PREVIEW",
+  "idempotency_key": "EXACT_IDEMPOTENCY_KEY_FROM_PREVIEW",
+  "existing_pr": "INSPECT_BEFORE_CREATE"
+}
+```
+
+## Development and validation
 
 Python 3 is required. Install test dependencies from `requirements-test.txt`.
 

@@ -3,8 +3,10 @@ import unittest
 from scripts.convert_taxonomy_html_descriptions import (
     LinkResolver,
     build_route_map,
+    build_media_map,
     canonical_taxonomy_id,
     convert_html_description,
+    normalize_media_url,
 )
 
 
@@ -78,6 +80,77 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         self.assertIn("*جدول*", markdown)
         self.assertIn("| **نام** | شرح |", markdown)
         self.assertIn("[تگ](phdnews://tag/abc123)", markdown)
+
+    def test_media_index_builds_stable_uuid_mapping(self):
+        media_id = "0b8358a2-b5a0-4d07-a1d1-19017862887e"
+        url = "https://phdnews.github.io/m/i/" + media_id + "/1280x1280/image.jpg"
+        mapping = build_media_map([{
+            "url": url,
+            "decoded_url": url,
+            "source_repo_path": "docs/i/" + media_id + "/1280x1280/image.jpg",
+        }])
+        self.assertEqual(mapping[normalize_media_url(url)], media_id)
+
+    def test_ambiguous_media_record_urls_are_not_guessed(self):
+        url = "https://cdn.example/shared-image.jpg"
+        ambiguities = []
+        mapping = build_media_map([], [
+            {"id": "media_asset:asset-a", "source_url": url},
+            {"id": "media_asset:asset-b", "source_url": url},
+        ], ambiguities)
+        self.assertNotIn(normalize_media_url(url), mapping)
+        self.assertEqual(len(ambiguities), 1)
+        self.assertEqual(ambiguities[0]["kind"], "ambiguous_media_record_source_url")
+
+    def test_media_records_crosswalk_source_urls(self):
+        media_id = "remote-asset-42"
+        url = "https://phdnews.github.io/m/i/asset-42/original.jpg"
+        mapping = build_media_map([], [{
+            "id": "media_asset:" + media_id,
+            "source_url": url,
+        }])
+        self.assertEqual(mapping[normalize_media_url(url)], media_id)
+
+    def test_media_url_map_resolves_image_to_typed_asset(self):
+        image_url = "https://cdn.example/image.png"
+        resolver = LinkResolver(
+            {},
+            "https://phdnews.ir/",
+            {normalize_media_url(image_url): "0b8358a2-b5a0-4d07-a1d1-19017862887e"},
+        )
+        markdown, _ = convert_html_description(
+            f'<img src="{image_url}" alt="تصویر">',
+            resolver,
+            "article:1982",
+        )
+        self.assertIn(
+            "![تصویر](phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e)",
+            markdown,
+        )
+        self.assertEqual(resolver.exceptions, [])
+
+    def test_extended_article_elements_are_preserved_with_exceptions(self):
+        video_url = "https://cdn.example/video.mp4"
+        html = (
+            "<h4>بخش</h4><hr><address>نشانی</address>"
+            "<sup>1</sup><video src=\"" + video_url + "\"></video>"
+        )
+        markdown, exceptions = convert_html_description(
+            html, self.resolver, "article:1982"
+        )
+        self.assertIn("#### بخش", markdown)
+        self.assertIn("---", markdown)
+        self.assertIn("> نشانی", markdown)
+        self.assertIn("1", markdown)
+        self.assertIn(f"[Video]({video_url})", markdown)
+        self.assertTrue(any(
+            item["kind"] == "superscript_semantics_flattened"
+            for item in exceptions
+        ))
+        self.assertTrue(any(
+            item["kind"] == "external_video_pending_mapping"
+            for item in self.resolver.exceptions
+        ))
 
     def test_external_image_is_preserved_with_media_exception(self):
         html = '<figure><img src="https://cdn.example/image.png" alt="تصویر"></figure>'

@@ -1,4 +1,4 @@
-.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check
+.PHONY: discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -16,6 +16,21 @@ taxonomy-html-stage:
 
 taxonomy-html-check:
 	python3 scripts/convert_taxonomy_html_descriptions.py --check --output-dir "$(TAXONOMY_HTML_OUTPUT_DIR)" --report "$(TAXONOMY_HTML_REPORT)"
+
+ARTICLE_HTML_OUTPUT_DIR ?= migration/intermediate/markdown-converted/articles
+ARTICLE_AUTHOR_OUTPUT_DIR ?= migration/intermediate/markdown-converted/authors
+ARTICLE_HTML_REPORT ?= migration/reconciliation/article-html-conversion-report.json
+
+article-html-stage:
+	python3 scripts/convert_article_html_to_markdown.py --write --output-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-output-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_HTML_REPORT)"
+
+article-html-check:
+	python3 scripts/convert_article_html_to_markdown.py --check --output-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-output-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_HTML_REPORT)"
+
+ARTICLE_STAGING_VALIDATION_REPORT ?= migration/reconciliation/article-staging-validation.json
+
+article-html-validate:
+	python3 scripts/validate_article_staging.py --article-dir "$(ARTICLE_HTML_OUTPUT_DIR)" --author-dir "$(ARTICLE_AUTHOR_OUTPUT_DIR)" --report "$(ARTICLE_STAGING_VALIDATION_REPORT)"
 
 manifest-validate:
 	python3 scripts/github-repository-bootstrap/manifest_state.py validate
@@ -66,6 +81,8 @@ discussion-render-check:
 	python3 tools/migration/render_build_discussion_markdown.py --check
 
 # Legacy extraction promotion. These commands write/check migration outputs under content/ and relationships/; they do not populate database/.
+database-promote: migration-database-promote
+
 migration-database-promote:
 	python3 scripts/promote_build_markdown_records.py
 	python3 scripts/promote_additional_canonical_records.py
