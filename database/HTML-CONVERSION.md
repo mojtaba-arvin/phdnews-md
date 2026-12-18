@@ -41,12 +41,7 @@ The database validator must resolve each typed target to exactly one record of t
 
 ## Link resolution evidence
 
-The audit found 221 taxonomy/article internal-link occurrences. 213 resolve against the complete taxonomy route index and the 33-record article route index. Eight occurrences point to two distinct `/shared/` routes absent from the article index:
-
-- `/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-۱۴۰۱-چیست-1646904983116/` (five occurrences)
-- `/shared/56a4/نتایج-دکتری-۱۴۰۱-چه-زمانی-اعلام-می-شود-1646576717744/` (three occurrences)
-
-Do not fabricate article records for these targets. Keep the original route in a migration exception with every source owner and occurrence. The converter may preserve an absolute source URL in the rendered Markdown only if the exception is explicit and the unresolved state remains machine-readable.
+The audit found 221 taxonomy/article internal-link occurrences. All 221 resolve against the complete taxonomy route index and the 33-record article index when article links are resolved by the stable `permalink_key`, not by the mutable slug segment. Eight occurrences use stale slug segments for the existing article keys `2ef6` and `56a4`; both keys are present in the article index. The converter therefore resolves these links to `phdnews://article/2ef6` and `phdnews://article/56a4` respectively. Do not treat a slug mismatch as a missing article or create duplicate article records.
 
 The audit also found 67 external links, 17 root-relative links, five fragment-only links, nine internal links with fragments, one image, and one table. Root-relative links must be classified as site-home references or explicit exceptions; they must not be silently treated as external links.
 
