@@ -53,7 +53,7 @@
         "string",
         "null"
       ],
-      "pattern": "^(article|page|discussion_entry):"
+      "pattern": "^(article|page|discussion_entry|source_record):"
     },
     "has_parent": {
       "type": [
