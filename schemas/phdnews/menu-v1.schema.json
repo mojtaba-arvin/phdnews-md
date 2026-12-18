@@ -84,7 +84,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "pattern": "^https?://"
+                    "pattern": "^(https?://|mailto:)"
                   }
                 },
                 "additionalProperties": false
