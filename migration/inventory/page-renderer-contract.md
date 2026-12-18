@@ -1,6 +1,12 @@
-# Dynamic page renderer contract
+# Historical source analysis (not a delivery requirement)
 
-**Status:** Source-grounded renderer contract; route-level implementation and comparison remain incomplete.
+**Scope decision:** This repository's deliverable is a Git-based Markdown content database. A website renderer, page composer, route runtime, browser rendering, or visual parity implementation is explicitly out of scope and is not required for database completion.
+
+The inventory below may be retained as source evidence to understand how the legacy site consumed content and configuration. It must not be interpreted as a requirement to rebuild Gatsby or any other website runtime.
+
+# Legacy dynamic-page renderer observations
+
+**Status:** Historical reference only; implementation intentionally not planned.
 
 ## Immutable evidence pins
 
@@ -75,4 +81,4 @@ An unresolved component, unsupported schema version, invalid prop, or unknown re
 
 ## Current completion boundary
 
-This document defines the renderer contract and records source-observed route families. It does not claim that all 421 routes have been assigned a final composition, that all 13 templates have complete query semantics, or that browser rendering/reverse comparison has run. Those remain acceptance work for issue #141.
+This document defines the renderer contract and records source-observed route families. It does not claim that all 421 routes have been assigned a final composition, that all 13 templates have complete query semantics, or that browser rendering/reverse comparison has run. Those are not acceptance work for the Markdown database and must not block database completion.
