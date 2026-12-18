@@ -341,18 +341,26 @@ def clean_author_record(front: dict, source_path: str) -> dict:
         raise ValueError(f"unexpected author identity: {record.get('id')!r}")
     if not record.get("display_name"):
         raise ValueError(f"author lacks display_name: {source_path}")
-    if not record.get("provenance"):
-        record["provenance"] = {
-            "origin": "legacy_migration",
-            "recorded_at": RECORDED_AT,
-            "extraction_run": EXTRACTION_RUN,
-            "source_repository": SOURCE_REPOSITORY,
-            "source_commit": SOURCE_COMMIT,
-            "source_build_commit": SOURCE_BUILD_COMMIT,
-            "source_path": source_path,
-            "extractor_version": ARTICLE_CONVERTER_VERSION,
-            "mapping_rule_version": ARTICLE_MAPPING_RULE_VERSION,
-        }
+    source_provenance = record.get("provenance", {})
+    allowed = {
+        "origin", "recorded_at", "extraction_run", "source_repository",
+        "source_commit", "source_build_commit", "source_snapshot_digest",
+        "source_path", "source_table", "source_key", "extractor_version",
+        "mapping_rule_version", "notes",
+    }
+    provenance = {
+        key: value for key, value in source_provenance.items() if key in allowed
+    }
+    provenance.setdefault("origin", "legacy_migration")
+    provenance.setdefault("recorded_at", RECORDED_AT)
+    provenance.setdefault("extraction_run", EXTRACTION_RUN)
+    provenance.setdefault("source_repository", SOURCE_REPOSITORY)
+    provenance.setdefault("source_commit", SOURCE_COMMIT)
+    provenance.setdefault("source_build_commit", SOURCE_BUILD_COMMIT)
+    provenance.setdefault("source_path", source_path)
+    provenance.setdefault("extractor_version", ARTICLE_CONVERTER_VERSION)
+    provenance.setdefault("mapping_rule_version", ARTICLE_MAPPING_RULE_VERSION)
+    record["provenance"] = provenance
     return record
 
 
