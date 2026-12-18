@@ -770,6 +770,8 @@ def promote() -> tuple[dict[str, str], dict]:
             asset_ids = sorted({
                 media_ids_by_url[url] for url in action.get("images", []) if url in media_ids_by_url
             })
+            if not asset_ids:
+                errors.append("footer banner action has no verified canonical media assets")
             item["action"] = {
                 "kind": "banner", "media_ids": asset_ids,
                 "dimensions": action.get("dimensions"), "also_renders": action.get("also_renders"),
@@ -1042,6 +1044,11 @@ def promote() -> tuple[dict[str, str], dict]:
         "footer_breakpoints_px": footer.get("responsive_evidence", {}),
         "nav_item_contract": nav.get("nav_item_contract"),
     }, "migration/intermediate/navigation-structure.json", {"evidence_type": "navigation_structure"})
+    add_setting("header_interaction_contract", {
+        "controls": top.get("controls", []),
+        "social_links": top.get("social_links", []),
+        "share_url_rule": top.get("share_url_rule"),
+    }, "migration/intermediate/navigation-structure.json", {"evidence_type": "top_navigation_controls"})
     add_setting("advertising_tracking_contract", {
         "impression_tracking_observed": False, "click_tracking_observed": False,
         "performance_metrics_present": False,
