@@ -441,6 +441,8 @@ def promote(input_dir: Path, taxonomy_root: Path, output_root: Path) -> tuple[di
                 "gatsby_context_id": (source.get("page_context") or {}).get("id"),
                 "date_projections": {field: post.get(field) for field in ("dt", "ud", "hm", "jd")},
                 "comment_count": post.get("cc"),
+                "body_content_state": "string" if isinstance(post.get("content"), str) else "unavailable",
+                "body_characters": len(post.get("content") or "") if isinstance(post.get("content"), str) else 0,
                 "raw_non_body_projection": {field: value for field, value in post.items() if field != "content"},
                 "jsonld_date_published": webpage.get("datePublished"),
                 "jsonld_date_modified": webpage.get("dateModified"),
