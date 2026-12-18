@@ -166,7 +166,7 @@ def token_value_type(name: str, value: str, category: str) -> str:
     return "string"
 
 
-def extract_design_tokens() -> tuple[list[dict], list[str], int]:
+def extract_design_tokens() -> tuple[list[dict], list[str], int, int]:
     files = []
     for part in ("styles-part-001.json", "styles-part-002.json", "styles-part-003.json"):
         files.extend(load_json(ROOT / "migration/snapshots/source" / part).get("files", []))
@@ -228,7 +228,7 @@ def extract_design_tokens() -> tuple[list[dict], list[str], int]:
                 value = family.strip().strip("'\"")
                 if value:
                     add("font-family." + slug(value), value, path, line_no, "font-family", "font_family")
-    return [collected[key] for key in sorted(collected)], sorted(breakpoints), len(unique_files)
+    return [collected[key] for key in sorted(collected)], sorted(breakpoints), len(unique_files), len(application_files)
 
 
 def load_core_registry() -> tuple[dict[str, dict], dict[str, dict]]:
@@ -524,7 +524,9 @@ def promote() -> tuple[dict[str, str], dict]:
         add_record(record, "media-asset-v1.schema.json", "media-assets", record["id"].split(":", 1)[1])
 
     icon_font_asset_id = next(
-        (record["id"] for record in media_records if record.get("legacy", {}).get("asset_family") == "icon-font"),
+        (record["id"] for record in media_records
+         if "icon" in str(record.get("legacy", {}).get("asset_family", "")).lower()
+         and "font" in str(record.get("legacy", {}).get("asset_family", "")).lower()),
         None,
     )
     icon_records, icon_map = extract_icon_records(
@@ -926,12 +928,21 @@ def promote() -> tuple[dict[str, str], dict]:
                 "migration/inventory/assets/remote-creative-asset-snapshot.json",
                 {"local_font_binaries_verified": False, "font_count": len(remote_report.get("unresolved_external_fonts", []))})
 
+    design_tokens, breakpoints, style_file_count, application_style_file_count = extract_design_tokens()
+    add_setting("style_token_extraction_contract", {
+        "source_style_file_count": style_file_count,
+        "application_style_file_count": application_style_file_count,
+        "vendor_style_file_count_excluded": style_file_count - application_style_file_count,
+        "promoted_sources": ["Sass variables", "CSS custom properties", "font-family declarations", "media-query breakpoints"],
+        "excluded_source_values": "Literal component CSS declarations without a reusable token identity remain preserved in pinned source snapshots; no token identity is inferred for each literal.",
+        "vendor_exclusions": ["FontAwesome 6 vendor SCSS", "legacy icon-font SCSS"],
+    }, "migration/snapshots/source/styles-part-001.json", {"evidence_type": "style_system_inventory"})
+
     site_image_id = media_ids_by_url.get(metadata.get("siteImage"))
     if site_image_id:
         link("site_setting:" + slug("siteImage"), "site_setting", "uses_media", site_image_id, "media_asset",
              config_file["path"], {"setting_key": "siteImage"})
 
-    design_tokens, breakpoints, style_file_count = extract_design_tokens()
     for token in design_tokens:
         add_record(token, "design-token-v1.schema.json", "design-tokens", token["id"].split(":", 1)[1])
     theme = {
@@ -939,7 +950,13 @@ def promote() -> tuple[dict[str, str], dict]:
         "name": "Legacy PhDNews default theme", "mode": "unknown",
         "token_values": [{"token_id": token["id"], "value": token["value"]} for token in design_tokens],
         "provenance": source_provenance("migration/snapshots/source/styles-part-001.json"),
-        "legacy": {"source_style_file_count": style_file_count, "breakpoints": breakpoints, "theme_mode_not_explicitly_defined": True},
+        "legacy": {
+            "source_style_file_count": style_file_count,
+            "application_style_file_count": application_style_file_count,
+            "vendor_style_file_count_excluded": style_file_count - application_style_file_count,
+            "breakpoints": breakpoints,
+            "theme_mode_not_explicitly_defined": True,
+        },
     }
     add_record(theme, "theme-v1.schema.json", "themes", "legacy-default")
     for token in design_tokens:
@@ -982,6 +999,13 @@ def promote() -> tuple[dict[str, str], dict]:
           "locator": "964e", "note": "container_content_present=false"}],
     )
     add_exception(
+        "private-wordpress-source-endpoint-withheld", "site_setting:wordpress-source-endpoint",
+        "gatsby_source_wordpress.url", "withheld", "accepted",
+        "A local/private WordPress GraphQL source endpoint is present in source build configuration. Its value is intentionally excluded from the public canonical database; deployments must provide their endpoint through environment configuration.",
+        "gatsby-site/gatsby-config.js",
+        [{"source_path": "gatsby-site/gatsby-config.js", "note": "private/local source endpoint value withheld from canonical public records"}],
+    )
+    add_exception(
         "ad13-active-placement-unconfirmed", "creative:ad-13", "placement_ids",
         "unresolved", "accepted",
         "Ad13 is preserved as a native creative and its only observed placement is commented out; no active placement is inferred.",
@@ -989,6 +1013,16 @@ def promote() -> tuple[dict[str, str], dict]:
         [{"source_path": "migration/intermediate/ad-placement-structure.json",
           "locator": "Ad13", "note": "only observed placement is inactive"}],
     )
+
+    for row in unmatched_calls:
+        add_exception(
+            "navigation-parent-" + stable_suffix(row.get("source_file", "") + ":" + str(row.get("line")), 12),
+            "menu:" + ("primary" if "top-nav" in row.get("source_file", "") else "footer"),
+            "items.parent_id", "unresolved", "open",
+            "The active NavItem call site is preserved as a root-level menu item because its parent grouping was not present in the structured navigation projection.",
+            row.get("source_file") or "migration/inventory/runtime-behaviors/navigation-item-inventory.csv",
+            [{"source_path": row.get("source_file"), "locator": str(row.get("line")), "note": row.get("itemTitle")}],
+        )
 
     for menu in menu_records:
         item_ids = {item["id"] for item in menu["items"]}
@@ -1098,7 +1132,10 @@ def promote() -> tuple[dict[str, str], dict]:
         },
         "design": {
             "design_token_records": len(design_tokens), "theme_records": 1,
-            "source_style_file_count": style_file_count, "breakpoint_tokens": len(breakpoints),
+            "source_style_file_count": style_file_count,
+            "application_style_file_count": application_style_file_count,
+            "vendor_style_file_count_excluded": style_file_count - application_style_file_count,
+            "breakpoint_tokens": len(breakpoints),
         },
         "site_settings": {"canonical_records": len(settings)},
         "exceptions": {
