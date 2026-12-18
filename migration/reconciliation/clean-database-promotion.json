@@ -1,0 +1,33 @@
+{
+  "canonical_counts_after": {
+    "article": 33,
+    "author": 3,
+    "category": 13,
+    "media_asset": 78,
+    "tag": 255
+  },
+  "canonical_record_count_after": 382,
+  "generated_file_count": 382,
+  "input_sha256": "69f1776a5d8567900ba3c29bc3f71c3e45a0066f34f3e5c67e2ef2918e5cfb87",
+  "promoted_record_count": 382,
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "source_counts": {
+    "articles": 33,
+    "authors": 3,
+    "media_assets": 78,
+    "taxonomy": 268,
+    "taxonomy_descriptions": 46
+  },
+  "status": "passed",
+  "validation": {
+    "body_link_errors": 0,
+    "reference_errors": 0,
+    "schema_errors": 0,
+    "validated_records": 382
+  }
+}
