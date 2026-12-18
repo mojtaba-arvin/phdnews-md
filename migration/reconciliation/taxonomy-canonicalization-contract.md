@@ -52,7 +52,9 @@ The existing `build-uri-*` IDs were generated from a pinned Build URI locator an
 
 ```text
 canonical_id = <entity_type>:<stable_digest>
-stable_digest = SHA-256(<namespace> + NUL + <normalized_source_identity>)
+stable_digest = first 26 lowercase hex characters of SHA-256(
+  "p1458/phdnews" + NUL + "build_uri" + NUL + NFC(percent_decode(uri_locator))
+)
 ```
 
 The namespace must include the source system and identity kind. The normalized identity must preserve path semantics while normalizing Unicode to NFC and percent-encoding consistently. Store the original URI locator byte-for-byte as a source alias. The importer must prove stable output across repeated runs and must reject two different source identities that collide after normalization.
