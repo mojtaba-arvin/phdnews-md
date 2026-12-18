@@ -85,8 +85,8 @@ def build_media_map(
         elif ambiguities is not None:
             ambiguities.append({
                 "kind": "ambiguous_media_record_source_url",
-                "value": list(sorted(media_ids)),
-                "normalized_url": list(key),
+                "value": "|".join(key),
+                "candidate_asset_ids": sorted(media_ids),
             })
     return media_urls
 
