@@ -1,4 +1,4 @@
-.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
+.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check taxonomy-seo-promote taxonomy-seo-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -183,3 +183,12 @@ seo-discovery-artifacts:
 
 seo-discovery-artifacts-check:
 	python3 scripts/build_seo_discovery_artifacts.py --check
+
+
+TAXONOMY_SEO_PROMOTION_REPORT ?= migration/reconciliation/taxonomy-seo-promotion-report.json
+
+taxonomy-seo-promote:
+	python3 scripts/promote_taxonomy_seo_from_build.py --write
+
+taxonomy-seo-check:
+	python3 scripts/promote_taxonomy_seo_from_build.py --check

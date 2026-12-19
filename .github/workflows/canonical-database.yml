@@ -63,6 +63,10 @@ on:
       - "scripts/reconcile_taxonomy_memberships.py"
       - "tools/migration/render_build_discussion_markdown.py"
       - "schemas/phdnews/**"
+      - "scripts/promote_taxonomy_seo_from_build.py"
+      - "migration/manifests/taxonomy-route-payload-materialization.json"
+      - "migration/snapshots/build/taxonomy-route-payloads/**"
+      - "generated/seo/route-metadata.json"
       - "migration/intermediate/**"
       - "migration/mappings/**"
       - "tests/**"
@@ -141,6 +145,12 @@ jobs:
 
       - name: Verify deterministic clean database promotion
         run: make clean-database-check
+
+      - name: Promote source-backed taxonomy SEO metadata from pinned Build payloads
+        run: make taxonomy-seo-promote
+
+      - name: Verify deterministic taxonomy SEO promotion
+        run: make taxonomy-seo-check
 
       - name: Promote discussion entries into the clean database
         run: make discussion-promote
