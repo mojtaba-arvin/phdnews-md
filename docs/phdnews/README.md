@@ -42,7 +42,6 @@ Git and Markdown are the system of record. Generated files and databases are dis
 | [Presentation model](architecture/presentation-model.md) | Pages, layouts, components, navigation, ads, design |
 | [Storage contract](architecture/storage-contract.md) | Markdown syntax, frontmatter, blocks, schemas, versioning |
 | [Migration and evidence](architecture/migration-and-evidence.md) | Source inventory, extraction, provenance, reconciliation, acceptance |
-| [SEO route metadata contract](seo-route-metadata-contract.md) | Source-backed route metadata, canonical URL normalization, sitemap/RSS eligibility, and comparison evidence |
 | [Architecture decisions](architecture/decisions/README.md) | Decision register and ADRs |
 
 ## Status vocabulary
