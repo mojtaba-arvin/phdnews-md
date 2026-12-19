@@ -24,6 +24,8 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertEqual(len(report["route_checks"]), 34)
         self.assertTrue(all(item["exists_in_pinned_build"] for item in report["route_checks"]))
         self.assertTrue(report["validation"]["all_used_icon_classes_resolved_or_excepted"])
+        self.assertTrue(report["validation"]["all_154_glyphs_have_codepoints"])
+        self.assertTrue(report["validation"]["icon_map_is_one_to_one"])
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
         self.assertEqual(
             report["position_normalizations"][0]["rule"],
