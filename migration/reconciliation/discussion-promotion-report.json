@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "status": "staged_pending_review",
+  "source": {
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "inventory": {
+    "total": 45,
+    "topics": 31,
+    "replies": 14
+  },
+  "conversion": {
+    "exception_count": 2,
+    "exceptions": [
+      {
+        "kind": "unresolved_or_unsafe_link",
+        "value": "/shared/d657/%d8%b4%d9%87%d8%b1%db%8c%d9%87-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a2%d8%b2%d8%a7%d8%af-1401-1402/#id-2",
+        "owner": "7d67c0"
+      },
+      {
+        "kind": "unresolved_or_unsafe_link",
+        "value": "/shared/41a0/کلید-سوالات-دکتری/",
+        "owner": "924b76"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "discussion_entry:017110",
+      "path": "database/records/discussions/017110.md",
+      "body_sha256": "ceebb15eb50bbf8a7171cf6bb25569208c228e37021bd395fbfe086e65a7abfc"
+    },
+    {
+      "id": "discussion_entry:07cf6f",
+      "path": "database/records/discussions/07cf6f.md",
+      "body_sha256": "b9e22bf8002595bd5b2f418ad78246a839ccade652c13d8d29a6f60ab7a17233"
+    },
+    {
+      "id": "discussion_entry:1779d1",
+      "path": "database/records/discussions/1779d1.md",
+      "body_sha256": "a1ec4b256d3947afcb01c4fbffaebc7f1fa88e4dfb1617d0bf57e9356fbe695a"
+    },
+    {
+      "id": "discussion_entry:179747",
+      "path": "database/records/discussions/179747.md",
+      "body_sha256": "6c3af5a373d81113b2a51f4bd34b5c589f93e3de806452e948bca711136cf2e2"
+    },
+    {
+      "id": "discussion_entry:1d3b0d",
+      "path": "database/records/discussions/1d3b0d.md",
+      "body_sha256": "57ab504e28898ef5b9363a1a21fccdf30a75a4e0b8fc44c92acb3b090d6246fa"
+    },
+    {
+      "id": "discussion_entry:22afcb",
+      "path": "database/records/discussions/22afcb.md",
+      "body_sha256": "66689d5f5285ae7467e3f2dfe0cd9963e778bb122b4f12274555c7a717315d3d"
+    },
+    {
+      "id": "discussion_entry:23275d",
+      "path": "database/records/discussions/23275d.md",
+      "body_sha256": "bfab76f2b1c4984fc765fc5b46914ee427ee512d899d1ab218fcfb8296170b06"
+    },
+    {
+      "id": "discussion_entry:237fe6",
+      "path": "database/records/discussions/237fe6.md",
+      "body_sha256": "e2eab99cb5b5e605ac5f8dcd8d9b6e40b0fec45d2b4172dd2808efbba98a7d2b"
+    },
+    {
+      "id": "discussion_entry:248b90",
+      "path": "database/records/discussions/248b90.md",
+      "body_sha256": "959cece60e7a60f8cff8b884ec500a80650253958554e94b338c432e399abc59"
+    },
+    {
+      "id": "discussion_entry:2b41be",
+      "path": "database/records/discussions/2b41be.md",
+      "body_sha256": "b5406be25efdaac16c3139ed18d8bcd7db41a070ce204a30214e6d3b4623a30f"
+    },
+    {
+      "id": "discussion_entry:2c502f",
+      "path": "database/records/discussions/2c502f.md",
+      "body_sha256": "bfb7bd952b940ac887c2f8b63f034a1757b17cfe45cd1cacf2b82f6e6241a023"
+    },
+    {
+      "id": "discussion_entry:30601f",
+      "path": "database/records/discussions/30601f.md",
+      "body_sha256": "ab52fee691165bf48c54b0a8ec8fe90edcf34562133adb437f62dc25d12a6a40"
+    },
+    {
+      "id": "discussion_entry:325255",
+      "path": "database/records/discussions/325255.md",
+      "body_sha256": "d84dc30db62cd2fa31bc49acfbfbc377137c644fbd4ca5591525b8de8cef950c"
+    },
+    {
+      "id": "discussion_entry:326151",
+      "path": "database/records/discussions/326151.md",
+      "body_sha256": "1c7f2a38a442ba10e2c15d23307639e441b5e4a50eeb90d94c496a985cf7965a"
+    },
+    {
+      "id": "discussion_entry:37bb1e",
+      "path": "database/records/discussions/37bb1e.md",
+      "body_sha256": "5bbed4dd149b803fef2e02b4c04770ed7549196c11f5177d565b5447339cb80a"
+    },
+    {
+      "id": "discussion_entry:47821e",
+      "path": "database/records/discussions/47821e.md",
+      "body_sha256": "35d9f71681fb2108fd24d6037106bb3cfe4af08374c3f37c058c90b97cb49886"
+    },
+    {
+      "id": "discussion_entry:4b7ce3",
+      "path": "database/records/discussions/4b7ce3.md",
+      "body_sha256": "6a9cc73d83490d32a3a0afd19b1c254a01984f667bb6082dcf5741182d2f9016"
+    },
+    {
+      "id": "discussion_entry:4bbab5",
+      "path": "database/records/discussions/4bbab5.md",
+      "body_sha256": "5990108651c4eed4eac9f39902b877382faa705b9503ee5db8c3bbdc303263ff"
+    },
+    {
+      "id": "discussion_entry:52483e",
+      "path": "database/records/discussions/52483e.md",
+      "body_sha256": "2c361d8730ec4566d573f500a2479b0fbc0ba8790fc71f44d2e8d3edf4a7df61"
+    },
+    {
+      "id": "discussion_entry:563ff1",
+      "path": "database/records/discussions/563ff1.md",
+      "body_sha256": "bf5825bbc421b5fa288d65a6227789a5fe4aaebdfe8b7bd80d060caee909f11a"
+    },
+    {
+      "id": "discussion_entry:58f8ed",
+      "path": "database/records/discussions/58f8ed.md",
+      "body_sha256": "5bda24f8de50cfc8e9f73fe1174d86135ee54c7bc06723fff6a0d3cc730dc7ec"
+    },
+    {
+      "id": "discussion_entry:6d4eae",
+      "path": "database/records/discussions/6d4eae.md",
+      "body_sha256": "3c4e1c134aa9b6d029a6dc02722692be64e01b5dbc3238823aa5a306ae2d331c"
+    },
+    {
+      "id": "discussion_entry:738649",
+      "path": "database/records/discussions/738649.md",
+      "body_sha256": "630b1ca7b0b984fefb185a1318b3da2376d27c62080163fa63684b20c4ae34b1"
+    },
+    {
+      "id": "discussion_entry:7a014f",
+      "path": "database/records/discussions/7a014f.md",
+      "body_sha256": "f0e3cc75be0ccc14790c3e310a7e477dfcb389f9673a03444a96d14a0dc2d256"
+    },
+    {
+      "id": "discussion_entry:7d67c0",
+      "path": "database/records/discussions/7d67c0.md",
+      "body_sha256": "a80281c1cbe8f44ee0beb743be9bfa66ca3597422327b390ac0b872990d1fb5b"
+    },
+    {
+      "id": "discussion_entry:8585b7",
+      "path": "database/records/discussions/8585b7.md",
+      "body_sha256": "370f8ca5bd3a93080655b1686e62b55a6ddcab1efcba442922d47958e325b031"
+    },
+    {
+      "id": "discussion_entry:8b8813",
+      "path": "database/records/discussions/8b8813.md",
+      "body_sha256": "9db7a96a121fb56af35c7dd9568564e9ad3de1c9bf04ac8d0593d9d93dda4517"
+    },
+    {
+      "id": "discussion_entry:8f4e21",
+      "path": "database/records/discussions/8f4e21.md",
+      "body_sha256": "cc2d61d6aecd38210641be900b45d7d8169c6495304f481f5d82c9e499c9fe27"
+    },
+    {
+      "id": "discussion_entry:8f683e",
+      "path": "database/records/discussions/8f683e.md",
+      "body_sha256": "3accc9e3475b1e50e50f847e44dcdd3b44aebcb78b2157d2c347f38e46843161"
+    },
+    {
+      "id": "discussion_entry:91cf4c",
+      "path": "database/records/discussions/91cf4c.md",
+      "body_sha256": "ff9d0cc2dbe47fcdcf95bbed6ddd7c927a21eae81c5b049fdba09476ac8dcb47"
+    },
+    {
+      "id": "discussion_entry:924b76",
+      "path": "database/records/discussions/924b76.md",
+      "body_sha256": "a3975e47a162d24094fd38e726726810d482996b5ff1bcdd8c5f7553aa4d104e"
+    },
+    {
+      "id": "discussion_entry:92f01a",
+      "path": "database/records/discussions/92f01a.md",
+      "body_sha256": "f86df7d1f4f7a47b6a72c75fe709c57c513c8dacd363028a8390537135db260f"
+    },
+    {
+      "id": "discussion_entry:93cb89",
+      "path": "database/records/discussions/93cb89.md",
+      "body_sha256": "01b5c5cd9610d0beca210bb965856498d6226064a2712968aa9a3a070d6b34ad"
+    },
+    {
+      "id": "discussion_entry:a1c50d",
+      "path": "database/records/discussions/a1c50d.md",
+      "body_sha256": "a352fecf316296c13ebd97d27e5b99385c8db4cee3f03e81bf713d3a45bc476a"
+    },
+    {
+      "id": "discussion_entry:a6559f",
+      "path": "database/records/discussions/a6559f.md",
+      "body_sha256": "11bebeeb2934336dcb3b404b91191b5e21b5ce3df5185cfdf2e7cbee1841c239"
+    },
+    {
+      "id": "discussion_entry:ae4527",
+      "path": "database/records/discussions/ae4527.md",
+      "body_sha256": "54e24a6f8577f7bbdf176792ea39fb5487977c4e2da726ab6080560fb5eea339"
+    },
+    {
+      "id": "discussion_entry:b09298",
+      "path": "database/records/discussions/b09298.md",
+      "body_sha256": "62085df779845ffa67afa6952bdabfa004dd9e0d8f8ba43292d7c2c3efd78027"
+    },
+    {
+      "id": "discussion_entry:c3c75c",
+      "path": "database/records/discussions/c3c75c.md",
+      "body_sha256": "1632d7326af9c4870633181d8635316cf929f29f596dbcb3cb626d09a85259d0"
+    },
+    {
+      "id": "discussion_entry:c960f1",
+      "path": "database/records/discussions/c960f1.md",
+      "body_sha256": "35a4e8c3e94802b3828649b6dc55f806ba783ee1f3e3e919584aba365287f6d3"
+    },
+    {
+      "id": "discussion_entry:cc3795",
+      "path": "database/records/discussions/cc3795.md",
+      "body_sha256": "07b559d9c8554c7439bcb2295a7e7014f289891ccca5934f081e5f4e460c90c1"
+    },
+    {
+      "id": "discussion_entry:db92f7",
+      "path": "database/records/discussions/db92f7.md",
+      "body_sha256": "de4e4e409f642805ebc05217324eb852e438e68209bb45a0d28f75c617e2beab"
+    },
+    {
+      "id": "discussion_entry:e47650",
+      "path": "database/records/discussions/e47650.md",
+      "body_sha256": "00fd0dee20e13f8e8d39e13604004e86ad04e2e31b37aa69bdfe14d39339db38"
+    },
+    {
+      "id": "discussion_entry:e9832a",
+      "path": "database/records/discussions/e9832a.md",
+      "body_sha256": "b5a94b404c1eae13c790753e63cff47de361f7d56009428f179f2831e6377d88"
+    },
+    {
+      "id": "discussion_entry:f17e3b",
+      "path": "database/records/discussions/f17e3b.md",
+      "body_sha256": "98f3e89ba705f91929f456934074d88ce9b5512b8d25cf98acb93e1819bbf46f"
+    },
+    {
+      "id": "discussion_entry:f88c46",
+      "path": "database/records/discussions/f88c46.md",
+      "body_sha256": "692d75a12ac19970ef5fa459942e999e500fd04fccec6516524c457261d71cfc"
+    }
+  ]
+}
