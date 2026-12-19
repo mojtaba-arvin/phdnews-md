@@ -557,6 +557,10 @@ def convert_all(
         relationship_totals["category_references"] += len(record.get("category_ids", []))
         relationship_totals["tag_references"] += len(record.get("tag_ids", []))
         relationship_totals["media_references"] += len(record.get("media_ids", []))
+        seo_record = record.get("seo", {}) or {}
+        structured_graph_nodes = 0
+        if isinstance(seo_record.get("structured_data_raw"), str):
+            structured_graph_nodes = len(json.loads(seo_record["structured_data_raw"])["@graph"])
         record_report.append({
             "id": identity,
             "source_path": source_path,
@@ -567,6 +571,9 @@ def convert_all(
             "category_count": len(record.get("category_ids", [])),
             "tag_count": len(record.get("tag_ids", [])),
             "media_ids": record.get("media_ids", []),
+            "seo_fields": sorted(seo_record),
+            "structured_data_graph_nodes": structured_graph_nodes,
+            "breadcrumb_count": len(seo_record.get("breadcrumbs", [])),
             "body_sha256": hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
         })
 
@@ -606,6 +613,17 @@ def convert_all(
             "media_asset_ids_mapped": len(set(media_urls.values())),
         },
         "relationships": dict(sorted(relationship_totals.items())),
+        "seo_metadata": {
+            "records_with_title": sum("title" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_meta_description": sum("meta_description" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_canonical_url": sum("canonical_url" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_open_graph": sum("open_graph" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_twitter": sum("twitter" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_breadcrumbs": sum("breadcrumbs" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_validated_structured_data": sum("structured_data_raw" in (item.get("seo_fields") or []) for item in record_report),
+            "structured_data_graph_nodes": sum(item.get("structured_data_graph_nodes", 0) for item in record_report),
+            "validation_schema": "schemas/phdnews/schema-org-jsonld-graph-v1.schema.json",
+        },
         "conversion": {
             "article_output_files": len(article_outputs),
             "author_output_files": len(author_outputs),
