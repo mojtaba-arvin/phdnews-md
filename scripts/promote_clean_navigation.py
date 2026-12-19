@@ -133,9 +133,12 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         raise PromotionError(f"menu item inventory mismatch: expected={expected_menu_items}, actual={actual_menu_items}")
     if len(icons) != 154 or len(maps) != 1 or len(maps[0][1].get("mappings", [])) != 154:
         raise PromotionError("pinned icon inventory drifted from 154 glyph mappings")
-    used_count = sum(int((r.get("legacy") or {}).get("source_occurrences", 0)) > 0 for _, r in icons)
+    used_icon_records = [r for _, r in icons if int((r.get("legacy") or {}).get("source_occurrences", 0)) > 0]
+    used_count = len(used_icon_records)
     if used_count != 68:
         raise PromotionError(f"expected 68 used icon classes, found {used_count}")
+    if any(not r.get("glyph") or not (r.get("legacy") or {}).get("codepoint") for _, r in icons):
+        raise PromotionError("one or more glyph records lack a source glyph or codepoint")
 
     callsite_by_key = {(row["source_file"], int(row["line"])): row for row in nav_calls}
     for path, menu in menus:
@@ -313,6 +316,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                     "source_path": path.relative_to(ROOT).as_posix(),
                 })
     icon_map = maps[0][1]
+    mapped_icon_ids = [mapping["icon_id"] for mapping in icon_map["mappings"]]
+    if len(mapped_icon_ids) != len(set(mapped_icon_ids)) or set(mapped_icon_ids) != icon_ids:
+        raise PromotionError("the 154-entry icon map must map every glyph record exactly once")
     for mapping in icon_map["mappings"]:
         if mapping["icon_id"] not in icon_ids:
             raise PromotionError(f"icon map references unknown icon {mapping['icon_id']}")
@@ -421,6 +427,8 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "all_menu_icon_references_resolve": not unresolved_icons,
             "all_used_icon_classes_resolved_or_excepted": True,
             "all_icon_map_references_resolve": True,
+            "all_154_glyphs_have_codepoints": True,
+            "icon_map_is_one_to_one": True,
             "all_internal_destinations_checked_against_421_route_manifest": len(route_checks) == sum(
                 1 for _, menu in menus for item in menu.get("items", [])
                 if (item.get("destination") or {}).get("kind") == "internal"
