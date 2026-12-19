@@ -156,6 +156,20 @@ def extract_dates(front: dict) -> dict:
     return dates
 
 
+
+def neutralize_unmapped_remote_images(markdown: str) -> str:
+    """Keep unresolved remote image URLs as links, never automatic embeds."""
+    linked_image = re.compile(
+        r"\[!\[([^\]\n]*)\]\((https?://[^)\s]+)\)\]\((https?://[^)\s]+)\)"
+    )
+    markdown = linked_image.sub(
+        lambda match: f"[{match.group(1)}]({match.group(3)}) ([image source]({match.group(2)}))",
+        markdown,
+    )
+    remote_image = re.compile(r"!\[([^\]\n]*)\]\((https?://[^)\s]+)\)")
+    return remote_image.sub(lambda match: f"[{match.group(1)}]({match.group(2)})", markdown)
+
+
 def media_id_for_url(value: str, media_urls: dict):
     if not isinstance(value, str) or not value:
         return None
@@ -411,6 +425,7 @@ def convert_all(
         path, html_body = article_sources[front["id"]]
         identity = front["id"]
         markdown, exceptions = convert_html_description(html_body, resolver, identity)
+        markdown = neutralize_unmapped_remote_images(markdown)
         if not markdown.strip():
             raise ValueError(f"article body converted to empty Markdown: {identity}")
         parser_exceptions.extend(exceptions)
