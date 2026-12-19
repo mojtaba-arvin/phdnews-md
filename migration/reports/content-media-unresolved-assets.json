@@ -53,7 +53,15 @@
         "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640",
         "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.jpg",
         "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.webp"
-      ]
+      ],
+      "resolution_status": "resolved_with_same_identity_webp_only_fallback",
+      "fallback_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "fallback_source_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "fallback_destination_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "fallback_size_bytes": 14774,
+      "fallback_browser_coverage": "webp_capable_browsers_only",
+      "fallback_disposition": "same_identity_webp_only_fallback"
     },
     {
       "url": "https://phdnews.github.io/m/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B1-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D8%B4%D8%AF.webp",
@@ -105,7 +113,15 @@
         "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640",
         "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
         "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp"
-      ]
+      ],
+      "resolution_status": "resolved_with_same_identity_jpeg_fallback",
+      "fallback_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "fallback_source_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "fallback_destination_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "fallback_size_bytes": 94226,
+      "fallback_browser_coverage": "all_browsers",
+      "fallback_disposition": "same_identity_jpeg_fallback"
     },
     {
       "url": "https://phdnews.github.io/m/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D8%AF%D8%B9%D9%88%D8%AA-%D8%A8%D9%87-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C.jwebp",
@@ -146,26 +162,45 @@
         "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640",
         "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
         "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp"
-      ]
+      ],
+      "resolution_status": "resolved_with_same_identity_jpeg_fallback",
+      "fallback_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "fallback_source_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "fallback_destination_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "fallback_size_bytes": 97054,
+      "fallback_browser_coverage": "all_browsers",
+      "fallback_disposition": "same_identity_jpeg_fallback"
     }
   ],
-  "rule": "Do not substitute a sibling rendition or renamed file without explicit source evidence; retain the exact URL as unresolved and preserve nearby variants as candidates only.",
+  "rule": "Keep the exact missing source URL and record its missing status. A fallback is permitted only when the pinned source tree proves the same media UUID, exact rendition directory, same basename stem, and matching source/destination Git blob SHA for the alternate file. This does not claim byte identity with the missing variant. Never use visually similar or cross-identity assets.",
   "source_tree_investigation": {
     "source_tree_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
     "exact_paths_checked": true,
-    "rule": "Only exact source paths with source provenance are eligible for copying. Candidate files with different path or extension are not substitutes.",
+    "rule": "Exact requested paths remain absent. Same-identity alternate renditions are accepted only with the same media UUID, same rendition directory, same basename stem, and source/destination Git blob SHA equality.",
     "items": [
       {
         "source_repo_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
         "exact_path_status": "not_found_in_pinned_source_tree",
         "candidate_files": [
           {
+            "path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+            "selected": true,
+            "source_and_destination_blob_sha_match": true,
+            "browser_coverage": "all_browsers"
+          },
+          {
             "path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
-            "blob_sha": "f60c4f6ff936c6fda380222cbce2c4a8f0a1be6e"
+            "blob_sha": "f60c4f6ff936c6fda380222cbce2c4a8f0a1be6e",
+            "selected": false
           }
         ],
-        "disposition": "unresolved_no_substitution",
-        "reason": "The same stem and dimensions exist with a different extension, but no source evidence establishes that this is the exact byte sequence intended by the .jwebp URL."
+        "disposition": "same_identity_jpeg_fallback",
+        "reason": "The exact requested path is absent, but the pinned source tree contains a same-identity alternate rendition with the same media UUID, rendition directory, and basename stem. Its source and destination Git blob SHA are both 5a34692891260057f6147fab5e2053e746fc976d. Browser coverage: all_browsers. The fallback is not claimed to be byte-identical to the missing variant.",
+        "fallback_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "fallback_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+        "browser_coverage": "all_browsers"
       },
       {
         "source_repo_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
@@ -173,28 +208,59 @@
         "candidate_files": [
           {
             "path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
-            "blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d"
+            "blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+            "selected": true,
+            "source_and_destination_blob_sha_match": true,
+            "browser_coverage": "webp_capable_browsers_only"
           },
           {
             "path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp.jpg",
-            "blob_sha": "4c9187e04482d72bb53c2d82c3c51f0247276f33"
+            "blob_sha": "4c9187e04482d72bb53c2d82c3c51f0247276f33",
+            "selected": false
           }
         ],
-        "disposition": "unresolved_no_substitution",
-        "reason": "The exact JPEG path is absent. The available WebP and double-extension JPEG have different paths and different blob SHAs; neither is proven to be the requested source binary."
+        "disposition": "same_identity_webp_only_fallback",
+        "reason": "The exact requested path is absent, but the pinned source tree contains a same-identity alternate rendition with the same media UUID, rendition directory, and basename stem. Its source and destination Git blob SHA are both 39615e1b28d884fc368266e50b795df0dd431b3d. Browser coverage: webp_capable_browsers_only. The fallback is not claimed to be byte-identical to the missing variant.",
+        "fallback_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+        "fallback_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+        "browser_coverage": "webp_capable_browsers_only"
       },
       {
         "source_repo_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
         "exact_path_status": "not_found_in_pinned_source_tree",
         "candidate_files": [
           {
+            "path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+            "selected": true,
+            "source_and_destination_blob_sha_match": true,
+            "browser_coverage": "all_browsers"
+          },
+          {
             "path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/1280x1280.webp",
-            "blob_sha": "4601d4880a557d97226740f80699ff47854b8fe0"
+            "blob_sha": "4601d4880a557d97226740f80699ff47854b8fe0",
+            "selected": false
           }
         ],
-        "disposition": "unresolved_no_substitution",
-        "reason": "A generic basename exists at the same rendition directory, but its relationship to the URL's named file is not established by pinned source evidence."
+        "disposition": "same_identity_jpeg_fallback",
+        "reason": "The exact requested path is absent, but the pinned source tree contains a same-identity alternate rendition with the same media UUID, rendition directory, and basename stem. Its source and destination Git blob SHA are both 3fc41145611b0a3c64729322d2a6515403baaa58. Browser coverage: all_browsers. The fallback is not claimed to be byte-identical to the missing variant.",
+        "fallback_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "fallback_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+        "browser_coverage": "all_browsers"
       }
-    ]
+    ],
+    "git_tree_sha": "159c80f5c743a4937675f704b4945e605efddccd"
+  },
+  "summary": {
+    "exact_missing_source_paths": 3,
+    "affected_url_occurrences": 30,
+    "verified_same_identity_fallbacks": 3,
+    "fallback_occurrences": 30,
+    "jpeg_fallbacks": 2,
+    "jpeg_fallback_occurrences": 16,
+    "webp_only_fallbacks": 1,
+    "webp_only_fallback_occurrences": 14,
+    "unmapped_occurrences": 0,
+    "exact_missing_paths_recovered": 0
   }
 }

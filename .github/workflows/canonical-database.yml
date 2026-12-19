@@ -11,6 +11,11 @@ on:
       - "package-integrity.json"
       - "scripts/validate_content_media_fallbacks.py"
       - "migration/reports/content-media-format-fallbacks.json"
+      - "tools/migration/render_content_media.py"
+      - "migration/manifests/content-media-binary-copy-plan.json"
+      - "migration/reports/content-media-render-validation.json"
+      - "migration/reports/content-media-missing-path-investigation.md"
+      - "migration/checkpoints/current.yaml"
       - "assets/**"
       - "scripts/promote_build_markdown_records.py"
       - "scripts/build_database_acceptance_report.py"
@@ -130,6 +135,11 @@ jobs:
 
       - name: Validate source-backed media fallback identities and digests
         run: make media-fallback-validate
+
+      - name: Validate local media MIME, rendering, and rendition fallback
+        run: |
+          make media-render-validate
+          make media-render-check
 
       - name: Dry-run discussion promotion and validate source graph
         run: make discussion-promotion-dry-run
@@ -263,6 +273,7 @@ jobs:
           git add migration/reports/seo-route-disposition-report.json
           git add migration/reconciliation/taxonomy-seo-promotion-report.json
           git add migration/reports/seo-legacy-build-route-comparison.json
+          git add migration/reports/content-media-render-validation.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
