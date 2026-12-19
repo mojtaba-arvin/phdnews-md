@@ -165,6 +165,8 @@ def reference_fields(record):
             refs.append(("theme.token_values.token_id", token_value.get("token_id")))
     if record.get("type") == "responsive_contract":
         refs.extend(("responsive_contract.breakpoint_ids", value) for value in (record.get("breakpoint_ids") or []))
+        for rule in record.get("rules", []):
+            refs.extend(("responsive_contract.rules.breakpoint_ids", value) for value in (rule.get("breakpoint_ids") or []))
     for field in ("featured_media_id", "profile_media_id", "parent_id", "thread_root_id", "commented_on_id"):
         if record.get(field): refs.append((field, record[field]))
     author_id = (record.get("author") or {}).get("author_id")
@@ -188,6 +190,7 @@ def validate_references(record, records, path):
         "author.author_id": "author:", "menu.icon_id": "icon:", "icon_map.icon_id": "icon:",
         "theme.token_values.token_id": "design_token:",
         "responsive_contract.breakpoint_ids": "design_token:",
+        "responsive_contract.rules.breakpoint_ids": "design_token:",
     }
     for field, target_id in reference_fields(record):
         target = records.get(target_id)
