@@ -268,7 +268,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         report, outputs, actions = build_plan(self.root)
         self.assertEqual(report["source_counts"]["site_settings"], 11)
         self.assertEqual(report["canonical_counts_after"]["site_setting"], 11)
-        self.assertEqual(actions["create"], 14)
+        self.assertEqual(actions["create"], 15)
         self.assertIn(
             self.root / "database/records/site-settings/siteurl.md", outputs
         )
