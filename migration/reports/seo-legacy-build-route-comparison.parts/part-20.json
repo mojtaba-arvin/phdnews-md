@@ -1,0 +1,929 @@
+{
+  "start": 338,
+  "routes": [
+    {
+      "route": "/shared/981b/",
+      "legacy_route": "/shared/981b/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/981b/page-data.json",
+      "source_blob_sha": "53cdb78fe66a8fc2d1063b3c6b0f94bd3729d040",
+      "source_content_sha256": "cc124f559bce38940cae47f0abe9361c9ea48603f8ceb05004ff2a2d8de6ad4f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "خرید مدرک دکتری صرفا برای حفظ پرستیژ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اگرچه پس از انتشار اسامی، بسیاری از این افراد مدرک دکتری تخصصی مورد نظر را از رزومه خود حذف کردند ولی عجیب اینجاست که دانشگاه مورد نظر اساسا وجود خارجی ندارد",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "فروش مدرک دکتری به ۴۸۰ مدیر قبل از تغییر شغل به متخصص مهاجرت",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اگرچه پس از انتشار اسامی، بسیاری از این افراد مدرک دکتری تخصصی مورد نظر را از رزومه خود حذف کردند ولی عجیب اینجاست که دانشگاه مورد نظر اساسا وجود خارجی ندارد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
+      "legacy_route": "/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/981b/فروش-مدرک-دکتری-جعلی-480/page-data.json",
+      "source_blob_sha": "82fc347ed996c38edbf6aeeab3289ad659c01648",
+      "source_content_sha256": "5f986191c8e2d87f419682e399764264ef9e9afaf3e2e96d73b255f615486c4e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
+          "current": "https://phdnews.ir/shared/981b/%D9%81%D8%B1%D9%88%D8%B4-%D9%85%D8%AF%D8%B1%DA%A9-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AC%D8%B9%D9%84%DB%8C-480/"
+        }
+      }
+    },
+    {
+      "route": "/shared/983a/",
+      "legacy_route": "/shared/983a/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/983a/page-data.json",
+      "source_blob_sha": "93e220389955f1dfff6332bab738ef0d58c920be",
+      "source_content_sha256": "29706d38b5007daaa9aa3cdeb4a12bd25e50993d0719d5a762b1af8efdf15553",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "سربازی پسادکتری که جایگزین حذف خدمت سربازی دکتری می شود چیست",
+          "current": null
+        },
+        "description": {
+          "legacy": "حذف سربازی فارغ التحصیلان دکتری که به جای خدمت سربازی دکتری می توانند طرح پژوهشی انجام دهند. طرح حذف خدمت سربازی دکتری پسادکتری جایگزین می شود. سربازی پسادکتری",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح حذف سربازی فارغ‌التحصیلان دکتری؛ طرح پسادکتری جایگزین خدمت سربازی می شود.",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "حذف سربازی فارغ التحصیلان دکتری که به جای خدمت سربازی دکتری می توانند طرح پژوهشی انجام دهند. طرح حذف خدمت سربازی دکتری پسادکتری جایگزین می شود. سربازی پسادکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
+      "legacy_route": "/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/page-data.json",
+      "source_blob_sha": "109c06e5d430c4be220129769ec089a0ada4e7dd",
+      "source_content_sha256": "75d749ba4812eb21cafbdf938553ca8546bc08c32f911b294ecb96fdcd2fc1b0",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
+          "current": "https://phdnews.ir/shared/983a/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%A7-%D8%AC%D8%A7%DB%8C%DA%AF%D8%B2%DB%8C%D9%86%DB%8C-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
+        }
+      }
+    },
+    {
+      "route": "/shared/9bbe/",
+      "legacy_route": "/shared/9bbe/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/9bbe/page-data.json",
+      "source_blob_sha": "97ec661582bb1046d07c3af518ffcb97664fc044",
+      "source_content_sha256": "ae5f01ffe5dea1e2887d69cbfaf30bb0e2dea9075a207c689664a26293de4b4b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "نتایج دکتری 1401 | سازمان سنجش اعلام نتایج دکترا ۱۴۰۱/۱/۲۳",
+          "current": null
+        },
+        "description": {
+          "legacy": "نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج دکتری ۱۴۰۱ - تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
+      "legacy_route": "/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/page-data.json",
+      "source_blob_sha": "548fd6a9d5faa62fd5dc96c735ef85d4dc9c2b6a",
+      "source_content_sha256": "359ef06722f518bc088975d4ac5f9e2ed2d9a700630049af6b588f23b5cec37b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
+          "current": "https://phdnews.ir/shared/9bbe/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-1649784276414/"
+        }
+      }
+    },
+    {
+      "route": "/shared/b058/",
+      "legacy_route": "/shared/b058/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/b058/page-data.json",
+      "source_blob_sha": "fa54a34218105576f592cb8d556c642e263b712c",
+      "source_content_sha256": "a59985c20a0470a321d7e11a504b24274a5b7e0c1fe328e53a033240b7d552d7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "انتخاب رشته دکتری ۱۴۰۱ ، کیه و چقد وقت داره؟ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "زمان انتخاب رشته دکتری ۱۴۰۱ تا چه موقع است؟ دفترچه انتخاب رشته دکتری دانشگاه آزاد + تمدید مهلت انتخاب رشته دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان انتخاب رشته دکتری 1401 چه موقع است + دانلود دفترچه انتخاب رشته دکتری آزاد و سراسری",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان انتخاب رشته دکتری ۱۴۰۱ تا چه موقع است؟ دفترچه انتخاب رشته دکتری دانشگاه آزاد + تمدید مهلت انتخاب رشته دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
+      "legacy_route": "/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/b058/زمان-انتخاب-رشته-دکتری-1401/page-data.json",
+      "source_blob_sha": "c04e61a78bdea9d4195518e68e489e2b4b86a3af",
+      "source_content_sha256": "7bd49c006d5fec09be6794a9f1d08ac85825af9560c752299d9571ce34d6928c",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
+          "current": "https://phdnews.ir/shared/b058/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
+        }
+      }
+    },
+    {
+      "route": "/shared/bef4/",
+      "legacy_route": "/shared/bef4/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/bef4/page-data.json",
+      "source_blob_sha": "adc298fe4433d81a83f6ff41018086092d6b09ed",
+      "source_content_sha256": "f33b790923e038ca96db1150c855e10a8a01eb6826a3a3a268970a3fb0c7f72d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "دکتری مدیریت بازاریابی بهترین گرایش دکترای بازرگانی است؟",
+          "current": null
+        },
+        "description": {
+          "legacy": "دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آیا دکتری مدیریت بازاریابی می‌تواند بهترین گرایش دکترای مدیریت، از نظر بازار کار باشد؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "ImageObject",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
+      "legacy_route": "/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/page-data.json",
+      "source_blob_sha": "13533ae0876ed04624734ac65975b75f3b72d08c",
+      "source_content_sha256": "15a2868f2d55641c9d69249ceadc4adbb31a4f95d42f0b0a7d68dbf9f4a6c286",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
+          "current": "https://phdnews.ir/shared/bef4/%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C-1649070152258/"
+        }
+      }
+    },
+    {
+      "route": "/shared/c798/",
+      "legacy_route": "/shared/c798/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/c798/page-data.json",
+      "source_blob_sha": "b54274c28d7d84a73c58be090e82ebe9072f6cc3",
+      "source_content_sha256": "2987166478cd442aafe81cc049e264337909289ff75200b619efce9953f4076e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "حذف سربازی برای دکتری تخصصی وزارت علوم با امریه پسادکتری",
+          "current": null
+        },
+        "description": {
+          "legacy": "جزییات حذف سربازی برای دکتری با جایگزینی طرح «امریه پسادکتری» برای فارغ التحصیلان دکترا تخصصی وزارت علوم را در اخبار حذف خدمت سربازی پسادکتری بخوانید. + فیلم",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "حذف سربازی برای دکتری با طرح «امریه پسادکتری» چیست؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "جزییات حذف سربازی برای دکتری با جایگزینی طرح «امریه پسادکتری» برای فارغ التحصیلان دکترا تخصصی وزارت علوم را در اخبار حذف خدمت سربازی پسادکتری بخوانید. + فیلم",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
+      "legacy_route": "/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json",
+      "source_blob_sha": "66c5225065eb3ca323f114ceaf4b3139b46681ba",
+      "source_content_sha256": "725b256d2673e7bd0ef11149fb9e629722055985f3119c722519c62360a80f52",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
+          "current": "https://phdnews.ir/shared/c798/%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1647561400188/"
+        }
+      }
+    },
+    {
+      "route": "/shared/c91b/",
+      "legacy_route": "/shared/c91b/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/c91b/page-data.json",
+      "source_blob_sha": "f362259763a8f77b90d6e4fe0d97cf9bbd69b1d9",
+      "source_content_sha256": "fdb00b797a1010ed7e43e07b86b89e856ab23bc6db235c4c1143f1e4bc9fa921",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "بررسی کاهش تاثیر کنکور دکتری ۱۴۰۲ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "طرح حذف آزمون دکتری 1402 و برگزاری آزمون دکتری مستقل توسط دانشگاه ها چقدر جدی است. کاهش سهم کنکور دکتری و اصلاح قوانین آزمون دکتری + دانلود دفترچه آزمون دکتری",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/c91b/phd-test-disadvantages/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "تست محوری کنکور دکتری چقدر برای جامعه مفید است و چه تاوانی برای داوطلبان دارد؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "طرح حذف آزمون دکتری 1402 و برگزاری آزمون دکتری مستقل توسط دانشگاه ها چقدر جدی است. کاهش سهم کنکور دکتری و اصلاح قوانین آزمون دکتری + دانلود دفترچه آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/c91b/phd-test-disadvantages/",
+      "legacy_route": "/shared/c91b/phd-test-disadvantages/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/c91b/phd-test-disadvantages/page-data.json",
+      "source_blob_sha": "21d074a022d633405fcac1d4545f14f00b0cb663",
+      "source_content_sha256": "e374c0cb745f772471fa20da0909b8779ecbb6df6331bcfbe55be71c1fe3075b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/shared/ca00/",
+      "legacy_route": "/shared/ca00/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/ca00/page-data.json",
+      "source_blob_sha": "5ec814300bacfe99f6a230e8268852c17e92e2c0",
+      "source_content_sha256": "0c6c5b472a82881d5fcfc14e7b60de108626c8b26c6c881d761c3e2ac9f3ed93",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "دفترچه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ - پی‌اچ‌دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ . دفترچه ثبت نام دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ - دفترچه انتخاب رشته دکتری آزاد ۱۴۰۱ ، چه نکاتی دارد؟",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "در دفترچه انتخاب رشته دکتری دانشگاه آزاد 1401 چه نکاتی وجود دارد؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ . دفترچه ثبت نام دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ - دفترچه انتخاب رشته دکتری آزاد ۱۴۰۱ ، چه نکاتی دارد؟",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
+      "legacy_route": "/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/page-data.json",
+      "source_blob_sha": "c3aadbdd6a8ec9e26952d754d80645d025967c01",
+      "source_content_sha256": "203fe38bc2974d47b2785de08d38782b7e9e53cc43dde0f59e028de2a131325f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
+          "current": "https://phdnews.ir/shared/ca00/%D8%AF%D9%81%D8%AA%D8%B1%DA%86%D9%87-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-1647172184621/"
+        }
+      }
+    },
+    {
+      "route": "/shared/cf3a/",
+      "legacy_route": "/shared/cf3a/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/cf3a/page-data.json",
+      "source_blob_sha": "bb882c5e6bd0b516518074f298e62dfa3c55416b",
+      "source_content_sha256": "df9ec95cb129fd02bd8bd060d6ff03a25e08c4eee6013c2afe92e0d793a95378",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "ثبت نام دکتری بدون آزمون مشاوره دانشگاه هرمزگان و شرایط لازم",
+          "current": null
+        },
+        "description": {
+          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "ثبت نام دکتری مشاوره و 18 رشته در دانشگاه هرمزگان + دانلود شرایط و مدارک لازم",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "ImageObject",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
