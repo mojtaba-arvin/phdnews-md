@@ -52,8 +52,7 @@ database/
       tokens/
       themes/
       icons/
-    site/
-      settings/
+    site-settings/
   relationships/
     content/
     taxonomy/
