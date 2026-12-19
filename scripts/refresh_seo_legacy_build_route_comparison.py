@@ -210,7 +210,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
     ]
     article_snapshots = {}
     article_records = {}
-    if article_routes:
+    if expected_families is None:
         article_snapshots, snapshot_build_commit = load_article_route_metadata_snapshots(root)
         if snapshot_build_commit != BUILD_COMMIT:
             raise RefreshError("article SEO snapshots are not pinned to the expected Build commit")
