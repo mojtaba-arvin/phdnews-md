@@ -44,6 +44,7 @@
         "placement",
         "design_token",
         "theme",
+        "responsive_contract",
         "icon",
         "icon_map",
         "relationship",

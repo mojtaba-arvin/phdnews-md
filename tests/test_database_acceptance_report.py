@@ -81,11 +81,60 @@ def fixture_reports():
     return promotion, taxonomy, membership, media
 
 
+def fixture_canonical():
+    return {
+        "type_counts": {
+            "article": 33, "author": 3, "category": 13, "discussion_entry": 45,
+            "icon": 154, "icon_map": 1, "media_asset": 78, "menu": 4,
+            "migration_exception": 10, "tag": 255, "design_token": 61,
+            "theme": 1, "responsive_contract": 2, "relationship": 276,
+        },
+        "record_family_count": 660,
+        "relationship_count": 276,
+        "total_count": 936,
+        "schema_errors": 0,
+        "reference_errors": 0,
+    }
+
+
+def fixture_design():
+    return {
+        "tokens": {
+            "canonical_tokens": 61, "active_width_breakpoints": 17,
+            "category_counts": {"border": 1, "breakpoint": 17, "color": 2, "other": 1,
+                                "sizing": 2, "typography": 19, "z_index": 19},
+        },
+        "theme": {"count": 1, "mode": "unknown", "token_values": 61},
+        "responsive": {
+            "contract_count": 2, "style_module_active_breakpoints": 17,
+            "style_module_media_blocks": {"total": 30, "active": 25, "commented_out": 5},
+            "navigation_breakpoints": 5, "commented_only_widths": ["max-width-1160px", "max-width-320px", "max-width-618px"],
+            "vendor_media_exclusions": [{"source_path": "vendor.scss", "line": 1, "query": "@media reduce"}],
+        },
+        "relationships": {"count": 83},
+        "source": {
+            "scss_source_files": 31, "application_scss_files": 9,
+            "vendor_scss_files_excluded": 22, "style_module_files": 1, "gatsby_templates": 13,
+        },
+        "validation": {
+            "all_13_templates_inventoried": True,
+            "all_31_scss_source_files_classified": True,
+            "all_active_width_breakpoints_mapped": True,
+            "all_responsive_breakpoint_references_resolve": True,
+            "all_theme_token_references_resolve": True,
+            "no_unobserved_theme_variants_invented": True,
+            "theme_mode_remains_unknown": True,
+        },
+    }
+
+
 class DatabaseAcceptanceReportTests(unittest.TestCase):
     def test_builds_passing_consolidated_report_from_all_evidence(self):
         report = build_report(
             *fixture_reports(),
             fixture_additional(),
+            fixture_canonical(),
+            fixture_design(),
             "Ran 553 tests in 4.2s\n\nOK\n",
             [],
             True,
@@ -96,16 +145,25 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["checks"]["taxonomy_membership"]["edge_count"], 691)
         self.assertEqual(report["canonical_records"]["discussions"], 45)
         self.assertEqual(report["canonical_records"]["menus"], 4)
-        self.assertEqual(report["canonical_records"]["creatives"], 14)
-        self.assertEqual(report["canonical_records"]["media_assets"], 70)
-        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 1373)
-        self.assertEqual(report["relationship_indexes"]["canonical_unique_edges"], 923)
+        self.assertEqual(report["canonical_records"]["media_assets"], 78)
+        self.assertNotIn("creatives", report["canonical_records"])
+        self.assertEqual(report["additional_staging_inventory"]["creative_records"], 14)
+        self.assertEqual(report["canonical_records"]["design_tokens"], 61)
+        self.assertEqual(report["canonical_records"]["responsive_contracts"], 2)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 660)
+        self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 276)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 936)
+        self.assertEqual(report["source_graph_relationship_indexes"]["canonical_unique_edges"], 923)
+        self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "passed")
+        self.assertEqual(report["checks"]["design_system_promotion"]["status"], "passed")
         self.assertEqual(report["explicit_identity_and_source_boundaries"]["unresolved_graphql_author_projections"], 204)
 
     def test_media_integrity_error_fails_acceptance(self):
         report = build_report(
             *fixture_reports(),
             fixture_additional(),
+            fixture_canonical(),
+            fixture_design(),
             "Ran 553 tests in 4.2s\n\nOK\n",
             ["fallback blob mismatch"],
             True,
@@ -118,6 +176,8 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         report = build_report(
             *fixture_reports(),
             fixture_additional(),
+            fixture_canonical(),
+            fixture_design(),
             "test run was not captured",
             [],
             True,
@@ -132,13 +192,35 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         report = build_report(
             *fixture_reports(),
             additional,
+            fixture_canonical(),
+            fixture_design(),
             "Ran 553 tests in 4.2s\n\nOK\n",
             [],
             True,
             True,
         )
         self.assertEqual(report["status"], "failed")
-        self.assertEqual(report["checks"]["additional_canonical_promotion"]["status"], "failed")
+        self.assertEqual(report["checks"]["staged_additional_projection"]["status"], "failed")
+
+    def test_canonical_inventory_mismatch_fails_acceptance(self):
+        canonical = fixture_canonical()
+        canonical["type_counts"]["design_token"] = 46
+        report = build_report(
+            *fixture_reports(), fixture_additional(), canonical, fixture_design(),
+            "Ran 553 tests in 4.2s\n\nOK\n", [], True, True,
+        )
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "failed")
+
+    def test_design_system_mismatch_fails_acceptance(self):
+        design = fixture_design()
+        design["responsive"]["style_module_active_breakpoints"] = 16
+        report = build_report(
+            *fixture_reports(), fixture_additional(), fixture_canonical(), design,
+            "Ran 553 tests in 4.2s\n\nOK\n", [], True, True,
+        )
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["checks"]["design_system_promotion"]["status"], "failed")
 
 
 if __name__ == "__main__":

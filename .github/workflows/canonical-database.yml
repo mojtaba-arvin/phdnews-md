@@ -21,6 +21,12 @@ on:
       - "scripts/promote_clean_database_records.py"
       - "scripts/promote_clean_discussions.py"
       - "scripts/promote_clean_navigation.py"
+      - "scripts/promote_clean_design_system.py"
+      - "content/design-tokens/**"
+      - "content/themes/**"
+      - "content/site-settings/**"
+      - "migration/reports/style-system-inventory.json"
+      - "migration/reports/source-component-asset-runtime-inventory.md"
       - "database/README.md"
       - "database/STORAGE-CONTRACT.md"
       - "docs/phdnews/database-work-plan.md"
@@ -132,7 +138,16 @@ jobs:
       - name: Verify deterministic navigation promotion
         run: make navigation-promotion-check
 
-      - name: Validate complete clean database including discussions and navigation
+      - name: Dry-run design-token and responsive-contract promotion
+        run: make design-system-dry-run
+
+      - name: Promote design tokens, theme, and responsive contracts
+        run: make design-system-promote
+
+      - name: Verify deterministic design-system promotion
+        run: make design-system-check
+
+      - name: Validate complete clean database including discussions, navigation, and design system
         run: make database-validate
 
       - name: Verify deterministic discussion promotion
@@ -178,6 +193,7 @@ jobs:
             migration/reconciliation/clean-database-promotion.json
           git add migration/reconciliation/discussion-promotion-report.json
           git add migration/reconciliation/navigation-promotion-report.json
+          git add migration/reconciliation/design-system-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."

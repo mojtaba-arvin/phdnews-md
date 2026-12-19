@@ -1,0 +1,27 @@
+---
+id: design_token:font-family.arial-sans-serif
+type: design_token
+schema_version: 1
+token_name: font-family.arial-sans-serif
+category: typography
+value_type: font_family
+value: Arial,sans-serif
+source_selector: font-family
+provenance:
+  origin: legacy_migration
+  recorded_at: '2026-12-19T00:00:00Z'
+  extraction_run: phdnews-design-system-promotion-build-31e75b2f
+  source_repository: p1458/phdnews
+  source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
+  source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
+  source_path: gatsby-site/src/scss/_global.scss
+  extractor_version: clean-design-system-promoter/1
+  mapping_rule_version: design-system-to-canonical/1
+legacy:
+  source_locations:
+  - source_path: gatsby-site/src/scss/_global.scss
+    line: 206
+    selector: font-family
+    kind: font_family
+  extraction_rule: font_family
+---
