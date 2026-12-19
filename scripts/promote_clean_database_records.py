@@ -300,7 +300,7 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             raise PromotionError(f"duplicate SEO/RSS site setting key: {record['key']}")
         site_setting_keys.add(record["key"])
         register(record, body, "create", path)
-    if site_setting_keys != SEO_RSS_SETTING_KEYS:
+    if (root / "content/site-settings").exists() and site_setting_keys != SEO_RSS_SETTING_KEYS:
         missing = sorted(SEO_RSS_SETTING_KEYS - site_setting_keys)
         raise PromotionError(f"SEO/RSS site setting inventory mismatch; missing keys: {missing}")
 
