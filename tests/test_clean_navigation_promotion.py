@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.promote_clean_navigation import build_plan
+from scripts.promote_clean_navigation import ROOT, build_plan
 
 
 class CleanNavigationPromotionTests(unittest.TestCase):
