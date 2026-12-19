@@ -44,6 +44,38 @@ class SeoRouteMetadataTests(unittest.TestCase):
         self.assertTrue(all(item["title"] for item in categories))
         self.assertTrue(all(item["canonical_url"] is None for item in categories))
 
+    def test_taxonomy_social_and_structured_data_use_exact_canonical_record(self):
+        category = next(
+            record for record in self.records.values()
+            if record.get("type") == "category"
+            and record.get("uri_locator") == "/channels/azad-university-phdtest/"
+        )
+        category["seo"]["canonical_url"] = "https://phdnews.ir/channels/azad-university-phdtest/"
+        category["seo"]["open_graph"] = {
+            "title": "Source-backed OG title",
+            "description": "Source-backed OG description",
+            "image_url_candidate": "https://phdnews.ir/media/category.jpg",
+        }
+        category["seo"]["twitter"] = {
+            "title": "Source-backed Twitter title",
+            "description": "Source-backed Twitter description",
+        }
+        category["seo"]["schema_raw"] = '{"@context":"https://schema.org","@type":"CollectionPage"}'
+
+        report = build_route_metadata(self.report, self.records, self.digest)
+        route = next(
+            item for item in report["routes"]
+            if item["route"] == "/channels/azad-university-phdtest/"
+        )
+
+        self.assertEqual(route["canonical_url_candidate"], "https://phdnews.ir/channels/azad-university-phdtest/")
+        self.assertIsNone(route["canonical_url"])
+        self.assertEqual(route["open_graph"]["title"], "Source-backed OG title")
+        self.assertEqual(route["twitter"]["description"], "Source-backed Twitter description")
+        self.assertEqual(route["structured_data"]["@type"], "CollectionPage")
+        self.assertTrue(route["robots"].startswith("noindex"))
+        self.assertFalse(route["sitemap_eligible"])
+
     def test_routes_without_exact_metadata_keep_nulls(self):
         report = build_route_metadata(self.report, self.records, self.digest)
         home = next(item for item in report["routes"] if item["route"] == "/")
