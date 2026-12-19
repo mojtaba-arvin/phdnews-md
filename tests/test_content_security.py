@@ -44,7 +44,7 @@ class ContentSecurityTests(unittest.TestCase):
             "blob:https://example.com/id",
             "//evil.example/path",
             "https://user:password@example.com/",
-            "https://example.com\\n",
+            "https://example.com\n",
             "phdnews://javascript/alert",
         ):
             with self.subTest(value=value):
@@ -52,9 +52,9 @@ class ContentSecurityTests(unittest.TestCase):
 
     def test_safe_markdown_links_and_typed_media_are_accepted(self):
         body = (
-            "## عنوان\\n\\n"
-            "متن **مهم** و [پیوند خارجی](https://example.com/path).\\n\\n"
-            "[مقاله](phdnews://article/1982)\\n\\n"
+            "## عنوان\n\n"
+            "متن **مهم** و [پیوند خارجی](https://example.com/path).\n\n"
+            "[مقاله](phdnews://article/1982)\n\n"
             "![تصویر](phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e)"
         )
         self.assertEqual(validate_markdown_body(body, "article", "article:1982"), [])
@@ -78,7 +78,7 @@ class ContentSecurityTests(unittest.TestCase):
             ("[bad](data:text/html,boom)", "article"),
             ("![remote](https://tracker.example/pixel.png)", "article"),
             ("[bad](//evil.example/path)", "article"),
-            ("[bad][x]\\n\\n[x]: vbscript:alert(1)", "article"),
+            ("[bad][x]\n\n[x]: vbscript:alert(1)", "article"),
             ("<javascript:alert(1)>", "article"),
         )
         for body, record_type in cases:
@@ -102,7 +102,7 @@ class ContentSecurityTests(unittest.TestCase):
 
     def test_code_examples_are_not_treated_as_rendered_html_or_links(self):
         fence = chr(96) * 3
-        fenced = fence + "html\\n<script>alert(1)</script>\\n" + fence
+        fenced = fence + "html\n<script>alert(1)</script>\n" + fence
         inline = "Example: " + chr(96) + "javascript:alert(1)" + chr(96)
         self.assertEqual(validate_markdown_body(fenced, "article", "article:1"), [])
         self.assertEqual(validate_markdown_body(inline, "article", "article:1"), [])
