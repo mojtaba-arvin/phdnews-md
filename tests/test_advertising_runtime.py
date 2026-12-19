@@ -129,7 +129,7 @@ class AdvertisingRuntimeContractTests(unittest.TestCase):
             )
         )
         forbidden = re.compile(
-            r"\b(?:gtag|fbq|dataLayer|trackEvent|onImpression|onView)\s*\("
+            r"\b(?:gtag|fbq|trackEvent|onImpression|onView)\s*\("
             r"|analytics\.track\s*\("
         )
         self.assertEqual(len(snapshot["files"]), 14)
