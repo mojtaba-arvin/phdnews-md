@@ -64,6 +64,7 @@ on:
       - "tools/migration/render_build_discussion_markdown.py"
       - "schemas/phdnews/**"
       - "scripts/promote_taxonomy_seo_from_build.py"
+      - "scripts/refresh_seo_legacy_build_route_comparison.py"
       - "migration/manifests/taxonomy-route-payload-materialization.json"
       - "migration/snapshots/build/taxonomy-route-payloads/**"
       - "generated/seo/route-metadata.json"
