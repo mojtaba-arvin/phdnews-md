@@ -78,3 +78,8 @@ The canonical database workflow runs the route evaluator after the consolidated 
 - XML outputs are written under `generated/seo/` and are reproducible from the pinned route report and canonical database revision. An empty but valid sitemap/news-sitemap is emitted when no route meets the gates; no home, taxonomy, discussion, or draft route is promoted by inference.
 - RSS feed families remain explicitly omitted in `generated/seo/feed-disposition.json` until channel description, eligible canonical items, and typed topic/reply relationships are available. Site identity and feed filename settings alone do not establish RSS channel metadata or publication eligibility.
 - These generators are renderer-independent and do not require Gatsby.
+
+
+## Current generated result
+
+For the pinned Build revision above, the generated disposition covers 421 of 421 routes with zero unclassified paths. All 421 are `noindex`; the sitemap and news-sitemap each contain zero URLs. The four configured RSS families are explicitly omitted, and no RSS file is emitted. These are deliberate fail-closed outputs, not a claim that the legacy site had no content.
