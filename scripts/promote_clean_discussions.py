@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
 import yaml
+from scripts.content_security import validate_url_destination
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -56,7 +57,7 @@ def html_to_markdown(value: str):
             if tag=="blockquote": self.out.append("> ")
             if tag=="a":
                 href=attrs.get("href","")
-                if href.startswith(("https://","http://","mailto:")): self.out.append("["); self.stack.append(("a",href))
+                if validate_url_destination(href, user_generated=True) is None: self.out.append("["); self.stack.append(("a",href))
                 else:
                     if href: self.exceptions.append({"kind":"unresolved_or_unsafe_link","value":href})
                     self.stack.append(("a",None))
