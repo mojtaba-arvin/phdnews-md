@@ -19,7 +19,7 @@ TYPED_LINK = re.compile(
     r"(?:#[A-Za-z0-9._:-]+)?$"
 )
 RAW_HTML_TAG = re.compile(
-    r"</?\s*[A-Za-z][A-Za-z0-9:-]*(?:\s+[^<>]*?)?\s*/?>",
+    r"</?\s*[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*?)?\s*/?>",
     re.IGNORECASE,
 )
 RAW_HTML_MARKUP = re.compile(r"<!--|-->|<!DOCTYPE|<!\[CDATA\[|<\?", re.IGNORECASE)
