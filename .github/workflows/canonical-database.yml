@@ -195,6 +195,9 @@ jobs:
       - name: Build consolidated migration acceptance report
         run: make database-acceptance TEST_LOG="$RUNNER_TEMP/repository-tests.log"
 
+      - name: Generate deterministic SEO route disposition report
+        run: python3 scripts/build_seo_route_disposition_report.py
+
       - name: Check all generated reports for whitespace errors
         run: git diff --check
 
