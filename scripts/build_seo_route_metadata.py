@@ -5,9 +5,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -16,6 +17,7 @@ from scripts.build_seo_discovery_artifacts import load_canonical_records, valida
 
 REPORT = Path("migration/reports/seo-route-disposition-report.json")
 OUTPUT_DIR = Path("generated/seo")
+ARTICLE_ROUTE_SNAPSHOT_DIR = Path("migration/snapshots/build/article-seo-route-metadata")
 
 
 class RouteMetadataError(ValueError):
@@ -44,8 +46,125 @@ def nonempty_object(value: object) -> dict | None:
     return filtered or None
 
 
-def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: str) -> dict:
+
+def canonical_urls_equivalent(left: object, right: object) -> bool:
+    if not isinstance(left, str) or not isinstance(right, str):
+        return False
+    if left == right:
+        return True
+    try:
+        a = urlsplit(left)
+        b = urlsplit(right)
+    except ValueError:
+        return False
+    if (
+        a.scheme.lower(), a.netloc.lower(), a.query, a.fragment
+    ) != (
+        b.scheme.lower(), b.netloc.lower(), b.query, b.fragment
+    ):
+        return False
+    return [unquote(part) for part in a.path.split("/")] == [
+        unquote(part) for part in b.path.split("/")
+    ]
+
+
+def load_article_route_metadata_snapshots(root: Path = ROOT) -> tuple[dict[str, dict], str]:
+    manifest_path = root / ARTICLE_ROUTE_SNAPSHOT_DIR / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RouteMetadataError(f"cannot read article route snapshot manifest: {exc}") from exc
+    if manifest.get("schema_version") != 1:
+        raise RouteMetadataError("unsupported article route snapshot manifest schema")
+    source = manifest.get("source") or {}
+    build_commit = source.get("build_commit")
+    if not isinstance(build_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", build_commit):
+        raise RouteMetadataError("article route snapshot must pin a full Build commit SHA")
+    summary = manifest.get("summary") or {}
+    if summary.get("article_count") != 33 or summary.get("route_count") != 66:
+        raise RouteMetadataError("article route snapshot manifest must cover 33 articles and 66 routes")
+    batches = manifest.get("batches")
+    if not isinstance(batches, list) or len(batches) != 9:
+        raise RouteMetadataError("article route snapshot manifest must enumerate all nine batches")
+
+    expected_prefix = ARTICLE_ROUTE_SNAPSHOT_DIR.as_posix() + "/"
+    snapshots: dict[str, dict] = {}
+    ids: dict[str, list[dict]] = {}
+    for batch_entry in batches:
+        relative = batch_entry.get("path")
+        if not isinstance(relative, str) or not relative.startswith(expected_prefix):
+            raise RouteMetadataError(f"snapshot batch path is outside the pinned snapshot directory: {relative}")
+        batch_path = Path(relative)
+        if ".." in batch_path.parts:
+            raise RouteMetadataError(f"snapshot batch path traversal is not allowed: {relative}")
+        try:
+            batch = json.loads((root / batch_path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise RouteMetadataError(f"cannot read article route snapshot batch {relative}: {exc}") from exc
+        batch_source = batch.get("source") or {}
+        if batch_source.get("build_commit") != build_commit or batch_source.get("batch") != batch_entry.get("batch"):
+            raise RouteMetadataError(f"article route snapshot batch pin mismatch: {relative}")
+        rows = batch.get("records")
+        if not isinstance(rows, list) or len(rows) != batch_entry.get("route_count"):
+            raise RouteMetadataError(f"article route snapshot batch count mismatch: {relative}")
+        if batch_source.get("article_count") != batch_entry.get("article_count"):
+            raise RouteMetadataError(f"article route snapshot article count mismatch: {relative}")
+        for row in rows:
+            route = row.get("route_path")
+            post_id = row.get("post_id")
+            post_uri = row.get("post_uri")
+            if not isinstance(route, str) or not route.startswith("/") or not isinstance(post_uri, str) or not post_uri.startswith("/"):
+                raise RouteMetadataError(f"article route snapshot has an invalid route identity: {relative}")
+            if not isinstance(post_id, str) or not re.fullmatch(r"article:[a-z0-9]+", post_id):
+                raise RouteMetadataError(f"article route snapshot has an invalid post ID: {route}")
+            if not isinstance(row.get("seo"), dict):
+                raise RouteMetadataError(f"article route snapshot is missing its SEO projection: {route}")
+            if not re.fullmatch(r"[0-9a-f]{40}", str(row.get("source_blob_sha", ""))):
+                raise RouteMetadataError(f"article route snapshot has an invalid source blob SHA: {route}")
+            if not re.fullmatch(r"[0-9a-f]{64}", str(row.get("source_content_sha256", ""))):
+                raise RouteMetadataError(f"article route snapshot has an invalid source content SHA-256: {route}")
+            if route in snapshots:
+                raise RouteMetadataError(f"duplicate article route snapshot: {route}")
+            snapshots[route] = row
+            ids.setdefault(post_id, []).append(row)
+    if len(snapshots) != 66 or len(ids) != 33:
+        raise RouteMetadataError("article route snapshots must contain exactly 66 routes for 33 articles")
+    for post_id, pair in ids.items():
+        if len(pair) != 2 or pair[0].get("post_uri") != pair[1].get("post_uri") or pair[0].get("seo") != pair[1].get("seo"):
+            raise RouteMetadataError(f"article route snapshots do not reconcile as an exact pair: {post_id}")
+    if summary.get("source_blob_sha_verified_count") != 66 or summary.get("source_content_sha256_verified_count") != 66:
+        raise RouteMetadataError("article route snapshot manifest does not attest all 66 source digests")
+    return snapshots, build_commit
+
+
+def _normalized_social_projection(value: object) -> dict | None:
+    if not isinstance(value, dict):
+        return None
+    return nonempty_object({
+        "title": value.get("title"),
+        "description": value.get("description"),
+        "image_url_candidate": value.get("image_url_candidate", value.get("image_url", value.get("image"))),
+    })
+
+
+def snapshot_matches_article_record(snapshot: dict, record: dict) -> bool:
+    source = snapshot.get("seo") or {}
+    canonical = record.get("seo") or {}
+    return (
+        source.get("title") == canonical.get("title")
+        and source.get("meta_description") == canonical.get("meta_description")
+        and canonical_urls_equivalent(source.get("canonical_url_candidate"), canonical.get("canonical_url"))
+        and _normalized_social_projection(source.get("open_graph")) == _normalized_social_projection(canonical.get("open_graph"))
+        and _normalized_social_projection(source.get("twitter")) == _normalized_social_projection(canonical.get("twitter"))
+        and source.get("structured_data_raw") == canonical.get("structured_data_raw")
+    )
+
+
+def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: str, *, root: Path = ROOT) -> dict:
     routes = validate_report(report)
+    article_snapshots, snapshot_build_commit = load_article_route_metadata_snapshots(root)
+    if snapshot_build_commit != (report.get("source") or {}).get("build_commit"):
+        raise RouteMetadataError("article route snapshots and route disposition report use different Build commits")
     taxonomy_by_uri: dict[str, dict] = {}
     for record in records.values():
         if record.get("type") not in {"category", "tag"}:
@@ -64,10 +183,21 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
         family = route["family"]
         target = route.get("canonical_target")
         record = None
-        if family == "article_post" and target:
+        if family in {"article_post", "shared_landing"} and target:
             record = records.get(target)
             if record is None or record.get("type") != "article":
                 raise RouteMetadataError(f"article route has no exact canonical article record: {target}")
+            snapshot = article_snapshots.get(route["route"])
+            if snapshot is None or snapshot.get("post_id") != target:
+                raise RouteMetadataError(f"article route has no exact pinned Build identity snapshot: {route['route']}")
+            if snapshot.get("post_uri") != record.get("route"):
+                raise RouteMetadataError(f"Build post URI does not match the canonical article route: {route['route']}")
+            if family == "article_post" and unquote(route["route"]) != unquote(record["route"]):
+                raise RouteMetadataError(f"article-post route does not match its canonical article route: {route['route']}")
+            if family == "shared_landing" and route["route"] != f"/shared/{target.split(':', 1)[1]}/":
+                raise RouteMetadataError(f"shared landing route does not match its exact article identity: {route['route']}")
+            if not snapshot_matches_article_record(snapshot, record):
+                raise RouteMetadataError(f"pinned Build SEO projection does not match canonical article record: {route['route']}")
         elif family == "category_index":
             record = taxonomy_by_uri.get(unquote(route["route"]))
             if record is not None and record.get("type") != "category":
@@ -137,6 +267,12 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
             "source_record_id": record.get("id") if record else None,
             "metadata_inheritance": (
                 {
+                    "type": "exact_article_record",
+                    "source_route": record.get("route"),
+                    "source_record_id": record.get("id"),
+                }
+                if record and family == "shared_landing"
+                else {
                     "type": "exact_base_taxonomy_record",
                     "source_route": target,
                     "source_record_id": record.get("id"),
@@ -185,7 +321,7 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
 
 def render_outputs(report: dict, report_sha256: str) -> dict[str, bytes]:
     records, _site_name = load_canonical_records(ROOT)
-    metadata = build_route_metadata(report, records, report_sha256)
+    metadata = build_route_metadata(report, records, report_sha256, root=ROOT)
     rendered = (json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
     manifest = {
         "schema_version": 1,
@@ -210,7 +346,7 @@ def main() -> int:
     report_bytes = report_path.read_bytes()
     report = json.loads(report_bytes)
     records, _site_name = load_canonical_records(args.root)
-    metadata = build_route_metadata(report, records, hashlib.sha256(report_bytes).hexdigest())
+    metadata = build_route_metadata(report, records, hashlib.sha256(report_bytes).hexdigest(), root=args.root)
     rendered = (json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
     manifest = {
         "schema_version": 1,

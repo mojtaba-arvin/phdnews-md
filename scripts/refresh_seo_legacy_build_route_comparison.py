@@ -22,6 +22,11 @@ from scripts.promote_taxonomy_seo_from_build import (
     validate_jsonld,
     PromotionError,
 )
+from scripts.build_seo_discovery_artifacts import load_canonical_records
+from scripts.build_seo_route_metadata import (
+    canonical_urls_equivalent,
+    load_article_route_metadata_snapshots,
+)
 
 MANIFEST = Path("migration/manifests/taxonomy-route-payload-materialization.json")
 ROUTE_METADATA = Path("generated/seo/route-metadata.json")
@@ -119,6 +124,10 @@ def route_differences(legacy: dict, current: dict, legacy_structured, legacy_sta
     differences = {}
     for field in ("title", "description", "canonical_url_candidate"):
         if legacy_values[field] != current_values[field]:
+            if field == "canonical_url_candidate" and canonical_urls_equivalent(
+                legacy_values[field], current_values[field]
+            ):
+                continue
             differences[field] = {"legacy": legacy_values[field], "current": current_values[field]}
     for channel in ("open_graph", "twitter"):
         for field in ("title", "description", "image"):
@@ -145,6 +154,21 @@ def route_differences(legacy: dict, current: dict, legacy_structured, legacy_sta
             "current_types": json_types(current_structured),
         }
     return differences
+
+
+
+def canonical_url_normalizations(legacy: dict, current: dict) -> dict:
+    legacy_url = normalized(legacy.get("ca"))
+    current_url = normalized(current.get("canonical_url_candidate"))
+    if legacy_url and current_url and legacy_url != current_url and canonical_urls_equivalent(legacy_url, current_url):
+        return {
+            "canonical_url_candidate": {
+                "legacy": legacy_url,
+                "canonical": current_url,
+                "rule": "same_scheme_authority_and_decoded_path_segments",
+            }
+        }
+    return {}
 
 
 def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes, dict]:
@@ -179,6 +203,47 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
     entries_by_source = {item.get("source_path"): item for item in manifest_files}
     if len(entries_by_source) != len(manifest_files):
         raise RefreshError("duplicate source path in taxonomy materialization manifest")
+
+    article_snapshots, snapshot_build_commit = load_article_route_metadata_snapshots(root)
+    if snapshot_build_commit != BUILD_COMMIT:
+        raise RefreshError("article SEO snapshots are not pinned to the expected Build commit")
+    article_records, _site_name = load_canonical_records(root)
+    article_routes = [
+        item for item in metadata_routes
+        if item.get("family") in {"article_post", "shared_landing"}
+    ]
+    article_family_counts = {
+        family: sum(item.get("family") == family for item in article_routes)
+        for family in ("article_post", "shared_landing")
+    }
+    if article_family_counts != {"article_post": 33, "shared_landing": 33} or len(article_snapshots) != 66:
+        raise RefreshError(f"unexpected article route inventory: {article_family_counts}")
+    article_ids = set()
+    for current in article_routes:
+        route = current.get("route")
+        family = current.get("family")
+        snapshot = article_snapshots.get(route)
+        if snapshot is None:
+            raise RefreshError(f"missing pinned article route snapshot: {route}")
+        post_id = snapshot.get("post_id")
+        record = article_records.get(post_id)
+        prior = report_by_route.get(route)
+        if record is None or record.get("type") != "article" or record.get("route") != snapshot.get("post_uri"):
+            raise RefreshError(f"Build post identity does not resolve to the exact canonical article record: {route}")
+        if current.get("source_record_id") != post_id:
+            raise RefreshError(f"route metadata does not use the exact article record: {route}")
+        if prior is None or prior.get("source_blob_sha") != snapshot.get("source_blob_sha") or prior.get("source_content_sha256") != snapshot.get("source_content_sha256"):
+            raise RefreshError(f"article route source digest differs from pinned comparison evidence: {route}")
+        if family == "article_post" and unquote(route) != unquote(record["route"]):
+            raise RefreshError(f"article-post route does not match canonical article route: {route}")
+        if family == "shared_landing":
+            expected_landing = f"/shared/{post_id.split(':', 1)[1]}/"
+            inheritance = current.get("metadata_inheritance") or {}
+            if route != expected_landing or inheritance.get("type") != "exact_article_record" or inheritance.get("source_route") != record["route"] or inheritance.get("source_record_id") != post_id:
+                raise RefreshError(f"shared landing does not inherit the exact canonical article record: {route}")
+        article_ids.add(post_id)
+    if len(article_ids) != 33:
+        raise RefreshError("article route snapshots do not cover 33 unique canonical article records")
 
     taxonomy_routes = [
         item for item in metadata_routes
@@ -308,12 +373,80 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
             "current_news_sitemap_eligible": bool(current.get("news_sitemap_eligible")),
             "difference_fields": sorted(differences),
             "differences": differences,
+            "normalizations": canonical_url_normalizations(legacy, current),
             "current_structured_data_present": current_structured is not None,
             "current_structured_data_types": json_types(current_structured),
             "current_structured_data_valid": current_status == "valid" if current_structured is not None else None,
         })
         if not differences:
             exact_count += 1
+
+
+    for current in sorted(article_routes, key=lambda item: item["route"]):
+        route = current["route"]
+        snapshot = article_snapshots[route]
+        record = article_records[snapshot["post_id"]]
+        prior = report_by_route[route]
+        source_seo = snapshot["seo"]
+        legacy = {
+            "title": source_seo.get("title"),
+            "md": source_seo.get("meta_description"),
+            "ca": source_seo.get("canonical_url_candidate"),
+            "ot": (source_seo.get("open_graph") or {}).get("title"),
+            "od": (source_seo.get("open_graph") or {}).get("description"),
+            "oi": (source_seo.get("open_graph") or {}).get("image_url_candidate"),
+            "tt": (source_seo.get("twitter") or {}).get("title"),
+            "td": (source_seo.get("twitter") or {}).get("description"),
+            "ti": (source_seo.get("twitter") or {}).get("image_url_candidate"),
+        }
+        raw_structured = source_seo.get("structured_data_raw")
+        legacy_structured = None
+        legacy_types = []
+        if raw_structured in (None, ""):
+            legacy_status = "missing"
+        elif not isinstance(raw_structured, str):
+            legacy_status = "invalid"
+        else:
+            validation = validate_jsonld(raw_structured, record["route"])
+            legacy_status = validation["status"]
+            legacy_types = validation.get("types", [])
+            try:
+                legacy_structured = json.loads(raw_structured)
+            except json.JSONDecodeError:
+                legacy_structured = None
+        current_structured = current.get("structured_data")
+        if current_structured is None:
+            current_status = "missing"
+        else:
+            current_status = validate_jsonld(
+                json.dumps(current_structured, ensure_ascii=False), record["route"]
+            )["status"]
+        differences = route_differences(
+            legacy, current, legacy_structured, legacy_status,
+            current_structured, current_status,
+        )
+        prior.update({
+            "legacy_route": route,
+            "legacy_seo_present": True,
+            "legacy_fields": [
+                field for field in ("title", "md", "ca", "ot", "od", "oi", "tt", "td", "ti")
+                if normalized(legacy.get(field)) is not None
+            ] + (["structured_data"] if raw_structured not in (None, "") else []),
+            "legacy_structured_data_valid": legacy_status == "valid",
+            "legacy_structured_data_types": legacy_types,
+            "current_disposition": current.get("metadata_disposition"),
+            "current_source_record_id": current.get("source_record_id"),
+            "current_metadata_inheritance": current.get("metadata_inheritance"),
+            "current_robots": current.get("robots"),
+            "current_sitemap_eligible": bool(current.get("sitemap_eligible")),
+            "current_news_sitemap_eligible": bool(current.get("news_sitemap_eligible")),
+            "difference_fields": sorted(differences),
+            "differences": differences,
+            "normalizations": canonical_url_normalizations(legacy, current),
+            "current_structured_data_present": current_structured is not None,
+            "current_structured_data_types": json_types(current_structured),
+            "current_structured_data_valid": current_status == "valid" if current_structured is not None else None,
+        })
 
     field_counts = {}
     for item in report_routes:
