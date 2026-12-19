@@ -220,6 +220,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
 
         raw_structured = (legacy.get("sc") or {}).get("raw") if isinstance(legacy.get("sc"), dict) else None
         legacy_structured = None
+        legacy_types = []
         if raw_structured in (None, ""):
             legacy_status = "missing"
         elif not isinstance(raw_structured, str):
@@ -227,8 +228,11 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
         else:
             validation = validate_jsonld(raw_structured, route)
             legacy_status = validation["status"]
-            if legacy_status == "valid":
+            legacy_types = validation.get("types", [])
+            try:
                 legacy_structured = json.loads(raw_structured)
+            except json.JSONDecodeError:
+                legacy_structured = None
         structured_counts[legacy_status] += 1
 
         current_structured = current.get("structured_data")
