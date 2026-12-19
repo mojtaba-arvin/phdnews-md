@@ -189,9 +189,9 @@ def main():
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     files, report = build()
-    expected = {str(CANONICAL / path.removeprefix("records/")): raw for path, raw in files.items() if path.startswith("records/")}
+    expected = {str(ROOT / "database" / path): raw for path, raw in files.items() if path.startswith("records/")}
     expected.update({str(ROOT / path): raw for path, raw in files.items() if path.startswith("relationships/")})
-    report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\\n"
+    report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.dry_run:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
