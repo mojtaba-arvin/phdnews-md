@@ -97,7 +97,8 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             "routes": [{
                 "route": route,
                 "source_path": source_path,
-                "source_file_sha256": hashlib.sha256(raw_payload).hexdigest(),
+                "source_blob_sha": blob,
+                "source_content_sha256": hashlib.sha256(raw_payload).hexdigest(),
             }],
         }
         (root / "migration/reports").mkdir(parents=True, exist_ok=True)
@@ -195,7 +196,8 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             comparison_path = root / "migration/reports/seo-legacy-build-route-comparison.json"
             comparison = json.loads(comparison_path.read_text())
-            comparison["routes"][0]["source_file_sha256"] = hashlib.sha256(raw).hexdigest()
+            comparison["routes"][0]["source_blob_sha"] = blob
+            comparison["routes"][0]["source_content_sha256"] = hashlib.sha256(raw).hexdigest()
             comparison_path.write_text(json.dumps(comparison), encoding="utf-8")
             outputs, report = build_plan(root, expected_families={"category_index": 1, "hashtag_index": 0})
             updated, _body = self.parse_rendered(root, outputs[record_path])
@@ -221,7 +223,8 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             comparison_path = root / "migration/reports/seo-legacy-build-route-comparison.json"
             comparison = json.loads(comparison_path.read_text())
-            comparison["routes"][0]["source_file_sha256"] = hashlib.sha256(raw).hexdigest()
+            comparison["routes"][0]["source_blob_sha"] = blob
+            comparison["routes"][0]["source_content_sha256"] = hashlib.sha256(raw).hexdigest()
             comparison_path.write_text(json.dumps(comparison), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "does not exactly match"):
                 build_plan(root, expected_families={"category_index": 1, "hashtag_index": 0})
