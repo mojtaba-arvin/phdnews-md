@@ -108,6 +108,22 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     if used_count != 68:
         raise PromotionError(f"expected 68 used icon classes, found {used_count}")
 
+    callsite_by_key = {(row["source_file"], int(row["line"])): row for row in nav_calls}
+    for path, menu in menus:
+        for item in menu.get("items", []):
+            legacy = item.setdefault("legacy", {})
+            source_file = legacy.get("source_path")
+            source_line = legacy.get("source_line")
+            if source_file and source_line is not None:
+                row = callsite_by_key.get((source_file, int(source_line)))
+                if row is None:
+                    raise PromotionError(f"{path}: menu item {item['id']} has no matching source call site")
+                legacy["source_item_path"] = row.get("itemPath") or ""
+                legacy["source_to_id"] = row.get("toId") or None
+                legacy["source_active_class"] = row.get("activeClass") or None
+                legacy["source_hover_title"] = row.get("hoverTitle") or None
+                legacy["active_match_rule"] = "exact_or_contains"
+
     position_normalizations = []
     for path, menu in menus:
         sibling_groups = {}
@@ -299,6 +315,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "primary_route_validation": nav_validation.get("all_primary_menu_paths_resolve"),
             "verified_menu_routes": len(route_checks),
             "source_blob_validation": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
+            "active_path_rule": nav_structure["nav_item_contract"]["active_class"],
         },
         "canonical": {
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
