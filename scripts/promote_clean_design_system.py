@@ -22,13 +22,9 @@ STYLE_MODULE_PATH = "gatsby-site/src/components/style-modules/all.module.scss"
 SIZING_REMAP = {
     "design_token:breakpoint.max-width-1300px": {
         "id": "design_token:sass.page-container-max-width",
-        "token_name": "sass.page-container-max-width",
-        "source_selector": "$page-container-max-width",
     },
     "design_token:breakpoint.max-width-600px": {
         "id": "design_token:sass.timeline-container-max-width",
-        "token_name": "sass.timeline-container-max-width",
-        "source_selector": "$timeline-container-max-width",
     },
 }
 
@@ -292,21 +288,11 @@ def build_plan():
         record["legacy"] = dict(record.get("legacy") or {})
         old_id = record["id"]
         if old_id in SIZING_REMAP:
-            mapping = SIZING_REMAP[old_id]
-            record["legacy"]["source_staging_id"] = old_id
-            record["legacy"]["original_token_name"] = record["token_name"]
-            record["legacy"]["extraction_rule"] = "sass_variable"
-            record["id"] = mapping["id"]
-            record["token_name"] = mapping["token_name"]
+            token_id_map[old_id] = SIZING_REMAP[old_id]["id"]
+            continue
+        if record["token_name"] in {"sass.page-container-max-width", "sass.timeline-container-max-width"}:
             record["category"] = "sizing"
             record["value_type"] = "length"
-            record["source_selector"] = mapping["source_selector"]
-            record["legacy"]["source_locations"] = [{
-                "source_path": "gatsby-site/src/scss/_variables.scss",
-                "line": 28 if "page-container" in mapping["token_name"] else 30,
-                "selector": mapping["source_selector"],
-                "kind": "sass_sizing_variable",
-            }]
         elif record["token_name"] == "sass.border-gray-color":
             record["category"] = "border"
         source_path = ((record.get("legacy") or {}).get("source_locations") or [{}])[0].get("source_path")
@@ -340,8 +326,8 @@ def build_plan():
         }
         token_records.append(record)
 
-    if len({record["id"] for record in token_records}) != 63:
-        raise PromotionError("canonical design-token IDs are not unique or expected 63 tokens")
+    if len({record["id"] for record in token_records}) != 61:
+        raise PromotionError("canonical design-token IDs are not unique or expected 61 tokens")
 
     token_by_id = {record["id"]: record for record in token_records}
     for record in token_records:
@@ -360,13 +346,18 @@ def build_plan():
     theme["legacy"]["vendor_style_file_count_excluded"] = 22
     theme["legacy"]["style_module_file_count"] = 1
     mapped_values = []
+    mapped_by_id = {}
     for token_value in theme["token_values"]:
         token_id = token_id_map.get(token_value["token_id"], token_value["token_id"])
-        mapped_values.append({"token_id": token_id, "value": token_value["value"]})
+        value = token_value["value"]
+        if token_id in mapped_by_id and mapped_by_id[token_id]["value"] != value:
+            raise PromotionError(f"duplicate staged theme values disagree for {token_id}")
+        mapped_by_id[token_id] = {"token_id": token_id, "value": value}
     for token_id in active_breakpoint_ids:
-        mapped_values.append({"token_id": token_id, "value": token_by_id[token_id]["value"]})
-    if len({item["token_id"] for item in mapped_values}) != 63:
-        raise PromotionError("theme token references are not one-to-one with the 63 canonical tokens")
+        mapped_by_id[token_id] = {"token_id": token_id, "value": token_by_id[token_id]["value"]}
+    mapped_values = list(mapped_by_id.values())
+    if len(mapped_values) != 61:
+        raise PromotionError("theme token references are not one-to-one with the 61 canonical tokens")
     theme["token_values"] = mapped_values
     register(theme)
 
@@ -501,8 +492,8 @@ def build_plan():
                 "relationship_metadata": {"value": token["value"]},
                 "source_path": contract["provenance"]["source_path"],
             })
-    if len(relationships) != 85:
-        raise PromotionError(f"expected 85 typed design-system relationships, found {len(relationships)}")
+    if len(relationships) != 83:
+        raise PromotionError(f"expected 83 typed design-system relationships, found {len(relationships)}")
 
     for relation in relationships:
         identity = "|".join((
@@ -546,6 +537,7 @@ def build_plan():
         "tokens": {
             "staged_tokens": 46,
             "canonical_tokens": len(token_records),
+            "duplicate_staging_breakpoint_records_reclassified": 2,
             "sizing_reclassifications": 2,
             "active_width_breakpoints": len(active_breakpoint_ids),
             "active_breakpoint_ids": active_breakpoint_ids,
