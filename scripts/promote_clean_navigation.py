@@ -94,6 +94,26 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     if used_count != 68:
         raise PromotionError(f"expected 68 used icon classes, found {used_count}")
 
+    position_normalizations = []
+    for path, menu in menus:
+        sibling_groups = {}
+        for item in menu.get("items", []):
+            sibling_groups.setdefault(item.get("parent_id"), []).append(item)
+        for parent_id, siblings in sibling_groups.items():
+            positions = [item.get("position") for item in siblings]
+            if len(positions) != len(set(positions)):
+                original = list(positions)
+                for index, item in enumerate(siblings):
+                    item.setdefault("legacy", {})["source_position"] = item["position"]
+                    item["position"] = index
+                position_normalizations.append({
+                    "menu_id": menu["id"], "parent_id": parent_id,
+                    "original_positions": original,
+                    "canonical_positions": list(range(len(siblings))),
+                    "rule": "stable_extraction_order_with_original_positions_retained",
+                    "source_path": path.relative_to(ROOT).as_posix(),
+                })
+
     existing, errors = content.load_dataset()
     if errors:
         raise PromotionError("existing canonical dataset is invalid: " + "; ".join(errors[:20]))
@@ -241,9 +261,11 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         "canonical": {
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
             "typed_relationship_records": len(relationships), "unresolved_destination_exceptions": len(unresolved),
+            "normalized_sibling_groups": len(position_normalizations),
             "created_or_unchanged_files": len(outputs),
         },
         "unresolved_destinations": unresolved,
+        "position_normalizations": position_normalizations,
         "validation": {
             "schema_errors": len(schema_errors), "reference_errors": len(reference_errors),
             "all_menu_icon_references_resolve": True, "all_icon_map_references_resolve": True,
