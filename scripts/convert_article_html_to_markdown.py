@@ -202,7 +202,7 @@ def validate_schema_org_graph(raw: str) -> list[str]:
         f"{error.message} at {list(error.absolute_path)}"
         for error in sorted(
             validator.iter_errors(payload),
-            key=lambda item: (list(item.absolute_path), item.message),
+            key=lambda item: (str(list(item.absolute_path)), item.message),
         )
     ]
     if errors:
