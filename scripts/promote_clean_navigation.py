@@ -208,8 +208,16 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         register(record)
     for path, record in maps:
         register(record)
-    for path, record in menus:
-        register(record)
+    canonical_by_uri = {}
+    canonical_articles_by_permalink = {}
+    for record, _path, _body in planned.values():
+        uri = record.get("uri_locator")
+        if uri and record.get("type") in {"category", "tag"}:
+            canonical_by_uri.setdefault((record["type"], uri), []).append(record)
+        if record.get("type") == "article":
+            for source_id in record.get("source_ids", []):
+                if source_id.get("namespace") == "build_permalink_key":
+                    canonical_articles_by_permalink.setdefault(source_id.get("value"), []).append(record)
 
     icon_ids = {record["id"] for _, record in icons}
     visibility_counts = Counter()
@@ -275,13 +283,44 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 raise PromotionError(f"{path}: menu item {item['id']} references unknown icon {icon_id}")
             destination = item.get("destination") or {}
             if destination.get("kind") == "internal":
-                target_id = destination.get("target_id")
+                source_target_id = destination.get("target_id")
+                target_id = source_target_id
                 target = planned.get(target_id)
                 target_matches = bool(target and target[0].get("type") == destination.get("target_type"))
                 if not target_matches:
+                    legacy_target = legacy_taxonomy_by_id.get(source_target_id)
+                    candidates = []
+                    if legacy_target and legacy_target.get("uri_locator"):
+                        candidates = canonical_by_uri.get((destination.get("target_type"), legacy_target["uri_locator"]), [])
+                    elif destination.get("target_type") == "article" and str(source_target_id).startswith("article:"):
+                        permalink_key = str(source_target_id).split(":", 1)[1]
+                        candidates = canonical_articles_by_permalink.get(permalink_key, [])
+                    if len(candidates) == 1:
+                        canonical_target = candidates[0]
+                        item.setdefault("legacy", {})["source_target_id"] = source_target_id
+                        item["legacy"]["target_resolution"] = "exact_source_uri_or_permalink_key"
+                        destination["target_id"] = canonical_target["id"]
+                        target_id = canonical_target["id"]
+                        target = planned.get(target_id)
+                        target_matches = True
+                    elif len(candidates) > 1:
+                        raise PromotionError(f"{path}: ambiguous canonical target mapping for {source_target_id}")
+                if not target_matches:
                     unresolved.append({
                         "menu_id": menu["id"], "menu_item_id": item["id"],
-                        "target_id": target_id, "target_type": destination.get("target_type"),
+                        "target_id": source_target_id, "target_type": destination.get("target_type"),
+                        "source_path": path.relative_to(ROOT).as_posix(),
+                    })
+                else:
+                    relationships.append({
+                        "relationship_type": "navigates_to",
+                        "from": {"id": menu["id"], "type": "menu"},
+                        "to": {"id": target_id, "type": destination.get("target_type")},
+                        "role": item["id"],
+                        "relationship_metadata": {
+                            "anchor": destination.get("anchor"),
+                            "source_target_id": source_target_id,
+                        },
                         "source_path": path.relative_to(ROOT).as_posix(),
                     })
                 route_path = (item.get("legacy") or {}).get("source_item_path")
@@ -298,7 +337,8 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 route_exists = bool(build_path and build_path in route_files)
                 route_check = {
                     "menu_id": menu["id"], "menu_item_id": item["id"],
-                    "target_id": target_id, "target_type": destination.get("target_type"),
+                    "target_id": target_id, "source_target_id": source_target_id,
+                    "target_type": destination.get("target_type"),
                     "route_path": route_path, "build_path": build_path,
                     "exists_in_pinned_build": route_exists,
                 }
@@ -329,6 +369,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "source_path": maps[0][0].relative_to(ROOT).as_posix(),
         })
 
+    for path, menu in menus:
+        register(menu)
+
     exception_ids = set()
     for item in unresolved:
         key = "|".join((item["menu_id"], item["menu_item_id"], str(item["target_id"])))
@@ -339,7 +382,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "subject_id": item["menu_id"], "source_path": item["source_path"],
             "field_path": "items." + item["menu_item_id"] + ".destination.target_id",
             "disposition": "unresolved", "resolution_status": "open",
-            "reason": "The source navigation item names an internal target that is not present as a typed canonical record. The original destination is retained without inventing a target.",
+            "reason": "The source target could not be matched to exactly one canonical typed record using its source URI or permalink key. The original destination is retained as an explicit exception.",
             "provenance": source_provenance(item["source_path"]),
             "legacy": {"menu_item_id": item["menu_item_id"], "target_id": item["target_id"], "target_type": item["target_type"],
                        "route_check": route_checks_by_item.get((item["menu_id"], item["menu_item_id"]))},
