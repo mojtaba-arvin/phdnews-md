@@ -218,5 +218,6 @@
       ],
       "fontFamilies": []
     }
-  ]
+  ],
+  "analysis_note": "The legacy per-file analysis.breakpoint values are raw regex scan artifacts, not a reliable media-query inventory: they can capture arbitrary max-width declarations and trailing source text. Do not treat them as active responsive breakpoints. Use migration/reconciliation/design-system-promotion-report.json for the corrected source audit, which distinguishes active media queries, commented-out rules, utility sizing declarations, Sass container sizing tokens, and vendor exclusions."
 }
