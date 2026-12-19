@@ -4,7 +4,7 @@
 
 ## Current verified baseline
 
-At the verified `main` revision `a994b2f968e2c1b77b054b3d529ac640e774a77e`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 660 record-family records and 276 relationship records (936 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, 10 explicit unresolved page-definition exceptions, 61 design tokens, one theme, and two responsive contracts. The relationships comprise 193 navigation and 83 design-system edges. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
+At the verified `main` revision `10fd9e8bdeef361d915da5639087629146166c56`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 596 record-family records and 193 relationship records (789 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, and 10 explicit unresolved page-definition exceptions. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
 
 The content CLI now reads and validates the clean database and supports `list`, `show`, `validate`, `create-article`, `create-tag`, `update-article`, and `reply`. Search, export, broader entity operations, and a complete PR-based write workflow remain unfinished. Gatsby is not a target runtime; future renderers are consumers of an exact canonical commit only.
 
@@ -125,7 +125,7 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - All 34 internal destination paths were checked against the pinned 421-file Build route manifest. No route-path or icon exceptions remain.
 - The renderer-neutral projection helper preserves nested menus and source active-path matching without introducing Gatsby as a runtime dependency.
 
-## Design-system promotion — PR #216 (merged)
+## Design-system promotion — PR #216 (validated, pending merge)
 
 - Promoted 61 design tokens, one theme with mode `unknown`, two responsive contracts, and 83 typed design-system relationships.
 - The source audit covers 31 SCSS files (nine application, 22 vendor), the additional style module, and 13 Gatsby templates. It identifies 17 active width breakpoints, 25 active media rules, five commented-out rules, and three widths found only in commented rules.
@@ -133,7 +133,7 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - Vendor files, the vendor reduced-motion query, commented rules, and component-specific literal declarations are explicitly excluded with evidence. No global spacing, radius, or shadow tokens and no dark/high-contrast theme variants are inferred.
 - PR branch acceptance inventory: 660 record-family records, 276 typed relationships, 936 total; zero schema errors and zero dangling references. The consolidated report distinguishes canonical records from legacy staging and the separate source graph projection.
 - Canonical workflow run #50436427280 passed all promotion, deterministic-check, validation, and test steps (642 tests). The acceptance report status is `passed_with_documented_exceptions`; ten migration exceptions and documented media fallbacks remain explicit.
-- PR #216 merged as `a994b2f968e2c1b77b054b3d529ac640e774a77e`. The consolidated acceptance report now records 936 canonical records, 660 record-family records, 276 typed relationships, zero schema errors, and zero dangling references.
+- PR #216 is awaiting merge; the `main` baseline above remains 789 records until that merge is complete.
 
 ## Current remaining gates — 2026-12-19
 
