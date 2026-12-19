@@ -4,7 +4,7 @@
 
 ## Current verified baseline
 
-At the verified `main` revision `e8883d646c2a078f927c41e9a07d620e903b439b`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 712 record-family records and 314 relationship records (1,026 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, 10 explicit unresolved page-definition exceptions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, and 38 advertising placements. The relationships comprise 193 navigation, 83 design-system, and 38 advertising edges. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
+At the PR #237 head, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 704 record-family records and 324 relationship records (1,028 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, two page definitions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, and 38 advertising placements. The relationships comprise 203 navigation, 83 design-system, and 38 advertising edges. The ten previous home/topics navigation exceptions have been retired after exact typed page-definition targets were added. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
 
 The content CLI now reads and validates the clean database and supports `list`, `show`, `validate`, `create-article`, `create-tag`, `update-article`, and `reply`. Search, export, broader entity operations, and a complete PR-based write workflow remain unfinished. Gatsby is not a target runtime; future renderers are consumers of an exact canonical commit only.
 
@@ -146,6 +146,18 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 
 ## Current remaining gates — 2026-12-19
 
-- Advertising, site settings/page definitions, SEO, media delivery, component contracts, and the remaining taxonomy reconciliation are still independent workstreams; their staged records must not be mistaken for canonical data.
+- Site settings, media delivery, component contracts, and the remaining taxonomy reconciliation are still independent workstreams; their staged records must not be mistaken for canonical data.
 - The CLI still lacks search/export and complete entity operations. Consumer conformance for a pinned database SHA remains unproven.
 - Branch cleanup issue #204 remains open: its three originally listed branches are absent, but two additional stale branches have been identified and the connected GitHub integration has no branch/ref deletion action.
+
+
+## Home and topics page-definition promotion — PR #237
+
+- Validation evidence: canonical database workflow run `50468392063` completed successfully on the promotion inputs (40/40 job steps, including the complete repository test suite); repository policy passed on the same input SHA `2a5082e0fa2243a2f86bfa4f7191c8cd5884f08c`. The workflow then committed its deterministic generated records and reports as `34bc029282e21d3c13843eb33bb821947c0339a6`. A fresh author-triggered validation is required for that generated-output commit because GitHub does not automatically run pull-request workflows for commits pushed with the default Actions token. The validated rerun on `bb52a432b8fb3af128897f04d470e1a55d8ab98f` passed all 40 canonical workflow steps and all six repository-policy checks. The workflow's subsequent idempotent report refresh removed the ten retired navigation exceptions and updated the relationship count from 314 to 324; this generated-report-only commit is `e70900421e9a5e22c44ad69674636956a9c23a7e`.
+
+
+- Added canonical `page:home` and `page:topics` records using only the pinned Build route paths, source/build revisions, and exact page-data blob identities.
+- The navigation promoter now resolves all 34 internal menu destinations into typed relationships, including ten references to the two page definitions.
+- The deterministic writer retires only the ten superseded navigation-target migration exceptions created by its own prior run; unrelated exceptions remain untouched. Check mode verifies those exact stale files are absent.
+- No page content, locale, status, layout, template, SEO fields, or component instances are inferred. Gatsby remains immutable evidence only.
+- Expected canonical inventory after generated reports: 704 record-family records, 324 typed relationships, 1,028 total; zero schema errors and zero dangling references.

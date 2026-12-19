@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
+from scripts import phdnews_content
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -195,6 +196,11 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "provenance": self.editorial_provenance(),
         }
         self.assertEqual(list(self.validator("media").iter_errors(record)), [])
+
+    def test_page_definition_is_registered_for_canonical_database_validation(self):
+        schemas, _registry = phdnews_content.load_schema_registry()
+        self.assertIn("page_definition", schemas)
+        self.assertEqual(schemas["page_definition"]["$id"], "urn:phdnews:schema:page-definition:v1")
 
     def test_page_definition_requires_route_and_typed_layout(self):
         record = {

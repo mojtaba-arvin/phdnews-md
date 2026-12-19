@@ -182,6 +182,16 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         raise PromotionError("existing canonical dataset is invalid: " + "; ".join(errors[:20]))
     planned = dict(existing)
     outputs: dict[Path, str] = {}
+    retired_exceptions: list[dict] = []
+    if REPORT.is_file():
+        try:
+            previous_report = json.loads(REPORT.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise PromotionError(f"existing navigation promotion report is invalid: {exc}") from exc
+        for item in previous_report.get("retired_exceptions", []):
+            if not (ROOT / item["path"]).exists():
+                retired_exceptions.append(item)
+    retired_exception_ids = {item["id"] for item in retired_exceptions}
     actions = Counter()
     unresolved = []
     unresolved_routes = []
@@ -420,6 +430,23 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         }
         register(exception)
 
+    unresolved_keys = {(item["menu_id"], item["menu_item_id"], item["target_id"]) for item in unresolved}
+    for identity, (record, path, _body) in list(planned.items()):
+        provenance = record.get("provenance") or {}
+        legacy = record.get("legacy") or {}
+        if record.get("type") != "migration_exception" or provenance.get("extraction_run") != "phdnews-navigation-clean-promotion-1":
+            continue
+        if not str(record.get("field_path") or "").endswith(".destination.target_id"):
+            continue
+        key = (record.get("subject_id"), legacy.get("menu_item_id"), legacy.get("target_id"))
+        target = planned.get(legacy.get("target_id"))
+        target_is_resolved = bool(target and target[0].get("type") == legacy.get("target_type"))
+        if key not in unresolved_keys and target_is_resolved:
+            del planned[identity]
+            if identity not in retired_exception_ids:
+                retired_exceptions.append({"id": identity, "path": path.relative_to(ROOT).as_posix()})
+                retired_exception_ids.add(identity)
+
     for rel in relationships:
         raw = json.dumps(rel, ensure_ascii=False, sort_keys=True)
         identity = stable_id("relationship", raw)
@@ -459,13 +486,16 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
             "typed_relationship_records": len(relationships),
             "resolved_destination_relationships": sum(rel["relationship_type"] == "navigates_to" for rel in relationships),
+            "resolved_page_definition_targets": sum(rel["relationship_type"] == "navigates_to" and rel["to"]["type"] == "page_definition" for rel in relationships),
             "unresolved_destination_exceptions": len(unresolved),
             "normalized_sibling_groups": len(position_normalizations),
             "unresolved_icon_exceptions": len(unresolved_icons),
             "internal_destinations_checked": len(route_checks),
             "unresolved_route_exceptions": len(unresolved_routes),
             "created_or_unchanged_files": len(outputs),
+            "retired_navigation_exceptions": len(retired_exceptions),
         },
+        "retired_exceptions": retired_exceptions,
         "unresolved_destinations": unresolved,
         "route_checks": route_checks,
         "unresolved_routes": unresolved_routes,
@@ -483,7 +513,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 if (item.get("destination") or {}).get("kind") == "internal"
             ),
         },
-        "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
+        "scope": "Source-backed menu trees and icon mappings are canonicalized. Resolved destinations are typed references; any remaining unresolved targets stay explicit exceptions. No destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
     }
     return report, outputs
 
@@ -507,6 +537,9 @@ def main() -> int:
         for path, expected in outputs.items():
             if not path.is_file() or path.read_text(encoding="utf-8") != expected:
                 errors.append(f"missing or non-deterministic output: {path.relative_to(ROOT)}")
+        for item in report.get("retired_exceptions", []):
+            if (ROOT / item["path"]).exists():
+                errors.append(f"superseded navigation exception still exists: {item['path']}")
         if not report_path.is_file() or report_path.read_text(encoding="utf-8") != expected_report:
             errors.append("missing or non-deterministic navigation promotion report")
         if errors:
@@ -518,6 +551,10 @@ def main() -> int:
             temp = path.with_name(path.name + ".tmp")
             temp.write_text(value, encoding="utf-8", newline="\n")
             os.replace(temp, path)
+        for item in report.get("retired_exceptions", []):
+            stale_path = ROOT / item["path"]
+            if stale_path.exists():
+                stale_path.unlink()
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(expected_report, encoding="utf-8", newline="\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))

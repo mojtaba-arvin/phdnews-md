@@ -55,7 +55,7 @@ The deterministic canonical promoter is implemented in `scripts/promote_clean_na
 - Visibility preserved as 40 active items and seven commented-out items.
 - All 34 internal menu destinations checked against the exact 421-file Build route manifest; no route-path exceptions remain.
 - 154 canonical icon records, one 154-entry icon map, and 193 typed relationships; all 68 used icon classes resolve to their exact source-backed icon record.
-- 10 explicit destination exceptions remain for the home/topics page targets because page-definition records are not yet part of the canonical database. Their source routes are present in the pinned Build and are retained without inventing target records.
+- Canonical `page:home` and `page:topics` records now resolve all ten home/topics destinations. The promoter emits 34 typed destination relationships and deterministically retires only the ten superseded navigation-target exceptions; no destination or icon exceptions remain.
 - One duplicate sibling-position group was normalized in stable extraction order; original positions remain in `legacy.source_position`.
 - Canonical schema/reference validation and deterministic promotion checks pass. The renderer-neutral projection tests cover nested menus, unresolved destinations, conditional visibility, and source active-path matching. The helper emits a typed tree and is not a website renderer.
 
