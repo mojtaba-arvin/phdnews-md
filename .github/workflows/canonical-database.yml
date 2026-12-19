@@ -24,6 +24,13 @@ on:
       - "scripts/promote_clean_design_system.py"
       - "scripts/promote_clean_advertising.py"
       - "scripts/resolve_advertising_placements.py"
+      - "scripts/content_security.py"
+      - "scripts/phdnews_content.py"
+      - "scripts/promote_clean_discussions.py"
+      - "scripts/convert_taxonomy_html_descriptions.py"
+      - "schemas/phdnews/content-security-policy-v1.json"
+      - "docs/phdnews/content-security-policy.md"
+      - "tests/test_content_security.py"
       - "database/runtime/**"
       - "tests/test_advertising_runtime.py"
       - "docs/phdnews/advertising-runtime-contract.md"
@@ -165,7 +172,10 @@ jobs:
       - name: Verify source-backed advertising runtime rules
         run: make advertising-runtime-check
 
-      - name: Validate complete clean database including discussions, navigation, design system, and advertising
+      - name: Verify versioned content security policy
+        run: make content-security-check
+
+      - name: Validate complete clean database including discussions, navigation, design system, advertising, and content security
         run: make database-validate
 
       - name: Verify deterministic discussion promotion
