@@ -139,7 +139,10 @@ def main():
         mismatches=[]
         for key,(record,body,source) in rows.items():
             target=OUTPUT/f"{key}.md"
-            from scripts.phdnews_content import serialize_document, load_schema_registry, validate_record, validate_dataset
+            from scripts.phdnews_content import serialize_document, load_schema_registry, validate_record
+            schemas, registry = load_schema_registry()
+            validation = validate_record(record, source, schemas, registry)
+            if validation: raise PromotionError("\\n".join(validation))
             rendered=serialize_document(record,body)
             if args.check:
                 if not target.exists() or target.read_text(encoding="utf-8")!=rendered: mismatches.append(str(target.relative_to(ROOT)))
