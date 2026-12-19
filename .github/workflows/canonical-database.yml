@@ -20,6 +20,7 @@ on:
       - "scripts/validate_article_staging.py"
       - "scripts/promote_clean_database_records.py"
       - "scripts/promote_clean_discussions.py"
+      - "scripts/promote_clean_navigation.py"
       - "database/README.md"
       - "database/STORAGE-CONTRACT.md"
       - "docs/phdnews/database-work-plan.md"
@@ -122,7 +123,16 @@ jobs:
       - name: Promote discussion entries into the clean database
         run: make discussion-promote
 
-      - name: Validate complete clean database including discussions
+      - name: Dry-run navigation and icon promotion
+        run: make navigation-promotion-dry-run
+
+      - name: Promote menus, icons, and typed navigation relationships
+        run: make navigation-promote
+
+      - name: Verify deterministic navigation promotion
+        run: make navigation-promotion-check
+
+      - name: Validate complete clean database including discussions and navigation
         run: make database-validate
 
       - name: Verify deterministic discussion promotion
@@ -151,7 +161,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content relationships generated database/records \
+          git add content relationships generated database/records database/relationships \
             migration/reports/canonical-database-promotion.json \
             migration/reports/canonical-database-exceptions.jsonl \
             migration/reports/author-identity-candidates.jsonl \
@@ -167,6 +177,7 @@ jobs:
             migration/reconciliation/article-staging-validation.json \
             migration/reconciliation/clean-database-promotion.json
           git add migration/reconciliation/discussion-promotion-report.json
+          git add migration/reconciliation/navigation-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
