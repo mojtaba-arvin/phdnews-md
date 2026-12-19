@@ -13,7 +13,7 @@ on:
       - "migration/reports/content-media-format-fallbacks.json"
       - "assets/**"
       - "scripts/promote_build_markdown_records.py"
-      - "scripts/build_database_acceptance_report.py"
+      - "scripts/build_database_acceptance_report.py"\n      - "scripts/build_seo_route_disposition_report.py"\n      - "migration/reconciliation/seo-route-disposition-policy-v1.md"\n      - "migration/manifests/route-page-data-paths.json"
       - "scripts/promote_additional_canonical_records.py"
       - "scripts/convert_taxonomy_html_descriptions.py"
       - "scripts/convert_article_html_to_markdown.py"
@@ -222,7 +222,7 @@ jobs:
           git add migration/reconciliation/discussion-promotion-report.json
           git add migration/reconciliation/navigation-promotion-report.json
           git add migration/reconciliation/design-system-promotion-report.json
-          git add migration/reconciliation/advertising-promotion-report.json
+          git add migration/reconciliation/advertising-promotion-report.json\n          git add migration/reports/seo-route-disposition-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
