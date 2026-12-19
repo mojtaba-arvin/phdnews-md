@@ -455,7 +455,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         },
         "canonical": {
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
-            "typed_relationship_records": len(relationships), "unresolved_destination_exceptions": len(unresolved),
+            "typed_relationship_records": len(relationships),
+            "resolved_destination_relationships": sum(rel["relationship_type"] == "navigates_to" for rel in relationships),
+            "unresolved_destination_exceptions": len(unresolved),
             "normalized_sibling_groups": len(position_normalizations),
             "unresolved_icon_exceptions": len(unresolved_icons),
             "internal_destinations_checked": len(route_checks),
