@@ -29,6 +29,7 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
         self.assertEqual(report["canonical"]["unresolved_destination_exceptions"], 10)
         self.assertEqual(report["canonical"]["typed_relationship_records"], 193)
+        self.assertEqual(report["canonical"]["resolved_destination_relationships"], 24)
         self.assertEqual(
             report["position_normalizations"][0]["rule"],
             "stable_extraction_order_with_original_positions_retained",
