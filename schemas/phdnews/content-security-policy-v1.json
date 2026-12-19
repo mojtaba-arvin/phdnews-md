@@ -1,0 +1,43 @@
+{
+  "policy_id": "phdnews-content-security",
+  "policy_version": 1,
+  "status": "active",
+  "canonical_markdown": {
+    "raw_html_allowed": false,
+    "comments_and_processing_instructions_allowed": false,
+    "link_schemes": ["http", "https", "mailto", "tel", "phdnews"],
+    "relative_links_allowed": false,
+    "fragment_links_allowed": true,
+    "image_destinations": ["phdnews://media/{stable-media-id}"],
+    "external_images_allowed": false,
+    "embedded_html_media_allowed": false
+  },
+  "user_generated_content": {
+    "record_types": ["discussion_entry"],
+    "link_schemes": ["http", "https", "phdnews"],
+    "images_allowed": false,
+    "raw_html_allowed": false,
+    "embedded_html_media_allowed": false
+  },
+  "html_ingestion": {
+    "allowed_semantic_elements": ["h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i", "cite", "a", "blockquote", "address", "br", "hr", "figure", "figcaption", "img", "video", "source", "sup", "span", "table", "thead", "tbody", "tr", "td", "th", "caption"],
+    "retained_attributes": ["href", "src", "alt"],
+    "ignored_attributes": ["style", "class", "id", "target", "rel"],
+    "dropped_elements": ["script", "style", "iframe", "object", "embed", "svg", "math", "form", "input", "button", "audio"],
+    "event_handler_attributes": "always_dropped",
+    "external_resources": "never_fetched_during_ingestion"
+  },
+  "url_validation": {
+    "reject_schemes": ["javascript", "vbscript", "data", "file", "blob", "ftp"],
+    "reject_protocol_relative_urls": true,
+    "reject_credentials_in_http_urls": true,
+    "decode_html_entities_before_validation": true,
+    "percent_decode_before_validation": true,
+    "reject_control_characters": true
+  },
+  "limitations": [
+    "This policy does not claim that site-wide analytics outside the pinned ad component files are absent.",
+    "Safe external links remain clickable and must be rendered with noopener noreferrer; discussion links must additionally use ugc.",
+    "External media must be imported as typed media records before it can appear as a canonical image."
+  ]
+}
