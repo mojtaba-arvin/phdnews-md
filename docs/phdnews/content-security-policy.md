@@ -9,7 +9,7 @@ Canonical record bodies are Markdown, not HTML. Raw HTML elements, HTML comments
 
 Inline links may use HTTP(S), mailto, tel, typed `phdnews://` references, and local fragments. HTTP(S) links must have a valid host and may not contain credentials. Protocol-relative URLs and other schemes are rejected. Typed links are resolved separately by the database validator.
 
-Canonical images must use typed `phdnews://media/<stable-id>` references. External images are not loaded from canonical Markdown; unresolved external media must be imported and mapped before promotion. This prevents remote tracking pixels and implicit external image requests.
+Canonical images must use typed `phdnews://media/<stable-id>` references. External images are not loaded from canonical Markdown; unresolved external article images are demoted to ordinary links and remain recorded as migration exceptions until exact media mapping is available. This prevents remote tracking pixels and implicit external image requests.
 
 ## User-generated discussion policy
 
