@@ -4,11 +4,20 @@
 
 ## Current verified baseline
 
-At the verified `main` revision `a994b2f968e2c1b77b054b3d529ac640e774a77e`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 660 record-family records and 276 relationship records (936 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, 10 explicit unresolved page-definition exceptions, 61 design tokens, one theme, and two responsive contracts. The relationships comprise 193 navigation and 83 design-system edges. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
+At the verified `main` revision `e8883d646c2a078f927c41e9a07d620e903b439b`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 712 record-family records and 314 relationship records (1,026 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, 10 explicit unresolved page-definition exceptions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, and 38 advertising placements. The relationships comprise 193 navigation, 83 design-system, and 38 advertising edges. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
 
 The content CLI now reads and validates the clean database and supports `list`, `show`, `validate`, `create-article`, `create-tag`, `update-article`, and `reply`. Search, export, broader entity operations, and a complete PR-based write workflow remain unfinished. Gatsby is not a target runtime; future renderers are consumers of an exact canonical commit only.
 
 The repository has versioned schemas for core content, discussions, media, navigation, icons, design tokens, themes, and other presentation entities. Schema existence alone does not prove that all source fields have been reconciled or all runtime contracts have been promoted.
+
+
+
+## Canonical advertising promotion and runtime contract — 2026-12-19
+
+- PR #224 promoted 14 creative records, 38 placement records, and 38 typed placement-to-creative relationships into the canonical database. The five disabled/commented placements remain inactive; Ad13 remains explicitly unconfirmed. The promotion is pinned to source commit `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4` and Build commit `31e75b2f20d89b7b19db34a005246ea83cd8fae3`.
+- PR #225 added a renderer-independent placement resolver. It preserves source visibility for topics archive page 1/later pages and `noTopicsAd`, same-route navigation behavior for Ad1–Ad3, current-route exclusions for Ad9–Ad11, and Ad14 route overrides. Ordering is deterministic by source call-site line within each page/component context.
+- The 14 pinned ad component files contain no per-ad analytics APIs. Ad1–Ad3 click handlers perform same-route `SharpNavigate` navigation only. The tracking contract records no per-ad impression/click/conversion metrics and forbids synthetic totals; it does not assert that site-wide analytics elsewhere are absent.
+- Issue #144 is complete and closed. The full repository test suite passes 653 tests; the consolidated acceptance report is `passed_with_documented_exceptions` with 712 record-family records and 314 typed relationships.
 
 ## Workstreams and gates
 
