@@ -330,6 +330,20 @@ def build_report(root: Path = ROOT) -> dict:
         raise MediaRenderError(
             f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, payloads={len(payload_paths)}"
         )
+    expected_mime_counts = {
+        "image/jpeg": {"unique_urls": 129, "occurrences": 1528},
+        "image/webp": {"unique_urls": 148, "occurrences": 1824},
+    }
+    expected_fallback_counts = {
+        "same_identity_jpeg_fallback": {"unique_urls": 2, "occurrences": 16},
+        "same_identity_webp_only_fallback": {"unique_urls": 1, "occurrences": 14},
+    }
+    if mime_counts != expected_mime_counts:
+        raise MediaRenderError(f"media MIME inventory drifted: {mime_counts}")
+    if disposition_counts != expected_fallback_counts:
+        raise MediaRenderError(f"media fallback inventory drifted: {disposition_counts}")
+    if exact_occurrences != 3322 or fallback_occurrences != 30 or webp_required_urls != 148 or webp_required_occurrences != 1824:
+        raise MediaRenderError("media exact/fallback occurrence or browser-format totals drifted")
 
     return {
         "schema": "phdnews-content-media-render-validation/v1",
