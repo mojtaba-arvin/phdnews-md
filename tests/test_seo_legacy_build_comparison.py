@@ -95,3 +95,35 @@ def test_build_comparison_requires_exact_inventory_and_summarizes_routes(tmp_pat
     assert report["summary"]["route_count"] == 1
     assert report["summary"]["exact_metadata_match_count"] == 1
     assert report["routes"][0]["legacy_seo_present"] is False
+
+
+
+def test_invalid_legacy_json_ld_is_reported_even_when_current_data_is_absent(tmp_path: Path) -> None:
+    source_path = "gatsby-site/public/page-data/shared/invalid/page-data.json"
+    payload = {
+        "path": "/shared/invalid/",
+        "result": {"data": {"post": {"seo": {"sc": {"raw": "{not-json"}}}}},
+    }
+    source_file = tmp_path / source_path
+    source_file.parent.mkdir(parents=True)
+    source_file.write_text(json.dumps(payload), encoding="utf-8")
+    route = {
+        "route": "/shared/invalid/",
+        "family": "article_post",
+        "source_path": source_path,
+        "title": None,
+        "description": None,
+        "canonical_url_candidate": None,
+        "open_graph": None,
+        "twitter": None,
+        "structured_data": None,
+        "metadata_disposition": "unavailable",
+        "robots": "noindex,follow",
+        "sitemap_eligible": False,
+        "news_sitemap_eligible": False,
+    }
+
+    result = compare_route(route, tmp_path)
+
+    assert result["legacy_structured_data_valid"] is False
+    assert "structured_data" in result["difference_fields"]
