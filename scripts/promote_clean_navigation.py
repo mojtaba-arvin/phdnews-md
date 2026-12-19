@@ -123,6 +123,16 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         register(record)
 
     icon_ids = {record["id"] for _, record in icons}
+    represented_calls = {
+        (item.get("legacy", {}).get("source_path"), int(item["legacy"]["source_line"]))
+        for _, menu in menus for item in menu.get("items", [])
+        if item.get("legacy", {}).get("source_path") and item.get("legacy", {}).get("source_line") is not None
+    }
+    expected_calls = {(row["source_file"], int(row["line"])) for row in nav_calls}
+    if represented_calls != expected_calls:
+        missing = sorted(expected_calls - represented_calls)
+        extra = sorted(represented_calls - expected_calls)
+        raise PromotionError(f"NavItem call-site representation mismatch; missing={missing[:10]}, extra={extra[:10]}")
     for path, menu in menus:
         for item in menu.get("items", []):
             icon_id = item.get("icon_id")
@@ -198,7 +208,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         "source_inventory": {
             "menu_records": len(menus), "menu_items": sum(len(r.get("items", [])) for _, r in menus),
             "icon_records": len(icons), "icon_glyph_mappings": len(icon_map["mappings"]),
-            "used_icon_classes": used_count, "active_nav_item_call_sites": len(nav_calls),
+            "used_icon_classes": used_count, "active_nav_item_call_sites": len(nav_calls), "represented_nav_item_call_sites": len(represented_calls),
             "primary_route_validation": nav_validation.get("all_primary_menu_paths_resolve"),
             "source_blob_validation": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
         },
