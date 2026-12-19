@@ -202,7 +202,7 @@ class PhdNewsSchemaTests(unittest.TestCase):
                     "title": "Research Twitter title",
                     "description": "Research Twitter description",
                 },
-                "schema_raw": "{\\"@context\\":\\"https://schema.org\\",\\"@type\\":\\"CollectionPage\\"}",
+                "schema_raw": '{"@context":"https://schema.org","@type":"CollectionPage"}',
             },
             "provenance": self.editorial_provenance(),
         }
