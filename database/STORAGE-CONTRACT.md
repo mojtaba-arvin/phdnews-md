@@ -1,6 +1,6 @@
 # Canonical Markdown storage contract
 
-**Status:** Core article, author, media-asset, and taxonomy records have passed schema/reference validation. Full storage-contract and dataset conformance remain in progress.
+**Status:** Article, author, media-asset, taxonomy, discussion, navigation, design, advertising, and selected site-setting records have passed schema/reference validation. Full storage-contract and dataset conformance remain in progress.
 
 ## Record format
 
@@ -57,6 +57,12 @@ The body contains prose and versioned typed directives/blocks. It must not requi
 ## Provenance
 
 Imported records carry source repository, immutable source revision/snapshot, source locator, extraction run, extractor version, mapping version, and reconciliation status. Editorially created records carry their creation origin and authoring event without inventing legacy provenance.
+
+
+## Site settings
+
+Global site identity, social-profile, and feed-output values are typed \`site_setting\` records under \`database/records/site-settings/\`. The current canonical allowlist is limited to 11 source-backed values used by SEO and RSS generation. Renderer-specific service-worker, interaction, and style-extraction contracts remain migration evidence or are represented by dedicated typed contracts; they are not promoted as active Gatsby runtime settings.
+
 
 ## Generated projections
 
