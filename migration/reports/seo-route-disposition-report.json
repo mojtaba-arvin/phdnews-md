@@ -1,0 +1,4263 @@
+{
+  "feeds": {
+    "rss-news.xml": {
+      "reason": "no approved canonical published articles",
+      "status": "omitted"
+    },
+    "rss-replies.xml": {
+      "reason": "canonical reply records and eligible relationships are unavailable",
+      "status": "omitted"
+    },
+    "rss-topics.xml": {
+      "reason": "canonical topic records and eligible relationships are unavailable",
+      "status": "omitted"
+    },
+    "rss.xml": {
+      "reason": "no approved canonical published items and channel metadata contract",
+      "status": "omitted"
+    }
+  },
+  "routes": [
+    {
+      "canonical_target": "page:home",
+      "canonical_url": null,
+      "family": "home",
+      "reason": "canonical_record_not_approved_for_publication",
+      "robots": "noindex,follow",
+      "route": "/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/index/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "not_found",
+      "reason": "non_content_fallback_route",
+      "robots": "noindex,nofollow",
+      "route": "/404.html/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/404.html/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "not_found",
+      "reason": "non_content_fallback_route",
+      "robots": "noindex,nofollow",
+      "route": "/404/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/404/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/azad-university-phdtest/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/azad-university-phdtest/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/azad-university-phdtest/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/english-language-test/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/english-language-test/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_topic_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/english-language-test/topics/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/english-language-test/topics/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-academic-aptitude/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-in-business-administration/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-in-business-administration/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-interview/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-interview/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-interview/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_topic_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-interview/topics/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-interview/topics/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_topic_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-interview/topics/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-interview/topics/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-study-abroad/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-study-abroad/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/4/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/5/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/6/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-test/page/7/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/phd-tuition/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/phd-tuition/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/postdoctoral-research/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/research-based-phd/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/research-based-phd/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "category_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/channels/دکتری-بدون-آزمون/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_دکتری_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_دکتری_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_زبان_انگلیسی_تافل_tofel/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_زبان_انگلیسی_تافل_tofel/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_زبان_انگلیسی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_زبان_انگلیسی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_زبان_تولیمو_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_زبان_تولیمو_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_زبان_دانشگاه_آزاد_ept/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_زبان_دانشگاه_آزاد_ept/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/آزمون_زبان_دانشگاه_تهران_utept/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/آزمون_زبان_دانشگاه_تهران_utept/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ارزش_ترجمه_کتاب_برای_رزومه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ارزش_ترجمه_کتاب_برای_رزومه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ارزش_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ارزش_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ارزش_مقاله_کنفرانسی_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ارزش_مقاله_کنفرانسی_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/استاد_استعداد_تحصیلی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/استاد_استعداد_تحصیلی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/استعداد_تحصیلی_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/استعداد_تحصیلی_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/استعداد_تحصیلی_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/استعداد_تحصیلی_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/اعتراض_به_کلید_سوالات_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/اعتراض_به_کلید_سوالات_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/اعلام_نتایج_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/اعلام_نتایج_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/اعلام_نتایج_دکتری_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/اعلام_نتایج_دکتری_سنجش/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/اعلام_نتایج_دکتری_سنجش/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_تدریس_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_تدریس_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_مصاحبه_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مصاحبه_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امریه_سربازی_پسادکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/انتخاب_رشته_دکتری_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/انتشار_پاسخنامه_سوالات_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/انتشار_پاسخنامه_سوالات_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/بهترین_منابع_زبان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/بهترین_منابع_زبان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/بهترین_کتاب_زبان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/بهترین_کتاب_زبان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/بیشترین_امتیاز_مصاحبه_دکتری_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/بیشترین_امتیاز_مصاحبه_دکتری_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاثیر_سابقه_تدریس_در_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاثیر_سابقه_تدریس_در_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاثیر_طرح_واره_دکتری_برای_قبولی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاثیر_طرح_واره_دکتری_برای_قبولی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاثیر_مصاحبه_در_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاثیر_مصاحبه_در_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاثیر_نمره_مصاحبه_در_قبولی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاثیر_نمره_مصاحبه_در_قبولی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاریخ_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاریخ_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاریخ_برگزاری_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاریخ_برگزاری_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تبدیل_پایان_نامه_به_مقاله/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_مقاله/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تجربه_مشکلات_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تجربه_مشکلات_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تجربه_چاپ_کتاب_مرجع_برای_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تجربه_چاپ_کتاب_مرجع_برای_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تجربیات_از_مصاحبه_دکتری_مجازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تجربیات_از_مصاحبه_دکتری_مجازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تجربیات_مصاحبه_دکتری_مجازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تجربیات_مصاحبه_دکتری_مجازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تحصیل_دکتری_پیام_نور_امارات/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تحصیل_دکتری_پیام_نور_امارات/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تشخیص_مقاله_ژورنال_از_کنفرانس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تشخیص_مقاله_ژورنال_از_کنفرانس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تغییر_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تغییر_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تغییرات_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تغییرات_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تفاوت_مقاله_ژورنال_با_کنفرانس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تفاوت_مقاله_ژورنال_با_کنفرانس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تفاوت_کتاب_تالیفی_و_کتاب_ترجمه/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تفاوت_کتاب_تالیفی_و_کتاب_ترجمه/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تقسیط_شهریه_دکتری_آزاد_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تقسیط_شهریه_دکتری_آزاد_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تقویت_رزومه_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تقویت_رزومه_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تهیه_ویدیوهای_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تهیه_ویدیوهای_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تکمیل_ظرفیت_دکتری_1400/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تکمیل_ظرفیت_دکتری_1400/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تکمیل_ظرفیت_دکتری_پردیس_کیش/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تکمیل_ظرفیت_دکتری_پردیس_کیش/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تکمیل_ظرفیت_دکتری_پیام_نور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تکمیل_ظرفیت_دکتری_پیام_نور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/تکنیک_های_تست_زنی_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/تکنیک_های_تست_زنی_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_آزمون_ept_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_ept_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_آزمون_زبان_آیلتس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_زبان_آیلتس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_آزمون_زبان_تولیمو/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_آزمون_زبان_تولیمو/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_تکمیل_ظرفیت_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_تکمیل_ظرفیت_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ثبت_نام_مصاحبه_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ثبت_نام_مصاحبه_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/جزوه_استاد_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/جزوه_استاد_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/جزوه_استعداد_تحصیلی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/جزوه_استعداد_تحصیلی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/جواب_سوالات_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/جواب_سوالات_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حداقل_نمره_زبان_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حداقل_نمره_زبان_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حداقل_نمره_مدرک_آیلتس_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حداقل_نمره_مدرک_آیلتس_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حداقل_نمره_مدرک_تافل_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حداقل_نمره_مدرک_تافل_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حداکثر_تعداد_انتخاب_رشته_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حداکثر_تعداد_انتخاب_رشته_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حدنصاب_نمره_زبان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حدنصاب_نمره_زبان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حدنصاب_نمره_زبان_دکتری_دانشگاه_اصفهان/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حدنصاب_نمره_زبان_دکتری_دانشگاه_اصفهان/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/حذف_سربازی_برای_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/حذف_سربازی_برای_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/درصد_تاثیر_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/درصد_تاثیر_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دوره_آفلاین_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_آفلاین_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دوره_زبان_دکتری_بصورت_قسطی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_زبان_دکتری_بصورت_قسطی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دوره_پسادکتری_در_ایران/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_پسادکتری_در_ایران/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_پردیس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_بدون_آزمون_پیام_نور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پیام_نور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رازهای_تست_زنی_کنکور_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رازهای_تست_زنی_کنکور_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/رشته_های_دکتری_شهید_مدنی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_اعلام_نتایج_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/زمان_ثبت_نام_دکتری_1402_1403/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_ثبت_نام_دکتری_1402_1403/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سهم_مصاحبه_دکتری_برای_قبولی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سهم_مصاحبه_دکتری_برای_قبولی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_زبان_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_زبان_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_مصاحبه_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_مصاحبه_دکتری_حسابداری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_حسابداری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_مصاحبه_دکتری_زبان_انگلیسی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_زبان_انگلیسی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/سوالات_مصاحبه_دکتری_مدیریت/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/سوالات_مصاحبه_دکتری_مدیریت/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شرایط_ثبت_نام_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شرایط_ثبت_نام_دکتری_بدون_آزمون/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شرایط_ثبت_نام_دکتری_بدون_آزمون/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شرایط_دکتری_بدون_آزمون_پیام_نور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شرایط_دکتری_بدون_آزمون_پیام_نور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_دکتری_آزاد_سال_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_آزاد_سال_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_متغیر_دکتری_آزاد_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_متغیر_دکتری_آزاد_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شهریه_کلاس_آزمون_تافل/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_کلاس_آزمون_تافل/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_اولیه_رساله_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_اولیه_رساله_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_تحقیقاتی_پسادکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_تحقیقاتی_پسادکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_حذف_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_حذف_سربازی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_حذف_سربازی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_واره_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_واره_دکتری_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_پسا_دکتری_سربازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_پسا_دکتری_سربازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/فرق_مدرک_ibt_با_paper_base/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/فرق_مدرک_ibt_با_paper_base/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قبولی_در_آزمون_آیلتس/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_آیلتس/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قبولی_در_آزمون_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قسط_بندی_شهریه_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قسط_بندی_شهریه_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قیمت_آزمون_زبان_تولیمو/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_آزمون_زبان_تولیمو/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قیمت_کارگاه_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کارگاه_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قیمت_کتاب_زبان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کتاب_زبان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قیمت_کلاس_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کلاس_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدت_زمان_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدت_زمان_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_-زبان_utept_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_-زبان_utept_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_آزمون_زبان_دانشگاه_تهران/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_آزمون_زبان_دانشگاه_تهران/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_زبان_آیلتس_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_زبان_آیلتس_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_زبان_تافل_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_زبان_تافل_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_زبان_تولیمو_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_زبان_تولیمو_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مدرک_معتبر_زبان_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مدرک_معتبر_زبان_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مشاوره_ثبت_اختراع_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مشاوره_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مشکلات_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مشکلات_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصاحبه_دکتری_مجازی_آزاد_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_دکتری_مجازی_آزاد_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصاحبه_مجازی_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصاحبه_مجازی_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معایب_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معایب_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معرفی_استاد_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_استاد_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معرفی_کتاب_زبان_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کتاب_زبان_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مقاله_ژورنالی_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مقاله_ژورنالی_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مقاله_کنفرانسی_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مقاله_کنفرانسی_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/منابع_آزمون_دکتری_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_آزمون_دکتری_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/منابع_زبان_دکتری_1400/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_زبان_دکتری_1400/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهاجرت_برای_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_برای_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهاجرت_کاری_با_مدرک_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_کاری_با_مدرک_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_دکتری_1401_کی_میاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_ثبت_نام_پسادکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_ثبت_نام_پسادکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_دریافت_وام_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_دریافت_وام_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نحوه_مصاحبه_مجازی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_مصاحبه_مجازی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نمره_قبولی_آزمون_ept/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نمره_قبولی_آزمون_ept/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/وام_دانشجویان_دکتری_بانک_ملی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_دانشجویان_دکتری_بانک_ملی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/وام_شهریه_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_شهریه_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پذیرش_دکتری_استعداد_درخشان/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پسادکتری_به_جای_سربازی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پسادکتری_به_جای_سربازی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پسادکتری_یعنی_چه/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پسادکتری_یعنی_چه/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/چاپ_رایگان_مقالات_در_isi/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_رایگان_مقالات_در_isi/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کارت_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کارت_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کارنامه_رتبه_برتر_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کارنامه_رتبه_برتر_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کاهش_سهم_کنکور_دکتری_1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کاهش_سهم_کنکور_دکتری_1402/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_post_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_آنلاین_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_مجازی_استعداد_تحصیلی/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/کلید_سوالات_دکتری_1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/کلید_سوالات_دکتری_1401/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "hashtag_index",
+      "reason": "taxonomy_archive_publication_policy_not_approved",
+      "robots": "noindex,follow",
+      "route": "/hashtags/گرفتن_ویزای_دکتری_امارات/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/hashtags/گرفتن_ویزای_دکتری_امارات/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "offline_fallback",
+      "reason": "non_content_fallback_route",
+      "robots": "noindex,nofollow",
+      "route": "/offline-plugin-app-shell-fallback/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/offline-plugin-app-shell-fallback/page-data.json"
+    },
+    {
+      "canonical_target": "article:01e9",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/01e9/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/01e9/page-data.json"
+    },
+    {
+      "canonical_target": "article:01e9",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:1982",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/1982/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/1982/page-data.json"
+    },
+    {
+      "canonical_target": "article:1982",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/page-data.json"
+    },
+    {
+      "canonical_target": "article:2ef6",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/2ef6/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/2ef6/page-data.json"
+    },
+    {
+      "canonical_target": "article:2ef6",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/page-data.json"
+    },
+    {
+      "canonical_target": "article:3312",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/3312/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3312/page-data.json"
+    },
+    {
+      "canonical_target": "article:3312",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/3312/حد-نصاب-نمره-زبان-دکتری-دانشگاه-اصفهان-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3312/حد-نصاب-نمره-زبان-دکتری-دانشگاه-اصفهان-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:38f1",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/38f1/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/38f1/page-data.json"
+    },
+    {
+      "canonical_target": "article:38f1",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/38f1/سایت-انتخاب-رشته-دکتری-دانشگاه-آزاد-چیست-1647072494815/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/38f1/سایت-انتخاب-رشته-دکتری-دانشگاه-آزاد-چیست-1647072494815/page-data.json"
+    },
+    {
+      "canonical_target": "article:3cc0",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/3cc0/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3cc0/page-data.json"
+    },
+    {
+      "canonical_target": "article:3cc0",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/page-data.json"
+    },
+    {
+      "canonical_target": "article:3fa2",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/3fa2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3fa2/page-data.json"
+    },
+    {
+      "canonical_target": "article:3fa2",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/3fa2/تکمیل-ظرفیت-دکتری-1400-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/3fa2/تکمیل-ظرفیت-دکتری-1400-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:41a0",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/41a0/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/41a0/page-data.json"
+    },
+    {
+      "canonical_target": "article:41a0",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/41a0/کلید-سوالات-دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/41a0/کلید-سوالات-دکتری/page-data.json"
+    },
+    {
+      "canonical_target": "article:44d4",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/44d4/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/44d4/page-data.json"
+    },
+    {
+      "canonical_target": "article:44d4",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/44d4/تاریخ-آزمون-دکتری-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/44d4/تاریخ-آزمون-دکتری-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:48ce",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/48ce/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/48ce/page-data.json"
+    },
+    {
+      "canonical_target": "article:48ce",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/page-data.json"
+    },
+    {
+      "canonical_target": "article:5135",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/5135/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/5135/page-data.json"
+    },
+    {
+      "canonical_target": "article:5135",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/5135/زمان-آزمون-دکتری-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/5135/زمان-آزمون-دکتری-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:56a4",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/56a4/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/56a4/page-data.json"
+    },
+    {
+      "canonical_target": "article:56a4",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/56a4/نتایج-دکتری-1401-چه-زمانی-اعلام-می-شود-1646576717744/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/56a4/نتایج-دکتری-1401-چه-زمانی-اعلام-می-شود-1646576717744/page-data.json"
+    },
+    {
+      "canonical_target": "article:647f",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/647f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/647f/page-data.json"
+    },
+    {
+      "canonical_target": "article:647f",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json"
+    },
+    {
+      "canonical_target": "article:6af2",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/6af2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/6af2/page-data.json"
+    },
+    {
+      "canonical_target": "article:6af2",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/page-data.json"
+    },
+    {
+      "canonical_target": "article:6bd2",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/6bd2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/6bd2/page-data.json"
+    },
+    {
+      "canonical_target": "article:6bd2",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/page-data.json"
+    },
+    {
+      "canonical_target": "article:7d13",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/7d13/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/7d13/page-data.json"
+    },
+    {
+      "canonical_target": "article:7d13",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/page-data.json"
+    },
+    {
+      "canonical_target": "article:8f90",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/8f90/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/8f90/page-data.json"
+    },
+    {
+      "canonical_target": "article:8f90",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/8f90/نحوه-انتخاب-رشته-دکتری-آزاد-1401-1647170809241/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/8f90/نحوه-انتخاب-رشته-دکتری-آزاد-1401-1647170809241/page-data.json"
+    },
+    {
+      "canonical_target": "article:93cf",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/93cf/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/93cf/page-data.json"
+    },
+    {
+      "canonical_target": "article:93cf",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/93cf/نتایج-دکتری-امسال-اعلام-شد-1649169688009/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/93cf/نتایج-دکتری-امسال-اعلام-شد-1649169688009/page-data.json"
+    },
+    {
+      "canonical_target": "article:981b",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/981b/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/981b/page-data.json"
+    },
+    {
+      "canonical_target": "article:981b",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/981b/فروش-مدرک-دکتری-جعلی-480/page-data.json"
+    },
+    {
+      "canonical_target": "article:983a",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/983a/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/983a/page-data.json"
+    },
+    {
+      "canonical_target": "article:983a",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/page-data.json"
+    },
+    {
+      "canonical_target": "article:9bbe",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/9bbe/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/9bbe/page-data.json"
+    },
+    {
+      "canonical_target": "article:9bbe",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/page-data.json"
+    },
+    {
+      "canonical_target": "article:b058",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/b058/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/b058/page-data.json"
+    },
+    {
+      "canonical_target": "article:b058",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/b058/زمان-انتخاب-رشته-دکتری-1401/page-data.json"
+    },
+    {
+      "canonical_target": "article:bef4",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/bef4/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/bef4/page-data.json"
+    },
+    {
+      "canonical_target": "article:bef4",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/page-data.json"
+    },
+    {
+      "canonical_target": "article:c798",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/c798/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/c798/page-data.json"
+    },
+    {
+      "canonical_target": "article:c798",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/page-data.json"
+    },
+    {
+      "canonical_target": "article:c91b",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/c91b/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/c91b/page-data.json"
+    },
+    {
+      "canonical_target": "article:c91b",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/c91b/phd-test-disadvantages/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/c91b/phd-test-disadvantages/page-data.json"
+    },
+    {
+      "canonical_target": "article:ca00",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/ca00/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/ca00/page-data.json"
+    },
+    {
+      "canonical_target": "article:ca00",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/page-data.json"
+    },
+    {
+      "canonical_target": "article:cf3a",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/cf3a/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/cf3a/page-data.json"
+    },
+    {
+      "canonical_target": "article:cf3a",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/page-data.json"
+    },
+    {
+      "canonical_target": "article:cf56",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/cf56/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/cf56/page-data.json"
+    },
+    {
+      "canonical_target": "article:cf56",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/page-data.json"
+    },
+    {
+      "canonical_target": "article:d657",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/d657/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/d657/page-data.json"
+    },
+    {
+      "canonical_target": "article:d657",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/d657/شهریه-دکتری-آزاد-1401-1402/page-data.json"
+    },
+    {
+      "canonical_target": "article:dc05",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/dc05/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/dc05/page-data.json"
+    },
+    {
+      "canonical_target": "article:dc05",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json"
+    },
+    {
+      "canonical_target": "article:e1e1",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/e1e1/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/e1e1/page-data.json"
+    },
+    {
+      "canonical_target": "article:e1e1",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/page-data.json"
+    },
+    {
+      "canonical_target": "article:ed5f",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/ed5f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/ed5f/page-data.json"
+    },
+    {
+      "canonical_target": "article:ed5f",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/page-data.json"
+    },
+    {
+      "canonical_target": "article:f531",
+      "canonical_url": null,
+      "family": "shared_landing",
+      "reason": "distinct_shared_route_has_no_approved_canonical_or_redirect_rule",
+      "robots": "noindex,follow",
+      "route": "/shared/f531/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/f531/page-data.json"
+    },
+    {
+      "canonical_target": "article:f531",
+      "canonical_url": null,
+      "family": "article_post",
+      "reason": "canonical_article_record_is_migration_draft",
+      "robots": "noindex,follow",
+      "route": "/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:017110",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/017110/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/017110/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:07cf6f",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/07cf6f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:1779d1",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/1779d1/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/1779d1/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:179747",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/179747/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/179747/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:1d3b0d",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/1d3b0d/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/1d3b0d/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:22afcb",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/22afcb/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/22afcb/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:23275d",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/23275d/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/23275d/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:237fe6",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/237fe6/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/237fe6/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:248b90",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/248b90/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/248b90/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:2b41be",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/2b41be/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/2b41be/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:2c502f",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/2c502f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/2c502f/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:30601f",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/30601f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/30601f/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:325255",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/325255/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/325255/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:326151",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/326151/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/326151/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:37bb1e",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/37bb1e/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/37bb1e/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:47821e",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/47821e/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/47821e/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:4b7ce3",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/4b7ce3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/4b7ce3/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:4bbab5",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/4bbab5/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/4bbab5/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:52483e",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/52483e/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/52483e/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:563ff1",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/563ff1/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/563ff1/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:58f8ed",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/58f8ed/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/58f8ed/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:6d4eae",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/6d4eae/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/6d4eae/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:738649",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/738649/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/738649/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:7a014f",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/7a014f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/7a014f/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:7d67c0",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/7d67c0/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/7d67c0/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:8585b7",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/8585b7/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/8585b7/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:8b8813",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/8b8813/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/8b8813/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:8f4e21",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/8f4e21/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/8f4e21/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:8f683e",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/8f683e/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/8f683e/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:91cf4c",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/91cf4c/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/91cf4c/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:924b76",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/924b76/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/924b76/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:92f01a",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/92f01a/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/92f01a/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:93cb89",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/93cb89/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/93cb89/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:a1c50d",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/a1c50d/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/a1c50d/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:a6559f",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/a6559f/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/a6559f/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:ae4527",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/ae4527/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/ae4527/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:b09298",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/b09298/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/b09298/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:c3c75c",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/c3c75c/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/c3c75c/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:c960f1",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/c960f1/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/c960f1/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:cc3795",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/cc3795/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/cc3795/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:db92f7",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/db92f7/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/db92f7/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:e47650",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/e47650/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/e47650/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:e9832a",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/e9832a/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/e9832a/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:f17e3b",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/f17e3b/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/f17e3b/page-data.json"
+    },
+    {
+      "canonical_target": "discussion_entry:f88c46",
+      "canonical_url": null,
+      "family": "discussion_status",
+      "reason": "discussion_publication_and_moderation_state_not_approved",
+      "robots": "noindex,follow",
+      "route": "/status/f88c46/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/status/f88c46/page-data.json"
+    },
+    {
+      "canonical_target": "page:topics",
+      "canonical_url": null,
+      "family": "topics_archive_first_page",
+      "reason": "canonical_record_not_approved_for_publication",
+      "robots": "noindex,follow",
+      "route": "/topics/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/2/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/2/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/3/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/3/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/4/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/4/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/5/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/5/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/6/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/6/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/7/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/7/page-data.json"
+    },
+    {
+      "canonical_target": null,
+      "canonical_url": null,
+      "family": "topics_archive_pagination",
+      "reason": "pagination_canonical_policy_requires_reviewed_source_rule",
+      "robots": "noindex,follow",
+      "route": "/topics/page/8/",
+      "sitemap_eligible": false,
+      "source_path": "gatsby-site/public/page-data/topics/page/8/page-data.json"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "manifest_sha256": "f7e1b16aa552e7f9edc50914940d8ec34f0cfb1b6c8286ca65e9806ebc5d691f",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "summary": {
+    "classified_count": 421,
+    "family_counts": {
+      "article_post": 33,
+      "category_index": 13,
+      "category_post_pagination": 14,
+      "category_topic_pagination": 3,
+      "discussion_status": 45,
+      "hashtag_index": 255,
+      "hashtag_post_pagination": 13,
+      "home": 1,
+      "not_found": 2,
+      "offline_fallback": 1,
+      "shared_landing": 33,
+      "topics_archive_first_page": 1,
+      "topics_archive_pagination": 7
+    },
+    "index_count": 0,
+    "news_sitemap_eligible_count": 0,
+    "noindex_count": 421,
+    "route_count": 421,
+    "sitemap_eligible_count": 0,
+    "unclassified_count": 0
+  }
+}
