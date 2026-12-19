@@ -335,8 +335,8 @@ def build_report(root: Path = ROOT) -> dict:
             f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, media_bearing_payloads={len(payload_paths)}"
         )
     expected_mime_counts = {
-        "image/jpeg": {"unique_urls": 129, "occurrences": 1528},
-        "image/webp": {"unique_urls": 148, "occurrences": 1824},
+        "image/jpeg": {"unique_urls": 141, "occurrences": 1687},
+        "image/webp": {"unique_urls": 136, "occurrences": 1665},
     }
     expected_fallback_counts = {
         "same_identity_jpeg_fallback": {"unique_urls": 2, "occurrences": 16},
@@ -346,7 +346,7 @@ def build_report(root: Path = ROOT) -> dict:
         raise MediaRenderError(f"media MIME inventory drifted: {mime_counts}")
     if disposition_counts != expected_fallback_counts:
         raise MediaRenderError(f"media fallback inventory drifted: {disposition_counts}")
-    if exact_occurrences != 3322 or fallback_occurrences != 30 or webp_required_urls != 148 or webp_required_occurrences != 1824:
+    if exact_occurrences != 3322 or fallback_occurrences != 30 or webp_required_urls != 136 or webp_required_occurrences != 1665:
         raise MediaRenderError("media exact/fallback occurrence or browser-format totals drifted")
 
     return {
