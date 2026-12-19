@@ -1,0 +1,886 @@
+{
+  "start": 219,
+  "routes": [
+    {
+      "route": "/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/",
+      "legacy_route": "/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/page-data.json",
+      "source_blob_sha": "5d56c4eb1347882db72da31f7e58c31d5f58184e",
+      "source_content_sha256": "3d951a8b58fd0c5c06f2d3879c01ceba695cb27499d8f5dc9e4ac28a562f5f9b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مصاحبه مجازی دکتری دانشگاه تهران",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/",
+      "legacy_route": "/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/page-data.json",
+      "source_blob_sha": "b6eacc21843d8703bb0c8584b52bf07fad559490",
+      "source_content_sha256": "8fae5dfeee27c12c030c596f56427b810552fc86a9302861c2b10e8b076cb13f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مصوبه تکمیل ظرفیت دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/",
+      "legacy_route": "/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/page-data.json",
+      "source_blob_sha": "f1b1b0e3dcf0db5011486ca74aeb53ef2c323d96",
+      "source_content_sha256": "527d3b08ff0d0e8148b6221eced43094ec2ba7cad31fcf9f56b7efe65a328753",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معایب آزمون دکتری نیمه متمرکز",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معایب_دکتری_پژوهش_محور/",
+      "legacy_route": "/hashtags/معایب_دکتری_پژوهش_محور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معایب_دکتری_پژوهش_محور/page-data.json",
+      "source_blob_sha": "7f4386823750e88aff1d309c0c7eeb39a8866bc7",
+      "source_content_sha256": "3b04cb5832f972f2a6627de0513badf10cf5e86d2bb5fd17807274d2c7e4dc8b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معایب_دکتری_پژوهش_محور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معایب دکتری پژوهش محور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معرفی_استاد_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/معرفی_استاد_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_استاد_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "78f6d5fb3e81e3a7dc53c9976bb9f7f40a117215",
+      "source_content_sha256": "c9ebbe7540881fc8a478cfc713550a816e347291375695deff3c801432fdadc7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معرفی_استاد_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معرفی استاد استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/",
+      "legacy_route": "/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/page-data.json",
+      "source_blob_sha": "10308ae77191cd8b9140c2610a2e9449a3d25d7a",
+      "source_content_sha256": "367b7f680d814faec8e4fd6f4d1e9fc4390796569b9b268d9d52f7828a7b7622",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معرفی کتاب استعداد تحصیلی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معرفی_کتاب_زبان_دکتری_1402/",
+      "legacy_route": "/hashtags/معرفی_کتاب_زبان_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کتاب_زبان_دکتری_1402/page-data.json",
+      "source_blob_sha": "498f3214d6c54664fce8ccbe2253cf28034c7603",
+      "source_content_sha256": "52cbc286aa0987b41471c24b001e25204565f05e9e3f7844d690c11e6c96586c",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معرفی_کتاب_زبان_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معرفی کتاب زبان دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/",
+      "legacy_route": "/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "d435ab2f94380fda379b5210a6e96bd2ae0e43bc",
+      "source_content_sha256": "105298075ef5fd82bf39c352f3d463d3715f1a8426050d9b8acbc5cfcf1dc430",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "معرفی کلاس زبان آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مقاله_ژورنالی_چیست/",
+      "legacy_route": "/hashtags/مقاله_ژورنالی_چیست/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مقاله_ژورنالی_چیست/page-data.json",
+      "source_blob_sha": "09c98d63befcb7d6dad5221b3bcd774a04b4ec7f",
+      "source_content_sha256": "676fea2ea3b7d723940991a60a5f87fadfe98eb99631ac7e3cc4a387d4e56082",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مقاله_ژورنالی_چیست/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مقاله ژورنالی چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مقاله_کنفرانسی_چیست/",
+      "legacy_route": "/hashtags/مقاله_کنفرانسی_چیست/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مقاله_کنفرانسی_چیست/page-data.json",
+      "source_blob_sha": "2d71c39304473ca6abb28a43412e0b489d17840d",
+      "source_content_sha256": "ce9e84d6f87add4cf81c13c71864fdc39bc72ac979d3d68c55a3e58ebc09d844",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مقاله_کنفرانسی_چیست/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مقاله کنفرانسی چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/منابع_آزمون_دکتری_چیست/",
+      "legacy_route": "/hashtags/منابع_آزمون_دکتری_چیست/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_آزمون_دکتری_چیست/page-data.json",
+      "source_blob_sha": "c44ef70e4680bd6c0f3d9eed7c5c1fdcaf465282",
+      "source_content_sha256": "2024fd1cef6f812bcfd4381bd72fa90ebaa556e7831419759db1bfe48a34414a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/منابع_آزمون_دکتری_چیست/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "منابع آزمون دکتری چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/",
+      "legacy_route": "/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/page-data.json",
+      "source_blob_sha": "9f4327f102ed29d9ced7fd9b43d268233f6fcf19",
+      "source_content_sha256": "5e3174e6dd24073f9d7e613f2dcd2d902f8c8ed90a4193193e07560f0a096ba1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "منابع استعداد تحصیلی پی اچ دی نیوز ۱۴۰۲",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "منابع جدید استعداد تحصیلی آزمون دکتری ۱۴۰۲ توسط پی اچ دی نیوز منتشر می شود. کاملترین لیست منابع استعداد تحصیلی دکتری برای کنکور دکترا ۱۴۰۲ - ۱۴۰۳ معرفی شده",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/منابع_زبان_دکتری_1400/",
+      "legacy_route": "/hashtags/منابع_زبان_دکتری_1400/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/منابع_زبان_دکتری_1400/page-data.json",
+      "source_blob_sha": "e8fcb4c1805b6bb10d3340fc8f9a21e1eec93109",
+      "source_content_sha256": "606103c19bae8b310f416318ca5027a0aace4d3158ec08ff47b391fc6813cc82",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/منابع_زبان_دکتری_1400/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "منابع زبان دکتری 1400",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهاجرت_برای_دکتری/",
+      "legacy_route": "/hashtags/مهاجرت_برای_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_برای_دکتری/page-data.json",
+      "source_blob_sha": "b6de6092450af1e4a8e55db20c969dafd1264b45",
+      "source_content_sha256": "801e01c4dcf032b428ba7711cb6719bb468dedd80355241bae09807eaa31b1bb",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهاجرت_برای_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهاجرت برای دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/",
+      "legacy_route": "/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/page-data.json",
+      "source_blob_sha": "d9c9077f4eb928a75beee323d73b0b635824fb8e",
+      "source_content_sha256": "e01547adeeba386851b25cc5632ed33f97c2fbc48ba0596e0e98324f72ad4fac",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهاجرت تحصیلی در مقطع دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهاجرت_کاری_با_مدرک_دکتری/",
+      "legacy_route": "/hashtags/مهاجرت_کاری_با_مدرک_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهاجرت_کاری_با_مدرک_دکتری/page-data.json",
+      "source_blob_sha": "9b120aa33aa7acbce711be5b7e61cabdae18716d",
+      "source_content_sha256": "bcfaf97e2033d6357a5f37210adfeb91fe19b67333f53bc03c5602ba09d51cfd",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهاجرت_کاری_با_مدرک_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهاجرت کاری با مدرک دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+      "legacy_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page-data.json",
+      "source_blob_sha": "95b4a5e1e61fed2d5a0dee0bf60639d4beff3999",
+      "source_content_sha256": "dfd3be10beb241e22684fc42406ee4932397dde78cc9de282f91c1c34a0f5790",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401 تا کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ یک بازه زمانی 4 روزه است که در صورت تمدید با سایت پی اچ دی نیوز PhdNews.ir خبردار شوید!",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
