@@ -147,6 +147,17 @@ def _normalized_social_projection(value: object) -> dict | None:
     })
 
 
+def _structured_data_projection_matches(source_raw: object, canonical_raw: object) -> bool:
+    if source_raw == canonical_raw:
+        return True
+    if not isinstance(source_raw, str) or not isinstance(canonical_raw, str):
+        return False
+    try:
+        return json.loads(source_raw) == json.loads(canonical_raw)
+    except json.JSONDecodeError:
+        return False
+
+
 def snapshot_matches_article_record(snapshot: dict, record: dict) -> bool:
     source = snapshot.get("seo") or {}
     canonical = record.get("seo") or {}
@@ -156,7 +167,7 @@ def snapshot_matches_article_record(snapshot: dict, record: dict) -> bool:
         and canonical_urls_equivalent(source.get("canonical_url_candidate"), canonical.get("canonical_url"))
         and _normalized_social_projection(source.get("open_graph")) == _normalized_social_projection(canonical.get("open_graph"))
         and _normalized_social_projection(source.get("twitter")) == _normalized_social_projection(canonical.get("twitter"))
-        and source.get("structured_data_raw") == canonical.get("structured_data_raw")
+        and _structured_data_projection_matches(source.get("structured_data_raw"), canonical.get("structured_data_raw"))
     )
 
 
