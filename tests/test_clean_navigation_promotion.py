@@ -27,9 +27,11 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertTrue(report["validation"]["all_154_glyphs_have_codepoints"])
         self.assertTrue(report["validation"]["icon_map_is_one_to_one"])
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
-        self.assertEqual(report["canonical"]["unresolved_destination_exceptions"], 10)
-        self.assertEqual(report["canonical"]["typed_relationship_records"], 193)
-        self.assertEqual(report["canonical"]["resolved_destination_relationships"], 24)
+        self.assertEqual(report["canonical"]["unresolved_destination_exceptions"], 0)
+        self.assertEqual(report["canonical"]["retired_navigation_exceptions"], 10)
+        self.assertEqual(len(report["retired_exceptions"]), 10)
+        self.assertEqual(report["canonical"]["typed_relationship_records"], 203)
+        self.assertEqual(report["canonical"]["resolved_destination_relationships"], 34)
         self.assertEqual(
             report["position_normalizations"][0]["rule"],
             "stable_extraction_order_with_original_positions_retained",
@@ -41,6 +43,26 @@ class CleanNavigationPromotionTests(unittest.TestCase):
             len(report["unresolved_destinations"]),
         )
         self.assertTrue(any(path.relative_to(ROOT).as_posix().startswith("database/records/navigation/menus/") for path in outputs))
+
+    def test_home_and_topics_targets_resolve_and_retire_only_navigation_exceptions(self):
+        report, outputs = build_plan()
+        self.assertEqual(report["canonical"]["unresolved_destination_exceptions"], 0)
+        self.assertEqual(report["canonical"]["resolved_destination_relationships"], 34)
+        self.assertEqual(len(report["retired_exceptions"]), 10)
+        self.assertEqual({item["id"] for item in report["retired_exceptions"]}, {
+            "migration_exception:0bfec06b3707158c8bbc6eef",
+            "migration_exception:1a005394364273dc4a11c383",
+            "migration_exception:29608b47ff21f5475eb14045",
+            "migration_exception:8af9b8a2f6fb7b5d8a95d9fb",
+            "migration_exception:a33d358aa1939bfb573a44c9",
+            "migration_exception:b6f6df3a6c5df54431e49f1d",
+            "migration_exception:bd8703f79ffe2518f05072b7",
+            "migration_exception:e5659e6152c615cfdae0e962",
+            "migration_exception:f138dde1bfc549c1b0b8e386",
+            "migration_exception:f2e9a4dbc717d18feb5fb8b9",
+        })
+        self.assertTrue(any(path.as_posix().endswith("home.md") for path in outputs))
+        self.assertTrue(any(path.as_posix().endswith("topics.md") for path in outputs) is False)
 
     def test_typed_relationships_are_generated_for_menu_icons_and_icon_map(self):
         report, outputs = build_plan()
