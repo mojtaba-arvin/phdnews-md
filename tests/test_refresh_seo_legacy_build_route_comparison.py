@@ -99,6 +99,7 @@ class LegacySeoComparisonRefreshTests(unittest.TestCase):
                 "route": route,
                 "family": "category_index",
                 "source_path": source_path,
+                "source_record_id": "category:example",
                 "metadata_disposition": "complete",
                 "title": "Example title",
                 "description": "Example description",
