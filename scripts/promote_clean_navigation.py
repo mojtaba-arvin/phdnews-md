@@ -10,6 +10,7 @@ import os
 import sys
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -324,16 +325,17 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                         "source_path": path.relative_to(ROOT).as_posix(),
                     })
                 route_path = (item.get("legacy") or {}).get("source_item_path")
+                if not route_path:
+                    route_path = source_routes_by_target.get(source_target_id)
                 if not route_path and target_matches:
                     target_record = target[0]
                     route_path = target_record.get("uri_locator") or target_record.get("route")
                 if not route_path:
-                    legacy_target = legacy_taxonomy_by_id.get(target_id)
+                    legacy_target = legacy_taxonomy_by_id.get(source_target_id)
                     if legacy_target:
                         route_path = legacy_target.get("uri_locator")
-                if not route_path:
-                    route_path = source_routes_by_target.get(target_id)
-                build_path = route_file_for_path(route_path)
+                build_candidates = [route_file_for_path(route_path), route_file_for_path(unquote(route_path)) if route_path else None]
+                build_path = next((candidate for candidate in build_candidates if candidate in route_files), build_candidates[0])
                 route_exists = bool(build_path and build_path in route_files)
                 route_check = {
                     "menu_id": menu["id"], "menu_item_id": item["id"],
