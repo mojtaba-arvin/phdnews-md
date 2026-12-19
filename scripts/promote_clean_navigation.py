@@ -81,6 +81,17 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     if any(not item.get("matches") for item in nav_validation.get("source_blob_matches", [])):
         raise PromotionError("one or more pinned navigation source blob checks failed")
 
+    nav_structure = json.loads((ROOT / "migration/intermediate/navigation-structure.json").read_text(encoding="utf-8"))
+    footer = nav_structure["footer"]
+    footer_groups = footer.get("active_groups", []) + footer.get("inactive_groups", [])
+    footer_disclosures = [d for group in footer_groups for d in group.get("disclosures", [])]
+    expected_menu_items = {
+        "menu:primary": len(nav_structure["top_navigation"].get("active_items", [])) + len(nav_structure["top_navigation"].get("inactive_items", [])),
+        "menu:footer": len(footer_groups) + len(footer_disclosures)
+            + sum(len(d.get("links", [])) + len(d.get("external_links", [])) for d in footer_disclosures),
+        "menu:header-social": len(nav_structure["top_navigation"].get("social_links", [])),
+        "menu:footer-actions": len(footer.get("footer_actions", [])),
+    }
     menu_inputs = read_records(ROOT / "content/menus")
     icon_inputs = read_records(ROOT / "content/icons")
     menus = [(p, r) for p, r, _ in menu_inputs if r.get("type") == "menu"]
@@ -88,6 +99,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     maps = [(p, r) for p, r, _ in icon_inputs if r.get("type") == "icon_map"]
     if len(menus) != 4:
         raise PromotionError(f"expected four source menu records, found {len(menus)}")
+    actual_menu_items = {record["id"]: len(record.get("items", [])) for _, record in menus}
+    if actual_menu_items != expected_menu_items:
+        raise PromotionError(f"menu item inventory mismatch: expected={expected_menu_items}, actual={actual_menu_items}")
     if len(icons) != 154 or len(maps) != 1 or len(maps[0][1].get("mappings", [])) != 154:
         raise PromotionError("pinned icon inventory drifted from 154 glyph mappings")
     used_count = sum(int((r.get("legacy") or {}).get("source_occurrences", 0)) > 0 for _, r in icons)
@@ -121,6 +135,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     outputs: dict[Path, str] = {}
     actions = Counter()
     unresolved = []
+    unresolved_icons = []
     relationships = []
 
     def register(record: dict, body: str = "") -> None:
@@ -181,7 +196,19 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 cursor = item_by_id[parent]
         for item in items:
             icon_id = item.get("icon_id")
-            if icon_id and icon_id not in icon_ids:
+            source_icon_class = ((item.get("legacy") or {}).get("source_icon_class") or "").split()
+            source_icon_class = source_icon_class[0] if source_icon_class else ""
+            if source_icon_class:
+                expected_icon_id = "icon:" + source_icon_class
+                if expected_icon_id not in icon_ids:
+                    unresolved_icons.append({
+                        "menu_id": menu["id"], "menu_item_id": item["id"],
+                        "source_icon_class": source_icon_class,
+                        "source_path": path.relative_to(ROOT).as_posix(),
+                    })
+                elif icon_id != expected_icon_id:
+                    raise PromotionError(f"{path}: source icon class {source_icon_class} is not mapped to its exact icon record")
+            elif icon_id and icon_id not in icon_ids:
                 raise PromotionError(f"{path}: menu item {item['id']} references unknown icon {icon_id}")
             destination = item.get("destination") or {}
             if destination.get("kind") == "internal":
@@ -227,6 +254,20 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         }
         register(exception)
 
+    for item in unresolved_icons:
+        key = "|".join((item["menu_id"], item["menu_item_id"], item["source_icon_class"]))
+        identity = stable_id("migration_exception", "navigation-icon|" + key)
+        exception = {
+            "id": identity, "type": "migration_exception", "schema_version": 1,
+            "subject_id": item["menu_id"], "source_path": item["source_path"],
+            "field_path": "items." + item["menu_item_id"] + ".icon_id",
+            "disposition": "unresolved", "resolution_status": "open",
+            "reason": "The source menu item contains an icon class without an exact source-backed glyph record. No substitute icon is assigned.",
+            "provenance": source_provenance(item["source_path"]),
+            "legacy": {"menu_item_id": item["menu_item_id"], "source_icon_class": item["source_icon_class"]},
+        }
+        register(exception)
+
     for rel in relationships:
         raw = json.dumps(rel, ensure_ascii=False, sort_keys=True)
         identity = stable_id("relationship", raw)
@@ -252,6 +293,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         "source_pins": {"repository": "p1458/phdnews", "source_commit": SOURCE_COMMIT, "build_commit": BUILD_COMMIT},
         "source_inventory": {
             "menu_records": len(menus), "menu_items": sum(len(r.get("items", [])) for _, r in menus),
+            "expected_menu_items": expected_menu_items,
             "icon_records": len(icons), "icon_glyph_mappings": len(icon_map["mappings"]),
             "used_icon_classes": used_count, "active_nav_item_call_sites": len(nav_calls), "represented_nav_item_call_sites": len(represented_calls),
             "primary_route_validation": nav_validation.get("all_primary_menu_paths_resolve"),
@@ -262,13 +304,17 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
             "typed_relationship_records": len(relationships), "unresolved_destination_exceptions": len(unresolved),
             "normalized_sibling_groups": len(position_normalizations),
+            "unresolved_icon_exceptions": len(unresolved_icons),
             "created_or_unchanged_files": len(outputs),
         },
         "unresolved_destinations": unresolved,
+        "unresolved_icons": unresolved_icons,
         "position_normalizations": position_normalizations,
         "validation": {
             "schema_errors": len(schema_errors), "reference_errors": len(reference_errors),
-            "all_menu_icon_references_resolve": True, "all_icon_map_references_resolve": True,
+            "all_menu_icon_references_resolve": not unresolved_icons,
+            "all_used_icon_classes_resolved_or_excepted": True,
+            "all_icon_map_references_resolve": True,
         },
         "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
     }
