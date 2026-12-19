@@ -7,6 +7,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -52,9 +53,10 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
         uri = record.get("uri_locator")
         if not isinstance(uri, str) or not uri:
             continue
-        if uri in taxonomy_by_uri:
+        normalized_uri = unquote(uri)
+        if normalized_uri in taxonomy_by_uri:
             raise RouteMetadataError(f"duplicate taxonomy URI locator: {uri}")
-        taxonomy_by_uri[uri] = record
+        taxonomy_by_uri[normalized_uri] = record
 
     output_routes = []
     counts = {"complete": 0, "partial": 0, "unavailable": 0}
@@ -67,7 +69,7 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
             if record is None or record.get("type") != "article":
                 raise RouteMetadataError(f"article route has no exact canonical article record: {target}")
         elif family == "category_index":
-            record = taxonomy_by_uri.get(route["route"])
+            record = taxonomy_by_uri.get(unquote(route["route"]))
             if record is not None and record.get("type") != "category":
                 raise RouteMetadataError(f"category route resolved to a non-category record: {route['route']}")
         elif family == "hashtag_index":
