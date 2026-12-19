@@ -183,6 +183,15 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     planned = dict(existing)
     outputs: dict[Path, str] = {}
     retired_exceptions: list[dict] = []
+    if REPORT.is_file():
+        try:
+            previous_report = json.loads(REPORT.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise PromotionError(f"existing navigation promotion report is invalid: {exc}") from exc
+        for item in previous_report.get("retired_exceptions", []):
+            if not (ROOT / item["path"]).exists():
+                retired_exceptions.append(item)
+    retired_exception_ids = {item["id"] for item in retired_exceptions}
     actions = Counter()
     unresolved = []
     unresolved_routes = []
@@ -434,7 +443,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         target_is_resolved = bool(target and target[0].get("type") == legacy.get("target_type"))
         if key not in unresolved_keys and target_is_resolved:
             del planned[identity]
-            retired_exceptions.append({"id": identity, "path": path.relative_to(ROOT).as_posix()})
+            if identity not in retired_exception_ids:
+                retired_exceptions.append({"id": identity, "path": path.relative_to(ROOT).as_posix()})
+                retired_exception_ids.add(identity)
 
     for rel in relationships:
         raw = json.dumps(rel, ensure_ascii=False, sort_keys=True)
@@ -502,7 +513,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 if (item.get("destination") or {}).get("kind") == "internal"
             ),
         },
-        "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
+        "scope": "Source-backed menu trees and icon mappings are canonicalized. Resolved destinations are typed references; any remaining unresolved targets stay explicit exceptions. No destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
     }
     return report, outputs
 
