@@ -60,9 +60,9 @@ def validate_report(report: dict) -> list[dict]:
         raise DiscoveryArtifactError("SEO route report is missing routes or summary")
     if summary.get("route_count") != len(routes) or summary.get("classified_count") != len(routes):
         raise DiscoveryArtifactError("SEO route report count mismatch")
-    route_names = [route.get("route") for route in routes]
     if any(not isinstance(route, dict) for route in routes):
         raise DiscoveryArtifactError("SEO route entries must be objects")
+    route_names = [route.get("route") for route in routes]
     if len(route_names) != len(set(route_names)):
         raise DiscoveryArtifactError("SEO route report contains duplicate routes")
     sitemap_count = 0
@@ -95,6 +95,8 @@ def load_canonical_records(root: Path) -> tuple[dict[str, dict], str]:
     records: dict[str, dict] = {}
     records_root = root / "database/records"
     for path in sorted(records_root.rglob("*.md")):
+        if path.name.lower() == "readme.md":
+            continue
         record, _body = content.parse_document(path)
         identity = record.get("id")
         if not isinstance(identity, str) or not identity:
