@@ -52,7 +52,7 @@ class MediaResolution:
 
 
 def git_blob_sha(data: bytes) -> str:
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
 
@@ -65,7 +65,7 @@ def detect_mime_type(path: str, data: bytes) -> str:
     }
     if extension not in expected:
         raise MediaRenderError(f"unsupported media extension: {extension or '<none>'}")
-    if data.startswith(b"\\xff\\xd8\\xff"):
+    if data.startswith(b"\xff\xd8\xff"):
         actual = "image/jpeg"
     elif len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         actual = "image/webp"
@@ -238,7 +238,10 @@ def _read_json(path: Path) -> dict:
 
 def load_media_inputs(root: Path = ROOT) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict], dict]:
     index_by_url: dict[str, dict] = {}
-    for part_path in URL_INDEX_PARTS:
+    for part_path in (
+        root / "migration/intermediate/content-media-url-index-part-001.json",
+        root / "migration/intermediate/content-media-url-index-part-002.json",
+    ):
         part = _read_json(part_path)
         for raw in part.get("assets", []):
             item = dict(raw)
