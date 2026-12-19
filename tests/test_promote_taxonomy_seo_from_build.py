@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -16,6 +15,11 @@ from scripts.promote_taxonomy_seo_from_build import (
 
 
 class TaxonomySeoPromotionTests(unittest.TestCase):
+    def parse_rendered(self, root: Path, raw: bytes):
+        path = root / "rendered-record.md"
+        path.write_bytes(raw)
+        return content.parse_document(path)
+
     def fixture(self, root: Path, *, structured=None, canonical="https://phdnews.ir/channels/example/"):
         source_path = "gatsby-site/public/page-data/channels/example/page-data.json"
         destination = (
@@ -124,8 +128,8 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             record_path, _payload = self.fixture(root)
-            outputs, report = build_plan(root)
-            updated, _body = content.parse_document_from_text(outputs[record_path].decode())
+            outputs, report = build_plan(root, expected_families={"category_index": 1, "hashtag_index": 0})
+            updated, _body = self.parse_rendered(root, outputs[record_path])
             self.assertEqual(updated["seo"]["canonical_url"], "https://phdnews.ir/channels/example/")
             self.assertEqual(updated["seo"]["open_graph"]["title"], "OG title")
             self.assertEqual(updated["seo"]["twitter"]["title"], "Twitter title")
