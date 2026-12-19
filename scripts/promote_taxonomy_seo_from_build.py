@@ -347,15 +347,17 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
             "meta_description": normalized_string(legacy_seo.get("md"), field="meta_description", route=route, exceptions=exceptions),
         }
         for field, value in simple_fields.items():
-            if set_source_value(seo, field, value, route=route, field=f"seo.{field}", conflicts=conflicts):
+            set_source_value(seo, field, value, route=route, field=f"seo.{field}", conflicts=conflicts)
+            if value is not None and seo.get(field) == value:
                 promoted.append(f"seo.{field}")
 
         canonical = normalized_string(legacy_seo.get("ca"), field="canonical_url", route=route, exceptions=exceptions)
         if canonical and not valid_absolute_http_url(canonical):
             exceptions.append({"route": route, "field": "seo.canonical_url", "reason": "invalid_absolute_http_url"})
             canonical = None
-        if set_source_value(seo, "canonical_url", canonical, route=route,
-                            field="seo.canonical_url", conflicts=conflicts):
+        set_source_value(seo, "canonical_url", canonical, route=route,
+                         field="seo.canonical_url", conflicts=conflicts)
+        if canonical is not None and seo.get("canonical_url") == canonical:
             promoted.append("seo.canonical_url")
 
         for channel, source_keys in (
@@ -379,8 +381,9 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
                                       "reason": "existing_canonical_channel_is_not_object"})
                     continue
                 for key, value in channel_values.items():
-                    if set_source_value(current_channel, key, value, route=route,
-                                        field=f"seo.{channel}.{key}", conflicts=conflicts):
+                    set_source_value(current_channel, key, value, route=route,
+                                     field=f"seo.{channel}.{key}", conflicts=conflicts)
+                    if current_channel.get(key) == value:
                         promoted.append(f"seo.{channel}.{key}")
 
         raw_structured = (legacy_seo.get("sc") or {}).get("raw") if isinstance(legacy_seo.get("sc"), dict) else None
@@ -396,8 +399,9 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
             structured_status = validation["status"]
             structured_counts[structured_status] += 1
             if structured_status == "valid":
-                if set_source_value(seo, "schema_raw", raw_structured, route=route,
-                                    field="seo.schema_raw", conflicts=conflicts):
+                set_source_value(seo, "schema_raw", raw_structured, route=route,
+                                 field="seo.schema_raw", conflicts=conflicts)
+                if seo.get("schema_raw") == raw_structured:
                     promoted.append("seo.schema_raw")
             else:
                 exceptions.append({
@@ -408,9 +412,11 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
                 })
 
         digest_value = "git-blob-sha1:" + blob_sha
-        if set_source_value(updated.setdefault("provenance", {}), "source_snapshot_digest",
-                            digest_value, route=route, field="provenance.source_snapshot_digest",
-                            conflicts=conflicts):
+        provenance_target = updated.setdefault("provenance", {})
+        set_source_value(provenance_target, "source_snapshot_digest",
+                         digest_value, route=route, field="provenance.source_snapshot_digest",
+                         conflicts=conflicts)
+        if provenance_target.get("source_snapshot_digest") == digest_value:
             promoted.append("provenance.source_snapshot_digest")
 
         validation_errors = content.validate_record(updated, record_path, schemas, registry)
@@ -456,7 +462,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
             "route_count": len(route_results),
             "category_route_count": family_counts["category_index"],
             "hashtag_route_count": family_counts["hashtag_index"],
-            "records_updated": len(changed_documents),
+            "records_reconciled": sum(1 for item in route_results if item.get("promoted_fields")),
             "promoted_field_counts": dict(sorted(promoted_counts.items())),
             "structured_data": structured_counts,
             "preserved_conflict_count": len(conflicts),
