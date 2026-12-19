@@ -385,71 +385,72 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
             exact_count += 1
 
 
-    for current in sorted(article_routes, key=lambda item: item["route"]):
-        route = current["route"]
-        snapshot = article_snapshots[route]
-        record = article_records[snapshot["post_id"]]
-        prior = report_by_route[route]
-        source_seo = snapshot["seo"]
-        legacy = {
-            "title": source_seo.get("title"),
-            "md": source_seo.get("meta_description"),
-            "ca": source_seo.get("canonical_url_candidate"),
-            "ot": (source_seo.get("open_graph") or {}).get("title"),
-            "od": (source_seo.get("open_graph") or {}).get("description"),
-            "oi": (source_seo.get("open_graph") or {}).get("image_url_candidate"),
-            "tt": (source_seo.get("twitter") or {}).get("title"),
-            "td": (source_seo.get("twitter") or {}).get("description"),
-            "ti": (source_seo.get("twitter") or {}).get("image_url_candidate"),
-        }
-        raw_structured = source_seo.get("structured_data_raw")
-        legacy_structured = None
-        legacy_types = []
-        if raw_structured in (None, ""):
-            legacy_status = "missing"
-        elif not isinstance(raw_structured, str):
-            legacy_status = "invalid"
-        else:
-            validation = validate_jsonld(raw_structured, record["route"])
-            legacy_status = validation["status"]
-            legacy_types = validation.get("types", [])
-            try:
-                legacy_structured = json.loads(raw_structured)
-            except json.JSONDecodeError:
-                legacy_structured = None
-        current_structured = current.get("structured_data")
-        if current_structured is None:
-            current_status = "missing"
-        else:
-            current_status = validate_jsonld(
-                json.dumps(current_structured, ensure_ascii=False), record["route"]
-            )["status"]
-        differences = route_differences(
-            legacy, current, legacy_structured, legacy_status,
-            current_structured, current_status,
-        )
-        prior.update({
-            "legacy_route": route,
-            "legacy_seo_present": True,
-            "legacy_fields": [
-                field for field in ("title", "md", "ca", "ot", "od", "oi", "tt", "td", "ti")
-                if normalized(legacy.get(field)) is not None
-            ] + (["structured_data"] if raw_structured not in (None, "") else []),
-            "legacy_structured_data_valid": legacy_status == "valid",
-            "legacy_structured_data_types": legacy_types,
-            "current_disposition": current.get("metadata_disposition"),
-            "current_source_record_id": current.get("source_record_id"),
-            "current_metadata_inheritance": current.get("metadata_inheritance"),
-            "current_robots": current.get("robots"),
-            "current_sitemap_eligible": bool(current.get("sitemap_eligible")),
-            "current_news_sitemap_eligible": bool(current.get("news_sitemap_eligible")),
-            "difference_fields": sorted(differences),
-            "differences": differences,
-            "normalizations": canonical_url_normalizations(legacy, current),
-            "current_structured_data_present": current_structured is not None,
-            "current_structured_data_types": json_types(current_structured),
-            "current_structured_data_valid": current_status == "valid" if current_structured is not None else None,
-        })
+    if expected_families is None:
+        for current in sorted(article_routes, key=lambda item: item["route"]):
+            route = current["route"]
+            snapshot = article_snapshots[route]
+            record = article_records[snapshot["post_id"]]
+            prior = report_by_route[route]
+            source_seo = snapshot["seo"]
+            legacy = {
+                "title": source_seo.get("title"),
+                "md": source_seo.get("meta_description"),
+                "ca": source_seo.get("canonical_url_candidate"),
+                "ot": (source_seo.get("open_graph") or {}).get("title"),
+                "od": (source_seo.get("open_graph") or {}).get("description"),
+                "oi": (source_seo.get("open_graph") or {}).get("image_url_candidate"),
+                "tt": (source_seo.get("twitter") or {}).get("title"),
+                "td": (source_seo.get("twitter") or {}).get("description"),
+                "ti": (source_seo.get("twitter") or {}).get("image_url_candidate"),
+            }
+            raw_structured = source_seo.get("structured_data_raw")
+            legacy_structured = None
+            legacy_types = []
+            if raw_structured in (None, ""):
+                legacy_status = "missing"
+            elif not isinstance(raw_structured, str):
+                legacy_status = "invalid"
+            else:
+                validation = validate_jsonld(raw_structured, record["route"])
+                legacy_status = validation["status"]
+                legacy_types = validation.get("types", [])
+                try:
+                    legacy_structured = json.loads(raw_structured)
+                except json.JSONDecodeError:
+                    legacy_structured = None
+            current_structured = current.get("structured_data")
+            if current_structured is None:
+                current_status = "missing"
+            else:
+                current_status = validate_jsonld(
+                    json.dumps(current_structured, ensure_ascii=False), record["route"]
+                )["status"]
+            differences = route_differences(
+                legacy, current, legacy_structured, legacy_status,
+                current_structured, current_status,
+            )
+            prior.update({
+                "legacy_route": route,
+                "legacy_seo_present": True,
+                "legacy_fields": [
+                    field for field in ("title", "md", "ca", "ot", "od", "oi", "tt", "td", "ti")
+                    if normalized(legacy.get(field)) is not None
+                ] + (["structured_data"] if raw_structured not in (None, "") else []),
+                "legacy_structured_data_valid": legacy_status == "valid",
+                "legacy_structured_data_types": legacy_types,
+                "current_disposition": current.get("metadata_disposition"),
+                "current_source_record_id": current.get("source_record_id"),
+                "current_metadata_inheritance": current.get("metadata_inheritance"),
+                "current_robots": current.get("robots"),
+                "current_sitemap_eligible": bool(current.get("sitemap_eligible")),
+                "current_news_sitemap_eligible": bool(current.get("news_sitemap_eligible")),
+                "difference_fields": sorted(differences),
+                "differences": differences,
+                "normalizations": canonical_url_normalizations(legacy, current),
+                "current_structured_data_present": current_structured is not None,
+                "current_structured_data_types": json_types(current_structured),
+                "current_structured_data_valid": current_status == "valid" if current_structured is not None else None,
+            })
 
     field_counts = {}
     for item in report_routes:
