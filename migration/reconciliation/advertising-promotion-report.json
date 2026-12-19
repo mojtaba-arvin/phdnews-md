@@ -7,15 +7,21 @@
     "Staged extraction records remain unchanged; canonical records are separately serialized."
   ],
   "canonical": {
+    "active_component_call_sites": 29,
     "active_placements": 33,
+    "ad13_active_placement_unconfirmed": true,
     "advertiser_records": 0,
+    "all_placement_components_valid": true,
     "campaign_records": 0,
     "creative_records": 14,
+    "implementation_source_blobs_match": true,
     "inactive_placements": 5,
+    "placement_ids_contiguous": true,
+    "placement_ids_unique": true,
     "placement_records": 38,
     "tracking_metrics_observed": false,
     "typed_relationship_records": 38,
-    "unique_source_call_sites_represented": 38
+    "unique_placement_source_call_site_locators": 38
   },
   "generated_files": [
     "records/advertising/creatives/ad-1.md",
