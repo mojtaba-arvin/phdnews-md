@@ -197,7 +197,7 @@ def main():
     args = parser.parse_args()
     files, report = build()
     expected = {str(ROOT / "database" / path): raw for path, raw in files.items() if path.startswith("records/")}
-    expected.update({str(ROOT / path): raw for path, raw in files.items() if path.startswith("relationships/")})
+    expected.update({str(ROOT / "database" / path): raw for path, raw in files.items() if path.startswith("relationships/")})
     report_text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.dry_run:
         print(json.dumps(report, ensure_ascii=False, indent=2))
