@@ -227,7 +227,9 @@ def build_plan():
                 "selector": rule["query"],
                 "kind": "active_media_query_breakpoint",
             })
-            rule.setdefault("breakpoint_ids", []).append(token_id)
+            rule_breakpoints = rule.setdefault("breakpoint_ids", [])
+            if token_id not in rule_breakpoints:
+                rule_breakpoints.append(token_id)
     active_breakpoint_ids = sorted(breakpoint_occurrences)
     active_condition_set = {
         (condition["dimension"], condition["value"], condition["unit"])
