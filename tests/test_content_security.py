@@ -89,6 +89,21 @@ class ContentSecurityTests(unittest.TestCase):
             with self.subTest(body=body):
                 self.assertTrue(validate_markdown_body(body, record_type, "record:1"))
 
+    def test_safe_legacy_discussion_formatting_and_https_links_survive(self):
+        body, exceptions = html_to_markdown(
+            '<p><strong>Important</strong> <em>legacy</em> '
+            '<a href="https://example.com/path">safe link</a></p>'
+        )
+        self.assertIn("**Important**", body)
+        self.assertIn("*legacy*", body)
+        self.assertIn("[safe link](https://example.com/path)", body)
+        self.assertEqual(exceptions, [])
+
+    def test_malformed_markdown_destinations_are_rejected(self):
+        for body in ("[broken](https://", "[broken](https://example.com:bad/)", "[x](https://user@/x)"):
+            with self.subTest(body=body):
+                self.assertTrue(validate_markdown_body(body, "article", "article:1"))
+
     def test_discussions_reject_contact_schemes_and_images(self):
         self.assertEqual(
             validate_markdown_body("[safe](https://example.com)", "discussion_entry", "discussion:1"),
