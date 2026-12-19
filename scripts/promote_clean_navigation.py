@@ -81,6 +81,20 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     if any(not item.get("matches") for item in nav_validation.get("source_blob_matches", [])):
         raise PromotionError("one or more pinned navigation source blob checks failed")
 
+    route_manifest = json.loads((ROOT / "migration/manifests/route-page-data-paths.json").read_text(encoding="utf-8"))
+    if route_manifest.get("source_commit") != SOURCE_COMMIT or len(route_manifest.get("files", [])) != 421:
+        raise PromotionError("pinned 421-route manifest is missing or has drifted")
+    route_files = set(route_manifest["files"])
+
+    def route_file_for_path(route_path: str | None) -> str | None:
+        if not route_path:
+            return None
+        clean = route_path.split("#", 1)[0].strip()
+        if not clean.startswith("/"):
+            return None
+        relative = clean.strip("/") or "index"
+        return f"gatsby-site/public/page-data/{relative}/page-data.json"
+
     nav_structure = json.loads((ROOT / "migration/intermediate/navigation-structure.json").read_text(encoding="utf-8"))
     footer = nav_structure["footer"]
     footer_groups = footer.get("active_groups", []) + footer.get("inactive_groups", [])
@@ -151,6 +165,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     outputs: dict[Path, str] = {}
     actions = Counter()
     unresolved = []
+    unresolved_routes = []
+    route_checks = []
+    route_checks_by_item = {}
     unresolved_icons = []
     relationships = []
 
@@ -242,11 +259,32 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             if destination.get("kind") == "internal":
                 target_id = destination.get("target_id")
                 target = planned.get(target_id)
-                if target is None or target[0].get("type") != destination.get("target_type"):
+                target_matches = bool(target and target[0].get("type") == destination.get("target_type"))
+                if not target_matches:
                     unresolved.append({
                         "menu_id": menu["id"], "menu_item_id": item["id"],
                         "target_id": target_id, "target_type": destination.get("target_type"),
                         "source_path": path.relative_to(ROOT).as_posix(),
+                    })
+                route_path = (item.get("legacy") or {}).get("source_item_path")
+                if not route_path and target_matches:
+                    target_record = target[0]
+                    route_path = target_record.get("uri_locator") or target_record.get("route")
+                if not route_path:
+                    route_path = {"page:home": "/", "page:topics": "/topics/"}.get(target_id)
+                build_path = route_file_for_path(route_path)
+                route_exists = bool(build_path and build_path in route_files)
+                route_check = {
+                    "menu_id": menu["id"], "menu_item_id": item["id"],
+                    "target_id": target_id, "target_type": destination.get("target_type"),
+                    "route_path": route_path, "build_path": build_path,
+                    "exists_in_pinned_build": route_exists,
+                }
+                route_checks.append(route_check)
+                route_checks_by_item[(menu["id"], item["id"])] = route_check
+                if not route_exists:
+                    unresolved_routes.append({
+                        **route_check, "source_path": path.relative_to(ROOT).as_posix(),
                     })
             if icon_id:
                 relationships.append({
@@ -278,7 +316,23 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "disposition": "unresolved", "resolution_status": "open",
             "reason": "The source navigation item names an internal target that is not present as a typed canonical record. The original destination is retained without inventing a target.",
             "provenance": source_provenance(item["source_path"]),
-            "legacy": {"menu_item_id": item["menu_item_id"], "target_id": item["target_id"], "target_type": item["target_type"]},
+            "legacy": {"menu_item_id": item["menu_item_id"], "target_id": item["target_id"], "target_type": item["target_type"],
+                       "route_check": route_checks_by_item.get((item["menu_id"], item["menu_item_id"]))},
+        }
+        register(exception)
+
+    for item in unresolved_routes:
+        key = "|".join((item["menu_id"], item["menu_item_id"], str(item["route_path"])))
+        identity = stable_id("migration_exception", "navigation-route|" + key)
+        exception = {
+            "id": identity, "type": "migration_exception", "schema_version": 1,
+            "subject_id": item["menu_id"], "source_path": item["source_path"],
+            "field_path": "items." + item["menu_item_id"] + ".destination.route",
+            "disposition": "unresolved", "resolution_status": "open",
+            "reason": "The source internal destination does not match a route in the pinned 421-file public Build manifest. The route remains unresolved rather than being inferred.",
+            "provenance": source_provenance(item["source_path"]),
+            "legacy": {"menu_item_id": item["menu_item_id"], "target_id": item["target_id"],
+                       "route_path": item["route_path"], "build_path": item["build_path"]},
         }
         register(exception)
 
@@ -334,9 +388,13 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "typed_relationship_records": len(relationships), "unresolved_destination_exceptions": len(unresolved),
             "normalized_sibling_groups": len(position_normalizations),
             "unresolved_icon_exceptions": len(unresolved_icons),
+            "internal_destinations_checked": len(route_checks),
+            "unresolved_route_exceptions": len(unresolved_routes),
             "created_or_unchanged_files": len(outputs),
         },
         "unresolved_destinations": unresolved,
+        "route_checks": route_checks,
+        "unresolved_routes": unresolved_routes,
         "unresolved_icons": unresolved_icons,
         "position_normalizations": position_normalizations,
         "validation": {
@@ -344,6 +402,10 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "all_menu_icon_references_resolve": not unresolved_icons,
             "all_used_icon_classes_resolved_or_excepted": True,
             "all_icon_map_references_resolve": True,
+            "all_internal_destinations_checked_against_421_route_manifest": len(route_checks) == sum(
+                1 for _, menu in menus for item in menu.get("items", [])
+                if (item.get("destination") or {}).get("kind") == "internal"
+            ),
         },
         "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
     }
