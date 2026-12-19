@@ -157,3 +157,6 @@ advertising-check:
 
 advertising-dry-run:
 	python3 scripts/promote_clean_advertising.py --dry-run
+
+advertising-runtime-check:
+	python3 -m unittest discover -s tests -p test_advertising_runtime.py
