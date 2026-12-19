@@ -17,6 +17,7 @@ from scripts import phdnews_content as content
 
 MANIFEST = Path("migration/manifests/taxonomy-route-payload-materialization.json")
 ROUTE_METADATA = Path("generated/seo/route-metadata.json")
+COMPARISON_REPORT = Path("migration/reports/seo-legacy-build-route-comparison.json")
 REPORT = Path("migration/reconciliation/taxonomy-seo-promotion-report.json")
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
@@ -198,6 +199,27 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
     source = manifest.get("source", {})
     if source.get("repository") != SOURCE_REPOSITORY or source.get("commit") != BUILD_COMMIT:
         raise PromotionError("taxonomy payload manifest does not match the pinned source repository/build commit")
+    materialization = manifest.get("summary", {})
+    expected_materialization = {
+        "expected_payloads": 298,
+        "source_paths_found": 298,
+        "materialized_payloads": 298,
+        "source_destination_blob_sha_matches": 298,
+        "missing_payloads": 0,
+        "digest_mismatches": 0,
+    }
+    if any(materialization.get(key) != value for key, value in expected_materialization.items()):
+        raise PromotionError("pinned taxonomy payload materialization summary is incomplete or inconsistent")
+    comparison = read_json(root / COMPARISON_REPORT)
+    comparison_source = comparison.get("source", {})
+    if comparison_source.get("source_commit") != SOURCE_COMMIT or comparison_source.get("build_commit") != BUILD_COMMIT:
+        raise PromotionError("legacy SEO comparison does not match the pinned source/build commits")
+    comparison_by_path = {}
+    for item in comparison.get("routes", []):
+        path = item.get("source_path")
+        if not isinstance(path, str) or path in comparison_by_path:
+            raise PromotionError(f"duplicate or missing comparison source path: {path!r}")
+        comparison_by_path[path] = item
     metadata_source = metadata.get("source", {})
     if metadata_source.get("source_commit") not in (None, SOURCE_COMMIT):
         raise PromotionError("route metadata source commit differs from the pinned source commit")
@@ -262,6 +284,13 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
         blob_sha = git_blob_sha(raw_payload)
         if blob_sha != entry.get("source_git_blob_sha") or blob_sha != entry.get("destination_git_blob_sha"):
             raise PromotionError(f"pinned Build payload digest mismatch: {source_path}")
+        comparison_item = comparison_by_path.get(source_path)
+        if (
+            comparison_item is None
+            or comparison_item.get("route") != route
+            or comparison_item.get("source_file_sha256") != sha256(raw_payload)
+        ):
+            raise PromotionError(f"pinned payload does not match the 421-route comparison evidence: {source_path}")
         try:
             payload = json.loads(raw_payload)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -417,6 +446,8 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
             "build_commit": BUILD_COMMIT,
             "payload_manifest": MANIFEST.as_posix(),
             "payload_manifest_sha256": sha256((root / MANIFEST).read_bytes()),
+            "comparison_report": COMPARISON_REPORT.as_posix(),
+            "comparison_report_sha256": sha256((root / COMPARISON_REPORT).read_bytes()),
             "route_metadata": ROUTE_METADATA.as_posix(),
         },
         "summary": {
