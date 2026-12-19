@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -69,6 +70,14 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
 
         manifest = {
             "source": {"repository": SOURCE_REPOSITORY, "commit": BUILD_COMMIT},
+            "summary": {
+                "expected_payloads": 298,
+                "source_paths_found": 298,
+                "materialized_payloads": 298,
+                "source_destination_blob_sha_matches": 298,
+                "missing_payloads": 0,
+                "digest_mismatches": 0,
+            },
             "files": [{
                 "source_path": source_path,
                 "source_git_blob_sha": blob,
@@ -82,6 +91,18 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
         (root / "migration/manifests").mkdir(parents=True, exist_ok=True)
         (root / "migration/manifests/taxonomy-route-payload-materialization.json").write_text(
             json.dumps(manifest), encoding="utf-8"
+        )
+        comparison = {
+            "source": {"source_commit": SOURCE_COMMIT, "build_commit": BUILD_COMMIT},
+            "routes": [{
+                "route": route,
+                "source_path": source_path,
+                "source_file_sha256": hashlib.sha256(raw_payload).hexdigest(),
+            }],
+        }
+        (root / "migration/reports").mkdir(parents=True, exist_ok=True)
+        (root / "migration/reports/seo-legacy-build-route-comparison.json").write_text(
+            json.dumps(comparison), encoding="utf-8"
         )
         metadata = {
             "source": {"source_commit": SOURCE_COMMIT, "build_commit": BUILD_COMMIT},
