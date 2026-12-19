@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import unittest
-from collections import Counter
+from pathlib import Path
 
+from scripts import phdnews_content as content
 from scripts import promote_clean_design_system as promoter
 
 
@@ -96,6 +97,13 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
         self.assertEqual(relationships["responsive_breakpoint_relationships"], 22)
         self.assertEqual(self.report["canonical"]["created_or_unchanged_files"], 147)
         self.assertTrue(all(self.report["validation"].values()))
+
+    def test_nested_responsive_breakpoint_references_are_validated(self):
+        contract = dict(self.planned["responsive_contract:navigation"][0])
+        contract["rules"] = [dict(rule) for rule in contract["rules"]]
+        contract["rules"][0]["breakpoint_ids"] = ["design_token:missing"]
+        errors = content.validate_references(contract, self.planned, Path("responsive.md"))
+        self.assertTrue(any("responsive_contract.rules.breakpoint_ids" in error for error in errors))
 
     def test_promotion_plan_is_deterministic(self):
         outputs_again, report_again, _ = promoter.build_plan()
