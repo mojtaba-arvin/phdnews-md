@@ -39,6 +39,13 @@ def source_files(root: Path) -> dict[str, list[Path]]:
         + list((root / "content/taxonomies/categories").glob("*.md"))
     )
     staged = root / "migration/intermediate/markdown-converted"
+    site_settings = []
+    for path in sorted((root / "content/site-settings").glob("*.md")):
+        if not path.read_text(encoding="utf-8").startswith("---\\n"):
+            continue
+        record, _body = content.parse_document(path)
+        if record.get("type") == "site_setting" and record.get("key") in SEO_RSS_SETTING_KEYS:
+            site_settings.append(path)
     return {
         "taxonomy": taxonomy,
         "taxonomy_descriptions": sorted(
@@ -48,6 +55,7 @@ def source_files(root: Path) -> dict[str, list[Path]]:
         "articles": sorted((staged / "articles").glob("*.md")),
         "authors": sorted((staged / "authors").glob("*.md")),
         "media_assets": sorted((root / "content/media-assets").glob("*.md")),
+        "site_settings": site_settings,
     }
 
 
@@ -95,6 +103,7 @@ def canonical_path(root: Path, identity: str) -> Path:
         "media_asset": "media",
         "tag": "taxonomy/tags",
         "category": "taxonomy/categories",
+        "site_setting": "site-settings",
     }
     if kind not in folders:
         raise PromotionError(f"unsupported core record type: {kind}")
@@ -277,6 +286,19 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             if record.get("type") != expected_kind:
                 raise PromotionError(f"{path}: expected {expected_kind}, got {record.get('type')!r}")
             register(record, body, "create", path)
+
+    site_setting_keys = set()
+    for path in files["site_settings"]:
+        record, body = content.parse_document(path)
+        if record.get("type") != "site_setting" or record.get("key") not in SEO_RSS_SETTING_KEYS:
+            raise PromotionError(f"{path}: unexpected site setting in SEO/RSS promotion")
+        if record["key"] in site_setting_keys:
+            raise PromotionError(f"duplicate SEO/RSS site setting key: {record['key']}")
+        site_setting_keys.add(record["key"])
+        register(record, body, "create", path)
+    if site_setting_keys != SEO_RSS_SETTING_KEYS:
+        missing = sorted(SEO_RSS_SETTING_KEYS - site_setting_keys)
+        raise PromotionError(f"SEO/RSS site setting inventory mismatch; missing keys: {missing}")
 
     schemas, registry = content.load_schema_registry()
     schema_errors, reference_errors, body_errors = [], [], []
