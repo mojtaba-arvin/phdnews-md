@@ -1,0 +1,112 @@
+from __future__ import annotations
+
+import unittest
+
+from scripts.content_security import (
+    POLICY_VERSION,
+    load_policy,
+    validate_markdown_body,
+    validate_url_destination,
+)
+
+
+class ContentSecurityTests(unittest.TestCase):
+    def test_policy_is_explicit_and_versioned(self):
+        policy = load_policy()
+        self.assertEqual(policy["policy_id"], "phdnews-content-security")
+        self.assertEqual(policy["policy_version"], POLICY_VERSION)
+        self.assertFalse(policy["canonical_markdown"]["raw_html_allowed"])
+        self.assertFalse(policy["canonical_markdown"]["external_images_allowed"])
+        self.assertFalse(policy["user_generated_content"]["images_allowed"])
+
+    def test_safe_standard_destinations_are_preserved(self):
+        for value in (
+            "https://example.com/path",
+            "http://example.com/path",
+            "mailto:editor@example.com",
+            "tel:+4912345678",
+            "phdnews://article/1982",
+            "phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e",
+            "#section-1",
+        ):
+            with self.subTest(value=value):
+                self.assertIsNone(validate_url_destination(value))
+
+    def test_unsafe_and_obfuscated_url_schemes_are_rejected(self):
+        for value in (
+            "javascript:alert(1)",
+            "JaVaScRiPt:alert(1)",
+            "java&#x73;cript:alert(1)",
+            "javascript%3aalert(1)",
+            "vbscript:msgbox(1)",
+            "data:text/html;base64,PHNjcmlwdD4=",
+            "file:///etc/passwd",
+            "blob:https://example.com/id",
+            "//evil.example/path",
+            "https://user:password@example.com/",
+            "https://example.com\\n",
+            "phdnews://javascript/alert",
+        ):
+            with self.subTest(value=value):
+                self.assertIsNotNone(validate_url_destination(value))
+
+    def test_safe_markdown_links_and_typed_media_are_accepted(self):
+        body = (
+            "## عنوان\\n\\n"
+            "متن **مهم** و [پیوند خارجی](https://example.com/path).\\n\\n"
+            "[مقاله](phdnews://article/1982)\\n\\n"
+            "![تصویر](phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e)"
+        )
+        self.assertEqual(validate_markdown_body(body, "article", "article:1982"), [])
+
+    def test_raw_html_scripts_events_and_embeds_are_rejected(self):
+        bodies = (
+            "<script>alert(1)</script>",
+            '<img src="x" onerror="alert(1)">',
+            '<iframe src="https://evil.example"></iframe>',
+            '<svg onload="alert(1)"><circle /></svg>',
+            '<div style="background:url(javascript:alert(1))">x</div>',
+            "<!-- hidden markup -->",
+        )
+        for body in bodies:
+            with self.subTest(body=body):
+                self.assertTrue(validate_markdown_body(body, "article", "article:1"))
+
+    def test_unsafe_markdown_links_and_external_images_are_rejected(self):
+        cases = (
+            ("[bad](javascript:alert(1))", "article"),
+            ("[bad](data:text/html,boom)", "article"),
+            ("![remote](https://tracker.example/pixel.png)", "article"),
+            ("[bad](//evil.example/path)", "article"),
+            ("[bad][x]\\n\\n[x]: vbscript:alert(1)", "article"),
+            ("<javascript:alert(1)>", "article"),
+        )
+        for body, record_type in cases:
+            with self.subTest(body=body):
+                self.assertTrue(validate_markdown_body(body, record_type, "record:1"))
+
+    def test_discussions_reject_contact_schemes_and_images(self):
+        self.assertEqual(
+            validate_markdown_body("[safe](https://example.com)", "discussion_entry", "discussion:1"),
+            [],
+        )
+        self.assertTrue(
+            validate_markdown_body("[unsafe](mailto:user@example.com)", "discussion_entry", "discussion:1")
+        )
+        self.assertTrue(
+            validate_markdown_body("![image](phdnews://media/asset-1)", "discussion_entry", "discussion:1")
+        )
+        self.assertTrue(
+            validate_markdown_body('<span onclick="run()">text</span>', "discussion_entry", "discussion:1")
+        )
+
+    def test_code_examples_are_not_treated_as_rendered_html_or_links(self):
+        fence = chr(96) * 3
+        fenced = fence + "html\\n<script>alert(1)</script>\\n" + fence
+        inline = "Example: " + chr(96) + "javascript:alert(1)" + chr(96)
+        self.assertEqual(validate_markdown_body(fenced, "article", "article:1"), [])
+        self.assertEqual(validate_markdown_body(inline, "article", "article:1"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
