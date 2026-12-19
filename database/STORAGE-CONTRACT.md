@@ -61,7 +61,7 @@ Imported records carry source repository, immutable source revision/snapshot, so
 
 ## Site settings
 
-Global site identity, social-profile, and feed-output values are typed \`site_setting\` records under \`database/records/site-settings/\`. The current canonical allowlist is limited to 11 source-backed values used by SEO and RSS generation. Renderer-specific service-worker, interaction, and style-extraction contracts remain migration evidence or are represented by dedicated typed contracts; they are not promoted as active Gatsby runtime settings.
+Global site identity, social-profile, and feed-output values are typed `site_setting` records under `database/records/site-settings/`. The current canonical allowlist is limited to 11 source-backed values used by SEO and RSS generation. Renderer-specific service-worker, interaction, and style-extraction contracts remain migration evidence or are represented by dedicated typed contracts; they are not promoted as active Gatsby runtime settings.
 
 
 ## Generated projections
