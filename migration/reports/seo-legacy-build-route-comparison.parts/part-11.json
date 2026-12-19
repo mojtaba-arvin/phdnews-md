@@ -1,0 +1,872 @@
+{
+  "start": 185,
+  "routes": [
+    {
+      "route": "/hashtags/طرح_پسا_دکتری_سربازی/",
+      "legacy_route": "/hashtags/طرح_پسا_دکتری_سربازی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_پسا_دکتری_سربازی/page-data.json",
+      "source_blob_sha": "d20741111b6e66ba0ef46bb0264920fa72ac7f5b",
+      "source_content_sha256": "22920aab6912d78f66c271d2e926dcd5ec2b36e02bfd914f81a84bedcea6e4bc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_پسا_دکتری_سربازی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح پسا دکتری سربازی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/",
+      "legacy_route": "/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/page-data.json",
+      "source_blob_sha": "7f133235fd9ae2374f3d4168b2f4f1f02cc78e2b",
+      "source_content_sha256": "e7cba3eac2255e1f75ea3c3f695d1f343cbdcdcb33e65aa0f5bfa46d088bbb59",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح پسادکتری برای خدمت سربازی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/",
+      "legacy_route": "/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/page-data.json",
+      "source_blob_sha": "02b2536d1739275368db3b1a51be1c3d56a5a65b",
+      "source_content_sha256": "da03a7de1520ebf2b619bf191cea0f19016ad4fd3e701959314bea5d2ef9d7b9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "ظرفیت پذیرش دکتری بدون آزمون",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/",
+      "legacy_route": "/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/page-data.json",
+      "source_blob_sha": "238aff3d747c7b940cf749bdd6f053a33ef5c473",
+      "source_content_sha256": "a00815e31fadc891a63711e2fb2405008cd31140dcaaeb36b57faeb3091da79e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "فراخوان پذیرش دکتری بدون آزمون 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/فرق_مدرک_ibt_با_paper_base/",
+      "legacy_route": "/hashtags/فرق_مدرک_ibt_با_paper_base/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/فرق_مدرک_ibt_با_paper_base/page-data.json",
+      "source_blob_sha": "1f39974fdb0072263ff927a0631305dc164f292d",
+      "source_content_sha256": "6defa26b7a812617b1492761c9e00ff63dc48234632cc5c64d8e973885d65510",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/فرق_مدرک_ibt_با_paper_base/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "فرق مدرک ibt با paper base",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/",
+      "legacy_route": "/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/page-data.json",
+      "source_blob_sha": "6ffbf5b946aa7851eff2e8356efa73489b5e7e72",
+      "source_content_sha256": "523197625646a5bdaf7b06829d4514034f7b7d871d8804e0ee8148fac101cbcc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قانون حدنصاب مرحله دوم دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قبولی_در_آزمون_آیلتس/",
+      "legacy_route": "/hashtags/قبولی_در_آزمون_آیلتس/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_آیلتس/page-data.json",
+      "source_blob_sha": "10225c59302f716412ba49d786d0139d1a22abf4",
+      "source_content_sha256": "9e085cae97772a6b9d057689f0541dc16b30797e216ba1b8b1f3b7a8de2ef4c2",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قبولی_در_آزمون_آیلتس/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قبولی در آزمون آیلتس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قبولی_در_آزمون_دکتری_1402/",
+      "legacy_route": "/hashtags/قبولی_در_آزمون_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_1402/page-data.json",
+      "source_blob_sha": "6910051540ce6328b973d0ee65559bf72e13ab36",
+      "source_content_sha256": "74c98985650948307dd78dce2dded17c417a8f939706d6a2fc3e3ed602b24945",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قبولی_در_آزمون_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قبولی در آزمون دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/",
+      "legacy_route": "/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/page-data.json",
+      "source_blob_sha": "a12611820063d9941ef0702a33f04eb6f58263d2",
+      "source_content_sha256": "385d73a51d5f8f46afcd2fa719be6e8d45bca10bc06b9f8c4a71f8f4d960c74d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قبولی در آزمون دکتری پژوهش محور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/",
+      "legacy_route": "/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "81ebb8eb5dff13bebbff0daf84fd31cf043bb2f5",
+      "source_content_sha256": "c5f6b0fc4cc4f2fccca75520c3163a266111f36f8162125878ceb679f7018889",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قبولی مرحله دوم آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قسط_بندی_شهریه_دکتری_آزاد/",
+      "legacy_route": "/hashtags/قسط_بندی_شهریه_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قسط_بندی_شهریه_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "80bdfa696277a11a3538ecc5b1ac9827aece922e",
+      "source_content_sha256": "61040a2d989a3c407880c2273575c402ee35df1f1ec91654c155f447b55407c2",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قسط_بندی_شهریه_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قسط بندی شهریه دکتری آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قیمت_آزمون_زبان_تولیمو/",
+      "legacy_route": "/hashtags/قیمت_آزمون_زبان_تولیمو/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_آزمون_زبان_تولیمو/page-data.json",
+      "source_blob_sha": "c6683208d127ad33b64bee366cc5707d962fb53e",
+      "source_content_sha256": "f1e8f300b16e8b1072ee15e4a3edcff2aa9bedbe87c0630a2bc119f4d8486cdb",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قیمت_آزمون_زبان_تولیمو/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قیمت آزمون زبان تولیمو",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قیمت_کارگاه_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/قیمت_کارگاه_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کارگاه_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "97ae57ac640b159c702b8203dfc0125136e7b613",
+      "source_content_sha256": "375e5f8aeb1fb339cfe710957b24dafbdce0668c198afa50d1922aab8305a5bb",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قیمت_کارگاه_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قیمت کارگاه استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قیمت_کتاب_زبان_دکتری/",
+      "legacy_route": "/hashtags/قیمت_کتاب_زبان_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کتاب_زبان_دکتری/page-data.json",
+      "source_blob_sha": "452446a86910d25c582cea7f96a288b70df7c7de",
+      "source_content_sha256": "818b46ff6c763ccfa38747fa0685fae1a784e4bb7c33e0305009d0f0e6e9a8d1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قیمت_کتاب_زبان_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قیمت کتاب زبان دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قیمت_کلاس_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/قیمت_کلاس_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کلاس_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "83a2190bf0360082071517e84fa29c1569fbf6e1",
+      "source_content_sha256": "83d0edef53849f8eb6c4963a3bcf739e6199ba4ce8813e4171a00ed2b745c1c7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قیمت_کلاس_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قیمت کلاس استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/",
+      "legacy_route": "/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "8c7ed0e8cf2e14edce3fa8b6aed135e5a8109013",
+      "source_content_sha256": "c273cbdb06504ea40d9e4a4024fc519fc70148e94c406ca89e9961393d88c7dd",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "قیمت کلاس زبان آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "8b7014d686717b092ca70ba431d4bca3d0d7d412",
+      "source_content_sha256": "7075c933c04f193aa96790b32bc1987746d22df7dfca63fffb07c8b5661e17d4",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "محاسبه نمره قبولی مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
