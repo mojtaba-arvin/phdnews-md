@@ -27,6 +27,7 @@ SCHEMA_FILES = {
     "tag": "taxonomy-term-v1.schema.json",
     "topic": "taxonomy-term-v1.schema.json",
     "relationship": "relationship-v1.schema.json",
+    "page_definition": "page-definition-v1.schema.json",
     "menu": "menu-v1.schema.json",
     "icon": "icon-v1.schema.json",
     "icon_map": "icon-map-v1.schema.json",
