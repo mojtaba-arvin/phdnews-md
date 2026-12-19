@@ -299,7 +299,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
                 if normalized(legacy.get(field)) is not None
             ] + (["structured_data"] if raw_structured not in (None, "") else []),
             "legacy_structured_data_valid": legacy_status == "valid",
-            "legacy_structured_data_types": validation.get("types", []) if raw_structured not in (None, "") and isinstance(raw_structured, str) else json_types(legacy_structured),
+            "legacy_structured_data_types": legacy_types,
             "current_disposition": current.get("metadata_disposition"),
             "current_source_record_id": current.get("source_record_id"),
             "current_metadata_inheritance": current.get("metadata_inheritance"),
