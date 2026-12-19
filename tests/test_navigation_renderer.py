@@ -32,6 +32,21 @@ class NavigationRendererTests(unittest.TestCase):
         self.assertFalse(item["destination"]["resolved"])
         self.assertNotIn("href", item["destination"])
 
+    def test_source_active_path_rule_matches_exact_and_containing_paths(self):
+        menu = {
+            "id": "menu:sample", "type": "menu",
+            "items": [{
+                "id": "menu_item:active", "label": "Active", "position": 0,
+                "legacy": {"source_item_path": "/channels/phd-test/", "active_match_rule": "exact_or_contains"},
+            }],
+        }
+        exact = render_menu(menu, {}, {"current_path": "/channels/phd-test/"})
+        nested = render_menu(menu, {}, {"current_path": "/channels/phd-test/page/one/"})
+        other = render_menu(menu, {}, {"current_path": "/channels/interview/"})
+        self.assertTrue(exact["items"][0]["active"])
+        self.assertTrue(nested["items"][0]["active"])
+        self.assertFalse(other["items"][0]["active"])
+
     def test_conditional_visibility_and_commented_out_items(self):
         menu = {
             "id": "menu:sample", "type": "menu",
