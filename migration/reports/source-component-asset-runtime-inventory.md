@@ -91,7 +91,7 @@ Templates: `index.js`, `post.js`, `shared.js`, `status.js`, `topics-archive.js`,
 
 - `_variables.scss` defines a font-size scale, page/timeline max-widths, background/border colors and a set of z-index contracts.
 - Global typography includes Vazir with Arial fallback.
-- `all.module.scss` contains 30 media-query blocks and many component-specific responsive overrides; observed width thresholds include 355, 370, 436, 460, 468, 488, 490, 564, 618, 634, 666, 768, 900, 1120, 1160, 1180, 1300, 1500 and 1720 px.
+- A source-level audit distinguishes actual media queries from width utility declarations in `all.module.scss`: 30 media blocks comprise 25 active and five commented-out blocks. The active blocks contain 17 unique width breakpoints: 315, 355, 370, 436, 460, 468, 490, 564, 666, 768, 900, 1120, 1180, 1300, 1500, 1720 and 2100 px. Three additional widths (320, 618 and 1160 px) occur only in commented-out media rules. The two Sass values `$page-container-max-width: 1300px` and `$timeline-container-max-width: 600px` are sizing tokens, not media breakpoints. Values such as 488px and 634px are component utility widths, not media-query thresholds. Two retina media rules and one standalone-display media rule have no width breakpoint.
 - Responsive behavior is distributed across component styles rather than a single design-token system. Preserve exact selectors and component-level overrides before normalizing tokens.
 
 ## Coverage boundaries
