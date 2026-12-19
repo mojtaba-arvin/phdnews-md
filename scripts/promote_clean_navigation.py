@@ -43,7 +43,7 @@ def canonical_path(identity: str) -> Path:
         "menu": "navigation/menus",
         "icon": "design/icons",
         "icon_map": "design/icon-maps",
-        "relationship": "relationships/navigation",
+        "relationship": "navigation",
         "migration_exception": "exceptions",
     }
     if kind not in folders:
