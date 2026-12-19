@@ -117,8 +117,15 @@ def build():
     proposed = {}
     for path, raw in files.items():
         record, _ = parse_document_from_text(raw, path)
-        if record["id"] in existing or record["id"] in proposed:
-            raise ValueError(f"refusing to overwrite existing canonical identity {record['id']}")
+        if record["id"] in proposed:
+            raise ValueError(f"duplicate proposed canonical identity {record['id']}")
+        if record["id"] in existing:
+            prior, prior_path, prior_body = existing[record["id"]]
+            if prior != record or prior_body.strip():
+                raise ValueError(f"refusing to overwrite differing canonical identity {record['id']}")
+            expected_path = ROOT / "database" / path
+            if prior_path != expected_path:
+                raise ValueError(f"canonical identity {record['id']} exists at unexpected path {prior_path}")
         schema_errors = validate_record(record, path, schemas, registry)
         if schema_errors:
             raise ValueError("; ".join(schema_errors))
