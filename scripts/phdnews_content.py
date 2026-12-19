@@ -26,6 +26,9 @@ SCHEMA_FILES = {
     "icon": "icon-v1.schema.json",
     "icon_map": "icon-map-v1.schema.json",
     "migration_exception": "migration-exception-v1.schema.json",
+    "design_token": "design-token-v1.schema.json",
+    "theme": "theme-v1.schema.json",
+    "responsive_contract": "responsive-contract-v1.schema.json",
 }
 EDITABLE_ARTICLE_FIELDS = {
     "title", "excerpt", "summary", "published_at", "modified_at",
@@ -157,6 +160,13 @@ def reference_fields(record):
     if record.get("type") == "icon_map":
         for mapping in record.get("mappings", []):
             refs.append(("icon_map.icon_id", mapping.get("icon_id")))
+    if record.get("type") == "theme":
+        for token_value in record.get("token_values", []):
+            refs.append(("theme.token_values.token_id", token_value.get("token_id")))
+    if record.get("type") == "responsive_contract":
+        refs.extend(("responsive_contract.breakpoint_ids", value) for value in (record.get("breakpoint_ids") or []))
+        for rule in record.get("rules", []):
+            refs.extend(("responsive_contract.rules.breakpoint_ids", value) for value in (rule.get("breakpoint_ids") or []))
     for field in ("featured_media_id", "profile_media_id", "parent_id", "thread_root_id", "commented_on_id"):
         if record.get(field): refs.append((field, record[field]))
     author_id = (record.get("author") or {}).get("author_id")
@@ -178,6 +188,9 @@ def validate_references(record, records, path):
         "seo.twitter.image_id": "media_asset:",
         "parent_id": "discussion_entry:", "thread_root_id": "discussion_entry:",
         "author.author_id": "author:", "menu.icon_id": "icon:", "icon_map.icon_id": "icon:",
+        "theme.token_values.token_id": "design_token:",
+        "responsive_contract.breakpoint_ids": "design_token:",
+        "responsive_contract.rules.breakpoint_ids": "design_token:",
     }
     for field, target_id in reference_fields(record):
         target = records.get(target_id)
@@ -230,7 +243,9 @@ def validate_dataset(allow_unknown_types=False):
 
 def target_path(kind, suffix):
     folders = {"article": "articles", "discussion_entry": "discussions",
-               "tag": "taxonomy/tags", "category": "taxonomy/categories", "topic": "taxonomy/topics"}
+               "tag": "taxonomy/tags", "category": "taxonomy/categories", "topic": "taxonomy/topics",
+               "design_token": "design/tokens", "theme": "design/themes",
+               "responsive_contract": "design/responsive-contracts"}
     if kind not in folders: raise ContentError(f"unsupported create type: {kind}")
     return CONTENT / folders[kind] / f"{suffix}.md"
 
