@@ -1,0 +1,941 @@
+{
+  "start": 134,
+  "routes": [
+    {
+      "route": "/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/",
+      "legacy_route": "/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/page-data.json",
+      "source_blob_sha": "a0c76a620ae0c318166e1bfe03d4a36f61b0682f",
+      "source_content_sha256": "e81a54e75cb028c9fd6314e10e09c9e23adc9b79c20a09db450a61d596262a1e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری دانشگاه هرمزگان بندرعباس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/",
+      "legacy_route": "/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/page-data.json",
+      "source_blob_sha": "cc07db228d9d785445e0d327f597b3595489ae6e",
+      "source_content_sha256": "6c592982880b436ad3adfc3134980e8b9faf89ac01c6dc29038531613048cb8d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری مشاوره بصورت بدون آزمون",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/",
+      "legacy_route": "/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/page-data.json",
+      "source_blob_sha": "c3f70039f38ae01b8177390bcabb754123ca817e",
+      "source_content_sha256": "91548073e97ddd3e307219becac494971c41c909306380f6dbf68f87d41ae995",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری وزارت بهداشت دانشگاه آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رازهای_تست_زنی_کنکور_دکتری/",
+      "legacy_route": "/hashtags/رازهای_تست_زنی_کنکور_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رازهای_تست_زنی_کنکور_دکتری/page-data.json",
+      "source_blob_sha": "2a64cc4cfdf2d140fc62d6d89c7724d06d4a9509",
+      "source_content_sha256": "20bb925487f48a734a34ba5b28c0ed96b03baac7cf138e452d2e0793cf07cac7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رازهای_تست_زنی_کنکور_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رازهای تست زنی کنکور دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/",
+      "legacy_route": "/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/page-data.json",
+      "source_blob_sha": "22609218308def2daded57bca04218ab84c9a5d4",
+      "source_content_sha256": "1ad2686837e899e73ceb51cd62c9809931f238ad35308293004f5d6dcaca0294",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رتبه برتر دکتری روانشناسی بالینی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/",
+      "legacy_route": "/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/page-data.json",
+      "source_blob_sha": "19413dcdb80887d8de6532f33ddd69073d372be2",
+      "source_content_sha256": "043954f44d22263dbc7921ec951c845f560a35926a6dd882ae501288645e8f16",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رتبه های برتر دکتری مدیریت بازرگانی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/",
+      "legacy_route": "/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/page-data.json",
+      "source_blob_sha": "44bb3a0f9e13775acf4cc7506cdb63f9f2eb8579",
+      "source_content_sha256": "dbc0789a059af142f78cefcaeafb05ce65e82b207a0ac9a30a8949915a2cb9cd",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رتبه های برتر کنکور دکتری ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "برای قبولی در آزمون دکتری ۱۴۰۲ نیاز به مطالعه منابع معرفی شده توسط رتبه های برتر کنکور دکتری ۱۴۰۱ است. اخبار رتبه های تک رقمی در پی اچ دی نیوز منتشر می شود.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/",
+      "legacy_route": "/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/page-data.json",
+      "source_blob_sha": "35b7660c6470be19fa3a5143a651706dc03b9e68",
+      "source_content_sha256": "9f909e405deaf1c20dadddda29f35b6c083895dfc40bd3a3d45f7d393f7a17d6",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رتبه های تک رقمی کنکور دکتری 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/رشته_های_دکتری_شهید_مدنی/",
+      "legacy_route": "/hashtags/رشته_های_دکتری_شهید_مدنی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/رشته_های_دکتری_شهید_مدنی/page-data.json",
+      "source_blob_sha": "6067fa0895adcde058c6530aa7a62bad8ec1a823",
+      "source_content_sha256": "88964e9c8ec0f3173a431901a32e83bd43609b3f51123fd5fbafd62e9b0f5fe6",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/رشته_های_دکتری_شهید_مدنی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "رشته های دکتری شهید مدنی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_آزمون_دکتری_1401/",
+      "legacy_route": "/hashtags/زمان_آزمون_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_آزمون_دکتری_1401/page-data.json",
+      "source_blob_sha": "8aafee011ba12a32d9dab6d7a401542ede988a11",
+      "source_content_sha256": "34e8709f7b889bb3138e635690b7d3dfeee85242ef8acae8ad8bfd9d4d59fbec",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_آزمون_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان آزمون دکتری 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_اعلام_نتایج_دکتری_1401/",
+      "legacy_route": "/hashtags/زمان_اعلام_نتایج_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_اعلام_نتایج_دکتری_1401/page-data.json",
+      "source_blob_sha": "94c1deae40ed39db5419111833c4820fbd525698",
+      "source_content_sha256": "6e90549d33691e1680e4e292edfd7f48738108d6bc6a1bfa61053b1f2199e8ec",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_اعلام_نتایج_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان اعلام نتایج دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان اعلام نتایج دکتری ۱۴۰۱ بصورت کارنامه اولیه آزمون دکتری و اسامی رتبه های برتر کنکور دکتری ۱۴۰۱ / زمان اعلام نتایج مرحله دوم آزمون دکتری ۱۴۰۱ چه موقع است؟",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+      "legacy_route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json",
+      "source_blob_sha": "6279148dba9f3282eb5880a8bd6d11421e7b9434",
+      "source_content_sha256": "03fce5207153a875bed940faf70c23ee6e004f472de9cf75d7d6fc7fa07a176a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان انتخاب رشته دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان انتخاب رشته دکتری 1401 کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ بلافاصله بعد از انتشار نتایج اولیه کنکور دکتری ۱۴۰۱ می باشد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/",
+      "legacy_route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/page-data.json",
+      "source_blob_sha": "90b940b9981d232934e1ee005f808fceb782476b",
+      "source_content_sha256": "e4fda8e581e7286cd7092d8316f11ba603e35264f5bdac15ad40b604a8685ea7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "زمان انتخاب رشته دکتری 1401 - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "زمان انتخاب رشته دکتری 1401 کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ بلافاصله بعد از انتشار نتایج اولیه کنکور دکتری ۱۴۰۱ می باشد.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان انتخاب رشته دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان انتخاب رشته دکتری 1401 کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ بلافاصله بعد از انتشار نتایج اولیه کنکور دکتری ۱۴۰۱ می باشد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "legacy_route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json",
+      "source_blob_sha": "a535f840021e91052ec9a90d6dd6aa7ded43066e",
+      "source_content_sha256": "f5bdebef2a0cafc7aeab76b93b0329bec8d1a2c73a47f0f9f6ffc81b5b15dfc7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ چه موقع است؟  از ابتدای اردیبهشت آغاز می شود. زمان انتخاب رشته برای دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "legacy_route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/page-data.json",
+      "source_blob_sha": "a6d435088a8c2245e35fc5aeced400c71a851821",
+      "source_content_sha256": "570990281aaebc84687cc1d329e75c3f00800f6262a2856ece64c87d3e5f0565",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ چه موقع است؟  از ابتدای اردیبهشت آغاز می شود. زمان انتخاب رشته برای دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ چه موقع است؟  از ابتدای اردیبهشت آغاز می شود. زمان انتخاب رشته برای دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_1401/",
+      "legacy_route": "/hashtags/زمان_برگزاری_آزمون_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_1401/page-data.json",
+      "source_blob_sha": "83a8cc9fc3e15db55bc2e37ceea2ba6a625a87ac",
+      "source_content_sha256": "3eba58e03f9cef7d0019ba501aea98ceda1996e3283869db939b9fd601a701aa",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_برگزاری_آزمون_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان برگزاری آزمون دکتری 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/",
+      "legacy_route": "/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/page-data.json",
+      "source_blob_sha": "c12a35563bd52209da0f331a1479f3a0c260989d",
+      "source_content_sha256": "e5d15806883d9752a219391ef5e48e644b708f6db9a06ee404d6c7a48dbde5c9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "زمان برگزاری آزمون دکتری ۱۴۰۲",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "در صورتی که قصد شرکت در کنکور دکتری سال ۱۴۰۲ را دارید، از زمان برگزاری آزمون دکتری ۱۴۰۲ در سایت پی اچ دی نیوز باخبر شوید. تاریخ آزمون دکتری چه زمانیه؟",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
