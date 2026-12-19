@@ -29,6 +29,8 @@ SCHEMA_FILES = {
     "design_token": "design-token-v1.schema.json",
     "theme": "theme-v1.schema.json",
     "responsive_contract": "responsive-contract-v1.schema.json",
+    "creative": "creative-v1.schema.json",
+    "placement": "placement-v1.schema.json",
 }
 EDITABLE_ARTICLE_FIELDS = {
     "title", "excerpt", "summary", "published_at", "modified_at",
@@ -153,6 +155,9 @@ def reference_fields(record):
     refs = []
     for field in ("author_ids", "category_ids", "tag_ids", "topic_ids", "media_ids", "parent_ids"):
         refs.extend((field, value) for value in (record.get(field) or []))
+    if record.get("type") == "placement":
+        refs.extend(("placement.creative_ids", value) for value in (record.get("creative_ids") or []))
+        refs.extend(("placement.campaign_ids", value) for value in (record.get("campaign_ids") or []))
     if record.get("type") == "menu":
         for item in record.get("items", []):
             if item.get("icon_id"):
@@ -191,6 +196,7 @@ def validate_references(record, records, path):
         "theme.token_values.token_id": "design_token:",
         "responsive_contract.breakpoint_ids": "design_token:",
         "responsive_contract.rules.breakpoint_ids": "design_token:",
+        "placement.creative_ids": "creative:", "placement.campaign_ids": "campaign:",
     }
     for field, target_id in reference_fields(record):
         target = records.get(target_id)
