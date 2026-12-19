@@ -79,13 +79,13 @@ def canonical_path(record: dict) -> Path:
         "design_token": "design/tokens",
         "theme": "design/themes",
         "responsive_contract": "design/responsive-contracts",
-        "relationship": "relationships/design",
     }
-    if kind not in folders:
-        raise PromotionError(f"unsupported design-system record type: {kind}")
-    root = ROOT / "database" / folders[kind]
     if kind == "relationship":
-        root = ROOT / folders[kind]
+        root = ROOT / "database" / "relationships" / "design"
+    else:
+        if kind not in folders:
+            raise PromotionError(f"unsupported design-system record type: {kind}")
+        root = ROOT / "database" / "records" / folders[kind]
     return root / f"{suffix}.md"
 
 
@@ -231,6 +231,15 @@ def build_plan():
             })
             rule.setdefault("breakpoint_ids", []).append(token_id)
     active_breakpoint_ids = sorted(breakpoint_occurrences)
+    active_condition_set = {
+        (condition["dimension"], condition["value"], condition["unit"])
+        for rule in active_rules for condition in rule["width_conditions"]
+    }
+    commented_only_widths = sorted({
+        f"{condition['dimension']}-width-{condition['value']}{condition['unit']}"
+        for rule in commented_rules for condition in rule["width_conditions"]
+        if (condition["dimension"], condition["value"], condition["unit"]) not in active_condition_set
+    })
     if len(active_breakpoint_ids) != 17:
         raise PromotionError(f"expected 17 active style-module width breakpoints, found {len(active_breakpoint_ids)}")
     for rule in active_rules + commented_rules:
@@ -520,16 +529,6 @@ def build_plan():
                 raise PromotionError("\n".join(errors))
 
     categories = Counter(record["category"] for record in token_records)
-    commented_only = sorted({
-        condition["value"] + condition["unit"]
-        for rule in commented_rules
-        for condition in rule.get("width_conditions", [])
-        if not any(
-            condition["value"] + condition["unit"] == token_by_id[token_id]["value"]
-            and condition["dimension"] == token_by_id[token_id]["legacy"].get("dimension", "max-width").split("-")[0]
-            for token_id in active_breakpoint_ids
-        )
-    })
     report = {
         "source": {
             "source_repository": "p1458/phdnews",
@@ -565,7 +564,7 @@ def build_plan():
             "style_module_media_blocks": {"total": len(media_rules), "active": len(active_rules), "commented_out": len(commented_rules)},
             "style_module_active_breakpoints": len(active_breakpoint_ids),
             "navigation_breakpoints": len(navigation_breakpoint_ids),
-            "commented_only_widths": commented_only,
+            "commented_only_widths": commented_only_widths,
             "vendor_media_exclusions": vendor_media_exclusions,
         },
         "relationships": {
