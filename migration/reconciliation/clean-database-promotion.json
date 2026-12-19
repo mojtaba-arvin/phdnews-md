@@ -11,13 +11,14 @@
     "media_asset": 78,
     "menu": 4,
     "migration_exception": 10,
+    "page_definition": 2,
     "placement": 38,
     "relationship": 314,
     "responsive_contract": 2,
     "tag": 255,
     "theme": 1
   },
-  "canonical_record_count_after": 1026,
+  "canonical_record_count_after": 1028,
   "generated_file_count": 382,
   "input_sha256": "9ffbe00d9daa3439463032b877ef7d5bcef5a453b10b458fafef078cadb28ffa",
   "promoted_record_count": 382,
@@ -39,6 +40,6 @@
     "body_link_errors": 0,
     "reference_errors": 0,
     "schema_errors": 0,
-    "validated_records": 1026
+    "validated_records": 1028
   }
 }

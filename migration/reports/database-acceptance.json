@@ -33,17 +33,18 @@
     "icons": 154,
     "media_assets": 78,
     "menus": 4,
-    "migration_exceptions": 10,
+    "migration_exceptions": 0,
+    "page_definitions": 2,
     "placements": 38,
-    "record_family_count": 712,
-    "relationship_count": 314,
+    "record_family_count": 704,
+    "relationship_count": 324,
     "responsive_contracts": 2,
     "tags": 255,
     "taxonomy_total": 268,
     "themes": 1,
-    "total_canonical_records_excluding_relationships": 712,
-    "total_canonical_records_including_relationships": 1026,
-    "total_canonical_relationships": 314,
+    "total_canonical_records_excluding_relationships": 704,
+    "total_canonical_records_including_relationships": 1028,
+    "total_canonical_relationships": 324,
     "type_counts": {
       "article": 33,
       "author": 3,
@@ -55,9 +56,9 @@
       "icon_map": 1,
       "media_asset": 78,
       "menu": 4,
-      "migration_exception": 10,
+      "page_definition": 2,
       "placement": 38,
-      "relationship": 314,
+      "relationship": 324,
       "responsive_contract": 2,
       "tag": 255,
       "theme": 1
@@ -65,12 +66,12 @@
   },
   "checks": {
     "canonical_markdown_database": {
-      "record_family_count": 712,
+      "record_family_count": 704,
       "reference_errors": 0,
-      "relationship_count": 314,
+      "relationship_count": 324,
       "schema_errors": 0,
       "status": "passed",
-      "total_count": 1026,
+      "total_count": 1028,
       "type_counts": {
         "article": 33,
         "author": 3,
@@ -82,9 +83,9 @@
         "icon_map": 1,
         "media_asset": 78,
         "menu": 4,
-        "migration_exception": 10,
+        "page_definition": 2,
         "placement": 38,
-        "relationship": 314,
+        "relationship": 324,
         "responsive_contract": 2,
         "tag": 255,
         "theme": 1
@@ -119,7 +120,7 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 671
+      "test_count": 673
     },
     "staged_additional_projection": {
       "creatives": 14,

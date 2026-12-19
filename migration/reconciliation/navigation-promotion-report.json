@@ -6,9 +6,11 @@
     "internal_destinations_checked": 34,
     "menu_records": 4,
     "normalized_sibling_groups": 1,
-    "resolved_destination_relationships": 24,
-    "typed_relationship_records": 193,
-    "unresolved_destination_exceptions": 10,
+    "resolved_destination_relationships": 34,
+    "resolved_page_definition_targets": 10,
+    "retired_navigation_exceptions": 10,
+    "typed_relationship_records": 203,
+    "unresolved_destination_exceptions": 0,
     "unresolved_icon_exceptions": 0,
     "unresolved_route_exceptions": 0
   },
@@ -36,6 +38,48 @@
       "parent_id": "menu_item:footer-group-05-disclosure-01",
       "rule": "stable_extraction_order_with_original_positions_retained",
       "source_path": "content/menus/footer.md"
+    }
+  ],
+  "retired_exceptions": [
+    {
+      "id": "migration_exception:0bfec06b3707158c8bbc6eef",
+      "path": "database/records/exceptions/0bfec06b3707158c8bbc6eef.md"
+    },
+    {
+      "id": "migration_exception:1a005394364273dc4a11c383",
+      "path": "database/records/exceptions/1a005394364273dc4a11c383.md"
+    },
+    {
+      "id": "migration_exception:29608b47ff21f5475eb14045",
+      "path": "database/records/exceptions/29608b47ff21f5475eb14045.md"
+    },
+    {
+      "id": "migration_exception:8af9b8a2f6fb7b5d8a95d9fb",
+      "path": "database/records/exceptions/8af9b8a2f6fb7b5d8a95d9fb.md"
+    },
+    {
+      "id": "migration_exception:a33d358aa1939bfb573a44c9",
+      "path": "database/records/exceptions/a33d358aa1939bfb573a44c9.md"
+    },
+    {
+      "id": "migration_exception:b6f6df3a6c5df54431e49f1d",
+      "path": "database/records/exceptions/b6f6df3a6c5df54431e49f1d.md"
+    },
+    {
+      "id": "migration_exception:bd8703f79ffe2518f05072b7",
+      "path": "database/records/exceptions/bd8703f79ffe2518f05072b7.md"
+    },
+    {
+      "id": "migration_exception:e5659e6152c615cfdae0e962",
+      "path": "database/records/exceptions/e5659e6152c615cfdae0e962.md"
+    },
+    {
+      "id": "migration_exception:f138dde1bfc549c1b0b8e386",
+      "path": "database/records/exceptions/f138dde1bfc549c1b0b8e386.md"
+    },
+    {
+      "id": "migration_exception:f2e9a4dbc717d18feb5fb8b9",
+      "path": "database/records/exceptions/f2e9a4dbc717d18feb5fb8b9.md"
     }
   ],
   "route_checks": [
@@ -381,7 +425,7 @@
     }
   ],
   "schema_version": 1,
-  "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
+  "scope": "Source-backed menu trees and icon mappings are canonicalized. Resolved destinations are typed references; any remaining unresolved targets stay explicit exceptions. No destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
   "source_inventory": {
     "active_nav_item_call_sites": 24,
     "active_path_rule": "fw-600 default; non-exact path also active when currentPath includes itemPath",
@@ -412,78 +456,7 @@
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
   "status": "passed",
-  "unresolved_destinations": [
-    {
-      "menu_id": "menu:footer-actions",
-      "menu_item_id": "menu_item:footer-action-05",
-      "source_path": "content/menus/footer-actions.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-01",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-03",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-01",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-03",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-04",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-01",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-02",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:footer",
-      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-03",
-      "source_path": "content/menus/footer.md",
-      "target_id": "page:home",
-      "target_type": "page_definition"
-    },
-    {
-      "menu_id": "menu:primary",
-      "menu_item_id": "menu_item:primary-05",
-      "source_path": "content/menus/primary.md",
-      "target_id": "page:topics",
-      "target_type": "page_definition"
-    }
-  ],
+  "unresolved_destinations": [],
   "unresolved_icons": [],
   "unresolved_routes": [],
   "validation": {
