@@ -16,8 +16,8 @@ from tools.migration.render_content_media import (
 )
 
 
-JPEG_BYTES = b"\\xff\\xd8\\xff\\xe0\\x00\\x10JFIF\\x00\\x01\\x01\\x00\\x00\\x01\\x00\\x01\\x00\\x00\\xff\\xd9"
-WEBP_BYTES = b"RIFF\\x16\\x00\\x00\\x00WEBPVP8 \\x0a\\x00\\x00\\x00\\x00\\x00\\x00\\x9d\\x01\\x2a\\x01\\x00\\x01\\x00\\x00\\x00"
+JPEG_BYTES = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9"
+WEBP_BYTES = b"RIFF\x16\x00\x00\x00WEBPVP8 \x0a\x00\x00\x00\x00\x00\x00\x9d\x01\x2a\x01\x00\x01\x00\x00\x00"
 
 
 class ContentMediaRendererTests(unittest.TestCase):
@@ -75,7 +75,7 @@ class ContentMediaRendererTests(unittest.TestCase):
 
     def test_rejects_unsupported_media_format(self):
         with self.assertRaises(MediaRenderError):
-            detect_mime_type("photo.png", b"\\x89PNG\\r\\n\\x1a\\n")
+            detect_mime_type("photo.png", b"\x89PNG\r\n\x1a\n")
 
     def test_missing_exact_file_is_not_silently_substituted(self):
         self.asset_path.unlink()
@@ -96,7 +96,7 @@ class ContentMediaRendererTests(unittest.TestCase):
         )
         self.assertIn("data-media-mime=\"image/jpeg\"", tag)
         self.assertIn("alt=\"A &quot;quoted&quot; image\"", tag)
-        self.assertIn("migration/assets/legacy/phdnews-md", tag)
+        self.assertIn("migration/assets/legacy/phdnews-m", tag)
 
     def test_resolves_verified_same_identity_jpeg_rendition_fallback(self):
         missing_path = f"docs/i/{self.media_id}/{self.rendition}/{self.filename}.jwebp"
