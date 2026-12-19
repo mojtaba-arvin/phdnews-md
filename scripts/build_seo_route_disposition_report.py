@@ -114,6 +114,7 @@ def build_report(root: Path = ROOT) -> dict:
             "canonical_url": None,
             "robots": "noindex,follow",
             "sitemap_eligible": False,
+            "news_sitemap_eligible": False,
             "reason": "canonical_record_not_approved_for_publication",
         }
         if family == "article_post" and key:

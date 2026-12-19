@@ -198,6 +198,12 @@ jobs:
       - name: Generate deterministic SEO route disposition report
         run: python3 scripts/build_seo_route_disposition_report.py
 
+      - name: Generate sitemap, news-sitemap, and RSS feed dispositions
+        run: make seo-discovery-artifacts
+
+      - name: Verify deterministic SEO discovery outputs
+        run: make seo-discovery-artifacts-check
+
       - name: Check all generated reports for whitespace errors
         run: git diff --check
 

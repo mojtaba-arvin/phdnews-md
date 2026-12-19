@@ -53,7 +53,9 @@ class SeoRouteDispositionTests(unittest.TestCase):
         self.assertEqual(summary["index_count"], 0)
         self.assertEqual(summary["noindex_count"], 421)
         self.assertEqual(summary["sitemap_eligible_count"], 0)
+        self.assertEqual(summary["news_sitemap_eligible_count"], 0)
         self.assertTrue(all(not item["sitemap_eligible"] for item in report["routes"]))
+        self.assertTrue(all(not item["news_sitemap_eligible"] for item in report["routes"]))
         self.assertTrue(all(item["robots"].startswith("noindex") for item in report["routes"]))
 
     def test_report_is_deterministic(self):
