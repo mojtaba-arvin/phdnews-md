@@ -475,6 +475,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
             "typed_relationship_records": len(relationships),
             "resolved_destination_relationships": sum(rel["relationship_type"] == "navigates_to" for rel in relationships),
+            "resolved_page_definition_targets": sum(rel["relationship_type"] == "navigates_to" and rel["to"]["type"] == "page_definition" for rel in relationships),
             "unresolved_destination_exceptions": len(unresolved),
             "normalized_sibling_groups": len(position_normalizations),
             "unresolved_icon_exceptions": len(unresolved_icons),
