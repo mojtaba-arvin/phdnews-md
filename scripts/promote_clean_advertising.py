@@ -235,7 +235,9 @@ def main():
     for path, raw in expected.items():
         target = Path(path)
         if target.exists():
-            raise SystemExit(f"refusing to overwrite {target}")
+            if target.read_text(encoding="utf-8") != raw:
+                raise SystemExit(f"refusing to overwrite differing canonical file {target}")
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(raw, encoding="utf-8")
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
