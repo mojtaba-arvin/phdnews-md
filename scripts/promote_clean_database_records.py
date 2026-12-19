@@ -45,7 +45,7 @@ def source_files(root: Path) -> dict[str, list[Path]]:
     staged = root / "migration/intermediate/markdown-converted"
     site_settings = []
     for path in sorted((root / "content/site-settings").glob("*.md")):
-        if not path.read_text(encoding="utf-8").startswith("---\\n"):
+        if not path.read_text(encoding="utf-8").startswith("---\n"):
             continue
         record, _body = content.parse_document(path)
         if record.get("type") == "site_setting" and record.get("key") in SEO_RSS_SETTING_KEYS:
