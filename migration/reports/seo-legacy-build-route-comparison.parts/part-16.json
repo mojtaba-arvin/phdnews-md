@@ -1,0 +1,886 @@
+{
+  "start": 270,
+  "routes": [
+    {
+      "route": "/hashtags/پذیرش_دکتری_استعداد_درخشان/",
+      "legacy_route": "/hashtags/پذیرش_دکتری_استعداد_درخشان/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پذیرش_دکتری_استعداد_درخشان/page-data.json",
+      "source_blob_sha": "cd1503233473861999c365e77250fcf959e0b9b3",
+      "source_content_sha256": "497c249867fec38935d091df8b07ab6c789f1f6f2a98678cf21f4afcd1c179f0",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پذیرش_دکتری_استعداد_درخشان/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پذیرش دکتری استعداد درخشان",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/",
+      "legacy_route": "/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/page-data.json",
+      "source_blob_sha": "55e66d68c4d5da432a21a7c4a8bcd37ba943d0e7",
+      "source_content_sha256": "0d7b1619dea0a97e253abf8b8eb9a62a42cb4bcd65ab3c919a16da50feaa2113",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پرداخت هزینه مصاحبه دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/",
+      "legacy_route": "/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/page-data.json",
+      "source_blob_sha": "c28ce64b0a015b2f2b3085e0846f6eaa6d991d63",
+      "source_content_sha256": "7accdcbc75d70183acf34c5b402f78a3907ea29a4e1d1e38d8efd5c2f2d2b9cf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پرفروش ترین کتاب زبان دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پسادکتری_به_جای_سربازی/",
+      "legacy_route": "/hashtags/پسادکتری_به_جای_سربازی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پسادکتری_به_جای_سربازی/page-data.json",
+      "source_blob_sha": "0c1efe4ec1d63581fc761c233ec018b2ab59f408",
+      "source_content_sha256": "045003c65dbc1d5b6e37aacd0c2b493a9a669e71bbc5f9fa3893a668d9246c3d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پسادکتری_به_جای_سربازی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پسادکتری به جای سربازی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پسادکتری_یعنی_چه/",
+      "legacy_route": "/hashtags/پسادکتری_یعنی_چه/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پسادکتری_یعنی_چه/page-data.json",
+      "source_blob_sha": "c0dca692680bb41044c7f4f5d05cbed766890315",
+      "source_content_sha256": "6cd13286d7b0870f41330aa66366b0d2eb64ffa5e6ba77a1e1ba464315ef1e5f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پسادکتری_یعنی_چه/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پسادکتری یعنی چه",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "ba4ddc0ab7ca31fcc07be56935afcd41a97e3607",
+      "source_content_sha256": "723c4d7e5f6093fceb4b772dc9212dea4213faf8721969852b074e7d0a8def09",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پیشنهاد مدرک زبان مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/",
+      "legacy_route": "/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/page-data.json",
+      "source_blob_sha": "d309c0cdbc9715e446e2b55c83fa86a93b854144",
+      "source_content_sha256": "db06993e55fd5be40ac6917c5a3ca494584c9362f26376ab15770da21932a8e1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پیشنهاد منابع استعداد تحصیلی 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/",
+      "legacy_route": "/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/page-data.json",
+      "source_blob_sha": "0f08a36277e1560c27e489a0606c298c507a4e6e",
+      "source_content_sha256": "b2babbb232c592c3a0cde2149fb0d58605ef66660594a1d3047d331fa6388363",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "پیشنهاد کلاس استعداد تحصیلی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/چاپ_رایگان_مقالات_در_isi/",
+      "legacy_route": "/hashtags/چاپ_رایگان_مقالات_در_isi/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_رایگان_مقالات_در_isi/page-data.json",
+      "source_blob_sha": "1076f037cf719e016ee71128167c8ab303a571db",
+      "source_content_sha256": "97204aef8efaeb530a3fdd4e18f3bbd29b6c4bf26fbcffd51bfd733dab586cf1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/چاپ_رایگان_مقالات_در_isi/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "چاپ رایگان مقالات در ISI",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/",
+      "legacy_route": "/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/page-data.json",
+      "source_blob_sha": "34fbaa0a8a79f790469b6f5a47c074443071ded2",
+      "source_content_sha256": "c1ab306943e044501f8e3a3f889ab20912abac92a6883c5326467bfe94d7f6dc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "چاپ کتاب از روی پایان نامه ارشد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/",
+      "legacy_route": "/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/page-data.json",
+      "source_blob_sha": "864b5b8792fb14d67e79ae51265eb34b3ecf07cd",
+      "source_content_sha256": "1924168387b80ed7fc5acccb6a954824cddc89e57c72f2a8e14d606aa7c3abc3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "چاپ کتاب برای تقویت رزومه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "c7c2009eb274ed7ba714a19bfea722cdc554e9fc",
+      "source_content_sha256": "9adc59dc49c8f3d263802396a685b4737b6665011a2e5f4c6d279ac3f67a4421",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "چاپ کتاب مرجع برای مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کارت_آزمون_دکتری_1401/",
+      "legacy_route": "/hashtags/کارت_آزمون_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کارت_آزمون_دکتری_1401/page-data.json",
+      "source_blob_sha": "656998b845783c0010b1d53e09250998e1fb07f0",
+      "source_content_sha256": "495f5e892759ab39467dd8e45559280a0cf3af02ba335203270f230d95b3f78e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کارت_آزمون_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کارت آزمون دکتری 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/",
+      "legacy_route": "/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/page-data.json",
+      "source_blob_sha": "71b174e3d19c4001d9823d20ac049e3cf070df2f",
+      "source_content_sha256": "cedaa883318277721cde9fd784200adcdc2de1549c5f6a8e14cb649691eb689b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کارنامه اولیه آزمون دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کارنامه اولیه آزمون دکتری ۱۴۰۱ چه زمانی منتشر می شود؟ کارنامه کنکور دکتری ۱۴۰۱ در روزهای پایانی فرودین ماه و یا ابتدای اردیبهشت منتشر می شود.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کارنامه_رتبه_برتر_دکتری_1401/",
+      "legacy_route": "/hashtags/کارنامه_رتبه_برتر_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کارنامه_رتبه_برتر_دکتری_1401/page-data.json",
+      "source_blob_sha": "68fae929446c0dae8cf3c392b9a066c4d9eb9fba",
+      "source_content_sha256": "f4233464b581b30039738bba900cad53963b63236043881927896a9869c5f6ef",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کارنامه_رتبه_برتر_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کارنامه رتبه برتر دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "رتبه های برتر آزمون دکتری ۱۴۰۱ می توانند کارنامه خود را برای انتشار در پی اچ دی نیوز ( PhdNews.ir ) از طریق اینستاگرام ارسال کنند. مزایای رتبه تک رقمی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کاهش_سهم_کنکور_دکتری_1402/",
+      "legacy_route": "/hashtags/کاهش_سهم_کنکور_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کاهش_سهم_کنکور_دکتری_1402/page-data.json",
+      "source_blob_sha": "ff1a2eabce532d8a9cdbbd544aac48e5c8bb7047",
+      "source_content_sha256": "5f3620a0a57322a932918928232a35f51bba7bb14e634d628acd83766b6d6234",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کاهش_سهم_کنکور_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کاهش سهم کنکور دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/",
+      "legacy_route": "/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/page-data.json",
+      "source_blob_sha": "2d960603e118506a0ef56951b760582613c9cb7b",
+      "source_content_sha256": "2c9010044195fd0aedfd4ca4080e03cb8f1d79df98676e9b24742c37763ac51c",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کتاب مرجع در مصاحبه دکتری چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
