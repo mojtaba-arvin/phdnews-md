@@ -565,6 +565,11 @@ def build_plan():
             "responsive_breakpoint_relationships": len(relationships) - len(token_records),
         },
         "exclusions": {
+            "misclassified_staging_breakpoint_records": [
+                {"staging_id": source_id, "canonical_sizing_id": mapping["id"],
+                 "disposition": "deduplicated into the existing Sass sizing token"}
+                for source_id, mapping in sorted(SIZING_REMAP.items())
+            ],
             "vendor_scss_files": [item["path"] for item in vendor_files],
             "commented_out_media_rules": [
                 {"source_path": STYLE_MODULE_PATH, "line_start": rule["line_start"], "query": rule["query"]}
