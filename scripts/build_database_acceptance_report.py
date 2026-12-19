@@ -30,6 +30,7 @@ EXPECTED_CANONICAL_COUNTS = {
     "design_token": 61,
     "theme": 1,
     "responsive_contract": 2,
+    "site_setting": 11,
     "relationship": 314,
 }
 
@@ -117,9 +118,9 @@ def build_report(
         canonical_inventory.get("schema_errors") == 0
         and canonical_inventory.get("reference_errors") == 0
         and canonical_counts == EXPECTED_CANONICAL_COUNTS
-        and canonical_inventory.get("record_family_count") == 712
+        and canonical_inventory.get("record_family_count") == 723
         and canonical_inventory.get("relationship_count") == 314
-        and canonical_inventory.get("total_count") == 1026
+        and canonical_inventory.get("total_count") == 1037
     )
     design_tokens = design_report.get("tokens", {})
     design_theme = design_report.get("theme", {})
@@ -238,6 +239,7 @@ def build_report(
             "design_tokens": canonical_counts.get("design_token", 0),
             "themes": canonical_counts.get("theme", 0),
             "responsive_contracts": canonical_counts.get("responsive_contract", 0),
+            "site_settings": canonical_counts.get("site_setting", 0),
             "record_family_count": canonical_inventory.get("record_family_count", 0),
             "relationship_count": canonical_inventory.get("relationship_count", 0),
             "total_canonical_records_excluding_relationships": canonical_inventory.get("record_family_count", 0),
