@@ -12,7 +12,7 @@ POLICY_ID = "phdnews-content-security"
 POLICY_VERSION = 1
 
 STANDARD_SCHEMES = {"http", "https", "mailto", "tel", "phdnews"}
-USER_GENERATED_SCHEMES = {"https", "phdnews"}
+USER_GENERATED_SCHEMES = {"http", "https", "phdnews"}
 TYPED_MEDIA = re.compile(r"^phdnews://media/[A-Za-z0-9._-]+$")
 TYPED_LINK = re.compile(
     r"^phdnews://(?:tag|category|article|media)/[A-Za-z0-9._-]+"
