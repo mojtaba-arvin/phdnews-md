@@ -1,0 +1,999 @@
+{
+  "start": 236,
+  "routes": [
+    {
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/",
+      "legacy_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/page-data.json",
+      "source_blob_sha": "7880323041eba9bb7c52ff753cb0379bf2e361f3",
+      "source_content_sha256": "13008d652b545756ccd384a6c78c382916ba2b4590ccdac76011facb8634cc33",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401 - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401 تا کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ یک بازه زمانی 4 روزه است که در صورت تمدید با سایت پی اچ دی نیوز PhdNews.ir خبردار شوید!",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "مهلت انتخاب رشته دکتری 1401 تا کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ یک بازه زمانی 4 روزه است که در صورت تمدید با سایت پی اچ دی نیوز PhdNews.ir خبردار شوید!",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "legacy_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json",
+      "source_blob_sha": "048a56c694157db394841f4524a820911090b117",
+      "source_content_sha256": "df389142fb9dd53c90df267a3b4bca87dd22461bca39ed01c95c7107ac6c34ac",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "آیا در زمان تمدید مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ امکان ویرایش وجود دارد؟ ممکن است در زمان تمدید، امکان ویرایش انتخاب رشته دکتری آزاد ۱۴۰۱ فراهم شود.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "legacy_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json",
+      "source_blob_sha": "1c95cd96f0f9c0fcfeef59ce11f85f85a6c287b1",
+      "source_content_sha256": "065ad6cf664cd04db6a3fc9e64931376fcea26327c42ce2caf9367246ef10c5a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "مهلت انتخاب رشته دکتری دانشگاه آزاد - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "آیا در زمان تمدید مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ امکان ویرایش وجود دارد؟ ممکن است در زمان تمدید، امکان ویرایش انتخاب رشته دکتری آزاد ۱۴۰۱ فراهم شود.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "مهلت انتخاب رشته دکتری دانشگاه آزاد",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "آیا در زمان تمدید مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ امکان ویرایش وجود دارد؟ ممکن است در زمان تمدید، امکان ویرایش انتخاب رشته دکتری آزاد ۱۴۰۱ فراهم شود.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/",
+      "legacy_route": "/hashtags/نتایج_انتخاب_رشته_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page-data.json",
+      "source_blob_sha": "9709c0b97e0c943941ba8ccaa1bc80e260378596",
+      "source_content_sha256": "143cce540636bf279bc05f2bd75128e572eaf5cdecbf72d4ddf131a51aec1fbf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ : افرادی که در رشته محل‌های انتخابی حدنصاب نمره لازم را در کارنامه انتخاب رشته دکتری ۱۴۰۱ کسب کنند به مصاحبه دکتری دعوت میشوند",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/",
+      "legacy_route": "/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/page-data.json",
+      "source_blob_sha": "1637ea1b3813e09036fda25ffe6396ebb2748b99",
+      "source_content_sha256": "f712eb2f893f078062ae01bf5b741399eb4611cf6caedc228faf2c7682219948",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ : افرادی که در رشته محل‌های انتخابی حدنصاب نمره لازم را در کارنامه انتخاب رشته دکتری ۱۴۰۱ کسب کنند به مصاحبه دکتری دعوت میشوند",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ : افرادی که در رشته محل‌های انتخابی حدنصاب نمره لازم را در کارنامه انتخاب رشته دکتری ۱۴۰۱ کسب کنند به مصاحبه دکتری دعوت میشوند",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "legacy_route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json",
+      "source_blob_sha": "52db6d29a986b5ff78ceed46a286a8515e674ca6",
+      "source_content_sha256": "8b46900650ad5a1f0d35a68a036855db86315150ec4cc3fd871ac6663a1eea31",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ کی منتشر میشه؟ جواب انتخاب رشته دکتری آزاد ۱۴۰۱ کمی دیرتر از زمان اعلام نتایج انتخاب رشته دکتری پیام نور و سراسری میاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "legacy_route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/page-data.json",
+      "source_blob_sha": "7bcd5cb302044c33047f65a2329efc73623dcdfb",
+      "source_content_sha256": "d78496e8a3c788956d5206846552dbb245e6899bff010feb5537070e56cd3eba",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ کی منتشر میشه؟ جواب انتخاب رشته دکتری آزاد ۱۴۰۱ کمی دیرتر از زمان اعلام نتایج انتخاب رشته دکتری پیام نور و سراسری میاد",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ کی منتشر میشه؟ جواب انتخاب رشته دکتری آزاد ۱۴۰۱ کمی دیرتر از زمان اعلام نتایج انتخاب رشته دکتری پیام نور و سراسری میاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_دکتری_1401_کی_میاد/",
+      "legacy_route": "/hashtags/نتایج_دکتری_1401_کی_میاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_1401_کی_میاد/page-data.json",
+      "source_blob_sha": "f8f77326301266628dd938be6c436db7dff79d44",
+      "source_content_sha256": "c47b52af9340b9de767a4ba6e077dcbbc49223797f8451cfef46a83ad9f1eccf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_دکتری_1401_کی_میاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج دکتری 1401 کی میاد",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج دکتری 1401 کی میاد و نتایج مصاحبه دکتری ۱۴۰۱ چه موقع اعلام میشه؟ آدرس اینستاگرام پی اچ دی نیوز : phdnews.ir برای پیگیری اخبار دکتری و نتایج مرحله دوم",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/",
+      "legacy_route": "/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/page-data.json",
+      "source_blob_sha": "ae88f2d69cde861919bba4b08c28915f02fd09f6",
+      "source_content_sha256": "a20660c731d29a7f33956264aa2dbecde1a88488c3dd37def8268bb8aea786b5",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج انتخاب رشته دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ چه زمانی منتشر می شود؟ آخر اردیبهشت در azmoon.org و نتایج نهایی دکتری ۱۴۰۱ در شهریور اعلام می شود.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+      "legacy_route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page-data.json",
+      "source_blob_sha": "a22f4580303e39525724b7775ab0242226efa858",
+      "source_content_sha256": "cef08b68a3afc42f13b16b357dffb1fee69218f47be3853631b34564d0a32541",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ کی اعلام می شود؟ کارنامه انتخاب رشته دکتری آزاد ۱۴۰۱ در آخر اردیبهشت بر روی azmoon.org منتشر میشود. چطور زمان مصاحبه با خبر شوم؟",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/",
+      "legacy_route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/page-data.json",
+      "source_blob_sha": "a30391b9e841d122d9a28bb98e81c0945dbe70b4",
+      "source_content_sha256": "a579f9be0b94e715cc29299e2037859dfe760b55e4fbac7088422f6ebd636871",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ کی اعلام می شود؟ کارنامه انتخاب رشته دکتری آزاد ۱۴۰۱ در آخر اردیبهشت بر روی azmoon.org منتشر میشود. چطور زمان مصاحبه با خبر شوم؟",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ کی اعلام می شود؟ کارنامه انتخاب رشته دکتری آزاد ۱۴۰۱ در آخر اردیبهشت بر روی azmoon.org منتشر میشود. چطور زمان مصاحبه با خبر شوم؟",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "893de982a636b95d117713936d9a2d77a4833b48",
+      "source_content_sha256": "619e9d08105f67de201d4557dcd04d0256dbcfd20190f784006cf7313f99d2d3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه امتیاز دهی در مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/",
+      "legacy_route": "/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "6167860526025a25809c1475a05aa33106b096b3",
+      "source_content_sha256": "9b6ce277392638de73e2861864e91ca33b58fb75df8bddf27a31d65e5c3ac5d9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه برگزاری مصاحبه دکتری آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "9c9711d8f267108513f2faf12f0ed949455b1915",
+      "source_content_sha256": "aadf15711a6de3a84b9a69041676329210435f35ce8f5b0d46101c112bc5cc29",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه تعیین حدنصاب مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/",
+      "legacy_route": "/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/page-data.json",
+      "source_blob_sha": "64111fee68da4b0c7ac69f421f8efd12e819c918",
+      "source_content_sha256": "8c949c68ac72c084a47b3dde79dd4b6c40e0196c67281fc41444f55e68529134",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه تهیه طرح واره دکتری پژوهش محور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_ثبت_نام_پسادکتری/",
+      "legacy_route": "/hashtags/نحوه_ثبت_نام_پسادکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_ثبت_نام_پسادکتری/page-data.json",
+      "source_blob_sha": "9a251cc15136d15293ecfa7527b77862a0549c0f",
+      "source_content_sha256": "b56a840b8ab8b029f76c61c2b4d013c41792da414303d98553248206d65dd278",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_ثبت_نام_پسادکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه ثبت نام پسادکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نحوه_دریافت_وام_دکتری_آزاد/",
+      "legacy_route": "/hashtags/نحوه_دریافت_وام_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_دریافت_وام_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "553b5ddc68103ea5f8dc4da305608fac26aab853",
+      "source_content_sha256": "26713906643a65f1a9d56e8e607c18aafbcab2cb314c3018a5042063932445dc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_دریافت_وام_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه دریافت وام دکتری آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
