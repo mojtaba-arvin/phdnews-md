@@ -63,6 +63,12 @@ on:
       - "scripts/reconcile_taxonomy_memberships.py"
       - "tools/migration/render_build_discussion_markdown.py"
       - "schemas/phdnews/**"
+      - "scripts/promote_taxonomy_seo_from_build.py"
+      - "scripts/refresh_seo_legacy_build_route_comparison.py"
+      - "migration/manifests/taxonomy-route-payload-materialization.json"
+      - "migration/snapshots/build/taxonomy-route-payloads/**"
+      - "generated/seo/route-metadata.json"
+      - "migration/reports/seo-legacy-build-route-comparison.json"
       - "migration/intermediate/**"
       - "migration/mappings/**"
       - "tests/**"
@@ -142,6 +148,12 @@ jobs:
       - name: Verify deterministic clean database promotion
         run: make clean-database-check
 
+      - name: Promote source-backed taxonomy SEO metadata from pinned Build payloads
+        run: make taxonomy-seo-promote
+
+      - name: Verify deterministic taxonomy SEO promotion
+        run: make taxonomy-seo-check
+
       - name: Promote discussion entries into the clean database
         run: make discussion-promote
 
@@ -210,6 +222,12 @@ jobs:
       - name: Verify deterministic SEO discovery outputs
         run: make seo-discovery-artifacts-check
 
+      - name: Refresh pinned legacy Build route comparison
+        run: make seo-legacy-build-comparison
+
+      - name: Verify deterministic pinned legacy Build comparison
+        run: make seo-legacy-build-comparison-check
+
       - name: Check all generated reports for whitespace errors
         run: git diff --check
 
@@ -242,6 +260,8 @@ jobs:
           git add migration/reconciliation/design-system-promotion-report.json
           git add migration/reconciliation/advertising-promotion-report.json
           git add migration/reports/seo-route-disposition-report.json
+          git add migration/reconciliation/taxonomy-seo-promotion-report.json
+          git add migration/reports/seo-legacy-build-route-comparison.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
