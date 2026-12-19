@@ -1,9 +1,9 @@
 {
-  "complete_metadata_count": 79,
+  "complete_metadata_count": 107,
   "output": "generated/seo/route-metadata.json",
-  "partial_metadata_count": 222,
+  "partial_metadata_count": 224,
   "route_count": 421,
-  "route_report_sha256": "849403ed43acabc1248baee96a0981f9dbc47f9c8b88d267c69a9442163b2951",
+  "route_report_sha256": "69ce43c0266520988f26fb708b22b3d6da085e4d22f803a5e8a67897fac77a17",
   "schema_version": 1,
   "source": {
     "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
@@ -11,5 +11,5 @@
     "repository": "p1458/phdnews",
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
-  "unavailable_metadata_count": 120
+  "unavailable_metadata_count": 90
 }
