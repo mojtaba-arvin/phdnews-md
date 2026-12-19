@@ -10,9 +10,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from scripts import phdnews_content as content
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import phdnews_content as content
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
 RECORDED_AT = "2026-12-19T00:00:00Z"
