@@ -14,7 +14,7 @@
   },
   "user_generated_content": {
     "record_types": ["discussion_entry"],
-    "link_schemes": ["https", "phdnews"],
+    "link_schemes": ["http", "https", "phdnews"],
     "images_allowed": false,
     "raw_html_allowed": false,
     "embedded_html_media_allowed": false
