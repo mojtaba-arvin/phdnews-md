@@ -222,7 +222,8 @@ jobs:
           git add migration/reconciliation/discussion-promotion-report.json
           git add migration/reconciliation/navigation-promotion-report.json
           git add migration/reconciliation/design-system-promotion-report.json
-          git add migration/reconciliation/advertising-promotion-report.json\n          git add migration/reports/seo-route-disposition-report.json
+          git add migration/reconciliation/advertising-promotion-report.json
+          git add migration/reports/seo-route-disposition-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
