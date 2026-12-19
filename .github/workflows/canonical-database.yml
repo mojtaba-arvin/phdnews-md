@@ -67,6 +67,7 @@ on:
       - "migration/manifests/taxonomy-route-payload-materialization.json"
       - "migration/snapshots/build/taxonomy-route-payloads/**"
       - "generated/seo/route-metadata.json"
+      - "migration/reports/seo-legacy-build-route-comparison.json"
       - "migration/intermediate/**"
       - "migration/mappings/**"
       - "tests/**"
@@ -252,6 +253,7 @@ jobs:
           git add migration/reconciliation/design-system-promotion-report.json
           git add migration/reconciliation/advertising-promotion-report.json
           git add migration/reports/seo-route-disposition-report.json
+          git add migration/reconciliation/taxonomy-seo-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
