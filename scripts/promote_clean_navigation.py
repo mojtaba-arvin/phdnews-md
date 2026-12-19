@@ -73,8 +73,11 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     if nav_report.get("source_commit") != SOURCE_COMMIT or nav_report.get("build_commit") != BUILD_COMMIT:
         raise PromotionError("navigation validation report does not match pinned source and Build commits")
     nav_validation = nav_report.get("navigation", {})
+    route_checks = nav_validation.get("menu_route_checks", [])
     if len(nav_calls) != 24 or not nav_validation.get("all_primary_menu_paths_resolve"):
         raise PromotionError("navigation call-site inventory or primary route validation drifted")
+    if not route_checks or any(not item.get("exists") for item in route_checks):
+        raise PromotionError("one or more pinned menu route checks failed")
     if any(not item.get("matches") for item in nav_validation.get("source_blob_matches", [])):
         raise PromotionError("one or more pinned navigation source blob checks failed")
 
@@ -134,7 +137,29 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         extra = sorted(represented_calls - expected_calls)
         raise PromotionError(f"NavItem call-site representation mismatch; missing={missing[:10]}, extra={extra[:10]}")
     for path, menu in menus:
-        for item in menu.get("items", []):
+        items = menu.get("items", [])
+        item_ids = [item.get("id") for item in items]
+        if len(item_ids) != len(set(item_ids)):
+            raise PromotionError(f"{path}: duplicate menu item IDs")
+        item_by_id = {item["id"]: item for item in items}
+        sibling_positions = set()
+        for item in items:
+            parent_id = item.get("parent_id")
+            if parent_id and parent_id not in item_by_id:
+                raise PromotionError(f"{path}: missing parent menu item {parent_id}")
+            position_key = (parent_id, item.get("position"))
+            if position_key in sibling_positions:
+                raise PromotionError(f"{path}: duplicate sibling position {position_key}")
+            sibling_positions.add(position_key)
+            seen = set()
+            cursor = item
+            while cursor.get("parent_id"):
+                parent = cursor["parent_id"]
+                if parent in seen or parent == item["id"]:
+                    raise PromotionError(f"{path}: cyclic menu parent chain at {item['id']}")
+                seen.add(parent)
+                cursor = item_by_id[parent]
+        for item in items:
             icon_id = item.get("icon_id")
             if icon_id and icon_id not in icon_ids:
                 raise PromotionError(f"{path}: menu item {item['id']} references unknown icon {icon_id}")
@@ -210,6 +235,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "icon_records": len(icons), "icon_glyph_mappings": len(icon_map["mappings"]),
             "used_icon_classes": used_count, "active_nav_item_call_sites": len(nav_calls), "represented_nav_item_call_sites": len(represented_calls),
             "primary_route_validation": nav_validation.get("all_primary_menu_paths_resolve"),
+            "verified_menu_routes": len(route_checks),
             "source_blob_validation": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
         },
         "canonical": {
