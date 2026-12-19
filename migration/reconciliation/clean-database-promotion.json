@@ -3,6 +3,7 @@
     "article": 33,
     "author": 3,
     "category": 13,
+    "creative": 14,
     "design_token": 61,
     "discussion_entry": 45,
     "icon": 154,
@@ -10,12 +11,13 @@
     "media_asset": 78,
     "menu": 4,
     "migration_exception": 10,
-    "relationship": 276,
+    "placement": 38,
+    "relationship": 314,
     "responsive_contract": 2,
     "tag": 255,
     "theme": 1
   },
-  "canonical_record_count_after": 936,
+  "canonical_record_count_after": 1026,
   "generated_file_count": 382,
   "input_sha256": "69f1776a5d8567900ba3c29bc3f71c3e45a0066f34f3e5c67e2ef2918e5cfb87",
   "promoted_record_count": 382,
@@ -37,6 +39,6 @@
     "body_link_errors": 0,
     "reference_errors": 0,
     "schema_errors": 0,
-    "validated_records": 936
+    "validated_records": 1026
   }
 }

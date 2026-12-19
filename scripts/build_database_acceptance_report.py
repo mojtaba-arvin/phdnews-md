@@ -16,9 +16,11 @@ from validate_content_media_fallbacks import validate as validate_media_fallback
 
 EXPECTED_CANONICAL_COUNTS = {
     "article": 33,
+    "creative": 14,
     "author": 3,
     "category": 13,
     "discussion_entry": 45,
+    "placement": 38,
     "icon": 154,
     "icon_map": 1,
     "media_asset": 78,
@@ -28,7 +30,7 @@ EXPECTED_CANONICAL_COUNTS = {
     "design_token": 61,
     "theme": 1,
     "responsive_contract": 2,
-    "relationship": 276,
+    "relationship": 314,
 }
 
 
@@ -115,9 +117,9 @@ def build_report(
         canonical_inventory.get("schema_errors") == 0
         and canonical_inventory.get("reference_errors") == 0
         and canonical_counts == EXPECTED_CANONICAL_COUNTS
-        and canonical_inventory.get("record_family_count") == 660
-        and canonical_inventory.get("relationship_count") == 276
-        and canonical_inventory.get("total_count") == 936
+        and canonical_inventory.get("record_family_count") == 712
+        and canonical_inventory.get("relationship_count") == 314
+        and canonical_inventory.get("total_count") == 1026
     )
     design_tokens = design_report.get("tokens", {})
     design_theme = design_report.get("theme", {})
@@ -222,6 +224,8 @@ def build_report(
             "tags": canonical_counts.get("tag", 0),
             "taxonomy_total": canonical_counts.get("category", 0) + canonical_counts.get("tag", 0),
             "articles": canonical_counts.get("article", 0),
+            "creatives": canonical_counts.get("creative", 0),
+            "placements": canonical_counts.get("placement", 0),
             "authors": canonical_counts.get("author", 0),
             "discussions": canonical_counts.get("discussion_entry", 0),
             "discussion_roots": discussions.get("roots", 0),
@@ -284,6 +288,7 @@ def build_report(
             "migration/reconciliation/discussion-promotion-report.json",
             "migration/reconciliation/navigation-promotion-report.json",
             "migration/reconciliation/design-system-promotion-report.json",
+            "migration/reconciliation/advertising-promotion-report.json",
         ],
         "identity_boundary": promotion.get("identity_boundary"),
         "additional_scope_boundary": additional.get("scope_boundary"),
