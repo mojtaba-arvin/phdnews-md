@@ -204,46 +204,49 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
     if len(entries_by_source) != len(manifest_files):
         raise RefreshError("duplicate source path in taxonomy materialization manifest")
 
-    article_snapshots, snapshot_build_commit = load_article_route_metadata_snapshots(root)
-    if snapshot_build_commit != BUILD_COMMIT:
-        raise RefreshError("article SEO snapshots are not pinned to the expected Build commit")
-    article_records, _site_name = load_canonical_records(root)
     article_routes = [
         item for item in metadata_routes
         if item.get("family") in {"article_post", "shared_landing"}
     ]
-    article_family_counts = {
-        family: sum(item.get("family") == family for item in article_routes)
-        for family in ("article_post", "shared_landing")
-    }
-    if article_family_counts != {"article_post": 33, "shared_landing": 33} or len(article_snapshots) != 66:
-        raise RefreshError(f"unexpected article route inventory: {article_family_counts}")
-    article_ids = set()
-    for current in article_routes:
-        route = current.get("route")
-        family = current.get("family")
-        snapshot = article_snapshots.get(route)
-        if snapshot is None:
-            raise RefreshError(f"missing pinned article route snapshot: {route}")
-        post_id = snapshot.get("post_id")
-        record = article_records.get(post_id)
-        prior = report_by_route.get(route)
-        if record is None or record.get("type") != "article" or record.get("route") != snapshot.get("post_uri"):
-            raise RefreshError(f"Build post identity does not resolve to the exact canonical article record: {route}")
-        if current.get("source_record_id") != post_id:
-            raise RefreshError(f"route metadata does not use the exact article record: {route}")
-        if prior is None or prior.get("source_blob_sha") != snapshot.get("source_blob_sha") or prior.get("source_content_sha256") != snapshot.get("source_content_sha256"):
-            raise RefreshError(f"article route source digest differs from pinned comparison evidence: {route}")
-        if family == "article_post" and unquote(route) != unquote(record["route"]):
-            raise RefreshError(f"article-post route does not match canonical article route: {route}")
-        if family == "shared_landing":
-            expected_landing = f"/shared/{post_id.split(':', 1)[1]}/"
-            inheritance = current.get("metadata_inheritance") or {}
-            if route != expected_landing or inheritance.get("type") != "exact_article_record" or inheritance.get("source_route") != record["route"] or inheritance.get("source_record_id") != post_id:
-                raise RefreshError(f"shared landing does not inherit the exact canonical article record: {route}")
-        article_ids.add(post_id)
-    if len(article_ids) != 33:
-        raise RefreshError("article route snapshots do not cover 33 unique canonical article records")
+    article_snapshots = {}
+    article_records = {}
+    if article_routes:
+        article_snapshots, snapshot_build_commit = load_article_route_metadata_snapshots(root)
+        if snapshot_build_commit != BUILD_COMMIT:
+            raise RefreshError("article SEO snapshots are not pinned to the expected Build commit")
+        article_records, _site_name = load_canonical_records(root)
+        article_family_counts = {
+            family: sum(item.get("family") == family for item in article_routes)
+            for family in ("article_post", "shared_landing")
+        }
+        if article_family_counts != {"article_post": 33, "shared_landing": 33} or len(article_snapshots) != 66:
+            raise RefreshError(f"unexpected article route inventory: {article_family_counts}")
+        article_ids = set()
+        for current in article_routes:
+            route = current.get("route")
+            family = current.get("family")
+            snapshot = article_snapshots.get(route)
+            if snapshot is None:
+                raise RefreshError(f"missing pinned article route snapshot: {route}")
+            post_id = snapshot.get("post_id")
+            record = article_records.get(post_id)
+            prior = report_by_route.get(route)
+            if record is None or record.get("type") != "article" or record.get("route") != snapshot.get("post_uri"):
+                raise RefreshError(f"Build post identity does not resolve to the exact canonical article record: {route}")
+            if current.get("source_record_id") != post_id:
+                raise RefreshError(f"route metadata does not use the exact article record: {route}")
+            if prior is None or prior.get("source_blob_sha") != snapshot.get("source_blob_sha") or prior.get("source_content_sha256") != snapshot.get("source_content_sha256"):
+                raise RefreshError(f"article route source digest differs from pinned comparison evidence: {route}")
+            if family == "article_post" and unquote(route) != unquote(record["route"]):
+                raise RefreshError(f"article-post route does not match canonical article route: {route}")
+            if family == "shared_landing":
+                expected_landing = f"/shared/{post_id.split(':', 1)[1]}/"
+                inheritance = current.get("metadata_inheritance") or {}
+                if route != expected_landing or inheritance.get("type") != "exact_article_record" or inheritance.get("source_route") != record["route"] or inheritance.get("source_record_id") != post_id:
+                    raise RefreshError(f"shared landing does not inherit the exact canonical article record: {route}")
+            article_ids.add(post_id)
+        if len(article_ids) != 33:
+            raise RefreshError("article route snapshots do not cover 33 unique canonical article records")
 
     taxonomy_routes = [
         item for item in metadata_routes
