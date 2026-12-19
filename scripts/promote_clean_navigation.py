@@ -96,7 +96,17 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         return f"gatsby-site/public/page-data/{relative}/page-data.json"
 
     nav_structure = json.loads((ROOT / "migration/intermediate/navigation-structure.json").read_text(encoding="utf-8"))
+    source_routes_by_target = {"page:home": "/", "page:topics": "/topics/"}
     footer = nav_structure["footer"]
+    for group in footer.get("active_groups", []) + footer.get("inactive_groups", []):
+        source_paths = [group.get("path")]
+        for disclosure in group.get("disclosures", []):
+            source_paths.extend(link.get("path") for link in disclosure.get("links", []))
+        for source_path in source_paths:
+            if source_path and source_path.startswith("/shared/"):
+                parts = source_path.strip("/").split("/")
+                if len(parts) >= 3:
+                    source_routes_by_target["article:" + parts[1]] = source_path
     footer_groups = footer.get("active_groups", []) + footer.get("inactive_groups", [])
     footer_disclosures = [d for group in footer_groups for d in group.get("disclosures", [])]
     expected_menu_items = {
@@ -280,7 +290,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                     if legacy_target:
                         route_path = legacy_target.get("uri_locator")
                 if not route_path:
-                    route_path = {"page:home": "/", "page:topics": "/topics/"}.get(target_id)
+                    route_path = source_routes_by_target.get(target_id)
                 build_path = route_file_for_path(route_path)
                 route_exists = bool(build_path and build_path in route_files)
                 route_check = {
