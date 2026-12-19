@@ -63,6 +63,12 @@ template-migrate:
 media-fallback-validate:
 	python3 scripts/validate_content_media_fallbacks.py
 
+media-render-validate:
+	python3 tools/migration/render_content_media.py --write
+
+media-render-check:
+	python3 tools/migration/render_content_media.py --check
+
 TAXONOMY_MEMBERSHIP_REPORT ?= migration/reports/taxonomy-membership-reconciliation.json
 
 taxonomy-membership-reconcile:
