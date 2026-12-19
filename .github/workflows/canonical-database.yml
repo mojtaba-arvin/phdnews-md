@@ -23,6 +23,10 @@ on:
       - "scripts/promote_clean_navigation.py"
       - "scripts/promote_clean_design_system.py"
       - "scripts/promote_clean_advertising.py"
+      - "scripts/resolve_advertising_placements.py"
+      - "database/runtime/**"
+      - "tests/test_advertising_runtime.py"
+      - "docs/phdnews/advertising-runtime-contract.md"
       - "content/advertising/**"
       - "content/design-tokens/**"
       - "content/themes/**"
@@ -157,6 +161,9 @@ jobs:
 
       - name: Verify deterministic advertising promotion
         run: make advertising-check
+
+      - name: Verify source-backed advertising runtime rules
+        run: make advertising-runtime-check
 
       - name: Validate complete clean database including discussions, navigation, design system, and advertising
         run: make database-validate
