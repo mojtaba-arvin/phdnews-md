@@ -221,6 +221,12 @@ jobs:
       - name: Verify deterministic SEO discovery outputs
         run: make seo-discovery-artifacts-check
 
+      - name: Refresh pinned legacy Build route comparison
+        run: make seo-legacy-build-comparison
+
+      - name: Verify deterministic pinned legacy Build comparison
+        run: make seo-legacy-build-comparison-check
+
       - name: Check all generated reports for whitespace errors
         run: git diff --check
 
@@ -254,6 +260,7 @@ jobs:
           git add migration/reconciliation/advertising-promotion-report.json
           git add migration/reports/seo-route-disposition-report.json
           git add migration/reconciliation/taxonomy-seo-promotion-report.json
+          git add migration/reports/seo-legacy-build-route-comparison.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."

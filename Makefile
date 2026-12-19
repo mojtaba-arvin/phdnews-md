@@ -192,3 +192,10 @@ taxonomy-seo-promote:
 
 taxonomy-seo-check:
 	python3 scripts/promote_taxonomy_seo_from_build.py --check
+
+
+seo-legacy-build-comparison:
+	python3 scripts/refresh_seo_legacy_build_route_comparison.py --write
+
+seo-legacy-build-comparison-check:
+	python3 scripts/refresh_seo_legacy_build_route_comparison.py --check

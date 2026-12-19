@@ -455,7 +455,6 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
             "payload_manifest": MANIFEST.as_posix(),
             "payload_manifest_sha256": sha256((root / MANIFEST).read_bytes()),
             "comparison_report": COMPARISON_REPORT.as_posix(),
-            "comparison_report_sha256": sha256((root / COMPARISON_REPORT).read_bytes()),
             "route_metadata": ROUTE_METADATA.as_posix(),
         },
         "summary": {
