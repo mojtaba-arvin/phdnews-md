@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_pins": {
+    "source_repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "placement_rules": [
+    {
+      "placement_id": "placement:ap-011",
+      "kind": "page_number_equals",
+      "page_context": "topics-archive",
+      "field": "page_number",
+      "value": 1,
+      "source_call_site": "templates/topics-archive.js:195"
+    },
+    {
+      "placement_id": "placement:ap-019",
+      "kind": "page_number_not_equals",
+      "page_context": "topics-archive",
+      "field": "page_number",
+      "value": 1,
+      "source_call_site": "templates/topics-archive.js:131"
+    },
+    {
+      "placement_id": "placement:ap-012",
+      "kind": "suppress_when_truthy",
+      "page_context": "content-footer",
+      "field": "no_topics_ad",
+      "source_call_site": "content-footer.js:98"
+    }
+  ],
+  "creative_link_rules": {
+    "same_route_anchor_creatives": [
+      {
+        "creative_id": "creative:ad-1",
+        "destination_url": "/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
+        "anchor": "article",
+        "same_route_handler": "SharpNavigate"
+      },
+      {
+        "creative_id": "creative:ad-2",
+        "destination_url": "/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
+        "anchor": "article",
+        "same_route_handler": "SharpNavigate"
+      },
+      {
+        "creative_id": "creative:ad-3",
+        "destination_url": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+        "anchor": "article",
+        "same_route_handler": "SharpNavigate"
+      }
+    ],
+    "current_route_exclusion_creatives": [
+      "creative:ad-9",
+      "creative:ad-10",
+      "creative:ad-11"
+    ],
+    "ad14_link_overrides": {
+      "/channels/دکتری-بدون-آزمون/": {
+        "no_exam_channel": "/#دکتری-بدون-آزمون"
+      },
+      "/hashtags/دکتری_بدون_آزمون_پردیس/": {
+        "phd_tuition": "#description"
+      },
+      "/channels/phd-interview/": {
+        "phd_interview": "#description",
+        "phd_test": "#description"
+      }
+    }
+  },
+  "tracking_contract": {
+    "status": "no_per_ad_tracking_observed_in_pinned_components",
+    "metrics_observed": false,
+    "synthetic_metrics_permitted": false,
+    "observed_click_handlers": [
+      {
+        "creative_id": "creative:ad-1",
+        "handler": "SharpNavigate",
+        "purpose": "same-route anchor navigation",
+        "is_tracking": false
+      },
+      {
+        "creative_id": "creative:ad-2",
+        "handler": "SharpNavigate",
+        "purpose": "same-route anchor navigation",
+        "is_tracking": false
+      },
+      {
+        "creative_id": "creative:ad-3",
+        "handler": "SharpNavigate",
+        "purpose": "same-route anchor navigation",
+        "is_tracking": false
+      }
+    ],
+    "scope": "the 14 pinned ad component source files; this does not assert absence of site-wide analytics outside those components"
+  },
+  "ordering_contract": {
+    "primary_key": "source_call_site_line",
+    "secondary_key": "position",
+    "scope": "within a page_or_component_context; source line order is not a global order across different source files"
+  }
+}
