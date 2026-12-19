@@ -1,0 +1,903 @@
+{
+  "start": 253,
+  "routes": [
+    {
+      "route": "/hashtags/نحوه_مصاحبه_مجازی_دکتری/",
+      "legacy_route": "/hashtags/نحوه_مصاحبه_مجازی_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نحوه_مصاحبه_مجازی_دکتری/page-data.json",
+      "source_blob_sha": "76bc186e0cc2da8ed37ca5bd72e52ed0ca7cff1a",
+      "source_content_sha256": "b9de45dbfd6ed838bba2e01bf7d623ab2133304fc91ca37b9af721e103ce8012",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نحوه_مصاحبه_مجازی_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نحوه مصاحبه مجازی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "0fd67cadafb731102b5c39cfff5700a52ecb88fa",
+      "source_content_sha256": "5e4e42c6e2f8977b9906726f21174f153241fbf4cf88e3f67987879259d1181e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نداشتن مقاله در مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/",
+      "legacy_route": "/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/page-data.json",
+      "source_blob_sha": "a4f7aa2edcbafc0c3f92a67475a0800559a88795",
+      "source_content_sha256": "46794c9a19c99af545648c8a3ee1cc5ff3af441e3844a0d0208d8ea488bfad7f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نرم افزار مصاحبه مجازی دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نمره_قبولی_آزمون_ept/",
+      "legacy_route": "/hashtags/نمره_قبولی_آزمون_ept/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نمره_قبولی_آزمون_ept/page-data.json",
+      "source_blob_sha": "cc5146a9ca2b66debb15a803f8a3b55f61c4b296",
+      "source_content_sha256": "859ce9c8f583a20ef702173cfb38262952be3e9fa4c5b1ac508a7a32d32e0fa7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نمره_قبولی_آزمون_ept/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نمره قبولی آزمون ept",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/",
+      "legacy_route": "/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/page-data.json",
+      "source_blob_sha": "9c7e5a49e3d0c1930cda5d66bd58d3466597a1cd",
+      "source_content_sha256": "0803ccc82f282cba8a968388a48a4a0a48f465b222f844f1c133eba526243708",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نمونه پایان نامه تبدیل شده به کتاب",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/",
+      "legacy_route": "/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/page-data.json",
+      "source_blob_sha": "e6d7ef0924ac70081b931a854bb3f13fd1cac022",
+      "source_content_sha256": "13003103fd04709e83a77fdff56718c998d42a1b41377702009eefeeff6d9362",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "نکات کلیدی آزمون استعداد تحصیلی دکتری نوشته مجید رضایی",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کتاب استعداد تحصیلی دکتری مجید رضایی برای آزمون دکتری ۱۴۰۲ کجاست؟ نحوه تهیه کتاب نکات کلیدی آزمون استعداد تحصیلی ویژه آزمون دکتری مجید رضایی 978-964-04-8075-5",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "legacy_route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json",
+      "source_blob_sha": "97934e92cbf716b9a0ddb0898526d3921f451f1e",
+      "source_content_sha256": "30db18feb41bb3d6f43a8d429efc7089ac326f5040dccc16614e2267bfb8a880",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چقدر است؟ هزینه انتخاب رشته دکتری آزاد در سال گذشته 83 هزارتومان بوده است و این مبلغ برای ثبت نام دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "legacy_route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/page-data.json",
+      "source_blob_sha": "c4cd57e2ea527d01fda1bab681a9a8e241c9e360",
+      "source_content_sha256": "47f92c31f3ba0438cbe285d414f1d8c50800648925ad5e3952b502a1a9d3c2e8",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چقدر است؟ هزینه انتخاب رشته دکتری آزاد در سال گذشته 83 هزارتومان بوده است و این مبلغ برای ثبت نام دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چقدر است؟ هزینه انتخاب رشته دکتری آزاد در سال گذشته 83 هزارتومان بوده است و این مبلغ برای ثبت نام دکتری آزاد ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/",
+      "legacy_route": "/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/page-data.json",
+      "source_blob_sha": "98ae12e0ef9006376a0a97dc4194b242b0791cdc",
+      "source_content_sha256": "d8c1d216ac5e409b628ef12c17f35248fc389efb73020d048bf3be765997a787",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه تبدیل پایان نامه به کتاب",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/",
+      "legacy_route": "/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/page-data.json",
+      "source_blob_sha": "af26cbf304e020bd61efa8753492c9caf31a5a99",
+      "source_content_sha256": "de1540a5f6850c4c843410962f32dd7c3ebeb2d9662a55a6778e38d733bac8cb",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه ثبت نام مصاحبه دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/",
+      "legacy_route": "/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "098917805a502f6ef0e855274d144598215a5105",
+      "source_content_sha256": "ea59a216cac356abeb5d2b191490f66a302eab8beda82acd877c0c062ab60d3a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه دوره آموزشی زبان آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/",
+      "legacy_route": "/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/page-data.json",
+      "source_blob_sha": "037ef66af59d41c59c61ebd94f00b6e50bdf142c",
+      "source_content_sha256": "9f863bd6d2ff0e001fc2cd69b37f853ab254f707178e68d5d9c318af3de45b49",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه دکتری آزاد علوم تحقیقات",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/",
+      "legacy_route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/page-data.json",
+      "source_blob_sha": "32c6f983f78ab3c98984fe4dab280d7818be2224",
+      "source_content_sha256": "2fa7132ee88e4808e89f2da68e0389b229d054aba838267adcc7e9dd3a5992f7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه مصاحبه دکتری دانشگاه تهران",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/",
+      "legacy_route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/page-data.json",
+      "source_blob_sha": "e12c52ab8acadd1132fc296b919ef0fec8bc6bcd",
+      "source_content_sha256": "0f01365c7bebccb0828b415a4630a461003ac8e766ae397029392fafa9c998f5",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "هزینه مصاحبه دکتری دانشگاه دولتی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/وام_دانشجویان_دکتری_بانک_ملی/",
+      "legacy_route": "/hashtags/وام_دانشجویان_دکتری_بانک_ملی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_دانشجویان_دکتری_بانک_ملی/page-data.json",
+      "source_blob_sha": "ce1a20356d4925ff6fa28cb34f752e16f0a361c2",
+      "source_content_sha256": "0e6c4d36dcf9131a4ae8d829f29260b6baa6698c347f0b37cb7b263c26d6a676",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/وام_دانشجویان_دکتری_بانک_ملی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "وام دانشجویان دکتری بانک ملی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/وام_شهریه_دکتری_1402/",
+      "legacy_route": "/hashtags/وام_شهریه_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_شهریه_دکتری_1402/page-data.json",
+      "source_blob_sha": "7d652e9a00400855a3ccef8d7b28cfff6321a50c",
+      "source_content_sha256": "7e49cb3a81f0f71500f4a2f16465203c35844765253e5b80e729a642a4f21bc5",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/وام_شهریه_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "وام شهریه دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/",
+      "legacy_route": "/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/page-data.json",
+      "source_blob_sha": "4ebb54ffefa680320e5420ba73aed59e650e932e",
+      "source_content_sha256": "e2218d51586c29f822f54283c23ed9286c5b433dc96f4399ab22d25e299247db",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "وام صندوق رفاه دانشجویان دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
