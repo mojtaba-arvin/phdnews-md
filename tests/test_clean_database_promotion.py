@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import tempfile
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -172,6 +173,55 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         rendered = outputs[self.root / "database/records/articles/story.md"]
         self.assertIn("[remote](https://cdn.example/image.png)", rendered)
         self.assertNotIn("![remote]", rendered)
+
+
+    def test_existing_article_records_allow_only_verified_seo_enrichment(self):
+        staged_path = self.root / "migration/intermediate/markdown-converted/articles/story.md"
+        article, body = content.parse_document(staged_path)
+        previous = dict(article)
+        previous["provenance"] = {
+            **self.provenance,
+            "mapping_rule_version": "article-canonicalization/1",
+            "extractor_version": "article-html-to-markdown/0.1.0",
+        }
+        previous["extensions"] = {
+            "migration": {"raw_schema_org_graph_excluded": True}
+        }
+        previous["seo"] = {"title": "Example SEO title"}
+        article["provenance"] = {
+            **self.provenance,
+            "mapping_rule_version": "article-canonicalization/2",
+            "extractor_version": "article-html-to-markdown/0.2.0",
+        }
+        article["extensions"] = {
+            "migration": {
+                "raw_schema_org_graph_excluded": False,
+                "raw_schema_org_graph_promoted_to_seo": True,
+            }
+        }
+        article["seo"] = {
+            "title": "Example SEO title",
+            "meta_description": "Source-backed description",
+            "canonical_url": "https://phdnews.ir/shared/story/",
+            "structured_data_raw": json.dumps({
+                "@context": "https://schema.org",
+                "@graph": [{
+                    "@type": "WebPage",
+                    "@id": "https://phdnews.ir/shared/story/#webpage",
+                }],
+            }),
+            "breadcrumbs": [{"label": "Home", "url": "/"}],
+        }
+        self.write_document("database/records/articles/story.md", previous, body)
+        self.write_document(
+            "migration/intermediate/markdown-converted/articles/story.md",
+            article, body
+        )
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(actions["update"], 1)
+        rendered = outputs[self.root / "database/records/articles/story.md"]
+        self.assertIn("Source-backed description", rendered)
+        self.assertIn("structured_data_raw", rendered)
 
 
 if __name__ == "__main__":
