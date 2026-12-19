@@ -26,10 +26,10 @@ Until the canonical publication state is explicit and approved, the route dispos
 | `shared_landing` | 33 | Paired article key exists, but this is a distinct legacy route | Noindex by default. Never assume it is a duplicate or redirect without a verified redirect/canonical rule. |
 | `discussion_status` | 45 | Exact `discussion_entry` identity by pinned Build permalink key where resolvable | Noindex until the discussion record and its publication/moderation state are explicitly approved. |
 | `category_index` | 13 | Exact canonical category via source URI locator | Noindex until category page SEO and publication policy are explicitly approved. |
-| `category_post_pagination` | 14 | Category page plus observed page number | Noindex; do not canonicalize every page to page one without source evidence. |
-| `category_topic_pagination` | 3 | Category topic archive plus observed page number | Noindex; no topic records are implied by this route family. |
+| `category_post_pagination` | 14 | Exact base category URI locator; inherit metadata from its canonical category record | Noindex; retain the exact page route and base canonical URL candidate as source-backed metadata only. |
+| `category_topic_pagination` | 3 | Exact base category URI locator; inherit metadata from its canonical category record | Noindex; retain the exact topic-page route and do not infer topic records. |
 | `hashtag_index` | 255 | Exact canonical tag via source URI locator | Noindex until tag archive SEO and publication policy are explicitly approved. |
-| `hashtag_post_pagination` | 13 | Tag archive plus observed page number | Noindex; preserve page identity and do not invent page-specific descriptions. |
+| `hashtag_post_pagination` | 13 | Exact base hashtag URI locator; inherit metadata from its canonical tag record | Noindex; preserve page identity and do not invent page-specific descriptions. |
 | `topics_archive_first_page` | 1 | `page:topics`; route `/topics/` | Noindex until page-level SEO and publication approval exist. |
 | `topics_archive_pagination` | 7 | Topics archive plus observed page number | Noindex; do not collapse page canonicals without verified evidence. |
 | `not_found` | 2 | Error response, not a content record | Noindex; exclude from sitemap and feeds. |
@@ -42,7 +42,7 @@ The counts sum to 421. Any missing, duplicate, or unclassified route is a hard v
 1. Use only a valid absolute HTTP(S) URL explicitly present in the canonical record or a reviewed route configuration.
 2. Do not construct canonical URLs by concatenating a guessed host and route.
 3. For article routes, compare the record route with its explicit SEO canonical URL. A mismatch is a reconciliation exception, not an automatic rewrite.
-4. For paginated routes, retain the exact observed route. Canonical and robots decisions require explicit policy; no page-one collapse is assumed.
+4. For taxonomy pagination routes, resolve the exact base category/tag URI locator and inherit its source-backed SEO metadata into generated route metadata only. The canonical URL candidate may point to the base route when present in that exact record; the paginated route remains noindex and emits no canonical URL until publication approval. Never write pagination payload data back into the base taxonomy record.
 5. Redirects require an explicit source-backed redirect mapping. None is inferred from shared/article route pairing.
 6. Invalid, missing, or conflicting canonical URLs produce a blocking exception and no sitemap entry.
 
@@ -88,7 +88,7 @@ For the pinned Build revision above, the generated disposition covers 421 of 421
 ## Per-route metadata output contract
 
 - `generated/seo/route-metadata.json` contains one deterministic metadata disposition for every route in the pinned 421-route manifest.
-- Article routes and taxonomy archive routes may use only fields from their exact canonical article/category/tag records. Shared landing routes, pagination routes, discussions, and page definitions do not inherit metadata from a neighboring route or record unless an exact canonical mapping exists.
+- Article routes and taxonomy archive routes may use only fields from their exact canonical article/category/tag records. Taxonomy pagination routes may inherit SEO metadata only through an exact base category/tag URI locator and must record the base record ID and route. Shared landing routes, discussions, and page definitions do not inherit metadata without an exact canonical mapping.
 - Source-backed canonical URL candidates are retained as evidence, but an emitted canonical link remains null until the route publication gate passes. Every route retains its independent robots and sitemap dispositions.
 - Missing title, description, social, or structured-data fields remain null with an explicit unavailable/partial disposition. No title, description, author, URL, or publication state is synthesized.
 

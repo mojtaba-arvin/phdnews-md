@@ -73,9 +73,17 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
             if record is not None and record.get("type") != "category":
                 raise RouteMetadataError(f"category route resolved to a non-category record: {route['route']}")
         elif family == "hashtag_index":
-            record = taxonomy_by_uri.get(route["route"])
+            record = taxonomy_by_uri.get(unquote(route["route"]))
             if record is not None and record.get("type") != "tag":
                 raise RouteMetadataError(f"hashtag route resolved to a non-tag record: {route['route']}")
+        elif family in {"category_post_pagination", "category_topic_pagination"} and target:
+            record = taxonomy_by_uri.get(unquote(target))
+            if record is not None and record.get("type") != "category":
+                raise RouteMetadataError(f"category pagination resolved to a non-category record: {route['route']}")
+        elif family == "hashtag_post_pagination" and target:
+            record = taxonomy_by_uri.get(unquote(target))
+            if record is not None and record.get("type") != "tag":
+                raise RouteMetadataError(f"hashtag pagination resolved to a non-tag record: {route['route']}")
         elif family == "discussion_status" and target:
             candidate = records.get(target)
             if candidate is not None and candidate.get("type") == "discussion_entry":
@@ -127,8 +135,23 @@ def build_route_metadata(report: dict, records: dict[str, dict], report_sha256: 
             "family": family,
             "source_path": route["source_path"],
             "source_record_id": record.get("id") if record else None,
+            "metadata_inheritance": (
+                {
+                    "type": "exact_base_taxonomy_record",
+                    "source_route": target,
+                    "source_record_id": record.get("id"),
+                }
+                if record and family in {
+                    "category_post_pagination", "category_topic_pagination", "hashtag_post_pagination"
+                }
+                else None
+            ),
             "metadata_disposition": disposition,
-            "metadata_reason": None if disposition != "unavailable" else route["reason"],
+            "metadata_reason": (
+                route["reason"]
+                if disposition == "unavailable" or family.endswith("_pagination")
+                else None
+            ),
             "title": title if isinstance(title, str) and title.strip() else None,
             "description": description if isinstance(description, str) and description.strip() else None,
             "canonical_url": emitted_canonical,

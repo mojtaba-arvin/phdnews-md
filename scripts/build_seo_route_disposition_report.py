@@ -133,6 +133,12 @@ def build_report(root: Path = ROOT) -> dict:
         elif family in {"not_found", "offline_fallback"}:
             route["robots"] = "noindex,nofollow"
             route["reason"] = "non_content_fallback_route"
+        elif family in {"category_post_pagination", "category_topic_pagination"} and key:
+            route["canonical_target"] = f"/channels/{key}/"
+            route["reason"] = "pagination_metadata_inherited_from_exact_base_category_record_noindex"
+        elif family == "hashtag_post_pagination" and key:
+            route["canonical_target"] = f"/hashtags/{key}/"
+            route["reason"] = "pagination_metadata_inherited_from_exact_base_tag_record_noindex"
         elif family.endswith("_pagination"):
             route["reason"] = "pagination_canonical_policy_requires_reviewed_source_rule"
         elif family in {"category_index", "hashtag_index"}:

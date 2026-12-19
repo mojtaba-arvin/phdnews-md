@@ -15,6 +15,7 @@ on:
       - "scripts/promote_build_markdown_records.py"
       - "scripts/build_database_acceptance_report.py"
       - "scripts/build_seo_route_disposition_report.py"
+      - "scripts/build_seo_route_metadata.py"
       - "migration/reconciliation/seo-route-disposition-policy-v1.md"
       - "migration/manifests/route-page-data-paths.json"
       - "scripts/promote_additional_canonical_records.py"

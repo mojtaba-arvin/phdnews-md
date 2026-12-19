@@ -58,6 +58,35 @@ class SeoRouteDispositionTests(unittest.TestCase):
         self.assertTrue(all(not item["news_sitemap_eligible"] for item in report["routes"]))
         self.assertTrue(all(item["robots"].startswith("noindex") for item in report["routes"]))
 
+
+    def test_pagination_routes_resolve_exact_base_taxonomy_targets(self):
+        report = build_report()
+        routes = [
+            item for item in report["routes"]
+            if item["family"] in {
+                "category_post_pagination", "category_topic_pagination", "hashtag_post_pagination"
+            }
+        ]
+        self.assertEqual(len(routes), 30)
+        for item in routes:
+            with self.subTest(route=item["route"]):
+                if item["family"] == "hashtag_post_pagination":
+                    expected = item["route"].rsplit("/page/", 1)[0] + "/"
+                    self.assertTrue(expected.startswith("/hashtags/"))
+                    self.assertEqual(item["canonical_target"], expected)
+                    self.assertIn("base_tag_record", item["reason"])
+                else:
+                    if item["family"] == "category_topic_pagination":
+                        expected = item["route"].split("/topics/page/", 1)[0] + "/"
+                    else:
+                        expected = item["route"].rsplit("/page/", 1)[0] + "/"
+                    self.assertTrue(expected.startswith("/channels/"))
+                    self.assertEqual(item["canonical_target"], expected)
+                    self.assertIn("base_category_record", item["reason"])
+                self.assertTrue(item["robots"].startswith("noindex"))
+                self.assertFalse(item["sitemap_eligible"])
+                self.assertFalse(item["news_sitemap_eligible"])
+
     def test_report_is_deterministic(self):
         first = build_report()
         second = build_report()

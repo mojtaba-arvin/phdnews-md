@@ -76,6 +76,35 @@ class SeoRouteMetadataTests(unittest.TestCase):
         self.assertTrue(route["robots"].startswith("noindex"))
         self.assertFalse(route["sitemap_eligible"])
 
+
+    def test_pagination_inherits_exact_base_taxonomy_metadata_without_indexing(self):
+        report = build_route_metadata(self.report, self.records, self.digest)
+        by_route = {item["route"]: item for item in report["routes"]}
+        pagination = [
+            item for item in report["routes"]
+            if item["family"] in {
+                "category_post_pagination", "category_topic_pagination", "hashtag_post_pagination"
+            }
+        ]
+        self.assertEqual(len(pagination), 30)
+        for item in pagination:
+            with self.subTest(route=item["route"]):
+                inheritance = item["metadata_inheritance"]
+                self.assertEqual(inheritance["type"], "exact_base_taxonomy_record")
+                base = by_route[inheritance["source_route"]]
+                self.assertEqual(item["source_record_id"], base["source_record_id"])
+                self.assertEqual(inheritance["source_record_id"], base["source_record_id"])
+                self.assertEqual(item["title"], base["title"])
+                self.assertEqual(item["description"], base["description"])
+                self.assertEqual(item["canonical_url_candidate"], base["canonical_url_candidate"])
+                self.assertEqual(item["open_graph"], base["open_graph"])
+                self.assertEqual(item["twitter"], base["twitter"])
+                self.assertEqual(item["structured_data"], base["structured_data"])
+                self.assertIsNone(item["canonical_url"])
+                self.assertTrue(item["robots"].startswith("noindex"))
+                self.assertFalse(item["sitemap_eligible"])
+                self.assertFalse(item["news_sitemap_eligible"])
+
     def test_routes_without_exact_metadata_keep_nulls(self):
         report = build_route_metadata(self.report, self.records, self.digest)
         home = next(item for item in report["routes"] if item["route"] == "/")
