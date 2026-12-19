@@ -52,6 +52,16 @@
       "open_graph.title": 331,
       "structured_data": 331,
       "title": 63
+    },
+    "current_structured_data_present_count": 33,
+    "current_structured_data_missing_count": 388,
+    "current_structured_data_valid_count": 33,
+    "current_structured_data_type_counts": {
+      "BreadcrumbList": 33,
+      "Person": 33,
+      "WebPage": 33,
+      "WebSite": 33,
+      "ImageObject": 4
     }
   },
   "routes": [
@@ -71,7 +81,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/404.html/",
@@ -89,7 +102,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/404/",
@@ -107,7 +123,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/azad-university-phdtest/",
@@ -165,7 +184,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/azad-university-phdtest/page/2/",
@@ -233,7 +255,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/azad-university-phdtest/page/3/",
@@ -301,7 +326,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/english-language-test/",
@@ -359,7 +387,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/english-language-test/topics/page/2/",
@@ -427,7 +458,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-academic-aptitude/",
@@ -485,7 +519,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-in-business-administration/",
@@ -543,7 +580,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-interview/",
@@ -601,7 +641,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-interview/page/2/",
@@ -669,7 +712,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-interview/page/3/",
@@ -737,7 +783,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-interview/topics/page/2/",
@@ -805,7 +854,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-interview/topics/page/3/",
@@ -873,7 +925,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-study-abroad/",
@@ -931,7 +986,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/",
@@ -989,7 +1047,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/2/",
@@ -1057,7 +1118,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/3/",
@@ -1125,7 +1189,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/4/",
@@ -1193,7 +1260,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/5/",
@@ -1261,7 +1331,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/6/",
@@ -1329,7 +1402,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-test/page/7/",
@@ -1397,7 +1473,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/phd-tuition/",
@@ -1448,7 +1527,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/postdoctoral-research/",
@@ -1506,7 +1588,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/research-based-phd/",
@@ -1557,7 +1642,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
@@ -1608,7 +1696,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/",
@@ -1664,7 +1755,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
@@ -1715,7 +1809,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/",
@@ -1771,7 +1868,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون/",
@@ -1829,7 +1929,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون/page/2/",
@@ -1897,7 +2000,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/channels/دکتری-بدون-آزمون/page/3/",
@@ -1965,7 +2071,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_دکتری_آزاد_1401/",
@@ -2016,7 +2125,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_زبان_انگلیسی_تافل_tofel/",
@@ -2067,7 +2179,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_زبان_انگلیسی_دکتری/",
@@ -2118,7 +2233,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_زبان_تولیمو_چیست/",
@@ -2169,7 +2287,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_زبان_دانشگاه_آزاد_ept/",
@@ -2220,7 +2341,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/آزمون_زبان_دانشگاه_تهران_utept/",
@@ -2271,7 +2395,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ارزش_ترجمه_کتاب_برای_رزومه_دکتری/",
@@ -2322,7 +2449,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ارزش_دکتری_پژوهش_محور/",
@@ -2373,7 +2503,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ارزش_مقاله_کنفرانسی_برای_مصاحبه_دکتری/",
@@ -2424,7 +2557,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/اسامی_نفرات_برتر_دکتری_۱۴۰۱/",
@@ -2475,7 +2611,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/استاد_استعداد_تحصیلی_دکتری/",
@@ -2526,7 +2665,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/استعداد_تحصیلی_آزمون_دکتری_1402/",
@@ -2577,7 +2719,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/استعداد_تحصیلی_آزمون_دکتری/",
@@ -2628,7 +2773,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/اعتراض_به_کلید_سوالات_دکتری/",
@@ -2679,7 +2827,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/اعلام_نتایج_آزمون_دکتری_1401/",
@@ -2737,7 +2888,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/اعلام_نتایج_دکتری_آزاد_1401/",
@@ -2795,7 +2949,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/اعلام_نتایج_دکتری_سنجش/",
@@ -2853,7 +3010,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_تدریس_مصاحبه_دکتری/",
@@ -2904,7 +3064,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/",
@@ -2955,7 +3118,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/",
@@ -3006,7 +3172,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/",
@@ -3057,7 +3226,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/",
@@ -3108,7 +3280,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/",
@@ -3159,7 +3334,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/",
@@ -3210,7 +3388,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_مصاحبه_دکتری_1402/",
@@ -3261,7 +3442,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/",
@@ -3312,7 +3496,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امریه_سربازی_پسادکتری/",
@@ -3363,7 +3550,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/",
@@ -3414,7 +3604,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/انتخاب_رشته_دکتری_آزاد_1401/",
@@ -3472,7 +3665,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
@@ -3530,7 +3726,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/",
@@ -3598,7 +3797,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/",
@@ -3656,7 +3858,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/انتشار_پاسخنامه_سوالات_دکتری/",
@@ -3707,7 +3912,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/",
@@ -3758,7 +3966,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/بهترین_کتاب_زبان_دکتری/",
@@ -3809,7 +4020,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/بهترین_منابع_زبان_دکتری/",
@@ -3860,7 +4074,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/بیشترین_امتیاز_مصاحبه_دکتری_چیست/",
@@ -3911,7 +4128,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پذیرش_دکتری_استعداد_درخشان/",
@@ -3962,7 +4182,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پرداخت_هزینه_مصاحبه_دکتری_1402/",
@@ -4013,7 +4236,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پرفروش_ترین_کتاب_زبان_دکتری/",
@@ -4064,7 +4290,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پسادکتری_به_جای_سربازی/",
@@ -4115,7 +4344,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پسادکتری_یعنی_چه/",
@@ -4166,7 +4398,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پیشنهاد_کلاس_استعداد_تحصیلی_دکتری/",
@@ -4217,7 +4452,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پیشنهاد_مدرک_زبان_مصاحبه_دکتری/",
@@ -4268,7 +4506,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/پیشنهاد_منابع_استعداد_تحصیلی_1402/",
@@ -4319,7 +4560,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاثیر_سابقه_تدریس_در_آزمون_دکتری/",
@@ -4370,7 +4614,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاثیر_طرح_واره_دکتری_برای_قبولی/",
@@ -4421,7 +4668,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاثیر_مصاحبه_در_آزمون_دکتری_1402/",
@@ -4472,7 +4722,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاثیر_نمره_مصاحبه_در_قبولی_دکتری/",
@@ -4523,7 +4776,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاریخ_آزمون_دکتری_1401/",
@@ -4574,7 +4830,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاریخ_برگزاری_دکتری_1401/",
@@ -4625,7 +4884,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تاریخ_ثبت_نام_کنکور_دکتری_1402/",
@@ -4676,7 +4938,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تبدیل_پایان_نامه_به_کتاب_در_تهران/",
@@ -4727,7 +4992,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تبدیل_پایان_نامه_به_مقاله/",
@@ -4778,7 +5046,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تجربه_چاپ_کتاب_مرجع_برای_دکتری/",
@@ -4829,7 +5100,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تجربه_مشکلات_دکتری_پژوهش_محور/",
@@ -4880,7 +5154,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تجربیات_از_مصاحبه_دکتری_مجازی/",
@@ -4931,7 +5208,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تجربیات_مصاحبه_دکتری_مجازی/",
@@ -4982,7 +5262,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تحصیل_دکتری_پیام_نور_امارات/",
@@ -5033,7 +5316,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تحقیقات_بازاریابی_پیشرفته_دکتری/",
@@ -5091,7 +5377,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تشخیص_مقاله_ژورنال_از_کنفرانس/",
@@ -5142,7 +5431,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تغییر_آزمون_دکتری_1402/",
@@ -5193,7 +5485,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تغییرات_آزمون_دکتری_1402/",
@@ -5244,7 +5539,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تفاوت_کتاب_تالیفی_و_کتاب_ترجمه/",
@@ -5295,7 +5593,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تفاوت_مقاله_ژورنال_با_کنفرانس/",
@@ -5346,7 +5647,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تقسیط_شهریه_دکتری_آزاد_1402/",
@@ -5397,7 +5701,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تقویت_رزومه_مصاحبه_دکتری/",
@@ -5448,7 +5755,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تکمیل_ظرفیت_دکتری_1400/",
@@ -5499,7 +5809,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تکمیل_ظرفیت_دکتری_پردیس_کیش/",
@@ -5550,7 +5863,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تکمیل_ظرفیت_دکتری_پیام_نور/",
@@ -5601,7 +5917,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/",
@@ -5652,7 +5971,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تکنیک_های_تست_زنی_آزمون_دکتری/",
@@ -5703,7 +6025,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/تهیه_ویدیوهای_استعداد_تحصیلی/",
@@ -5754,7 +6079,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_آزمون_ept_1402/",
@@ -5805,7 +6133,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_آزمون_دکتری_1402/",
@@ -5856,7 +6187,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_آزمون_زبان_آیلتس/",
@@ -5907,7 +6241,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_آزمون_زبان_تولیمو/",
@@ -5958,7 +6295,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_تکمیل_ظرفیت_دکتری_آزاد/",
@@ -6009,7 +6349,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_دکتری_بدون_آزمون_1402/",
@@ -6060,7 +6403,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_دکتری_بدون_آزمون_پیام_نور/",
@@ -6111,7 +6457,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_دکتری_پژوهش_محور/",
@@ -6162,7 +6511,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ثبت_نام_مصاحبه_دکتری_دانشگاه_آزاد/",
@@ -6220,7 +6572,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/جایگزینی_خدمت_سربازی_دانشجویان_دکتری/",
@@ -6271,7 +6626,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/جزوه_استاد_استعداد_تحصیلی/",
@@ -6322,7 +6680,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/جزوه_استعداد_تحصیلی_دکتری/",
@@ -6373,7 +6734,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/جواب_سوالات_آزمون_دکتری_1401/",
@@ -6424,7 +6788,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/چاپ_رایگان_مقالات_در_isi/",
@@ -6475,7 +6842,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/چاپ_کتاب_از_روی_پایان_نامه_ارشد/",
@@ -6526,7 +6896,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/چاپ_کتاب_برای_تقویت_رزومه_دکتری/",
@@ -6577,7 +6950,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/چاپ_کتاب_مرجع_برای_مصاحبه_دکتری/",
@@ -6628,7 +7004,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حداقل_نمره_زبان_برای_مصاحبه_دکتری/",
@@ -6679,7 +7058,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حداقل_نمره_مدرک_آیلتس_دکتری/",
@@ -6730,7 +7112,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حداقل_نمره_مدرک_تافل_دکتری/",
@@ -6781,7 +7166,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حداکثر_تعداد_انتخاب_رشته_دکتری_آزاد/",
@@ -6839,7 +7227,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حدنصاب_نمره_زبان_دکتری_دانشگاه_اصفهان/",
@@ -6890,7 +7281,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حدنصاب_نمره_زبان_دکتری/",
@@ -6941,7 +7335,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/حذف_سربازی_برای_دکتری/",
@@ -6999,7 +7396,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/درصد_تاثیر_مصاحبه_دکتری/",
@@ -7050,7 +7450,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/",
@@ -7108,7 +7511,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/",
@@ -7166,7 +7572,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/",
@@ -7224,7 +7633,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/",
@@ -7282,7 +7694,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/",
@@ -7333,7 +7748,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_پردیس/",
@@ -7391,7 +7809,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_پیام_نور/",
@@ -7442,7 +7863,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/",
@@ -7493,7 +7917,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/",
@@ -7544,7 +7971,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/",
@@ -7595,7 +8025,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/",
@@ -7646,7 +8079,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/",
@@ -7697,7 +8133,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_دانشگاه_هرمزگان_بندرعباس/",
@@ -7748,7 +8187,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_مشاوره_بصورت_بدون_آزمون/",
@@ -7799,7 +8241,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دکتری_وزارت_بهداشت_دانشگاه_آزاد/",
@@ -7850,7 +8295,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/",
@@ -7901,7 +8349,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دوره_آفلاین_استعداد_تحصیلی/",
@@ -7952,7 +8403,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دوره_پسادکتری_در_ایران/",
@@ -8003,7 +8457,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/دوره_زبان_دکتری_بصورت_قسطی/",
@@ -8054,7 +8511,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رازهای_تست_زنی_کنکور_دکتری/",
@@ -8105,7 +8565,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رتبه_برتر_دکتری_روانشناسی_بالینی/",
@@ -8156,7 +8619,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رتبه_های_برتر_دکتری_مدیریت_بازرگانی/",
@@ -8207,7 +8673,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رتبه_های_برتر_کنکور_دکتری_سال/",
@@ -8265,7 +8734,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رتبه_های_تک_رقمی_کنکور_دکتری_1401/",
@@ -8316,7 +8788,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/رشته_های_دکتری_شهید_مدنی/",
@@ -8367,7 +8842,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_آزمون_دکتری_1401/",
@@ -8418,7 +8896,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_اعلام_نتایج_دکتری_1401/",
@@ -8476,7 +8957,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
@@ -8534,7 +9018,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/page/2/",
@@ -8602,7 +9089,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
@@ -8660,7 +9150,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
@@ -8728,7 +9221,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_1401/",
@@ -8779,7 +9275,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_برگزاری_آزمون_دکتری_۱۴۰۲/",
@@ -8837,7 +9336,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_تکمیل_ظرفیت_دکتری_دانشگاه_آزاد/",
@@ -8888,7 +9390,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_ثبت_نام_آزمون_دکتری_1402/",
@@ -8939,7 +9444,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/زمان_ثبت_نام_دکتری_1402_1403/",
@@ -8990,7 +9498,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/",
@@ -9048,7 +9559,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page/2/",
@@ -9116,7 +9630,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سایت_دکتری_تخصصی_سنجش_پزشکی_sanjeshp/",
@@ -9174,7 +9691,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سهم_مصاحبه_دکتری_برای_قبولی/",
@@ -9225,7 +9745,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_آزمون_دکتری_1401/",
@@ -9276,7 +9799,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_زبان_آزمون_دکتری/",
@@ -9327,7 +9853,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_مصاحبه_دکتری_آزاد/",
@@ -9378,7 +9907,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_مصاحبه_دکتری_حسابداری/",
@@ -9429,7 +9961,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_مصاحبه_دکتری_زبان_انگلیسی/",
@@ -9480,7 +10015,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/سوالات_مصاحبه_دکتری_مدیریت/",
@@ -9531,7 +10069,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شرایط_ثبت_نام_دکتری_1402/",
@@ -9582,7 +10123,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شرایط_ثبت_نام_دکتری_بدون_آزمون/",
@@ -9633,7 +10177,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شرایط_دعوت_به_مصاحبه_دکتری/",
@@ -9684,7 +10231,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شرایط_دکتری_بدون_آزمون_پیام_نور/",
@@ -9735,7 +10285,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/",
@@ -9786,7 +10339,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/",
@@ -9837,7 +10393,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/",
@@ -9888,7 +10447,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/",
@@ -9939,7 +10501,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_دکتری_آزاد_سال_1402/",
@@ -9990,7 +10555,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/",
@@ -10041,7 +10609,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/",
@@ -10092,7 +10663,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/",
@@ -10143,7 +10717,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_کلاس_آزمون_تافل/",
@@ -10194,7 +10771,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/شهریه_متغیر_دکتری_آزاد_1402/",
@@ -10245,7 +10825,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/",
@@ -10296,7 +10879,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_اولیه_رساله_دکتری/",
@@ -10347,7 +10933,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_پسا_دکتری_سربازی/",
@@ -10398,7 +10987,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_پسادکتری_برای_خدمت_سربازی/",
@@ -10449,7 +11041,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_تحقیقاتی_پسادکتری/",
@@ -10500,7 +11095,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_حذف_آزمون_دکتری/",
@@ -10551,7 +11149,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_حذف_سربازی_دکتری/",
@@ -10602,7 +11203,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_واره_دکتری_پژوهش_محور/",
@@ -10653,7 +11257,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/طرح_واره_دکتری_چیست/",
@@ -10704,7 +11311,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/ظرفیت_پذیرش_دکتری_بدون_آزمون/",
@@ -10755,7 +11365,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/فراخوان_پذیرش_دکتری_بدون_آزمون_1402/",
@@ -10806,7 +11419,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/فرق_مدرک_ibt_با_paper_base/",
@@ -10857,7 +11473,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قانون_حدنصاب_مرحله_دوم_دکتری/",
@@ -10908,7 +11527,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قبولی_در_آزمون_آیلتس/",
@@ -10959,7 +11581,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قبولی_در_آزمون_دکتری_1402/",
@@ -11010,7 +11635,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قبولی_در_آزمون_دکتری_پژوهش_محور/",
@@ -11061,7 +11689,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قبولی_مرحله_دوم_آزمون_دکتری/",
@@ -11112,7 +11743,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قسط_بندی_شهریه_دکتری_آزاد/",
@@ -11163,7 +11797,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قیمت_آزمون_زبان_تولیمو/",
@@ -11214,7 +11851,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قیمت_کارگاه_استعداد_تحصیلی/",
@@ -11265,7 +11905,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قیمت_کتاب_زبان_دکتری/",
@@ -11316,7 +11959,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قیمت_کلاس_استعداد_تحصیلی/",
@@ -11367,7 +12013,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/قیمت_کلاس_زبان_آزمون_دکتری/",
@@ -11418,7 +12067,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کارت_آزمون_دکتری_1401/",
@@ -11469,7 +12121,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کارنامه_اولیه_آزمون_دکتری_1401/",
@@ -11527,7 +12182,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کارنامه_رتبه_برتر_دکتری_1401/",
@@ -11585,7 +12243,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کاهش_سهم_کنکور_دکتری_1402/",
@@ -11636,7 +12297,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کتاب_مرجع_در_مصاحبه_دکتری_چیست/",
@@ -11687,7 +12351,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
@@ -11745,7 +12412,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/",
@@ -11813,7 +12483,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
@@ -11871,7 +12544,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/",
@@ -11939,7 +12615,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
@@ -11990,7 +12669,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
@@ -12041,7 +12723,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
@@ -12092,7 +12777,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
@@ -12143,7 +12831,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
@@ -12194,7 +12885,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
@@ -12245,7 +12939,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
@@ -12296,7 +12993,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/کلید_سوالات_دکتری_1401/",
@@ -12347,7 +13047,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/گرفتن_ویزای_دکتری_امارات/",
@@ -12398,7 +13101,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/محاسبه_نمره_قبولی_مصاحبه_دکتری/",
@@ -12449,7 +13155,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/محاسبه_نمره_نهایی_قبولی_دکتری/",
@@ -12500,7 +13209,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدت_زمان_آزمون_دکتری/",
@@ -12551,7 +13263,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_-زبان_utept_مصاحبه_دکتری/",
@@ -12602,7 +13317,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_آزمون_زبان_دانشگاه_تهران/",
@@ -12653,7 +13371,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_زبان_آیلتس_مصاحبه_دکتری/",
@@ -12704,7 +13425,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_زبان_تافل_مصاحبه_دکتری/",
@@ -12755,7 +13479,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_زبان_تولیمو_مصاحبه_دکتری/",
@@ -12806,7 +13533,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مدرک_معتبر_زبان_مصاحبه_دکتری/",
@@ -12857,7 +13587,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
@@ -12915,7 +13648,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
@@ -12983,7 +13719,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مشاوره_ثبت_اختراع_برای_مصاحبه_دکتری/",
@@ -13034,7 +13773,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مشکل_خدمت_سربازی_دانشجویان_دکتری/",
@@ -13085,7 +13827,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مشکلات_آزمون_دکتری/",
@@ -13136,7 +13881,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصاحبه_با_رتبه_های_تک_رقمی_کنکور_دکتری/",
@@ -13187,7 +13935,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصاحبه_دکتری_مجازی_آزاد_1402/",
@@ -13238,7 +13989,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصاحبه_مجازی_دکتری_1402/",
@@ -13289,7 +14043,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصاحبه_مجازی_دکتری_آزاد/",
@@ -13340,7 +14097,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصاحبه_مجازی_دکتری_دانشگاه_تهران/",
@@ -13391,7 +14151,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مصوبه_تکمیل_ظرفیت_دکتری/",
@@ -13442,7 +14205,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معایب_آزمون_دکتری_نیمه_متمرکز/",
@@ -13493,7 +14259,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معایب_دکتری_پژوهش_محور/",
@@ -13544,7 +14313,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معرفی_استاد_استعداد_تحصیلی/",
@@ -13595,7 +14367,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معرفی_کتاب_استعداد_تحصیلی_دکتری/",
@@ -13646,7 +14421,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معرفی_کتاب_زبان_دکتری_1402/",
@@ -13697,7 +14475,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/معرفی_کلاس_زبان_آزمون_دکتری/",
@@ -13748,7 +14529,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مقاله_ژورنالی_چیست/",
@@ -13799,7 +14583,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مقاله_کنفرانسی_چیست/",
@@ -13850,7 +14637,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/منابع_آزمون_دکتری_چیست/",
@@ -13901,7 +14691,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/منابع_استعداد_تحصیلی_پی_اچ_دی_نیوز_سال/",
@@ -13959,7 +14752,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/منابع_زبان_دکتری_1400/",
@@ -14010,7 +14806,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهاجرت_برای_دکتری/",
@@ -14061,7 +14860,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهاجرت_تحصیلی_در_مقطع_دکتری/",
@@ -14112,7 +14914,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهاجرت_کاری_با_مدرک_دکتری/",
@@ -14163,7 +14968,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
@@ -14221,7 +15029,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page/2/",
@@ -14289,7 +15100,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
@@ -14347,7 +15161,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
@@ -14415,7 +15232,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
@@ -14473,7 +15293,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page/2/",
@@ -14541,7 +15364,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/",
@@ -14599,7 +15425,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_انتخاب_رشته_دکتری/page/2/",
@@ -14667,7 +15496,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_دکتری_1401_کی_میاد/",
@@ -14725,7 +15557,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_دکتری_بدون_آزمون_دانشگاه_آزاد/",
@@ -14783,7 +15618,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
@@ -14841,7 +15679,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page/2/",
@@ -14909,7 +15750,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_امتیاز_دهی_در_مصاحبه_دکتری/",
@@ -14960,7 +15804,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_برگزاری_مصاحبه_دکتری_آزاد/",
@@ -15011,7 +15858,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_تعیین_حدنصاب_مصاحبه_دکتری/",
@@ -15062,7 +15912,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_تهیه_طرح_واره_دکتری_پژوهش_محور/",
@@ -15113,7 +15966,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_ثبت_نام_پسادکتری/",
@@ -15164,7 +16020,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_دریافت_وام_دکتری_آزاد/",
@@ -15215,7 +16074,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نحوه_مصاحبه_مجازی_دکتری/",
@@ -15266,7 +16128,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نداشتن_مقاله_در_مصاحبه_دکتری/",
@@ -15317,7 +16182,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نرم-افزار_مصاحبه_مجازی_دکتری_1402/",
@@ -15368,7 +16236,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نکات_کلیدی_استعداد_تحصیلی_مجید_رضایی/",
@@ -15426,7 +16297,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نمره_قبولی_آزمون_ept/",
@@ -15477,7 +16351,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/نمونه_پایان_نامه_تبدیل_شده_به_کتاب/",
@@ -15528,7 +16405,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
@@ -15586,7 +16466,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page/2/",
@@ -15654,7 +16537,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_تبدیل_پایان_نامه_به_کتاب/",
@@ -15705,7 +16591,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_ثبت_نام_مصاحبه_دکتری_1402/",
@@ -15756,7 +16645,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_دکتری_آزاد_علوم_تحقیقات/",
@@ -15807,7 +16699,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_دوره_آموزشی_زبان_آزمون_دکتری/",
@@ -15858,7 +16753,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_تهران/",
@@ -15909,7 +16807,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/هزینه_مصاحبه_دکتری_دانشگاه_دولتی/",
@@ -15960,7 +16861,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/وام_دانشجویان_دکتری_بانک_ملی/",
@@ -16011,7 +16915,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/وام_شهریه_دکتری_1402/",
@@ -16062,7 +16969,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/hashtags/وام_صندوق_رفاه_دانشجویان_دکتری/",
@@ -16113,7 +17023,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/offline-plugin-app-shell-fallback/",
@@ -16131,7 +17044,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/01e9/",
@@ -16201,7 +17117,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
@@ -16238,7 +17157,15 @@
           "legacy": "https://phdnews.ir/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
           "current": "https://phdnews.ir/shared/01e9/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/1982/",
@@ -16308,7 +17235,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/1982/what-is-postdoc-and-5-postdoctoral-advantages/",
@@ -16338,7 +17268,15 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/2ef6/",
@@ -16408,7 +17346,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/",
@@ -16445,7 +17386,15 @@
           "legacy": "https://phdnews.ir/shared/2ef6/جوایز-رتبه-های-تک-رقمی-کنکور-دکتری-1401-چیست-1646904983116/",
           "current": "https://phdnews.ir/shared/2ef6/%D8%AC%D9%88%D8%A7%DB%8C%D8%B2-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%DA%A9-%D8%B1%D9%82%D9%85%DB%8C-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401-%DA%86%DB%8C%D8%B3%D8%AA-1646904983116/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/3312/",
@@ -16515,7 +17464,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/3312/حد-نصاب-نمره-زبان-دکتری-دانشگاه-اصفهان-1401/",
@@ -16552,7 +17504,15 @@
           "legacy": "https://phdnews.ir/shared/3312/حد-نصاب-نمره-زبان-دکتری-دانشگاه-اصفهان-1401/",
           "current": "https://phdnews.ir/shared/3312/%D8%AD%D8%AF-%D9%86%D8%B5%D8%A7%D8%A8-%D9%86%D9%85%D8%B1%D9%87-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/38f1/",
@@ -16622,7 +17582,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/38f1/سایت-انتخاب-رشته-دکتری-دانشگاه-آزاد-چیست-1647072494815/",
@@ -16659,7 +17622,15 @@
           "legacy": "https://phdnews.ir/shared/38f1/سایت-انتخاب-رشته-دکتری-دانشگاه-آزاد-چیست-1647072494815/",
           "current": "https://phdnews.ir/shared/38f1/%D8%B3%D8%A7%DB%8C%D8%AA-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%DA%86%DB%8C%D8%B3%D8%AA-1647072494815/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/3cc0/",
@@ -16729,7 +17700,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
@@ -16766,7 +17740,15 @@
           "legacy": "https://phdnews.ir/shared/3cc0/نداشتن-مقاله-در-مصاحبه-دکتری/",
           "current": "https://phdnews.ir/shared/3cc0/%D9%86%D8%AF%D8%A7%D8%B4%D8%AA%D9%86-%D9%85%D9%82%D8%A7%D9%84%D9%87-%D8%AF%D8%B1-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/3fa2/",
@@ -16836,7 +17818,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/3fa2/تکمیل-ظرفیت-دکتری-1400-1401/",
@@ -16873,7 +17858,15 @@
           "legacy": "https://phdnews.ir/shared/3fa2/تکمیل-ظرفیت-دکتری-1400-1401/",
           "current": "https://phdnews.ir/shared/3fa2/%D8%AA%DA%A9%D9%85%DB%8C%D9%84-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1400-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/41a0/",
@@ -16943,7 +17936,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/41a0/کلید-سوالات-دکتری/",
@@ -16980,7 +17976,15 @@
           "legacy": "https://phdnews.ir/shared/41a0/کلید-سوالات-دکتری/",
           "current": "https://phdnews.ir/shared/41a0/%DA%A9%D9%84%DB%8C%D8%AF-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/44d4/",
@@ -17050,7 +18054,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/44d4/تاریخ-آزمون-دکتری-1401/",
@@ -17087,7 +18094,15 @@
           "legacy": "https://phdnews.ir/shared/44d4/تاریخ-آزمون-دکتری-1401/",
           "current": "https://phdnews.ir/shared/44d4/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/48ce/",
@@ -17157,7 +18172,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/",
@@ -17194,7 +18212,15 @@
           "legacy": "https://phdnews.ir/shared/48ce/زمان-ثبت-نام-آزمون-دکتری-1402/",
           "current": "https://phdnews.ir/shared/48ce/%D8%B2%D9%85%D8%A7%D9%86-%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/5135/",
@@ -17264,7 +18290,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/5135/زمان-آزمون-دکتری-1401/",
@@ -17301,7 +18330,15 @@
           "legacy": "https://phdnews.ir/shared/5135/زمان-آزمون-دکتری-1401/",
           "current": "https://phdnews.ir/shared/5135/%D8%B2%D9%85%D8%A7%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/56a4/",
@@ -17371,7 +18408,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/56a4/نتایج-دکتری-1401-چه-زمانی-اعلام-می-شود-1646576717744/",
@@ -17408,7 +18448,15 @@
           "legacy": "https://phdnews.ir/shared/56a4/نتایج-دکتری-1401-چه-زمانی-اعلام-می-شود-1646576717744/",
           "current": "https://phdnews.ir/shared/56a4/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401-%DA%86%D9%87-%D8%B2%D9%85%D8%A7%D9%86%DB%8C-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF-1646576717744/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/647f/",
@@ -17478,7 +18526,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/",
@@ -17515,7 +18566,15 @@
           "legacy": "https://phdnews.ir/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/",
           "current": "https://phdnews.ir/shared/647f/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%DA%86%DB%8C%D8%B3%D8%AA-1648384303892/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/6af2/",
@@ -17585,7 +18644,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/",
@@ -17622,7 +18684,15 @@
           "legacy": "https://phdnews.ir/shared/6af2/نتیجه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1401-1647172860765/",
           "current": "https://phdnews.ir/shared/6af2/%D9%86%D8%AA%DB%8C%D8%AC%D9%87-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-1401-1647172860765/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/6bd2/",
@@ -17692,7 +18762,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/",
@@ -17729,7 +18802,15 @@
           "legacy": "https://phdnews.ir/shared/6bd2/ثبت-نام-دکتری-بدون-آزمون-روانشناسی-دانشگاه-مدنی-1401-1402/",
           "current": "https://phdnews.ir/shared/6bd2/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%85%D8%AF%D9%86%DB%8C-1401-1402/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/7d13/",
@@ -17799,7 +18880,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
@@ -17836,7 +18920,15 @@
           "legacy": "https://phdnews.ir/shared/7d13/مشاوره-ثبت-اختراع-برای-مصاحبه-دکتری/",
           "current": "https://phdnews.ir/shared/7d13/%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%D8%AB%D8%A8%D8%AA-%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D8%B9-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/8f90/",
@@ -17906,7 +18998,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/8f90/نحوه-انتخاب-رشته-دکتری-آزاد-1401-1647170809241/",
@@ -17943,7 +19038,15 @@
           "legacy": "https://phdnews.ir/shared/8f90/نحوه-انتخاب-رشته-دکتری-آزاد-1401-1647170809241/",
           "current": "https://phdnews.ir/shared/8f90/%D9%86%D8%AD%D9%88%D9%87-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1401-1647170809241/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/93cf/",
@@ -18015,7 +19118,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/93cf/نتایج-دکتری-امسال-اعلام-شد-1649169688009/",
@@ -18053,7 +19159,16 @@
           "legacy": "https://phdnews.ir/shared/93cf/نتایج-دکتری-امسال-اعلام-شد-1649169688009/",
           "current": "https://phdnews.ir/shared/93cf/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B3%D8%A7%D9%84-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D8%B4%D8%AF-1649169688009/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/981b/",
@@ -18123,7 +19238,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
@@ -18160,7 +19278,15 @@
           "legacy": "https://phdnews.ir/shared/981b/فروش-مدرک-دکتری-جعلی-480/",
           "current": "https://phdnews.ir/shared/981b/%D9%81%D8%B1%D9%88%D8%B4-%D9%85%D8%AF%D8%B1%DA%A9-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AC%D8%B9%D9%84%DB%8C-480/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/983a/",
@@ -18230,7 +19356,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
@@ -18267,7 +19396,15 @@
           "legacy": "https://phdnews.ir/shared/983a/طرح-حذف-سربازی-دکتری-با-جایگزینی-پسادکتری/",
           "current": "https://phdnews.ir/shared/983a/%D8%B7%D8%B1%D8%AD-%D8%AD%D8%B0%D9%81-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%A7-%D8%AC%D8%A7%DB%8C%DA%AF%D8%B2%DB%8C%D9%86%DB%8C-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/9bbe/",
@@ -18337,7 +19474,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
@@ -18374,7 +19514,15 @@
           "legacy": "https://phdnews.ir/shared/9bbe/نتایج-دکتری-تراز-قبولی-مصاحبه-1649784276414/",
           "current": "https://phdnews.ir/shared/9bbe/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-1649784276414/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/b058/",
@@ -18444,7 +19592,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
@@ -18481,7 +19632,15 @@
           "legacy": "https://phdnews.ir/shared/b058/زمان-انتخاب-رشته-دکتری-1401/",
           "current": "https://phdnews.ir/shared/b058/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/bef4/",
@@ -18553,7 +19712,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
@@ -18591,7 +19753,16 @@
           "legacy": "https://phdnews.ir/shared/bef4/آزمون-دکتری-مدیریت-بازاریابی-1649070152258/",
           "current": "https://phdnews.ir/shared/bef4/%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C-1649070152258/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/c798/",
@@ -18661,7 +19832,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
@@ -18698,7 +19872,15 @@
           "legacy": "https://phdnews.ir/shared/c798/حذف-خدمت-سربازی-برای-دکتری-امریه-پسادکتری-1647561400188/",
           "current": "https://phdnews.ir/shared/c798/%D8%AD%D8%B0%D9%81-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D9%BE%D8%B3%D8%A7%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1647561400188/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/c91b/",
@@ -18768,7 +19950,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/c91b/phd-test-disadvantages/",
@@ -18798,7 +19983,15 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/ca00/",
@@ -18868,7 +20061,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
@@ -18905,7 +20101,15 @@
           "legacy": "https://phdnews.ir/shared/ca00/دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد-1647172184621/",
           "current": "https://phdnews.ir/shared/ca00/%D8%AF%D9%81%D8%AA%D8%B1%DA%86%D9%87-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B1%D8%B4%D8%AA%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-1647172184621/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/cf3a/",
@@ -18977,7 +20181,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
@@ -19015,7 +20222,16 @@
           "legacy": "https://phdnews.ir/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
           "current": "https://phdnews.ir/shared/cf3a/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86-1401-1402/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/cf56/",
@@ -19085,7 +20301,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
@@ -19122,7 +20341,15 @@
           "legacy": "https://phdnews.ir/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
           "current": "https://phdnews.ir/shared/cf56/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%D8%AA%D8%B1%D8%AC%D9%85%D9%87-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%AF%D8%B1-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/d657/",
@@ -19192,7 +20419,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
@@ -19229,7 +20459,15 @@
           "legacy": "https://phdnews.ir/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
           "current": "https://phdnews.ir/shared/d657/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1401-1402/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/dc05/",
@@ -19299,7 +20537,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
@@ -19336,7 +20577,15 @@
           "legacy": "https://phdnews.ir/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
           "current": "https://phdnews.ir/shared/dc05/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D9%85%D8%B3%D8%A6%D9%84%D9%87-%D9%85%D9%87%D9%85%DB%8C-%D8%A7%D8%B3%D8%AA-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%A7-%D8%A7%D8%B2-%D9%86%D8%AD%D9%88%D9%87-%D9%BE%D8%B0%DB%8C%D8%B1%D8%B4-%D9%86%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D9%87%D8%B3%D8%AA%D9%86%D8%AF/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/e1e1/",
@@ -19408,7 +20657,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
@@ -19446,7 +20698,16 @@
           "legacy": "https://phdnews.ir/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
           "current": "https://phdnews.ir/shared/e1e1/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF-1402/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/ed5f/",
@@ -19516,7 +20777,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
@@ -19553,7 +20817,15 @@
           "legacy": "https://phdnews.ir/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
           "current": "https://phdnews.ir/shared/ed5f/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-1402-%DA%86%DA%AF%D9%88%D9%86%D9%87-%D8%A7%D8%B3%D8%AA-1646745881867/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/shared/f531/",
@@ -19623,7 +20895,10 @@
           ],
           "current_types": []
         }
-      }
+      },
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
@@ -19660,7 +20935,15 @@
           "legacy": "https://phdnews.ir/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
           "current": "https://phdnews.ir/shared/f531/%D9%85%D9%86%D8%B8%D9%88%D8%B1-%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D8%AF%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA-1646928982376/"
         }
-      }
+      },
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_structured_data_valid": true
     },
     {
       "route": "/status/017110/",
@@ -19678,7 +20961,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/07cf6f/",
@@ -19696,7 +20982,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/1779d1/",
@@ -19714,7 +21003,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/179747/",
@@ -19732,7 +21024,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/1d3b0d/",
@@ -19750,7 +21045,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/22afcb/",
@@ -19768,7 +21066,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/23275d/",
@@ -19786,7 +21087,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/237fe6/",
@@ -19804,7 +21108,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/248b90/",
@@ -19822,7 +21129,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/2b41be/",
@@ -19840,7 +21150,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/2c502f/",
@@ -19858,7 +21171,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/30601f/",
@@ -19876,7 +21192,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/325255/",
@@ -19894,7 +21213,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/326151/",
@@ -19912,7 +21234,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/37bb1e/",
@@ -19930,7 +21255,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/47821e/",
@@ -19948,7 +21276,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/4b7ce3/",
@@ -19966,7 +21297,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/4bbab5/",
@@ -19984,7 +21318,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/52483e/",
@@ -20002,7 +21339,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/563ff1/",
@@ -20020,7 +21360,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/58f8ed/",
@@ -20038,7 +21381,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/6d4eae/",
@@ -20056,7 +21402,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/738649/",
@@ -20074,7 +21423,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/7a014f/",
@@ -20092,7 +21444,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/7d67c0/",
@@ -20110,7 +21465,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/8585b7/",
@@ -20128,7 +21486,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/8b8813/",
@@ -20146,7 +21507,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/8f4e21/",
@@ -20164,7 +21528,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/8f683e/",
@@ -20182,7 +21549,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/91cf4c/",
@@ -20200,7 +21570,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/924b76/",
@@ -20218,7 +21591,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/92f01a/",
@@ -20236,7 +21612,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/93cb89/",
@@ -20254,7 +21633,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/a1c50d/",
@@ -20272,7 +21654,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/a6559f/",
@@ -20290,7 +21675,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/ae4527/",
@@ -20308,7 +21696,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/b09298/",
@@ -20326,7 +21717,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/c3c75c/",
@@ -20344,7 +21738,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/c960f1/",
@@ -20362,7 +21759,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/cc3795/",
@@ -20380,7 +21780,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/db92f7/",
@@ -20398,7 +21801,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/e47650/",
@@ -20416,7 +21822,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/e9832a/",
@@ -20434,7 +21843,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/f17e3b/",
@@ -20452,7 +21864,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/status/f88c46/",
@@ -20470,7 +21885,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/",
@@ -20488,7 +21906,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/2/",
@@ -20506,7 +21927,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/3/",
@@ -20524,7 +21948,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/4/",
@@ -20542,7 +21969,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/5/",
@@ -20560,7 +21990,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/6/",
@@ -20578,7 +22011,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/7/",
@@ -20596,7 +22032,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     },
     {
       "route": "/topics/page/8/",
@@ -20614,7 +22053,10 @@
       "current_sitemap_eligible": false,
       "current_news_sitemap_eligible": false,
       "difference_fields": [],
-      "differences": {}
+      "differences": {},
+      "current_structured_data_present": false,
+      "current_structured_data_types": [],
+      "current_structured_data_valid": false
     }
   ]
 }
