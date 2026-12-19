@@ -4,11 +4,11 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
 import yaml
-from scripts.content_security import validate_url_destination
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from scripts.content_security import validate_url_destination
 MANIFEST = ROOT / "migration/intermediate/discussion-markdown-draft-manifest.json"
 DRAFTS = ROOT / "migration/intermediate/markdown-drafts/discussions"
 OUTPUT = ROOT / "database/records/discussions"
