@@ -1,4 +1,4 @@
-.PHONY: clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate discussion-promote discussion-promotion-check
+.PHONY: clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -115,11 +115,3 @@ clean-database-promote:
 
 clean-database-check:
 	python3 scripts/promote_clean_database_records.py --check
-
-DISCUSSION_PROMOTION_REPORT ?= migration/reports/discussion-promotion.json
-
-discussion-promote:
-	python3 scripts/promote_clean_discussions.py --write --report "$(DISCUSSION_PROMOTION_REPORT)"
-
-discussion-promotion-check:
-	python3 scripts/promote_clean_discussions.py --check --report "$(DISCUSSION_PROMOTION_REPORT)"
