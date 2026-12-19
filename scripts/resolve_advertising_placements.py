@@ -40,7 +40,8 @@ def _rule_allows(record: dict, rule: dict | None, page_context: str,
                  page_number: int | None, no_topics_ad: bool | None) -> bool:
     if record.get("status") != "active":
         return False
-    if (record.get("page_scope") or {}).get("context") != page_context:
+    record_context = (record.get("page_scope") or {}).get("context", "")
+    if record_context != page_context and not record_context.startswith(page_context + "/"):
         return False
     if not rule:
         return True
