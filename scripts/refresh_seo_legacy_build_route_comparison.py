@@ -270,7 +270,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
         elif not isinstance(raw_structured, str):
             legacy_status = "invalid"
         else:
-            validation = validate_jsonld(raw_structured, route)
+            validation = validate_jsonld(raw_structured, base_route)
             legacy_status = validation["status"]
             legacy_types = validation.get("types", [])
             try:
@@ -284,7 +284,7 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
             current_status = "missing"
         else:
             current_validation = validate_jsonld(
-                json.dumps(current_structured, ensure_ascii=False), route
+                json.dumps(current_structured, ensure_ascii=False), base_route
             )
             current_status = current_validation["status"]
         differences = route_differences(
