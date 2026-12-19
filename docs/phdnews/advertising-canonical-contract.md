@@ -18,6 +18,18 @@ Each placement preserves its slot key, source order/position, dimensions when pr
 
 HTML creative payloads remain untrusted data. Canonicalization does not execute them or grant them renderer trust.
 
+## Verified canonical promotion snapshot
+
+The pinned promotion now contains:
+
+- 14 canonical creative records.
+- 38 canonical placement records.
+- 38 typed placement-to-creative relationships.
+- 29 active component call sites, 33 active placements, and five inactive placements.
+- All 14 implementation source-blob checks passing; placement IDs unique and contiguous.
+- Full canonical database: 712 record-family records, 314 typed relationships, 1,026 records total.
+- Repository test suite: 646 tests passed.
+
 ## Explicit non-inferences and open runtime work
 
 - Ad13's active placement remains unconfirmed; its evidence is retained as unresolved rather than guessed.
