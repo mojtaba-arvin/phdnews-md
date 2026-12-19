@@ -330,9 +330,9 @@ def build_report(root: Path = ROOT) -> dict:
             "media URL inventory drifted: "
             f"urls={len(index)}, occurrences={total_occurrences}, found={found_count}, missing={missing_count}"
         )
-    if len(plan) != 274 or len(fallbacks) != 3 or len(payload_paths) != 421:
+    if len(plan) != 274 or len(fallbacks) != 3 or len(payload_paths) != 253:
         raise MediaRenderError(
-            f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, payloads={len(payload_paths)}"
+            f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, media_bearing_payloads={len(payload_paths)}"
         )
     expected_mime_counts = {
         "image/jpeg": {"unique_urls": 129, "occurrences": 1528},
@@ -362,7 +362,7 @@ def build_report(root: Path = ROOT) -> dict:
             "verification_scope": "current checkout; every resolved destination Git blob SHA is checked",
         },
         "summary": {
-            "route_payloads": len(payload_paths),
+            "media_bearing_payloads": len(payload_paths),
             "unique_media_urls": len(index),
             "asset_url_occurrences": total_occurrences,
             "exact_source_paths": found_count,
