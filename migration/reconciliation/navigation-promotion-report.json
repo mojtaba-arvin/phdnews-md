@@ -1,0 +1,499 @@
+{
+  "canonical": {
+    "created_or_unchanged_files": 362,
+    "icon_map_records": 1,
+    "icon_records": 154,
+    "internal_destinations_checked": 34,
+    "menu_records": 4,
+    "normalized_sibling_groups": 1,
+    "resolved_destination_relationships": 24,
+    "typed_relationship_records": 193,
+    "unresolved_destination_exceptions": 10,
+    "unresolved_icon_exceptions": 0,
+    "unresolved_route_exceptions": 0
+  },
+  "position_normalizations": [
+    {
+      "canonical_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "menu_id": "menu:footer",
+      "original_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      "parent_id": "menu_item:footer-group-05-disclosure-01",
+      "rule": "stable_extraction_order_with_original_positions_retained",
+      "source_path": "content/menus/footer.md"
+    }
+  ],
+  "route_checks": [
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer-actions",
+      "menu_item_id": "menu_item:footer-action-05",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-01",
+      "route_path": "/channels/phd-interview/",
+      "source_target_id": "category:build-uri-83eb290f35f2c07c9962fbab362c221b",
+      "target_id": "category:641039554eed3254b4da23488d",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-01-disclosure-01",
+      "route_path": "/channels/phd-interview/",
+      "source_target_id": "category:build-uri-83eb290f35f2c07c9962fbab362c221b",
+      "target_id": "category:641039554eed3254b4da23488d",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-01-disclosure-01-link-01",
+      "route_path": "/channels/phd-interview/",
+      "source_target_id": "category:build-uri-83eb290f35f2c07c9962fbab362c221b",
+      "target_id": "category:641039554eed3254b4da23488d",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02",
+      "route_path": "/channels/phd-academic-aptitude/",
+      "source_target_id": "category:build-uri-f0159e93b2a2e409f76a2e427ce6c546",
+      "target_id": "category:a873eaf0e71aba17e677f947fb",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01",
+      "route_path": "/channels/phd-academic-aptitude/",
+      "source_target_id": "category:build-uri-f0159e93b2a2e409f76a2e427ce6c546",
+      "target_id": "category:a873eaf0e71aba17e677f947fb",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-01",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-02",
+      "route_path": "/channels/phd-academic-aptitude/",
+      "source_target_id": "category:build-uri-f0159e93b2a2e409f76a2e427ce6c546",
+      "target_id": "category:a873eaf0e71aba17e677f947fb",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-03",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-test/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-03",
+      "route_path": "/channels/phd-test/",
+      "source_target_id": "category:build-uri-4f612bef39827969ffc170e03e86c230",
+      "target_id": "category:296b0b6d3e5b18c75446eb2247",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-04",
+      "route_path": "/channels/postdoctoral-research/",
+      "source_target_id": "category:build-uri-75b43c2c0c64b504b7c94e9651686cfb",
+      "target_id": "category:a4d9835b23f48e3627de710f2a",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05",
+      "route_path": "/channels/دکتری-بدون-آزمون/",
+      "source_target_id": "category:build-uri-c825e06032f1bbe787b6ffdc3e16d36e",
+      "target_id": "category:352342ebdd7d8eaf052a6685c5",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01",
+      "route_path": "/channels/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86/",
+      "source_target_id": "category:build-uri-c825e06032f1bbe787b6ffdc3e16d36e",
+      "target_id": "category:352342ebdd7d8eaf052a6685c5",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-01",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-02",
+      "route_path": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/",
+      "source_target_id": "tag:build-uri-ff56f94a887769f4027e74896eb55ccd",
+      "target_id": "tag:85034b7f0d5dd346630ab622f0",
+      "target_type": "tag"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-03",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-04",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-05",
+      "route_path": "/shared/647f/دکتری-بدون-آزمون-چیست-1648384303892/",
+      "source_target_id": "article:647f",
+      "target_id": "article:647f",
+      "target_type": "article"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06",
+      "route_path": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+      "source_target_id": "tag:build-uri-b685038c12997d985e47f4071853b49b",
+      "target_id": "tag:76e7cadb39fbcae5022611c35a",
+      "target_type": "tag"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01",
+      "route_path": "/hashtags/%d9%85%d9%87%d9%84%d8%aa_%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af/",
+      "source_target_id": "tag:build-uri-b685038c12997d985e47f4071853b49b",
+      "target_id": "tag:76e7cadb39fbcae5022611c35a",
+      "target_type": "tag"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-01",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-02",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/index/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-03",
+      "route_path": "/",
+      "source_target_id": "page:home",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/research-based-phd/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-commented-07",
+      "route_path": "/channels/research-based-phd/",
+      "source_target_id": "category:build-uri-dd9e572bd7b2cdc65f9e5e816b815b3f",
+      "target_id": "category:d8b21664009ae952d62b8d2f75",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-tuition/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-commented-08",
+      "route_path": "/channels/phd-tuition/",
+      "source_target_id": "category:build-uri-e6f90e7af790fdbdc3833d249b212326",
+      "target_id": "category:25b798b61f32908490afb47d9a",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-01",
+      "route_path": "/channels/postdoctoral-research/",
+      "source_target_id": "category:build-uri-75b43c2c0c64b504b7c94e9651686cfb",
+      "target_id": "category:a4d9835b23f48e3627de710f2a",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-test/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-02",
+      "route_path": "/channels/phd-test/",
+      "source_target_id": "category:build-uri-4f612bef39827969ffc170e03e86c230",
+      "target_id": "category:296b0b6d3e5b18c75446eb2247",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-03",
+      "route_path": "/channels/دکتری-بدون-آزمون/",
+      "source_target_id": "category:build-uri-c825e06032f1bbe787b6ffdc3e16d36e",
+      "target_id": "category:352342ebdd7d8eaf052a6685c5",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-04",
+      "route_path": "/channels/phd-interview/",
+      "source_target_id": "category:build-uri-83eb290f35f2c07c9962fbab362c221b",
+      "target_id": "category:641039554eed3254b4da23488d",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/topics/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-05",
+      "route_path": "/topics/",
+      "source_target_id": "page:topics",
+      "target_id": "page:topics",
+      "target_type": "page_definition"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-academic-aptitude/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-06",
+      "route_path": "/channels/phd-academic-aptitude/",
+      "source_target_id": "category:build-uri-f0159e93b2a2e409f76a2e427ce6c546",
+      "target_id": "category:a873eaf0e71aba17e677f947fb",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/english-language-test/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-commented-07",
+      "route_path": "/channels/english-language-test/",
+      "source_target_id": "category:build-uri-ab96ca24c67b621aa7dea97294569b15",
+      "target_id": "category:43c19606a3ea57734d64502743",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/research-based-phd/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-commented-08",
+      "route_path": "/channels/research-based-phd/",
+      "source_target_id": "category:build-uri-dd9e572bd7b2cdc65f9e5e816b815b3f",
+      "target_id": "category:d8b21664009ae952d62b8d2f75",
+      "target_type": "category"
+    },
+    {
+      "build_path": "gatsby-site/public/page-data/channels/phd-tuition/page-data.json",
+      "exists_in_pinned_build": true,
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-commented-09",
+      "route_path": "/channels/phd-tuition/",
+      "source_target_id": "category:build-uri-e6f90e7af790fdbdc3833d249b212326",
+      "target_id": "category:25b798b61f32908490afb47d9a",
+      "target_type": "category"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Source-backed menu trees and icon mappings are canonicalized. Unresolved internal destinations remain explicit exceptions; no destination or semantic icon meaning is inferred. Extracted content/ files remain unchanged.",
+  "source_inventory": {
+    "active_nav_item_call_sites": 24,
+    "active_path_rule": "fw-600 default; non-exact path also active when currentPath includes itemPath",
+    "expected_menu_items": {
+      "menu:footer": 28,
+      "menu:footer-actions": 8,
+      "menu:header-social": 2,
+      "menu:primary": 9
+    },
+    "icon_glyph_mappings": 154,
+    "icon_records": 154,
+    "menu_items": 47,
+    "menu_records": 4,
+    "nav_items_with_active_path_rule": 24,
+    "primary_route_validation": true,
+    "represented_nav_item_call_sites": 24,
+    "source_blob_validation": true,
+    "used_icon_classes": 68,
+    "verified_menu_routes": 34,
+    "visibility_state_counts": {
+      "active": 40,
+      "commented_out": 7
+    }
+  },
+  "source_pins": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "status": "passed",
+  "unresolved_destinations": [
+    {
+      "menu_id": "menu:footer-actions",
+      "menu_item_id": "menu_item:footer-action-05",
+      "source_path": "content/menus/footer-actions.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-01",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-02-disclosure-01-link-03",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-01",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-03",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-05-disclosure-01-link-04",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-01",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-02",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:footer",
+      "menu_item_id": "menu_item:footer-group-06-disclosure-01-link-03",
+      "source_path": "content/menus/footer.md",
+      "target_id": "page:home",
+      "target_type": "page_definition"
+    },
+    {
+      "menu_id": "menu:primary",
+      "menu_item_id": "menu_item:primary-05",
+      "source_path": "content/menus/primary.md",
+      "target_id": "page:topics",
+      "target_type": "page_definition"
+    }
+  ],
+  "unresolved_icons": [],
+  "unresolved_routes": [],
+  "validation": {
+    "all_154_glyphs_have_codepoints": true,
+    "all_icon_map_references_resolve": true,
+    "all_internal_destinations_checked_against_421_route_manifest": true,
+    "all_menu_icon_references_resolve": true,
+    "all_used_icon_classes_resolved_or_excepted": true,
+    "icon_map_is_one_to_one": true,
+    "reference_errors": 0,
+    "schema_errors": 0
+  }
+}
