@@ -153,6 +153,9 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 
 ## Home and topics page-definition promotion — PR #237
 
+- Validation evidence: canonical database workflow run `50468392063` completed successfully on the promotion inputs (40/40 job steps, including the complete repository test suite); repository policy passed on the same input SHA `2a5082e0fa2243a2f86bfa4f7191c8cd5884f08c`. The workflow then committed its deterministic generated records and reports as `34bc029282e21d3c13843eb33bb821947c0339a6`. A fresh author-triggered validation is required for that generated-output commit because GitHub does not automatically run pull-request workflows for commits pushed with the default Actions token.
+
+
 - Added canonical `page:home` and `page:topics` records using only the pinned Build route paths, source/build revisions, and exact page-data blob identities.
 - The navigation promoter now resolves all 34 internal menu destinations into typed relationships, including ten references to the two page definitions.
 - The deterministic writer retires only the ten superseded navigation-target migration exceptions created by its own prior run; unrelated exceptions remain untouched. Check mode verifies those exact stale files are absent.
