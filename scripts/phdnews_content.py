@@ -35,6 +35,7 @@ SCHEMA_FILES = {
     "design_token": "design-token-v1.schema.json",
     "theme": "theme-v1.schema.json",
     "responsive_contract": "responsive-contract-v1.schema.json",
+    "site_setting": "site-setting-v1.schema.json",
     "creative": "creative-v1.schema.json",
     "placement": "placement-v1.schema.json",
 }

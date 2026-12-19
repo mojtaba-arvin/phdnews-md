@@ -14,13 +14,14 @@
     "placement": 38,
     "relationship": 324,
     "responsive_contract": 2,
+    "site_setting": 11,
     "tag": 255,
     "theme": 1
   },
-  "canonical_record_count_after": 1028,
-  "generated_file_count": 382,
-  "input_sha256": "9ffbe00d9daa3439463032b877ef7d5bcef5a453b10b458fafef078cadb28ffa",
-  "promoted_record_count": 382,
+  "canonical_record_count_after": 1039,
+  "generated_file_count": 393,
+  "input_sha256": "66b38d9fb1a7069b289dd8d28703e3babf2a751e1c4d28519f1bc831c28e73c2",
+  "promoted_record_count": 393,
   "schema_version": 1,
   "source": {
     "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
@@ -31,6 +32,7 @@
     "articles": 33,
     "authors": 3,
     "media_assets": 78,
+    "site_settings": 11,
     "taxonomy": 268,
     "taxonomy_descriptions": 46
   },
@@ -39,6 +41,6 @@
     "body_link_errors": 0,
     "reference_errors": 0,
     "schema_errors": 0,
-    "validated_records": 1028
+    "validated_records": 1039
   }
 }
