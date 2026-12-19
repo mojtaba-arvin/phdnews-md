@@ -277,14 +277,12 @@ def build_plan():
         serialized = content.serialize_document(record, body)
         prior = planned.get(record["id"])
         if prior:
-            if prior[0] != record or prior[2] != body:
-                raise PromotionError(f"refusing to overwrite differing canonical record: {record['id']}")
             if prior[1] != path:
                 raise PromotionError(f"canonical record path drift for {record['id']}: {prior[1]} != {path}")
-        elif path.exists():
-            prior_record, prior_body = content.parse_document(path)
-            if prior_record != record or prior_body != body:
-                raise PromotionError(f"refusing to overwrite differing canonical file: {path}")
+            if not path.exists() or path.read_text(encoding="utf-8") != serialized:
+                raise PromotionError(f"refusing to overwrite differing canonical record: {record['id']}")
+        elif path.exists() and path.read_text(encoding="utf-8") != serialized:
+            raise PromotionError(f"refusing to overwrite differing canonical file: {path}")
         outputs[path] = serialized
         planned[record["id"]] = (record, path, body)
 
