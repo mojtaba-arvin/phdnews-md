@@ -1,0 +1,910 @@
+{
+  "start": 49,
+  "routes": [
+    {
+      "route": "/hashtags/امتیاز_تدریس_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_تدریس_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_تدریس_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "60217316564938ff4dbf21bbacaddea9acacf07e",
+      "source_content_sha256": "619c15f715f563e930f7b019ec72dedf9d2a64ce97321817c355bcc848fdeefc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_تدریس_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز تدریس مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "420c82aa9e47a3f6b6a9a712ee3382ec4673f08f",
+      "source_content_sha256": "99fefe2f5016120790c841b490c573a3253da0f42381e760cdc3bb934c16593a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_ترجمه_کتاب_در_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز ترجمه کتاب در مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "c5c643388fa14f3d88d55aec326ad8999945aa3f",
+      "source_content_sha256": "a4efa59f2dcf9ba2f74add15940bfb070a67c7c48913445ab10842d754fe1db4",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_ثبت_اختراع_برای_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز ثبت اختراع برای مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/page-data.json",
+      "source_blob_sha": "3db494559b00dd0e4a40d4328e3d329386e74575",
+      "source_content_sha256": "c74e88e0b6201b3a112d3230a62fe51fe6e322061b7612c5acc6fa5670db9bdc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_رتبه_های_تک_رقمی_کنکور_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز رتبه های تک رقمی کنکور دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "e1efcd812e61126a63812175ee3630b5307f3e70",
+      "source_content_sha256": "cb5dbe2f0928e397f8dd54db941ab7f4af1dbf6ded33313a90673dd9d873ff59",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_مدرک_زبان_برای_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز مدرک زبان برای مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_مصاحبه_دکتری_1402/",
+      "legacy_route": "/hashtags/امتیاز_مصاحبه_دکتری_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مصاحبه_دکتری_1402/page-data.json",
+      "source_blob_sha": "ee4a62d74500c69d272afd1e81c3331dd47bfb8e",
+      "source_content_sha256": "1b78d8a130910769a816c98b342b70928743e51da2aa7199c09a0c8ec30ebec0",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_مصاحبه_دکتری_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز مصاحبه دکتری 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "d56bc076c9f55224884326e737b33ccc31a21835",
+      "source_content_sha256": "eb127d621e7b9919a5c00e3f12fca4f5bbcc3670a8bb0647ae148b443c5d790b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_مقاله_برای_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز مقاله برای مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "951d9506603cc156e55fba35b52e0b54d49cad91",
+      "source_content_sha256": "2568983cc7a1039271f9588442b3387f888f105dff21ac01c50306252c376693",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_چاپ_کتاب_در_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز چاپ کتاب در مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "20337ee4daf32f057bddc6d5198e062a183b7739",
+      "source_content_sha256": "2fff14055e4fc44ec566905bea9e70f1fd5ef9ef39e5d019d9dd8ae861be05dd",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امتیاز_کتاب_مرجع_در_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امتیاز کتاب مرجع در مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امریه_سربازی_پسادکتری/",
+      "legacy_route": "/hashtags/امریه_سربازی_پسادکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امریه_سربازی_پسادکتری/page-data.json",
+      "source_blob_sha": "ee11b9587bf5c291bd6e850d007648b4671006d7",
+      "source_content_sha256": "d9b6ce17d8bb44982ec1e5916745a2ccd0ad9afcc71cf42e795e01b9251cdbcd",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امریه_سربازی_پسادکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امریه سربازی پسادکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/",
+      "legacy_route": "/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/page-data.json",
+      "source_blob_sha": "e13dd910fbac8c43bfcef42ab0e0fae23ec0ffd0",
+      "source_content_sha256": "85b8d3035ebb4a17663708523a0d63d330e30fda92c653a57cb9efb05c28f38d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/امکان_مصاحبه_دکتری_بصورت_مجازی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "امکان مصاحبه دکتری بصورت مجازی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/انتخاب_رشته_دکتری_آزاد_1401/",
+      "legacy_route": "/hashtags/انتخاب_رشته_دکتری_آزاد_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_آزاد_1401/page-data.json",
+      "source_blob_sha": "b61aac33a82da2e6aae70883ab450189f8083f46",
+      "source_content_sha256": "d2a2a433c61ba95439bf518153db2bcdd8af50556a3125485c4e7cf49f5e2b9d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/انتخاب_رشته_دکتری_آزاد_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "انتخاب رشته دکتری آزاد 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "انتخاب رشته دکتری آزاد ۱۴۰۱ چگونه است؟ انتخاب رشته دکتری دانشگاه آزاد با کد شناسه 7 رقمی و از طریق سامانه انتخاب رشته دکتری آزاد azmoon.org انجام میشود",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+      "legacy_route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json",
+      "source_blob_sha": "ef48721f995e2b816fca00ea68bfe6e466cec222",
+      "source_content_sha256": "9eb6c01fa5d4512804ffdf7ba3d299b5183cca10dc0f2b3d80acbd7fd93e7ffe",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ فرمی با نام فرم سوابق تحصیلی، از طریق سامانه azmoon.org دانلود کنید. (برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱)",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/",
+      "legacy_route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page/2/page-data.json",
+      "source_blob_sha": "6c978a9bd1dd6c0b383c2e9e4a21ceeb388ac045",
+      "source_content_sha256": "c4707f3c8fd3f321d9b4f36c54f232dba16cddd9384cd5833db4c5639f95a181",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "انتخاب رشته دکتری دانشگاه آزاد 1401 - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ فرمی با نام فرم سوابق تحصیلی، از طریق سامانه azmoon.org دانلود کنید. (برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱)",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "انتخاب رشته دکتری دانشگاه آزاد 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ فرمی با نام فرم سوابق تحصیلی، از طریق سامانه azmoon.org دانلود کنید. (برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱)",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/",
+      "legacy_route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/page-data.json",
+      "source_blob_sha": "7459073e1aa6a8d7e72d92dcfc42bd157e87e57a",
+      "source_content_sha256": "c792837b419a7226fd95bfb542fa4b3a465387b286537498d3d33baf831c16d3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/انتخاب_رشته_دکتری_دانشگاه_پیام_نور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "انتخاب رشته دکتری دانشگاه پیام نور",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "انتخاب رشته دکتری دانشگاه پیام نور ۱۴۰۱ از طریق سایت سازمان سنجش sanjesh.org خواهد بود. زمان ثبت نام دکتری پیام نور ۱۴۰۲ نیز در آذرماه ۱۴۰۱ می باشد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/انتشار_پاسخنامه_سوالات_دکتری/",
+      "legacy_route": "/hashtags/انتشار_پاسخنامه_سوالات_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/انتشار_پاسخنامه_سوالات_دکتری/page-data.json",
+      "source_blob_sha": "bf710cb0eba461fc278617b6bf09084274c6d025",
+      "source_content_sha256": "969a4ae582e42bdcf54794f8d0d1fbdf5d49d5097cd4a4c64c8587b990a748bc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/انتشار_پاسخنامه_سوالات_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "انتشار پاسخنامه سوالات دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/",
+      "legacy_route": "/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "02d0fd78f76b648691010207c4059d527e17b279",
+      "source_content_sha256": "1c2c0b1d378e68596224e5ac4ebe0cf1bcca79ca829ffe761c81681156ea63d1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/برگزاری_مصاحبه_مجازی_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "برگزاری مصاحبه مجازی دکتری آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
