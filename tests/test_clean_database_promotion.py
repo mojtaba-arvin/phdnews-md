@@ -47,7 +47,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "relationship-v1.schema.json",
             "menu-v1.schema.json", "icon-v1.schema.json",
             "icon-map-v1.schema.json", "migration-exception-v1.schema.json",
-            "design-token-v1.schema.json", "theme-v1.schema.json", "responsive-contract-v1.schema.json", "creative-v1.schema.json", "placement-v1.schema.json",
+            "design-token-v1.schema.json", "theme-v1.schema.json", "responsive-contract-v1.schema.json", "creative-v1.schema.json", "placement-v1.schema.json", "site-setting-v1.schema.json",
         ):
             (self.root / "schemas/phdnews" / name).write_bytes((content.SCHEMAS / name).read_bytes())
         self.patchers = [
