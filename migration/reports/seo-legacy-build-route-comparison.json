@@ -85,9 +85,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:d4f307e7a3b0c673c578e8b955",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -120,54 +122,25 @@
       "source_path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:d4f307e7a3b0c673c578e8b955",
+        "source_route": "/channels/azad-university-phdtest/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:d4f307e7a3b0c673c578e8b955",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/azad-university-phdtest/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ؛ اطلاع رسانی خبرهای سایت آزمون دکترای دانشگاه آزاد سال ۱۴۰۱ - ۱۴۰۲ (azmoon.org) و آخرین اطلاعیه های مصاحبه دکتری آزاد در پی اچ دی نیوز"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ؛ اطلاع رسانی خبرهای سایت آزمون دکترای دانشگاه آزاد سال ۱۴۰۱ - ۱۴۰۲ (azmoon.org) و آخرین اطلاعیه های مصاحبه دکتری آزاد در پی اچ دی نیوز"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد و تبادل نظر پی اچ دی نیوز درباره آزمون و مصاحبه دکترای دانشگاه آزاداسلامی"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ۱۴۰۲ و آخرین خبر از دکترای دانشگاه‌آزاد ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -191,54 +164,25 @@
       "source_path": "gatsby-site/public/page-data/channels/azad-university-phdtest/page/2/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:d4f307e7a3b0c673c578e8b955",
+        "source_route": "/channels/azad-university-phdtest/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:d4f307e7a3b0c673c578e8b955",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/azad-university-phdtest/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ؛ اطلاع رسانی خبرهای سایت آزمون دکترای دانشگاه آزاد سال ۱۴۰۱ - ۱۴۰۲ (azmoon.org) و آخرین اطلاعیه های مصاحبه دکتری آزاد در پی اچ دی نیوز"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ؛ اطلاع رسانی خبرهای سایت آزمون دکترای دانشگاه آزاد سال ۱۴۰۱ - ۱۴۰۲ (azmoon.org) و آخرین اطلاعیه های مصاحبه دکتری آزاد در پی اچ دی نیوز"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد و تبادل نظر پی اچ دی نیوز درباره آزمون و مصاحبه دکترای دانشگاه آزاداسلامی"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "اخبار دکتری آزاد ۱۴۰۲ و آخرین خبر از دکترای دانشگاه‌آزاد ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -263,9 +207,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:43c19606a3ea57734d64502743",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -298,54 +244,25 @@
       "source_path": "gatsby-site/public/page-data/channels/english-language-test/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:43c19606a3ea57734d64502743",
+        "source_route": "/channels/english-language-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:43c19606a3ea57734d64502743",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/english-language-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "منابع زبان دکتری ۱۴۰۲ در همین صفحه معرفی می شود. علاوه بر اهمیت زبان عمومی در رتبه کنکور دکترای امسال، درصد بالا در زبان از دیدگاه مصاحبه کننده نیز مهم است."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "منابع زبان دکتری ۱۴۰۲ در همین صفحه معرفی می شود. علاوه بر اهمیت زبان عمومی در رتبه کنکور دکترای امسال، درصد بالا در زبان از دیدگاه مصاحبه کننده نیز مهم است."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "زبان دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "زبان دکتری - منابع آزمون زبان عمومی دکترای سال ۱۴۰۲ - ۱۴۰۳"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_topic_pagination",
       "legacy_fields": [
         "title",
@@ -370,9 +287,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:a873eaf0e71aba17e677f947fb",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -406,9 +325,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:dadc11cdf3a186f9960ab3cf63",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -442,9 +363,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:641039554eed3254b4da23488d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -477,54 +400,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-interview/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:641039554eed3254b4da23488d",
+        "source_route": "/channels/phd-interview/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:641039554eed3254b4da23488d",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-interview/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری چیست؟ - اخبار زمان مصاحبه دکتری ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -548,54 +442,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-interview/page/2/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:641039554eed3254b4da23488d",
+        "source_route": "/channels/phd-interview/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:641039554eed3254b4da23488d",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-interview/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری چیست؟ - اخبار زمان مصاحبه دکتری ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -619,54 +484,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-interview/page/3/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:641039554eed3254b4da23488d",
+        "source_route": "/channels/phd-interview/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:641039554eed3254b4da23488d",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-interview/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری چیست؟ - اخبار زمان مصاحبه دکتری ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_topic_pagination",
       "legacy_fields": [
         "title",
@@ -690,54 +526,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-interview/topics/page/2/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:641039554eed3254b4da23488d",
+        "source_route": "/channels/phd-interview/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:641039554eed3254b4da23488d",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-interview/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مصاحبه دکتری به چه صورت است و نداشتن مقاله در مصاحبه دکتری چه تاثیری دارد؟‌ زمان مصاحبه دکتری ۱۴۰۱ چه موقع است؟ امتیاز مقاله در مصاحبه دکتری چگونه محاسبه میشود"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مصاحبه دکتری چیست؟ - اخبار زمان مصاحبه دکتری ۱۴۰۱"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_topic_pagination",
       "legacy_fields": [
         "title",
@@ -762,9 +569,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:0b60260f0a8df47576414e0334",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -798,9 +607,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -833,54 +644,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -904,54 +686,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -975,54 +728,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1046,54 +770,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1117,54 +812,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1188,54 +854,25 @@
       "source_path": "gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+        "source_route": "/channels/phd-test/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:296b0b6d3e5b18c75446eb2247",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/phd-test/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آزمون دکتری تخصصی PhD"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1260,9 +897,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:25b798b61f32908490afb47d9a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1294,9 +933,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:a4d9835b23f48e3627de710f2a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1330,9 +971,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:d8b21664009ae952d62b8d2f75",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1364,9 +1007,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:8e4c358acb0a0e21c783e10fed",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1397,44 +1042,25 @@
       "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "partial",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:8e4c358acb0a0e21c783e10fed",
+        "source_route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:8e4c358acb0a0e21c783e10fed",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون دانشگاه آزاد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون دانشگاه آزاد - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1457,9 +1083,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:ec7cb754f3ac637852c71babfa",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1490,44 +1118,25 @@
       "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "partial",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:ec7cb754f3ac637852c71babfa",
+        "source_route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:ec7cb754f3ac637852c71babfa",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون دانشگاه دولتی"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون دانشگاه دولتی - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1550,9 +1159,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "category:352342ebdd7d8eaf052a6685c5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1585,54 +1196,25 @@
       "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:352342ebdd7d8eaf052a6685c5",
+        "source_route": "/channels/دکتری-بدون-آزمون/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:352342ebdd7d8eaf052a6685c5",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "اخبار دکتری بدون آزمون ۱۴۰۲ - دکتری بدون آزمون چیست؟"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1656,54 +1238,25 @@
       "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "category:352342ebdd7d8eaf052a6685c5",
+        "source_route": "/channels/دکتری-بدون-آزمون/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "category:352342ebdd7d8eaf052a6685c5",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "اخبار دکتری بدون آزمون ۱۴۰۲ - دکتری بدون آزمون چیست؟"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "category_post_pagination",
       "legacy_fields": [
         "title",
@@ -1728,9 +1281,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f1bb18c13c77f7c67ecdd912a4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1762,9 +1317,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:11bcd6da598cd3fec04149833f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1796,9 +1353,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2aba6fd24faf0feeb88d5cf42f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1830,9 +1389,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:690f24df4fc882be408a99c884",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1864,9 +1425,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9ee72dee2fb3beff20bcf264aa",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1898,9 +1461,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fcadc5129fa61f69c19aff35da",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1932,9 +1497,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:da0a5df3d04d8f849017bbbfdf",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -1966,9 +1533,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3d99ab8dfcb6227cc4fc64e8f2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2000,9 +1569,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:7fe6a902df4e3190cea8fc26de",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2034,9 +1605,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f88cc86d535ad11857f6f2a097",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2068,9 +1641,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8fb17102381dbff7062d6c78b6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2102,9 +1677,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:94f0457f9c7bd661972dfd46bd",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2136,9 +1713,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:33fe82043afc6611ce4a0a030c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2170,9 +1749,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c2ef72cd481aab35935d8f63f1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2204,9 +1785,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:54edf75e4dd118d0b5aee40963",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2240,9 +1823,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:62b3ea6a1e9bbf177afce3e0f4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2276,9 +1861,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c78f18481a0626dfaf9da66554",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2312,9 +1899,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:db258b3fbb17e6af522004e75e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2346,9 +1935,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fcb67bdf4c2d7d85b350f3c732",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2380,9 +1971,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b48b835a8d38fc9ecc12c0c9b2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2414,9 +2007,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1580abd71eca66632322ad8602",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2448,9 +2043,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0acb2700b3e69335a5106172e1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2482,9 +2079,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2bc5c95febced5c22a7e4b7ada",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2516,9 +2115,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:faafc61a3331d67118019719e0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2550,9 +2151,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3c418bd3aad95eea5d3132be06",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2584,9 +2187,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f815aa1d1d598d11cf442fdfd5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2618,9 +2223,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f7babbe85dba54e02ad7a55511",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2652,9 +2259,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:499b9bccd894df74c394c357c2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2686,9 +2295,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:789d11c740b9d1d3a6376abbc7",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2722,9 +2333,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:681fab4bb11e8f24eef0276b7c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2757,54 +2370,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:681fab4bb11e8f24eef0276b7c",
+        "source_route": "/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:681fab4bb11e8f24eef0276b7c",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/انتخاب_رشته_دکتری_دانشگاه_آزاد_1401/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ فرمی با نام فرم سوابق تحصیلی، از طریق سامانه azmoon.org دانلود کنید. (برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱)"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ فرمی با نام فرم سوابق تحصیلی، از طریق سامانه azmoon.org دانلود کنید. (برای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱)"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "انتخاب رشته دکتری دانشگاه آزاد 1401"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "انتخاب رشته دکتری دانشگاه آزاد 1401 - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -2829,9 +2413,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:83171e354ef07de8d628618cde",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2865,9 +2451,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d57bc7fc63b152b85d7c0048db",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2899,9 +2487,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:66f5e5ac15ffb9dc5144f834b6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2933,9 +2523,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e13f5b144652dbaee6eafd75ba",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -2967,9 +2559,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:17a052a13277fcea2120c63488",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3001,9 +2595,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f1b6a9dce8b754a50fc4e9fda1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3035,9 +2631,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e59dfae6ee6f3634f6d4a7cb95",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3069,9 +2667,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:66dca3c98b1fd3a02be88c7f61",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3103,9 +2703,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:77552cdc4b7da232b7131b7a84",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3137,9 +2739,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:45cf837644da2033bf25f9c354",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3171,9 +2775,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4ba2aa786c62dbcc35a78ca406",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3205,9 +2811,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:25d44ee9fd6e60766e2b33a8ac",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3239,9 +2847,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8cb0025106338882473b648a5f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3273,9 +2883,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f05613240d4e45680864cf77b4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3307,9 +2919,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3a2fd7085fd5cc34616ab043e8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3341,9 +2955,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0f0528eb41661167b687f954b2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3375,9 +2991,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:46d8e2d415a43847646e8b4917",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3409,9 +3027,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:48f7c2f4fa98de47416d9a51d1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3443,9 +3063,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5497d3f2c2c918e614690251af",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3477,9 +3099,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b6a11de001355170da08b6055b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3511,9 +3135,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:261e9d6ba0b37fc7f5865efaac",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3545,9 +3171,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:39915e4c100d0119967f700a05",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3579,9 +3207,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6c86e4019d7a28f8b42d852fe1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3613,9 +3243,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9ca0aae0c4a587adfb17e891eb",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3647,9 +3279,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a12e6392675e98a5498dc5b619",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3681,9 +3315,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b6bc2afece2bc668c3218b7c83",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3715,9 +3351,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0ab2cbe92dc1c5fb67edd7c071",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3749,9 +3387,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bd56fa3fc80e3ccaa7345ab329",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3783,9 +3423,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4f24b909d3cd8d400401f26c26",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3819,9 +3461,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c94705e910e13e1e6fedd77877",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3853,9 +3497,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b30defc5ae5cd9da9a7daad219",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3887,9 +3533,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5153aca4e4c9ce0c7fe7e8b1a8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3921,9 +3569,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:25ce3b151f7f3cf79064d63ad4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3955,9 +3605,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bcceace3f6114d138ee329a92b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -3989,9 +3641,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0118333df06d9f19a9a41663a0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4023,9 +3677,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d35303d7528ec140eaa904e4a5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4057,9 +3713,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:55b6eeedf71f27192f616247ab",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4091,9 +3749,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:cc31e121bab184fe633c49f7fa",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4125,9 +3785,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:afb04cc1bc886691805a9bcbf4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4159,9 +3821,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1b08a37dff57af43158ffd0252",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4193,9 +3857,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3baea1af99974dd624ebb722e6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4227,9 +3893,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a34f2d3cb2ecf5d6e534a8f4e3",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4261,9 +3929,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5779a6b7e323aa748f367c2515",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4295,9 +3965,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f3b5ceec841b80ba4e334f41d1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4329,9 +4001,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1a00ca646f99236fe69ee7c315",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4363,9 +4037,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e5845fc02ef4b5574c16b04ea0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4397,9 +4073,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:afa3c4c75a09117828ce6baa49",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4431,9 +4109,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5e9453799be1287e541f29220e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4465,9 +4145,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:af8f227709dbd565c14be302fc",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4499,9 +4181,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a4949e3f702ff32d74ed2125f8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4533,9 +4217,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:870cd2906e458e9551682bedda",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4569,9 +4255,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2f6a50a3181b72f4d464b71a9c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4603,9 +4291,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:72f8c92efd221ea0e0d45892b4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4637,9 +4327,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9e0e3897cc585eea094c4fdf4b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4671,9 +4363,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2c418882a6435bc1d8dfd712bd",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4705,9 +4399,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:064a7af40a1d5af4b279e56e83",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4739,9 +4435,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:14bc7c5d84d64915bf4563547a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4773,9 +4471,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d370be909aa98b25995d21c9b4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4807,9 +4507,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bce55ed6f3b53ce75bb3324bdc",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4841,9 +4543,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9fb3789845f82aa5fdbf2b9151",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4875,9 +4579,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c9901818d6a12248db24e1060d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4909,9 +4615,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:82c57039ee004eea325a796cb0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4943,9 +4651,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:070b0adbbb0cd7372ac79e3867",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -4979,9 +4689,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:28190f281189085cccc755cccb",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5013,9 +4725,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:7b81d8a8b27f3c15cf7c0e8a9e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5047,9 +4761,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6d00a3c920425dd3113d6ed400",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5083,9 +4799,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f0449b5779ba3d26b1f4f65cde",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5117,9 +4835,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:44940d67e1484dc6090451e446",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5153,9 +4873,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e7c98e4c612e6efd630b65faab",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5189,9 +4911,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ea9b2add9625a2390b8859f354",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5225,9 +4949,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6ee9e81f8feae18b68f2985c5d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5261,9 +4987,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2bed194455b1740d57be2a0fd2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5295,9 +5023,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:37244bbdf6d4cfcaf7c3e99a99",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5331,9 +5061,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:93754c3addfc83e77f875ae2cc",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5365,9 +5097,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:df1ad089d5fcadec78fd8f8dff",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5399,9 +5133,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5957ecd613eb6c8d5324c5f8bd",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5433,9 +5169,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d2dfdd39ffff2d62e1cd97e55b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5467,9 +5205,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:71796fe0fd989dca04160143d9",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5501,9 +5241,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:7758f3474532d11c6fc1dcf971",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5535,9 +5277,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8805cf38b1a5ac0d0fdb2d5414",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5569,9 +5313,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f5cf9c13c4bf76ebc83605102f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5603,9 +5349,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4a8db944394ab3217573bba0d4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5637,9 +5385,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:7fbd33b476c87378ff08f27517",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5671,9 +5421,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:77d39010e971e1586f5cc26353",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5705,9 +5457,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5af6e31947d663970645e7a91a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5739,9 +5493,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0088875e86c683f3c2ab36fd40",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5773,9 +5529,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0cc8f159cbeddcd17225622c87",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5807,9 +5565,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4de543c677c54bb7f25384e220",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5841,9 +5601,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2fee2358dcd4fdf48cfb7a719f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5875,9 +5637,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1ad1eec52d7abb36f23d8db14b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5911,9 +5675,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:367f1fedc901e77866115f05e4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5945,9 +5711,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:82185192f142aa4d363bcfe085",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -5979,9 +5747,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a4d0065d4919074bc5aa06e0ee",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6013,9 +5783,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fee450a195f55c14aa0227050b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6049,9 +5821,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8ac2395f111153d6f70765699f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6084,54 +5858,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_1401/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:8ac2395f111153d6f70765699f",
+        "source_route": "/hashtags/زمان_انتخاب_رشته_دکتری_1401/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:8ac2395f111153d6f70765699f",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_1401/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری 1401 کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ بلافاصله بعد از انتشار نتایج اولیه کنکور دکتری ۱۴۰۱ می باشد."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری 1401 کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ بلافاصله بعد از انتشار نتایج اولیه کنکور دکتری ۱۴۰۱ می باشد."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری 1401"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری 1401 - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -6156,9 +5901,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:76e569a7b755062f041b8f39aa",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6191,54 +5938,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:76e569a7b755062f041b8f39aa",
+        "source_route": "/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:76e569a7b755062f041b8f39aa",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/زمان_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ چه موقع است؟  از ابتدای اردیبهشت آغاز می شود. زمان انتخاب رشته برای دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ چه موقع است؟  از ابتدای اردیبهشت آغاز می شود. زمان انتخاب رشته برای دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -6263,9 +5981,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2bd812efc3909788a4d51eb5a8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6297,9 +6017,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:339d06297f4fb654b5adb7f33f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6333,9 +6055,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e6091360523a325453eb7622c0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6367,9 +6091,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8128e725b5c82dae7a1f8b94ac",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6401,9 +6127,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d9f1251b035c4a3836a1b0e7de",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6435,9 +6163,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:85034b7f0d5dd346630ab622f0",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6470,54 +6200,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:85034b7f0d5dd346630ab622f0",
+        "source_route": "/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:85034b7f0d5dd346630ab622f0",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/سایت_انتخاب_رشته_دکتری_آزاد/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "سایت انتخاب رشته دکتری آزاد چیست؟ آدرس سایت آزمون دکتری دانشگاه آزاد azmoon.org می باشد. برای انتخاب رشته دکتری آزاد به چه چیزی نیاز است؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "سایت انتخاب رشته دکتری آزاد چیست؟ آدرس سایت آزمون دکتری دانشگاه آزاد azmoon.org می باشد. برای انتخاب رشته دکتری آزاد به چه چیزی نیاز است؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "سایت انتخاب رشته دکتری دانشگاه آزاد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "سایت آزمون دکتری دانشگاه آزاد برای انتخاب رشته azmoon.org"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -6542,9 +6243,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:329c6c09bcb21e26b6a5cb7810",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6578,9 +6281,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:84c7b2e6cc66000bbaec801a1d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6612,9 +6317,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1a121498a9737a8233fbc58e49",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6646,9 +6353,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:36088a53038a295349fca174c2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6680,9 +6389,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e4b5c84c59979ae430bcf3af47",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6714,9 +6425,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c6778989ce679fff8af2e1ef71",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6748,9 +6461,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ce6e94435afb083e90fe39869d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6782,9 +6497,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d15caffb7b432d301886857acf",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6816,9 +6533,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:47d5b0d8d432a9769045b86ad1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6850,9 +6569,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6e9f628faeb34beb4a74317c0e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6884,9 +6605,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:01119ec1235640f17f2295a47e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6918,9 +6641,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8f0f02f9d498f4d373247cf713",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6952,9 +6677,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ae016a4c13e8134f67e648c6f8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -6986,9 +6713,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:93f09090951a987f45c271a903",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7020,9 +6749,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:16a837aa10ec7a24d31a6e855d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7054,9 +6785,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:039a55d30759373d7d88d811d4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7088,9 +6821,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ad8a4bc44390abb5e4bf0546e5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7122,9 +6857,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6892ac3824e73dae01e5865d06",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7156,9 +6893,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9ba8fee60e3f1466f31895e32e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7190,9 +6929,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bb798aa3cac05b0cdb46b1473d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7224,9 +6965,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:76abfa96be5f3587fb93fc0c37",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7258,9 +7001,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2531c2c0a739a4f2b9357b55f1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7292,9 +7037,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a73b789d969430e4cb2ff34a05",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7326,9 +7073,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d18970b723f49a0dfc97a8c2c9",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7360,9 +7109,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ba13802eb7bd91a8c31c1b7b82",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7394,9 +7145,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f2f3d56e47109e5f82f4d5b1fb",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7428,9 +7181,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0544c4c97fc06f744301802456",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7462,9 +7217,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:692d0970b1a4467b129ad4328e",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7496,9 +7253,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8c81bf20a6c5da8a9addde2d8d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7530,9 +7289,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c77d5b981674370e5ad9ede617",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7564,9 +7325,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a6cfe5c766280c36efcd2f66f2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7598,9 +7361,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:5f172252ce270ee0d639f5d4f6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7632,9 +7397,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ee0e9b672d2237e661128d45f5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7666,9 +7433,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3ce19deac46e3453354216496b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7700,9 +7469,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1891fb27cdaf8be24260434b08",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7734,9 +7505,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fe3c3b939ec7e9cc219458dc3a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7768,9 +7541,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:7c2b8fa3fe4c6029de8c1695b8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7802,9 +7577,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:33b1981f7bfdd10bff9e7ad0a3",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7836,9 +7613,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:90b43f7f25177a495488fc92d2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7870,9 +7649,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d453e4e87e17618c5428b44246",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7904,9 +7685,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b9e562f2b8a1d1e378ee73d253",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7938,9 +7721,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:11bd5a61f6469ba44a38d182ba",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -7972,9 +7757,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:768876dd93542d2b2c2f05718d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8006,9 +7793,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1d260bf0a4989e5307fc2d4a62",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8040,9 +7829,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8a593b71090509b2c4a5881700",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8074,9 +7865,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1130335f15833eaa1e86a14205",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8108,9 +7901,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:041c5ba7e1ba7913b63e59d8cf",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8144,9 +7939,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ec62dbc66b0516ed60e0b2733c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8180,9 +7977,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a8ab18ea98ae1568197b6e7195",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8214,9 +8013,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:82ee034f34f3a9aeee4dbb2f20",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8248,9 +8049,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0d60db0ee62dd0d5d55a1f1cf8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8283,54 +8086,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:0d60db0ee62dd0d5d55a1f1cf8",
+        "source_route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:0d60db0ee62dd0d5d55a1f1cf8",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "کد دسترسی انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ کد انتخاب رشته دکتری آزاد یک کد 7 رقمی است که در کارنامه اولیه آزمون دکتری ۱۴۰۱ وجود دارد."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "کد دسترسی انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ کد انتخاب رشته دکتری آزاد یک کد 7 رقمی است که در کارنامه اولیه آزمون دکتری ۱۴۰۱ وجود دارد."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "کد دسترسی انتخاب رشته دکتری آزاد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "کد دسترسی انتخاب رشته دکتری آزاد - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -8355,9 +8129,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8fd8a4f7ad6bba986630575704",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8390,54 +8166,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:8fd8a4f7ad6bba986630575704",
+        "source_route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:8fd8a4f7ad6bba986630575704",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/کد_شناسه_انتخاب_رشته_دکتری/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "کد شناسه انتخاب رشته دکتری چیست؟ کد شناسه انتخاب رشته دکتری 7 رقمی در کارنامه آزمون دکتری ۱۴۰۱ برای انتخاب رشته در کدرشته محل های دانشگاه آزاد است."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "کد شناسه انتخاب رشته دکتری چیست؟ کد شناسه انتخاب رشته دکتری 7 رقمی در کارنامه آزمون دکتری ۱۴۰۱ برای انتخاب رشته در کدرشته محل های دانشگاه آزاد است."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "کد شناسه انتخاب رشته دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "کد شناسه انتخاب رشته دکتری - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -8462,9 +8209,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0162bca3b3fa0549b1cbd85882",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8496,9 +8245,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c50a0f3c535a38605bb2485b02",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8530,9 +8281,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ff65b400bb0920fff37073cb29",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8564,9 +8317,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:76e8b49e392c843f3b834791ca",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8598,9 +8353,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6313532d3e2597f26d9c920eca",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8632,9 +8389,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:70667d21c5a9062fda3e3e91fa",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8666,9 +8425,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2a69491beb6fd6e429faed8356",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8700,9 +8461,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4b98180b2bfbd83ecf2a7d539d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8734,9 +8497,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:190798c5674837513d06a87535",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8768,9 +8533,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f46dc0d0b0594817e4cabeca72",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8802,9 +8569,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3dd747b39b0df85340ce8892f5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8836,9 +8605,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:82d130ffd9d69bf2ed75158625",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8870,9 +8641,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:069049765e8458bc39c3eaf9dd",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8904,9 +8677,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:25825ef0e67c7ee1732162e72c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8938,9 +8713,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:67c7cf10edf5736044209cc6d4",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -8972,9 +8749,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8609fb54ef91b72ba2ee4250c3",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9006,9 +8785,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2b00e7aed545594d7c398607a5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9040,9 +8821,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:64deebad3409bf1b9be7e47737",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9074,9 +8857,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ca21a5e59fe9f04cc33d5706d1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9109,54 +8894,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:ca21a5e59fe9f04cc33d5706d1",
+        "source_route": "/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:ca21a5e59fe9f04cc33d5706d1",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/مشاوره_انتخاب_رشته_دکتری_دانشگاه_آزاد/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "چه سوالاتی برای مشاوره انتخاب رشته دکتری دانشگاه آزاد بپرسیم؟ مشاوره انتخاب رشته دکتری ۱۴۰۱ در بخش نظرات اینستاگرام phdnews.ir بصورت رایگان می باشد."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "چه سوالاتی برای مشاوره انتخاب رشته دکتری دانشگاه آزاد بپرسیم؟ مشاوره انتخاب رشته دکتری ۱۴۰۱ در بخش نظرات اینستاگرام phdnews.ir بصورت رایگان می باشد."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مشاوره انتخاب رشته دکتری دانشگاه آزاد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مشاوره انتخاب رشته دکتری دانشگاه آزاد - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -9181,9 +8937,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a2063c7068a8ddfd7e65046218",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9215,9 +8973,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:1554d553ac4be5473e803d18f8",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9249,9 +9009,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:89f74d14248c8f6e8ff96c9552",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9283,9 +9045,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a23f8059e780105a34a40a8e27",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9317,9 +9081,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:19370105a87d61623733435cb2",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9351,9 +9117,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:324e63fb86ce1ffbe39042b624",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9385,9 +9153,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a5ce041d7492290bdb855ea9fc",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9419,9 +9189,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:e7dbe5f7bbb614973a1a4ba761",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9453,9 +9225,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:90de31c7daf55b44aa5584863b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9487,9 +9261,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fcf703dfbd090286bfc9fc3889",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9521,9 +9297,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9191979957a3afcfc63ed37be6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9555,9 +9333,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b1756137a0079e2701e8b351e6",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9589,9 +9369,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8f5b6c81026f3f280a30cbac1b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9623,9 +9405,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f474c7073b06c9678ed7a2ce5c",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9657,9 +9441,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:692f214c3df4dff63958f09248",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9691,9 +9477,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:8cebe1a4a38a19f681a3a03169",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9725,9 +9513,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:58aac6a077afaa8a5bd99619db",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9759,9 +9549,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:a2aa4f97535a24aa1b1e708f13",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9793,9 +9585,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3df8e8e8622dfb5356974280c9",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9829,9 +9623,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f851bb2fd1394e8f14f5bc6193",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9863,9 +9659,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:9a03edd79ef6742c21751829ee",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9897,9 +9695,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:c238f874202f77ea5c70efc1be",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9931,9 +9731,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0f738f154d3baac78730624cf9",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -9965,9 +9767,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3027861e5f3fd1ea9b32c59eff",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10000,54 +9804,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_1401/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:3027861e5f3fd1ea9b32c59eff",
+        "source_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_1401/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:3027861e5f3fd1ea9b32c59eff",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_1401/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری 1401 تا کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ یک بازه زمانی 4 روزه است که در صورت تمدید با سایت پی اچ دی نیوز PhdNews.ir خبردار شوید!"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری 1401 تا کیه؟ زمان انتخاب رشته دکتری ۱۴۰۱ یک بازه زمانی 4 روزه است که در صورت تمدید با سایت پی اچ دی نیوز PhdNews.ir خبردار شوید!"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری 1401"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری 1401 - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -10072,9 +9847,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:76e7cadb39fbcae5022611c35a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10107,54 +9884,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:76e7cadb39fbcae5022611c35a",
+        "source_route": "/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:76e7cadb39fbcae5022611c35a",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/مهلت_انتخاب_رشته_دکتری_دانشگاه_آزاد/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "آیا در زمان تمدید مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ امکان ویرایش وجود دارد؟ ممکن است در زمان تمدید، امکان ویرایش انتخاب رشته دکتری آزاد ۱۴۰۱ فراهم شود."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "آیا در زمان تمدید مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ امکان ویرایش وجود دارد؟ ممکن است در زمان تمدید، امکان ویرایش انتخاب رشته دکتری آزاد ۱۴۰۱ فراهم شود."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری دانشگاه آزاد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری دانشگاه آزاد - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -10179,9 +9927,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d2f5dc07bad7c5ba7fc33a5176",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10214,54 +9964,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:d2f5dc07bad7c5ba7fc33a5176",
+        "source_route": "/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:d2f5dc07bad7c5ba7fc33a5176",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری_آزاد_۱۴۰۱/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ کی منتشر میشه؟ جواب انتخاب رشته دکتری آزاد ۱۴۰۱ کمی دیرتر از زمان اعلام نتایج انتخاب رشته دکتری پیام نور و سراسری میاد"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ کی منتشر میشه؟ جواب انتخاب رشته دکتری آزاد ۱۴۰۱ کمی دیرتر از زمان اعلام نتایج انتخاب رشته دکتری پیام نور و سراسری میاد"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -10286,9 +10007,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6ac3148476c9ec4a79899fee0a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10321,54 +10044,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/نتایج_انتخاب_رشته_دکتری/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:6ac3148476c9ec4a79899fee0a",
+        "source_route": "/hashtags/نتایج_انتخاب_رشته_دکتری/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:6ac3148476c9ec4a79899fee0a",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/نتایج_انتخاب_رشته_دکتری/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ : افرادی که در رشته محل‌های انتخابی حدنصاب نمره لازم را در کارنامه انتخاب رشته دکتری ۱۴۰۱ کسب کنند به مصاحبه دکتری دعوت میشوند"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ : افرادی که در رشته محل‌های انتخابی حدنصاب نمره لازم را در کارنامه انتخاب رشته دکتری ۱۴۰۱ کسب کنند به مصاحبه دکتری دعوت میشوند"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -10393,9 +10087,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0ddaa709b8491cc5044c0b2043",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10429,9 +10125,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:4c80ef026061418abb1a4c9c94",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10465,9 +10163,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bea7b72e60c8ef96cf057b1a08",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10500,54 +10200,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:bea7b72e60c8ef96cf057b1a08",
+        "source_route": "/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:bea7b72e60c8ef96cf057b1a08",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/نتایج_دکتری_دانشگاه_آزاد_۱۴۰۱/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ کی اعلام می شود؟ کارنامه انتخاب رشته دکتری آزاد ۱۴۰۱ در آخر اردیبهشت بر روی azmoon.org منتشر میشود. چطور زمان مصاحبه با خبر شوم؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ کی اعلام می شود؟ کارنامه انتخاب رشته دکتری آزاد ۱۴۰۱ در آخر اردیبهشت بر روی azmoon.org منتشر میشود. چطور زمان مصاحبه با خبر شوم؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج دکتری دانشگاه آزاد ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -10572,9 +10243,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:eaa02c7a775ae6c91b488e4fb1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10606,9 +10279,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:669189ec3da8c8c00a9bdae692",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10640,9 +10315,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f27c3d9637e1295f4b6986eb6f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10674,9 +10351,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:dcc326efe9c22ba9e0f4bc4b4d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10708,9 +10387,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fa334e1e9bcb6aa7b51013508a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10742,9 +10423,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:359e7a5d68dcb5657784410fe1",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10776,9 +10459,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:b8df05471d50abb1e6e3b8caf5",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10810,9 +10495,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fc0596addedf168e14ac136a0d",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10844,9 +10531,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:46f2f355e8ff8e71ebfd6a1ee7",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10878,9 +10567,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:02116086d763a86ac31cb29517",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10914,9 +10605,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:fa19c27ab2bc6e16bc894cf308",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10948,9 +10641,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:58be15d52ddc26247aa545fb5a",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -10982,9 +10677,11 @@
     },
     {
       "current_disposition": "complete",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:6b5197edb957365c4195a7329b",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11017,54 +10714,25 @@
       "source_path": "gatsby-site/public/page-data/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/page-data.json"
     },
     {
-      "current_disposition": "unavailable",
+      "current_disposition": "complete",
+      "current_metadata_inheritance": {
+        "source_record_id": "tag:6b5197edb957365c4195a7329b",
+        "source_route": "/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/",
+        "type": "exact_base_taxonomy_record"
+      },
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
-      "current_structured_data_present": false,
-      "current_structured_data_types": [],
-      "current_structured_data_valid": false,
-      "difference_fields": [
-        "canonical_url_candidate",
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
+      "current_source_record_id": "tag:6b5197edb957365c4195a7329b",
+      "current_structured_data_present": true,
+      "current_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
       ],
-      "differences": {
-        "canonical_url_candidate": {
-          "current": null,
-          "legacy": "https://phdnews.ir/hashtags/هزینه_انتخاب_رشته_دکتری_دانشگاه_آزاد/"
-        },
-        "description": {
-          "current": null,
-          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چقدر است؟ هزینه انتخاب رشته دکتری آزاد در سال گذشته 83 هزارتومان بوده است و این مبلغ برای ثبت نام دکتری آزاد ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چقدر است؟ هزینه انتخاب رشته دکتری آزاد در سال گذشته 83 هزارتومان بوده است و این مبلغ برای ثبت نام دکتری آزاد ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "CollectionPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "هزینه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "current_structured_data_valid": true,
+      "difference_fields": [],
+      "differences": {},
       "family": "hashtag_post_pagination",
       "legacy_fields": [
         "title",
@@ -11089,9 +10757,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:0a45c46c0d9e1534a09dc270dd",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11123,9 +10793,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:cb75744745d194cdd4bbe59054",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11157,9 +10829,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:bb3ce5dc44428e01544ec5bd2f",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11191,9 +10865,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:3ff3ad934c5f8708137df3cb87",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11225,9 +10901,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ef750fe544f601820c86d69e40",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11259,9 +10937,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:2ceff8053bec20d303c9180acc",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11293,9 +10973,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:ed030b25ca4d1d7e7f2a5dc934",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11327,9 +11009,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:d4ac08f487cbaa07fa26bd7753",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -11361,9 +11045,11 @@
     },
     {
       "current_disposition": "partial",
+      "current_metadata_inheritance": null,
       "current_news_sitemap_eligible": false,
       "current_robots": "noindex,follow",
       "current_sitemap_eligible": false,
+      "current_source_record_id": "tag:f3ce22c9e10f75ccce1ed04bb3",
       "current_structured_data_present": true,
       "current_structured_data_types": [
         "BreadcrumbList",
@@ -16435,20 +16121,20 @@
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
   "summary": {
-    "exact_metadata_match_count": 327,
+    "exact_metadata_match_count": 357,
     "field_difference_counts": {
-      "canonical_url_candidate": 94,
-      "description": 61,
-      "open_graph.description": 61,
-      "open_graph.title": 63,
-      "structured_data": 63,
-      "title": 63
+      "canonical_url_candidate": 64,
+      "description": 33,
+      "open_graph.description": 33,
+      "open_graph.title": 33,
+      "structured_data": 33,
+      "title": 33
     },
     "legacy_seo_missing_count": 57,
     "legacy_seo_present_count": 364,
     "legacy_structured_data_invalid_count": 0,
     "legacy_structured_data_valid_count": 364,
-    "metadata_difference_count": 94,
+    "metadata_difference_count": 64,
     "route_count": 421,
     "route_path_mismatch_count": 1
   },
@@ -16457,23 +16143,28 @@
     "base_sha": "2e1a3940ce1c3286358f780a5556654239d5acf3",
     "repository": "mojtaba-arvin/phdnews-md",
     "route_metadata": "generated/seo/route-metadata.json",
-    "route_metadata_file_sha256": "1ed97bb317c6617eb5e0cd3e7a5dd49aa652692bcb511166db6be01e0e288d67",
+    "route_metadata_file_sha256": "213672968cb7fdc9ec56042443d2fcb4c2a7519969f610fd85252c4d3755ea4a",
     "route_metadata_sha": "7943889aff4ace0c63f98ae8a508769e74b8d8a8",
-    "route_report_sha256": "849403ed43acabc1248baee96a0981f9dbc47f9c8b88d267c69a9442163b2951"
+    "route_report_sha256": "69ce43c0266520988f26fb708b22b3d6da085e4d22f803a5e8a67897fac77a17"
   },
   "taxonomy_refresh": {
+    "base_taxonomy_route_count": 268,
     "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "category_post_pagination_count": 14,
     "category_route_count": 13,
-    "exact_metadata_match_count": 268,
+    "category_topic_pagination_count": 3,
+    "exact_metadata_match_count": 298,
+    "hashtag_post_pagination_count": 13,
     "hashtag_route_count": 255,
     "metadata_difference_count": 0,
-    "route_count": 268,
+    "pagination_route_count": 30,
+    "route_count": 298,
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
     "structured_data": {
       "invalid": 0,
       "missing": 0,
       "unsupported": 0,
-      "valid": 268
+      "valid": 298
     }
   }
 }
