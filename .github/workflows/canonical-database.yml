@@ -19,6 +19,7 @@ on:
       - "scripts/convert_article_html_to_markdown.py"
       - "scripts/validate_article_staging.py"
       - "scripts/promote_clean_database_records.py"
+      - "scripts/promote_clean_discussions.py"
       - "database/README.md"
       - "database/STORAGE-CONTRACT.md"
       - "docs/phdnews/database-work-plan.md"
@@ -100,6 +101,9 @@ jobs:
       - name: Validate source-backed media fallback identities and digests
         run: make media-fallback-validate
 
+      - name: Dry-run discussion promotion and validate source graph
+        run: make discussion-promotion-dry-run
+
       - name: Reconcile taxonomy memberships
         run: make taxonomy-membership-reconcile
 
@@ -114,6 +118,15 @@ jobs:
 
       - name: Verify deterministic clean database promotion
         run: make clean-database-check
+
+      - name: Promote discussion entries into the clean database
+        run: make discussion-promote
+
+      - name: Validate complete clean database including discussions
+        run: make database-validate
+
+      - name: Verify deterministic discussion promotion
+        run: make discussion-promotion-check
 
       - name: Check generated changes for whitespace errors
         run: git diff --check
@@ -153,6 +166,7 @@ jobs:
             migration/reconciliation/article-html-conversion-report.json \
             migration/reconciliation/article-staging-validation.json \
             migration/reconciliation/clean-database-promotion.json
+          git add migration/reconciliation/discussion-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
