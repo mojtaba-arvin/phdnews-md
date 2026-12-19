@@ -1,6 +1,6 @@
 # PhDNews Markdown Database
 
-**Status:** Core canonical records are implemented and validated; the full database migration remains in progress. This directory is the renderer-independent source of truth for record families that have passed their promotion gates.
+**Status:** Canonical article, author, media, taxonomy, discussion, navigation, design, advertising, and selected site-setting records are implemented and validated; the full database migration remains in progress. This directory is the renderer-independent source of truth for record families that have passed their promotion gates.
 
 ## Purpose
 
@@ -52,8 +52,7 @@ database/
       tokens/
       themes/
       icons/
-    site/
-      settings/
+    site-settings/
   relationships/
     content/
     taxonomy/
@@ -88,7 +87,7 @@ A consumer receives a repository revision or exported snapshot and declares supp
 
 ## Current population
 
-At the PR #237 head, the canonical database contains 1,028 typed records: 704 record-family records (382 core records—33 articles, three authors, 78 media assets, 255 tags, and 13 categories—plus 45 discussions, four menus, 154 icon records, one icon map, two page definitions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, and 38 placements) and 324 typed relationships (203 navigation, 83 design-system, and 38 advertising relationships) under `database/relationships/`. The consolidated canonical inventory and validation are recorded in [database-acceptance.json](../migration/reports/database-acceptance.json), with the design-specific evidence in [design-system-promotion-report.json](../migration/reconciliation/design-system-promotion-report.json). The [clean-database-promotion.json](../migration/reconciliation/clean-database-promotion.json) remains the core clean-database promotion report and is not the final all-family count. All 268 taxonomy terms are represented. Forty-six taxonomy descriptions were converted to Markdown and promoted (45 new taxonomy records plus one description added to the existing canary). The deterministic promotion reports retain the pinned source/build revisions and input digests.
+At the current canonical head, the database contains 1,039 typed records: 715 record-family records (382 core records—33 articles, three authors, 78 media assets, 255 tags, and 13 categories—plus 45 discussions, four menus, 154 icon records, one icon map, two page definitions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, 38 placements, and 11 source-backed site identity/social/feed settings) and 324 typed relationships (203 navigation, 83 design-system, and 38 advertising relationships) under `database/relationships/`. The consolidated canonical inventory and validation are recorded in [database-acceptance.json](../migration/reports/database-acceptance.json), with the design-specific evidence in [design-system-promotion-report.json](../migration/reconciliation/design-system-promotion-report.json). The [clean-database-promotion.json](../migration/reconciliation/clean-database-promotion.json) remains the core clean-database promotion report and is not the final all-family count. All 268 taxonomy terms are represented. Forty-six taxonomy descriptions were converted to Markdown and promoted (45 new taxonomy records plus one description added to the existing canary). The deterministic promotion reports retain the pinned source/build revisions and input digests.
 
 Navigation promotion accounts for all 47 menu items and 24 active `NavItem` call sites. It preserves 40 active and seven commented-out items, validates all 34 internal destinations against the pinned 421-route Build manifest, and resolves all 68 used icon classes against the 154 source glyph mappings. The canonical `page:home` and `page:topics` records now resolve all ten home/topics destinations. The promotion emits 34 typed destination relationships and retires only the ten superseded navigation-target exceptions; no navigation destination or icon exceptions remain. No icon exceptions remain. One duplicate sibling-position group was normalized in stable extraction order while retaining each original position in legacy metadata.
 

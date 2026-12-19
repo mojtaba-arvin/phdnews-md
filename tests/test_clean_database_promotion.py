@@ -47,7 +47,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "relationship-v1.schema.json",
             "page-definition-v1.schema.json", "menu-v1.schema.json", "icon-v1.schema.json",
             "icon-map-v1.schema.json", "migration-exception-v1.schema.json",
-            "design-token-v1.schema.json", "theme-v1.schema.json", "responsive-contract-v1.schema.json", "creative-v1.schema.json", "placement-v1.schema.json",
+            "design-token-v1.schema.json", "theme-v1.schema.json", "responsive-contract-v1.schema.json", "creative-v1.schema.json", "placement-v1.schema.json", "site-setting-v1.schema.json",
         ):
             (self.root / "schemas/phdnews" / name).write_bytes((content.SCHEMAS / name).read_bytes())
         self.patchers = [
@@ -222,6 +222,60 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         rendered = outputs[self.root / "database/records/articles/story.md"]
         self.assertIn("Source-backed description", rendered)
         self.assertIn("structured_data_raw", rendered)
+
+
+    def test_only_seo_and_rss_site_settings_promote_to_canonical(self):
+        settings = [
+            ("siteurl", "siteUrl", "url", "https://phdnews.ir"),
+            ("sitename", "siteName", "string", "پی اچ دی نیوز"),
+            ("siteimage", "siteImage", "url", "https://phdnews.github.io/m/l/1024x576/phd-news-logo.png"),
+            ("twittersite", "twitterSite", "string", "phdnews_ir"),
+            ("instagram", "instagram", "url", "https://www.instagram.com/phdnews.ir/"),
+            ("domain", "domain", "string", "phdnews.ir"),
+            ("rssoutput", "rssOutput", "string", "rss.xml"),
+            ("newsrssoutput", "newsRssOutput", "string", "rss-news.xml"),
+            ("topicsrssoutput", "topicsRssOutput", "string", "rss-topics.xml"),
+            ("repliesrssoutput", "repliesRssOutput", "string", "rss-replies.xml"),
+            ("maxrssitems", "maxRssItems", "number", 5),
+        ]
+        for slug, key, value_type, value in settings:
+            record = {
+                "id": f"site_setting:{slug}",
+                "type": "site_setting",
+                "schema_version": 1,
+                "key": key,
+                "value_type": value_type,
+                "value": value,
+                "scope": "global",
+                "status": "active",
+                "provenance": self.provenance,
+            }
+            self.write_document(f"content/site-settings/{slug}.md", record, "")
+        excluded = {
+            "id": "site_setting:service-worker-contract",
+            "type": "site_setting",
+            "schema_version": 1,
+            "key": "service_worker_contract",
+            "value_type": "object",
+            "value": {"legacy_runtime": "gatsby"},
+            "scope": "global",
+            "status": "active",
+            "provenance": self.provenance,
+        }
+        self.write_document(
+            "content/site-settings/service-worker-contract.md", excluded, ""
+        )
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(report["source_counts"]["site_settings"], 11)
+        self.assertEqual(report["canonical_counts_after"]["site_setting"], 11)
+        self.assertEqual(actions["create"], 15)
+        self.assertIn(
+            self.root / "database/records/site-settings/siteurl.md", outputs
+        )
+        self.assertNotIn(
+            self.root / "database/records/site-settings/service-worker-contract.md",
+            outputs,
+        )
 
 
 if __name__ == "__main__":
