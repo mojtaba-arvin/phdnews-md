@@ -160,3 +160,6 @@ advertising-dry-run:
 
 advertising-runtime-check:
 	python3 -m unittest discover -s tests -p test_advertising_runtime.py
+
+content-security-check:
+	python3 -m unittest discover -s tests -p test_content_security.py
