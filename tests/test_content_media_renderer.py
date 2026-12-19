@@ -82,6 +82,38 @@ class ContentMediaRendererTests(unittest.TestCase):
         with self.assertRaises(MediaAssetMissing):
             self.resolve()
 
+    def test_resolves_exact_user_avatar_path(self):
+        source_path = "docs/u/48-mojtaba.jpg"
+        url = "https://phdnews.github.io/m/u/48-mojtaba.jpg"
+        destination = f"migration/assets/legacy/phdnews-m/{source_path}"
+        path = self.root / destination
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(JPEG_BYTES)
+        sha = git_blob_sha(JPEG_BYTES)
+        resolved = resolve_media_url(
+            url,
+            root=self.root,
+            index_by_url={
+                url: {
+                    "url": url,
+                    "source_repo_path": source_path,
+                    "source_path_status": "found",
+                    "source_git_blob_sha": sha,
+                    "occurrences": 79,
+                }
+            },
+            plan_by_source_path={
+                source_path: {
+                    "source_repo_path": source_path,
+                    "destination_path": destination,
+                    "source_git_blob_sha": sha,
+                }
+            },
+            fallback_by_missing_path={},
+        )
+        self.assertEqual(resolved.destination_path, destination)
+        self.assertEqual(resolved.mime_type, "image/jpeg")
+
     def test_resolves_exact_asset_and_renders_escaped_local_img_tag(self):
         resolved = self.resolve()
         self.assertEqual(resolved.disposition, "exact_source_asset")

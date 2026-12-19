@@ -82,12 +82,16 @@ def source_path_from_url(url: str) -> str:
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname != EXPECTED_HOST:
         raise MediaRenderError(f"unexpected media URL origin: {url}")
-    if parsed.query or parsed.fragment or not parsed.path.startswith("/m/i/"):
+    if parsed.query or parsed.fragment or not (
+        parsed.path.startswith("/m/i/") or parsed.path.startswith("/m/u/")
+    ):
         raise MediaRenderError(f"unexpected media URL path or query: {url}")
     decoded_path = unquote(parsed.path, encoding="utf-8", errors="strict")
     source_path = "docs/" + decoded_path.removeprefix("/m/")
     parts = Path(source_path).parts
-    if len(parts) != 5 or parts[:2] != ("docs", "i") or ".." in parts:
+    valid_image_path = parts[:2] == ("docs", "i") and len(parts) == 5
+    valid_user_path = parts[:2] == ("docs", "u") and len(parts) == 3
+    if not (valid_image_path or valid_user_path) or ".." in parts:
         raise MediaRenderError(f"unsafe or malformed source media path: {source_path}")
     return source_path
 
