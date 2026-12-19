@@ -89,6 +89,70 @@
             "string",
             "null"
           ]
+        },
+        "open_graph": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^media_asset:"
+            },
+            "image_url_candidate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri-reference"
+            }
+          },
+          "additionalProperties": false
+        },
+        "twitter": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^media_asset:"
+            },
+            "image_url_candidate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri-reference"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
