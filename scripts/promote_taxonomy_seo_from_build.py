@@ -189,7 +189,7 @@ def load_records(root: Path) -> dict:
     return result
 
 
-def build_plan(root: Path) -> tuple[dict[Path, bytes], dict]:
+def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[Path, bytes], dict]:
     manifest_path = root / MANIFEST
     metadata_path = root / ROUTE_METADATA
     report_path = root / REPORT
@@ -216,10 +216,10 @@ def build_plan(root: Path) -> tuple[dict[Path, bytes], dict]:
         entries_by_source[source_path] = entry
 
     taxonomy_routes = [route for route in routes if route.get("family") in {"category_index", "hashtag_index"}]
-    expected_families = {"category_index": 13, "hashtag_index": 255}
+    expected_families = expected_families or {"category_index": 13, "hashtag_index": 255}
     family_counts = {family: sum(route.get("family") == family for route in taxonomy_routes)
                      for family in expected_families}
-    if len(taxonomy_routes) != 268 or family_counts != expected_families:
+    if len(taxonomy_routes) != sum(expected_families.values()) or family_counts != expected_families:
         raise PromotionError(f"unexpected taxonomy route inventory: {family_counts}")
 
     records = load_records(root)
@@ -406,8 +406,8 @@ def build_plan(root: Path) -> tuple[dict[Path, bytes], dict]:
             "structured_data_types": validation.get("types", []) if raw_structured else [],
         })
 
-    if len(seen_routes) != 268:
-        raise PromotionError(f"only {len(seen_routes)} of 268 exact taxonomy routes were reconciled")
+    if len(seen_routes) != sum(expected_families.values()):
+        raise PromotionError(f"only {len(seen_routes)} of {sum(expected_families.values())} exact taxonomy routes were reconciled")
     report = {
         "schema_version": 1,
         "operation": "source_backed_taxonomy_seo_promotion",
@@ -418,7 +418,6 @@ def build_plan(root: Path) -> tuple[dict[Path, bytes], dict]:
             "payload_manifest": MANIFEST.as_posix(),
             "payload_manifest_sha256": sha256((root / MANIFEST).read_bytes()),
             "route_metadata": ROUTE_METADATA.as_posix(),
-            "route_metadata_sha256": sha256((root / ROUTE_METADATA).read_bytes()),
         },
         "summary": {
             "route_count": len(route_results),
@@ -430,8 +429,7 @@ def build_plan(root: Path) -> tuple[dict[Path, bytes], dict]:
             "preserved_conflict_count": len(conflicts),
             "exception_count": len(exceptions),
             "noindex_route_count": sum(
-                1 for item in taxonomy_routes
-                if next(route for route in routes if route.get("route") == item.get("route")).get("robots", "").startswith("noindex")
+                1 for item in taxonomy_routes if str(item.get("robots", "")).startswith("noindex")
             ),
             "sitemap_eligible_route_count": sum(1 for item in taxonomy_routes if item.get("sitemap_eligible")),
         },
