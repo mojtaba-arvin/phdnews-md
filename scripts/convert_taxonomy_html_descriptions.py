@@ -268,8 +268,16 @@ class LinkResolver:
             self.exceptions.append({"kind": "video_without_source", "owner": owner})
             self.counts["videos_without_source"] += 1
             return None
+        if src.startswith("//"):
+            self.exceptions.append({"kind": "unsafe_video_scheme", "owner": owner, "value": src})
+            self.counts["unsafe_videos_dropped"] += 1
+            return None
         parsed = urlsplit(src)
         candidate = src if parsed.scheme else urljoin(self.base_url, src)
+        if parsed.scheme and validate_url_destination(candidate) is not None:
+            self.exceptions.append({"kind": "unsafe_video_scheme", "owner": owner, "value": src})
+            self.counts["unsafe_videos_dropped"] += 1
+            return None
         media_id = self.media_urls.get(normalize_media_url(candidate))
         if media_id:
             self.counts["typed_media_resolved"] += 1
