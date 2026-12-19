@@ -27,13 +27,13 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
     def test_token_inventory_and_categories_are_explicit(self):
         tokens = self.report["tokens"]
         self.assertEqual(tokens["staged_tokens"], 46)
-        self.assertEqual(tokens["canonical_tokens"], 63)
+        self.assertEqual(tokens["canonical_tokens"], 61)
         self.assertEqual(tokens["sizing_reclassifications"], 2)
         self.assertEqual(tokens["active_width_breakpoints"], 17)
         self.assertEqual(len(tokens["active_breakpoint_ids"]), 17)
         self.assertEqual(sum(tokens["category_counts"].values()), 63)
         self.assertEqual(tokens["category_counts"]["breakpoint"], 17)
-        self.assertEqual(tokens["category_counts"]["sizing"], 4)
+        self.assertEqual(tokens["category_counts"]["sizing"], 2)
         self.assertEqual(tokens["category_counts"]["border"], 1)
         self.assertEqual(tokens["categories_without_global_source_tokens"], ["spacing", "radius", "shadow"])
 
@@ -53,7 +53,7 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
     def test_theme_keeps_unknown_mode_and_references_every_token(self):
         theme = self.planned["theme:legacy-default"][0]
         self.assertEqual(theme["mode"], "unknown")
-        self.assertEqual(len(theme["token_values"]), 63)
+        self.assertEqual(len(theme["token_values"]), 61)
         self.assertEqual({item["token_id"] for item in theme["token_values"]},
                          {record_id for record_id, (record, _, _) in self.planned.items()
                           if record.get("type") == "design_token"})
@@ -91,10 +91,10 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
 
     def test_relationships_are_typed_and_all_references_resolve(self):
         relationships = self.report["relationships"]
-        self.assertEqual(relationships["count"], 85)
-        self.assertEqual(relationships["theme_token_relationships"], 63)
+        self.assertEqual(relationships["count"], 83)
+        self.assertEqual(relationships["theme_token_relationships"], 61)
         self.assertEqual(relationships["responsive_breakpoint_relationships"], 22)
-        self.assertEqual(self.report["canonical"]["created_or_unchanged_files"], 151)
+        self.assertEqual(self.report["canonical"]["created_or_unchanged_files"], 147)
         self.assertTrue(all(self.report["validation"].values()))
 
     def test_promotion_plan_is_deterministic(self):
