@@ -42,7 +42,7 @@ def test_compare_route_reports_source_backed_field_differences(tmp_path: Path) -
         "canonical_url_candidate": "https://example.test/canonical/",
         "open_graph": {"title": "Legacy OG title", "description": "Legacy OG description"},
         "twitter": None,
-        "structured_data": payload["result"]["data"]["post"]["seo"]["sc"],
+        "structured_data": json.loads(payload["result"]["data"]["post"]["seo"]["sc"]["raw"]),
         "metadata_disposition": "complete",
         "robots": "noindex,follow",
         "sitemap_eligible": False,
