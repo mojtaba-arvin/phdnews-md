@@ -9,14 +9,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts import phdnews_content as content
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts import phdnews_content as content
 ROUTE_REPORT = Path("migration/reports/seo-route-disposition-report.json")
 OUTPUT_DIR = Path("generated/seo")
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
