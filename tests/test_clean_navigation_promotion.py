@@ -61,8 +61,10 @@ class CleanNavigationPromotionTests(unittest.TestCase):
             "migration_exception:f138dde1bfc549c1b0b8e386",
             "migration_exception:f2e9a4dbc717d18feb5fb8b9",
         })
-        self.assertTrue(any(path.as_posix().endswith("home.md") for path in outputs))
-        self.assertTrue(any(path.as_posix().endswith("topics.md") for path in outputs) is False)
+        self.assertEqual(report["canonical"]["resolved_page_definition_targets"], 10)
+        relationship_contents = [value for path, value in outputs.items() if "/database/relationships/navigation/" in path.as_posix()]
+        self.assertTrue(any("page:home" in value for value in relationship_contents))
+        self.assertTrue(any("page:topics" in value for value in relationship_contents))
 
     def test_typed_relationships_are_generated_for_menu_icons_and_icon_map(self):
         report, outputs = build_plan()
