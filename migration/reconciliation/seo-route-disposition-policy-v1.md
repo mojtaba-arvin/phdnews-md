@@ -64,3 +64,8 @@ The route evaluator must emit a deterministic JSON report containing:
 - sitemap/news-sitemap/RSS eligible counts and explicit feed exceptions.
 
 The evaluator must be read-only with respect to canonical records and legacy snapshots. It must not import Gatsby or execute the legacy frontend. Repeated runs over the same inputs must produce byte-identical output.
+
+
+## Continuous-integration contract
+
+The canonical database workflow runs the route evaluator after the consolidated migration acceptance report is built and before generated outputs are staged for the workflow commit. The evaluator writes only the deterministic SEO route disposition report; it does not mutate canonical records. A successful workflow must verify the generated report is stable on the exact pull-request head. A bot-generated report commit is output evidence, not a substitute for a successful validation run on the resulting head.
