@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts import phdnews_content as content  # noqa: E402
+from scripts.convert_article_html_to_markdown import neutralize_unmapped_remote_images  # noqa: E402
 from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     SOURCE_BUILD_COMMIT,
     SOURCE_COMMIT,
@@ -157,6 +158,8 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
         if not isinstance(identity, str) or identity in imported_ids:
             raise PromotionError(f"duplicate imported record identity: {identity!r}")
         imported_ids.add(identity)
+        if record.get("type") == "article":
+            body = neutralize_unmapped_remote_images(body)
         target = canonical_path(root, identity)
         prior = planned.get(identity)
         if prior:
