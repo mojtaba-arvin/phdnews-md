@@ -22,6 +22,8 @@ on:
       - "scripts/promote_clean_discussions.py"
       - "scripts/promote_clean_navigation.py"
       - "scripts/promote_clean_design_system.py"
+      - "scripts/promote_clean_advertising.py"
+      - "content/advertising/**"
       - "content/design-tokens/**"
       - "content/themes/**"
       - "content/site-settings/**"
@@ -147,7 +149,16 @@ jobs:
       - name: Verify deterministic design-system promotion
         run: make design-system-check
 
-      - name: Validate complete clean database including discussions, navigation, and design system
+      - name: Dry-run source-backed advertising promotion
+        run: make advertising-dry-run
+
+      - name: Promote advertising creatives, placements, and typed relationships
+        run: make advertising-promote
+
+      - name: Verify deterministic advertising promotion
+        run: make advertising-check
+
+      - name: Validate complete clean database including discussions, navigation, design system, and advertising
         run: make database-validate
 
       - name: Verify deterministic discussion promotion
@@ -194,6 +205,7 @@ jobs:
           git add migration/reconciliation/discussion-promotion-report.json
           git add migration/reconciliation/navigation-promotion-report.json
           git add migration/reconciliation/design-system-promotion-report.json
+          git add migration/reconciliation/advertising-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
