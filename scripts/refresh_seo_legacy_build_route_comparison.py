@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -65,6 +66,20 @@ def json_types(value) -> list[str]:
 
 def stable_json(value) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def base_taxonomy_route(route: str, family: str) -> str:
+    if family in {"category_index", "hashtag_index"}:
+        return route
+    if family in {"category_post_pagination", "hashtag_post_pagination"}:
+        base, count = re.subn(r"/page/\d+/$", "/", route)
+    elif family == "category_topic_pagination":
+        base, count = re.subn(r"/topics/page/\d+/$", "/", route)
+    else:
+        raise RefreshError(f"unsupported taxonomy route family: {family}")
+    if count != 1:
+        raise RefreshError(f"pagination route does not have one exact base route: {route}")
+    return base
 
 
 def route_differences(legacy: dict, current: dict, legacy_structured, legacy_status: str,
@@ -167,9 +182,18 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
 
     taxonomy_routes = [
         item for item in metadata_routes
-        if item.get("family") in {"category_index", "hashtag_index"}
+        if item.get("family") in {
+            "category_index", "hashtag_index",
+            "category_post_pagination", "category_topic_pagination", "hashtag_post_pagination",
+        }
     ]
-    expected_families = expected_families or {"category_index": 13, "hashtag_index": 255}
+    expected_families = expected_families or {
+        "category_index": 13,
+        "hashtag_index": 255,
+        "category_post_pagination": 14,
+        "category_topic_pagination": 3,
+        "hashtag_post_pagination": 13,
+    }
     family_counts = {
         family: sum(item.get("family") == family for item in taxonomy_routes)
         for family in expected_families
@@ -208,12 +232,32 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
             raise RefreshError(f"invalid pinned Build payload {source_path}: {exc}") from exc
         if not isinstance(payload, dict) or payload.get("path") != route:
             raise RefreshError(f"payload page path does not exactly match route: {route}")
-        entity_key = "cat" if family == "category_index" else "tag"
+        entity_key = "cat" if family in {
+            "category_index", "category_post_pagination", "category_topic_pagination"
+        } else "tag"
         entity = payload.get("result", {}).get("data", {}).get(entity_key)
         if not isinstance(entity, dict) or not isinstance(entity.get("uri"), str):
             raise RefreshError(f"taxonomy entity is missing from source payload: {route}")
-        if unquote(entity["uri"]) != unquote(route):
-            raise RefreshError(f"taxonomy entity URI does not resolve to exact route: {route}")
+        base_route = base_taxonomy_route(route, family)
+        if unquote(entity["uri"]) != unquote(base_route):
+            raise RefreshError(f"taxonomy entity URI does not resolve to exact base route: {route}")
+        base_item = metadata_by_route.get(base_route)
+        expected_base_family = "category_index" if entity_key == "cat" else "hashtag_index"
+        if (
+            base_item is None
+            or base_item.get("family") != expected_base_family
+            or not current.get("source_record_id")
+            or current.get("source_record_id") != base_item.get("source_record_id")
+        ):
+            raise RefreshError(f"pagination route does not inherit the exact base taxonomy record: {route}")
+        if family.endswith("_pagination"):
+            inheritance = current.get("metadata_inheritance") or {}
+            if (
+                inheritance.get("type") != "exact_base_taxonomy_record"
+                or inheritance.get("source_route") != base_route
+                or inheritance.get("source_record_id") != current.get("source_record_id")
+            ):
+                raise RefreshError(f"pagination metadata inheritance evidence is missing or inconsistent: {route}")
         legacy = entity.get("seo")
         if not isinstance(legacy, dict):
             raise RefreshError(f"legacy SEO object missing for exact taxonomy route: {route}")
@@ -257,6 +301,8 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
             "legacy_structured_data_valid": legacy_status == "valid",
             "legacy_structured_data_types": validation.get("types", []) if raw_structured not in (None, "") and isinstance(raw_structured, str) else json_types(legacy_structured),
             "current_disposition": current.get("metadata_disposition"),
+            "current_source_record_id": current.get("source_record_id"),
+            "current_metadata_inheritance": current.get("metadata_inheritance"),
             "current_robots": current.get("robots"),
             "current_sitemap_eligible": bool(current.get("sitemap_eligible")),
             "current_news_sitemap_eligible": bool(current.get("news_sitemap_eligible")),
@@ -295,10 +341,21 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[bytes
         "route_metadata_file_sha256": sha256((root / ROUTE_METADATA).read_bytes()),
         "route_report_sha256": metadata.get("route_report_sha256"),
     }
+    pagination_count = sum(
+        family_counts.get(family, 0)
+        for family in (
+            "category_post_pagination", "category_topic_pagination", "hashtag_post_pagination"
+        )
+    )
     report["taxonomy_refresh"] = {
         "route_count": len(taxonomy_routes),
+        "base_taxonomy_route_count": family_counts.get("category_index", 0) + family_counts.get("hashtag_index", 0),
+        "pagination_route_count": pagination_count,
         "category_route_count": family_counts.get("category_index", 0),
         "hashtag_route_count": family_counts.get("hashtag_index", 0),
+        "category_post_pagination_count": family_counts.get("category_post_pagination", 0),
+        "category_topic_pagination_count": family_counts.get("category_topic_pagination", 0),
+        "hashtag_post_pagination_count": family_counts.get("hashtag_post_pagination", 0),
         "exact_metadata_match_count": exact_count,
         "metadata_difference_count": len(taxonomy_routes) - exact_count,
         "structured_data": structured_counts,
