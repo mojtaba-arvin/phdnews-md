@@ -8,10 +8,12 @@ import hashlib
 import json
 import re
 import sys
+from urllib.parse import quote, urlsplit
 from collections import Counter
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -31,8 +33,8 @@ from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     normalize_route,
 )
 
-ARTICLE_CONVERTER_VERSION = "article-html-to-markdown/0.1.0"
-ARTICLE_MAPPING_RULE_VERSION = "article-canonicalization/1"
+ARTICLE_CONVERTER_VERSION = "article-html-to-markdown/0.2.0"
+ARTICLE_MAPPING_RULE_VERSION = "article-canonicalization/2"
 RECORDED_AT = "2026-12-18T00:00:00Z"
 EXTRACTION_RUN = "phdnews-article-clean-db-20261218-batch-001"
 
@@ -176,32 +178,99 @@ def media_id_for_url(value: str, media_urls: dict):
     return media_urls.get(normalize_media_url(value))
 
 
+def normalize_seo_url(value: str):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = value.strip()
+    parsed = urlsplit(value)
+    if parsed.scheme and parsed.scheme.lower() not in {"http", "https"}:
+        return None
+    if parsed.scheme and not parsed.netloc:
+        return None
+    return quote(value, safe=":/?#[]@!$&'()*+,;=%")
+
+
+def validate_schema_org_graph(raw: str) -> list[str]:
+    try:
+        payload = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        return [f"invalid JSON: {exc}"]
+    schema_path = ROOT / "schemas/phdnews/schema-org-jsonld-graph-v1.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = [
+        f"{error.message} at {list(error.absolute_path)}"
+        for error in sorted(
+            validator.iter_errors(payload),
+            key=lambda item: (str(list(item.absolute_path)), item.message),
+        )
+    ]
+    if errors:
+        return errors
+    graph = payload["@graph"]
+    identifiers = [node["@id"] for node in graph]
+    if len(identifiers) != len(set(identifiers)):
+        errors.append("duplicate @id values in @graph")
+    return errors
+
 def build_seo(front: dict, media_urls: dict, owner: str):
     source = front.get("seo", {}) or {}
+    legacy = (front.get("legacy", {}) or {}).get("raw_non_body_projection", {}) or {}
+    legacy_seo = legacy.get("seo", {}) or {}
     seo = {}
-    for target, key in (
-        ("title", "title"),
-        ("meta_description", "md"),
-        ("canonical_url", "ca"),
-    ):
-        value = source.get(key)
-        if isinstance(value, str) and value.strip():
-            seo[target] = value
-
     exceptions = []
-    for target, title_key, description_key, image_key in (
+
+    for target, keys in (
+        ("title", ("title",)),
+        ("meta_description", ("meta_description", "md")),
+        ("canonical_url", ("canonical_url", "ca")),
+    ):
+        value = next((source.get(key) for key in keys if source.get(key) is not None), None)
+        if value is None:
+            value = next((legacy_seo.get(key) for key in keys if legacy_seo.get(key) is not None), None)
+        if isinstance(value, str) and value.strip():
+            if target == "canonical_url":
+                normalized = normalize_seo_url(value)
+                if normalized is None:
+                    exceptions.append({
+                        "kind": "invalid_canonical_url", "owner": owner,
+                        "field": target, "value": value,
+                    })
+                else:
+                    seo[target] = normalized
+            else:
+                seo[target] = value
+
+    for target, title_alias, description_alias, image_alias in (
         ("open_graph", "ot", "od", "oi"),
         ("twitter", "tt", "td", "ti"),
     ):
+        nested = source.get(target) if isinstance(source.get(target), dict) else {}
+        legacy_image = legacy_seo.get(image_alias)
+        title = nested.get("title") or source.get(title_alias) or legacy_seo.get(title_alias)
+        description = nested.get("description") or source.get(description_alias) or legacy_seo.get(description_alias)
+        image = (
+            nested.get("image_id") or nested.get("image_url") or nested.get("image")
+            or source.get(image_alias) or legacy_image
+        )
         projection = {}
-        title = source.get(title_key)
-        description = source.get(description_key)
-        image_url = source.get(image_key)
         if isinstance(title, str) and title.strip():
             projection["title"] = title
         if isinstance(description, str) and description.strip():
             projection["description"] = description
-        if isinstance(image_url, str) and image_url.strip():
+        image_url = None
+        image_id = None
+        if isinstance(image, dict):
+            image_id = image.get("image_id")
+            image_url = image.get("url") or image.get("source_url") or image.get("su")
+        elif isinstance(image, str):
+            if image.startswith("media_asset:"):
+                image_id = image
+            else:
+                image_url = image
+        if isinstance(image_id, str) and image_id.startswith("media_asset:"):
+            projection["image_id"] = image_id
+        elif isinstance(image_url, str) and image_url.strip():
             media_id = media_id_for_url(image_url, media_urls)
             if media_id:
                 projection["image_id"] = "media_asset:" + media_id
@@ -214,8 +283,49 @@ def build_seo(front: dict, media_urls: dict, owner: str):
                 })
         if projection:
             seo[target] = projection
-    return seo, exceptions
 
+    raw = source.get("structured_data_raw")
+    if raw is None:
+        raw = ((source.get("sc") or {}).get("raw")
+               or (legacy_seo.get("sc") or {}).get("raw"))
+    if isinstance(raw, str) and raw.strip():
+        graph_errors = validate_schema_org_graph(raw)
+        if graph_errors:
+            exceptions.append({
+                "kind": "invalid_schema_org_graph",
+                "owner": owner,
+                "field": "structured_data_raw",
+                "reasons": graph_errors,
+            })
+        else:
+            seo["structured_data_raw"] = raw
+
+    breadcrumbs = source.get("breadcrumbs")
+    if breadcrumbs is None:
+        breadcrumbs = source.get("bc") or legacy_seo.get("bc")
+    if isinstance(breadcrumbs, list):
+        normalized_breadcrumbs = []
+        for index, item in enumerate(breadcrumbs):
+            if not isinstance(item, dict):
+                exceptions.append({
+                    "kind": "invalid_breadcrumb",
+                    "owner": owner,
+                    "field": f"breadcrumbs[{index}]",
+                })
+                continue
+            label = item.get("label") or item.get("text")
+            url = item.get("url")
+            if isinstance(label, str) and label.strip() and isinstance(url, str) and url.strip():
+                normalized_breadcrumbs.append({"label": label, "url": url})
+            else:
+                exceptions.append({
+                    "kind": "invalid_breadcrumb",
+                    "owner": owner,
+                    "field": f"breadcrumbs[{index}]",
+                })
+        if normalized_breadcrumbs:
+            seo["breadcrumbs"] = normalized_breadcrumbs
+    return seo, exceptions
 
 def collect_media_ids(front: dict, body: str, media_urls: dict) -> list[str]:
     ids = set()
@@ -318,7 +428,8 @@ def build_article_record(
                 "conversion_state": "staged_pending_review",
                 "source_publication_state": "published" if dates.get("published_at") else "unknown",
                 "legacy_projection_excluded": True,
-                "raw_schema_org_graph_excluded": True,
+                "raw_schema_org_graph_excluded": False,
+                "raw_schema_org_graph_promoted_to_seo": True,
                 "tag_mapping_basis": "ordered tag_ids paired with legacy tags.nodes URI",
                 "category_mapping_basis": "extracted category record uri_locator",
                 "media_mapping_basis": "media rendition index plus extracted media record URLs",
@@ -446,6 +557,10 @@ def convert_all(
         relationship_totals["category_references"] += len(record.get("category_ids", []))
         relationship_totals["tag_references"] += len(record.get("tag_ids", []))
         relationship_totals["media_references"] += len(record.get("media_ids", []))
+        seo_record = record.get("seo", {}) or {}
+        structured_graph_nodes = 0
+        if isinstance(seo_record.get("structured_data_raw"), str):
+            structured_graph_nodes = len(json.loads(seo_record["structured_data_raw"])["@graph"])
         record_report.append({
             "id": identity,
             "source_path": source_path,
@@ -456,6 +571,9 @@ def convert_all(
             "category_count": len(record.get("category_ids", [])),
             "tag_count": len(record.get("tag_ids", [])),
             "media_ids": record.get("media_ids", []),
+            "seo_fields": sorted(seo_record),
+            "structured_data_graph_nodes": structured_graph_nodes,
+            "breadcrumb_count": len(seo_record.get("breadcrumbs", [])),
             "body_sha256": hashlib.sha256(markdown.encode("utf-8")).hexdigest(),
         })
 
@@ -495,6 +613,17 @@ def convert_all(
             "media_asset_ids_mapped": len(set(media_urls.values())),
         },
         "relationships": dict(sorted(relationship_totals.items())),
+        "seo_metadata": {
+            "records_with_title": sum("title" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_meta_description": sum("meta_description" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_canonical_url": sum("canonical_url" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_open_graph": sum("open_graph" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_twitter": sum("twitter" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_breadcrumbs": sum("breadcrumbs" in (item.get("seo_fields") or []) for item in record_report),
+            "records_with_validated_structured_data": sum("structured_data_raw" in (item.get("seo_fields") or []) for item in record_report),
+            "structured_data_graph_nodes": sum(item.get("structured_data_graph_nodes", 0) for item in record_report),
+            "validation_schema": "schemas/phdnews/schema-org-jsonld-graph-v1.schema.json",
+        },
         "conversion": {
             "article_output_files": len(article_outputs),
             "author_output_files": len(author_outputs),

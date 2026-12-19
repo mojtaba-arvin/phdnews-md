@@ -5,6 +5,7 @@ from pathlib import Path
 
 from scripts.convert_article_html_to_markdown import (
     build_article_record,
+    build_seo,
     build_author_id_map,
     build_tag_id_map,
     clean_author_record,
@@ -107,8 +108,11 @@ class ArticleHtmlConverterTests(unittest.TestCase):
 
     def test_article_record_is_clean_and_staged_as_markdown(self):
         raw = json.dumps({
+            "@context": "https://schema.org",
             "@graph": [{
                 "@type": "WebPage",
+                "@id": "https://phdnews.ir/shared/1982/example/#webpage",
+                "url": "https://phdnews.ir/shared/1982/example/",
                 "datePublished": "2022-01-15T13:55:14+00:00",
                 "dateModified": "2022-04-11T12:43:18+00:00",
             }]
@@ -124,8 +128,12 @@ class ArticleHtmlConverterTests(unittest.TestCase):
             "tag_ids": ["tag:old"],
             "seo": {
                 "title": "عنوان سئو",
-                "md": "توضیح",
-                "ca": "https://phdnews.ir/shared/1982/example/",
+                "meta_description": "توضیح متا",
+                "canonical_url": "https://phdnews.ir/shared/1982/عنوان/",
+                "structured_data_raw": raw,
+                "open_graph": {"title": "عنوان اجتماعی", "description": "شرح اجتماعی"},
+                "twitter": {"title": "عنوان توییتر", "description": "شرح توییتر"},
+                "breadcrumbs": [{"label": "خانه", "url": "/"}],
             },
             "legacy": {
                 "raw_non_body_projection": {
@@ -154,6 +162,14 @@ class ArticleHtmlConverterTests(unittest.TestCase):
         self.assertEqual(record["tag_ids"], ["tag:new"])
         self.assertEqual(record["published_at"], "2022-01-15T13:55:14+00:00")
         self.assertEqual(record["excerpt"], "خلاصه مقاله")
+        self.assertEqual(record["seo"]["meta_description"], "توضیح متا")
+        self.assertIn("%D8%B9%D9%86%D9%88%D8%A7%D9%86", record["seo"]["canonical_url"])
+        self.assertEqual(record["seo"]["structured_data_raw"], raw)
+        self.assertEqual(record["seo"]["breadcrumbs"], [{"label": "خانه", "url": "/"}])
+        self.assertEqual(record["seo"]["open_graph"]["title"], "عنوان اجتماعی")
+        self.assertEqual(record["seo"]["twitter"]["title"], "عنوان توییتر")
+        self.assertFalse(record["extensions"]["migration"]["raw_schema_org_graph_excluded"])
+        self.assertTrue(record["extensions"]["migration"]["raw_schema_org_graph_promoted_to_seo"])
         self.assertNotIn("legacy", record)
         self.assertEqual(exceptions, [])
 
@@ -181,6 +197,22 @@ class ArticleHtmlConverterTests(unittest.TestCase):
             "![typed](phdnews://media/asset-1)"
         )
         self.assertEqual(neutralize_unmapped_remote_images(source), expected)
+
+
+    def test_build_seo_rejects_invalid_structured_data_without_fabrication(self):
+        front = {
+            "seo": {
+                "title": "عنوان",
+                "structured_data_raw": json.dumps({
+                    "@context": "https://schema.org",
+                    "@graph": [{"@type": "WebPage"}],
+                }),
+            }
+        }
+        seo, exceptions = build_seo(front, {}, "article:1982")
+        self.assertNotIn("structured_data_raw", seo)
+        self.assertEqual(exceptions[0]["kind"], "invalid_schema_org_graph")
+        self.assertIn("@id", exceptions[0]["reasons"][0])
 
 
 if __name__ == "__main__":

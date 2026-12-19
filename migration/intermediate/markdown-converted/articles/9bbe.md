@@ -35,15 +35,16 @@ provenance:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
   source_path: content/articles/9bbe.md
-  extractor_version: article-html-to-markdown/0.1.0
-  mapping_rule_version: article-canonicalization/1
+  extractor_version: article-html-to-markdown/0.2.0
+  mapping_rule_version: article-canonicalization/2
 extensions:
   migration:
     source_body_format: legacy_html
     conversion_state: staged_pending_review
     source_publication_state: published
     legacy_projection_excluded: true
-    raw_schema_org_graph_excluded: true
+    raw_schema_org_graph_excluded: false
+    raw_schema_org_graph_promoted_to_seo: true
     tag_mapping_basis: ordered tag_ids paired with legacy tags.nodes URI
     category_mapping_basis: extracted category record uri_locator
     media_mapping_basis: media rendition index plus extracted media record URLs
@@ -53,6 +54,22 @@ created_at: '2022-04-12T17:24:07+00:00'
 updated_at: '2022-04-14T07:27:51+00:00'
 seo:
   title: نتایج دکتری 1401 | سازمان سنجش اعلام نتایج دکترا ۱۴۰۱/۱/۲۳
+  meta_description: نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست
+  canonical_url: https://phdnews.ir/shared/9bbe/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AA%D8%B1%D8%A7%D8%B2-%D9%82%D8%A8%D9%88%D9%84%DB%8C-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-1649784276414/
+  open_graph:
+    title: نتایج دکتری ۱۴۰۱ - تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟
+    description: نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست
+  structured_data_raw: '{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://phdnews.ir/#website","url":"https://phdnews.ir/","name":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632","description":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632 (\u0631\u0633\u0627\u0646\u0647 \u062a\u062e\u0635\u0635\u06cc \u0622\u0645\u0648\u0632\u0634 \u0639\u0627\u0644\u06cc) : \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0645\u0635\u0627\u062d\u0628\u0647 \u062f\u06a9\u062a\u0631\u06cc 1402\u200c\u060c \u0646\u062a\u0627\u06cc\u062c \u0622\u0632\u0645\u0648\u0646 \u062f\u06a9\u062a\u0631\u06cc 1401","potentialAction":[],"inLanguage":"fa-IR"},{"@type":"WebPage","@id":"https://phdnews.ir/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/#webpage","url":"https://phdnews.ir/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/","name":"\u0646\u062a\u0627\u06cc\u062c
+    \u062f\u06a9\u062a\u0631\u06cc 1401 | \u0633\u0627\u0632\u0645\u0627\u0646 \u0633\u0646\u062c\u0634 \u0627\u0639\u0644\u0627\u0645 \u0646\u062a\u0627\u06cc\u062c \u062f\u06a9\u062a\u0631\u0627 \u06f1\u06f4\u06f0\u06f1/\u06f1/\u06f2\u06f3","isPartOf":{"@id":"https://phdnews.ir/#website"},"datePublished":"2022-04-12T17:24:07+00:00","dateModified":"2022-04-14T07:27:51+00:00","author":{"@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac"},"description":"\u0646\u062a\u0627\u06cc\u062c \u062f\u06a9\u062a\u0631\u06cc \u06f1\u06f4\u06f0\u06f1. 1- \u0648\u0631\u0648\u062f \u0628\u0647 (sanjesh.org) 2- \u062f\u06a9\u062a\u0631\u06cc \u062a\u062e\u0635\u0635\u06cc 3- \u0643\u0627\u0631\u0646\u0627\u0645\u0647 \u0646\u062a\u0627\u064a\u062c \u0627\u0648\u0644\u064a\u0647 \u062f\u0643\u062a\u0631\u06cc 1401 \u0627\u0639\u0644\u0627\u0645 \u0634\u062f. \u062a\u0631\u0627\u0632 \u0642\u0628\u0648\u0644\u06cc \u062f\u0639\u0648\u062a \u0628\u0647 \u0645\u0635\u0627\u062d\u0628\u0647
+    \u062f\u06a9\u062a\u0631\u06cc (\u0631\u062a\u0628\u0647 \u0642\u0628\u0648\u0644\u06cc \u062f\u0631 \u062f\u06a9\u062a\u0631\u06cc) \u0686\u06cc\u0633\u062a","breadcrumb":{"@id":"https://phdnews.ir/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/#breadcrumb"},"inLanguage":"fa-IR","potentialAction":[{"@type":"ReadAction","target":["https://phdnews.ir/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/"]}]},{"@type":"BreadcrumbList","@id":"https://phdnews.ir/shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"\u067e\u06cc \u0627\u0686
+    \u062f\u06cc \u0646\u06cc\u0648\u0632","item":"https://phdnews.ir/"},{"@type":"ListItem","position":2,"name":"\u0645\u0635\u0627\u062d\u0628\u0647 \u062f\u06a9\u062a\u0631\u06cc","item":"https://phdnews.ir/channels/phd-interview/"},{"@type":"ListItem","position":3,"name":"\u0646\u062a\u0627\u06cc\u062c \u062f\u06a9\u062a\u0631\u06cc \u06f1\u06f4\u06f0\u06f1 &#8211; \u062a\u0632\u0627\u0631 \u0642\u0628\u0648\u0644\u06cc \u062f\u0639\u0648\u062a \u0628\u0647 \u0645\u0635\u0627\u062d\u0628\u0647 \u062f\u06a9\u062a\u0631\u06cc \u0686\u0637\u0648\u0631 \u0645\u062d\u0627\u0633\u0628\u0647 \u0645\u06cc\u200c\u0634\u0648\u062f\u061f"}],"name":"\u0645\u0633\u06cc\u0631 \u0631\u0627\u0647\u0646\u0645\u0627"},{"@type":"Person","@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac","name":"\u0645\u062c\u062a\u0628\u06cc","sameAs":["mojtabaarvin","https://twitter.com/mojtaba_arvin"]}]}'
+  breadcrumbs:
+  - label: پی اچ دی نیوز
+    url: /
+  - label: مصاحبه دکتری
+    url: /channels/phd-interview/
+  - label: نتایج دکتری ۱۴۰۱ &#8211; تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟
+    url: /shared/9bbe/%d9%86%d8%aa%d8%a7%db%8c%d8%ac-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%aa%d8%b1%d8%a7%d8%b2-%d9%82%d8%a8%d9%88%d9%84%db%8c-%d9%85%d8%b5%d8%a7%d8%ad%d8%a8%d9%87-1649784276414/
 ---
 
 ## نتایج دکتری ۱۴۰۱

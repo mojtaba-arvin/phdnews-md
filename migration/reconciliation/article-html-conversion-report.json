@@ -394,7 +394,7 @@
       "typed_media_resolved": 1
     }
   },
-  "converter_version": "article-html-to-markdown/0.1.0",
+  "converter_version": "article-html-to-markdown/0.2.0",
   "inventory": {
     "article_records": 33,
     "author_id_aliases_mapped": 3,
@@ -405,11 +405,12 @@
     "media_url_mappings": 297,
     "tag_source_records": 255
   },
-  "mapping_rule_version": "article-canonicalization/1",
+  "mapping_rule_version": "article-canonicalization/2",
   "records": [
     {
       "author_count": 1,
       "body_sha256": "5bc82ead4b75293682e164271484cccc9ccde0882479834a9502d09339110a7b",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:01e9",
       "markdown_body_characters": 2058,
@@ -417,13 +418,23 @@
         "media_asset:a92dab8d-da54-4363-9253-ae3c73cd4a39"
       ],
       "output_path": "articles/01e9.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 3142,
       "source_path": "content/articles/01e9.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 8
     },
     {
       "author_count": 1,
       "body_sha256": "00e4c7008a39397b7d8f43d125adf76ae317597351120da9570db2c10df0d2c8",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:1982",
       "markdown_body_characters": 7018,
@@ -431,13 +442,23 @@
         "media_asset:8127efc6-da58-475c-8952-20b7a25f67b1"
       ],
       "output_path": "articles/1982.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 9534,
       "source_path": "content/articles/1982.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "53ab7c363ee7cc375dd4ecb5c6b57bb06fc5b6170d1fdc066346b79e07867922",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:2ef6",
       "markdown_body_characters": 14783,
@@ -445,13 +466,23 @@
         "media_asset:9bd505e2-38a2-447a-9e00-7a463320dbcf"
       ],
       "output_path": "articles/2ef6.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 18017,
       "source_path": "content/articles/2ef6.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 7
     },
     {
       "author_count": 1,
       "body_sha256": "a00e399562a5da687225eb783b6ddbfa96a1daf0d83e2219af29b8821586fa86",
+      "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:3312",
       "markdown_body_characters": 3304,
@@ -459,13 +490,23 @@
         "media_asset:308d2659-0aab-45a8-a838-0fe9959b40f7"
       ],
       "output_path": "articles/3312.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 4210,
       "source_path": "content/articles/3312.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 4
     },
     {
       "author_count": 1,
       "body_sha256": "52f38c51ac8b6c8f98e22eb93b94c1f94287826ceeeefc38153a5d1c94a862c4",
+      "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:38f1",
       "markdown_body_characters": 7031,
@@ -473,13 +514,23 @@
         "media_asset:c4f3a681-ca40-4b95-8464-4c5553c9e362"
       ],
       "output_path": "articles/38f1.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 9590,
       "source_path": "content/articles/38f1.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 15
     },
     {
       "author_count": 1,
       "body_sha256": "7ab4673b9b02fc88d6aa220d42a3be0d46f1939a2df59eb82c288c8bc2ef1127",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:3cc0",
       "markdown_body_characters": 1582,
@@ -487,13 +538,23 @@
         "media_asset:660f5e2b-4462-4abf-aeb5-a27ed39a7317"
       ],
       "output_path": "articles/3cc0.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 1872,
       "source_path": "content/articles/3cc0.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 5
     },
     {
       "author_count": 1,
       "body_sha256": "500e86245c74b477f5b79a2572c396f08fb6b99601a9dd4bd5a372573d620184",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:3fa2",
       "markdown_body_characters": 5749,
@@ -501,13 +562,23 @@
         "media_asset:24916c8f-4eb3-43fe-937d-731a95b85c22"
       ],
       "output_path": "articles/3fa2.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 7062,
       "source_path": "content/articles/3fa2.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "91e6b6bfbba3c09a4ff55048b35801c612057b803b77e38cfe944219d4aa1fea",
+      "breadcrumb_count": 3,
       "category_count": 3,
       "id": "article:41a0",
       "markdown_body_characters": 6834,
@@ -515,13 +586,23 @@
         "media_asset:bcea6639-f0d7-4b35-a8c4-cde37e502ac8"
       ],
       "output_path": "articles/41a0.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 10160,
       "source_path": "content/articles/41a0.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 5
     },
     {
       "author_count": 1,
       "body_sha256": "12ce00cd717b0f0ba25676ee588edc4336201dedbce6c581fc11f6c93cdb2267",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:44d4",
       "markdown_body_characters": 3101,
@@ -529,13 +610,23 @@
         "media_asset:ab276f7f-88df-4eb3-918c-d1c4431e27b9"
       ],
       "output_path": "articles/44d4.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 4730,
       "source_path": "content/articles/44d4.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 7
     },
     {
       "author_count": 1,
       "body_sha256": "4c0098c95649830224aaa0ac54ce99ce8c9f618f89c5d4af0f48654a52ed7b90",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:48ce",
       "markdown_body_characters": 5265,
@@ -543,13 +634,23 @@
         "media_asset:c6a68c06-1c4d-42e7-b133-1b6d404a0c1f"
       ],
       "output_path": "articles/48ce.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 7066,
       "source_path": "content/articles/48ce.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 6
     },
     {
       "author_count": 1,
       "body_sha256": "699f8af484e842e1c938117f14e83c3e35900515e486dac7be2f589556fcdd5f",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:5135",
       "markdown_body_characters": 5847,
@@ -557,13 +658,23 @@
         "media_asset:107da4e3-e6b6-4e19-bac2-2b7e9448e364"
       ],
       "output_path": "articles/5135.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 8120,
       "source_path": "content/articles/5135.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 7
     },
     {
       "author_count": 1,
       "body_sha256": "8cb5431268a36029d4feb38704cb1ca42c66fe23ff1c4e50878f1cfb7d2cee20",
+      "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:56a4",
       "markdown_body_characters": 6903,
@@ -571,13 +682,23 @@
         "media_asset:628dc425-b5ac-48cd-a4f2-c382d06bb153"
       ],
       "output_path": "articles/56a4.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 9117,
       "source_path": "content/articles/56a4.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 8
     },
     {
       "author_count": 1,
       "body_sha256": "79df3218b32a82d912615330373e709e0be7f734e8b6cfc9586050c9cf8d04fd",
+      "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:647f",
       "markdown_body_characters": 16856,
@@ -585,13 +706,23 @@
         "media_asset:87b3781c-ff45-4027-ae3b-50320eb4357e"
       ],
       "output_path": "articles/647f.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 22405,
       "source_path": "content/articles/647f.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 2
     },
     {
       "author_count": 1,
       "body_sha256": "e67a8eb9b8e937e360103cb4226a1e3dcb1b4a722d55d52b423fc45035a21512",
+      "breadcrumb_count": 3,
       "category_count": 3,
       "id": "article:6af2",
       "markdown_body_characters": 3957,
@@ -599,13 +730,23 @@
         "media_asset:f6b80ea5-a0c5-4859-a6ad-266cf952052d"
       ],
       "output_path": "articles/6af2.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 5127,
       "source_path": "content/articles/6af2.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 13
     },
     {
       "author_count": 1,
       "body_sha256": "e02c5166ccda2b6f6b213bdadaf39e7e0665ad71b9fe754a0fc4ef0c77bd1297",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:6bd2",
       "markdown_body_characters": 3075,
@@ -613,13 +754,23 @@
         "media_asset:df2f960a-6b3b-4a97-877a-b4f82fb75b46"
       ],
       "output_path": "articles/6bd2.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 4107,
       "source_path": "content/articles/6bd2.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 7
     },
     {
       "author_count": 1,
       "body_sha256": "5ee224bdbedf4f29713ac376dcdf283fcfcb187a24ec9815bc5b4bf13e934293",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:7d13",
       "markdown_body_characters": 2657,
@@ -627,13 +778,23 @@
         "media_asset:dfafb7f1-9049-4647-97cb-38a84dddb9c6"
       ],
       "output_path": "articles/7d13.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 3194,
       "source_path": "content/articles/7d13.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 3
     },
     {
       "author_count": 1,
       "body_sha256": "2e15e9811eba10ab1ecbf2a64bbc3e220d4f97497a58269448ac50c3c4797c84",
+      "breadcrumb_count": 3,
       "category_count": 5,
       "id": "article:8f90",
       "markdown_body_characters": 6357,
@@ -641,13 +802,23 @@
         "media_asset:b04973c9-a522-4f63-8d9c-4e2030835ea9"
       ],
       "output_path": "articles/8f90.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 9714,
       "source_path": "content/articles/8f90.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 13
     },
     {
       "author_count": 1,
       "body_sha256": "005adbb741d8e05bf5478b4b1921c1cbb9e4cbe4b97dec89440ca9e3db97d96c",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:93cf",
       "markdown_body_characters": 14758,
@@ -655,13 +826,23 @@
         "media_asset:afb07567-511e-4468-818f-558354987a5e"
       ],
       "output_path": "articles/93cf.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 20054,
       "source_path": "content/articles/93cf.md",
+      "structured_data_graph_nodes": 5,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "cd4518426b5439a3c395367c251c13afebb29ce4f12cf3e9dbb261a9f4c4c5ee",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:981b",
       "markdown_body_characters": 1492,
@@ -669,13 +850,23 @@
         "media_asset:bef072af-4757-4f8a-a10a-c505b145bbcf"
       ],
       "output_path": "articles/981b.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 1922,
       "source_path": "content/articles/981b.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 3
     },
     {
       "author_count": 1,
       "body_sha256": "fca4c8f016edd925fb0a2a485a2e653bde54e682dd86ff9f4c3ec494a71dfdd9",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:983a",
       "markdown_body_characters": 2257,
@@ -683,13 +874,23 @@
         "media_asset:d6f008c5-f53c-466c-b9fa-16791614475d"
       ],
       "output_path": "articles/983a.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 2929,
       "source_path": "content/articles/983a.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 6
     },
     {
       "author_count": 1,
       "body_sha256": "4c4ed7845a786fa736275e2365357654b0bb1e1846b6b46bff5696d21aa02d42",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:9bbe",
       "markdown_body_characters": 7879,
@@ -697,13 +898,23 @@
         "media_asset:2dd67fca-3527-4804-a849-5e345691f615"
       ],
       "output_path": "articles/9bbe.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 10417,
       "source_path": "content/articles/9bbe.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 1
     },
     {
       "author_count": 1,
       "body_sha256": "77c0b0c11be44756888df857585c54ef0397d4d70aacf730029dccd96726d660",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:b058",
       "markdown_body_characters": 6140,
@@ -711,13 +922,23 @@
         "media_asset:f0e8087d-b268-42c6-af5a-4c0bc1cdf09b"
       ],
       "output_path": "articles/b058.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 9423,
       "source_path": "content/articles/b058.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 10
     },
     {
       "author_count": 1,
       "body_sha256": "fe578b114fbda5f793c0037f702b9b205c02b08cf64d6ae025c76a0494b96e2b",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:bef4",
       "markdown_body_characters": 8906,
@@ -726,13 +947,23 @@
         "media_asset:c7f0722b-4fac-4b4a-bb5a-b955bff19623"
       ],
       "output_path": "articles/bef4.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 11188,
       "source_path": "content/articles/bef4.md",
+      "structured_data_graph_nodes": 5,
       "tag_count": 1
     },
     {
       "author_count": 1,
       "body_sha256": "6b30a9646b33c7b98ad7f64c21796199fcbbf0130a4523b3bf6d28d06fbffcba",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:c798",
       "markdown_body_characters": 4014,
@@ -740,13 +971,23 @@
         "media_asset:c9a8344d-e601-4709-8cfe-1e9d5b75bd6b"
       ],
       "output_path": "articles/c798.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 5355,
       "source_path": "content/articles/c798.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 2
     },
     {
       "author_count": 1,
       "body_sha256": "ccfe1d9e8888cd469b20aa6aa8fe9f36ccd073fb63966076fc4b1ca21fa8bd4f",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:c91b",
       "markdown_body_characters": 6244,
@@ -754,13 +995,23 @@
         "media_asset:1619e613-5d3b-4352-8175-55a3b9a662e2"
       ],
       "output_path": "articles/c91b.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 8562,
       "source_path": "content/articles/c91b.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "f66996615a8c567d8c544e3922185f4872d64781a11209f045d01a80dbf799f3",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:ca00",
       "markdown_body_characters": 4736,
@@ -768,13 +1019,23 @@
         "media_asset:0b8358a2-b5a0-4d07-a1d1-19017862887e"
       ],
       "output_path": "articles/ca00.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 6136,
       "source_path": "content/articles/ca00.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 15
     },
     {
       "author_count": 1,
       "body_sha256": "5f3b31e85c7ee395dba3450fdaad8b7451e96dc5681646b7bd4a979a5fba5528",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:cf3a",
       "markdown_body_characters": 4223,
@@ -782,13 +1043,23 @@
         "media_asset:4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9"
       ],
       "output_path": "articles/cf3a.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 5527,
       "source_path": "content/articles/cf3a.md",
+      "structured_data_graph_nodes": 5,
       "tag_count": 6
     },
     {
       "author_count": 1,
       "body_sha256": "b7856c6f2253951cb2531b66bee2166158b7d46b059003f1ca22eb66b01df0c6",
+      "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:cf56",
       "markdown_body_characters": 1900,
@@ -796,13 +1067,23 @@
         "media_asset:5bdd7279-4518-4d19-b275-ef6fbc42679f"
       ],
       "output_path": "articles/cf56.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 2127,
       "source_path": "content/articles/cf56.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 10
     },
     {
       "author_count": 1,
       "body_sha256": "1b2fe8aa97955da0b9e04b597436174ef034d47aa8e4e1bf78bbe097e79ebf19",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:d657",
       "markdown_body_characters": 2868,
@@ -810,13 +1091,23 @@
         "media_asset:1b7b003a-4e01-41a7-a72f-288881832eb0"
       ],
       "output_path": "articles/d657.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 3722,
       "source_path": "content/articles/d657.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 7
     },
     {
       "author_count": 1,
       "body_sha256": "acfd538eed541699f497075bdb40ec85a2d5cff73707afa2adef4d2bfed239ce",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:dc05",
       "markdown_body_characters": 11950,
@@ -824,13 +1115,23 @@
         "media_asset:c8f543c2-824b-4e5b-a02e-b870dc47ffa7"
       ],
       "output_path": "articles/dc05.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 14355,
       "source_path": "content/articles/dc05.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "eafc8f4cd8a578954c5906de427b5c9a85f6851d5ad790eccda42bb041ca9ceb",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:e1e1",
       "markdown_body_characters": 5160,
@@ -838,13 +1139,23 @@
         "media_asset:748c32a3-ed66-4824-9f65-5fd3f1fe4206"
       ],
       "output_path": "articles/e1e1.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 6412,
       "source_path": "content/articles/e1e1.md",
+      "structured_data_graph_nodes": 5,
       "tag_count": 4
     },
     {
       "author_count": 1,
       "body_sha256": "4ee127ad6aee1992170fab30fe7f5fcae16c5d380034dc0b1f954e1d85c299f9",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:ed5f",
       "markdown_body_characters": 6158,
@@ -852,13 +1163,23 @@
         "media_asset:3f440bdc-c077-48dd-911f-40a82775ad48"
       ],
       "output_path": "articles/ed5f.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 8389,
       "source_path": "content/articles/ed5f.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 9
     },
     {
       "author_count": 1,
       "body_sha256": "d45326dc1ace7531bbd52a0b16abb46962926a5241f99a2237eac2202447b459",
+      "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:f531",
       "markdown_body_characters": 19577,
@@ -866,8 +1187,17 @@
         "media_asset:c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1"
       ],
       "output_path": "articles/f531.md",
+      "seo_fields": [
+        "breadcrumbs",
+        "canonical_url",
+        "meta_description",
+        "open_graph",
+        "structured_data_raw",
+        "title"
+      ],
       "source_body_characters": 24192,
       "source_path": "content/articles/f531.md",
+      "structured_data_graph_nodes": 4,
       "tag_count": 6
     }
   ],
@@ -878,6 +1208,17 @@
     "tag_references": 235
   },
   "schema_version": 1,
+  "seo_metadata": {
+    "records_with_breadcrumbs": 33,
+    "records_with_canonical_url": 33,
+    "records_with_meta_description": 33,
+    "records_with_open_graph": 33,
+    "records_with_title": 33,
+    "records_with_twitter": 0,
+    "records_with_validated_structured_data": 33,
+    "structured_data_graph_nodes": 136,
+    "validation_schema": "schemas/phdnews/schema-org-jsonld-graph-v1.schema.json"
+  },
   "source": {
     "article_files_sha256": "899d0461d0ee7f501aba143a9594ce5c8e02d396e86fb549c416080701e2b238",
     "article_index_path": "migration/intermediate/build-article-entity-index.csv",
