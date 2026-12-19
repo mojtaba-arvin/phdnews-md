@@ -27,6 +27,10 @@ from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
 
 REPORT_RELATIVE = Path("migration/reconciliation/clean-database-promotion.json")
 SAFE_SUFFIX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+SEO_RSS_SETTING_KEYS = frozenset({
+    "siteUrl", "siteName", "siteImage", "twitterSite", "instagram", "domain",
+    "rssOutput", "newsRssOutput", "topicsRssOutput", "repliesRssOutput", "maxRssItems",
+})
 
 
 class PromotionError(ValueError):
