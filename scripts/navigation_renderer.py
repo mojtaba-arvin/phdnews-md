@@ -50,6 +50,15 @@ def render_menu(menu: dict, records: dict[str, dict], context: dict | None = Non
     def project(item: dict) -> dict | None:
         if not is_visible(item):
             return None
+        legacy = item.get("legacy") or {}
+        current_path = context.get("current_path")
+        item_path = legacy.get("source_item_path")
+        active_rule = legacy.get("active_match_rule")
+        active = bool(
+            isinstance(current_path, str) and isinstance(item_path, str) and item_path
+            and active_rule == "exact_or_contains"
+            and (current_path == item_path or item_path in current_path)
+        )
         icon_id = item.get("icon_id")
         icon = records.get(icon_id) if icon_id else None
         icon_status = "none" if not icon_id else (
@@ -86,7 +95,7 @@ def render_menu(menu: dict, records: dict[str, dict], context: dict | None = Non
         ]
         return {
             "id": item["id"], "label": item.get("label"),
-            "position": item.get("position"), "icon_id": icon_id,
+            "position": item.get("position"), "active": active, "icon_id": icon_id,
             "icon_status": icon_status, "destination": projected_destination,
             "destination_status": destination_status,
             "action": item.get("action"), "children": children_out,
