@@ -82,7 +82,7 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         raise PromotionError("one or more pinned navigation source blob checks failed")
 
     route_manifest = json.loads((ROOT / "migration/manifests/route-page-data-paths.json").read_text(encoding="utf-8"))
-    if route_manifest.get("source_commit") != SOURCE_COMMIT or len(route_manifest.get("files", [])) != 421:
+    if route_manifest.get("source_commit") != BUILD_COMMIT or len(route_manifest.get("files", [])) != 421:
         raise PromotionError("pinned 421-route manifest is missing or has drifted")
     route_files = set(route_manifest["files"])
 
