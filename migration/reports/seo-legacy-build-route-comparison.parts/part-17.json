@@ -1,0 +1,859 @@
+{
+  "start": 287,
+  "routes": [
+    {
+      "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+      "legacy_route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "b3744afd2c241dc323f6728324ef44a78fd72c38",
+      "source_content_sha256": "16a9fae060d5924923427982e21a1bd71b186f79b7c78223a826f8194981dc6b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری آزاد",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ کد انتخاب رشته دکتری آزاد یک کد 7 رقمی است که در کارنامه اولیه آزمون دکتری ۱۴۰۱ وجود دارد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/",
+      "legacy_route": "/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/page/2/page-data.json",
+      "source_blob_sha": "634ab51d3eabc88efa7322d0945ab41567972473",
+      "source_content_sha256": "ac96bd7c0835ee392ea578edea674cce4948e76bdc6f3bd0e588974961cd63e3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری آزاد - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ کد انتخاب رشته دکتری آزاد یک کد 7 رقمی است که در کارنامه اولیه آزمون دکتری ۱۴۰۱ وجود دارد.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کد_دسترسی_انتخاب_رشته_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری آزاد",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کد دسترسی انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ کد انتخاب رشته دکتری آزاد یک کد 7 رقمی است که در کارنامه اولیه آزمون دکتری ۱۴۰۱ وجود دارد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+      "legacy_route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page-data.json",
+      "source_blob_sha": "8c5de42b36bc02155977e93ee3d9f5887afa7b2d",
+      "source_content_sha256": "a3048994a2671d418d560ab1cc643f3ba94d528248b71165924e86f4bb748418",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کد شناسه انتخاب رشته دکتری",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کد شناسه انتخاب رشته دکتری چیست؟ کد شناسه انتخاب رشته دکتری 7 رقمی در کارنامه آزمون دکتری ۱۴۰۱ برای انتخاب رشته در کدرشته محل های دانشگاه آزاد است.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/",
+      "legacy_route": "/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/",
+      "family": "hashtag_post_pagination",
+      "source_path": "gatsby-site/public/page-data/hashtags/کد_شناسه_انتخاب_رشته_دکتری/page/2/page-data.json",
+      "source_blob_sha": "56bf02ed139dd164d81b57602004545898953846",
+      "source_content_sha256": "6d2c33ac6ac0cc5502c0d3b770bfe78ddb85b2598b8c919bd18c0378380622be",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "کد شناسه انتخاب رشته دکتری - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "کد شناسه انتخاب رشته دکتری چیست؟ کد شناسه انتخاب رشته دکتری 7 رقمی در کارنامه آزمون دکتری ۱۴۰۱ برای انتخاب رشته در کدرشته محل های دانشگاه آزاد است.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کد_شناسه_انتخاب_رشته_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کد شناسه انتخاب رشته دکتری",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "کد شناسه انتخاب رشته دکتری چیست؟ کد شناسه انتخاب رشته دکتری 7 رقمی در کارنامه آزمون دکتری ۱۴۰۱ برای انتخاب رشته در کدرشته محل های دانشگاه آزاد است.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "f4e5e50271c4df402fe4171f04ea38198e52dd38",
+      "source_content_sha256": "e2dccf39fd3ced5f910198302bdb1d3706540e0415970fe3eeabc64e67450fdf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کسب_امتیاز_از_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کسب امتیاز از مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_آنلاین_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "ce7a690666e1c18b1af64b5a3c5847bb6d97f278",
+      "source_content_sha256": "a33716fd2b0b7bd6eb2b7d665bb64f196d57cb64ac0985c6b308aaa5ca5d7c69",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلاس_آنلاین_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلاس آنلاین استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
+      "legacy_route": "/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/page-data.json",
+      "source_blob_sha": "7ce487a452d6e1429cbc918002109620f844a179",
+      "source_content_sha256": "ed35a59e6c69428598fb5f7303a643878036b0f59587d4aa4cbf5ac15e76b0be",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلاس_استعداد_تحصیلی_جمعه_ها/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلاس استعداد تحصیلی جمعه ها",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
+      "legacy_route": "/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_استعداد_تحصیلی_دکتری/page-data.json",
+      "source_blob_sha": "fe8aca78ae4d551975a207b04b04f61d204ca13d",
+      "source_content_sha256": "49f1e596e91fac86d3f2c008bea5b64c8668b6bd1717f6e971e6ea5fe86f0fb3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلاس_استعداد_تحصیلی_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلاس استعداد تحصیلی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "f5779582f6401ca95ae39bf528bbc1b20845db24",
+      "source_content_sha256": "250311593c9123593e4bc4a950d554b3a1bf19dd45645e9758a1c17864a8c888",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلاس_ضبط_شده_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلاس ضبط شده استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلاس_مجازی_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "539e34766c116ff59e9701d6f0a65d2c0ec578c5",
+      "source_content_sha256": "da63154bd42b83acca8b180adb8970167e976ce2aafa1965edb9f0f41bafd602",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلاس_مجازی_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلاس مجازی استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
+      "legacy_route": "/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "2d619073d1286f4f85be2de2a660de22b14e5c08",
+      "source_content_sha256": "2b40127dac041158be269c08a3575571443c40459e72833d271ca2756e5d0367",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلید_اولیه_سوالات_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلید اولیه سوالات آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/کلید_سوالات_دکتری_1401/",
+      "legacy_route": "/hashtags/کلید_سوالات_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/کلید_سوالات_دکتری_1401/page-data.json",
+      "source_blob_sha": "c02ba9e81d6da6383c67261b4ab40d524098e259",
+      "source_content_sha256": "dda52862a82b798f737750ab49d9da85fda6316c57e91f2c1404ada77c592b6b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/کلید_سوالات_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کلید سوالات دکتری 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/گرفتن_ویزای_دکتری_امارات/",
+      "legacy_route": "/hashtags/گرفتن_ویزای_دکتری_امارات/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/گرفتن_ویزای_دکتری_امارات/page-data.json",
+      "source_blob_sha": "c6c827a2c77f1659d205cfda03707c2f72b61ab2",
+      "source_content_sha256": "c982c5ea1efc6f2071f0998208e152aa33300e178c1dccdf29b51f00a8a6c804",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/گرفتن_ویزای_دکتری_امارات/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "گرفتن ویزای دکتری امارات",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/",
+      "legacy_route": "/",
+      "family": "home",
+      "source_path": "gatsby-site/public/page-data/index/page-data.json",
+      "source_blob_sha": "1a45b17e83b365e846a27f8499f7295920b2878e",
+      "source_content_sha256": "5828048db167ebad7bb72ee9dfd70da56b0b163b4586c8a2aaa0f60c931001d8",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/offline-plugin-app-shell-fallback/",
+      "legacy_route": "/offline-plugin-app-shell-fallback/",
+      "family": "offline_fallback",
+      "source_path": "gatsby-site/public/page-data/offline-plugin-app-shell-fallback/page-data.json",
+      "source_blob_sha": "ae30e91364859d4993df7d6885b375df382afd62",
+      "source_content_sha256": "c87dd67476b89bbc8be392568cae018106c83a8dddcc8ec183401b2c955bde15",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,nofollow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/shared/01e9/",
+      "legacy_route": "/shared/01e9/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/01e9/page-data.json",
+      "source_blob_sha": "23ce933535707af3939dfba2fe8ecb5ae850376e",
+      "source_content_sha256": "b06a70b973165842be8ea8c7635beebc7db8b8956e04455f96de54f4857e3524",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "نتایج دکتری ۱۴۰۱ را چطور پیگیری کنم؟ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "از زمان اعلام نتایج دکتری 1401 و دریافت کارنامه اولیه آزمون دکتری برای انتخاب رشته، باخبر شوید.",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+      "legacy_route": "/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/page-data.json",
+      "source_blob_sha": "77ea500bb1edaeb8557bfedf819fecf9150e4aa8",
+      "source_content_sha256": "08cd17c163ea31b0ca4c4c4df24243eff1a1f98c16d3ee66617c478204039d69",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/01e9/زمان-اعلام-نتایج-دکتری-1401/",
+          "current": "https://phdnews.ir/shared/01e9/%D8%B2%D9%85%D8%A7%D9%86-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1401/"
+        }
+      }
+    }
+  ]
+}
