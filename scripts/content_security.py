@@ -60,6 +60,8 @@ def validate_url_destination(value: str, *, user_generated: bool = False) -> str
     """Return a rejection reason, or None when the destination is safe."""
     if not isinstance(value, str) or not value:
         return "empty_url"
+    if any(ord(char) < 0x20 or ord(char) == 0x7F for char in value):
+        return "control_character_in_url"
     decoded = html.unescape(value).strip()
     if not decoded:
         return "empty_url"
