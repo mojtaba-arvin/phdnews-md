@@ -27,6 +27,8 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertTrue(report["validation"]["all_154_glyphs_have_codepoints"])
         self.assertTrue(report["validation"]["icon_map_is_one_to_one"])
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
+        self.assertEqual(report["canonical"]["unresolved_destination_exceptions"], 10)
+        self.assertEqual(report["canonical"]["typed_relationship_records"], 193)
         self.assertEqual(
             report["position_normalizations"][0]["rule"],
             "stable_extraction_order_with_original_positions_retained",
