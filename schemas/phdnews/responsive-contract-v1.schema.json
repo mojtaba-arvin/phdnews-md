@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:responsive-contract:v1",
+  "title": "PhDNews responsive contract v1",
+  "allOf": [
+    {
+      "$ref": "urn:phdnews:schema:record-envelope:v1"
+    }
+  ],
+  "properties": {
+    "type": {
+      "const": "responsive_contract"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "breakpoint_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^design_token:"
+      },
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "query",
+          "source_path",
+          "line_start",
+          "breakpoint_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "active",
+              "commented_out",
+              "documented_behavior"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line_start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line_end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "breakpoint_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^design_token:"
+            },
+            "uniqueItems": true
+          },
+          "source_excerpt": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "name",
+    "scope",
+    "breakpoint_ids",
+    "rules"
+  ],
+  "unevaluatedProperties": false
+}
