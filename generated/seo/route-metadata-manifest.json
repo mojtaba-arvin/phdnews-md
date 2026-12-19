@@ -1,5 +1,5 @@
 {
-  "complete_metadata_count": 107,
+  "complete_metadata_count": 140,
   "output": "generated/seo/route-metadata.json",
   "partial_metadata_count": 224,
   "route_count": 421,
@@ -11,5 +11,5 @@
     "repository": "p1458/phdnews",
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
-  "unavailable_metadata_count": 90
+  "unavailable_metadata_count": 57
 }
