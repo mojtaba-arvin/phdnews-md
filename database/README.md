@@ -93,3 +93,14 @@ The canonical database contains 596 records across its record families: 382 core
 Navigation promotion accounts for all 47 menu items and 24 active `NavItem` call sites. It preserves 40 active and seven commented-out items, validates all 34 internal destinations against the pinned 421-route Build manifest, and resolves all 68 used icon classes against the 154 source glyph mappings. The 10 destination exceptions are the home/topics page targets, which do not yet have canonical page-definition records; they do not represent missing Build routes. No icon exceptions remain. One duplicate sibling-position group was normalized in stable extraction order while retaining each original position in legacy metadata.
 
 The clean database and navigation promotion validators report zero schema errors and zero dangling typed references. Article records remain in draft status for editorial review. Media records preserve source identity and rights/provenance metadata; unresolved renditions and external media exceptions remain documented rather than guessed. The navigation projection helper produces a typed menu tree only; it does not generate HTML or reintroduce Gatsby as a runtime dependency. See [the database work plan](../docs/phdnews/database-work-plan.md) for remaining migration gates.
+
+
+### Reproducing navigation promotion
+
+The source-pinned navigation report is available at [navigation-promotion-report.json](../migration/reconciliation/navigation-promotion-report.json). Re-run its deterministic stages with:
+
+- `make navigation-promotion-dry-run`
+- `make navigation-promote`
+- `make navigation-promotion-check`
+
+The report records all 47 menu items and 24 active call sites, the 34 internal route checks against the 421-file Build manifest, the exact source-identity remapping for category/tag/article destinations, the 10 unresolved page-definition exceptions, and the 193 typed relationships. The promoter refuses ambiguous canonical target matches and does not alter the extraction tree.
