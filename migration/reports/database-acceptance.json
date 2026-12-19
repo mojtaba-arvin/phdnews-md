@@ -1,5 +1,14 @@
 {
   "additional_scope_boundary": "No component runtime registry, page call graph, advertiser identity, campaign, or impression/click telemetry is inferred. Existing source snapshots remain evidence inputs only.",
+  "additional_staging_inventory": {
+    "creative_records": 14,
+    "legacy_staged_design_token_records": 46,
+    "legacy_staged_theme_records": 1,
+    "placement_records": 38,
+    "site_setting_records": 28,
+    "staged_additional_records_excluding_relationships": 381,
+    "staged_relationship_records": 294
+  },
   "advertising_inventory": {
     "active_component_call_sites": 29,
     "active_placements": 33,
@@ -12,13 +21,10 @@
     "tracking_metrics_observed": false
   },
   "canonical_records": {
-    "additional_records_excluding_relationships": 381,
     "articles": 33,
     "authors": 3,
     "categories": 13,
-    "creatives": 14,
-    "design_tokens": 46,
-    "discussion_container_records": 1,
+    "design_tokens": 61,
     "discussion_replies": 14,
     "discussion_roots": 31,
     "discussions": 45,
@@ -26,36 +32,77 @@
     "icons": 154,
     "media_assets": 78,
     "menus": 4,
-    "placements": 38,
-    "site_settings": 28,
+    "migration_exceptions": 10,
+    "record_family_count": 660,
+    "relationship_count": 276,
+    "responsive_contracts": 2,
     "tags": 255,
     "taxonomy_total": 268,
     "themes": 1,
-    "total_canonical_records_excluding_relationships": 1654
+    "total_canonical_records_excluding_relationships": 660,
+    "total_canonical_records_including_relationships": 936,
+    "total_canonical_relationships": 276,
+    "type_counts": {
+      "article": 33,
+      "author": 3,
+      "category": 13,
+      "design_token": 61,
+      "discussion_entry": 45,
+      "icon": 154,
+      "icon_map": 1,
+      "media_asset": 78,
+      "menu": 4,
+      "migration_exception": 10,
+      "relationship": 276,
+      "responsive_contract": 2,
+      "tag": 255,
+      "theme": 1
+    }
   },
   "checks": {
-    "additional_canonical_promotion": {
-      "creatives": 14,
-      "design_tokens": 46,
-      "icons": 154,
-      "media_assets": 78,
-      "menus": 4,
-      "placements": 38,
+    "canonical_markdown_database": {
+      "record_family_count": 660,
       "reference_errors": 0,
-      "schema_validated_records": 675,
+      "relationship_count": 276,
+      "schema_errors": 0,
+      "status": "passed",
+      "total_count": 936,
+      "type_counts": {
+        "article": 33,
+        "author": 3,
+        "category": 13,
+        "design_token": 61,
+        "discussion_entry": 45,
+        "icon": 154,
+        "icon_map": 1,
+        "media_asset": 78,
+        "menu": 4,
+        "migration_exception": 10,
+        "relationship": 276,
+        "responsive_contract": 2,
+        "tag": 255,
+        "theme": 1
+      }
+    },
+    "design_system_promotion": {
+      "active_width_breakpoints": 17,
+      "design_tokens": 61,
+      "responsive_contracts": 2,
+      "status": "passed",
+      "themes": 1,
+      "typed_relationships": 83
+    },
+    "deterministic_rebuild": {
+      "command": "make database-check",
       "status": "passed"
     },
-    "canonical_promotion": {
+    "legacy_graph_projection": {
       "output_file_count": 1281,
       "record_count": 1273,
       "reference_errors": 0,
       "relationship_count": 923,
       "relationship_exceptions": 0,
       "schema_validated_records": 1273,
-      "status": "passed"
-    },
-    "deterministic_rebuild": {
-      "command": "make database-check",
       "status": "passed"
     },
     "media_fallbacks": {
@@ -66,7 +113,18 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 640
+      "test_count": 642
+    },
+    "staged_additional_projection": {
+      "creatives": 14,
+      "design_tokens": 46,
+      "icons": 154,
+      "media_assets": 78,
+      "menus": 4,
+      "placements": 38,
+      "reference_errors": 0,
+      "schema_validated_records": 675,
+      "status": "passed"
     },
     "taxonomy_drafts": {
       "documents": 268,
@@ -90,11 +148,43 @@
     }
   },
   "design_inventory": {
+    "active_breakpoint_tokens": 17,
     "application_style_file_count": 9,
-    "breakpoint_tokens": 2,
-    "design_token_records": 46,
+    "canonical_design_tokens": 61,
+    "category_counts": {
+      "border": 1,
+      "breakpoint": 17,
+      "color": 2,
+      "other": 1,
+      "sizing": 2,
+      "typography": 19,
+      "z_index": 19
+    },
+    "commented_only_widths": [
+      "max-width-1160px",
+      "max-width-320px",
+      "max-width-618px"
+    ],
+    "gatsby_template_count": 13,
+    "navigation_breakpoints": 5,
+    "responsive_contract_records": 2,
     "source_style_file_count": 31,
+    "style_module_file_count": 1,
+    "style_module_media_blocks": {
+      "active": 25,
+      "commented_out": 5,
+      "total": 30
+    },
+    "theme_mode": "unknown",
     "theme_records": 1,
+    "vendor_media_exclusions": [
+      {
+        "line": 65,
+        "query": "@media (prefers-reduced-motion: reduce) {",
+        "reason": "vendor stylesheet; preserved as source evidence and excluded from application design tokens",
+        "source_path": "gatsby-site/src/scss/fontawesome6/_animated.scss"
+      }
+    ],
     "vendor_style_file_count_excluded": 22
   },
   "exception_counts": {
@@ -138,19 +228,19 @@
     "top_inactive_items": 3,
     "unmatched_call_sites": 0
   },
-  "relationship_indexes": {
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+    "repository": "p1458/phdnews",
+    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
+  },
+  "source_graph_relationship_indexes": {
     "adjacency_nodes": 347,
     "canonical_unique_edges": 923,
     "forward_sources": 346,
     "index_files": 8,
     "presentation_relationships": 294,
     "reverse_targets": 324
-  },
-  "schema_version": 1,
-  "source": {
-    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
-    "repository": "p1458/phdnews",
-    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
   "source_validation": {
     "advertising_placement_ids_contiguous": true,
@@ -167,6 +257,10 @@
     "migration/reports/canonical-database-promotion.json",
     "migration/reports/canonical-database-exceptions.jsonl",
     "migration/reports/author-identity-candidates.jsonl",
-    "migration/reports/additional-canonical-promotion.json"
+    "migration/reports/additional-canonical-promotion.json",
+    "migration/reconciliation/clean-database-promotion.json",
+    "migration/reconciliation/discussion-promotion-report.json",
+    "migration/reconciliation/navigation-promotion-report.json",
+    "migration/reconciliation/design-system-promotion-report.json"
   ]
 }
