@@ -1,0 +1,66 @@
+# SEO route disposition policy v1
+
+**Status:** Conservative implementation contract for Issue #149. This policy describes the pinned public Build; it does not make migration-draft records publishable.
+
+## Immutable input
+
+- Source repository: `p1458/phdnews`
+- Source commit: `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`
+- Build commit: `31e75b2f20d89b7b19db34a005246ea83cd8fae3`
+- Route manifest: `migration/manifests/route-page-data-paths.json`
+- Route family inventory: `migration/inventory/public-page-data-route-family-inventory.yaml`
+- Expected route page-data count: 421. The other 11 JSON payloads (one app-data and ten static-query payloads) are not routes and must not enter route metadata, sitemap, or feeds.
+
+## Non-negotiable publication gate
+
+A source Build observation is not publication approval. A route is indexable only when its canonical target resolves to a canonical record whose publication status is explicitly approved/published by the canonical content model, and the route has a source-backed absolute canonical URL. A legacy `source_publication_state` field, an old Build path, or a non-empty SEO field alone is not approval.
+
+Until the canonical publication state is explicit and approved, the route disposition is `noindex` with reason `canonical_record_not_approved_for_publication`. Do not infer publication state from a filename, source Build existence, taxonomy membership, or the presence of SEO metadata.
+
+## Route-family policy
+
+| Family | Count | Canonical target / policy | Index and sitemap rule |
+|---|---:|---|---|
+| `home` | 1 | `page:home`; route `/` | Noindex until a page-level SEO record and publication approval exist. |
+| `article_post` | 33 | Exact `article:{permalinkKey}` record; use its source-backed `seo.canonical_url` | Noindex while canonical article status is `draft`; later include only approved published records. |
+| `shared_landing` | 33 | Paired article key exists, but this is a distinct legacy route | Noindex by default. Never assume it is a duplicate or redirect without a verified redirect/canonical rule. |
+| `discussion_status` | 45 | Exact `discussion_entry` identity by pinned Build permalink key where resolvable | Noindex until the discussion record and its publication/moderation state are explicitly approved. |
+| `category_index` | 13 | Exact canonical category via source URI locator | Noindex until category page SEO and publication policy are explicitly approved. |
+| `category_post_pagination` | 14 | Category page plus observed page number | Noindex; do not canonicalize every page to page one without source evidence. |
+| `category_topic_pagination` | 3 | Category topic archive plus observed page number | Noindex; no topic records are implied by this route family. |
+| `hashtag_index` | 255 | Exact canonical tag via source URI locator | Noindex until tag archive SEO and publication policy are explicitly approved. |
+| `hashtag_post_pagination` | 13 | Tag archive plus observed page number | Noindex; preserve page identity and do not invent page-specific descriptions. |
+| `topics_archive_first_page` | 1 | `page:topics`; route `/topics/` | Noindex until page-level SEO and publication approval exist. |
+| `topics_archive_pagination` | 7 | Topics archive plus observed page number | Noindex; do not collapse page canonicals without verified evidence. |
+| `not_found` | 2 | Error response, not a content record | Noindex; exclude from sitemap and feeds. |
+| `offline_fallback` | 1 | Offline app-shell fallback, not a public content route | Noindex; exclude from sitemap and feeds. |
+
+The counts sum to 421. Any missing, duplicate, or unclassified route is a hard validation error.
+
+## Canonical URL rules
+
+1. Use only a valid absolute HTTP(S) URL explicitly present in the canonical record or a reviewed route configuration.
+2. Do not construct canonical URLs by concatenating a guessed host and route.
+3. For article routes, compare the record route with its explicit SEO canonical URL. A mismatch is a reconciliation exception, not an automatic rewrite.
+4. For paginated routes, retain the exact observed route. Canonical and robots decisions require explicit policy; no page-one collapse is assumed.
+5. Redirects require an explicit source-backed redirect mapping. None is inferred from shared/article route pairing.
+6. Invalid, missing, or conflicting canonical URLs produce a blocking exception and no sitemap entry.
+
+## Sitemap and RSS eligibility
+
+- Sitemap contains only unique, approved, published canonical routes with valid absolute canonical URLs and an explicit `index` disposition.
+- `lastmod` is emitted only from a valid canonical `modified_at` value; it is omitted when unavailable or invalid.
+- News sitemap contains only eligible published article records and only when the source-backed publication date satisfies the news sitemap freshness contract. No date is synthesized.
+- RSS items require canonical published records and valid typed relationships. The observed legacy filenames (`rss.xml`, `rss-news.xml`, `rss-topics.xml`, `rss-replies.xml`) and `maxRssItems=5` are configuration evidence, not proof that each feed has eligible items.
+- Do not emit a feed with invented channel title, description, item body, author, publication date, or URL. If required channel metadata or item relationships are unavailable, record that feed family as unsupported and omit the output.
+
+## Required generated evidence
+
+The route evaluator must emit a deterministic JSON report containing:
+- pinned source/build SHAs and manifest digest;
+- exact route count and counts by family;
+- every route path, family, canonical target (when resolved), canonical URL (when explicit), robots disposition, sitemap eligibility, and reason code;
+- unresolved/duplicate/mismatched routes and metadata gaps;
+- sitemap/news-sitemap/RSS eligible counts and explicit feed exceptions.
+
+The evaluator must be read-only with respect to canonical records and legacy snapshots. It must not import Gatsby or execute the legacy frontend. Repeated runs over the same inputs must produce byte-identical output.
