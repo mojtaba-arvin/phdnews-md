@@ -155,6 +155,22 @@ def build():
         for item in placements.values()
         if (item.get("legacy") or {}).get("source_call_site")
     }
+    source_validation = json.loads(
+        (ROOT / "migration/reports/navigation-ad-placement-validation.json").read_text(encoding="utf-8")
+    ).get("advertising", {})
+    staged_report = json.loads(
+        (ROOT / "migration/reports/additional-canonical-promotion.json").read_text(encoding="utf-8")
+    ).get("advertising", {})
+    if (
+        staged_report.get("active_component_call_sites") != 29
+        or staged_report.get("active_placements") != 33
+        or staged_report.get("inactive_placements") != 5
+        or not source_validation.get("implementation_source_blobs_match")
+        or not source_validation.get("placement_ids_unique")
+        or not source_validation.get("placement_ids_contiguous")
+        or not source_validation.get("all_placement_components_valid")
+    ):
+        raise ValueError("pinned advertising source validation or 29/33/5 inventory has drifted")
     report = {
         "schema_version": 1,
         "status": "passed",
@@ -163,7 +179,13 @@ def build():
             "creative_records": len(creatives), "placement_records": len(placements),
             "typed_relationship_records": len(relationships),
             "active_placements": active, "inactive_placements": inactive,
-            "unique_source_call_sites_represented": len(call_sites),
+            "active_component_call_sites": staged_report["active_component_call_sites"],
+            "unique_placement_source_call_site_locators": len(call_sites),
+            "implementation_source_blobs_match": source_validation["implementation_source_blobs_match"],
+            "placement_ids_unique": source_validation["placement_ids_unique"],
+            "placement_ids_contiguous": source_validation["placement_ids_contiguous"],
+            "all_placement_components_valid": source_validation["all_placement_components_valid"],
+            "ad13_active_placement_unconfirmed": staged_report["ad13_active_placement_unconfirmed"],
             "advertiser_records": 0, "campaign_records": 0,
             "tracking_metrics_observed": False,
         },
