@@ -288,7 +288,8 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
         if (
             comparison_item is None
             or comparison_item.get("route") != route
-            or comparison_item.get("source_file_sha256") != sha256(raw_payload)
+            or comparison_item.get("source_blob_sha") != blob_sha
+            or comparison_item.get("source_content_sha256") != sha256(raw_payload)
         ):
             raise PromotionError(f"pinned payload does not match the 421-route comparison evidence: {source_path}")
         try:
