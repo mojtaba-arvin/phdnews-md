@@ -108,6 +108,11 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
     }
     menu_inputs = read_records(ROOT / "content/menus")
     icon_inputs = read_records(ROOT / "content/icons")
+    legacy_taxonomy_inputs = (
+        read_records(ROOT / "content/taxonomies/categories")
+        + read_records(ROOT / "content/taxonomies/tags")
+    )
+    legacy_taxonomy_by_id = {record["id"]: record for _, record, _ in legacy_taxonomy_inputs}
     menus = [(p, r) for p, r, _ in menu_inputs if r.get("type") == "menu"]
     icons = [(p, r) for p, r, _ in icon_inputs if r.get("type") == "icon"]
     maps = [(p, r) for p, r, _ in icon_inputs if r.get("type") == "icon_map"]
@@ -270,6 +275,10 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 if not route_path and target_matches:
                     target_record = target[0]
                     route_path = target_record.get("uri_locator") or target_record.get("route")
+                if not route_path:
+                    legacy_target = legacy_taxonomy_by_id.get(target_id)
+                    if legacy_target:
+                        route_path = legacy_target.get("uri_locator")
                 if not route_path:
                     route_path = {"page:home": "/", "page:topics": "/topics/"}.get(target_id)
                 build_path = route_file_for_path(route_path)
