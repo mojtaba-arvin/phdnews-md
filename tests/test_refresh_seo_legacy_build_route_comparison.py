@@ -91,6 +91,20 @@ class LegacySeoComparisonRefreshTests(unittest.TestCase):
                 "robots": "noindex,follow",
                 "sitemap_eligible": False,
                 "news_sitemap_eligible": False,
+            }, {
+                "route": "/articles/example/",
+                "family": "article_post",
+                "source_path": "gatsby-site/public/page-data/articles/example/page-data.json",
+                "metadata_disposition": "unavailable",
+                "title": None,
+                "description": None,
+                "canonical_url_candidate": None,
+                "open_graph": None,
+                "twitter": None,
+                "structured_data": None,
+                "robots": "noindex,follow",
+                "sitemap_eligible": False,
+                "news_sitemap_eligible": False,
             }],
         }
         (root / "generated/seo").mkdir(parents=True, exist_ok=True)
