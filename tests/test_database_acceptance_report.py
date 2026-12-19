@@ -176,6 +176,8 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         report = build_report(
             *fixture_reports(),
             fixture_additional(),
+            fixture_canonical(),
+            fixture_design(),
             "test run was not captured",
             [],
             True,
@@ -190,6 +192,8 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         report = build_report(
             *fixture_reports(),
             additional,
+            fixture_canonical(),
+            fixture_design(),
             "Ran 553 tests in 4.2s\n\nOK\n",
             [],
             True,
