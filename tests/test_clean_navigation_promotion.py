@@ -13,6 +13,9 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertEqual(inventory["used_icon_classes"], 68)
         self.assertEqual(inventory["active_nav_item_call_sites"], 24)
         self.assertEqual(inventory["represented_nav_item_call_sites"], 24)
+        self.assertEqual(sum(inventory["expected_menu_items"].values()), 47)
+        self.assertEqual(report["canonical"]["unresolved_icon_exceptions"], 0)
+        self.assertTrue(report["validation"]["all_used_icon_classes_resolved_or_excepted"])
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
         self.assertEqual(
             report["position_normalizations"][0]["rule"],
