@@ -221,12 +221,15 @@ def build_plan():
     for rule in active_rules:
         for condition in rule["width_conditions"]:
             token_id = breakpoint_token_id(condition)
-            breakpoint_occurrences.setdefault(token_id, []).append({
+            occurrence = {
                 "source_path": STYLE_MODULE_PATH,
                 "line": rule["line_start"],
                 "selector": rule["query"],
                 "kind": "active_media_query_breakpoint",
-            })
+            }
+            occurrences = breakpoint_occurrences.setdefault(token_id, [])
+            if occurrence not in occurrences:
+                occurrences.append(occurrence)
             rule_breakpoints = rule.setdefault("breakpoint_ids", [])
             if token_id not in rule_breakpoints:
                 rule_breakpoints.append(token_id)
