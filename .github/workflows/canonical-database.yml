@@ -165,8 +165,8 @@ jobs:
             migration/intermediate/markdown-converted/authors/ \
             migration/reconciliation/article-html-conversion-report.json \
             migration/reconciliation/article-staging-validation.json \
-            migration/reconciliation/clean-database-promotion.json \
-            migration/reconciliation/discussion-promotion-report.json
+            migration/reconciliation/clean-database-promotion.json
+          git add migration/reconciliation/discussion-promotion-report.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
