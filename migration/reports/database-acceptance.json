@@ -24,6 +24,7 @@
     "articles": 33,
     "authors": 3,
     "categories": 13,
+    "creatives": 14,
     "design_tokens": 61,
     "discussion_replies": 14,
     "discussion_roots": 31,
@@ -33,19 +34,21 @@
     "media_assets": 78,
     "menus": 4,
     "migration_exceptions": 10,
-    "record_family_count": 660,
-    "relationship_count": 276,
+    "placements": 38,
+    "record_family_count": 712,
+    "relationship_count": 314,
     "responsive_contracts": 2,
     "tags": 255,
     "taxonomy_total": 268,
     "themes": 1,
-    "total_canonical_records_excluding_relationships": 660,
-    "total_canonical_records_including_relationships": 936,
-    "total_canonical_relationships": 276,
+    "total_canonical_records_excluding_relationships": 712,
+    "total_canonical_records_including_relationships": 1026,
+    "total_canonical_relationships": 314,
     "type_counts": {
       "article": 33,
       "author": 3,
       "category": 13,
+      "creative": 14,
       "design_token": 61,
       "discussion_entry": 45,
       "icon": 154,
@@ -53,7 +56,8 @@
       "media_asset": 78,
       "menu": 4,
       "migration_exception": 10,
-      "relationship": 276,
+      "placement": 38,
+      "relationship": 314,
       "responsive_contract": 2,
       "tag": 255,
       "theme": 1
@@ -61,16 +65,17 @@
   },
   "checks": {
     "canonical_markdown_database": {
-      "record_family_count": 660,
+      "record_family_count": 712,
       "reference_errors": 0,
-      "relationship_count": 276,
+      "relationship_count": 314,
       "schema_errors": 0,
       "status": "passed",
-      "total_count": 936,
+      "total_count": 1026,
       "type_counts": {
         "article": 33,
         "author": 3,
         "category": 13,
+        "creative": 14,
         "design_token": 61,
         "discussion_entry": 45,
         "icon": 154,
@@ -78,7 +83,8 @@
         "media_asset": 78,
         "menu": 4,
         "migration_exception": 10,
-        "relationship": 276,
+        "placement": 38,
+        "relationship": 314,
         "responsive_contract": 2,
         "tag": 255,
         "theme": 1
@@ -113,7 +119,7 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 642
+      "test_count": 646
     },
     "staged_additional_projection": {
       "creatives": 14,
@@ -261,6 +267,7 @@
     "migration/reconciliation/clean-database-promotion.json",
     "migration/reconciliation/discussion-promotion-report.json",
     "migration/reconciliation/navigation-promotion-report.json",
-    "migration/reconciliation/design-system-promotion-report.json"
+    "migration/reconciliation/design-system-promotion-report.json",
+    "migration/reconciliation/advertising-promotion-report.json"
   ]
 }
