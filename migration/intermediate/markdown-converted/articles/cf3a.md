@@ -40,15 +40,16 @@ provenance:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
   source_path: content/articles/cf3a.md
-  extractor_version: article-html-to-markdown/0.1.0
-  mapping_rule_version: article-canonicalization/1
+  extractor_version: article-html-to-markdown/0.2.0
+  mapping_rule_version: article-canonicalization/2
 extensions:
   migration:
     source_body_format: legacy_html
     conversion_state: staged_pending_review
     source_publication_state: published
     legacy_projection_excluded: true
-    raw_schema_org_graph_excluded: true
+    raw_schema_org_graph_excluded: false
+    raw_schema_org_graph_promoted_to_seo: true
     tag_mapping_basis: ordered tag_ids paired with legacy tags.nodes URI
     category_mapping_basis: extracted category record uri_locator
     media_mapping_basis: media rendition index plus extracted media record URLs
@@ -59,6 +60,22 @@ created_at: '2022-01-24T08:39:20+00:00'
 updated_at: '2022-03-29T04:43:53+00:00'
 seo:
   title: ثبت نام دکتری بدون آزمون مشاوره دانشگاه هرمزگان و شرایط لازم
+  meta_description: ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402
+  canonical_url: https://phdnews.ir/shared/cf3a/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86-1401-1402/
+  open_graph:
+    title: ثبت نام دکتری مشاوره و 18 رشته در دانشگاه هرمزگان + دانلود شرایط و مدارک لازم
+    description: ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402
+  structured_data_raw: '{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://phdnews.ir/#website","url":"https://phdnews.ir/","name":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632","description":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632 (\u0631\u0633\u0627\u0646\u0647 \u062a\u062e\u0635\u0635\u06cc \u0622\u0645\u0648\u0632\u0634 \u0639\u0627\u0644\u06cc) : \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0645\u0635\u0627\u062d\u0628\u0647 \u062f\u06a9\u062a\u0631\u06cc 1402\u200c\u060c \u0646\u062a\u0627\u06cc\u062c \u0622\u0632\u0645\u0648\u0646 \u062f\u06a9\u062a\u0631\u06cc 1401","potentialAction":[],"inLanguage":"fa-IR"},{"@type":"ImageObject","@id":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/#primaryimage","inLanguage":"fa-IR","url":"https://phdnews.github.io/m/i/a3a875a5-1280-4106-b0aa-eaa0ac912b68/1080x1080/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp","contentUrl":"https://phdnews.github.io/m/i/a3a875a5-1280-4106-b0aa-eaa0ac912b68/1080x1080/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86.webp"},{"@type":"WebPage","@id":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/#webpage","url":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/","name":"\u062b\u0628\u062a
+    \u0646\u0627\u0645 \u062f\u06a9\u062a\u0631\u06cc \u0628\u062f\u0648\u0646 \u0622\u0632\u0645\u0648\u0646 \u0645\u0634\u0627\u0648\u0631\u0647 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u0647\u0631\u0645\u0632\u06af\u0627\u0646 \u0648 \u0634\u0631\u0627\u06cc\u0637 \u0644\u0627\u0632\u0645","isPartOf":{"@id":"https://phdnews.ir/#website"},"primaryImageOfPage":{"@id":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/#primaryimage"},"datePublished":"2022-01-24T08:39:20+00:00","dateModified":"2022-03-29T04:43:53+00:00","author":{"@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac"},"description":"\u062b\u0628\u062a \u0646\u0627\u0645 \u062f\u06a9\u062a\u0631\u06cc \u0628\u062f\u0648\u0646 \u0622\u0632\u0645\u0648\u0646 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u0647\u0631\u0645\u0632\u06af\u0627\u0646 \u0648 \u0634\u0631\u0627\u06cc\u0637
+    \u0627\u0631\u0632\u06cc\u0627\u0628\u06cc \u0633\u0648\u0627\u0628\u0642 \u0639\u0644\u0645\u06cc \u067e\u0698\u0648\u0647\u0634\u06cc \u0648 \u0645\u0635\u0627\u062d\u0628\u0647. \u0622\u06cc\u06cc\u0646 \u0646\u0627\u0645\u0647 \u067e\u0630\u06cc\u0631\u0634 \u0628\u062f\u0648\u0646 \u0622\u0632\u0645\u0648\u0646 \u0627\u0633\u062a\u0639\u062f\u0627\u062f \u0647\u0627\u06cc \u062f\u0631\u062e\u0634\u0627\u0646 \u062f\u06a9\u062a\u0631\u06cc \u0628\u062f\u0648\u0646 \u0622\u0632\u0645\u0648\u0646 1401-1402","breadcrumb":{"@id":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/#breadcrumb"},"inLanguage":"fa-IR","potentialAction":[{"@type":"ReadAction","target":["https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/"]}]},{"@type":"BreadcrumbList","@id":"https://phdnews.ir/shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"\u067e\u06cc
+    \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632","item":"https://phdnews.ir/"},{"@type":"ListItem","position":2,"name":"\u062f\u06a9\u062a\u0631\u06cc \u0628\u062f\u0648\u0646 \u0622\u0632\u0645\u0648\u0646","item":"https://phdnews.ir/channels/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86/"},{"@type":"ListItem","position":3,"name":"\u062b\u0628\u062a \u0646\u0627\u0645 \u062f\u06a9\u062a\u0631\u06cc \u0645\u0634\u0627\u0648\u0631\u0647 \u0648 18 \u0631\u0634\u062a\u0647 \u062f\u0631 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u0647\u0631\u0645\u0632\u06af\u0627\u0646 + \u062f\u0627\u0646\u0644\u0648\u062f \u0634\u0631\u0627\u06cc\u0637 \u0648 \u0645\u062f\u0627\u0631\u06a9 \u0644\u0627\u0632\u0645"}]},{"@type":"Person","@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac","name":"\u0645\u062c\u062a\u0628\u06cc","sameAs":["mojtabaarvin","https://twitter.com/mojtaba_arvin"]}]}'
+  breadcrumbs:
+  - label: پی اچ دی نیوز
+    url: /
+  - label: دکتری بدون آزمون
+    url: /channels/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d8%a8%d8%af%d9%88%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86/
+  - label: ثبت نام دکتری مشاوره و 18 رشته در دانشگاه هرمزگان + دانلود شرایط و مدارک لازم
+    url: /shared/cf3a/%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%b4%d8%a7%d9%88%d8%b1%d9%87-%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87-%d9%87%d8%b1%d9%85%d8%b2%da%af%d8%a7%d9%86-1401-1402/
 ---
 
 ## دکتری بدون آزمون 1401-1402 دانشگاه هرمزگان

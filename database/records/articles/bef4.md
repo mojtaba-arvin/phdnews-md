@@ -35,15 +35,16 @@ provenance:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
   source_path: content/articles/bef4.md
-  extractor_version: article-html-to-markdown/0.1.0
-  mapping_rule_version: article-canonicalization/1
+  extractor_version: article-html-to-markdown/0.2.0
+  mapping_rule_version: article-canonicalization/2
 extensions:
   migration:
     source_body_format: legacy_html
     conversion_state: staged_pending_review
     source_publication_state: published
     legacy_projection_excluded: true
-    raw_schema_org_graph_excluded: true
+    raw_schema_org_graph_excluded: false
+    raw_schema_org_graph_promoted_to_seo: true
     tag_mapping_basis: ordered tag_ids paired with legacy tags.nodes URI
     category_mapping_basis: extracted category record uri_locator
     media_mapping_basis: media rendition index plus extracted media record URLs
@@ -54,6 +55,22 @@ created_at: '2022-04-04T14:41:58+00:00'
 updated_at: '2022-04-05T08:55:46+00:00'
 seo:
   title: دکتری مدیریت بازاریابی بهترین گرایش دکترای بازرگانی است؟
+  meta_description: دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد
+  canonical_url: https://phdnews.ir/shared/bef4/%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C-1649070152258/
+  open_graph:
+    title: آیا دکتری مدیریت بازاریابی می‌تواند بهترین گرایش دکترای مدیریت، از نظر بازار کار باشد؟
+    description: دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد
+  structured_data_raw: '{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://phdnews.ir/#website","url":"https://phdnews.ir/","name":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632","description":"\u067e\u06cc \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632 (\u0631\u0633\u0627\u0646\u0647 \u062a\u062e\u0635\u0635\u06cc \u0622\u0645\u0648\u0632\u0634 \u0639\u0627\u0644\u06cc) : \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0645\u0635\u0627\u062d\u0628\u0647 \u062f\u06a9\u062a\u0631\u06cc 1402\u200c\u060c \u0646\u062a\u0627\u06cc\u062c \u0622\u0632\u0645\u0648\u0646 \u062f\u06a9\u062a\u0631\u06cc 1401","potentialAction":[],"inLanguage":"fa-IR"},{"@type":"ImageObject","@id":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/#primaryimage","inLanguage":"fa-IR","url":"https://phdnews.github.io/m/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86-%DA%AF%D8%B1%D8%A7%DB%8C%D8%B4-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%B1%DA%AF%D8%A7%D9%86%DB%8C.webp","contentUrl":"https://phdnews.github.io/m/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86-%DA%AF%D8%B1%D8%A7%DB%8C%D8%B4-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%B1%DA%AF%D8%A7%D9%86%DB%8C.webp"},{"@type":"WebPage","@id":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/#webpage","url":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/","name":"\u062f\u06a9\u062a\u0631\u06cc
+    \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0627\u0631\u06cc\u0627\u0628\u06cc \u0628\u0647\u062a\u0631\u06cc\u0646 \u06af\u0631\u0627\u06cc\u0634 \u062f\u06a9\u062a\u0631\u0627\u06cc \u0628\u0627\u0632\u0631\u06af\u0627\u0646\u06cc \u0627\u0633\u062a\u061f","isPartOf":{"@id":"https://phdnews.ir/#website"},"primaryImageOfPage":{"@id":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/#primaryimage"},"datePublished":"2022-04-04T14:41:58+00:00","dateModified":"2022-04-05T08:55:46+00:00","author":{"@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac"},"description":"\u062f\u06a9\u062a\u0631\u0627\u06cc \u0628\u0627\u0632\u0627\u0631\u06cc\u0627\u0628\u06cc \u0628\u0647\u062a\u0631\u06cc\u0646 \u06af\u0631\u0627\u06cc\u0634 \u062f\u06a9\u062a\u0631\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0631\u06af\u0627\u0646\u06cc
+    \u0627\u0633\u062a\u061f \u0633\u0648\u0627\u0644\u0627\u062a \u0622\u0632\u0645\u0648\u0646 \u062f\u06a9\u062a\u0631\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0627\u0631\u06cc\u0627\u0628\u06cc \u062f\u0631 \u06a9\u0646\u06a9\u0648\u0631 \u0627\u0632 \u0686\u0647 \u062f\u0631\u0648\u0633\u06cc \u0627\u0633\u062a\u061f \u0686\u0627\u0631\u062a \u062f\u0631\u0633\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0627\u0631\u06cc\u0627\u0628\u06cc \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u0622\u0632\u0627\u062f","breadcrumb":{"@id":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/#breadcrumb"},"inLanguage":"fa-IR","potentialAction":[{"@type":"ReadAction","target":["https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/"]}]},{"@type":"BreadcrumbList","@id":"https://phdnews.ir/shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"\u067e\u06cc
+    \u0627\u0686 \u062f\u06cc \u0646\u06cc\u0648\u0632","item":"https://phdnews.ir/"},{"@type":"ListItem","position":2,"name":"\u062f\u06a9\u062a\u0631\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u06a9\u0633\u0628 \u0648 \u06a9\u0627\u0631 ( \u062f\u06a9\u062a\u0631\u0627\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0631\u06af\u0627\u0646\u06cc \u0648 \u0631\u0627\u0647\u0628\u0631\u062f\u06cc )","item":"https://phdnews.ir/channels/phd-in-business-administration/"},{"@type":"ListItem","position":3,"name":"\u0622\u06cc\u0627 \u062f\u06a9\u062a\u0631\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0628\u0627\u0632\u0627\u0631\u06cc\u0627\u0628\u06cc \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u062f \u0628\u0647\u062a\u0631\u06cc\u0646 \u06af\u0631\u0627\u06cc\u0634 \u062f\u06a9\u062a\u0631\u0627\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a\u060c \u0627\u0632 \u0646\u0638\u0631 \u0628\u0627\u0632\u0627\u0631 \u06a9\u0627\u0631 \u0628\u0627\u0634\u062f\u061f"}]},{"@type":"Person","@id":"https://phdnews.ir/#/schema/person/f0b32410b095226c884700ebe0e738ac","name":"\u0645\u062c\u062a\u0628\u06cc","sameAs":["mojtabaarvin","https://twitter.com/mojtaba_arvin"]}]}'
+  breadcrumbs:
+  - label: پی اچ دی نیوز
+    url: /
+  - label: دکتری مدیریت کسب و کار ( دکترای مدیریت بازرگانی و راهبردی )
+    url: /channels/phd-in-business-administration/
+  - label: آیا دکتری مدیریت بازاریابی می‌تواند بهترین گرایش دکترای مدیریت، از نظر بازار کار باشد؟
+    url: /shared/bef4/%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%af%da%a9%d8%aa%d8%b1%db%8c-%d9%85%d8%af%db%8c%d8%b1%db%8c%d8%aa-%d8%a8%d8%a7%d8%b2%d8%a7%d8%b1%db%8c%d8%a7%d8%a8%db%8c-1649070152258/
 ---
 
 در این مقاله چارت درسی دکتری مدیریت بازاریابی را بررسی می کنیم و لیست دروس امتحانی دکترای بازرگانی را برای آزمون دکتری ۱۴۰۲ معرفی خواهیم کرد. در ادامه نیز لینک نظرسنجی بهترین گرایش مدیریت بازرگانی قرار داده شده تا داوطلبان در لینکدین یا توییتر پی اچ دی نیوز، به آن پاسخ دهند.
