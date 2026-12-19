@@ -12,6 +12,7 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertEqual(inventory["icon_glyph_mappings"], 154)
         self.assertEqual(inventory["used_icon_classes"], 68)
         self.assertEqual(inventory["active_nav_item_call_sites"], 24)
+        self.assertEqual(inventory["represented_nav_item_call_sites"], 24)
         self.assertTrue(report["validation"]["all_menu_icon_references_resolve"])
         self.assertTrue(report["validation"]["all_icon_map_references_resolve"])
         self.assertEqual(
