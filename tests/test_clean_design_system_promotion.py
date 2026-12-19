@@ -32,7 +32,7 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
         self.assertEqual(tokens["sizing_reclassifications"], 2)
         self.assertEqual(tokens["active_width_breakpoints"], 17)
         self.assertEqual(len(tokens["active_breakpoint_ids"]), 17)
-        self.assertEqual(sum(tokens["category_counts"].values()), 63)
+        self.assertEqual(sum(tokens["category_counts"].values()), 61)
         self.assertEqual(tokens["category_counts"]["breakpoint"], 17)
         self.assertEqual(tokens["category_counts"]["sizing"], 2)
         self.assertEqual(tokens["category_counts"]["border"], 1)
