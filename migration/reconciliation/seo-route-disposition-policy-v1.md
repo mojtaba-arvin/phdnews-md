@@ -69,3 +69,12 @@ The evaluator must be read-only with respect to canonical records and legacy sna
 ## Continuous-integration contract
 
 The canonical database workflow runs the route evaluator after the consolidated migration acceptance report is built and before generated outputs are staged for the workflow commit. The evaluator writes only the deterministic SEO route disposition report; it does not mutate canonical records. A successful workflow must verify the generated report is stable on the exact pull-request head. A bot-generated report commit is output evidence, not a substitute for a successful validation run on the resulting head.
+
+
+## Sitemap, news sitemap, and RSS output contract
+
+- The deterministic route disposition report is the only input to sitemap eligibility. A route is never included when its robots directive is noindex, its canonical target is unresolved, or its canonical URL is absent or not absolute HTTPS.
+- News-sitemap eligibility is a separate per-route boolean and must also pass the ordinary sitemap publication gate. News entries require a published canonical article, matching canonical URL, source-backed title, locale, and publication timestamp.
+- XML outputs are written under `generated/seo/` and are reproducible from the pinned route report and canonical database revision. An empty but valid sitemap/news-sitemap is emitted when no route meets the gates; no home, taxonomy, discussion, or draft route is promoted by inference.
+- RSS feed families remain explicitly omitted in `generated/seo/feed-disposition.json` until channel description, eligible canonical items, and typed topic/reply relationships are available. Site identity and feed filename settings alone do not establish RSS channel metadata or publication eligibility.
+- These generators are renderer-independent and do not require Gatsby.
