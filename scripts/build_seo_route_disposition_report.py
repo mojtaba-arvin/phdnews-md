@@ -103,7 +103,7 @@ def build_report(root: Path = ROOT) -> dict:
 
     routes = []
     counts = Counter()
-    for source_path in sorted(paths):
+    for source_path in sorted(paths, key=route_path):
         family, key = classify(source_path)
         counts[family] += 1
         route = {
