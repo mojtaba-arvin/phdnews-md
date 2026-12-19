@@ -1,4 +1,4 @@
-.PHONY: discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
+.PHONY: navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -126,3 +126,14 @@ discussion-promotion-check:
 
 discussion-promotion-dry-run:
 	python3 scripts/promote_clean_discussions.py --dry-run --report "$(DISCUSSION_PROMOTION_REPORT)"
+
+NAVIGATION_PROMOTION_REPORT ?= migration/reconciliation/navigation-promotion-report.json
+
+navigation-promote:
+	python3 scripts/promote_clean_navigation.py --write
+
+navigation-promotion-check:
+	python3 scripts/promote_clean_navigation.py --check
+
+navigation-promotion-dry-run:
+	python3 scripts/promote_clean_navigation.py --dry-run
