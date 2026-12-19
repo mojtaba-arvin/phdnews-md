@@ -177,6 +177,8 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         register(record)
 
     icon_ids = {record["id"] for _, record in icons}
+    visibility_counts = Counter()
+    active_path_items = 0
     represented_calls = {
         (item.get("legacy", {}).get("source_path"), int(item["legacy"]["source_line"]))
         for _, menu in menus for item in menu.get("items", [])
@@ -211,6 +213,16 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
                 seen.add(parent)
                 cursor = item_by_id[parent]
         for item in items:
+            visibility = item.get("visibility") or {}
+            visibility_state = visibility.get("state")
+            if visibility_state not in {"active", "commented_out"}:
+                raise PromotionError(f"{path}: unknown visibility state for {item['id']}: {visibility_state!r}")
+            expected_active = visibility_state == "active"
+            if visibility.get("active") is not expected_active:
+                raise PromotionError(f"{path}: inconsistent active flag for {item['id']}")
+            visibility_counts[visibility_state] += 1
+            if (item.get("legacy") or {}).get("active_match_rule") == "exact_or_contains":
+                active_path_items += 1
             icon_id = item.get("icon_id")
             source_icon_class = ((item.get("legacy") or {}).get("source_icon_class") or "").split()
             source_icon_class = source_icon_class[0] if source_icon_class else ""
