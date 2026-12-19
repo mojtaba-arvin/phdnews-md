@@ -3,6 +3,11 @@
 from __future__ import annotations
 import argparse, copy, hashlib, json, math, re, sys, uuid
 import yaml
+
+try:
+    from scripts.content_security import validate_markdown_body
+except ModuleNotFoundError:
+    from content_security import validate_markdown_body
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -245,6 +250,7 @@ def validate_dataset(allow_unknown_types=False):
         errors.extend(validate_record(record, path, schemas, registry))
         errors.extend(validate_references(record, records, path))
         errors.extend(validate_body_links(_body, records, path))
+        errors.extend(validate_markdown_body(_body, kind, path))
     return errors
 
 def target_path(kind, suffix):
@@ -263,6 +269,7 @@ def check_candidate(record, path, body=""):
     if record["id"] in records: raise ContentError(f"duplicate stable id: {record['id']}")
     errors.extend(validate_references(record, records, path))
     errors.extend(validate_body_links(body, records, path))
+    errors.extend(validate_markdown_body(body, record.get("type", ""), path))
     if errors: raise ContentError("\n".join(errors))
 
 def write_new(record, body, path):

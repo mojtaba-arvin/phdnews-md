@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts import phdnews_content as content  # noqa: E402
+from scripts.convert_article_html_to_markdown import neutralize_unmapped_remote_images  # noqa: E402
 from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     SOURCE_BUILD_COMMIT,
     SOURCE_COMMIT,
@@ -157,14 +158,34 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
         if not isinstance(identity, str) or identity in imported_ids:
             raise PromotionError(f"duplicate imported record identity: {identity!r}")
         imported_ids.add(identity)
+        if record.get("type") == "article":
+            body = neutralize_unmapped_remote_images(body)
         target = canonical_path(root, identity)
         prior = planned.get(identity)
         if prior:
             prior_record, prior_path, prior_body = prior
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
-            if prior_record != record or prior_body.rstrip() != body.rstrip():
-                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+            if prior_record != record:
+                changed_fields = sorted(
+                    key for key in set(prior_record) | set(record)
+                    if prior_record.get(key) != record.get(key)
+                )
+                raise PromotionError(
+                    f"refusing to overwrite existing canonical record {identity} "
+                    f"from {source_path}; changed fields: {changed_fields}"
+                )
+            if prior_body.rstrip() != body.rstrip():
+                normalized_prior_body = (
+                    neutralize_unmapped_remote_images(prior_body)
+                    if record.get("type") == "article" else prior_body
+                )
+                if normalized_prior_body.rstrip() != body.rstrip():
+                    raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+                planned[identity] = (record, target, body)
+                actions["update"] += 1
+                outputs[target] = content.serialize_document(record, body)
+                return
             actions["unchanged"] += 1
             outputs[target] = target.read_text(encoding="utf-8")
             return

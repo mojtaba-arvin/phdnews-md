@@ -10,6 +10,7 @@ from scripts.convert_article_html_to_markdown import (
     clean_author_record,
     extract_dates,
     map_relationship_ids,
+    neutralize_unmapped_remote_images,
 )
 from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
 
@@ -167,6 +168,19 @@ class ArticleHtmlConverterTests(unittest.TestCase):
         }, "content/authors/one.md")
         self.assertEqual(record["display_name"], "نویسنده")
         self.assertNotIn("legacy", record)
+
+    def test_unmapped_remote_images_are_neutralized_as_links(self):
+        source = (
+            "![plain](https://cdn.example/plain.png)\n\n"
+            "[![linked](https://cdn.example/linked.png)](https://social.example/post)\n\n"
+            "![typed](phdnews://media/asset-1)"
+        )
+        expected = (
+            "[plain](https://cdn.example/plain.png)\n\n"
+            "[linked](https://social.example/post) ([image source](https://cdn.example/linked.png))\n\n"
+            "![typed](phdnews://media/asset-1)"
+        )
+        self.assertEqual(neutralize_unmapped_remote_images(source), expected)
 
 
 if __name__ == "__main__":
