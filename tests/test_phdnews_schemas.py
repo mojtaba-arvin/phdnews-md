@@ -180,6 +180,48 @@ class PhdNewsSchemaTests(unittest.TestCase):
         }
         self.assertEqual(list(self.validator("taxonomy").iter_errors(record)), [])
 
+
+    def test_taxonomy_seo_accepts_source_backed_social_and_structured_data_candidates(self):
+        record = {
+            "id": "category:legacy-seo-42",
+            "type": "category",
+            "schema_version": 1,
+            "name": "Research",
+            "slug": "research",
+            "uri_locator": "/channels/research/",
+            "seo": {
+                "title": "Research news",
+                "meta_description": "Source-backed category description",
+                "canonical_url": "https://phdnews.ir/channels/research/",
+                "open_graph": {
+                    "title": "Research OG title",
+                    "description": "Research OG description",
+                    "image_url_candidate": "https://phdnews.ir/media/research.jpg",
+                },
+                "twitter": {
+                    "title": "Research Twitter title",
+                    "description": "Research Twitter description",
+                },
+                "schema_raw": "{\\"@context\\":\\"https://schema.org\\",\\"@type\\":\\"CollectionPage\\"}",
+            },
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(list(self.validator("taxonomy").iter_errors(record)), [])
+
+    def test_taxonomy_seo_rejects_untyped_image_identity_and_unknown_social_fields(self):
+        record = {
+            "id": "tag:legacy-seo-43",
+            "type": "tag",
+            "schema_version": 1,
+            "name": "Research",
+            "seo": {
+                "open_graph": {"image_id": "article:not-media"},
+                "twitter": {"unreviewed_field": "not allowed"},
+            },
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertTrue(list(self.validator("taxonomy").iter_errors(record)))
+
     def test_media_schema_preserves_integrity_and_rendition_metadata(self):
         record = {
             "id": "media_asset:01JIMAGE",
