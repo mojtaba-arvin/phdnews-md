@@ -152,6 +152,27 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             build_plan(self.root)
         self.assertEqual(list((self.root / "database/records").rglob("*.md")), [])
 
+    def test_existing_article_remote_images_are_neutralized_during_promotion(self):
+        article = {
+            "id": "article:story", "type": "article", "schema_version": 1,
+            "title": "Example story", "body_format": "markdown",
+            "author_ids": ["author:one"], "tag_ids": [self.tag_id],
+            "media_ids": ["media_asset:image-one"], "provenance": self.provenance,
+        }
+        remote_body = "![remote](https://cdn.example/image.png)"
+        self.write_document(
+            "database/records/articles/story.md", article, remote_body
+        )
+        self.write_document(
+            "migration/intermediate/markdown-converted/articles/story.md",
+            article, remote_body
+        )
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(actions["update"], 1)
+        rendered = outputs[self.root / "database/records/articles/story.md"]
+        self.assertIn("[remote](https://cdn.example/image.png)", rendered)
+        self.assertNotIn("![remote]", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
