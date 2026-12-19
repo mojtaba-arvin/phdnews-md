@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "source": {
+    "build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
+  },
+  "summary": {
+    "article_count": 33,
+    "route_count": 66,
+    "article_post_count": 33,
+    "shared_landing_count": 33,
+    "source_blob_sha_verified_count": 66,
+    "source_content_sha256_verified_count": 66,
+    "canonical_article_identity_verified_count": 33
+  },
+  "batches": [
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-001.json",
+      "batch": 1,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-002.json",
+      "batch": 2,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-003.json",
+      "batch": 3,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-004.json",
+      "batch": 4,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-005.json",
+      "batch": 5,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-006.json",
+      "batch": 6,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-007.json",
+      "batch": 7,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-008.json",
+      "batch": 8,
+      "article_count": 4,
+      "route_count": 8
+    },
+    {
+      "path": "migration/snapshots/build/article-seo-route-metadata/batch-009.json",
+      "batch": 9,
+      "article_count": 1,
+      "route_count": 2
+    }
+  ]
+}
