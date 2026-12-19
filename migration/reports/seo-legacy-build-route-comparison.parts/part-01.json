@@ -1,0 +1,1039 @@
+{
+  "start": 15,
+  "routes": [
+    {
+      "route": "/channels/phd-test/",
+      "legacy_route": "/channels/phd-test/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page-data.json",
+      "source_blob_sha": "37435dd7cc5af548d881b3e6fc7d78408d2a5fd2",
+      "source_content_sha256": "ac909513992e13bd7e0f3ff254e8035771505a902147e89f3a66ec6e7d3206a7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/2/",
+      "legacy_route": "/channels/phd-test/page/2/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/2/page-data.json",
+      "source_blob_sha": "227b03a24b96abd26b21c4eb2c25d424cfb9d6cd",
+      "source_content_sha256": "29f86f2bc52e9e0f9e24865d28b578de58d8943d416e2df84e177cfa8a8f062f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/3/",
+      "legacy_route": "/channels/phd-test/page/3/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/3/page-data.json",
+      "source_blob_sha": "fb22f09de5d7b73b61dbb67dff3d1dac1dcad03c",
+      "source_content_sha256": "44e7afff854bcf60d3767cf0362e9e511f6187c61bf3c8cbcfc19630b5fb4d60",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/4/",
+      "legacy_route": "/channels/phd-test/page/4/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/4/page-data.json",
+      "source_blob_sha": "6269761d6c21097083957263eb192cd8613bed94",
+      "source_content_sha256": "162ea85902366eb6dc8b8604689c099d2fdf559d36852c19140311302e860086",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/5/",
+      "legacy_route": "/channels/phd-test/page/5/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/5/page-data.json",
+      "source_blob_sha": "623138b0767ff182c6ca3c8a15a3af4fdda68dc6",
+      "source_content_sha256": "59c454586a62a7258bf19069b8600f69a60505ee022fe041b24fa429524ab214",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/6/",
+      "legacy_route": "/channels/phd-test/page/6/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/6/page-data.json",
+      "source_blob_sha": "08c0b45fba428319dd44d21fcf1b7f0ff9fd6abb",
+      "source_content_sha256": "1a7f94db0fef32b77e58b78ba70a0062136e4465e11ed00345f11880185486f0",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-test/page/7/",
+      "legacy_route": "/channels/phd-test/page/7/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/phd-test/page/7/page-data.json",
+      "source_blob_sha": "ed67a5f120bac002f3410c43a9b8cbe2fc8d481f",
+      "source_content_sha256": "8f6ade50aeac56b9735b96e923b3f975f57daabd632785d53ad404d0a18901e0",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "آزمون دکتری ۱۴۰۲ و آخرین اخبار دکترا ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-test/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "آزمون دکتری تخصصی PhD",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار آزمون دکتری ۱۴۰۲ و آخرین اطلاعیه های دکترا ۱۴۰۱ در سایت پی اچ دی نیوز منتشر می شود. صفحه اینستاگرام اخبار دکتری phdnews.ir می باشد. نتایج دکتری ۱۴۰۱",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/phd-tuition/",
+      "legacy_route": "/channels/phd-tuition/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/phd-tuition/page-data.json",
+      "source_blob_sha": "4c9cf36f4e0b1d8e6c304d443865a2d4431afb74",
+      "source_content_sha256": "07acb440ad2ac6f68f80115519b8e035b3dc14a3d3ce37025e2ff85a9c307d91",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/phd-tuition/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/postdoctoral-research/",
+      "legacy_route": "/channels/postdoctoral-research/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/postdoctoral-research/page-data.json",
+      "source_blob_sha": "a548c8b8e8d0551343077e7243d39a66bbb95c4d",
+      "source_content_sha256": "ab67ea1b9a86308354f0621845132d11f6f1203dfe338c5195c93c073c22f4fc",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/postdoctoral-research/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "فوق دکتری چیست و اخبار پسادکترا برای حذف سربازی از طریق طرح امریه پست داک",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "فوق دکتری چیست و اخبار پسادکتری برای حذف سربازی دکترا از طریق طرح امریه پست داک (postdoc) پس از فارغ التحصیلی در مقطع پی اچ دی به عنوان یک دوره پژوهشی در ایران",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/research-based-phd/",
+      "legacy_route": "/channels/research-based-phd/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/research-based-phd/page-data.json",
+      "source_blob_sha": "59a1341c378b043b8bf07523f79320b4ce58118b",
+      "source_content_sha256": "5653bfeca3b6c830fe9f240169b390b8d2f74f0984b0f131e93c6dd5a9109b75",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/research-based-phd/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری پژوهش محور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page-data.json",
+      "source_blob_sha": "482656970f871f2947ff5e26e9f895f1678066df",
+      "source_content_sha256": "060109aa442f3911265e4cea9c22559fd4ddc7a5fb9654dac16bf658397e8f23",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/page/2/page-data.json",
+      "source_blob_sha": "e3ab9d46865f952bc7fdf05f965fbe0d7db93632",
+      "source_content_sha256": "338d5ee5290b4020ce5980010f3ce9781c5604a6e9b9b4e800bb972d0517f7af",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "دکتری بدون آزمون دانشگاه آزاد - پی اچ دی نیوز",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page-data.json",
+      "source_blob_sha": "166844802a630a19da7efea5607f79c3f7680974",
+      "source_content_sha256": "d4a31f05bd3c6cb86326fefbdb4fb0d56135873c4e07165bcdecaf072d9dd979",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه دولتی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/page/2/page-data.json",
+      "source_blob_sha": "3ddfbf31bb6902ac807a15752058f5249ac352ea",
+      "source_content_sha256": "cd387d879554995103e5ba51aa042b1d78648d23b2238fe132326bee4c952df4",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "دکتری بدون آزمون دانشگاه دولتی - پی اچ دی نیوز",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون-دانشگاه-دولتی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه دولتی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون/",
+      "family": "category_index",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page-data.json",
+      "source_blob_sha": "ab2edf1d9ad4a437479fa17f9254e2936e8435d2",
+      "source_content_sha256": "a2a42b50d1824fa03cefd527a640dbf8806f385eb3a6d617579222a09297a6ea",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون/page/2/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون/page/2/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/2/page-data.json",
+      "source_blob_sha": "35a18c94f8dfcbc545f7c076a695dae56b415d05",
+      "source_content_sha256": "da61e9d30a26e08757088ae96f01a4eb228ac3e1201f821db5e360eb6c767c8f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "اخبار دکتری بدون آزمون ۱۴۰۲ - دکتری بدون آزمون چیست؟",
+          "current": null
+        },
+        "description": {
+          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/channels/دکتری-بدون-آزمون/page/3/",
+      "legacy_route": "/channels/دکتری-بدون-آزمون/page/3/",
+      "family": "category_post_pagination",
+      "source_path": "gatsby-site/public/page-data/channels/دکتری-بدون-آزمون/page/3/page-data.json",
+      "source_blob_sha": "6b9b9c4ed585dff3b0d53f1a9b15ddb40a4a89b5",
+      "source_content_sha256": "e553fd81ad776107264eb86918d526016ec9bf0b0c78465694ee2db4c998b1b1",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "اخبار دکتری بدون آزمون ۱۴۰۲ - دکتری بدون آزمون چیست؟",
+          "current": null
+        },
+        "description": {
+          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/channels/دکتری-بدون-آزمون/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "ثبت نام دکتری بدون کنکور در دو نوع رایگان و دکتری پولی است. در این صفحه آخرین اخبار دکترای بدون آزمون دانشگاه آزاد و سراسری قرار می گیرد. اخبار دکتری پردیس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
