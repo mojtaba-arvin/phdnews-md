@@ -193,8 +193,12 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             manifest["files"][0]["source_git_blob_sha"] = blob
             manifest["files"][0]["destination_git_blob_sha"] = blob
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-            outputs, report = build_plan(root)
-            updated, _body = content.parse_document_from_text(outputs[record_path].decode())
+            comparison_path = root / "migration/reports/seo-legacy-build-route-comparison.json"
+            comparison = json.loads(comparison_path.read_text())
+            comparison["routes"][0]["source_file_sha256"] = hashlib.sha256(raw).hexdigest()
+            comparison_path.write_text(json.dumps(comparison), encoding="utf-8")
+            outputs, report = build_plan(root, expected_families={"category_index": 1, "hashtag_index": 0})
+            updated, _body = self.parse_rendered(root, outputs[record_path])
             self.assertNotIn("schema_raw", updated["seo"])
             self.assertEqual(report["summary"]["structured_data"]["invalid"], 1)
             self.assertTrue(any(item["reason"] == "legacy_jsonld_invalid" for item in report["exceptions"]))
@@ -220,7 +224,7 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             comparison["routes"][0]["source_file_sha256"] = hashlib.sha256(raw).hexdigest()
             comparison_path.write_text(json.dumps(comparison), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "does not exactly match"):
-                build_plan(root)
+                build_plan(root, expected_families={"category_index": 1, "hashtag_index": 0})
 
 
 if __name__ == "__main__":
