@@ -8,8 +8,8 @@
   },
   "destination": {
     "repository": "mojtaba-arvin/phdnews-md",
-    "commit": "d6ff5d52831ff9698dc1493540b762f80d904941",
-    "git_tree_sha": "261847da53b2b2ce8df88885d52e7f238094d017",
+    "commit": "bf89df6688ef8a61dba423e38d071bba002185d4",
+    "git_tree_sha": "5afd6f3a5bb76b28b16e16d30e06d96c4b8c2c87",
     "tree_truncated": false
   },
   "summary": {
@@ -22,24 +22,53 @@
     "destination_mismatches": 0,
     "planned_assets_remaining": 0,
     "unresolved_exact_source_paths": 3,
-    "unresolved_url_occurrences": 30
+    "unresolved_url_occurrences": 30,
+    "verified_same_identity_fallback_paths": 3,
+    "fallback_source_blob_sha_matches": 3,
+    "fallback_destination_blob_sha_matches": 3,
+    "fallback_url_occurrences": 30,
+    "unmapped_after_fallback_unique": 0,
+    "unmapped_after_fallback_occurrences": 0,
+    "webp_only_fallback_paths": 1,
+    "webp_only_fallback_occurrences": 14
   },
-  "method": "Compared the pinned source Git tree and destination main Git tree. For every one of the 274 exact source-path matches in the copy plan, verified the source path resolves to the recorded source blob SHA and the destination path resolves to the same SHA. This is Git object/tree read-back validation; it does not claim an independent byte download from the CDN.",
+  "method": "Compared the pinned source Git tree and destination main Git tree. For every one of the 274 exact source-path matches in the copy plan, verified the source path resolves to the recorded source blob SHA and the destination path resolves to the same SHA. This is Git object/tree read-back validation; it does not claim an independent byte download from the CDN. The three alternate rendition paths were also checked in the complete pinned source tree and current destination tree; their source and destination Git blob SHAs match. These are same-identity rendition fallbacks, not byte-identical recoveries of the missing variants.",
   "exceptions": [
     {
       "source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp",
       "occurrences": 3,
-      "disposition": "unresolved_no_substitution"
+      "disposition": "same_identity_jpeg_fallback",
+      "fallback_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+      "fallback_source_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "fallback_destination_blob_sha": "5a34692891260057f6147fab5e2053e746fc976d",
+      "browser_coverage": "all_browsers",
+      "same_identity_verified": true,
+      "source_and_destination_blob_sha_match": true
     },
     {
       "source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
       "occurrences": 14,
-      "disposition": "unresolved_no_substitution"
+      "disposition": "same_identity_webp_only_fallback",
+      "fallback_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+      "fallback_source_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "fallback_destination_blob_sha": "39615e1b28d884fc368266e50b795df0dd431b3d",
+      "browser_coverage": "webp_capable_browsers_only",
+      "same_identity_verified": true,
+      "source_and_destination_blob_sha_match": true
     },
     {
       "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
       "occurrences": 13,
-      "disposition": "unresolved_no_substitution"
+      "disposition": "same_identity_jpeg_fallback",
+      "fallback_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "fallback_destination_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+      "fallback_source_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "fallback_destination_blob_sha": "3fc41145611b0a3c64729322d2a6515403baaa58",
+      "browser_coverage": "all_browsers",
+      "same_identity_verified": true,
+      "source_and_destination_blob_sha_match": true
     }
   ],
   "validation": {
@@ -47,6 +76,11 @@
     "destination_tree_truncated": false,
     "all_274_plan_entries_have_source_sha": true,
     "all_274_plan_entries_have_destination_sha": true,
-    "github_actions": "intentionally_disabled_by_repository_owner"
+    "github_actions": "enabled_and_verified_by_canonical_database_workflow",
+    "fallback_source_tree_shas_verified": true,
+    "fallback_destination_tree_shas_verified": true,
+    "fallback_paths_checked": 3,
+    "current_destination_commit": "bf89df6688ef8a61dba423e38d071bba002185d4",
+    "current_destination_tree_sha": "5afd6f3a5bb76b28b16e16d30e06d96c4b8c2c87"
   }
 }
