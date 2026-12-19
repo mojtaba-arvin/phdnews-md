@@ -166,8 +166,19 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
-            if prior_record != record or prior_body.rstrip() != body.rstrip():
+            if prior_record != record:
                 raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+            if prior_body.rstrip() != body.rstrip():
+                normalized_prior_body = (
+                    neutralize_unmapped_remote_images(prior_body)
+                    if record.get("type") == "article" else prior_body
+                )
+                if normalized_prior_body.rstrip() != body.rstrip():
+                    raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+                planned[identity] = (record, target, body)
+                actions["update"] += 1
+                outputs[target] = content.serialize_document(record, body)
+                return
             actions["unchanged"] += 1
             outputs[target] = target.read_text(encoding="utf-8")
             return
