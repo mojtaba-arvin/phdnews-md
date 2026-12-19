@@ -26,6 +26,10 @@ Each placement retains its source inventory `position` and source call-site loca
 
 No per-ad impression, click, conversion, or analytics instrumentation was found in the 14 pinned ad component files. Ad1–Ad3 have `onClick` handlers only for same-route `SharpNavigate` navigation. The contract therefore records no source-backed per-ad tracking metrics and forbids synthetic totals. This finding is scoped to the ad component files; it does not assert that site-wide analytics elsewhere in the application do not exist.
 
+## Verified test result
+
+The dedicated runtime contract suite contains seven tests and passes in GitHub Actions. The complete repository suite passes 653 tests. The consolidated canonical acceptance report remains `passed_with_documented_exceptions` at 712 record-family records, 314 typed relationships, and 1,026 total canonical records.
+
 ## Executable verification
 
 `scripts/resolve_advertising_placements.py` resolves the canonical placement records using the pinned rules. `tests/test_advertising_runtime.py` verifies page-one/page-later behavior, `noTopicsAd`, inactive placements, source ordering, route exclusions, Ad14 overrides, and the tracking boundary.
