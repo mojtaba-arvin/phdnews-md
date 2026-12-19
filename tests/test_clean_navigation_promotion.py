@@ -18,6 +18,11 @@ class CleanNavigationPromotionTests(unittest.TestCase):
         self.assertEqual(inventory["active_path_rule"], "fw-600 default; non-exact path also active when currentPath includes itemPath")
         self.assertEqual(sum(inventory["expected_menu_items"].values()), 47)
         self.assertEqual(report["canonical"]["unresolved_icon_exceptions"], 0)
+        self.assertEqual(report["canonical"]["internal_destinations_checked"], 34)
+        self.assertEqual(report["canonical"]["unresolved_route_exceptions"], 0)
+        self.assertTrue(report["validation"]["all_internal_destinations_checked_against_421_route_manifest"])
+        self.assertEqual(len(report["route_checks"]), 34)
+        self.assertTrue(all(item["exists_in_pinned_build"] for item in report["route_checks"]))
         self.assertTrue(report["validation"]["all_used_icon_classes_resolved_or_excepted"])
         self.assertEqual(report["canonical"]["normalized_sibling_groups"], 1)
         self.assertEqual(
