@@ -11119,43 +11119,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان اعلام نتایج دکتری 1401 سازمان سنجش و انتشار کارنامه دکترای تخصصی ۱۴۰۱ را در این خبر بخوانید/ پی اچ دی نیوز"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "از زمان اعلام نتایج دکتری 1401 و دریافت کارنامه اولیه آزمون دکتری برای انتخاب رشته، باخبر شوید."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ را چطور پیگیری کنم؟ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11250,43 +11215,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "پسادکتری چیست - اخبار فوق دکتری: امریه پسادکترا برای فارغ التحصیلان دکتری و حذف سربازی چگونه است؟ دوره پسادکتری یعنی چه وثبت نام فراخوان دوره پسادکتری در ایران"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "پسادکتری چیست - اخبار فوق دکتری: امریه پسادکترا برای فارغ التحصیلان دکتری و حذف سربازی چگونه است؟ دوره پسادکتری یعنی چه وثبت نام فراخوان دوره پسادکتری در ایران"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "پسادکتری چیست؛ چطور فوق دکتری بگیرید و 5 مزیت پسادکتری!"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "پسادکتری چیست؟ - 5 مزیت دوره پسادکترا - امریه پسا دکتری چیه؟"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11369,43 +11299,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "جایزه رتبه های برتر دکتری ۱۴۰۱ بصورت جدول را در این خبر بخوانید. جوایز رتبه های برتر کنکور دکتری در دانشگاه ها متفاوت است. معرفی رتبه های تک رقمی دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "جایزه رتبه های برتر دکتری ۱۴۰۱ بصورت جدول را در این خبر بخوانید. جوایز رتبه های برتر کنکور دکتری در دانشگاه ها متفاوت است. معرفی رتبه های تک رقمی دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "جوایز رتبه های تک رقمی کنکور دکتری 1401 چیست؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "جوایز رتبه های تک رقمی دکتری ۱۴۰۱ چیست؟ - پی‌اچ‌دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11500,43 +11395,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "حد نصاب نمره زبان برای دکتری دانشگاه اصفهان اعلام شد. برای مشاهده حداقل نمره زبان به تفکیک نوع مدرک می توانید جدول حدنصاب نمره زبان را مشاهده کنید."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "حد نصاب نمره زبان برای دکتری دانشگاه اصفهان اعلام شد. برای مشاهده حداقل نمره زبان به تفکیک نوع مدرک می توانید جدول حدنصاب نمره زبان را مشاهده کنید."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "حد نصاب نمره زبان دکتری دانشگاه اصفهان 1401 - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11631,43 +11491,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "ورود به سامانه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ : سایت انتخاب رشته دکتری دانشگاه آزاد با آدرس azmoon.iau.ac.ir و azmoon.org در دسترس است."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ورود به سامانه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ : سایت انتخاب رشته دکتری دانشگاه آزاد با آدرس azmoon.iau.ac.ir و azmoon.org در دسترس است."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "سایت انتخاب رشته دکتری دانشگاه آزاد 1401 چیست؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "سایت انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چیست؟ - پی‌اچ‌دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11762,43 +11587,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "داشتن مقاله یکی از موارد مهم در مصاحبه دکتری است. اگر برای مصاحبه دکتری، زمان کافی برای پذیرش مقاله در ژورنال ها را نداشته باشید راه حل چیست؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "داشتن مقاله یکی از موارد مهم در مصاحبه دکتری است. اگر برای مصاحبه دکتری، زمان کافی برای پذیرش مقاله در ژورنال ها را نداشته باشید راه حل چیست؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نداشتن مقاله برای مصاحبه دکتری را با کنفرانس بین المللی ICEET 2022 جبران کنید"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "مشکل نداشتن مقاله در مصاحبه دکتری را چطور حل کنیم؟"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -11893,43 +11683,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "تکمیل ظرفیت دکتری دانشگاه آزاد ۱۴۰۱ ، برگزار میشه؟ دفترچه ثبت نام تکمیل ظرفیت دکتری آزاد ، را میخوام. صندلی های خالی برای تکمیل ظرفیت دکتری ۱۴۰۱ ، پر میشوند؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "تکمیل ظرفیت دکتری دانشگاه آزاد ۱۴۰۱ ، برگزار میشه؟ دفترچه ثبت نام تکمیل ظرفیت دکتری آزاد ، را میخوام. صندلی های خالی برای تکمیل ظرفیت دکتری ۱۴۰۱ ، پر میشوند؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "تکمیل ظرفیت دکتری 1401 - احتمال برگزاری تکمیل ظرفیت دکتری ۱۴۰۱ وجود دارد؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "تکمیل ظرفیت دکتری ۱۴۰۱ - احتمال تكمیل دكترا دانشگاه آزاد چ؟"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12024,43 +11779,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "کلید دکتری ۱۴۰۱ و نحوه اعتراض به کلید سوالات آزمون دکتری سال 1401 را در این خبر بخوانید. سوالات و کلید استعداد تحصیلی دکتری 1401 بصورت PDF منتشر شد."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "کلید دکتری ۱۴۰۱ و نحوه اعتراض به کلید سوالات آزمون دکتری سال 1401 را در این خبر بخوانید. سوالات و کلید استعداد تحصیلی دکتری 1401 بصورت PDF منتشر شد."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "کلید استعداد تحصیلی دکتری 1401 منتشر شد."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "کلید استعداد تحصیلی دکتری 1401 منتشر شد - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12155,43 +11875,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "زمان آزمون دکتری 1401 و دریافت کارت ورود به جلسه دکتری آزمون دکتری سال 1401. سهم کنکور دکتری نسبت به مصاحبه و رزومه در دکتری پژوهش محور و آموزشی - PhDNews"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان آزمون دکتری 1401 و دریافت کارت ورود به جلسه دکتری آزمون دکتری سال 1401. سهم کنکور دکتری نسبت به مصاحبه و رزومه در دکتری پژوهش محور و آموزشی - PhDNews"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "تاریخ آزمون دکتری 1401 در صورت تغییر اطلاع‌رسانی می‌شود."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "تاریخ آزمون دکتری ۱۴۰۱ تغییر زمان برگزاری دکتری 1401 - NEWS"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12286,43 +11971,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "تاریخ ثبت نام آزمون دکتری ۱۴۰۲-۱۴۰۳ در سازمان سنجش و شرایط ثبت نام آزمون دکتری سال ۱۴۰۲ برای دانشجویان ارشد - هزینه ثبت نام آزمون دکتری 1402-1403 - (سال جدید)"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "تاریخ ثبت نام آزمون دکتری ۱۴۰۲-۱۴۰۳ در سازمان سنجش و شرایط ثبت نام آزمون دکتری سال ۱۴۰۲ برای دانشجویان ارشد - هزینه ثبت نام آزمون دکتری 1402-1403 - (سال جدید)"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "زمان ثبت نام آزمون دکتری 1402-1403 و شرایط ثبت نام آزمون دکتری 1402 برای دانشجویان ارشد"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "زمان ثبت نام آزمون دکتری ۱۴۰۲-۱۴۰۳ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12417,43 +12067,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "زمان برگزاری کنکور آزمون سال ۱۴۰۲ - ۱۴۰۳ در دهه اول اسغند ماه برگزار خواهد شد. در آپدیت جدید لینک خبر ثبت نام دکتری ۱۴۰۲ قرار گرفت."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان برگزاری کنکور آزمون سال ۱۴۰۲ - ۱۴۰۳ در دهه اول اسغند ماه برگزار خواهد شد. در آپدیت جدید لینک خبر ثبت نام دکتری ۱۴۰۲ قرار گرفت."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "در آپدیت جدید لینک خبر زمان ثبت نام دکتری ۱۴۰۲ - ۱۴۰۳ قرار گرفت."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "زمان برگزاری آزمون دکتری ۱۴۰۲ ( لینک خبر جدید قرار گرفت)"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12548,43 +12163,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "اعلام نتایج دکتری ۱۴۰۱ و کارنامه نتایج اولیه آزمون دکترا چه زمانی منتشر می شود؟ چطور اخبار دکتری و زمان اعلام نتایج را از پی اچ دی نیوز ( PhdNews ) پیگیری کنم؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اعلام نتایج دکتری ۱۴۰۱ و کارنامه نتایج اولیه آزمون دکترا چه زمانی منتشر می شود؟ چطور اخبار دکتری و زمان اعلام نتایج را از پی اچ دی نیوز ( PhdNews ) پیگیری کنم؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج دکتری 1401 چه زمانی اعلام می شود؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ چه موقع اعلام می شود؟ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12679,43 +12259,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟ انواع پذیرش دکتری بدون آزمون و آیین نامه استعداد درخشان دکتری را در گزارش پی اچ دی نیوز بخوانید."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟ انواع پذیرش دکتری بدون آزمون و آیین نامه استعداد درخشان دکتری را در گزارش پی اچ دی نیوز بخوانید."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون چیست و امتیازات مصاحبه دکترای آن چه فرقی دارد؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "دکتری بدون آزمون چیست - آیین نامه پذیرش استعداد درخشان دکتری"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12810,43 +12355,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ در سایت دانشگاه آزاد به آدرس azmoon.org چه موقع منتشر می شود و چطور از زمان مصاحبه دکتری آزاد ۱۴۰۱ باخبر شوم"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج انتخاب رشته دکتری آزاد ۱۴۰۱ در سایت دانشگاه آزاد به آدرس azmoon.org چه موقع منتشر می شود و چطور از زمان مصاحبه دکتری آزاد ۱۴۰۱ باخبر شوم"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتیجه انتخاب رشته دکتری دانشگاه آزاد 1401 کِی منتشر میشه؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتیجه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ در سایت azmoon.org"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -12941,43 +12451,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه شهید مدنی آذربايجان شروع شده است. شرایط پذیرش بدون آزمون دکتری 1401-1402 مانند معدل، اختراع، مدرک زبان"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه شهید مدنی آذربايجان شروع شده است. شرایط پذیرش بدون آزمون دکتری 1401-1402 مانند معدل، اختراع، مدرک زبان"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "ثبت نام بدون آزمون دکتری روانشناسی و 8 رشته دیگر در دانشگاه مدنی تبریز"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون روانشناسی دانشگاه مدنی ۱۴۰۱-۱۴۰۲"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13072,43 +12547,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "ثبت اختراع برای مصاحبه دکتری چطور قابل انجام است؟ مقایسه امتیاز چاپ کتاب و مقاله با امتیاز ثبت اختراع در مصاحبه دکتری 1401 - مشاوره ثبت اختراع و تقویت رزومه"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت اختراع برای مصاحبه دکتری چطور قابل انجام است؟ مقایسه امتیاز چاپ کتاب و مقاله با امتیاز ثبت اختراع در مصاحبه دکتری 1401 - مشاوره ثبت اختراع و تقویت رزومه"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "امتیاز ثبت اختراع در مصاحبه دکتری را از دست ندهید؛ مشاوره ثبت اختراع برای تقویت رزومه دکتری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "امتیاز ثبت اختراع در مصاحبه دکتری را از دست ندهید - PhDNews"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13203,43 +12643,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "نحوه انتخاب رشته دکتری آزاد ۱۴۰۱ چگونه است و در دفترچه راهنمای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ به چه نکاتی اشاره شده است؟ پی اچ دی نیوز"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نحوه انتخاب رشته دکتری آزاد ۱۴۰۱ چگونه است و در دفترچه راهنمای انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ به چه نکاتی اشاره شده است؟ پی اچ دی نیوز"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نحوه انتخاب رشته دکتری دانشگاه آزاد 1401 چگونه است؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نحوه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ چگونه است؟ پی‌اچ‌دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13335,44 +12740,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ سازمان سنجش اعلام شد. نتایج آزمون دکتری 1401 در sanjesh.org قرار گرفت. مهلت انتخاب رشته کنکور دکتری ۱۴۰۱ تا ۲۸ فروردین"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ سازمان سنجش اعلام شد. نتایج آزمون دکتری 1401 در sanjesh.org قرار گرفت. مهلت انتخاب رشته کنکور دکتری ۱۴۰۱ تا ۲۸ فروردین"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ اعلام شد، چطور اعتراض کنم؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "ImageObject",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ اعلام شد - مهلت انتخاب رشته - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13470,43 +12839,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "اگرچه پس از انتشار اسامی، بسیاری از این افراد مدرک دکتری تخصصی مورد نظر را از رزومه خود حذف کردند ولی عجیب اینجاست که دانشگاه مورد نظر اساسا وجود خارجی ندارد"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اگرچه پس از انتشار اسامی، بسیاری از این افراد مدرک دکتری تخصصی مورد نظر را از رزومه خود حذف کردند ولی عجیب اینجاست که دانشگاه مورد نظر اساسا وجود خارجی ندارد"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "فروش مدرک دکتری به ۴۸۰ مدیر قبل از تغییر شغل به متخصص مهاجرت"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "خرید مدرک دکتری صرفا برای حفظ پرستیژ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13601,43 +12935,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "حذف سربازی فارغ التحصیلان دکتری که به جای خدمت سربازی دکتری می توانند طرح پژوهشی انجام دهند. طرح حذف خدمت سربازی دکتری پسادکتری جایگزین می شود. سربازی پسادکتری"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "حذف سربازی فارغ التحصیلان دکتری که به جای خدمت سربازی دکتری می توانند طرح پژوهشی انجام دهند. طرح حذف خدمت سربازی دکتری پسادکتری جایگزین می شود. سربازی پسادکتری"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "طرح حذف سربازی فارغ‌التحصیلان دکتری؛ طرح پسادکتری جایگزین خدمت سربازی می شود."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "سربازی پسادکتری که جایگزین حذف خدمت سربازی دکتری می شود چیست"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13732,43 +13031,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱. 1- ورود به (sanjesh.org) 2- دکتری تخصصی 3- كارنامه نتايج اوليه دكتری 1401 اعلام شد. تراز قبولی دعوت به مصاحبه دکتری (رتبه قبولی در دکتری) چیست"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "نتایج دکتری ۱۴۰۱ - تزار قبولی دعوت به مصاحبه دکتری چطور محاسبه می‌شود؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "نتایج دکتری 1401 | سازمان سنجش اعلام نتایج دکترا ۱۴۰۱/۱/۲۳"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13863,43 +13127,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری ۱۴۰۱ تا چه موقع است؟ دفترچه انتخاب رشته دکتری دانشگاه آزاد + تمدید مهلت انتخاب رشته دکتری ۱۴۰۱"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری ۱۴۰۱ تا چه موقع است؟ دفترچه انتخاب رشته دکتری دانشگاه آزاد + تمدید مهلت انتخاب رشته دکتری ۱۴۰۱"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "زمان انتخاب رشته دکتری 1401 چه موقع است + دانلود دفترچه انتخاب رشته دکتری آزاد و سراسری"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "انتخاب رشته دکتری ۱۴۰۱ ، کیه و چقد وقت داره؟ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -13995,44 +13224,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "دکترای بازاریابی بهترین گرایش دکتری مدیریت بازرگانی است؟ سوالات آزمون دکتری مدیریت بازاریابی در کنکور از چه دروسی است؟ چارت درسی مدیریت بازاریابی دانشگاه آزاد"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "آیا دکتری مدیریت بازاریابی می‌تواند بهترین گرایش دکترای مدیریت، از نظر بازار کار باشد؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "ImageObject",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "دکتری مدیریت بازاریابی بهترین گرایش دکترای بازرگانی است؟"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14130,43 +13323,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "جزییات حذف سربازی برای دکتری با جایگزینی طرح «امریه پسادکتری» برای فارغ التحصیلان دکترا تخصصی وزارت علوم را در اخبار حذف خدمت سربازی پسادکتری بخوانید. + فیلم"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "جزییات حذف سربازی برای دکتری با جایگزینی طرح «امریه پسادکتری» برای فارغ التحصیلان دکترا تخصصی وزارت علوم را در اخبار حذف خدمت سربازی پسادکتری بخوانید. + فیلم"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "حذف سربازی برای دکتری با طرح «امریه پسادکتری» چیست؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "حذف سربازی برای دکتری تخصصی وزارت علوم با امریه پسادکتری"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14261,43 +13419,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "طرح حذف آزمون دکتری 1402 و برگزاری آزمون دکتری مستقل توسط دانشگاه ها چقدر جدی است. کاهش سهم کنکور دکتری و اصلاح قوانین آزمون دکتری + دانلود دفترچه آزمون دکتری"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "طرح حذف آزمون دکتری 1402 و برگزاری آزمون دکتری مستقل توسط دانشگاه ها چقدر جدی است. کاهش سهم کنکور دکتری و اصلاح قوانین آزمون دکتری + دانلود دفترچه آزمون دکتری"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "تست محوری کنکور دکتری چقدر برای جامعه مفید است و چه تاوانی برای داوطلبان دارد؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "بررسی کاهش تاثیر کنکور دکتری ۱۴۰۲ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14380,43 +13503,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ . دفترچه ثبت نام دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ - دفترچه انتخاب رشته دکتری آزاد ۱۴۰۱ ، چه نکاتی دارد؟"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "مهلت انتخاب رشته دکتری آزاد ۱۴۰۱ . دفترچه ثبت نام دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ - دفترچه انتخاب رشته دکتری آزاد ۱۴۰۱ ، چه نکاتی دارد؟"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "در دفترچه انتخاب رشته دکتری دانشگاه آزاد 1401 چه نکاتی وجود دارد؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "دفترچه انتخاب رشته دکتری دانشگاه آزاد ۱۴۰۱ - پی‌اچ‌دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14512,44 +13600,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه هرمزگان و شرایط ارزیابی سوابق علمی پژوهشی و مصاحبه. آیین نامه پذیرش بدون آزمون استعداد های درخشان دکتری بدون آزمون 1401-1402"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری مشاوره و 18 رشته در دانشگاه هرمزگان + دانلود شرایط و مدارک لازم"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "ImageObject",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون مشاوره دانشگاه هرمزگان و شرایط لازم"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14647,43 +13699,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "امتیاز ترجمه کتاب در مصاحبه دکتری می تواند متفاوت یا یکسان با امتیاز کتاب تالیفی باشد. در این مطلب امتیاز ترجمه کتاب بطور کامل بررسی و مقایسه شده است."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "امتیاز ترجمه کتاب در مصاحبه دکتری می تواند متفاوت یا یکسان با امتیاز کتاب تالیفی باشد. در این مطلب امتیاز ترجمه کتاب بطور کامل بررسی و مقایسه شده است."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "منتظر مصاحبه دکتری با رزومه سفید نباشید؛ مشاوره چاپ کتاب ترجمه و تالیفی"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "امتیاز چاپ کتاب ترجمه در مصاحبه دکتری 1401 - PhDNews"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14778,43 +13795,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "جدول شهریه دکتری دانشگاه آزاد 1401 و هزینه دکتری دانشگاه آزاد کل هر ترم و میزان دقیق شهریه دکتری آزاد 1401 را در این خبر بخوانید. پی اچ دی نیوز"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "جدول شهریه دکتری دانشگاه آزاد 1401 و هزینه دکتری دانشگاه آزاد کل هر ترم و میزان دقیق شهریه دکتری آزاد 1401 را در این خبر بخوانید. پی اچ دی نیوز"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "شهریه دکتری آزاد 1401 برای رشته‌های فنی از 22 میلیون تومان و رشته‌های انسانی از 18 میلیون تومان خواهد بود."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "شهریه دکتری آزاد 1401 و جدول هزینه دکتری دانشگاه آزاد 1402"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -14909,43 +13891,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "اخبار تغییرات آزمون دکتری: آیا آزمون دکتری 1402 تغییر اساسی دارد؟ علت ناراضی بودن دانشگاه ها در پذیرش دانشجو دکتری چیست؟ شکایت از سنجش برای مصاحبه دکتری"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "اخبار تغییرات آزمون دکتری: آیا آزمون دکتری 1402 تغییر اساسی دارد؟ علت ناراضی بودن دانشگاه ها در پذیرش دانشجو دکتری چیست؟ شکایت از سنجش برای مصاحبه دکتری"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "کبگانیان: تغییر آزمون دکتری 1402 مسئله مهمی است؛ دانشگاه ها از نحوه پذیرش ناراضی هستند."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "تغییر آزمون دکتری ۱۴۰۲ و احتمال حذف کنکور دکترای تخصصی"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -15041,44 +13988,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند با اعلام شرایط پذیرش دانشجو بدون آزمون دکتری ۱۴۰۱-۱۴۰۲ این دانشگاه آغاز گردید. پذیرش بدون آزمون استعدادهای درخشان"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند با اعلام شرایط پذیرش دانشجو بدون آزمون دکتری ۱۴۰۱-۱۴۰۲ این دانشگاه آغاز گردید. پذیرش بدون آزمون استعدادهای درخشان"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "بدون آزمون دکتری در 28 رشته دانشگاه بیرجند ثبت نام کنید."
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "ImageObject",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند ۱۴۰۱ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -15176,43 +14087,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "زمان ثبت نام آزمون دکتری دانشگاه آزاد ۱۴۰۲ را در این خبر بخوانید. پی اچ دی نیوز (‌ phdnews.ir ) اخبار ثبت نام دکتری آزاد ۱۴۰۲-۱۴۰۳ را منتشر می کند."
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "زمان ثبت نام آزمون دکتری دانشگاه آزاد ۱۴۰۲ را در این خبر بخوانید. پی اچ دی نیوز (‌ phdnews.ir ) اخبار ثبت نام دکتری آزاد ۱۴۰۲-۱۴۰۳ را منتشر می کند."
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری دانشگاه آزاد 1402 چگونه است؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "ثبت نام دکتری دانشگاه آزاد ۱۴۰۲ چگونه است؟ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -15307,43 +14183,8 @@
         "WebSite"
       ],
       "current_structured_data_valid": true,
-      "difference_fields": [
-        "description",
-        "open_graph.description",
-        "open_graph.title",
-        "structured_data",
-        "title"
-      ],
-      "differences": {
-        "description": {
-          "current": null,
-          "legacy": "سوالات استعداد تحصیلی دکتری ۱۴۰۲ چیست؟ پاسخ این سوال را با معرفی ۱۷ تایی از منابع استعداد تحصیلی پی اچ دی نیوز برای آزمون دکتری ۱۴۰۲ بخوانید"
-        },
-        "open_graph.description": {
-          "current": null,
-          "legacy": "سوالات استعداد تحصیلی دکتری ۱۴۰۲ چیست؟ پاسخ این سوال را با معرفی ۱۷ تایی از منابع استعداد تحصیلی پی اچ دی نیوز برای آزمون دکتری ۱۴۰۲ بخوانید"
-        },
-        "open_graph.title": {
-          "current": null,
-          "legacy": "منظور از استعداد تحصیلی در آزمون دکتری ۱۴۰۲ - ۱۴۰۳ چیست؟"
-        },
-        "structured_data": {
-          "current_present": false,
-          "current_types": [],
-          "legacy_present": true,
-          "legacy_types": [
-            "BreadcrumbList",
-            "Person",
-            "WebPage",
-            "WebSite"
-          ],
-          "legacy_valid": true
-        },
-        "title": {
-          "current": null,
-          "legacy": "منظور از استعداد تحصیلی در آزمون دکتری چیست؟ - پی اچ دی نیوز"
-        }
-      },
+      "difference_fields": [],
+      "differences": {},
       "family": "shared_landing",
       "legacy_fields": [
         "title",
@@ -16544,19 +15385,13 @@
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
   },
   "summary": {
-    "exact_metadata_match_count": 388,
-    "field_difference_counts": {
-      "description": 33,
-      "open_graph.description": 33,
-      "open_graph.title": 33,
-      "structured_data": 33,
-      "title": 33
-    },
+    "exact_metadata_match_count": 421,
+    "field_difference_counts": {},
     "legacy_seo_missing_count": 57,
     "legacy_seo_present_count": 364,
     "legacy_structured_data_invalid_count": 0,
     "legacy_structured_data_valid_count": 364,
-    "metadata_difference_count": 33,
+    "metadata_difference_count": 0,
     "route_count": 421,
     "route_path_mismatch_count": 1
   },
