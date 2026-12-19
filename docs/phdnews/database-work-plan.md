@@ -4,9 +4,11 @@
 
 ## Current verified baseline
 
-At the inspected `main` revision, canonical-promotion outputs are stored under top-level `content/` and `relationships/`. Article and discussion examples use JSON-formatted frontmatter and retain extensive `legacy`/raw non-body projections, source build paths, and `legacy_html` bodies. The current content CLI also reads from the top-level `content/` directory and its serializer emits JSON frontmatter. These are useful migration artifacts and operational prototypes, but they are not yet the clean YAML-first database defined by the target storage contract.
+At the verified `main` revision `10fd9e8bdeef361d915da5639087629146166c56`, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 596 record-family records and 193 relationship records (789 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, and 10 explicit unresolved page-definition exceptions. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
 
-The repository already has versioned JSON Schemas and architectural documents for domain, presentation, relationships, and loss-aware migration. Their existence does not prove that the source fields have been reconciled or that the records are clean.
+The content CLI now reads and validates the clean database and supports `list`, `show`, `validate`, `create-article`, `create-tag`, `update-article`, and `reply`. Search, export, broader entity operations, and a complete PR-based write workflow remain unfinished. Gatsby is not a target runtime; future renderers are consumers of an exact canonical commit only.
+
+The repository has versioned schemas for core content, discussions, media, navigation, icons, design tokens, themes, and other presentation entities. Schema existence alone does not prove that all source fields have been reconciled or all runtime contracts have been promoted.
 
 ## Workstreams and gates
 
@@ -37,10 +39,10 @@ The repository already has versioned JSON Schemas and architectural documents fo
 
 ### W3 — Database operations
 
-- Make `read/list/search/create/update/reply/validate/export` operate only on `database/`.
-- Require optimistic concurrency and PR-based writes.
+- Keep all content reads and validation on `database/records/` and `database/relationships/`; the current CLI already supports list/show/validate and limited article/tag/reply writes.
+- Add search and export, broaden create/update operations to every supported entity family, and complete optimistic-concurrency and PR-based writes.
 - Generate indexes deterministically from the clean records.
-- **Exit:** full integration tests against fixtures and a representative migrated dataset.
+- **Exit:** full integration tests against fixtures and a representative migrated dataset, including stale-base rejection and PR-based mutation evidence.
 
 ### W4 — Consumer contract
 
@@ -107,3 +109,25 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - Clean-database validation reported 382 validated records, zero schema errors, zero reference errors, and zero typed body-link errors. The deterministic check passed after promotion.
 - The shared reference validator also checks author profile-media IDs and nested Open Graph/Twitter image IDs, so these media references are included in both staging and clean-database validation.
 - Articles remain draft records with migration review state; no publication is inferred. Media exceptions remain documented. This increment does not complete discussion, presentation, navigation, advertising, design, or site-settings migration, nor does it complete the editorial read/write/export toolchain.
+
+
+## Discussion promotion — PR #211
+
+- Promoted all 45 source-backed discussion entries into `database/records/discussions/`: 31 root topics and 14 replies.
+- Parent and thread-root references use pinned Build permalink keys. Unexposed author identities, unknown moderation state, unavailable container body, and malformed source date projections remain explicit; none are inferred.
+- The importer is deterministic and refuses to overwrite a differing canonical record. The full database workflow validates the discussion graph and references.
+
+## Navigation and icon promotion — PR #214
+
+- Promoted four menus with 47 items and represented all 24 active `NavItem` call sites. Forty active and seven commented-out items retain their source visibility state.
+- Promoted 154 glyph records and a complete 154-entry icon map; all 68 used icon classes resolve.
+- Added 193 typed relationships. Twenty-four internal destinations resolve to canonical category, tag, or article records by exact source URI/permalink identity; ten home/topics page-definition targets remain explicit exceptions.
+- All 34 internal destination paths were checked against the pinned 421-file Build route manifest. No route-path or icon exceptions remain.
+- The renderer-neutral projection helper preserves nested menus and source active-path matching without introducing Gatsby as a runtime dependency.
+
+## Current remaining gates — 2026-12-19
+
+- Design tokens, the legacy theme, and responsive contracts are the active next promotion gate under issue #152. The staged token set and source styles must be audited for category accuracy, all active media breakpoints, commented rules, and vendor exclusions before canonical promotion.
+- Advertising, site settings/page definitions, SEO, media delivery, component contracts, and the remaining taxonomy reconciliation are still independent workstreams; their staged records must not be mistaken for canonical data.
+- The CLI still lacks search/export and complete entity operations. Consumer conformance for a pinned database SHA remains unproven.
+- Branch cleanup issue #204 remains open: its three originally listed branches are absent, but two additional stale branches have been identified and the connected GitHub integration has no branch/ref deletion action.
