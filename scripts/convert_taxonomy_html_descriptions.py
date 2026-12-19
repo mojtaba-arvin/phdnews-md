@@ -15,6 +15,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+try:
+    from scripts.content_security import validate_url_destination
+except ModuleNotFoundError:
+    from content_security import validate_url_destination
+
 SOURCE_REPOSITORY = "p1458/phdnews"
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 SOURCE_BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
@@ -156,7 +161,15 @@ class LinkResolver:
     def resolve_href(self, href: str, owner: str):
         if not href:
             return None
+        if href.startswith("//"):
+            self.exceptions.append({"kind": "unsafe_link_scheme", "owner": owner, "value": href})
+            self.counts["unsafe_links_dropped"] += 1
+            return None
         parsed = urlsplit(href)
+        if parsed.scheme and validate_url_destination(href) is not None:
+            self.exceptions.append({"kind": "unsafe_link_scheme", "owner": owner, "value": href})
+            self.counts["unsafe_links_dropped"] += 1
+            return None
         if parsed.scheme in {"http", "https", "mailto", "tel"}:
             self.counts["external_preserved"] += 1
             return href
@@ -216,8 +229,16 @@ class LinkResolver:
     def resolve_image(self, src: str, alt: str, owner: str):
         if not src:
             return None
+        if src.startswith("//"):
+            self.exceptions.append({"kind": "unsafe_image_scheme", "owner": owner, "value": src})
+            self.counts["unsafe_images_dropped"] += 1
+            return None
         parsed = urlsplit(src)
         candidate = src if parsed.scheme else urljoin(self.base_url, src)
+        if parsed.scheme and validate_url_destination(candidate) is not None:
+            self.exceptions.append({"kind": "unsafe_image_scheme", "owner": owner, "value": src})
+            self.counts["unsafe_images_dropped"] += 1
+            return None
         media_id = self.media_urls.get(normalize_media_url(candidate))
         if media_id:
             self.counts["typed_media_resolved"] += 1
