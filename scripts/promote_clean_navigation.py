@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -67,6 +68,16 @@ def source_provenance(path: str) -> dict:
 
 
 def build_plan() -> tuple[dict, dict[Path, str]]:
+    nav_report = json.loads((ROOT / "migration/reports/navigation-ad-placement-validation.json").read_text(encoding="utf-8"))
+    nav_calls = list(csv.DictReader((ROOT / "migration/inventory/runtime-behaviors/navigation-item-inventory.csv").open(encoding="utf-8", newline="")))
+    if nav_report.get("source_commit") != SOURCE_COMMIT or nav_report.get("build_commit") != BUILD_COMMIT:
+        raise PromotionError("navigation validation report does not match pinned source and Build commits")
+    nav_validation = nav_report.get("navigation", {})
+    if len(nav_calls) != 24 or not nav_validation.get("all_primary_menu_paths_resolve"):
+        raise PromotionError("navigation call-site inventory or primary route validation drifted")
+    if any(not item.get("matches") for item in nav_validation.get("source_blob_matches", [])):
+        raise PromotionError("one or more pinned navigation source blob checks failed")
+
     menu_inputs = read_records(ROOT / "content/menus")
     icon_inputs = read_records(ROOT / "content/icons")
     menus = [(p, r) for p, r, _ in menu_inputs if r.get("type") == "menu"]
@@ -187,7 +198,9 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
         "source_inventory": {
             "menu_records": len(menus), "menu_items": sum(len(r.get("items", [])) for _, r in menus),
             "icon_records": len(icons), "icon_glyph_mappings": len(icon_map["mappings"]),
-            "used_icon_classes": used_count,
+            "used_icon_classes": used_count, "active_nav_item_call_sites": len(nav_calls),
+            "primary_route_validation": nav_validation.get("all_primary_menu_paths_resolve"),
+            "source_blob_validation": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
         },
         "canonical": {
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
