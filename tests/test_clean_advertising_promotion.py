@@ -29,6 +29,11 @@ class CleanAdvertisingPromotionTests(unittest.TestCase):
         self.assertEqual(sum(item["status"] != "active" for item in placements), 5)
         self.assertEqual(self.report["canonical"]["active_placements"], 33)
         self.assertEqual(self.report["canonical"]["inactive_placements"], 5)
+        self.assertEqual(self.report["canonical"]["active_component_call_sites"], 29)
+        self.assertEqual(self.report["canonical"]["unique_placement_source_call_site_locators"], 38)
+        self.assertTrue(self.report["canonical"]["implementation_source_blobs_match"])
+        self.assertTrue(self.report["canonical"]["placement_ids_unique"])
+        self.assertTrue(self.report["canonical"]["placement_ids_contiguous"])
 
     def test_every_placement_keeps_its_source_visibility_and_slot_contract(self):
         placements = self.records("placement")
