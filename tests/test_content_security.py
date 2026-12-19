@@ -8,6 +8,8 @@ from scripts.content_security import (
     validate_markdown_body,
     validate_url_destination,
 )
+from scripts.convert_taxonomy_html_descriptions import LinkResolver
+from scripts.promote_clean_discussions import html_to_markdown
 
 
 class ContentSecurityTests(unittest.TestCase):
@@ -21,10 +23,8 @@ class ContentSecurityTests(unittest.TestCase):
 
     def test_safe_standard_destinations_are_preserved(self):
         for value in (
-            "https://example.com/path",
-            "http://example.com/path",
-            "mailto:editor@example.com",
-            "tel:+4912345678",
+            "https://example.com/path", "http://example.com/path",
+            "mailto:editor@example.com", "tel:+4912345678",
             "phdnews://article/1982",
             "phdnews://media/0b8358a2-b5a0-4d07-a1d1-19017862887e",
             "#section-1",
@@ -34,18 +34,12 @@ class ContentSecurityTests(unittest.TestCase):
 
     def test_unsafe_and_obfuscated_url_schemes_are_rejected(self):
         for value in (
-            "javascript:alert(1)",
-            "JaVaScRiPt:alert(1)",
-            "java&#x73;cript:alert(1)",
-            "javascript%3aalert(1)",
-            "vbscript:msgbox(1)",
-            "data:text/html;base64,PHNjcmlwdD4=",
-            "file:///etc/passwd",
-            "blob:https://example.com/id",
-            "//evil.example/path",
-            "https://user:password@example.com/",
-            "https://example.com\n",
-            "phdnews://javascript/alert",
+            "javascript:alert(1)", "JaVaScRiPt:alert(1)",
+            "java&#x73;cript:alert(1)", "javascript%3aalert(1)",
+            "vbscript:msgbox(1)", "data:text/html;base64,PHNjcmlwdD4=",
+            "file:///etc/passwd", "blob:https://example.com/id",
+            "//evil.example/path", "https://user:password@example.com/",
+            "https://example.com\n", "phdnews://javascript/alert",
         ):
             with self.subTest(value=value):
                 self.assertIsNotNone(validate_url_destination(value))
@@ -106,6 +100,30 @@ class ContentSecurityTests(unittest.TestCase):
         inline = "Example: " + chr(96) + "javascript:alert(1)" + chr(96)
         self.assertEqual(validate_markdown_body(fenced, "article", "article:1"), [])
         self.assertEqual(validate_markdown_body(inline, "article", "article:1"), [])
+
+    def test_taxonomy_ingestion_drops_unsafe_and_protocol_relative_links(self):
+        resolver = LinkResolver({}, "https://phdnews.ir/")
+        self.assertIsNone(resolver.resolve_href("javascript:alert(1)", "tag:1"))
+        self.assertIsNone(resolver.resolve_href("//evil.example/x", "tag:1"))
+        self.assertEqual(resolver.resolve_href("https://example.com", "tag:1"), "https://example.com")
+        self.assertEqual(resolver.counts["unsafe_links_dropped"], 2)
+
+    def test_taxonomy_ingestion_drops_unsafe_images_without_fetching(self):
+        resolver = LinkResolver({}, "https://phdnews.ir/")
+        self.assertIsNone(resolver.resolve_image("data:image/svg+xml,<svg/>", "x", "article:1"))
+        self.assertIsNone(resolver.resolve_image("//evil.example/pixel.png", "x", "article:1"))
+        self.assertEqual(resolver.counts["unsafe_images_dropped"], 2)
+
+    def test_discussion_ingestion_drops_mailto_and_javascript_but_keeps_https(self):
+        body, exceptions = html_to_markdown(
+            '<p><a href="mailto:user@example.com">mail</a> '
+            '<a href="javascript:alert(1)">bad</a> '
+            '<a href="https://example.com">safe</a></p>'
+        )
+        self.assertNotIn("](mailto:", body)
+        self.assertNotIn("javascript:", body)
+        self.assertIn("[safe](https://example.com)", body)
+        self.assertEqual(len(exceptions), 2)
 
 
 if __name__ == "__main__":
