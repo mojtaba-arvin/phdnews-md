@@ -91,3 +91,8 @@ For the pinned Build revision above, the generated disposition covers 421 of 421
 - Article routes and taxonomy archive routes may use only fields from their exact canonical article/category/tag records. Shared landing routes, pagination routes, discussions, and page definitions do not inherit metadata from a neighboring route or record unless an exact canonical mapping exists.
 - Source-backed canonical URL candidates are retained as evidence, but an emitted canonical link remains null until the route publication gate passes. Every route retains its independent robots and sitemap dispositions.
 - Missing title, description, social, or structured-data fields remain null with an explicit unavailable/partial disposition. No title, description, author, URL, or publication state is synthesized.
+
+
+## Current route metadata result
+
+The generated metadata artifact contains 421 route dispositions: 79 complete, 222 partial, and 120 unavailable. All 421 remain `noindex`; zero canonical URLs are emitted and zero sitemap/news-sitemap URLs are eligible. The 33 article routes retain source-backed canonical URL candidates without promoting migration drafts to published routes.
