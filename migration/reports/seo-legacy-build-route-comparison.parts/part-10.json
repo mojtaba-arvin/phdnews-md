@@ -1,0 +1,872 @@
+{
+  "start": 168,
+  "routes": [
+    {
+      "route": "/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/",
+      "legacy_route": "/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/page-data.json",
+      "source_blob_sha": "57fb014469b35a29fb07259c516cf38bf866ec45",
+      "source_content_sha256": "c1d62db67dc2655d58aa0cd2f86dbf390d416dc1b86f500270aab5d06daacfd8",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_انتخاب_واحد_دکتری_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه انتخاب واحد دکتری آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/",
+      "legacy_route": "/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/page-data.json",
+      "source_blob_sha": "13a4c7c74d06f15477bfd9d9ddcd794e1ce42a8e",
+      "source_content_sha256": "960c5911a0fb5375a1bedf549cbe8800e6df7523e715429f48805998bc4dc3ac",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_ثبت_نام_دکتری_دانشگاه_آزاد/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه ثبت نام دکتری دانشگاه آزاد",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_دکتری_آزاد_سال_1402/",
+      "legacy_route": "/hashtags/شهریه_دکتری_آزاد_سال_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_آزاد_سال_1402/page-data.json",
+      "source_blob_sha": "5259fbedee70dc77c904e949396f67724f530d0a",
+      "source_content_sha256": "dabc6be90ff3e0d1d3771a43d1c4a1b341504a3f301192cd15d5dfca2b392658",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_دکتری_آزاد_سال_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری آزاد سال 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/",
+      "legacy_route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/page-data.json",
+      "source_blob_sha": "4a0c50c06a9a62b5e52ce4a6af9e0009ac6a13dc",
+      "source_content_sha256": "7e722ef32cebacae9881e8bedde6612bfc888304c4da85b84bc8968f01307c69",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_دکتری_دانشگاه_آزاد_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری دانشگاه آزاد 1401",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/",
+      "legacy_route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/page-data.json",
+      "source_blob_sha": "1e59aee3bec61dac698695b3572b106b9780b86c",
+      "source_content_sha256": "c68c4881f35f76882a07cfc967830958569843831b18d4212ecee54076890838",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_دکتری_دانشگاه_آزاد_تهران_مرکز/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری دانشگاه آزاد تهران مرکز",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/",
+      "legacy_route": "/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/page-data.json",
+      "source_blob_sha": "d072076c9b2aa99aacde3a1a43de0df14e671ec3",
+      "source_content_sha256": "1966e4ab78e7da3376c4b9ef9a7b08ffc74788909b398d8e3fe621beb41ba42f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_دکتری_دانشگاه_آزاد_علوم_تحقیقات/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری دانشگاه آزاد علوم تحقیقات",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_متغیر_دکتری_آزاد_1402/",
+      "legacy_route": "/hashtags/شهریه_متغیر_دکتری_آزاد_1402/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_متغیر_دکتری_آزاد_1402/page-data.json",
+      "source_blob_sha": "e2454dd7e2d89cb25a208154093354d07b4e2225",
+      "source_content_sha256": "d17a3928135f1a24d98d720809be7417e90224dd5ec941b5a6a7b57178c98c72",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_متغیر_دکتری_آزاد_1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه متغیر دکتری آزاد 1402",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شهریه_کلاس_آزمون_تافل/",
+      "legacy_route": "/hashtags/شهریه_کلاس_آزمون_تافل/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شهریه_کلاس_آزمون_تافل/page-data.json",
+      "source_blob_sha": "bc42b637b8b929293b8a0fc51d01331d48ca2104",
+      "source_content_sha256": "05f67b1b3248b8027e0898f8bb5132dd4abe7797a13ec01c288024bc076774c3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شهریه_کلاس_آزمون_تافل/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه کلاس آزمون تافل",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/",
+      "legacy_route": "/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/page-data.json",
+      "source_blob_sha": "79fc562adcde824d19365fd3b15b4683b91e4f85",
+      "source_content_sha256": "45a24ca55ccb26c8a580323def84cd9373f7b89ea4c1a9f234bf867c6e460378",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شکایت_از_سنجش_برای_تکمیل_ظرفیت_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شکایت از سنجش برای تکمیل ظرفیت دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "b688fa2518acfd5328db8b8e6d00804aec7915ba",
+      "source_content_sha256": "24214e2dc17ea06a2b45e2e55b96ac4d4e9e0e6210e68e37b4ded6081f2673ea",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/شکایت_حدنصاب_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شکایت حدنصاب مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/",
+      "legacy_route": "/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/page-data.json",
+      "source_blob_sha": "32c69f2ec75be35e15c65ad908e11a09d46004ca",
+      "source_content_sha256": "872468493de551d43370c0c1b42355ff05f34e61965f4def8c5ab84f7c329f04",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/صندوق_حمایت_از_پژوهشگران_پسادکترا/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "صندوق حمایت از پژوهشگران پسادکترا",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_اولیه_رساله_دکتری/",
+      "legacy_route": "/hashtags/طرح_اولیه_رساله_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_اولیه_رساله_دکتری/page-data.json",
+      "source_blob_sha": "7471ea06adff3b44c2d2c18150f76c20846ebf2a",
+      "source_content_sha256": "fabda99cabe80c538ca82a9512ab17f4f4ce8eb2c2eb7af79bcdbdef4e9ce24e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_اولیه_رساله_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح اولیه رساله دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_تحقیقاتی_پسادکتری/",
+      "legacy_route": "/hashtags/طرح_تحقیقاتی_پسادکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_تحقیقاتی_پسادکتری/page-data.json",
+      "source_blob_sha": "29ac34596f3c2c07f08ba7e201f2b074470b5dea",
+      "source_content_sha256": "5a649b0ce7dbe3fd2bfa8145104c0e015b4ec23292c24c7969055302dec3e7de",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_تحقیقاتی_پسادکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح تحقیقاتی پسادکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_حذف_آزمون_دکتری/",
+      "legacy_route": "/hashtags/طرح_حذف_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_حذف_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "871030364f2e967ba389e8730e62785a688075ac",
+      "source_content_sha256": "26c3c3f0d6e69797b802b86e66d4f48886f5b4b95d703c50a5100c03e4b02f7e",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_حذف_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح حذف آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_حذف_سربازی_دکتری/",
+      "legacy_route": "/hashtags/طرح_حذف_سربازی_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_حذف_سربازی_دکتری/page-data.json",
+      "source_blob_sha": "e89d33949724bb63efafb937d7b6e3a906856665",
+      "source_content_sha256": "08fc2460aedbc192c3ecc595ed5095f6867ccc096ac03da07ff93061a56274b9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_حذف_سربازی_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح حذف سربازی دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_واره_دکتری_پژوهش_محور/",
+      "legacy_route": "/hashtags/طرح_واره_دکتری_پژوهش_محور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_پژوهش_محور/page-data.json",
+      "source_blob_sha": "4ef63e9ff1b547d0739882c794b70d8c1f504e4c",
+      "source_content_sha256": "f54616ae0b9858c332ae6ccf50574f35a79851f1d86a859b6d2763433b3c08d2",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_واره_دکتری_پژوهش_محور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح واره دکتری پژوهش محور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/طرح_واره_دکتری_چیست/",
+      "legacy_route": "/hashtags/طرح_واره_دکتری_چیست/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/طرح_واره_دکتری_چیست/page-data.json",
+      "source_blob_sha": "729bffdf59eea43071600fd3fa291e08ee19bb7f",
+      "source_content_sha256": "c14bbef43d0caca2c352f8ef33d8eb3bcc954ee7d18db28b47a9a9a46d009e5f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/طرح_واره_دکتری_چیست/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "طرح واره دکتری چیست",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
