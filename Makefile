@@ -138,8 +138,6 @@ navigation-promotion-check:
 navigation-promotion-dry-run:
 	python3 scripts/promote_clean_navigation.py --dry-run
 
-DESIGN_SYSTEM_PROMOTION_REPORT ?= migration/reconciliation/design-system-promotion-report.json
-
 design-system-promote:
 	python3 scripts/promote_clean_design_system.py --write
 
