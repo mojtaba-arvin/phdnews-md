@@ -2,9 +2,9 @@
 
 ## Verified source inventory
 
-The pinned article extraction contains 33 article records. Each exposes normalized SEO fields for title, meta description, canonical URL, Open Graph, Twitter, breadcrumbs, and a serialized Schema.org JSON-LD graph.
+The pinned article extraction contains 33 article records. All 33 expose non-empty title, meta description, canonical URL, and Open Graph metadata, plus three breadcrumb entries and a serialized Schema.org JSON-LD graph. Twitter fields are present but empty in all 33 records, so no Twitter values are promoted.
 
-The 33 JSON-LD payloads use the Schema.org context and contain four or five graph nodes. Every observed node has a type and identifier; four article graphs also contain an ImageObject node. Each article has three breadcrumb entries.
+The 33 JSON-LD payloads use the Schema.org context and contain 136 graph nodes in total (four or five per article). Every observed node has a type and identifier; four article graphs also contain an ImageObject node.
 
 The previous article converter consumed only legacy aliases such as `md`, `ca`, `ot`, and `od`. The extracted records instead expose normalized keys such as `meta_description`, `canonical_url`, and nested `open_graph` and `twitter` objects. As a result, canonical article records previously retained the SEO title but omitted other source-backed metadata.
 
@@ -17,6 +17,10 @@ The previous article converter consumed only legacy aliases such as `md`, `ca`, 
 - Keep Open Graph and Twitter image references as typed media IDs only when an exact media mapping exists.
 - Record SEO field coverage and JSON-LD graph-node counts in the deterministic conversion report.
 - Permit canonical article enrichment only when existing SEO values are preserved, the mapping-rule version advances from `article-canonicalization/1` to `article-canonicalization/2`, and the only other changes are the explicit migration provenance flags.
+
+## Verified conversion coverage
+
+The deterministic conversion report confirms 33/33 records with title, meta description, canonical URL, Open Graph metadata, breadcrumbs, and structurally validated JSON-LD. It records 136 graph nodes and zero non-empty Twitter projections. Four external article images and one external video remain explicit media-mapping exceptions; they are not silently promoted as typed media.
 
 ## Validation boundary
 
