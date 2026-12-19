@@ -84,14 +84,14 @@ def fixture_reports():
 def fixture_canonical():
     return {
         "type_counts": {
-            "article": 33, "author": 3, "category": 13, "discussion_entry": 45,
+            "article": 33, "author": 3, "category": 13, "creative": 14, "discussion_entry": 45, "placement": 38,
             "icon": 154, "icon_map": 1, "media_asset": 78, "menu": 4,
             "migration_exception": 10, "tag": 255, "design_token": 61,
-            "theme": 1, "responsive_contract": 2, "relationship": 276,
+            "theme": 1, "responsive_contract": 2, "relationship": 314,
         },
-        "record_family_count": 660,
-        "relationship_count": 276,
-        "total_count": 936,
+        "record_family_count": 712,
+        "relationship_count": 314,
+        "total_count": 1026,
         "schema_errors": 0,
         "reference_errors": 0,
     }
@@ -146,13 +146,14 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["canonical_records"]["discussions"], 45)
         self.assertEqual(report["canonical_records"]["menus"], 4)
         self.assertEqual(report["canonical_records"]["media_assets"], 78)
-        self.assertNotIn("creatives", report["canonical_records"])
+        self.assertEqual(report["canonical_records"]["creatives"], 14)
+        self.assertEqual(report["canonical_records"]["placements"], 38)
         self.assertEqual(report["additional_staging_inventory"]["creative_records"], 14)
         self.assertEqual(report["canonical_records"]["design_tokens"], 61)
         self.assertEqual(report["canonical_records"]["responsive_contracts"], 2)
-        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 660)
-        self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 276)
-        self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 936)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 712)
+        self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 314)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 1026)
         self.assertEqual(report["source_graph_relationship_indexes"]["canonical_unique_edges"], 923)
         self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "passed")
         self.assertEqual(report["checks"]["design_system_promotion"]["status"], "passed")
