@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -190,55 +191,27 @@ def normalize_seo_url(value: str):
 
 
 def validate_schema_org_graph(raw: str) -> list[str]:
-    errors = []
     try:
         payload = json.loads(raw)
     except (TypeError, json.JSONDecodeError) as exc:
         return [f"invalid JSON: {exc}"]
-    if not isinstance(payload, dict) or payload.get("@context") not in {
-        "https://schema.org", "http://schema.org"
-    }:
-        errors.append("expected a Schema.org @context")
-    graph = payload.get("@graph") if isinstance(payload, dict) else None
-    if not isinstance(graph, list) or not graph:
-        return errors + ["expected a non-empty @graph array"]
-    seen_ids = set()
-    for index, node in enumerate(graph):
-        if not isinstance(node, dict):
-            errors.append(f"@graph[{index}] must be an object")
-            continue
-        node_type = node.get("@type")
-        valid_type = (
-            isinstance(node_type, str) and bool(node_type.strip())
-        ) or (
-            isinstance(node_type, list)
-            and bool(node_type)
-            and all(isinstance(item, str) and item.strip() for item in node_type)
+    schema_path = ROOT / "schemas/phdnews/schema-org-jsonld-graph-v1.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = [
+        f"{error.message} at {list(error.absolute_path)}"
+        for error in sorted(
+            validator.iter_errors(payload),
+            key=lambda item: (list(item.absolute_path), item.message),
         )
-        if not valid_type:
-            errors.append(f"@graph[{index}] is missing a valid @type")
-        node_id = node.get("@id")
-        if not isinstance(node_id, str) or not node_id.strip():
-            errors.append(f"@graph[{index}] is missing @id")
-        elif node_id in seen_ids:
-            errors.append(f"duplicate @id: {node_id}")
-        else:
-            seen_ids.add(node_id)
-            parsed_id = urlsplit(node_id)
-            if parsed_id.scheme not in {"http", "https"} or not parsed_id.netloc:
-                errors.append(f"@graph[{index}] has an unsafe @id")
-        for field in ("url", "contentUrl"):
-            value = node.get(field)
-            if value is None:
-                continue
-            if not isinstance(value, str):
-                errors.append(f"@graph[{index}].{field} must be a URL string")
-                continue
-            parsed_url = urlsplit(value)
-            if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
-                errors.append(f"@graph[{index}].{field} must use an absolute HTTP(S) URL")
+    ]
+    if errors:
+        return errors
+    graph = payload["@graph"]
+    identifiers = [node["@id"] for node in graph]
+    if len(identifiers) != len(set(identifiers)):
+        errors.append("duplicate @id values in @graph")
     return errors
-
 
 def build_seo(front: dict, media_urls: dict, owner: str):
     source = front.get("seo", {}) or {}
