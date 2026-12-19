@@ -1,0 +1,760 @@
+{
+  "start": 355,
+  "routes": [
+    {
+      "route": "/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
+      "legacy_route": "/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/page-data.json",
+      "source_blob_sha": "33803210a855e549d48f7201fd5889759d8dfb88",
+      "source_content_sha256": "c0dafeb0f93518d31dc2f39e6c7d09a7035f919323974403c6b7a910f4053463",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/cf3a/دکتری-مشاوره-دانشگاه-هرمزگان-1401-1402/",
+          "current": "https://phdnews.ir/shared/cf3a/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%B1%D9%85%D8%B2%DA%AF%D8%A7%D9%86-1401-1402/"
+        }
+      }
+    },
+    {
+      "route": "/shared/cf56/",
+      "legacy_route": "/shared/cf56/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/cf56/page-data.json",
+      "source_blob_sha": "883f0ec914f02a6dcd2b56e1dfde6e1dd2902975",
+      "source_content_sha256": "4904b6bde739dc7a1ba6d4a6b65d61521745d671842d2913899f0d2d07963601",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "امتیاز چاپ کتاب ترجمه در مصاحبه دکتری 1401 - PhDNews",
+          "current": null
+        },
+        "description": {
+          "legacy": "امتیاز ترجمه کتاب در مصاحبه دکتری می تواند متفاوت یا یکسان با امتیاز کتاب تالیفی باشد. در این مطلب امتیاز ترجمه کتاب بطور کامل بررسی و مقایسه شده است.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "منتظر مصاحبه دکتری با رزومه سفید نباشید؛ مشاوره چاپ کتاب ترجمه و تالیفی",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "امتیاز ترجمه کتاب در مصاحبه دکتری می تواند متفاوت یا یکسان با امتیاز کتاب تالیفی باشد. در این مطلب امتیاز ترجمه کتاب بطور کامل بررسی و مقایسه شده است.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+      "legacy_route": "/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/page-data.json",
+      "source_blob_sha": "8327387615522c52793fbce24c2281e19ad1a5ba",
+      "source_content_sha256": "7c51d9a28bc6b4d46f5b2cd90e4f043994883d487187d171c095e631e5530d98",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/cf56/امتیاز-ترجمه-کتاب-در-مصاحبه-دکتری/",
+          "current": "https://phdnews.ir/shared/cf56/%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%D8%AA%D8%B1%D8%AC%D9%85%D9%87-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%AF%D8%B1-%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C/"
+        }
+      }
+    },
+    {
+      "route": "/shared/d657/",
+      "legacy_route": "/shared/d657/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/d657/page-data.json",
+      "source_blob_sha": "935710c008ae4d38058d405925530c60f2344409",
+      "source_content_sha256": "b9c7441359f023c31def84ff2d4b21a13c7990a71fd1459c3be823bfed43689a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "شهریه دکتری آزاد 1401 و جدول هزینه دکتری دانشگاه آزاد 1402",
+          "current": null
+        },
+        "description": {
+          "legacy": "جدول شهریه دکتری دانشگاه آزاد 1401 و هزینه دکتری دانشگاه آزاد کل هر ترم و میزان دقیق شهریه دکتری آزاد 1401 را در این خبر بخوانید. پی اچ دی نیوز",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "شهریه دکتری آزاد 1401 برای رشته‌های فنی از 22 میلیون تومان و رشته‌های انسانی از 18 میلیون تومان خواهد بود.",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "جدول شهریه دکتری دانشگاه آزاد 1401 و هزینه دکتری دانشگاه آزاد کل هر ترم و میزان دقیق شهریه دکتری آزاد 1401 را در این خبر بخوانید. پی اچ دی نیوز",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
+      "legacy_route": "/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/d657/شهریه-دکتری-آزاد-1401-1402/page-data.json",
+      "source_blob_sha": "ba9cb8abd897f592ddd00bb6cab8c4d8d3ec9b49",
+      "source_content_sha256": "65365fdc36af02cad87107fe65a0a314cd4d71e4eff76e2352e3df1455e41230",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/d657/شهریه-دکتری-آزاد-1401-1402/",
+          "current": "https://phdnews.ir/shared/d657/%D8%B4%D9%87%D8%B1%DB%8C%D9%87-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A2%D8%B2%D8%A7%D8%AF-1401-1402/"
+        }
+      }
+    },
+    {
+      "route": "/shared/dc05/",
+      "legacy_route": "/shared/dc05/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/dc05/page-data.json",
+      "source_blob_sha": "3f66356291d937b99e97e693649e2650f2f7a17d",
+      "source_content_sha256": "d93c3c8fb1c14c0fb0ca7870b9528baa60610656f301b6a761aa2ab4611738d3",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "تغییر آزمون دکتری ۱۴۰۲ و احتمال حذف کنکور دکترای تخصصی",
+          "current": null
+        },
+        "description": {
+          "legacy": "اخبار تغییرات آزمون دکتری: آیا آزمون دکتری 1402 تغییر اساسی دارد؟ علت ناراضی بودن دانشگاه ها در پذیرش دانشجو دکتری چیست؟ شکایت از سنجش برای مصاحبه دکتری",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "کبگانیان: تغییر آزمون دکتری 1402 مسئله مهمی است؛ دانشگاه ها از نحوه پذیرش ناراضی هستند.",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار تغییرات آزمون دکتری: آیا آزمون دکتری 1402 تغییر اساسی دارد؟ علت ناراضی بودن دانشگاه ها در پذیرش دانشجو دکتری چیست؟ شکایت از سنجش برای مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
+      "legacy_route": "/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/page-data.json",
+      "source_blob_sha": "694bcef9ae63aaf156b3f1d38eb63ccbfda50711",
+      "source_content_sha256": "cf71be1c9217669d8cfb2831446e16f39afb0fc2fa29981490157b1b178fb7bf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/dc05/کبگانیان-تغییر-آزمون-دکتری-1402-مسئله-مهمی-است-دانشگاه-ها-از-نحوه-پذیرش-ناراضی-هستند/",
+          "current": "https://phdnews.ir/shared/dc05/%DA%A9%D8%A8%DA%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-1402-%D9%85%D8%B3%D8%A6%D9%84%D9%87-%D9%85%D9%87%D9%85%DB%8C-%D8%A7%D8%B3%D8%AA-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%A7-%D8%A7%D8%B2-%D9%86%D8%AD%D9%88%D9%87-%D9%BE%D8%B0%DB%8C%D8%B1%D8%B4-%D9%86%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D9%87%D8%B3%D8%AA%D9%86%D8%AF/"
+        }
+      }
+    },
+    {
+      "route": "/shared/e1e1/",
+      "legacy_route": "/shared/e1e1/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/e1e1/page-data.json",
+      "source_blob_sha": "a03e4a8828874f91dd4574c2191904e35bc92c05",
+      "source_content_sha256": "acf54575a6a002e5037b4770d510a48914b9d6ba93ce4fb6f7ffe9ce21cd6135",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند ۱۴۰۱ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند با اعلام شرایط پذیرش دانشجو بدون آزمون دکتری ۱۴۰۱-۱۴۰۲ این دانشگاه آغاز گردید. پذیرش بدون آزمون استعدادهای درخشان",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "بدون آزمون دکتری در 28 رشته دانشگاه بیرجند ثبت نام کنید.",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "ثبت نام دکتری بدون آزمون دانشگاه بیرجند با اعلام شرایط پذیرش دانشجو بدون آزمون دکتری ۱۴۰۱-۱۴۰۲ این دانشگاه آغاز گردید. پذیرش بدون آزمون استعدادهای درخشان",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "ImageObject",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
+      "legacy_route": "/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/page-data.json",
+      "source_blob_sha": "376982f895b7b19bb899a3a056ea6bca354995f0",
+      "source_content_sha256": "0a489c1126c306bb3276df93a50f0db3e6dd5b828020d2e00ac0803ba03a5c3a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/e1e1/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند-1402/",
+          "current": "https://phdnews.ir/shared/e1e1/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF-1402/"
+        }
+      }
+    },
+    {
+      "route": "/shared/ed5f/",
+      "legacy_route": "/shared/ed5f/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/ed5f/page-data.json",
+      "source_blob_sha": "b4501a5af566c1716efa34981b05db7b0709e14a",
+      "source_content_sha256": "6172f6363881a86d8b114c597edac2d7ef97d8e7746c46d50f7ad3b66dd362b6",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "ثبت نام دکتری دانشگاه آزاد ۱۴۰۲ چگونه است؟ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "زمان ثبت نام آزمون دکتری دانشگاه آزاد ۱۴۰۲ را در این خبر بخوانید. پی اچ دی نیوز (‌ phdnews.ir ) اخبار ثبت نام دکتری آزاد ۱۴۰۲-۱۴۰۳ را منتشر می کند.",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "ثبت نام دکتری دانشگاه آزاد 1402 چگونه است؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان ثبت نام آزمون دکتری دانشگاه آزاد ۱۴۰۲ را در این خبر بخوانید. پی اچ دی نیوز (‌ phdnews.ir ) اخبار ثبت نام دکتری آزاد ۱۴۰۲-۱۴۰۳ را منتشر می کند.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
+      "legacy_route": "/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/page-data.json",
+      "source_blob_sha": "8fcca371bf45b024bb2d991c012483fcf91b1888",
+      "source_content_sha256": "07a617f693221fb56d8a55e3d3e0ebe7e0b2d77fe93acd76bc9b63db21a6d168",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/ed5f/ثبت-نام-دکتری-دانشگاه-آزاد-1402-چگونه-است-1646745881867/",
+          "current": "https://phdnews.ir/shared/ed5f/%D8%AB%D8%A8%D8%AA-%D9%86%D8%A7%D9%85-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-1402-%DA%86%DA%AF%D9%88%D9%86%D9%87-%D8%A7%D8%B3%D8%AA-1646745881867/"
+        }
+      }
+    },
+    {
+      "route": "/shared/f531/",
+      "legacy_route": "/shared/f531/",
+      "family": "shared_landing",
+      "source_path": "gatsby-site/public/page-data/shared/f531/page-data.json",
+      "source_blob_sha": "9e5ee50019ad0213f267a4ce8e58ab83ef49b740",
+      "source_content_sha256": "c48819332b77bb680c0f63c4b347753cb45334f398e9d732020deecec569e92b",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "description",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data",
+        "title"
+      ],
+      "differences": {
+        "title": {
+          "legacy": "منظور از استعداد تحصیلی در آزمون دکتری چیست؟ - پی اچ دی نیوز",
+          "current": null
+        },
+        "description": {
+          "legacy": "سوالات استعداد تحصیلی دکتری ۱۴۰۲ چیست؟ پاسخ این سوال را با معرفی ۱۷ تایی از منابع استعداد تحصیلی پی اچ دی نیوز برای آزمون دکتری ۱۴۰۲ بخوانید",
+          "current": null
+        },
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "منظور از استعداد تحصیلی در آزمون دکتری ۱۴۰۲ - ۱۴۰۳ چیست؟",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "سوالات استعداد تحصیلی دکتری ۱۴۰۲ چیست؟ پاسخ این سوال را با معرفی ۱۷ تایی از منابع استعداد تحصیلی پی اچ دی نیوز برای آزمون دکتری ۱۴۰۲ بخوانید",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "Person",
+            "WebPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
+      "legacy_route": "/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
+      "family": "article_post",
+      "source_path": "gatsby-site/public/page-data/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/page-data.json",
+      "source_blob_sha": "946327133386be1eb6660608fdd91222622265d1",
+      "source_content_sha256": "2feb890ca8b5948d6ffc5bb3c6758044f59d583e5860c83ebebd8f80a12a0b9f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "Person",
+        "WebPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/shared/f531/منظور-از-استعداد-تحصیلی-در-آزمون-دکتری-چیست-1646928982376/",
+          "current": "https://phdnews.ir/shared/f531/%D9%85%D9%86%D8%B8%D9%88%D8%B1-%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B5%DB%8C%D9%84%DB%8C-%D8%AF%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DA%86%DB%8C%D8%B3%D8%AA-1646928982376/"
+        }
+      }
+    },
+    {
+      "route": "/status/017110/",
+      "legacy_route": "/status/017110/",
+      "family": "discussion_status",
+      "source_path": "gatsby-site/public/page-data/status/017110/page-data.json",
+      "source_blob_sha": "16c929baaca0997abacf48d8962bfa37b4efa4ab",
+      "source_content_sha256": "09d77fe1f6d7408fe17f89c3398395f5090161070de510aa9ff9928e09f69e08",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/status/07cf6f/",
+      "legacy_route": "/status/07cf6f/",
+      "family": "discussion_status",
+      "source_path": "gatsby-site/public/page-data/status/07cf6f/page-data.json",
+      "source_blob_sha": "a89a559b0db3b92edca4894a26d9edf9c660995f",
+      "source_content_sha256": "5427a73a73dcdd66db3392077686eafff0e65dce77d405cf2e00b3807fea95e0",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/status/1779d1/",
+      "legacy_route": "/status/1779d1/",
+      "family": "discussion_status",
+      "source_path": "gatsby-site/public/page-data/status/1779d1/page-data.json",
+      "source_blob_sha": "41c6db736b06eae0771680a4825595ad1926f4e2",
+      "source_content_sha256": "a65e185a02a98cea77f7c45d0422883dce40dd0d0b53213de0c6c7226fb00605",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    },
+    {
+      "route": "/status/179747/",
+      "legacy_route": "/status/179747/",
+      "family": "discussion_status",
+      "source_path": "gatsby-site/public/page-data/status/179747/page-data.json",
+      "source_blob_sha": "9df33953df6634ecad65d2ff4e0bb39b3b45a11e",
+      "source_content_sha256": "75b9923c79f48567b08d29c6f1ce530a96acd194ad447e7f75b6719a2023d034",
+      "legacy_seo_present": false,
+      "legacy_fields": [],
+      "legacy_structured_data_valid": null,
+      "legacy_structured_data_types": [],
+      "current_disposition": "unavailable",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [],
+      "differences": {}
+    }
+  ]
+}
