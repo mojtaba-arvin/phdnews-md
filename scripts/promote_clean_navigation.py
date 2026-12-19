@@ -452,6 +452,8 @@ def build_plan() -> tuple[dict, dict[Path, str]]:
             "verified_menu_routes": len(route_checks),
             "source_blob_validation": all(item.get("matches") for item in nav_validation.get("source_blob_matches", [])),
             "active_path_rule": nav_structure["nav_item_contract"]["active_class"],
+            "nav_items_with_active_path_rule": active_path_items,
+            "visibility_state_counts": dict(sorted(visibility_counts.items())),
         },
         "canonical": {
             "menu_records": len(menus), "icon_records": len(icons), "icon_map_records": len(maps),
