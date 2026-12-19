@@ -1,4 +1,4 @@
-.PHONY: design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
+.PHONY: advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -146,3 +146,14 @@ design-system-check:
 
 design-system-dry-run:
 	python3 scripts/promote_clean_design_system.py --dry-run
+
+ADVERTISING_PROMOTION_REPORT ?= migration/reconciliation/advertising-promotion-report.json
+
+advertising-promote:
+	python3 scripts/promote_clean_advertising.py --write
+
+advertising-check:
+	python3 scripts/promote_clean_advertising.py --check
+
+advertising-dry-run:
+	python3 scripts/promote_clean_advertising.py --dry-run
