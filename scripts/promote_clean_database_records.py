@@ -167,7 +167,14 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
             if prior_record != record:
-                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+                changed_fields = sorted(
+                    key for key in set(prior_record) | set(record)
+                    if prior_record.get(key) != record.get(key)
+                )
+                raise PromotionError(
+                    f"refusing to overwrite existing canonical record {identity} "
+                    f"from {source_path}; changed fields: {changed_fields}"
+                )
             if prior_body.rstrip() != body.rstrip():
                 normalized_prior_body = (
                     neutralize_unmapped_remote_images(prior_body)
