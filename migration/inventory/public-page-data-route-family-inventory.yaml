@@ -90,7 +90,7 @@ observed_absent_route_families:
     observed_build_route_count: 0
   - template: gatsby-site/src/templates/tag-replies.js
     observed_build_route_count: 0
-  note: "Zero matching Build route paths is a Build observation, not proof that the template is dead or that the source route generator cannot produce the route under other data."
+observed_absent_route_families_note: "Zero matching Build route paths is a Build observation, not proof that the template is dead or that the source route generator cannot produce the route under other data."
 identity_and_route_observations:
   shared_pairing:
     statement: "Each of the 33 shared landing keys has a corresponding nested article post path using the same permalinkKey."
