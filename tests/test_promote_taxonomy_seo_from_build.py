@@ -205,6 +205,25 @@ class TaxonomySeoPromotionTests(unittest.TestCase):
             self.assertEqual(report["summary"]["structured_data"]["invalid"], 1)
             self.assertTrue(any(item["reason"] == "legacy_jsonld_invalid" for item in report["exceptions"]))
 
+
+    def test_promotion_report_is_idempotent_after_writing_records(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.fixture(root)
+            first_outputs, first_report = build_plan(
+                root, expected_families={"category_index": 1, "hashtag_index": 0}
+            )
+            for path, raw in first_outputs.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            second_outputs, second_report = build_plan(
+                root, expected_families={"category_index": 1, "hashtag_index": 0}
+            )
+            self.assertEqual(first_report, second_report)
+            report_path = root / "migration/reconciliation/taxonomy-seo-promotion-report.json"
+            self.assertEqual(first_outputs[report_path], second_outputs[report_path])
+
     def test_rejects_payload_route_mismatch(self):
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
