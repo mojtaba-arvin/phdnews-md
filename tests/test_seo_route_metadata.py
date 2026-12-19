@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import unittest
+from pathlib import Path
 
 from scripts.build_seo_discovery_artifacts import load_canonical_records
 from scripts.build_seo_route_disposition_report import build_report
@@ -16,7 +18,7 @@ from scripts.build_seo_route_metadata import (
 class SeoRouteMetadataTests(unittest.TestCase):
     def setUp(self):
         self.report = build_report()
-        self.records, _ = load_canonical_records(__import__("pathlib").Path(__file__).resolve().parents[1])
+        self.records, _ = load_canonical_records(Path(__file__).resolve().parents[1])
         self.digest = hashlib.sha256(b"pinned route report").hexdigest()
 
     def test_every_pinned_route_has_a_deterministic_metadata_disposition(self):
@@ -148,6 +150,39 @@ class SeoRouteMetadataTests(unittest.TestCase):
         self.assertFalse(canonical_urls_equivalent(
             "https://phdnews.ir/shared/01e9/article/",
             "https://other.example/shared/01e9/article/",
+        ))
+
+    def test_article_route_comparison_preserves_semantic_url_normalizations(self):
+        root = Path(__file__).resolve().parents[1]
+        comparison = json.loads(
+            (root / "migration/reports/seo-legacy-build-route-comparison.json").read_text(encoding="utf-8")
+        )
+        article_routes = [
+            item for item in comparison["routes"]
+            if item["family"] in {"article_post", "shared_landing"}
+        ]
+        self.assertEqual(len(article_routes), 66)
+        self.assertEqual(comparison["summary"]["exact_metadata_match_count"], 421)
+        self.assertEqual(comparison["summary"]["metadata_difference_count"], 0)
+        self.assertTrue(all(not item["difference_fields"] for item in article_routes))
+        normalized = [
+            item for item in article_routes
+            if "canonical_url_candidate" in item.get("normalizations", {})
+        ]
+        self.assertEqual(len(normalized), 62)
+        self.assertTrue(all(
+            item["normalizations"]["canonical_url_candidate"]["rule"]
+            == "same_scheme_authority_and_decoded_path_segments"
+            for item in normalized
+        ))
+        shared = [item for item in article_routes if item["family"] == "shared_landing"]
+        self.assertEqual(len(shared), 33)
+        self.assertTrue(all(
+            item["current_metadata_inheritance"]["type"] == "exact_article_record"
+            and item["current_robots"].startswith("noindex")
+            and not item["current_sitemap_eligible"]
+            and not item["current_news_sitemap_eligible"]
+            for item in shared
         ))
 
     def test_routes_without_exact_metadata_keep_nulls(self):
