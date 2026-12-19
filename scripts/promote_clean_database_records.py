@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -110,6 +111,49 @@ def digest_inputs(root: Path, paths: list[Path]) -> str:
     return digest.hexdigest()
 
 
+def _is_value_subset(previous, current) -> bool:
+    if isinstance(previous, dict):
+        return isinstance(current, dict) and all(
+            key in current and _is_value_subset(value, current[key])
+            for key, value in previous.items()
+        )
+    return previous == current
+
+
+def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
+    if previous.get("type") != "article" or current.get("type") != "article":
+        return False
+    old = copy.deepcopy(previous)
+    new = copy.deepcopy(current)
+    old_seo = old.pop("seo", {}) or {}
+    new_seo = new.pop("seo", {}) or {}
+    if not old_seo or not new_seo or not _is_value_subset(old_seo, new_seo):
+        return False
+
+    old_provenance = old.get("provenance", {}) or {}
+    new_provenance = new.get("provenance", {}) or {}
+    if (
+        old_provenance.get("mapping_rule_version") != "article-canonicalization/1"
+        or new_provenance.get("mapping_rule_version") != "article-canonicalization/2"
+    ):
+        return False
+    old_provenance.pop("mapping_rule_version", None)
+    new_provenance.pop("mapping_rule_version", None)
+
+    old_migration = ((old.get("extensions") or {}).get("migration") or {})
+    new_migration = ((new.get("extensions") or {}).get("migration") or {})
+    if not (
+        old_migration.get("raw_schema_org_graph_excluded") is True
+        and new_migration.get("raw_schema_org_graph_excluded") is False
+        and new_migration.get("raw_schema_org_graph_promoted_to_seo") is True
+    ):
+        return False
+    old_migration.pop("raw_schema_org_graph_excluded", None)
+    new_migration.pop("raw_schema_org_graph_excluded", None)
+    new_migration.pop("raw_schema_org_graph_promoted_to_seo", None)
+    return old == new
+
+
 def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
     files = source_files(root)
     if not files["taxonomy"] or not files["articles"] or not files["authors"] or not files["media_assets"]:
@@ -166,7 +210,9 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
-            if prior_record != record:
+            record_equal = prior_record == record
+            seo_enrichment = safe_article_seo_enrichment(prior_record, record)
+            if not record_equal and not seo_enrichment:
                 changed_fields = sorted(
                     key for key in set(prior_record) | set(record)
                     if prior_record.get(key) != record.get(key)
@@ -175,13 +221,15 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                     f"refusing to overwrite existing canonical record {identity} "
                     f"from {source_path}; changed fields: {changed_fields}"
                 )
-            if prior_body.rstrip() != body.rstrip():
-                normalized_prior_body = (
-                    neutralize_unmapped_remote_images(prior_body)
-                    if record.get("type") == "article" else prior_body
-                )
-                if normalized_prior_body.rstrip() != body.rstrip():
-                    raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+            normalized_prior_body = (
+                neutralize_unmapped_remote_images(prior_body)
+                if record.get("type") == "article" else prior_body
+            )
+            body_equal = prior_body.rstrip() == body.rstrip()
+            body_normalization = normalized_prior_body.rstrip() == body.rstrip()
+            if not body_equal and not body_normalization:
+                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+            if not record_equal or not body_equal:
                 planned[identity] = (record, target, body)
                 actions["update"] += 1
                 outputs[target] = content.serialize_document(record, body)
