@@ -302,7 +302,8 @@ def build_plan(root: Path, expected_families: dict | None = None) -> tuple[dict[
         expected_entity = "cat" if family == "category_index" else "tag"
         data = payload.get("result", {}).get("data", {})
         entity = data.get(expected_entity) if isinstance(data, dict) else None
-        if not isinstance(entity, dict) or entity.get("uri") != route:
+        entity_uri = entity.get("uri") if isinstance(entity, dict) else None
+        if not isinstance(entity_uri, str) or unquote(entity_uri) != unquote(route):
             raise PromotionError(f"payload taxonomy entity does not match exact route: {route}")
         expected_type = "category" if family == "category_index" else "tag"
         if record_id not in records:
