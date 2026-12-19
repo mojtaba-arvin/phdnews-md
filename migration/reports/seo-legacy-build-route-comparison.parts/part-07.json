@@ -1,0 +1,907 @@
+{
+  "start": 117,
+  "routes": [
+    {
+      "route": "/hashtags/درصد_تاثیر_مصاحبه_دکتری/",
+      "legacy_route": "/hashtags/درصد_تاثیر_مصاحبه_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/درصد_تاثیر_مصاحبه_دکتری/page-data.json",
+      "source_blob_sha": "fb6dfd99a79433f1f382f6f240ba06b079fee5cd",
+      "source_content_sha256": "1409c99b727cd462e2646231f09763df71cf42c456b9604ec2ade7fd6a80f9d8",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/درصد_تاثیر_مصاحبه_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "درصد تاثیر مصاحبه دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/",
+      "legacy_route": "/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/page-data.json",
+      "source_blob_sha": "a34dd9b8ebb4a189d6adfefc62e249f05f6a3f6a",
+      "source_content_sha256": "e598dfc9ca7901f12af9b81d664f8d4b9f6f797cb3e27f286fa9c64340a1c1f9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دریافت_کارنامه_دکتری_در_سایت_سنجش/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دریافت کارنامه دکتری در سایت سنجش",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "دریافت کارنامه دکتری ۱۴۰۱ در سایت سنجش چگونه است؟کارنامه دکتری در سایت سنجش منتشر می شود. کارنامه نتایج دکتری ۱۴۰۱ با شماره داوطلبی و .. قابل مشاهده است.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/",
+      "legacy_route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/page-data.json",
+      "source_blob_sha": "ffc67573a3013397e6f80de485d2e5951ff94181",
+      "source_content_sha256": "bdda2760db9418b70b5228f11e6640f930946c580bfee04bd26b03cb2953d961",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دفترچه_انتخاب_رشته_دکتری_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دفترچه انتخاب رشته دکتری 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "دفترچه انتخاب رشته کنکور دکتری ۱۴۰۱ (سازمان سنجش). برای انتخاب رشته دکترا 1401 فایل PDF انتخاب رشته آزمون دکتری را با حجم کاهش یافته 5.8M دانلود کنید.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/",
+      "legacy_route": "/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/page-data.json",
+      "source_blob_sha": "71b35e8505d1d6e6aa1b458793f0cc47fbdcfef5",
+      "source_content_sha256": "a07d04d129942dfabe342ea446651b98a955a730d1ab561789f74f9e9bf3feef",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دفترچه_انتخاب_رشته_دکتری_آزاد_1401/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دفترچه انتخاب رشته دکتری آزاد 1401",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "دفترچه انتخاب رشته دکتری آزاد ۱۴۰۱ چه زمانی منتشر می شود؟ دفترچه راهنمای انتخاب رشته دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱ تفاوتی با این دفترچه ندارد.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/",
+      "legacy_route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/page-data.json",
+      "source_blob_sha": "5a3be9ea2c47808e2a5f7e781eef15a4fb0565d5",
+      "source_content_sha256": "5f727ab815b4cc98ad90787789d4bdf72d8346b6bb5df0dfca8e6a42c83c0398",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دفترچه_ثبت_نام_آزمون_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دفترچه ثبت نام آزمون دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/",
+      "legacy_route": "/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/page-data.json",
+      "source_blob_sha": "db308c7fc2bf376b8e6383225de3b2d03f7ba9eb",
+      "source_content_sha256": "35f302a7c679297ac0248ce5aec9924c2fbb87ee1b15d8be8f82896b8b4e3628",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دفترچه_ثبت_نام_آزمون_دکتری_۱۴۰۲/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دفترچه ثبت نام آزمون دکتری ۱۴۰۲",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "زمان دریافت دفترچه ثبت نام آزمون دکتری سال ۱۴۰۲ و لینک دانلود سال قبل برای آگاهی حدودی از شرایط ثبت نام دکتری سال جدید در این صفحه قرار گرفته است.",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/",
+      "legacy_route": "/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/page-data.json",
+      "source_blob_sha": "eaeed397b44653d52db1a7a3f5fb2b31f3c2872c",
+      "source_content_sha256": "01e7d8c3c64f96ecb5362b6590e6de601393084f972679b67f8ab1ab62b39d26",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دلیل_عدم_برگزاری_تکمیل_ظرفیت_دکتری/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دلیل عدم برگزاری تکمیل ظرفیت دکتری",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دوره_آفلاین_استعداد_تحصیلی/",
+      "legacy_route": "/hashtags/دوره_آفلاین_استعداد_تحصیلی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_آفلاین_استعداد_تحصیلی/page-data.json",
+      "source_blob_sha": "949d17d33ea463731151d4fc0509596654a9bfc1",
+      "source_content_sha256": "aaea9934f55a240f4f501d1b5193c7ed77a91b3469df53672992106dc96dc2cf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دوره_آفلاین_استعداد_تحصیلی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دوره آفلاین استعداد تحصیلی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دوره_زبان_دکتری_بصورت_قسطی/",
+      "legacy_route": "/hashtags/دوره_زبان_دکتری_بصورت_قسطی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_زبان_دکتری_بصورت_قسطی/page-data.json",
+      "source_blob_sha": "3d0f4624f8a1933079ad427e5ea34e6f463c7f0d",
+      "source_content_sha256": "f1fd839da350e166416de91372f10fb9dadae068388463eb0e0b3a377d77640a",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دوره_زبان_دکتری_بصورت_قسطی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دوره زبان دکتری بصورت قسطی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دوره_پسادکتری_در_ایران/",
+      "legacy_route": "/hashtags/دوره_پسادکتری_در_ایران/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دوره_پسادکتری_در_ایران/page-data.json",
+      "source_blob_sha": "717a6c50ff88e50228dbee10a4c2f4165ee0620c",
+      "source_content_sha256": "83e8419b670a21e8816ee7726874ec1c8c9cd08b1b201aece1bf6e1a5a03445d",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دوره_پسادکتری_در_ایران/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دوره پسادکتری در ایران",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/page-data.json",
+      "source_blob_sha": "f446bab846bcd7d44f4245169b2e2c8064f9202b",
+      "source_content_sha256": "491a1777937b743931f290301928e194b0682e471c6245a34c57e419585215ad",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_دانشگاه_بیرجند/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه بیرجند",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/page-data.json",
+      "source_blob_sha": "e977e0e615a3b53f07371effa05d8a1a5e84fafc",
+      "source_content_sha256": "793cef916176e6aa8ee8708b573107f583b0ed977eaef66964f7d5b4db2f90e7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_دانشگاه_مدنی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه مدنی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/page-data.json",
+      "source_blob_sha": "5267435c64178b6b48b5d42553061b5e07781d1c",
+      "source_content_sha256": "24cd2add15eb96e6f2034c7471bff49a08db2383454473cff474789fe2db12c7",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_دانشگاه_هرمزگان/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون دانشگاه هرمزگان",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/page-data.json",
+      "source_blob_sha": "9c6e4539220c142eb6bb7c5fcb6e57f00a7bb88b",
+      "source_content_sha256": "94343ab7a76d17b03f6c0aa15bb538b8f7047d545aca582b86aa88e1c63d25bf",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_روانشناسی_عمومی/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون روانشناسی عمومی",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_پردیس/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_پردیس/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پردیس/page-data.json",
+      "source_blob_sha": "0caaf1f0b9e50e2c5328cda47b6291fc72b42c4d",
+      "source_content_sha256": "f54f666f5c9649f63cc3e9a6147c22517249bf85cc3311d409c9a2ff44d0cfd6",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "md",
+        "ca",
+        "ot",
+        "od",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "complete",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.description",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_پردیس/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون پردیس",
+          "current": null
+        },
+        "open_graph.description": {
+          "legacy": "اخبار دکتری پردیس دانشگاه آزاد و سراسری را در سایت پی اچ دی نیوز بخوانید. اطلاعیه جدید ثبت نام دکتری پردیس خودگردان دانشگاه های تهران ، شریف و ... در کیش، ارس",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_بدون_آزمون_پیام_نور/",
+      "legacy_route": "/hashtags/دکتری_بدون_آزمون_پیام_نور/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_بدون_آزمون_پیام_نور/page-data.json",
+      "source_blob_sha": "87841ab86de73cda34e9362f045c6f792b9fc8bd",
+      "source_content_sha256": "c7676c07034d75fa841f55f23551debf3557d69a17a20d0264af0137cc82b6c9",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_بدون_آزمون_پیام_نور/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری بدون آزمون پیام نور",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    },
+    {
+      "route": "/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/",
+      "legacy_route": "/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/",
+      "family": "hashtag_index",
+      "source_path": "gatsby-site/public/page-data/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/page-data.json",
+      "source_blob_sha": "b21cd5b35ecb118044394a224f94aed4954e610e",
+      "source_content_sha256": "7b3669d37c8c5a8fc76ba4e6cf0d4fad6686ed967528845ec7fc797dc234823f",
+      "legacy_seo_present": true,
+      "legacy_fields": [
+        "title",
+        "ca",
+        "ot",
+        "structured_data"
+      ],
+      "legacy_structured_data_valid": true,
+      "legacy_structured_data_types": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "WebSite"
+      ],
+      "current_disposition": "partial",
+      "current_robots": "noindex,follow",
+      "current_sitemap_eligible": false,
+      "current_news_sitemap_eligible": false,
+      "difference_fields": [
+        "canonical_url_candidate",
+        "open_graph.title",
+        "structured_data"
+      ],
+      "differences": {
+        "canonical_url_candidate": {
+          "legacy": "https://phdnews.ir/hashtags/دکتری_دانشگاه_شهید_مدنی_آذربایجان/",
+          "current": null
+        },
+        "open_graph.title": {
+          "legacy": "دکتری دانشگاه شهید مدنی آذربایجان",
+          "current": null
+        },
+        "structured_data": {
+          "legacy_present": true,
+          "legacy_valid": true,
+          "current_present": false,
+          "legacy_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "WebSite"
+          ],
+          "current_types": []
+        }
+      }
+    }
+  ]
+}
