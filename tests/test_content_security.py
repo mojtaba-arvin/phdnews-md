@@ -53,6 +53,16 @@ class ContentSecurityTests(unittest.TestCase):
         )
         self.assertEqual(validate_markdown_body(body, "article", "article:1982"), [])
 
+    def test_safe_contact_autolinks_are_not_misclassified_as_raw_html(self):
+        self.assertEqual(
+            validate_markdown_body("<mailto:user@example.com>", "article", "article:1"),
+            [],
+        )
+        self.assertEqual(
+            validate_markdown_body("<tel:+4912345678>", "article", "article:1"),
+            [],
+        )
+
     def test_raw_html_scripts_events_and_embeds_are_rejected(self):
         bodies = (
             "<script>alert(1)</script>",
