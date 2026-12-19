@@ -2,7 +2,6 @@
 """Deterministically promote pinned Build discussion drafts into clean records."""
 from __future__ import annotations
 import argparse, hashlib, json, sys
-from collections import Counter
 from pathlib import Path
 import yaml
 
@@ -108,9 +107,9 @@ def build_records():
           "comment_count":raw.get("cc") if isinstance(raw.get("cc"),int) else None,
           "moderation_status":"unknown",
           "author":{"identity_status":"unresolved" if author_name else "not_exposed","display_name":author_name},
-          "legacy":{"source_date_projection":projection.get("dates",{}),"source_container":{"key":rel.get("commented_on_post_key"),"uri":rel.get("commented_on_post_uri"),"body_state":"unavailable"},"raw_non_body_projection":raw},
+          "legacy":{"source_date_projection":projection.get("dates",{}),"source_container":{"key":rel.get("commented_on_post_key"),"uri":rel.get("commented_on_post_uri"),"record_type":"source_record","disposition":"metadata_only_body_unavailable"},"raw_non_body_projection":raw},
           "source_ids":[{"source":SOURCE_REPOSITORY,"namespace":"build_permalink_key","value":key,"locator":projection.get("source",{}).get("payload_path","")}],
-          "provenance":{"origin":"legacy_migration","recorded_at":"2026-12-19T00:00:00Z","source_repository":SOURCE_REPOSITORY,"source_commit":SOURCE_COMMIT,"source_build_commit":BUILD_COMMIT,"source_path":projection.get("source",{}).get("payload_path",""),"mapping_rule_version":"discussion-canonicalization/1"}
+          "provenance":{"origin":"legacy_migration","recorded_at":"2026-12-19T00:00:00Z","extraction_run":"discussion-build-"+BUILD_COMMIT[:12],"source_repository":SOURCE_REPOSITORY,"source_commit":SOURCE_COMMIT,"source_build_commit":BUILD_COMMIT,"source_path":projection.get("source",{}).get("payload_path",""),"extractor_version":"discussion-draft-promoter/1","mapping_rule_version":"discussion-canonicalization/1"}
         }
         rows[key]=(record,body,path)
     roots=sum(1 for r,_,_ in rows.values() if r["comment_type"]=="topic")
