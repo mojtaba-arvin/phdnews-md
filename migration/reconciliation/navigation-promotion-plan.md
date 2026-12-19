@@ -44,3 +44,19 @@ The menu and icon records currently visible under `content/menus/` and `content/
 ## Completion evidence
 
 The navigation work is complete only when canonical YAML records and typed relationships exist under `database/`, generated indexes are deterministic, all source-backed destinations and icon mappings are accounted for, and validators/tests pass on the exact PR head. A staging report or an inventory count alone does not satisfy this gate.
+
+
+## Promotion result
+
+The deterministic canonical promoter is implemented in `scripts/promote_clean_navigation.py` and is run by the canonical database workflow. Its pinned inventory and validation results are:
+
+- Four canonical menu records containing all 47 source-derived items (9 primary, 28 footer, two header-social, and eight footer-action items).
+- All 24 active `NavItem` call sites represented with their source item path and the source active-path matching rule retained.
+- Visibility preserved as 40 active items and seven commented-out items.
+- All 34 internal menu destinations checked against the exact 421-file Build route manifest; no route-path exceptions remain.
+- 154 canonical icon records, one 154-entry icon map, and 193 typed relationships; all 68 used icon classes resolve to their exact source-backed icon record.
+- 10 explicit destination exceptions remain for the home/topics page targets because page-definition records are not yet part of the canonical database. Their source routes are present in the pinned Build and are retained without inventing target records.
+- One duplicate sibling-position group was normalized in stable extraction order; original positions remain in `legacy.source_position`.
+- Canonical schema/reference validation and deterministic promotion checks pass. The renderer-neutral projection tests cover nested menus, unresolved destinations, conditional visibility, and source active-path matching. The helper emits a typed tree and is not a website renderer.
+
+The source `content/` extraction records and pinned source snapshots remain unchanged.

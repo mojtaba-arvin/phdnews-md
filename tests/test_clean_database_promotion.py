@@ -44,6 +44,8 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "discussion-entry-v1.schema.json",
             "taxonomy-term-v1.schema.json",
             "relationship-v1.schema.json",
+            "menu-v1.schema.json", "icon-v1.schema.json",
+            "icon-map-v1.schema.json", "migration-exception-v1.schema.json",
         ):
             (self.root / "schemas/phdnews" / name).write_bytes((content.SCHEMAS / name).read_bytes())
         self.patchers = [

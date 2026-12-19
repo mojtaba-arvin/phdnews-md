@@ -22,6 +22,10 @@ SCHEMA_FILES = {
     "tag": "taxonomy-term-v1.schema.json",
     "topic": "taxonomy-term-v1.schema.json",
     "relationship": "relationship-v1.schema.json",
+    "menu": "menu-v1.schema.json",
+    "icon": "icon-v1.schema.json",
+    "icon_map": "icon-map-v1.schema.json",
+    "migration_exception": "migration-exception-v1.schema.json",
 }
 EDITABLE_ARTICLE_FIELDS = {
     "title", "excerpt", "summary", "published_at", "modified_at",
@@ -146,6 +150,13 @@ def reference_fields(record):
     refs = []
     for field in ("author_ids", "category_ids", "tag_ids", "topic_ids", "media_ids", "parent_ids"):
         refs.extend((field, value) for value in (record.get(field) or []))
+    if record.get("type") == "menu":
+        for item in record.get("items", []):
+            if item.get("icon_id"):
+                refs.append(("menu.icon_id", item["icon_id"]))
+    if record.get("type") == "icon_map":
+        for mapping in record.get("mappings", []):
+            refs.append(("icon_map.icon_id", mapping.get("icon_id")))
     for field in ("featured_media_id", "profile_media_id", "parent_id", "thread_root_id", "commented_on_id"):
         if record.get(field): refs.append((field, record[field]))
     author_id = (record.get("author") or {}).get("author_id")
@@ -166,7 +177,7 @@ def validate_references(record, records, path):
         "profile_media_id": "media_asset:", "seo.open_graph.image_id": "media_asset:",
         "seo.twitter.image_id": "media_asset:",
         "parent_id": "discussion_entry:", "thread_root_id": "discussion_entry:",
-        "author.author_id": "author:",
+        "author.author_id": "author:", "menu.icon_id": "icon:", "icon_map.icon_id": "icon:",
     }
     for field, target_id in reference_fields(record):
         target = records.get(target_id)
