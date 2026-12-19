@@ -81,7 +81,10 @@ def compare_route(route: dict[str, Any], source_root: Path) -> dict[str, Any]:
     seo = find_legacy_seo(payload)
     legacy_structured = None
     structured_valid: bool | None = None
-    if seo and isinstance(seo.get("sc"), dict) and seo["sc"].get("raw") not in (None, ""):
+    structured_raw_present = bool(
+        seo and isinstance(seo.get("sc"), dict) and seo["sc"].get("raw") not in (None, "")
+    )
+    if structured_raw_present:
         try:
             legacy_structured = json.loads(seo["sc"]["raw"])
             structured_valid = isinstance(legacy_structured, dict)
@@ -137,9 +140,11 @@ def compare_route(route: dict[str, Any], source_root: Path) -> dict[str, Any]:
 
     current_structured = route.get("structured_data")
     structured_equal = (
-        legacy_structured is None and current_structured is None
+        not structured_raw_present and current_structured is None
     ) or (
-        legacy_structured is not None
+        structured_raw_present
+        and structured_valid is True
+        and legacy_structured is not None
         and current_structured is not None
         and stable_json(legacy_structured) == stable_json(current_structured)
     )
@@ -237,7 +242,7 @@ def build_comparison(
         "target": {
             "repository": "mojtaba-arvin/phdnews-md",
             "route_metadata": "generated/seo/route-metadata.json",
-            "route_metadata_sha256": metadata.get("route_report_sha256"),
+            "route_report_sha256": metadata.get("route_report_sha256"),
         },
         "method": {
             "source_fields": {
@@ -272,6 +277,8 @@ def main() -> int:
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     metadata = json.loads(args.route_metadata.read_text(encoding="utf-8"))
     report = build_comparison(manifest, metadata, args.legacy_build_root, args.source_commit)
+    report["source"]["route_page_data_manifest_sha256"] = hashlib.sha256(args.manifest.read_bytes()).hexdigest()
+    report["target"]["route_metadata_file_sha256"] = hashlib.sha256(args.route_metadata.read_bytes()).hexdigest()
     rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.check:
         if not args.output.is_file() or args.output.read_text(encoding="utf-8") != rendered:
