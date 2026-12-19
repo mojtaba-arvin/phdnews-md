@@ -36,14 +36,15 @@
     "migration_exceptions": 0,
     "page_definitions": 2,
     "placements": 38,
-    "record_family_count": 704,
+    "record_family_count": 715,
     "relationship_count": 324,
     "responsive_contracts": 2,
+    "site_settings": 11,
     "tags": 255,
     "taxonomy_total": 268,
     "themes": 1,
-    "total_canonical_records_excluding_relationships": 704,
-    "total_canonical_records_including_relationships": 1028,
+    "total_canonical_records_excluding_relationships": 715,
+    "total_canonical_records_including_relationships": 1039,
     "total_canonical_relationships": 324,
     "type_counts": {
       "article": 33,
@@ -60,18 +61,19 @@
       "placement": 38,
       "relationship": 324,
       "responsive_contract": 2,
+      "site_setting": 11,
       "tag": 255,
       "theme": 1
     }
   },
   "checks": {
     "canonical_markdown_database": {
-      "record_family_count": 704,
+      "record_family_count": 715,
       "reference_errors": 0,
       "relationship_count": 324,
       "schema_errors": 0,
       "status": "passed",
-      "total_count": 1028,
+      "total_count": 1039,
       "type_counts": {
         "article": 33,
         "author": 3,
@@ -87,6 +89,7 @@
         "placement": 38,
         "relationship": 324,
         "responsive_contract": 2,
+        "site_setting": 11,
         "tag": 255,
         "theme": 1
       }
@@ -120,7 +123,7 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 679
+      "test_count": 680
     },
     "staged_additional_projection": {
       "creatives": 14,
