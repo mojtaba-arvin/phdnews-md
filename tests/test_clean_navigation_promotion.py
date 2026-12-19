@@ -27,12 +27,12 @@ class CleanNavigationPromotionTests(unittest.TestCase):
             report["canonical"]["unresolved_destination_exceptions"],
             len(report["unresolved_destinations"]),
         )
-        self.assertTrue(any(path.as_posix().startswith("database/records/navigation/menus/") for path in outputs))
+        self.assertTrue(any(path.relative_to(ROOT).as_posix().startswith("database/records/navigation/menus/") for path in outputs))
 
     def test_typed_relationships_are_generated_for_menu_icons_and_icon_map(self):
         report, outputs = build_plan()
         relationship_paths = [
-            path for path in outputs if path.as_posix().startswith("database/relationships/navigation/")
+            path for path in outputs if path.relative_to(ROOT).as_posix().startswith("database/relationships/navigation/")
         ]
         self.assertEqual(len(relationship_paths), report["canonical"]["typed_relationship_records"])
         self.assertGreater(len(relationship_paths), 154)
