@@ -629,8 +629,6 @@ def main():
                 raise PromotionError(f"refusing to overwrite differing canonical file: {path}")
             path.write_text(serialized, encoding="utf-8", newline="\n")
         REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        if REPORT_PATH.exists() and REPORT_PATH.read_text(encoding="utf-8") != report_text:
-            raise PromotionError(f"refusing to overwrite differing report: {REPORT_PATH}")
         REPORT_PATH.write_text(report_text, encoding="utf-8", newline="\n")
         print(json.dumps({"written_or_verified": len(outputs), "report": str(REPORT_PATH.relative_to(ROOT))}, ensure_ascii=False))
         return 0
