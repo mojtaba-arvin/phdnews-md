@@ -125,9 +125,18 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - All 34 internal destination paths were checked against the pinned 421-file Build route manifest. No route-path or icon exceptions remain.
 - The renderer-neutral projection helper preserves nested menus and source active-path matching without introducing Gatsby as a runtime dependency.
 
+## Design-system promotion — PR #216 (validated, pending merge)
+
+- Promoted 61 design tokens, one theme with mode `unknown`, two responsive contracts, and 83 typed design-system relationships.
+- The source audit covers 31 SCSS files (nine application, 22 vendor), the additional style module, and 13 Gatsby templates. It identifies 17 active width breakpoints, 25 active media rules, five commented-out rules, and three widths found only in commented rules.
+- Two staging records that mislabeled the 1300px page-container and 600px timeline-container Sass values as breakpoints are deduplicated into the existing sizing tokens.
+- Vendor files, the vendor reduced-motion query, commented rules, and component-specific literal declarations are explicitly excluded with evidence. No global spacing, radius, or shadow tokens and no dark/high-contrast theme variants are inferred.
+- PR branch acceptance inventory: 660 record-family records, 276 typed relationships, 936 total; zero schema errors and zero dangling references. The consolidated report distinguishes canonical records from legacy staging and the separate source graph projection.
+- Canonical workflow run #50436427280 passed all promotion, deterministic-check, validation, and test steps (642 tests). The acceptance report status is `passed_with_documented_exceptions`; ten migration exceptions and documented media fallbacks remain explicit.
+- PR #216 is awaiting merge; the `main` baseline above remains 789 records until that merge is complete.
+
 ## Current remaining gates — 2026-12-19
 
-- Design tokens, the legacy theme, and responsive contracts are the active next promotion gate under issue #152. The staged token set and source styles must be audited for category accuracy, all active media breakpoints, commented rules, and vendor exclusions before canonical promotion.
 - Advertising, site settings/page definitions, SEO, media delivery, component contracts, and the remaining taxonomy reconciliation are still independent workstreams; their staged records must not be mistaken for canonical data.
 - The CLI still lacks search/export and complete entity operations. Consumer conformance for a pinned database SHA remains unproven.
 - Branch cleanup issue #204 remains open: its three originally listed branches are absent, but two additional stale branches have been identified and the connected GitHub integration has no branch/ref deletion action.
