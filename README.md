@@ -85,6 +85,14 @@ Python 3 is required. Install test dependencies from `requirements-test.txt`.
 make test
 ```
 
+Canonical record search reads only `database/records/` and `database/relationships/`. It searches frontmatter and Markdown bodies case-insensitively, supports a record-type filter, and returns stable ID-ordered pages:
+
+```bash
+python3 scripts/phdnews_content.py search "research methods" --type article --page 1 --page-size 50
+```
+
+Search pagination is bounded to 1–100 records per page. The command does not search the extraction trees under `content/` or `relationships/`.
+
 Existing migration-output checks remain available:
 
 ```bash
