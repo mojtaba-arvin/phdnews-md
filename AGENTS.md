@@ -58,6 +58,8 @@ If Actions are disabled or unavailable, report that exact blocker; continue only
 
 For the complete ChatGPT/GitHub Connector procedure and GH-005 request contract, read [Gateway operation routing](docs/gateway-operation-routing.md) before any privileged operation. This is required agent guidance, not optional background reading.
 
+Before any privileged operation, also read `.github/agent-capabilities.md`, `.github/agent-gateway.json`, and `.github/agent-gateway-skill.json`. Load the canonical Gateway Skill only from the configured repository and immutable `gateway_ref`; verify that the Skill lock's `source.ref` and `version` match the locator before constructing a request.
+
 Important distinctions:
 - The installed target-local task-v1 workflow is only read-only inspect/test/build execution. It cannot delete refs or perform privileged administration.
 - The central Gateway Issue Inbox is a separate operator-owned repository and GitHub App. It is not automatically exposed as a ChatGPT tool/MCP server by the presence of these files.
