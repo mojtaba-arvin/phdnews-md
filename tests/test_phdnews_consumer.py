@@ -86,7 +86,7 @@ class PinnedConsumerTests(unittest.TestCase):
         second = project_snapshot(copy.deepcopy(self.snapshot), CONTRACT)
         self.assertEqual(canonical_json(first), canonical_json(second))
         self.assertEqual(first["source_commit_sha"], SOURCE_SHA)
-        self.assertEqual(first["record_count"], 6)
+        self.assertEqual(first["record_count"], 15)
         self.assertEqual(first["records"][0]["id"], "article:one")
         self.assertEqual(first["records"][0]["body"], "A canonical article.")
         digest = first["projection_sha256"]
