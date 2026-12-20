@@ -87,3 +87,8 @@ These are repository-owned adapter semantics and local test fixtures, not claims
 - `schemas/phdnews/subscription-form-v1.schema.json` validates the repository-owned descriptor for the observed native POST/new-tab/required-email form. It does not describe or simulate the provider's response.
 
 The test suite validates builder output against these schemas and rejects unsafe/unsupported shapes. Provider confirmation and provider-error semantics remain unverified and deliberately outside the schema.
+
+
+## Scope boundary for issue #147
+
+This increment provides a tested local request envelope, response-envelope minimum, submission state controller, and native subscription form descriptor. It does not claim that the remote worker's full response or retry/idempotency behavior is known, and it does not emulate provider confirmation/error responses as if they were production behavior. Issue #147 remains open for evidence-backed runtime integration and any provider behavior that can be verified without requiring external operator credentials.

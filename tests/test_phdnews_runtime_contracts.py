@@ -96,6 +96,30 @@ class CommentRequestContractTests(unittest.TestCase):
 
 
 class CommentSubmissionStateTests(unittest.TestCase):
+
+    def test_invalid_input_never_calls_transport_and_keeps_editor_text(self):
+        calls = []
+        controller = CommentSubmissionController(lambda payload: calls.append(payload))
+        self.assertEqual(controller.submit(post_key="post-1", text=""), "invalid_input")
+        self.assertEqual(calls, [])
+        self.assertEqual(controller.text, "")
+        self.assertEqual(controller.error, "invalid_input")
+        self.assertFalse(controller.sending)
+
+    def test_transport_exception_preserves_editor_text_without_automatic_retry(self):
+        calls = []
+
+        def transport(_payload):
+            calls.append("called")
+            raise RuntimeError("transport unavailable")
+
+        controller = CommentSubmissionController(transport)
+        self.assertEqual(controller.submit(post_key="post-1", text="retain me"), "network_error")
+        self.assertEqual(calls, ["called"])
+        self.assertEqual(controller.text, "retain me")
+        self.assertEqual(controller.error, "network_error")
+        self.assertFalse(controller.sending)
+
     def test_application_failure_preserves_editor_text_and_clears_sending(self):
         controller = CommentSubmissionController(lambda _payload: {"hasError": True})
         result = controller.submit(post_key="post-1", text="keep this")
