@@ -155,7 +155,7 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["canonical_records"]["site_settings"], 11)
         self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 717)
         self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 326)
-        self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 1039)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 1043)
         self.assertEqual(report["source_graph_relationship_indexes"]["canonical_unique_edges"], 923)
         self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "passed")
         self.assertEqual(report["checks"]["design_system_promotion"]["status"], "passed")

@@ -53,6 +53,104 @@ def git_blob_sha1(path: Path) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 
+def build_vazir_font_records(root: Path, manifest: dict) -> tuple[list[dict], dict[str, dict], list[str]]:
+    errors: list[str] = []
+    source = manifest.get("source", {})
+    license_info = manifest.get("license", {})
+    license_path = root / str(license_info.get("file", ""))
+    if source.get("repository") != "rastikerdar/vazirmatn" or source.get("tag_signature") != "unsigned":
+        errors.append("Vazir source pin or unsigned-tag status is missing")
+    if not license_path.is_file():
+        errors.append("Vazir OFL license file is missing")
+    else:
+        license_text = license_path.read_text(encoding="utf-8")
+        if "SIL OPEN FONT LICENSE Version 1.1" not in license_text or license_info.get("name") != "SIL Open Font License 1.1":
+            errors.append("Vazir OFL 1.1 license text does not match the manifest")
+    sums_path = root / str(manifest.get("sha256_manifest", ""))
+    expected_sums = {}
+    if not sums_path.is_file():
+        errors.append("Vazir SHA-256 manifest is missing")
+    else:
+        for line in sums_path.read_text(encoding="utf-8").splitlines():
+            parts = line.split(maxsplit=1)
+            if len(parts) == 2:
+                expected_sums[parts[1].strip()] = parts[0]
+    records: list[dict] = []
+    files_by_name: dict[str, dict] = {}
+    for face in manifest.get("faces", []):
+        variants = []
+        for item in face.get("files", []):
+            relative_path = item.get("path", "")
+            path = root / relative_path
+            if not path.is_file():
+                errors.append(f"Vazir font file is missing: {relative_path}")
+                continue
+            data = path.read_bytes()
+            actual_sha256 = hashlib.sha256(data).hexdigest()
+            actual_blob_sha1 = git_blob_sha1(path)
+            if len(data) != item.get("byte_size"):
+                errors.append(f"Vazir font byte-size mismatch: {relative_path}")
+            if actual_sha256 != item.get("sha256") or expected_sums.get(path.name) != actual_sha256:
+                errors.append(f"Vazir font SHA-256 mismatch: {relative_path}")
+            if actual_blob_sha1 != item.get("git_blob_sha1"):
+                errors.append(f"Vazir font Git blob SHA-1 mismatch: {relative_path}")
+            variants.append({
+                "rendition": item.get("format"),
+                "asset_path": relative_path,
+                "mime_type": item.get("mime_type"),
+                "byte_size": len(data),
+                "git_blob_sha1": actual_blob_sha1,
+                "sha256": actual_sha256,
+            })
+            files_by_name[path.name] = {
+                **item,
+                "asset_path": relative_path,
+                "media_asset_id": face.get("media_asset_id"),
+                "face_name": face.get("name"),
+            }
+        primary = next((item for item in face.get("files", []) if item.get("format") == "woff2"), None)
+        if not primary:
+            errors.append(f"Vazir face has no preferred WOFF2 rendition: {face.get('name')}")
+            continue
+        records.append({
+            "id": face["media_asset_id"],
+            "type": "media_asset",
+            "schema_version": 1,
+            "media_type": "font",
+            "asset_path": primary["path"],
+            "original_filename": Path(primary["path"]).name,
+            "mime_type": primary["mime_type"],
+            "byte_size": primary["byte_size"],
+            "git_blob_sha1": primary["git_blob_sha1"],
+            "sha256": primary["sha256"],
+            "source_url": primary["source_url"],
+            "variants": variants,
+            "rights": {
+                "license": license_info["name"],
+                "owner": license_info["copyright"],
+                "permission_status": "verified",
+                "notes": "Unmodified OFL-licensed font binaries. Exact license text is included with the assets; the upstream tag is unsigned and the source commit plus file digests are pinned.",
+            },
+            "provenance": {
+                "origin": "editorial",
+                "recorded_at": manifest["recorded_at"],
+                "source_repository": source["repository"],
+                "source_commit": source["commit"],
+                "source_path": "dist/" + Path(primary["path"]).name,
+                "extractor_version": "phdnews-font-asset-vendor/1",
+                "mapping_rule_version": "font-family-to-media-asset/1",
+                "notes": [
+                    "Upstream tag: v30.1.0; tag signature is unsigned.",
+                    "All four variants match upstream Git blob SHA-1 values and independently verified SHA-256 digests.",
+                    "Only the Regular and Bold faces are referenced by the preserved site configuration.",
+                ],
+            },
+        })
+    if len(records) != 2 or len(files_by_name) != 8:
+        errors.append(f"Vazir manifest must produce two faces and eight binary variants; found {len(records)} faces and {len(files_by_name)} files")
+    return records, files_by_name, errors
+
+
 def media_type_for_mime(mime_type: str | None) -> str:
     value = (mime_type or "").lower()
     if value.startswith("image/"):
@@ -518,12 +616,13 @@ def promote() -> tuple[dict[str, str], dict]:
         record_paths[record["id"]] = path
 
     def add_exception(exception_id: str, subject_id: str, field_path: str, disposition: str,
-                      resolution_status: str, reason: str, source_path: str, evidence: list[dict]):
+                      resolution_status: str, reason: str, source_path: str, evidence: list[dict],
+                      provenance_override: dict | None = None):
         record = {
             "id": "migration_exception:" + exception_id, "type": "migration_exception", "schema_version": 1,
             "subject_id": subject_id, "field_path": field_path, "disposition": disposition,
             "resolution_status": resolution_status, "reason": reason, "evidence": evidence,
-            "provenance": source_provenance(source_path),
+            "provenance": provenance_override or source_provenance(source_path),
         }
         add_record(record, "migration-exception-v1.schema.json", "exceptions", exception_id)
 
@@ -531,6 +630,20 @@ def promote() -> tuple[dict[str, str], dict]:
     remote_report = load_json(ROOT / "migration/inventory/assets/remote-creative-asset-snapshot.json")
     media_records, media_ids_by_url, media_errors, media_counts = build_content_media_records(fallback_report, remote_report)
     errors.extend(media_errors)
+    vazir_manifest = load_json(ROOT / "assets/fonts/vazir/manifest.json")
+    vazir_records, vazir_files_by_name, vazir_errors = build_vazir_font_records(ROOT, vazir_manifest)
+    errors.extend(vazir_errors)
+    media_records.extend(vazir_records)
+    unresolved_font_urls = []
+    resolved_font_urls = set()
+    for url in remote_report.get("unresolved_external_fonts", []):
+        filename = unquote(urlsplit(url).path).rsplit("/", 1)[-1]
+        font_file = vazir_files_by_name.get(filename)
+        if font_file:
+            media_ids_by_url[url] = font_file["media_asset_id"]
+            resolved_font_urls.add(url)
+        else:
+            unresolved_font_urls.append(url)
     for record in media_records:
         add_record(record, "media-asset-v1.schema.json", "media-assets", record["id"].split(":", 1)[1])
 
@@ -941,7 +1054,7 @@ def promote() -> tuple[dict[str, str], dict]:
     relationship_by_id = {}
 
     def link(source_id: str, source_type: str, relation: str, target_id: str, target_type: str,
-             source_path: str, metadata: dict):
+             source_path: str, metadata: dict, provenance_override: dict | None = None):
         source, target = all_records.get(source_id), all_records.get(target_id)
         if not source or source.get("type") != source_type or not target or target.get("type") != target_type:
             errors.append(f"unresolved additional relationship endpoint: {source_id} -{relation}-> {target_id}")
@@ -950,16 +1063,19 @@ def promote() -> tuple[dict[str, str], dict]:
             {"id": source_id, "type": source_type}, relation,
             {"id": target_id, "type": target_type}, metadata, source_path,
         )
+        if provenance_override:
+            record["provenance"] = provenance_override
         prior = relationship_by_id.get(record["id"])
         if prior:
             prior["relationship_metadata"].setdefault("observations", []).append(dict(metadata))
             files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(prior)
-            return
+            return record["id"]
         record["relationship_metadata"] = {**metadata, "observations": [dict(metadata)]}
         validate_record(record, schemas["relationship-v1.schema.json"], registry, record["id"])
         relationship_by_id[record["id"]] = record
         relationship_records.append(record)
         files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(record)
+        return record["id"]
 
     for menu in menu_records:
         for item in menu["items"]:
@@ -1104,6 +1220,35 @@ def promote() -> tuple[dict[str, str], dict]:
 
     for token in design_tokens:
         add_record(token, "design-token-v1.schema.json", "design-tokens", token["id"].split(":", 1)[1])
+    font_provenance = {
+        "origin": "editorial",
+        "recorded_at": vazir_manifest["recorded_at"],
+        "extractor_version": "phdnews-font-asset-vendor/1",
+        "mapping_rule_version": "font-family-to-media-asset/1",
+        "notes": ["Links the preserved Vazir font-family token to exact local Regular and Bold font faces."],
+    }
+    vazir_token = all_records.get("design_token:font-family.vazir")
+    if not vazir_token:
+        errors.append("canonical Vazir font-family design token is missing")
+    else:
+        for face in vazir_manifest.get("faces", []):
+            actual_relationship_id = link(
+                vazir_token["id"], "design_token", "uses_font_face",
+                face["media_asset_id"], "media_asset", "assets/fonts/vazir/manifest.json",
+                {
+                    "font_face": face["name"],
+                    "font_weight": face["weight"],
+                    "css_weight": face["css_weight"],
+                    "font_style": face["style"],
+                    "font_display": face["font_display"],
+                    "css_path": vazir_manifest["css_path"],
+                    "manifest_path": "assets/fonts/vazir/manifest.json",
+                    "preferred_format": "woff2",
+                },
+                provenance_override=font_provenance,
+            )
+            if face.get("relationship_id") and actual_relationship_id != face["relationship_id"]:
+                errors.append(f"Vazir font relationship ID mismatch for {face['name']}")
     theme = {
         "id": "theme:legacy-default", "type": "theme", "schema_version": 1,
         "name": "Legacy PhDNews default theme", "mode": "unknown",
@@ -1134,13 +1279,28 @@ def promote() -> tuple[dict[str, str], dict]:
               "digest": item["destination_blob_sha"], "note": item["browser_coverage"]}],
         )
     for index, url in enumerate(remote_report.get("unresolved_external_fonts", []), 1):
-        add_exception(
-            "external-font-" + stable_suffix(url, 12), "site_setting:external-font-urls",
-            "value[" + str(index - 1) + "]", "unavailable", "open",
-            "The source references this external font URL, but no pinned local binary and digest are available.",
-            "migration/inventory/assets/remote-creative-asset-snapshot.json",
-            [{"locator": url, "note": "external font URL; local binary unavailable"}],
-        )
+        filename = unquote(urlsplit(url).path).rsplit("/", 1)[-1]
+        font_file = vazir_files_by_name.get(filename)
+        if font_file:
+            add_exception(
+                "external-font-" + stable_suffix(url, 12), "site_setting:external-font-urls",
+                "value[" + str(index - 1) + "]", "unavailable", "resolved",
+                "The original external font URL is superseded by the exact locally vendored binary; the face is linked to the canonical Vazir font-family token.",
+                "assets/fonts/vazir/manifest.json",
+                [
+                    {"locator": url, "note": "Original external font URL retained as migration evidence; no remote runtime dependency remains."},
+                    {"locator": font_file["asset_path"], "digest": font_file["sha256"], "note": f"Exact upstream v30.1.0 bytes; Git blob SHA-1 {font_file['git_blob_sha1']}; OFL 1.1."},
+                ],
+                provenance_override=font_provenance,
+            )
+        else:
+            add_exception(
+                "external-font-" + stable_suffix(url, 12), "site_setting:external-font-urls",
+                "value[" + str(index - 1) + "]", "unavailable", "open",
+                "The source references this external font URL and no exact local binary is present in the pinned asset manifest.",
+                "migration/inventory/assets/remote-creative-asset-snapshot.json",
+                [{"locator": url, "note": "external font URL; local binary unavailable"}],
+            )
     add_exception(
         "author-identities-unresolved", "author:unresolved-graphql-identities",
         "legacy.graphql_author_projection", "unresolved", "open",
@@ -1298,8 +1458,11 @@ def promote() -> tuple[dict[str, str], dict]:
             "missing_exact_paths": media_summary.get("missing_exact_paths", 0),
             "verified_same_identity_fallbacks": media_summary.get("verified_same_identity_alternate_renditions", 0),
             "webp_only_fallbacks": media_summary.get("webp_only_fallbacks", 0),
-            "external_fonts_unresolved": len(remote_report.get("unresolved_external_fonts", [])),
-            "blob_validation_errors": len(media_errors),
+            "external_fonts_unresolved": len(unresolved_font_urls),
+            "external_fonts_resolved": len(resolved_font_urls),
+            "vazir_font_faces": len(vazir_manifest.get("faces", [])),
+            "vazir_font_binary_variants": sum(len(face.get("files", [])) for face in vazir_manifest.get("faces", [])),
+            "blob_validation_errors": len(media_errors) + len(vazir_errors),
         },
         "design": {
             "design_token_records": len(design_tokens), "theme_records": 1,
@@ -1313,6 +1476,7 @@ def promote() -> tuple[dict[str, str], dict]:
             "canonical_records": sum(1 for item in new_records if item["type"] == "migration_exception"),
             "open": sum(1 for item in new_records if item["type"] == "migration_exception" and item.get("resolution_status") == "open"),
             "accepted": sum(1 for item in new_records if item["type"] == "migration_exception" and item.get("resolution_status") == "accepted"),
+            "resolved": sum(1 for item in new_records if item["type"] == "migration_exception" and item.get("resolution_status") == "resolved"),
         },
         "relationships": {
             "canonical_records": len(relationship_records), "relationship_type_counts": relationship_counts,

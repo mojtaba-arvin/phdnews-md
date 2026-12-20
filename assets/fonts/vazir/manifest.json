@@ -23,7 +23,7 @@
       "style": "normal",
       "font_display": "swap",
       "media_asset_id": "media_asset:vazir-regular",
-      "relationship_id": "relationship:vazir-regular-face",
+      "relationship_id": "relationship:26e3143e7602748732f49928",
       "files": [
         {
           "format": "eot",
@@ -70,7 +70,7 @@
       "style": "normal",
       "font_display": "swap",
       "media_asset_id": "media_asset:vazir-bold",
-      "relationship_id": "relationship:vazir-bold-face",
+      "relationship_id": "relationship:8306539799b659a1eda5d606",
       "files": [
         {
           "format": "eot",
@@ -111,5 +111,6 @@
       ]
     }
   ],
-  "scope_note": "The preserved site configuration references only the Regular and Bold faces. Other weights present in the upstream package are not inferred or vendored."
+  "scope_note": "The preserved site configuration references only the Regular and Bold faces. Other weights present in the upstream package are not inferred or vendored.",
+  "recorded_at": "2026-12-20T10:57:33+04:00"
 }

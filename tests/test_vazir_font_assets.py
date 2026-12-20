@@ -15,7 +15,7 @@ ASSET_DIR = ROOT / "assets/fonts/vazir"
 
 def read_frontmatter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\\n"):
+    if not text.startswith("---\n"):
         raise AssertionError(f"missing frontmatter: {path}")
     _, frontmatter, _body = text.split("---", 2)
     return yaml.safe_load(frontmatter)
@@ -94,7 +94,7 @@ class VazirFontAssetTests(unittest.TestCase):
             self.assertEqual(media["rights"]["license"], "SIL Open Font License 1.1")
             self.assertEqual(media["rights"]["permission_status"], "verified")
             self.assertEqual({v["asset_path"] for v in media["variants"]}, {v["path"] for v in face["files"]})
-            relationship = read_frontmatter(ROOT / "database/relationships/media" / f"vazir-{face['name']}-face.md")
+            relationship = read_frontmatter(ROOT / "database/relationships/presentation" / (face["relationship_id"].split(":", 1)[1] + ".md"))
             self.assertEqual(relationship["relationship_type"], "uses_font_face")
             self.assertEqual(relationship["from"]["id"], "design_token:font-family.vazir")
             self.assertEqual(relationship["to"]["id"], face["media_asset_id"])
