@@ -217,7 +217,10 @@
     "incoming": [
       "relationship:c40aaef04e600a5d1dc4177b"
     ],
-    "outgoing": []
+    "outgoing": [
+      "relationship:26e3143e7602748732f49928",
+      "relationship:8306539799b659a1eda5d606"
+    ]
   },
   "design_token:sass.actions-buttons-z-index": {
     "incoming": [
@@ -1652,6 +1655,18 @@
   "media_asset:remote-f6a80c6ec6ceab78fbb9": {
     "incoming": [
       "relationship:50c47d736790de6a127803f8"
+    ],
+    "outgoing": []
+  },
+  "media_asset:vazir-bold": {
+    "incoming": [
+      "relationship:8306539799b659a1eda5d606"
+    ],
+    "outgoing": []
+  },
+  "media_asset:vazir-regular": {
+    "incoming": [
+      "relationship:26e3143e7602748732f49928"
     ],
     "outgoing": []
   },

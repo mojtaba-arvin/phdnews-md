@@ -29,6 +29,7 @@
       }
     ],
     "extraction_rule": "font_family"
-  }
+  },
+  "description": "The Vazir family is delivered locally via assets/fonts/vazir/font-face.css. Regular (400) and bold (700) faces are represented by media_asset:vazir-regular and media_asset:vazir-bold; all four formats per face are recorded in assets/fonts/vazir/manifest.json."
 }
 ---

@@ -71,6 +71,31 @@ def source_provenance(source_path: str):
     }
 
 
+def safe_design_token_provenance_upgrade(previous: dict, current: dict) -> bool:
+    """Allow only the pinned canonical-to-design-system provenance refinement."""
+    if previous.get("type") != "design_token" or current.get("type") != "design_token":
+        return False
+    previous_fields = {key: value for key, value in previous.items() if key != "provenance"}
+    current_fields = {key: value for key, value in current.items() if key != "provenance"}
+    if previous_fields != current_fields:
+        return False
+    old = previous.get("provenance")
+    new = current.get("provenance")
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return False
+    stable_source_fields = ("source_repository", "source_commit", "source_build_commit", "source_path")
+    return (
+        old.get("origin") == new.get("origin") == "legacy_migration"
+        and all(old.get(key) == new.get(key) for key in stable_source_fields)
+        and old.get("extractor_version") == "canonical-markdown-promoter/1"
+        and old.get("mapping_rule_version") == "build-to-canonical/1"
+        and new.get("recorded_at") == RECORDED_AT
+        and new.get("extraction_run") == "phdnews-design-system-promotion-build-31e75b2f"
+        and new.get("extractor_version") == "clean-design-system-promoter/1"
+        and new.get("mapping_rule_version") == "design-system-to-canonical/1"
+    )
+
+
 def canonical_path(record: dict) -> Path:
     kind, suffix = record["id"].split(":", 1)
     folders = {
@@ -280,7 +305,12 @@ def build_plan():
             if prior[1] != path:
                 raise PromotionError(f"canonical record path drift for {record['id']}: {prior[1]} != {path}")
             if not path.exists() or path.read_text(encoding="utf-8") != serialized:
-                raise PromotionError(f"refusing to overwrite differing canonical record: {record['id']}")
+                safe_upgrade = (
+                    prior[2].rstrip() == body.rstrip()
+                    and safe_design_token_provenance_upgrade(prior[0], record)
+                )
+                if not safe_upgrade:
+                    raise PromotionError(f"refusing to overwrite differing canonical record: {record['id']}")
         elif path.exists() and path.read_text(encoding="utf-8") != serialized:
             raise PromotionError(f"refusing to overwrite differing canonical file: {path}")
         outputs[path] = serialized

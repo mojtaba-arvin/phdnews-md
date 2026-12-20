@@ -3,8 +3,8 @@
   "counts": {
     "articles": 33,
     "authors": 3,
-    "media_reference_records": 78,
-    "schema_validated_staged_records": 114,
+    "media_reference_records": 80,
+    "schema_validated_staged_records": 116,
     "taxonomy_reference_records": 268
   },
   "reference_errors": [],
