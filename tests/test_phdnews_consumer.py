@@ -106,11 +106,11 @@ class PinnedConsumerTests(unittest.TestCase):
         duplicate = copy.deepcopy(self.snapshot)
         duplicate["records"].append(copy.deepcopy(duplicate["records"][-1]))
         duplicate["record_count"] += 1
-        with self.assertRaisesRegex(ConsumerError, "record_type_counts"):
+        with self.assertRaisesRegex(ConsumerError, "duplicate canonical record ID"):
             project_snapshot(duplicate, CONTRACT)
         mismatch = copy.deepcopy(self.snapshot)
         mismatch["records"][0]["id"] = "article:other"
-        with self.assertRaisesRegex(ConsumerError, "Envelope ID"):
+        with self.assertRaisesRegex(ConsumerError, "record envelope ID"):
             project_snapshot(mismatch, CONTRACT)
 
     def test_invalid_source_sha_is_rejected(self):
