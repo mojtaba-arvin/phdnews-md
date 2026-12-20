@@ -6,8 +6,8 @@
     "legacy_staged_theme_records": 1,
     "placement_records": 38,
     "site_setting_records": 28,
-    "staged_additional_records_excluding_relationships": 381,
-    "staged_relationship_records": 294
+    "staged_additional_records_excluding_relationships": 383,
+    "staged_relationship_records": 296
   },
   "advertising_inventory": {
     "active_component_call_sites": 29,
@@ -31,21 +31,21 @@
     "discussions": 45,
     "icon_maps": 1,
     "icons": 154,
-    "media_assets": 78,
+    "media_assets": 80,
     "menus": 4,
     "migration_exceptions": 0,
     "page_definitions": 2,
     "placements": 38,
-    "record_family_count": 715,
-    "relationship_count": 324,
+    "record_family_count": 717,
+    "relationship_count": 326,
     "responsive_contracts": 2,
     "site_settings": 11,
     "tags": 255,
     "taxonomy_total": 268,
     "themes": 1,
-    "total_canonical_records_excluding_relationships": 715,
-    "total_canonical_records_including_relationships": 1039,
-    "total_canonical_relationships": 324,
+    "total_canonical_records_excluding_relationships": 717,
+    "total_canonical_records_including_relationships": 1043,
+    "total_canonical_relationships": 326,
     "type_counts": {
       "article": 33,
       "author": 3,
@@ -55,11 +55,11 @@
       "discussion_entry": 45,
       "icon": 154,
       "icon_map": 1,
-      "media_asset": 78,
+      "media_asset": 80,
       "menu": 4,
       "page_definition": 2,
       "placement": 38,
-      "relationship": 324,
+      "relationship": 326,
       "responsive_contract": 2,
       "site_setting": 11,
       "tag": 255,
@@ -68,12 +68,12 @@
   },
   "checks": {
     "canonical_markdown_database": {
-      "record_family_count": 715,
+      "record_family_count": 717,
       "reference_errors": 0,
-      "relationship_count": 324,
+      "relationship_count": 326,
       "schema_errors": 0,
       "status": "passed",
-      "total_count": 1039,
+      "total_count": 1043,
       "type_counts": {
         "article": 33,
         "author": 3,
@@ -83,11 +83,11 @@
         "discussion_entry": 45,
         "icon": 154,
         "icon_map": 1,
-        "media_asset": 78,
+        "media_asset": 80,
         "menu": 4,
         "page_definition": 2,
         "placement": 38,
-        "relationship": 324,
+        "relationship": 326,
         "responsive_contract": 2,
         "site_setting": 11,
         "tag": 255,
@@ -123,17 +123,17 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 742
+      "test_count": 721
     },
     "staged_additional_projection": {
       "creatives": 14,
       "design_tokens": 46,
       "icons": 154,
-      "media_assets": 78,
+      "media_assets": 80,
       "menus": 4,
       "placements": 38,
       "reference_errors": 0,
-      "schema_validated_records": 675,
+      "schema_validated_records": 679,
       "status": "passed"
     },
     "taxonomy_drafts": {
@@ -200,7 +200,8 @@
   "exception_counts": {
     "accepted": 5,
     "canonical_records": 15,
-    "open": 10
+    "open": 2,
+    "resolved": 8
   },
   "explicit_identity_and_source_boundaries": {
     "ad13_active_placement_unconfirmed": true,
@@ -208,7 +209,7 @@
     "author_identity_basis": "explicit JSON-LD Person @id",
     "campaign_records_not_inferred": 0,
     "discussion_author_ids_linked_by_name": 0,
-    "external_fonts_unresolved": 8,
+    "external_fonts_unresolved": 0,
     "missing_exact_media_variants": 3,
     "same_identity_media_fallbacks_verified": 3,
     "special_discussion_container_body": "unavailable_in_pinned_build",
@@ -219,11 +220,14 @@
   "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",
   "media_inventory": {
     "blob_validation_errors": 0,
-    "canonical_records": 78,
+    "canonical_records": 80,
     "content_media_source_paths": 277,
-    "external_fonts_unresolved": 8,
+    "external_fonts_resolved": 8,
+    "external_fonts_unresolved": 0,
     "missing_exact_paths": 3,
     "remote_creative_assets": 30,
+    "vazir_font_binary_variants": 8,
+    "vazir_font_faces": 2,
     "verified_same_identity_fallbacks": 3,
     "webp_only_fallbacks": 1
   },
@@ -249,7 +253,7 @@
     "canonical_unique_edges": 923,
     "forward_sources": 346,
     "index_files": 8,
-    "presentation_relationships": 294,
+    "presentation_relationships": 296,
     "reverse_targets": 324
   },
   "source_validation": {
@@ -268,6 +272,7 @@
     "migration/reports/canonical-database-exceptions.jsonl",
     "migration/reports/author-identity-candidates.jsonl",
     "migration/reports/additional-canonical-promotion.json",
+    "migration/reports/vazir-font-asset-promotion.json",
     "migration/reconciliation/clean-database-promotion.json",
     "migration/reconciliation/discussion-promotion-report.json",
     "migration/reconciliation/navigation-promotion-report.json",
