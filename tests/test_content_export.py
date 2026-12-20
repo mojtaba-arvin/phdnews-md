@@ -85,7 +85,7 @@ class CanonicalExportTests(unittest.TestCase):
             ],
         )
         self.assertEqual(document["body_grammar_versions"], [1])
-        self.assertEqual(document["records"][0]["body"], "Article body.\\n")
+        self.assertEqual(document["records"][0]["body"], "Article body.\n")
 
     def test_export_rejects_dirty_canonical_inputs(self):
         args = Namespace(source_sha=SOURCE_SHA, output="-")
@@ -95,7 +95,7 @@ class CanonicalExportTests(unittest.TestCase):
             ),
             subprocess.CompletedProcess(
                 args=["git", "status"], returncode=0,
-                stdout=" M database/records/articles/example.md\\n", stderr=""
+                stdout=" M database/records/articles/example.md\n", stderr=""
             ),
         ]):
             with self.assertRaisesRegex(content.ContentError, "uncommitted or untracked"):
