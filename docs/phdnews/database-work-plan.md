@@ -144,11 +144,21 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 - Canonical workflow run #50436427280 passed all promotion, deterministic-check, validation, and test steps (642 tests). The acceptance report status is `passed_with_documented_exceptions`; ten migration exceptions and documented media fallbacks remain explicit.
 - PR #216 merged as `a994b2f968e2c1b77b054b3d529ac640e774a77e`. The consolidated acceptance report now records 936 canonical records, 660 record-family records, 276 typed relationships, zero schema errors, and zero dangling references.
 
-## Current remaining gates — 2026-12-19
+## Current verified baseline — 2026-12-20
 
-- Site settings, media delivery, component contracts, and the remaining taxonomy reconciliation are still independent workstreams; their staged records must not be mistaken for canonical data.
-- The CLI still lacks search/export and complete entity operations. Consumer conformance for a pinned database SHA remains unproven.
-- Branch cleanup issue #204 remains open: its three originally listed branches are absent, but two additional stale branches have been identified and the connected GitHub integration has no branch/ref deletion action.
+- Default branch: `main`, exact head `e96f6192887f0467fd6c766e0857b6869c446aaf`.
+- The canonical database README reports 715 record-family records and 324 typed relationships (1,039 typed records total). This supersedes the earlier PR #237-era inventory figures above; those historical figures are retained as a dated checkpoint, not the current count.
+- Canonical article, author, media, taxonomy, discussion, navigation, design, advertising, and selected site-setting records are present. The latest merged media-rendering increment is PR #256; its canonical database workflow and repository-policy runs both passed on the merged head.
+- Gatsby remains migration evidence only; the canonical Markdown database remains renderer-independent. Do not treat extraction-shaped `content/` or `relationships/` data as curated canonical records.
+
+## Current remaining gates — 2026-12-20
+
+- **Taxonomy reconciliation:** Issues #136 and #137 remain open. Complete byte-faithful materialization of the 298 route payloads and disposition of all 691 membership edges; preserve unavailable/ambiguous cases explicitly and never infer WordPress IDs.
+- **External assets:** Issue #146 remains open for the eight unresolved Vazir font variants and source/license provenance. Resolve exact binaries and usage where available; otherwise retain exact exceptions without unsupported license claims.
+- **Runtime contracts:** Issues #147 and #148 remain open. Implement the repository-owned comment/reply and subscription-provider contracts, then reconstruct the local/self-hosted PWA, download/copy/share, and failure-state behavior from preserved source evidence. External credentials are not assumed.
+- **Database operations:** Search/export, broader entity create/update operations, optimistic concurrency, and complete PR-based writes remain unfinished. Keep all canonical writes scoped to `database/records/` and `database/relationships/`.
+- **Consumer conformance:** A pinned-SHA consumer adapter and conformance proof remain outstanding. Any Fastfeed/Astra adapter is separate from the canonical database and must not introduce Gatsby runtime dependence.
+- **Branch lifecycle:** Issue #204 is closed as completed. Its 14-ref cleanup batch and the two final superseded refs were retired through guarded Gateway operations. A fresh live inventory on 2026-12-20 returned exactly one remote branch (`main`; page 2 empty), zero open PRs (page 2 empty), and no non-default branch to merge or delete. The default head remains unchanged during this reconciliation. Do not reopen cleanup solely because the historical branch list in older checkpoints is stale.
 
 
 ## Home and topics page-definition promotion — PR #237
