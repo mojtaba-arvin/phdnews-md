@@ -59,6 +59,12 @@ class CommentRequestContractTests(unittest.TestCase):
         )
         self.assertEqual(payload["t0"], "tag-name")
 
+    def test_missing_required_fields_and_invalid_types_are_rejected(self):
+        for payload in ({"t": "x"}, {"p": "post-1"}, {"p": 1, "t": "x"}, {"p": "post-1", "t": 1}):
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    validate_comment_request(payload)
+
     def test_unknown_fields_and_invalid_optional_values_are_rejected(self):
         with self.assertRaises(ValueError):
             validate_comment_request({"p": "post-1", "t": "x", "unexpected": True})
