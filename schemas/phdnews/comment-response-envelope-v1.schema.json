@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojtaba-arvin/phdnews-md/blob/main/schemas/phdnews/comment-response-envelope-v1.schema.json",
+  "title": "Minimal observed comment response envelope",
+  "description": "Only the object envelope and optional hasError truthiness branch are source-observed. Other fields and hasError's type are deliberately unspecified.",
+  "type": "object",
+  "properties": {
+    "hasError": {}
+  },
+  "additionalProperties": true
+}

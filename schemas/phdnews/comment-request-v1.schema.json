@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojtaba-arvin/phdnews-md/blob/main/schemas/phdnews/comment-request-v1.schema.json",
+  "title": "Source-observed comment request envelope",
+  "description": "Validates the client-side JSON body only; it does not assert worker authentication, persistence, moderation, or server idempotency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "p",
+    "t"
+  ],
+  "properties": {
+    "p": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Post key; the client uses the observed fallback when absent."
+    },
+    "t": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280,
+      "description": "Exact editor text; no trimming is implied."
+    },
+    "c": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional parent permalink key; omitted when absent or equal to no."
+    },
+    "t0": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional default tag name."
+    }
+  }
+}

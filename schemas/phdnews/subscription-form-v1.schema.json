@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojtaba-arvin/phdnews-md/blob/main/schemas/phdnews/subscription-form-v1.schema.json",
+  "title": "Local subscription form descriptor",
+  "description": "Validates the repository-owned representation of the observed native provider form; it does not describe provider responses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "method",
+    "action",
+    "target",
+    "fields"
+  ],
+  "properties": {
+    "method": {
+      "const": "POST"
+    },
+    "action": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "target": {
+      "const": "_blank"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "required",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "const": "email"
+          },
+          "type": {
+            "const": "email"
+          },
+          "required": {
+            "const": true
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

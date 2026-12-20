@@ -1,5 +1,11 @@
+import json
 import threading
 import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, ValidationError
+
+ROOT = Path(__file__).resolve().parents[1]
 
 from scripts.phdnews_runtime_contracts import (
     COMMENT_POST_KEY_FALLBACK,
@@ -189,6 +195,66 @@ class SubscriptionFormContractTests(unittest.TestCase):
                 action_url="https://provider.invalid/subscribe",
                 email="",
             )
+
+
+class RuntimeSchemaContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        schema_root = ROOT / "schemas" / "phdnews"
+        cls.request_schema = Draft202012Validator(
+            json.loads((schema_root / "comment-request-v1.schema.json").read_text(encoding="utf-8"))
+        )
+        cls.response_schema = Draft202012Validator(
+            json.loads((schema_root / "comment-response-envelope-v1.schema.json").read_text(encoding="utf-8"))
+        )
+        cls.subscription_schema = Draft202012Validator(
+            json.loads((schema_root / "subscription-form-v1.schema.json").read_text(encoding="utf-8"))
+        )
+
+    def test_comment_builder_output_matches_request_schema(self):
+        payload = build_comment_request(
+            post_key="post-1",
+            text="comment",
+            parent_key="parent-2",
+            default_tag_name="news",
+        )
+        self.request_schema.validate(payload)
+
+    def test_comment_request_schema_rejects_unknown_fields_and_invalid_lengths(self):
+        for payload in (
+            {"p": "post-1", "t": "comment", "extra": True},
+            {"p": "post-1", "t": ""},
+            {"p": "post-1", "t": "x" * 281},
+            {"t": "comment"},
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValidationError):
+                    self.request_schema.validate(payload)
+
+    def test_response_schema_is_deliberately_minimal_and_matches_observed_client(self):
+        for response in ({}, {"hasError": False}, {"hasError": "error", "message": "opaque"}):
+            with self.subTest(response=response):
+                self.response_schema.validate(response)
+        with self.assertRaises(ValidationError):
+            self.response_schema.validate([])
+
+    def test_subscription_form_builder_output_matches_local_form_schema(self):
+        form = build_subscription_form(
+            action_url="https://provider.invalid/subscribe",
+            email="reader@example.invalid",
+        )
+        self.subscription_schema.validate(form)
+
+    def test_subscription_schema_rejects_non_native_or_unsafe_form_shapes(self):
+        for form in (
+            {"method": "GET", "action": "https://provider.invalid/subscribe", "target": "_blank",
+             "fields": [{"name": "email", "type": "email", "required": True, "value": "a@b.invalid"}]},
+            {"method": "POST", "action": "javascript:alert(1)", "target": "_blank",
+             "fields": [{"name": "email", "type": "email", "required": True, "value": "a@b.invalid"}]},
+        ):
+            with self.subTest(form=form):
+                with self.assertRaises(ValidationError):
+                    self.subscription_schema.validate(form)
 
 
 if __name__ == "__main__":

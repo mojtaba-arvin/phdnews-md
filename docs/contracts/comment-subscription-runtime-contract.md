@@ -78,3 +78,12 @@ The repository-owned controller preserves the observed request envelope and clie
 - The subscription form builder describes the observed native POST/new-tab/required-email form. It validates only the action URL and presence of email; it does not call Follow.it or claim provider availability, delivery, confirmation, or duplicate handling.
 
 These are repository-owned adapter semantics and local test fixtures, not claims about the unverified remote worker or provider.
+
+
+## Machine-readable local schemas
+
+- `schemas/phdnews/comment-request-v1.schema.json` validates the source-observed POST body fields and 1–280 character text boundary.
+- `schemas/phdnews/comment-response-envelope-v1.schema.json` intentionally validates only an object envelope with an unconstrained optional `hasError` field. The pinned client inspects truthiness only; this is not a fabricated worker response schema.
+- `schemas/phdnews/subscription-form-v1.schema.json` validates the repository-owned descriptor for the observed native POST/new-tab/required-email form. It does not describe or simulate the provider's response.
+
+The test suite validates builder output against these schemas and rejects unsafe/unsupported shapes. Provider confirmation and provider-error semantics remain unverified and deliberately outside the schema.
