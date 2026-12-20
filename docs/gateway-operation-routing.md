@@ -57,13 +57,30 @@ Validate this object against the Gateway's `schemas/gateway-instance-config-v1.s
 
 ## GH-005 — guarded branch/ref deletion
 
-The registered operation is `rest.refs.delete` (capability GH-005). It requires these App permissions on the exact target installation:
+The registered operation is `rest.refs.delete` (capability GH-005). The published Gateway v0.1.2 contract requires these App permissions on the exact target installation:
 
 - `Contents: write`
 - `Administration: read`
 - `Pull requests: read`
+- `Issues: read`
+- `Actions: read`
 
-Before requesting deletion, independently establish that the branch is obsolete and not needed by an open PR, release, deployment, or active work. Record its full current 40-character commit SHA. Never request deletion of the default branch, a protected branch, a branch matched by an active repository ruleset, or a branch referenced as the head or base of an open PR.
+Issues:read is used to verify linked Issue work; Actions:read inventories active workflow runs. Both are mandatory fail-closed lifecycle checks.
+
+Before requesting deletion, inspect the exact current default-branch SHA, branch SHA, repository visibility, branch protection, active rulesets, open PR head/base references, linked Issue work, and active workflow runs. Never request deletion of the default/protected branch, a branch matched by an active ruleset, or a branch referenced by an open PR.
+
+The required `params` fields are:
+
+- `ref`: `heads/<branch-name>`, not `refs/heads/<branch-name>`.
+- `expected_sha`: full lowercase 40-character branch HEAD SHA.
+- `expected_default_branch_sha`: full lowercase 40-character current default-branch SHA.
+- `lifecycle_disposition`: `DELETE` when useful changes are already preserved; `DISCARD` only when unique content is intentionally being abandoned under the user's standing authorization.
+- `lifecycle_evidence`: evidence identifying the exact reviewed branch/ref and SHA plus the reason for deletion. It must repeat the exact branch name and full SHA; use the sentence `Exact target ref heads/<branch> at expected SHA <40-character-sha>.`
+- `confirm_no_linked_issue_work`: `true`, as an evidence-backed attestation after the linked-Issue scan.
+
+When the branch's useful changes were replayed into a different merged PR, include `replacement_pr_number` and name that exact `PR #N` in `lifecycle_evidence`. Gateway verifies that the replacement PR is merged into the current default branch and that every branch-specific changed path matches the merge tree by type, mode, and blob SHA. For an open replacement PR, include its exact `replacement_pr_branch` and `replacement_pr_head_sha` as well; an open transfer is not a merge.
+
+For unique tree content not proven preserved, `DELETE` requires the paired `archive_tag` and `expected_archive_tag_sha` proof. Explicit `lifecycle_disposition: DISCARD` instead requires `confirm_unique_content_discard: true` and returns the discarded paths. Never combine archive proof with `DISCARD`.
 
 Request shape:
 
@@ -78,16 +95,21 @@ gateway-request:v1
   },
   "params": {
     "ref": "heads/branch-name",
-    "expected_sha": "FULL_40_CHARACTER_BRANCH_HEAD_SHA"
+    "expected_sha": "FULL_40_CHARACTER_BRANCH_HEAD_SHA",
+    "expected_default_branch_sha": "FULL_40_CHARACTER_DEFAULT_BRANCH_SHA",
+    "lifecycle_disposition": "DELETE",
+    "lifecycle_evidence": "Exact target ref heads/branch-name at expected SHA FULL_40_CHARACTER_BRANCH_HEAD_SHA. The useful changes are already preserved in PR #123.",
+    "confirm_no_linked_issue_work": true,
+    "replacement_pr_number": 123
   }
 }
 ```
 
-Replace every placeholder with live, verified values. The `ref` value is `heads/<branch-name>`, not `refs/heads/<branch-name>`. The Gateway re-reads the branch SHA and rejects a mismatch; checks the default branch, branch protection, active repository rulesets, and open PR head/base references; revalidates the SHA immediately before deletion; deletes the ref; and verifies that the ref is absent.
+Replace every placeholder with live, verified values. Do not include `replacement_pr_number` unless the exact merged replacement PR proves preservation of the branch's useful changes. Do not invent archive evidence or claim a branch's unique changes were preserved without path/type/mode/blob-SHA comparison.
 
-**Important API limitation:** GitHub's delete-ref endpoint does not support atomic compare-and-delete. The Gateway performs expected-SHA preflight and immediate revalidation, but an external push can still race between the final read and delete. The result records `atomic_sha_guard: false`. Never describe this as an atomic deletion guarantee or weaken protection to make a deletion pass.
+The Gateway revalidates both SHAs, checks default/protected status, active rulesets, open PR references, linked Issue work, and active workflows, then verifies ref absence. GitHub's delete-ref endpoint does not support atomic compare-and-delete; SHA checks are preconditions, not an atomic server-side guard. Never describe deletion as atomic or weaken protections to force it.
 
-If the Gateway reports stale SHA, protected/default branch, active ruleset, open-PR reference, missing permission, uninstalled App, untrusted actor, or visibility rejection, stop and report that exact reason. Do not retry with broader permissions or bypass controls.
+If the Gateway reports stale SHA, protected/default branch, active ruleset, open-PR reference, linked Issue work, active workflow, missing permission, uninstalled App, untrusted actor, or visibility rejection, stop and report that exact reason. Do not retry with broader permissions or bypass controls.
 
 ## Ownership and credential boundaries
 
@@ -101,6 +123,8 @@ If the Gateway reports stale SHA, protected/default branch, active ruleset, open
 ## Canonical references
 
 Use the operator's configured Gateway instance and read its current files before claiming live support:
+
+Resolve the Gateway repository and immutable source SHA only from `.github/agent-gateway.json`. Require `.github/agent-gateway-skill.json` to carry the same `source.ref` and `version`; fetch the Skill, schema, and operation registry from that exact commit. Never construct a privileged request from a floating `main` page, an unpinned example, or a stale consumer Skill.
 
 - [Gateway agent guide](https://github.com/mojtaba-arvin/github-agent-gateway/blob/main/docs/agent/agent-guide.md)
 - [ChatGPT integration notes](https://github.com/mojtaba-arvin/github-agent-gateway/blob/main/docs/integrations/chatgpt/README.md)

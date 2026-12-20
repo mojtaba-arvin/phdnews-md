@@ -8,7 +8,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-GATEWAY_SHA = "2c05d343d76b5b9e471a19e5457df49227f9c3e4"
+GATEWAY_SHA = "3ea399043c2cddc7610c15ce75771ba18af09a49"
 TASK_SHA256 = {
     "inspect": "3d3e3f7afa4c3a408792b18ba3279151a2719137de746f15214ec18ac30b64a1",
     "test": "91a57d21cb72ae6cdc34e659debe9fe46df78470765adfef04fa20957e9dfda9",
@@ -50,18 +50,18 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(config["gateway_repository_id"], 1485549376)
         self.assertEqual(config["gateway_app_id"], 6081322)
         self.assertEqual(config["gateway_visibility"], "public")
-        self.assertEqual(config["gateway_skill_version"], "0.1.0-dev.39")
+        self.assertEqual(config["gateway_skill_version"], "0.1.2")
         self.assertEqual(config["gateway_ref"], GATEWAY_SHA)
         self.assertEqual(lock["source"]["repository_config"], ".github/agent-gateway.json")
         self.assertEqual(lock["source"]["ref_field"], "gateway_ref")
         self.assertEqual(lock["source"]["ref"], config["gateway_ref"])
-        self.assertEqual(lock["version"], "0.1.0-dev.39")
+        self.assertEqual(lock["version"], "0.1.2")
         self.assertNotIn("gateway_ref", policy)
 
-    def test_gateway_capability_document_matches_dev39_template_digest(self):
+    def test_gateway_capability_document_matches_installed_contract_digest(self):
         capabilities = (ROOT / ".github/agent-capabilities.md").read_bytes()
         self.assertEqual(hashlib.sha256(capabilities).hexdigest(),
-                         "fb2a3c7a1d4df5c9f1e94af6e1fc252a99ab4f0087cdae529ed2ac1ae291821e")
+                         "10b83a36eb7b7530643e06846406c530a44305199dd4f10bc25fef6085b5ae41")
 
     def test_bootstrap_adoption_requires_live_gateway_instance_qualification(self):
         skill = (ROOT / ".agents/skills/bootstrap-adoption/SKILL.md").read_text(encoding="utf-8")
@@ -109,7 +109,7 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(manifest["gateway"]["repository_id"], 1485549376)
         self.assertEqual(manifest["gateway"]["app_id"], 6081322)
         self.assertEqual(manifest["gateway"]["visibility"], "public")
-        self.assertEqual(manifest["gateway"]["skill_version"], "0.1.0-dev.39")
+        self.assertEqual(manifest["gateway"]["skill_version"], "0.1.2")
         gateway_component = manifest["desired_state"]["components"]["github-agent-gateway"]
         self.assertEqual(gateway_component["repository"], manifest["gateway"]["repository"])
         self.assertEqual(gateway_component["version"], manifest["gateway"]["skill_version"])
