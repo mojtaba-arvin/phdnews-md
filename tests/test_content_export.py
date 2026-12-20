@@ -44,9 +44,14 @@ class CanonicalExportTests(unittest.TestCase):
         output = StringIO()
         args = Namespace(source_sha=source_sha, output="-")
         with patch.object(content, "validate_dataset", return_value=[]), \
-             patch.object(content.subprocess, "run", return_value=subprocess.CompletedProcess(
-                 args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\n", stderr=""
-             )), redirect_stdout(output):
+             patch.object(content.subprocess, "run", side_effect=[
+                 subprocess.CompletedProcess(
+                     args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\n", stderr=""
+                 ),
+                 subprocess.CompletedProcess(
+                     args=["git", "status"], returncode=0, stdout="", stderr=""
+                 ),
+             ]), redirect_stdout(output):
             content.command_export(args)
         return output.getvalue()
 
@@ -81,6 +86,20 @@ class CanonicalExportTests(unittest.TestCase):
         )
         self.assertEqual(document["body_grammar_versions"], [1])
         self.assertEqual(document["records"][0]["body"], "Article body.")
+
+    def test_export_rejects_dirty_canonical_inputs(self):
+        args = Namespace(source_sha=SOURCE_SHA, output="-")
+        with patch.object(content.subprocess, "run", side_effect=[
+            subprocess.CompletedProcess(
+                args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\n", stderr=""
+            ),
+            subprocess.CompletedProcess(
+                args=["git", "status"], returncode=0,
+                stdout=" M database/records/articles/example.md\\n", stderr=""
+            ),
+        ]):
+            with self.assertRaisesRegex(content.ContentError, "uncommitted or untracked"):
+                content.command_export(args)
 
     def test_export_rejects_a_source_sha_that_does_not_match_checkout(self):
         args = Namespace(source_sha="b" * 40, output="-")
