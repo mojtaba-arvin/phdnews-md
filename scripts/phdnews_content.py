@@ -297,6 +297,64 @@ def command_list(args):
         output.append({"id": identity, "type": record.get("type"), "title": record.get("title") or record.get("name"), "path": str(path.relative_to(ROOT))})
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
+def _searchable_text(value):
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return " ".join(
+            f"{key} {_searchable_text(value[key])}"
+            for key in sorted(value)
+        )
+    if isinstance(value, (list, tuple)):
+        return " ".join(_searchable_text(item) for item in value)
+    if value is None or isinstance(value, (bool, int, float)):
+        return str(value)
+    return ""
+
+
+def command_search(args):
+    query = args.query.strip().casefold()
+    if not query:
+        raise ContentError("search query cannot be empty")
+    if args.page < 1:
+        raise ContentError("page must be at least 1")
+    if not 1 <= args.page_size <= 100:
+        raise ContentError("page size must be between 1 and 100")
+
+    records, errors = load_dataset()
+    if errors:
+        raise ContentError("\\n".join(errors[:30]))
+
+    terms = [term for term in query.split() if term]
+    matches = []
+    for identity, (record, path, body) in records.items():
+        if args.type and record.get("type") != args.type:
+            continue
+        searchable = _searchable_text(record) + " " + (body or "")
+        searchable = searchable.casefold()
+        if all(term in searchable for term in terms):
+            matches.append({
+                "id": identity,
+                "type": record.get("type"),
+                "title": record.get("title") or record.get("name"),
+                "path": str(path.relative_to(ROOT)),
+            })
+
+    matches.sort(key=lambda item: item["id"])
+    total = len(matches)
+    start = (args.page - 1) * args.page_size
+    output = {
+        "query": args.query.strip(),
+        "type": args.type,
+        "page": args.page,
+        "page_size": args.page_size,
+        "total": total,
+        "total_pages": (total + args.page_size - 1) // args.page_size,
+        "results": matches[start:start + args.page_size],
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
 def command_show(args):
     records, errors = load_dataset()
     if errors: raise ContentError("\n".join(errors[:30]))
@@ -413,6 +471,7 @@ def build_parser():
                         help="Relationship root; defaults to database/relationships")
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list"); listing.add_argument("--type", choices=sorted(SCHEMA_FILES)); listing.add_argument("--tag-id"); listing.set_defaults(func=command_list)
+    search = sub.add_parser("search"); search.add_argument("query"); search.add_argument("--type", choices=sorted(SCHEMA_FILES)); search.add_argument("--page", type=int, default=1); search.add_argument("--page-size", type=int, default=50); search.set_defaults(func=command_search)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
     validate = sub.add_parser("validate"); validate.add_argument("--allow-unknown-types", action="store_true", help="Migration-only compatibility mode; never use for clean database acceptance"); validate.set_defaults(func=command_validate)
     article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.set_defaults(func=command_create_article)
