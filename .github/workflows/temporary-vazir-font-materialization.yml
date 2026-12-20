@@ -48,7 +48,16 @@ jobs:
             cd "$output"
             sha256sum Vazir-* OFL.txt | LC_ALL=C sort > SHA256SUMS
           )
-          printf 'upstream=vazirmatn\ntag=v30.1.0\ncommit=%s\n' "$commit" > "$output/SOURCE.txt"
+          gateway_ref="3ea399043c2cddc7610c15ce75771ba18af09a49"
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error \\
+            --output "$output/gateway-agent-capabilities-v012.md" "https://raw.githubusercontent.com/mojtaba-arvin/github-agent-gateway/$gateway_ref/templates/agent-capabilities.md"
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error \\
+            --output "$output/gateway-request-v1-v012.schema.json" "https://raw.githubusercontent.com/mojtaba-arvin/github-agent-gateway/$gateway_ref/schemas/gateway-request-v1.schema.json"
+          printf 'upstream=vazirmatn\ntag=v30.1.0\ncommit=%s\ngateway_commit=%s\n' "$commit" "$gateway_ref" > "$output/SOURCE.txt"
+          (
+            cd "$output"
+            sha256sum gateway-agent-capabilities-v012.md gateway-request-v1-v012.schema.json | LC_ALL=C sort >> SHA256SUMS
+          )
           find "$output" -maxdepth 1 -type f -printf '%f %s bytes\n' | LC_ALL=C sort
       - name: Upload the verified source bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
