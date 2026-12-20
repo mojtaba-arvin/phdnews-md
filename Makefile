@@ -110,7 +110,7 @@ content-list:
 	python3 scripts/phdnews_content.py list
 
 consumer-test:
-	python3 -m unittest tests.test_phdnews_consumer -v
+	python3 -m unittest discover -s tests -p test_phdnews_consumer.py -v
 
 consumer-project:
 	@test -n "$(SNAPSHOT)" || (echo "Set SNAPSHOT to a pinned database export JSON" >&2; exit 2)
