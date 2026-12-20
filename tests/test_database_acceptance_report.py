@@ -111,7 +111,7 @@ def fixture_design():
             "navigation_breakpoints": 5, "commented_only_widths": ["max-width-1160px", "max-width-320px", "max-width-618px"],
             "vendor_media_exclusions": [{"source_path": "vendor.scss", "line": 1, "query": "@media reduce"}],
         },
-        "relationships": {"count": 85, "font_face_links": 2},
+        "relationships": {"count": 83},
         "source": {
             "scss_source_files": 31, "application_scss_files": 9,
             "vendor_scss_files_excluded": 22, "style_module_files": 1, "gatsby_templates": 13,

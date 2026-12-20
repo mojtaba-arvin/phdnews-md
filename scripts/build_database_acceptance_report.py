@@ -136,7 +136,7 @@ def build_report(
         and design_responsive.get("style_module_active_breakpoints") == 17
         and design_responsive.get("style_module_media_blocks") == {"total": 30, "active": 25, "commented_out": 5}
         and design_responsive.get("navigation_breakpoints") == 5
-        and design_relationships.get("count") == 85
+        and design_relationships.get("count") == 83
         and all(design_report.get("validation", {}).values())
     )
     webp_only_fallbacks = media_summary.get("webp_only_fallbacks", 0)

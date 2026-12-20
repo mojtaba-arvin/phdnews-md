@@ -94,7 +94,7 @@ class VazirFontAssetTests(unittest.TestCase):
             self.assertEqual(media["rights"]["license"], "SIL Open Font License 1.1")
             self.assertEqual(media["rights"]["permission_status"], "verified")
             self.assertEqual({v["asset_path"] for v in media["variants"]}, {v["path"] for v in face["files"]})
-            relationship = read_frontmatter(ROOT / "database/relationships/design" / f"vazir-{face['name']}-face.md")
+            relationship = read_frontmatter(ROOT / "database/relationships/media" / f"vazir-{face['name']}-face.md")
             self.assertEqual(relationship["relationship_type"], "uses_font_face")
             self.assertEqual(relationship["from"]["id"], "design_token:font-family.vazir")
             self.assertEqual(relationship["to"]["id"], face["media_asset_id"])
