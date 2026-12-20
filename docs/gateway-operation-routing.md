@@ -124,6 +124,8 @@ If the Gateway reports stale SHA, protected/default branch, active ruleset, open
 
 Use the operator's configured Gateway instance and read its current files before claiming live support:
 
+Resolve the Gateway repository and immutable source SHA only from `.github/agent-gateway.json`. Require `.github/agent-gateway-skill.json` to carry the same `source.ref` and `version`; fetch the Skill, schema, and operation registry from that exact commit. Never construct a privileged request from a floating `main` page, an unpinned example, or a stale consumer Skill.
+
 - [Gateway agent guide](https://github.com/mojtaba-arvin/github-agent-gateway/blob/main/docs/agent/agent-guide.md)
 - [ChatGPT integration notes](https://github.com/mojtaba-arvin/github-agent-gateway/blob/main/docs/integrations/chatgpt/README.md)
 - [Capability catalog](https://github.com/mojtaba-arvin/github-agent-gateway/blob/main/docs/product/capabilities.md)
