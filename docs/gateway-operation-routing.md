@@ -57,7 +57,7 @@ Validate this object against the Gateway's `schemas/gateway-instance-config-v1.s
 
 ## GH-005 — guarded branch/ref deletion
 
-The registered operation is `rest.refs.delete` (capability GH-005). The published Gateway v0.1.3 contract requires these App permissions on the exact target installation:
+The registered operation is `rest.refs.delete` (capability GH-005). The published Gateway v0.1.2 contract requires these App permissions on the exact target installation:
 
 - `Contents: write`
 - `Administration: read`
