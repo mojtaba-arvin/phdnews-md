@@ -23,7 +23,7 @@ EXPECTED_CANONICAL_COUNTS = {
     "placement": 38,
     "icon": 154,
     "icon_map": 1,
-    "media_asset": 78,
+    "media_asset": 80,
     "menu": 4,
     "page_definition": 2,
     "tag": 255,
@@ -31,7 +31,7 @@ EXPECTED_CANONICAL_COUNTS = {
     "theme": 1,
     "responsive_contract": 2,
     "site_setting": 11,
-    "relationship": 324,
+    "relationship": 326,
 }
 
 
@@ -118,9 +118,9 @@ def build_report(
         canonical_inventory.get("schema_errors") == 0
         and canonical_inventory.get("reference_errors") == 0
         and canonical_counts == EXPECTED_CANONICAL_COUNTS
-        and canonical_inventory.get("record_family_count") == 715
-        and canonical_inventory.get("relationship_count") == 324
-        and canonical_inventory.get("total_count") == 1039
+        and canonical_inventory.get("record_family_count") == 717
+        and canonical_inventory.get("relationship_count") == 326
+        and canonical_inventory.get("total_count") == 1043
     )
     design_tokens = design_report.get("tokens", {})
     design_theme = design_report.get("theme", {})
@@ -136,7 +136,7 @@ def build_report(
         and design_responsive.get("style_module_active_breakpoints") == 17
         and design_responsive.get("style_module_media_blocks") == {"total": 30, "active": 25, "commented_out": 5}
         and design_responsive.get("navigation_breakpoints") == 5
-        and design_relationships.get("count") == 83
+        and design_relationships.get("count") == 85
         and all(design_report.get("validation", {}).values())
     )
     webp_only_fallbacks = media_summary.get("webp_only_fallbacks", 0)
@@ -287,6 +287,7 @@ def build_report(
             "migration/reports/canonical-database-exceptions.jsonl",
             "migration/reports/author-identity-candidates.jsonl",
             "migration/reports/additional-canonical-promotion.json",
+            "migration/reports/vazir-font-asset-promotion.json",
             "migration/reconciliation/clean-database-promotion.json",
             "migration/reconciliation/discussion-promotion-report.json",
             "migration/reconciliation/navigation-promotion-report.json",

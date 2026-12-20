@@ -149,14 +149,14 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 This status reconciliation is tracked in [Issue #258](https://github.com/mojtaba-arvin/phdnews-md/issues/258).
 
 - Default branch: `main`, exact head `e96f6192887f0467fd6c766e0857b6869c446aaf`.
-- The canonical database README reports 715 record-family records and 324 typed relationships (1,039 typed records total). This supersedes the earlier PR #237-era inventory figures above; those historical figures are retained as a dated checkpoint, not the current count.
+- The canonical database README reports 717 record-family records and 326 typed relationships (1,043 typed records total). This supersedes the earlier PR #237-era inventory figures above; those historical figures are retained as a dated checkpoint, not the current count.
 - Canonical article, author, media, taxonomy, discussion, navigation, design, advertising, and selected site-setting records are present. The latest merged media-rendering increment is PR #256; its canonical database workflow and repository-policy runs both passed on the merged head.
 - Gatsby remains migration evidence only; the canonical Markdown database remains renderer-independent. Do not treat extraction-shaped `content/` or `relationships/` data as curated canonical records.
 
 ## Current remaining gates — 2026-12-20
 
 - **Taxonomy reconciliation:** Issue #137 is complete: all 691 edges resolve deterministically against 268 taxonomy drafts, with zero ambiguous, duplicate, unavailable, unresolved, or wrong-type edges; forward/reverse indexes and regression tests are present. PR #153 and `migration/reports/taxonomy-membership-reconciliation.json` provide the implementation and evidence. Issue #136 remains open only for the reproducible local source-checkout materializer invocation and its full verification; the 298 raw payloads are already materialized with 298/298 source/destination blob-SHA matches and zero missing payloads/digest mismatches (PR #157). No WordPress database IDs or foreign keys are inferred.
-- **External assets:** Issue #146 remains open for the eight unresolved Vazir font variants and source/license provenance. Resolve exact binaries and usage where available; otherwise retain exact exceptions without unsupported license claims.
+- **External assets:** Issue #146 is complete: eight Vazir font binaries are vendored and digest-verified, two canonical media-asset records cover regular/bold faces, local CSS and manifest are checked, and all eight external-font exceptions are resolved with OFL 1.1 evidence.
 - **Runtime contracts:** Issues #147 and #148 remain open. Implement the repository-owned comment/reply and subscription-provider contracts, then reconstruct the local/self-hosted PWA, download/copy/share, and failure-state behavior from preserved source evidence. External credentials are not assumed.
 - **Database operations:** Search/export, broader entity create/update operations, optimistic concurrency, and complete PR-based writes remain unfinished. Keep all canonical writes scoped to `database/records/` and `database/relationships/`.
 - **Consumer conformance:** A pinned-SHA consumer adapter and conformance proof remain outstanding. Any Fastfeed/Astra adapter is separate from the canonical database and must not introduce Gatsby runtime dependence.
@@ -172,4 +172,4 @@ This status reconciliation is tracked in [Issue #258](https://github.com/mojtaba
 - The navigation promoter now resolves all 34 internal menu destinations into typed relationships, including ten references to the two page definitions.
 - The deterministic writer retires only the ten superseded navigation-target migration exceptions created by its own prior run; unrelated exceptions remain untouched. Check mode verifies those exact stale files are absent.
 - No page content, locale, status, layout, template, SEO fields, or component instances are inferred. Gatsby remains immutable evidence only.
-- Expected canonical inventory after generated reports: 704 record-family records, 324 typed relationships, 1,028 total; zero schema errors and zero dangling references.
+- Expected canonical inventory after the Vazir asset promotion: 717 record-family records, 326 typed relationships, 1,043 total; zero schema errors and zero dangling references.

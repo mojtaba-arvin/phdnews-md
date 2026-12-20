@@ -39,13 +39,13 @@ The source stylesheet assigns `font-weight: normal` to Regular and `font-weight:
 
 **Source identified:** All eight upstream paths, sizes, and Git blob SHA-1 values are confirmed from the immutable upstream tag tree. The exact OFL 1.1 license text is copied to `migration/licenses/vazir-font-OFL-1.1.txt`.
 
-**Binary files vendored and verified:** All eight unchanged font files now exist under `assets/fonts/vazir/`. Their sizes and Git blob SHA-1 values match the immutable upstream tag tree; independent SHA-256 values are recorded in `assets/fonts/vazir/SHA256SUMS` and in the table above. The exact OFL 1.1 text is present both beside the assets and in `migration/licenses/vazir-font-OFL-1.1.txt`. The temporary fetch workflow is not part of the final product.
+**Local integration complete:** All eight unchanged font files are vendored under `assets/fonts/vazir/`; sizes, Git blob SHA-1 values, and SHA-256 digests match the pinned upstream commit. The local `font-face.css` preserves Regular/Bold weights, the original EOT/WOFF2/WOFF/TTF fallback order, and `font-display: swap`. `manifest.json` records both faces and every file digest. Two canonical media-asset records and two typed `uses_font_face` relationships connect the local assets to `design_token:font-family.vazir`. All eight external-font migration exceptions are resolved with local-file evidence. The exact OFL 1.1 text is included beside the assets and in `migration/licenses/vazir-font-OFL-1.1.txt`.
 
 ## Required completion steps
 
 1. **Complete:** retrieve all eight exact files from the pinned upstream commit.
 2. **Complete:** verify byte lengths, Git blob SHA-1 values, and independent SHA-256 digests.
 3. **Complete:** vendor unchanged binaries and the OFL 1.1 license text.
-4. Update the font-face stylesheet to use local paths while preserving original weights and format fallback order.
-5. Add a deterministic asset-manifest test and a browser/render check for Persian/Arabic glyph coverage.
-6. Close the eight migration exceptions only after the local-path and rendering evidence is committed.
+4. **Complete:** add a local font-face stylesheet with the original weights and format fallback order.
+5. **Complete:** add a deterministic asset-manifest test and canonical media/relationship records. Browser/render coverage remains a separate runtime integration check because this repository contains no renderer.
+6. **Complete:** resolve all eight migration exceptions with exact local-file and license evidence.

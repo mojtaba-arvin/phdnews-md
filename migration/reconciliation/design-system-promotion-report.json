@@ -1,10 +1,10 @@
 {
   "canonical": {
-    "created_or_unchanged_files": 147,
+    "created_or_unchanged_files": 149,
     "design_tokens": 61,
     "responsive_contracts": 2,
     "themes": 1,
-    "typed_relationships": 83
+    "typed_relationships": 85
   },
   "exclusions": {
     "commented_out_media_rules": [
@@ -375,9 +375,10 @@
     ]
   },
   "relationships": {
-    "count": 83,
+    "count": 85,
     "responsive_breakpoint_relationships": 22,
-    "theme_token_relationships": 61
+    "theme_token_relationships": 61,
+    "font_face_links": 2
   },
   "responsive": {
     "commented_only_widths": [
@@ -541,6 +542,7 @@
     "all_responsive_breakpoint_references_resolve": true,
     "all_theme_token_references_resolve": true,
     "no_unobserved_theme_variants_invented": true,
-    "theme_mode_remains_unknown": true
+    "theme_mode_remains_unknown": true,
+    "font_asset_relationships_valid": true
   }
 }

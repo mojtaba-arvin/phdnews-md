@@ -19,10 +19,10 @@ def fixture_additional():
             "advertiser_records": 0, "campaign_records": 0,
             "ad13_active_placement_unconfirmed": True,
         },
-        "media": {"canonical_records": 70, "external_fonts_unresolved": 8},
+        "media": {"canonical_records": 72, "external_fonts_unresolved": 0},
         "design": {"design_token_records": 50, "theme_records": 1},
         "site_settings": {"canonical_records": 28},
-        "exceptions": {"open": 10, "accepted": 4},
+        "exceptions": {"open": 2, "accepted": 5, "resolved": 8},
         "relationships": {"canonical_records": 300},
         "scope_boundary": "No component runtime registry or page call graph is inferred.",
     }
@@ -85,13 +85,13 @@ def fixture_canonical():
     return {
         "type_counts": {
             "article": 33, "author": 3, "category": 13, "creative": 14, "discussion_entry": 45, "placement": 38,
-            "icon": 154, "icon_map": 1, "media_asset": 78, "menu": 4,
+            "icon": 154, "icon_map": 1, "media_asset": 80, "menu": 4,
             "page_definition": 2, "tag": 255, "design_token": 61,
-            "theme": 1, "responsive_contract": 2, "site_setting": 11, "relationship": 324,
+            "theme": 1, "responsive_contract": 2, "site_setting": 11, "relationship": 326,
         },
-        "record_family_count": 715,
-        "relationship_count": 324,
-        "total_count": 1039,
+        "record_family_count": 717,
+        "relationship_count": 326,
+        "total_count": 1043,
         "schema_errors": 0,
         "reference_errors": 0,
     }
@@ -111,7 +111,7 @@ def fixture_design():
             "navigation_breakpoints": 5, "commented_only_widths": ["max-width-1160px", "max-width-320px", "max-width-618px"],
             "vendor_media_exclusions": [{"source_path": "vendor.scss", "line": 1, "query": "@media reduce"}],
         },
-        "relationships": {"count": 83},
+        "relationships": {"count": 85, "font_face_links": 2},
         "source": {
             "scss_source_files": 31, "application_scss_files": 9,
             "vendor_scss_files_excluded": 22, "style_module_files": 1, "gatsby_templates": 13,
@@ -145,7 +145,7 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["checks"]["taxonomy_membership"]["edge_count"], 691)
         self.assertEqual(report["canonical_records"]["discussions"], 45)
         self.assertEqual(report["canonical_records"]["menus"], 4)
-        self.assertEqual(report["canonical_records"]["media_assets"], 78)
+        self.assertEqual(report["canonical_records"]["media_assets"], 80)
         self.assertEqual(report["canonical_records"]["creatives"], 14)
         self.assertEqual(report["canonical_records"]["placements"], 38)
         self.assertEqual(report["additional_staging_inventory"]["creative_records"], 14)
@@ -153,8 +153,8 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["canonical_records"]["responsive_contracts"], 2)
         self.assertEqual(report["canonical_records"]["page_definitions"], 2)
         self.assertEqual(report["canonical_records"]["site_settings"], 11)
-        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 715)
-        self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 324)
+        self.assertEqual(report["canonical_records"]["total_canonical_records_excluding_relationships"], 717)
+        self.assertEqual(report["canonical_records"]["total_canonical_relationships"], 326)
         self.assertEqual(report["canonical_records"]["total_canonical_records_including_relationships"], 1039)
         self.assertEqual(report["source_graph_relationship_indexes"]["canonical_unique_edges"], 923)
         self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "passed")

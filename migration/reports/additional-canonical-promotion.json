@@ -22,7 +22,8 @@
   "exceptions": {
     "accepted": 5,
     "canonical_records": 15,
-    "open": 10
+    "open": 2,
+    "resolved": 8
   },
   "icons": {
     "canonical_records": 154,
@@ -33,14 +34,14 @@
   },
   "integrity": {
     "reference_errors": 0,
-    "schema_validated_records": 675,
+    "schema_validated_records": 679,
     "success": true
   },
   "media": {
     "blob_validation_errors": 0,
-    "canonical_records": 78,
+    "canonical_records": 72,
     "content_media_source_paths": 277,
-    "external_fonts_unresolved": 8,
+    "external_fonts_unresolved": 0,
     "missing_exact_paths": 3,
     "remote_creative_assets": 30,
     "verified_same_identity_fallbacks": 3,
@@ -741,8 +742,8 @@
     }
   },
   "relationships": {
-    "adjacency_nodes": 289,
-    "canonical_records": 294,
+    "adjacency_nodes": 291,
+    "canonical_records": 296,
     "forward_sources": 46,
     "relationship_type_counts": {
       "maps_icon": 154,
@@ -751,9 +752,10 @@
       "uses_design_token": 46,
       "uses_icon": 15,
       "uses_media": 18,
-      "uses_site_setting": 2
+      "uses_site_setting": 2,
+      "uses_font_face": 2
     },
-    "reverse_targets": 245
+    "reverse_targets": 247
   },
   "schema_version": 1,
   "scope_boundary": "No component runtime registry, page call graph, advertiser identity, campaign, or impression/click telemetry is inferred. Existing source snapshots remain evidence inputs only.",
@@ -773,5 +775,18 @@
     "advertising_source_blobs_match": true,
     "navigation_routes_resolve": true,
     "navigation_source_blobs_match": true
+  },
+  "vazir_font_assets": {
+    "manifest": "assets/fonts/vazir/manifest.json",
+    "media_asset_records": [
+      "media_asset:vazir-regular",
+      "media_asset:vazir-bold"
+    ],
+    "relationship_records": [
+      "relationship:vazir-regular-face",
+      "relationship:vazir-bold-face"
+    ],
+    "binary_files": 8,
+    "external_font_exceptions_resolved": 8
   }
 }
