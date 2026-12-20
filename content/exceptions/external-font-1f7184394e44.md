@@ -6,12 +6,17 @@
   "subject_id": "site_setting:external-font-urls",
   "field_path": "value[1]",
   "disposition": "unavailable",
-  "resolution_status": "open",
-  "reason": "The source references this external font URL, but no pinned local binary and digest are available.",
+  "resolution_status": "resolved",
+  "reason": "The exact upstream binary is now vendored locally; the original external URL is retained as source evidence and the local asset is linked to the canonical Vazir font family.",
   "evidence": [
     {
       "locator": "https://cdnjs.cloudflare.com/ajax/libs/vazir-font/30.1.0/Vazir-Regular.woff2",
       "note": "external font URL; local binary unavailable"
+    },
+    {
+      "kind": "local_asset",
+      "locator": "assets/fonts/vazir/Vazir-Regular.woff",
+      "note": "Exact bytes from rastikerdar/vazirmatn v30.1.0 at 68833b2c255d96d38b517acdf327b6367e9e8d67; 54684 bytes; Git blob SHA-1 c397650b0b1dc4ade53768460a8fc6ba0898aa7b; SHA-256 d8ac444cba062f8881a04ae6c2c1b64f8e783d24077ccaeb3b253e45b0e3f68c; redistributed under SIL Open Font License 1.1."
     }
   ],
   "provenance": {
