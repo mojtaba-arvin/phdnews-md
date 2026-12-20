@@ -4,8 +4,6 @@
 
 This contract is derived from the pinned legacy source snapshot, not from a live provider response.
 
-- Source repository: `p1458/phdnews`
-- Source commit: `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`
 - Source component snapshot: `migration/snapshots/source/interaction-components.json`
 - Runtime inventory: `migration/reports/source-component-asset-runtime-inventory.md`
 - Behavior ledger: `migration/inventory/runtime-behaviors/behavior-contract-ledger.csv`
