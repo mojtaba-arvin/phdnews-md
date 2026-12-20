@@ -146,6 +146,8 @@ The schema-registry prerequisite was merged in PR #206 and tracked by issue #205
 
 ## Current verified baseline — 2026-12-20
 
+This status reconciliation is tracked in [Issue #258](https://github.com/mojtaba-arvin/phdnews-md/issues/258).
+
 - Default branch: `main`, exact head `e96f6192887f0467fd6c766e0857b6869c446aaf`.
 - The canonical database README reports 715 record-family records and 324 typed relationships (1,039 typed records total). This supersedes the earlier PR #237-era inventory figures above; those historical figures are retained as a dated checkpoint, not the current count.
 - Canonical article, author, media, taxonomy, discussion, navigation, design, advertising, and selected site-setting records are present. The latest merged media-rendering increment is PR #256; its canonical database workflow and repository-policy runs both passed on the merged head.
