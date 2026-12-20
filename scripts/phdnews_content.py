@@ -323,7 +323,7 @@ def command_search(args):
 
     records, errors = load_dataset()
     if errors:
-        raise ContentError("\\n".join(errors[:30]))
+        raise ContentError("\n".join(errors[:30]))
 
     terms = [term for term in query.split() if term]
     matches = []
