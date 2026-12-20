@@ -33,6 +33,8 @@ SPECIALISTS = {
     "issue-naming",
     "fast-code-review",
     "ci-optimization",
+    "versioning-and-release-engineering",
+    "project-execution-specification",
     "phdnews-legacy-extraction",
 }
 
