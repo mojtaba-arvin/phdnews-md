@@ -1068,13 +1068,19 @@ def promote() -> tuple[dict[str, str], dict]:
         prior = relationship_by_id.get(record["id"])
         if prior:
             prior["relationship_metadata"].setdefault("observations", []).append(dict(metadata))
-            files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(prior)
+            suffix = record["id"].split(":", 1)[1]
+            files[f"relationships/presentation/{suffix}.md"] = markdown_document(prior)
+            if record["relationship_type"] == "uses_font_face":
+                files[f"database/relationships/presentation/{suffix}.md"] = markdown_document(prior)
             return record["id"]
         record["relationship_metadata"] = {**metadata, "observations": [dict(metadata)]}
         validate_record(record, schemas["relationship-v1.schema.json"], registry, record["id"])
         relationship_by_id[record["id"]] = record
         relationship_records.append(record)
-        files[f"relationships/presentation/{record['id'].split(':', 1)[1]}.md"] = markdown_document(record)
+        suffix = record["id"].split(":", 1)[1]
+        files[f"relationships/presentation/{suffix}.md"] = markdown_document(record)
+        if record["relationship_type"] == "uses_font_face":
+            files[f"database/relationships/presentation/{suffix}.md"] = markdown_document(record)
         return record["id"]
 
     for menu in menu_records:
@@ -1198,6 +1204,9 @@ def promote() -> tuple[dict[str, str], dict]:
                 {"local_font_binaries_verified": False, "font_count": len(remote_report.get("unresolved_external_fonts", []))})
 
     design_tokens, breakpoints, style_file_count, application_style_file_count = extract_design_tokens()
+    for token in design_tokens:
+        if token["id"] == "design_token:font-family.vazir":
+            token["description"] = "The Vazir family is delivered locally via assets/fonts/vazir/font-face.css. Regular (400) and bold (700) faces are represented by media_asset:vazir-regular and media_asset:vazir-bold; all four formats per face are recorded in assets/fonts/vazir/manifest.json."
     add_setting("style_token_extraction_contract", {
         "source_style_file_count": style_file_count,
         "application_style_file_count": application_style_file_count,
@@ -1517,7 +1526,7 @@ def main() -> int:
     generated_roots = (
         "content/menus", "content/icons", "content/advertising", "content/media-assets",
         "content/site-settings", "content/design-tokens", "content/themes", "content/pages",
-        "content/exceptions", "relationships/presentation",
+        "content/exceptions", "relationships/presentation", "database/relationships/presentation",
     )
     if args.check:
         expected_paths = set(files)
