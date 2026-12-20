@@ -12,6 +12,41 @@ class CleanDesignSystemPromotionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.outputs, cls.report, cls.planned = promoter.build_plan()
 
+    def test_source_design_token_allows_only_pinned_provenance_upgrade(self):
+        previous = {
+            "id": "design_token:font-family.vazir",
+            "type": "design_token",
+            "value": "Vazir",
+            "description": "local font assets",
+            "provenance": {
+                "origin": "legacy_migration",
+                "recorded_at": "2026-12-18T00:00:00Z",
+                "extraction_run": "phdnews-canonical-promotion-build-31e75b2f",
+                "source_repository": "p1458/phdnews",
+                "source_commit": promoter.SOURCE_COMMIT,
+                "source_build_commit": promoter.BUILD_COMMIT,
+                "source_path": "gatsby-site/src/scss/_global.scss",
+                "extractor_version": "canonical-markdown-promoter/1",
+                "mapping_rule_version": "build-to-canonical/1",
+            },
+        }
+        current = {
+            **previous,
+            "provenance": promoter.source_provenance("gatsby-site/src/scss/_global.scss"),
+        }
+        self.assertTrue(promoter.safe_design_token_provenance_upgrade(previous, current))
+
+        changed_content = {**current, "description": "different content"}
+        self.assertFalse(promoter.safe_design_token_provenance_upgrade(previous, changed_content))
+        changed_source = {
+            **current,
+            "provenance": {
+                **current["provenance"],
+                "source_commit": "0" * 40,
+            },
+        }
+        self.assertFalse(promoter.safe_design_token_provenance_upgrade(previous, changed_source))
+
     def test_source_inventory_is_complete_and_pinned(self):
         source = self.report["source"]
         self.assertEqual(source["source_commit"], promoter.SOURCE_COMMIT)

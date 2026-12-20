@@ -114,12 +114,15 @@ completed:
   - all_45_discussion_entries_promoted_with_thread_relationships
   - 1273_core_records_schema_validated_with_zero_reference_errors
   - 381_additional_presentation_and_media_records_schema_validated
-  - 1217_total_typed_relationships_generated_with_eight_indexes
+  - 1219_total_typed_relationships_generated_with_eight_indexes
   - all_691_taxonomy_membership_edges_reconciled_without_unresolved_or_wrong_type_edges
   - four_menus_and_all_24_active_navigation_callsites_represented
   - 154_icon_records_and_68_used_icon_classes_resolved
   - 14_ad_creatives_and_38_placements_promoted
   - 78_media_assets_promoted_from_277_paths_with_274_exact_and_three_verified_fallbacks
+  - eight_vazir_font_files_vendored_with_sha256_and_upstream_blob_identity
+  - two_vazir_font_media_asset_records_and_two_face_relationships_promoted
+  - eight_external_font_exceptions_resolved_with_ofl_1_1_evidence
   - 46_design_tokens_and_two_breakpoint_tokens_promoted
   - 28_site_settings_and_two_route_identity_records_promoted
   - full_canonical_promotion_deterministic_rebuild_passed
@@ -154,7 +157,7 @@ progress:
   copied_remote_binary_assets: 30
   copied_remote_binary_bytes: 934867
   copied_remote_asset_git_blob_sha_matches: 30
-  unresolved_vazir_font_variants: 8
+  unresolved_vazir_font_variants: 0
   navigation_navitem_call_sites: 24
   active_ad_component_call_sites: 29
   active_ad_creatives: 13
@@ -164,9 +167,9 @@ progress:
   canonical_additional_records: 381
   canonical_total_records: 1654
   canonical_core_relationships: 923
-  canonical_presentation_relationships: 294
-  canonical_total_relationships: 1217
-  canonical_media_assets: 78
+  canonical_presentation_relationships: 296
+  canonical_total_relationships: 1219
+  canonical_media_assets: 80
   canonical_menus: 4
   canonical_icons: 154
   canonical_ad_creatives: 14
@@ -312,7 +315,6 @@ incomplete:
   - full_special_topics_discussion_container_post_content_unavailable_in_pinned_build
   - stable_author_database_identity_for_204_graphql_author_projections_unresolved_without_database_snapshot
   - wordpress_database_ids_and_foreign_keys_unverified_without_legacy_database_snapshot
-  - eight_external_vazir_font_binaries_not_materialized
   - three_exact_content_media_variants_missing_with_same_identity_fallbacks_recorded_one_webp_only
 ci:
   github_actions: enabled_temporarily_by_repository_owner
@@ -344,8 +346,8 @@ validation:
   canonical_additional_records: 381
   canonical_total_records: 1654
   canonical_core_relationships: 923
-  canonical_presentation_relationships: 294
-  canonical_total_relationships: 1217
+  canonical_presentation_relationships: 296
+  canonical_total_relationships: 1219
   canonical_promotion_schema_validation_success: true
   canonical_referential_integrity_errors: 0
   canonical_deterministic_rebuild_passed: true
@@ -357,12 +359,12 @@ validation:
   canonical_icons: 154
   canonical_ad_creatives: 14
   canonical_ad_placements: 38
-  canonical_media_assets: 78
+  canonical_media_assets: 80
   media_source_paths: 277
   media_exact_source_paths: 274
   media_missing_exact_source_paths: 3
   media_same_identity_fallbacks_verified: 3
-  external_font_variants_unresolved: 8
+  external_font_variants_unresolved: 0
   canonical_design_tokens: 46
   canonical_site_settings: 28
   migration_exceptions_total: 15

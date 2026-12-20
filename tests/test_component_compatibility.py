@@ -22,7 +22,7 @@ MANIFEST = json.loads((ROOT / "bootstrap-manifest.json").read_text(encoding="utf
 
 
 class ComponentCompatibilityTests(unittest.TestCase):
-    def test_current_development_matrix_is_valid(self):
+    def test_current_compatibility_matrix_is_valid(self):
         self.assertEqual(validate_matrix(MATRIX, SCHEMA), [])
 
     def test_bootstrap_version_marker_matches_matrix(self):
@@ -37,7 +37,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
             },
             {
                 "github-repository-bootstrap": "0.1.0-dev.19",
-                "github-agent-gateway": "0.1.0-dev.39",
+                "github-agent-gateway": "0.1.2",
             },
         ]
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
@@ -80,13 +80,13 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_manifest_accepts_newer_gateway_version_with_immutable_commit(self):
         manifest = json.loads(json.dumps(MANIFEST))
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
-        gateway["version"] = "0.1.0-dev.40"
+        gateway["version"] = "0.1.3"
         gateway["commit"] = "a" * 40
         self.assertEqual(validate_manifest_compatibility(manifest, MATRIX), [])
 
     def test_manifest_rejects_gateway_version_below_compatibility_floor(self):
         manifest = json.loads(json.dumps(MANIFEST))
-        manifest["desired_state"]["components"]["github-agent-gateway"]["version"] = "0.1.0-dev.38"
+        manifest["desired_state"]["components"]["github-agent-gateway"]["version"] = "0.1.1"
         errors = validate_manifest_compatibility(manifest, MATRIX)
         self.assertTrue(any("below or outside" in error for error in errors))
 

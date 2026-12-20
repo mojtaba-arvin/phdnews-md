@@ -20,11 +20,11 @@
       "minLength": 8,
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
-      "description": "Must be a registered operation in gateway/api_contract.py. GH-021 bootstrap.adoption and bootstrap.self_adoption are Preview-first, immutable-SHA, PR-only operations; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-022 gateway.instance.qualify performs read-only Gateway/App/target instance qualification. GH-021 Template Update Preview/Apply also supports optional exact existing_pr identity binding for updating an already-open adoption PR in place."
+      "description": "Must be a registered operation in gateway/api_contract.py. GH-021 bootstrap.adoption and bootstrap.self_adoption are Preview-first, immutable-SHA, PR-only operations; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-022 gateway.instance.qualify performs read-only Gateway/App/target instance qualification. GH-021 Template Update Preview/Apply also supports optional exact existing_pr identity binding for updating an already-open adoption PR in place. The GH-021 repository_admin_audit result echoes this request_id together with the exact target, merged PR, merge SHA, and observation timestamp. The GH-021 repository_admin_record mode binds a terminal audit issue/request/idempotency key and creates a normal target manifest PR after independent read-back."
     },
     "operation": {
       "type": "string",
-      "description": "GH-021 bootstrap.adoption uses the legacy approved Bootstrap source pin; bootstrap.self_adoption uses the exact immutable self-adoption Release SHA. Both are Preview-first and PR-only; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-023 rest.installation.repositories.list is a metadata-read-only installation-wide exception that filters to the authenticated personal actor's explicitly public repositories before returning any result. bootstrap.adoption additionally supports template_update_preview and template_update_apply modes pinned to the separate immutable Template Update source commit; optional existing_pr binds the exact open PR, tracking Issue, head branch, and head SHA.",
+      "description": "GH-021 bootstrap.adoption uses the legacy approved Bootstrap source pin; bootstrap.self_adoption uses the exact immutable self-adoption Release SHA. Both are Preview-first and PR-only; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-023 rest.installation.repositories.list is a metadata-read-only installation-wide exception that filters to the authenticated personal actor's explicitly public repositories before returning any result. bootstrap.adoption additionally supports template_update_preview and template_update_apply modes pinned to the separate immutable Template Update source commit; optional existing_pr binds the exact open PR, tracking Issue, head branch, and head SHA. GH-024 rest.repository.auto_merge.update changes only the boolean repository allow_auto_merge setting with Administration:write and exact read-back. GH-021 bootstrap.adoption also supports read-only repository_admin_audit, which requires the exact merged_pr_number and merge_sha and reads the target manifest at that merge commit plus repository settings, active rulesets, and default-branch protection. GH-021 repository_admin_record retrieves the exact terminal audit, independently re-reads target settings/rulesets/default-branch protection, and opens an idempotent manifest-only PR using the pinned pure Bootstrap evidence recorder.",
       "enum": [
         "workflow.dispatch",
         "workflow.run.get",
@@ -46,6 +46,8 @@
         "rest.releases.delete",
         "rest.releases.asset_upload",
         "rest.releases.asset_upload_from_artifact",
+        "rest.releases.publish_bundle",
+        "rest.releases.publish_from_workflow",
         "rest.check_runs.list",
         "rest.deployments.list",
         "rest.deployments.create",
@@ -57,6 +59,8 @@
         "rest.repository.metadata.update",
         "rest.environments.list",
         "rest.environments.get",
+        "rest.environments.create",
+        "rest.environments.update",
         "rest.environments.delete",
         "rest.rulesets.list",
         "rest.rulesets.get",
@@ -66,6 +70,7 @@
         "rest.rulesets.delete",
         "rest.pull_request.review_comment.create",
         "rest.pull_requests.update_branch",
+        "rest.pull_requests.apply_artifact_patch",
         "rest.milestones.list",
         "rest.milestones.create",
         "rest.milestones.update",
@@ -78,7 +83,11 @@
         "bootstrap.adoption",
         "gateway.instance.qualify",
         "bootstrap.self_adoption",
-        "rest.installation.repositories.list"
+        "rest.installation.repositories.list",
+        "rest.repository.auto_merge.update",
+        "rest.repository.default_branch.update",
+        "repository.process_pause.get",
+        "repository.process_pause.set"
       ]
     },
     "target": {
@@ -132,7 +141,9 @@
                     "const": "preview"
                   },
                   "source_commit": {
-                    "const": "920bc03e92feb555c362bfd939f6cfa516058708"
+                    "const": "5a970416f0ad503f5f91aca231ab87ec5e30e6cb",
+                    "description": "Exact approved immutable Bootstrap source SHA. Current primary source is Bootstrap 0.2.0 with stable Gateway 0.1.1 child; Bootstrap RC5 and RC4 remain compatibility-only.",
+                    "default": "ef7512189ca516b2279925cfe361324f11c33aa6"
                   },
                   "profile": {
                     "const": "standard-agent"
@@ -159,7 +170,9 @@
                     "const": "apply"
                   },
                   "source_commit": {
-                    "const": "920bc03e92feb555c362bfd939f6cfa516058708"
+                    "const": "5a970416f0ad503f5f91aca231ab87ec5e30e6cb",
+                    "description": "Exact approved immutable Bootstrap source SHA. Current primary source is Bootstrap 0.2.0 with stable Gateway 0.1.1 child; Bootstrap RC5 and RC4 remain compatibility-only.",
+                    "default": "ef7512189ca516b2279925cfe361324f11c33aa6"
                   },
                   "profile": {
                     "const": "standard-agent"
@@ -196,7 +209,28 @@
                     "const": "template_update_preview"
                   },
                   "source_commit": {
-                    "const": "70fe8321b15999ddafae07677ed96e60736e9b53"
+                    "type": "string",
+                    "enum": [
+                      "8d41897a096cb8377b26150914ca40a962114134",
+                      "2398ec4005e3a87c88fa6e07af683da70174623d",
+                      "7611a5c81fa3740fc9f0304093738dcd28a6dde4",
+                      "39b749e51aeef586c893a0ffdf7b48bf69c0f819",
+                      "855b8b796a7ecb782570266475470bb7037714dc",
+                      "7cff4fc14c81933641b7f87359b30574382e6f47",
+                      "653aa7f005ee95a56cbf709ace7608cde36ac82a",
+                      "84514874908d5c7c8ef37d07a4058dd477c853fe",
+                      "3a46eef64de7932054916dcfe3acda0c2f6ae392",
+                      "f915df7610efad69b31a718ff2a5350e41de9617",
+                      "7bd2cdee2d3b89c762b50ed0cc1c8e611951138f",
+                      "e38363c597a69a708dc7bc90bfa69c313297e523",
+                      "bff8eb83638b51bce4c0461a912366bf074322fc",
+                      "47134b8ad0ead59fcb87e240bb7b8686db746754",
+                      "72f917ac2071e26f844f4fe1925f4413095052fc",
+                      "55535d6d903129dbbea218d9b4f1e005da16bf8f"
+                    ],
+                    "pattern": "^[0-9a-f]{40}$",
+                    "description": "Exact approved immutable Bootstrap source SHA. New requests use the frozen functional source snapshot identified by the Gateway capability catalog; release-metadata-only commits are not eligible.",
+                    "default": "55535d6d903129dbbea218d9b4f1e005da16bf8f"
                   },
                   "existing_pr": {
                     "type": "object",
@@ -249,7 +283,28 @@
                     "const": "template_update_apply"
                   },
                   "source_commit": {
-                    "const": "70fe8321b15999ddafae07677ed96e60736e9b53"
+                    "type": "string",
+                    "enum": [
+                      "8d41897a096cb8377b26150914ca40a962114134",
+                      "2398ec4005e3a87c88fa6e07af683da70174623d",
+                      "7611a5c81fa3740fc9f0304093738dcd28a6dde4",
+                      "39b749e51aeef586c893a0ffdf7b48bf69c0f819",
+                      "855b8b796a7ecb782570266475470bb7037714dc",
+                      "7cff4fc14c81933641b7f87359b30574382e6f47",
+                      "653aa7f005ee95a56cbf709ace7608cde36ac82a",
+                      "84514874908d5c7c8ef37d07a4058dd477c853fe",
+                      "3a46eef64de7932054916dcfe3acda0c2f6ae392",
+                      "f915df7610efad69b31a718ff2a5350e41de9617",
+                      "7bd2cdee2d3b89c762b50ed0cc1c8e611951138f",
+                      "e38363c597a69a708dc7bc90bfa69c313297e523",
+                      "bff8eb83638b51bce4c0461a912366bf074322fc",
+                      "47134b8ad0ead59fcb87e240bb7b8686db746754",
+                      "72f917ac2071e26f844f4fe1925f4413095052fc",
+                      "55535d6d903129dbbea218d9b4f1e005da16bf8f"
+                    ],
+                    "pattern": "^[0-9a-f]{40}$",
+                    "description": "Exact approved immutable Bootstrap source SHA. New requests use the frozen functional source snapshot identified by the Gateway capability catalog; release-metadata-only commits are not eligible.",
+                    "default": "55535d6d903129dbbea218d9b4f1e005da16bf8f"
                   },
                   "destination_base_sha": {
                     "type": "string",
@@ -294,6 +349,105 @@
                         "pattern": "^[0-9a-f]{40}$"
                       }
                     }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contract_version",
+                  "operation",
+                  "merged_pr_number",
+                  "merge_sha"
+                ],
+                "properties": {
+                  "contract_version": {
+                    "const": 1
+                  },
+                  "operation": {
+                    "const": "repository_admin_audit"
+                  },
+                  "merged_pr_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "merge_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contract_version",
+                  "operation",
+                  "source_commit",
+                  "merged_pr_number",
+                  "merge_sha",
+                  "destination_base_sha",
+                  "audit_issue_number",
+                  "audit_request_id",
+                  "audit_idempotency_key",
+                  "idempotency_key"
+                ],
+                "properties": {
+                  "contract_version": {
+                    "const": 1
+                  },
+                  "operation": {
+                    "const": "repository_admin_record"
+                  },
+                  "source_commit": {
+                    "const": "087fc8e3bea86e2cd3605fe4f1205b13b335b54d",
+                    "description": "Exact immutable Bootstrap revision containing the pure repository-administration evidence recorder."
+                  },
+                  "merged_pr_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "merge_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "destination_base_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$",
+                    "description": "Exact current target default-branch SHA; Gateway rejects stale values."
+                  },
+                  "audit_issue_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "audit_request_id": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"
+                  },
+                  "audit_idempotency_key": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "tracking_issue_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "idempotency_key": {
+                    "type": "string",
+                    "minLength": 40,
+                    "maxLength": 128,
+                    "pattern": "^repository-admin-record-v1:[0-9a-f]{64}$"
+                  },
+                  "gh024_issue_number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "authorization_issue_number": {
+                    "type": "integer",
+                    "minimum": 1
                   }
                 }
               }
@@ -381,7 +535,9 @@
                     "deployments",
                     "issues",
                     "organization_projects",
-                    "pull_requests"
+                    "pull_requests",
+                    "actions_variables",
+                    "workflows"
                   ]
                 },
                 "additionalProperties": {
@@ -435,7 +591,9 @@
                     "const": "preview"
                   },
                   "source_commit": {
-                    "const": "70fe8321b15999ddafae07677ed96e60736e9b53"
+                    "const": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb",
+                    "description": "Exact approved immutable Bootstrap source SHA. Current primary source is Bootstrap 0.2.0 with stable Gateway 0.1.1 child; Bootstrap RC5 and RC4 remain compatibility-only.",
+                    "default": "ef7512189ca516b2279925cfe361324f11c33aa6"
                   },
                   "candidate_commit": {
                     "type": "string",
@@ -463,14 +621,17 @@
                     "const": "apply"
                   },
                   "source_commit": {
-                    "const": "70fe8321b15999ddafae07677ed96e60736e9b53"
+                    "const": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb",
+                    "description": "Exact approved immutable Bootstrap source SHA. Current primary source is Bootstrap 0.2.0 with stable Gateway 0.1.1 child; Bootstrap RC5 and RC4 remain compatibility-only.",
+                    "default": "ef7512189ca516b2279925cfe361324f11c33aa6"
                   },
                   "candidate_commit": {
                     "type": "string",
                     "pattern": "^[0-9a-f]{40}$"
                   },
                   "destination_base_sha": {
-                    "const": "70fe8321b15999ddafae07677ed96e60736e9b53"
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
                   },
                   "plan_digest": {
                     "type": "string",
@@ -527,6 +688,507 @@
                 "maxLength": 128,
                 "pattern": "^[A-Za-z0-9._:-]{1,128}$",
                 "description": "Operation-specific identifier: 1-128 ASCII letters, digits, dot, underscore, colon, or hyphen."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "rest.refs.delete"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "expected_sha",
+              "expected_default_branch_sha",
+              "lifecycle_disposition",
+              "lifecycle_evidence"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^heads/[A-Za-z0-9._/-]{1,240}$"
+              },
+              "expected_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "expected_default_branch_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "lifecycle_disposition": {
+                "enum": [
+                  "DELETE",
+                  "DISCARD"
+                ]
+              },
+              "lifecycle_evidence": {
+                "type": "string",
+                "minLength": 40,
+                "maxLength": 2000
+              },
+              "batch_authorization_issue_number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "batch_authorization_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "batch_authorization_default_branch": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*//)(?!.*\\.\\.)(?!.*(?:^|/)\\.)(?!.*(?:^|/)[^/]*\\.lock(?:/|$))(?!.*@\\{)(?!.*[/.]$)[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$"
+              },
+              "confirm_unique_content_discard": {
+                "const": true
+              },
+              "replacement_pr_number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "replacement_pr_branch": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*//)(?!.*\\.\\.)(?!.*(?:^|/)\\.)(?!.*(?:^|/)[^/]*\\.lock(?:/|$))(?!.*@\\{)(?!.*[/.]$)[A-Za-z0-9][A-Za-z0-9._/-]{0,239}$"
+              },
+              "replacement_pr_head_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "archive_tag": {
+                "type": "string",
+                "pattern": "^archive/[A-Za-z0-9._/-]{1,240}$"
+              },
+              "expected_archive_tag_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "confirm_no_linked_issue_work": {
+                "const": true,
+                "description": "Explicit caller confirmation that linked Issue work was reviewed; Gateway still independently verifies linked work before deletion."
+              }
+            },
+            "dependentRequired": {
+              "archive_tag": [
+                "expected_archive_tag_sha"
+              ],
+              "expected_archive_tag_sha": [
+                "archive_tag"
+              ],
+              "batch_authorization_issue_number": [
+                "batch_authorization_sha256",
+                "batch_authorization_default_branch"
+              ],
+              "batch_authorization_sha256": [
+                "batch_authorization_issue_number",
+                "batch_authorization_default_branch"
+              ],
+              "batch_authorization_default_branch": [
+                "batch_authorization_issue_number",
+                "batch_authorization_sha256"
+              ]
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "lifecycle_disposition": {
+                      "const": "DISCARD"
+                    }
+                  },
+                  "required": [
+                    "lifecycle_disposition"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "archive_tag"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "expected_archive_tag_sha"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "lifecycle_disposition": {
+                      "const": "DELETE"
+                    }
+                  },
+                  "required": [
+                    "lifecycle_disposition"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "confirm_unique_content_discard"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "rest.environments.create"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "environment_name",
+              "wait_timer",
+              "prevent_self_review",
+              "reviewers",
+              "deployment_branch_policy",
+              "branch_policies",
+              "can_admins_bypass"
+            ],
+            "properties": {
+              "environment_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "wait_timer": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              },
+              "prevent_self_review": {
+                "type": "boolean"
+              },
+              "reviewers": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "User",
+                        "Team"
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "deployment_branch_policy": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "protected_branches",
+                  "custom_branch_policies"
+                ],
+                "properties": {
+                  "protected_branches": {
+                    "type": "boolean"
+                  },
+                  "custom_branch_policies": {
+                    "type": "boolean"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "properties": {
+                      "protected_branches": {
+                        "const": true
+                      },
+                      "custom_branch_policies": {
+                        "const": false
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "protected_branches": {
+                        "const": false
+                      },
+                      "custom_branch_policies": {
+                        "const": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "branch_policies": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255,
+                      "pattern": "^[A-Za-z0-9._/*-]{1,255}$"
+                    },
+                    "type": {
+                      "enum": [
+                        "branch",
+                        "tag"
+                      ]
+                    }
+                  }
+                }
+              },
+              "can_admins_bypass": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "rest.environments.update"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "environment_name",
+              "wait_timer",
+              "prevent_self_review",
+              "reviewers",
+              "deployment_branch_policy",
+              "branch_policies",
+              "can_admins_bypass",
+              "expected_updated_at",
+              "expected_config_sha256",
+              "expected_branch_policies"
+            ],
+            "properties": {
+              "environment_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "wait_timer": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              },
+              "prevent_self_review": {
+                "type": "boolean"
+              },
+              "reviewers": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "User",
+                        "Team"
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "deployment_branch_policy": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "protected_branches",
+                  "custom_branch_policies"
+                ],
+                "properties": {
+                  "protected_branches": {
+                    "type": "boolean"
+                  },
+                  "custom_branch_policies": {
+                    "type": "boolean"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "properties": {
+                      "protected_branches": {
+                        "const": true
+                      },
+                      "custom_branch_policies": {
+                        "const": false
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "protected_branches": {
+                        "const": false
+                      },
+                      "custom_branch_policies": {
+                        "const": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "branch_policies": {
+                "type": "array",
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255,
+                      "pattern": "^[A-Za-z0-9._/*-]{1,255}$"
+                    },
+                    "type": {
+                      "enum": [
+                        "branch",
+                        "tag"
+                      ]
+                    }
+                  }
+                }
+              },
+              "can_admins_bypass": {
+                "type": "boolean"
+              },
+              "expected_updated_at": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "expected_config_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "expected_branch_policies": {
+                "type": "array",
+                "maxItems": 100,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "pattern": "^[A-Za-z0-9._/*-]{1,255}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repository.process_pause.get"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "repository.process_pause.set"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "boolean"
               }
             }
           }

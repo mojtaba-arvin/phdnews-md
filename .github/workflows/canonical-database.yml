@@ -177,6 +177,11 @@ jobs:
       - name: Verify deterministic navigation promotion
         run: make navigation-promotion-check
 
+      - name: Promote newly materialized media into the clean canonical database
+        run: |
+          make clean-database-promote
+          make clean-database-check
+
       - name: Dry-run design-token and responsive-contract promotion
         run: make design-system-dry-run
 

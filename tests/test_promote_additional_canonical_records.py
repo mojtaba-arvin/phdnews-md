@@ -13,6 +13,7 @@ from promote_additional_canonical_records import (
     parse_site_metadata,
     resolve_js_value,
     token_category,
+    build_vazir_font_records,
 )
 
 
@@ -54,6 +55,17 @@ module.exports = {
         self.assertEqual(token_category("sass.website-background-color", "#fff"), "color")
         self.assertEqual(token_category("sass.fs-128", "8rem"), "typography")
         self.assertEqual(token_category("breakpoint.max-width-1300px", "1300px"), "breakpoint")
+
+    def test_vazir_font_manifest_produces_two_verified_media_assets(self):
+        import json
+
+        manifest = json.loads((ROOT / "assets/fonts/vazir/manifest.json").read_text(encoding="utf-8"))
+        records, files, errors = build_vazir_font_records(ROOT, manifest)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(records), 2)
+        self.assertEqual(len(files), 8)
+        self.assertEqual({record["media_type"] for record in records}, {"font"})
+        self.assertTrue(all(record["rights"]["permission_status"] == "verified" for record in records))
 
     def test_call_site_matching_is_one_to_one(self):
         rows = [{

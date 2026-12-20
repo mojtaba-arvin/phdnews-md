@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "recorded_at": "2026-12-20T10:57:33+04:00",
+  "source": {
+    "repository": "rastikerdar/vazirmatn",
+    "tag": "v30.1.0",
+    "commit": "68833b2c255d96d38b517acdf327b6367e9e8d67",
+    "tag_signature": "unsigned"
+  },
+  "license": {
+    "name": "SIL Open Font License 1.1",
+    "owner": "The Vazir Project Authors",
+    "file": "assets/fonts/vazir/OFL.txt",
+    "permission_status": "verified"
+  },
+  "scope": {
+    "faces": 2,
+    "weights": [
+      400,
+      700
+    ],
+    "formats": [
+      "eot",
+      "woff2",
+      "woff",
+      "ttf"
+    ],
+    "binary_files": 8,
+    "media_asset_records": 2,
+    "relationship_records": 2,
+    "external_font_exceptions_resolved": 8
+  },
+  "outputs": {
+    "manifest": "assets/fonts/vazir/manifest.json",
+    "stylesheet": "assets/fonts/vazir/font-face.css",
+    "sha256_manifest": "assets/fonts/vazir/SHA256SUMS"
+  },
+  "evidence": {
+    "byte_sizes_match_upstream": true,
+    "git_blob_sha1_matches_upstream": true,
+    "sha256_verified": true,
+    "license_text_vendored": true,
+    "local_css_paths_verified": true,
+    "canonical_records_schema_validated": true,
+    "glyph_outline_render_check": true,
+    "glyph_sample": "فارسی‌زبان دکتری دانشگاه ایران ۱۲۳۴۵۶۷۸۹",
+    "glyph_render_engine": "fontTools 4.69.1 SVGPathPen"
+  },
+  "faces": [
+    {
+      "name": "regular",
+      "weight": 400,
+      "css_weight": "normal",
+      "style": "normal",
+      "font_display": "swap",
+      "media_asset_id": "media_asset:vazir-regular",
+      "relationship_id": "relationship:vazir-regular-face",
+      "files": [
+        {
+          "format": "eot",
+          "path": "assets/fonts/vazir/Vazir-Regular.eot",
+          "mime_type": "application/vnd.ms-fontobject",
+          "byte_size": 100434,
+          "git_blob_sha1": "1359456073c9ba1038c848bbc3f8fafd1653ec93",
+          "sha256": "d9793ae87f3e7d6f420a669dc63af6ba5debd0dfa69dceef8714556dd8b8a4a4",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Regular.eot"
+        },
+        {
+          "format": "woff2",
+          "path": "assets/fonts/vazir/Vazir-Regular.woff2",
+          "mime_type": "font/woff2",
+          "byte_size": 43440,
+          "git_blob_sha1": "cb95c4f20e8b86eb9aa66b1e53f4e02b409872c7",
+          "sha256": "d783603a0dd07db6896ecd8a3460e2256a48dca62373a0478706a05490c1a2d8",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Regular.woff2"
+        },
+        {
+          "format": "woff",
+          "path": "assets/fonts/vazir/Vazir-Regular.woff",
+          "mime_type": "font/woff",
+          "byte_size": 54684,
+          "git_blob_sha1": "c397650b0b1dc4ade53768460a8fc6ba0898aa7b",
+          "sha256": "d8ac444cba062f8881a04ae6c2c1b64f8e783d24077ccaeb3b253e45b0e3f68c",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Regular.woff"
+        },
+        {
+          "format": "ttf",
+          "path": "assets/fonts/vazir/Vazir-Regular.ttf",
+          "mime_type": "font/ttf",
+          "byte_size": 100236,
+          "git_blob_sha1": "7fd8033aecca4c5946ebd91bd3ac8af380839be4",
+          "sha256": "7bc35750358416a6a7189b02d39b945605b8f2fc6a425521c41051a0209cb564",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Regular.ttf"
+        }
+      ]
+    },
+    {
+      "name": "bold",
+      "weight": 700,
+      "css_weight": "bold",
+      "style": "normal",
+      "font_display": "swap",
+      "media_asset_id": "media_asset:vazir-bold",
+      "relationship_id": "relationship:vazir-bold-face",
+      "files": [
+        {
+          "format": "eot",
+          "path": "assets/fonts/vazir/Vazir-Bold.eot",
+          "mime_type": "application/vnd.ms-fontobject",
+          "byte_size": 101946,
+          "git_blob_sha1": "8b693dcb57f4b04778df7c81e61e5c5e495570df",
+          "sha256": "da725d16741730263da61667d5b902354948e73dc6beed5a21dc3e56c1ae347e",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Bold.eot"
+        },
+        {
+          "format": "woff2",
+          "path": "assets/fonts/vazir/Vazir-Bold.woff2",
+          "mime_type": "font/woff2",
+          "byte_size": 44272,
+          "git_blob_sha1": "f6789731d49013e1b7c4aaf07ba345b733960061",
+          "sha256": "3b2277e82a583c9f91de41aa9e198a14d7ef7f4ccd04828abdd623acd116a88b",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Bold.woff2"
+        },
+        {
+          "format": "woff",
+          "path": "assets/fonts/vazir/Vazir-Bold.woff",
+          "mime_type": "font/woff",
+          "byte_size": 55688,
+          "git_blob_sha1": "a76f3f8f1efe93a230e2a17d7652d342fbff5ebc",
+          "sha256": "a36031534021625309645dd204a61b39fefad8635846b8d9fbc84aaae3797f37",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Bold.woff"
+        },
+        {
+          "format": "ttf",
+          "path": "assets/fonts/vazir/Vazir-Bold.ttf",
+          "mime_type": "font/ttf",
+          "byte_size": 101760,
+          "git_blob_sha1": "9594bf4c608bda39ffefce65815c674373c02fbd",
+          "sha256": "26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18",
+          "source_url": "https://raw.githubusercontent.com/rastikerdar/vazirmatn/68833b2c255d96d38b517acdf327b6367e9e8d67/dist/Vazir-Bold.ttf"
+        }
+      ]
+    }
+  ]
+}

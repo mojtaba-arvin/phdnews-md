@@ -10,11 +10,11 @@ from jsonschema import Draft202012Validator, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "tests/fixtures/gateway-request-v1.schema.json"
 GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
-GATEWAY_SKILL_VERSION = "0.1.0-dev.39"
-BOOTSTRAP_TEMPLATE_SOURCE = "70fe8321b15999ddafae07677ed96e60736e9b53"
-GATEWAY_REF = "2c05d343d76b5b9e471a19e5457df49227f9c3e4"
-SCHEMA_BLOB_SHA = "298a29f6ec8752b05c8e5b7362b918c27466775b"
-SCHEMA_SHA256 = "3cd7990bdeea4d93ce5c9f5dc1f133f3deb0f3d0cad3e278e39df55ad88ab567"
+GATEWAY_SKILL_VERSION = "0.1.2"
+BOOTSTRAP_TEMPLATE_SOURCE = "55535d6d903129dbbea218d9b4f1e005da16bf8f"
+GATEWAY_REF = "3ea399043c2cddc7610c15ce75771ba18af09a49"
+SCHEMA_BLOB_SHA = "f140bc86b96000ff64c74d62f1ed7e9a1f5cd42c"
+SCHEMA_SHA256 = "a79d1a625a2cebf548d17e6ef5c2f4aae443b8895e0cc37e31e6ec1d14674eaf"
 
 
 class GatewayPinnedRequestSchemaTests(unittest.TestCase):
@@ -53,6 +53,11 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "ref": "heads/obsolete-branch",
                 "expected_sha": "1" * 40,
+                "expected_default_branch_sha": "2" * 40,
+                "lifecycle_disposition": "DISCARD",
+                "lifecycle_evidence": "Exact target ref heads/obsolete-branch at expected SHA " + ("1" * 40) + ". The obsolete content is intentionally discarded after review.",
+                "confirm_no_linked_issue_work": True,
+                "confirm_unique_content_discard": True,
             },
         }
         self.validator.validate(envelope)
@@ -75,8 +80,10 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
                 },
                 "required_permissions": {
                     "contents": "write",
-                    "issues": "write",
+                    "administration": "read",
                     "pull_requests": "read",
+                    "issues": "read",
+                    "actions": "read",
                 },
             },
         }

@@ -764,6 +764,12 @@
   "media_asset:remote-f6a80c6ec6ceab78fbb9": [
     "relationship:50c47d736790de6a127803f8"
   ],
+  "media_asset:vazir-bold": [
+    "relationship:8306539799b659a1eda5d606"
+  ],
+  "media_asset:vazir-regular": [
+    "relationship:26e3143e7602748732f49928"
+  ],
   "page:home": [
     "relationship:28f3b7f40077e8d4eff9b11f",
     "relationship:8321b64ff0d14183c11b816d"
