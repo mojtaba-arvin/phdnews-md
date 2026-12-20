@@ -33,10 +33,19 @@ SPECIALISTS = {
     "issue-naming",
     "fast-code-review",
     "ci-optimization",
-    "versioning-and-release-engineering",
-    "project-execution-specification",
     "phdnews-legacy-extraction",
 }
+
+BOOTSTRAP_VERSION = tuple(
+    int(part)
+    for part in MANIFEST["desired_state"]["components"]["github-repository-bootstrap"]["version"]
+    .split("-", 1)[0]
+    .split(".")
+)
+if BOOTSTRAP_VERSION >= (0, 2, 1):
+    SPECIALISTS.update(
+        {"project-execution-specification", "versioning-and-release-engineering"}
+    )
 
 def skill_dirs() -> dict[str, Path]:
     return {
