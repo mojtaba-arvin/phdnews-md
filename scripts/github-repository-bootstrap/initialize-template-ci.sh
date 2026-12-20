@@ -54,7 +54,7 @@ if [[ -z "$issue_number" ]]; then
   issue_body="$(cat <<'EOF'
 This Issue tracks the one-time initialization PR for a repository created from the Bootstrap template.
 
-The Gateway-dispatched initialization workflow verifies the initiating human effective admin role through a correlated Gateway permission attestation and prepares destination-specific identity and provenance. Review and merge the linked PR; no changes are pushed directly to the default branch.
+The Gateway-dispatched initialization workflow verifies the initiating human's effective admin role through a correlated Gateway permission attestation and prepares destination-specific identity and provenance. Review and merge the linked PR; no changes are pushed directly to the default branch.
 
 <!-- bootstrap-template-initialization -->
 EOF
@@ -117,8 +117,7 @@ unexpected_paths=""
 while IFS= read -r changed_path; do
   case "$changed_path" in
     "$POLICY"|"$MANIFEST"|"") ;;
-    *) unexpected_paths="${unexpected_paths}${changed_path}
-" ;;
+    *) unexpected_paths+="$changed_path"$'\n' ;;
   esac
 done < <(git diff --name-only "origin/$DEFAULT_BRANCH")
 if [[ -n "$unexpected_paths" ]]; then
