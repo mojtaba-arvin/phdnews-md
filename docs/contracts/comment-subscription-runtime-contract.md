@@ -92,3 +92,8 @@ The test suite validates builder output against these schemas and rejects unsafe
 ## Scope boundary for issue #147
 
 This increment provides a tested local request envelope, response-envelope minimum, submission state controller, and native subscription form descriptor. It does not claim that the remote worker's full response or retry/idempotency behavior is known, and it does not emulate provider confirmation/error responses as if they were production behavior. Issue #147 remains open for evidence-backed runtime integration and any provider behavior that can be verified without requiring external operator credentials.
+
+
+## Consumer integration boundary
+
+`scripts/phdnews_runtime_contracts.py` is a repository-owned reference contract and test harness. It is not yet wired into a browser-facing comment form, the local PWA, or a live subscription provider. The passing tests establish deterministic local behavior only. Browser integration, service-worker/offline behavior, and source-backed page-level UX remain under issue #148; remote worker and provider response semantics remain open under #147.
