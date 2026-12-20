@@ -45,7 +45,7 @@ The legacy subscription modal renders a native HTML form:
 
 The provider endpoint and UX are source-confirmed. Provider availability, validation response, duplicate-subscription behavior, delivery, confirmation links, and subscriber data portability are not verified by the pinned source. Local tests must use an explicitly simulated provider and must not imply live provider verification.
 
-## Required local contract tests
+## Implemented local contract tests
 
 1. Accept comment text lengths 1 and 280; reject empty text and text longer than 280.
 2. Preserve the exact submitted text, including leading/trailing whitespace.
@@ -55,7 +55,7 @@ The provider endpoint and UX are source-confirmed. Provider availability, valida
 6. Treat a response with truthy `hasError` as an application failure without clearing the editor.
 7. Treat a response with falsy `hasError` as success; isolate callback exceptions from submission completion.
 8. Treat HTTP/network rejection as failure and always clear the sending state.
-9. Keep subscription tests local and label provider outcomes as simulated; do not make network calls or require provider credentials.
+9. Validate the native form descriptor and reject unsafe shapes without calling the provider; no provider confirmation/error outcome is simulated or claimed.
 
 ## Deliberately unspecified until verified
 
@@ -91,9 +91,9 @@ The test suite validates builder output against these schemas and rejects unsafe
 
 ## Scope boundary for issue #147
 
-This increment provides a tested local request envelope, response-envelope minimum, submission state controller, and native subscription form descriptor. It does not claim that the remote worker's full response or retry/idempotency behavior is known, and it does not emulate provider confirmation/error responses as if they were production behavior. Issue #147 remains open for evidence-backed runtime integration and any provider behavior that can be verified without requiring external operator credentials.
+This increment provides a tested local request envelope, response-envelope minimum, submission state controller, and native subscription form descriptor. Issue #147 was closed by the maintainer after PR #260 merged. That closure records the accepted repository-owned contract increment; it does not claim the remote worker's full response, persistence, retry/idempotency behavior, or Follow.it provider confirmation/error semantics are known.
 
 
 ## Consumer integration boundary
 
-`scripts/phdnews_runtime_contracts.py` is a repository-owned reference contract and test harness. It is not yet wired into a browser-facing comment form, the local PWA, or a live subscription provider. The passing tests establish deterministic local behavior only. Browser integration, service-worker/offline behavior, and source-backed page-level UX remain under issue #148; remote worker and provider response semantics remain open under #147. This contract is validated alongside the merged canonical baseline of 717 record-family records and 326 typed relationships (1,043 total); it does not change those counts.
+`scripts/phdnews_runtime_contracts.py` is a repository-owned reference contract and test harness. It is not yet wired into a browser-facing comment form, the local PWA, or a live subscription provider. The passing tests establish deterministic local behavior only. Browser integration, service-worker/offline behavior, and source-backed page-level UX remain under issue #148. Remote worker and provider response semantics remain unverified; issue #147 is closed by the maintainer, and that closure is not evidence of provider verification. This contract is validated alongside the merged canonical baseline of 717 record-family records and 326 typed relationships (1,043 total); it does not change those counts.
