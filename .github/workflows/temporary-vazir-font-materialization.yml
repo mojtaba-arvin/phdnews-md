@@ -1,0 +1,59 @@
+name: Temporary Vazir font materialization
+
+on:
+  push:
+    branches:
+      - docs/issue-146-vazir-font-provenance-v2
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  fetch:
+    if: github.actor == 'mojtaba-arvin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch and verify the exact upstream font files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          commit="68833b2c255d96d38b517acdf327b6367e9e8d67"
+          base="https://raw.githubusercontent.com/rastikerdar/vazirmatn/$commit"
+          output=".work/vazir-font-30.1.0"
+          mkdir -p "$output"
+          while read -r filename expected_size expected_blob; do
+            curl --fail --location --retry 3 --retry-all-errors --silent --show-error \
+              --output "$output/$filename" "$base/dist/$filename"
+            actual_size="$(wc -c < "$output/$filename" | tr -d ' ')"
+            actual_blob="$(git hash-object "$output/$filename")"
+            test "$actual_size" = "$expected_size"
+            test "$actual_blob" = "$expected_blob"
+          done <<'ASSETS'
+          Vazir-Regular.eot 100434 1359456073c9ba1038c848bbc3f8fafd1653ec93
+          Vazir-Regular.woff2 43440 cb95c4f20e8b86eb9aa66b1e53f4e02b409872c7
+          Vazir-Regular.woff 54684 c397650b0b1dc4ade53768460a8fc6ba0898aa7b
+          Vazir-Regular.ttf 100236 7fd8033aecca4c5946ebd91bd3ac8af380839be4
+          Vazir-Bold.eot 101946 8b693dcb57f4b04778df7c81e61e5c5e495570df
+          Vazir-Bold.woff2 44272 f6789731d49013e1b7c4aaf07ba345b733960061
+          Vazir-Bold.woff 55688 a76f3f8f1efe93a230e2a17d7652d342fbff5ebc
+          Vazir-Bold.ttf 101760 9594bf4c608bda39ffefce65815c674373c02fbd
+          ASSETS
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error \
+            --output "$output/OFL.txt" "$base/OFL.txt"
+          test "$(wc -c < "$output/OFL.txt" | tr -d ' ')" = "4388"
+          test "$(git hash-object "$output/OFL.txt")" = "e8bd0a93a178e3c40040072d2343be7d2f3f4d31"
+          (
+            cd "$output"
+            sha256sum Vazir-* OFL.txt | LC_ALL=C sort > SHA256SUMS
+          )
+          printf 'upstream=vazirmatn\ntag=v30.1.0\ncommit=%s\n' "$commit" > "$output/SOURCE.txt"
+          find "$output" -maxdepth 1 -type f -printf '%f %s bytes\n' | LC_ALL=C sort
+      - name: Upload the verified source bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vazir-font-30.1.0-${{ github.sha }}
+          path: .work/vazir-font-30.1.0/
+          if-no-files-found: error
+          retention-days: 7
