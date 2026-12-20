@@ -1,0 +1,68 @@
+# Comment and subscription runtime contract
+
+## Evidence boundary
+
+This contract is derived from the pinned legacy source snapshot, not from a live provider response.
+
+- Source repository: `p1458/phdnews`
+- Source commit: `1f40bbc99331b82e53b96a21c5b09a392fe1a2d4`
+- Source component snapshot: `migration/snapshots/source/interaction-components.json`
+- Runtime inventory: `migration/reports/source-component-asset-runtime-inventory.md`
+- Behavior ledger: `migration/inventory/runtime-behaviors/behavior-contract-ledger.csv`
+
+The source snapshot proves client-side behavior only. It does not prove the Cloudflare Worker implementation, persistence semantics, moderation policy, rate limits, retry safety, or Follow.it provider responses.
+
+## Comment/reply submission: source-observed request
+
+The legacy client sends an HTTP `POST` to the configured `commentApi` URL with a JSON body and `Content-Type: application/json`.
+
+| Field | Required | Source-observed value |
+|---|---:|---|
+| `p` | yes | `post.pk`, falling back to `964e` when absent/falsy |
+| `t` | yes | Editor text; accepted length is 1–280 characters |
+| `c` | no | Parent permalink key; omitted when absent or equal to `no` |
+| `t0` | no | Default tag name; omitted when absent |
+
+The client does not trim the editor value before checking its length or submitting it. A replacement must not silently introduce trimming or normalization without a separately reviewed product decision.
+
+## Comment/reply submission: observed response handling
+
+The client reads `response.data.hasError`:
+
+- A truthy value is treated as an application-level failure. The editor content remains available and the form displays its retry message.
+- A falsy value is treated as success. The optional local `onSubmit` callback is invoked, editor content is cleared, and the form closes.
+- A rejected HTTP request or network error is treated as failure. The editor content remains available and the sending state is cleared.
+
+The legacy client does not inspect a response comment identifier, canonical permalink, moderation state, or persisted record. Those fields must not be fabricated in local fakes or treated as verified provider behavior.
+
+## Subscription: source-observed behavior
+
+The legacy subscription modal renders a native HTML form:
+
+- Method: `POST`
+- Target: a Follow.it subscription-form endpoint
+- Target browsing context: a new tab/window (`_blank`)
+- Email input: `type=email`, `name=email`, and required
+- Provider activation: the user is instructed to confirm through an email sent by the provider.
+
+The provider endpoint and UX are source-confirmed. Provider availability, validation response, duplicate-subscription behavior, delivery, confirmation links, and subscriber data portability are not verified by the pinned source. Local tests must use an explicitly simulated provider and must not imply live provider verification.
+
+## Required local contract tests
+
+1. Accept comment text lengths 1 and 280; reject empty text and text longer than 280.
+2. Preserve the exact submitted text, including leading/trailing whitespace.
+3. Include the default post key `964e` when the caller has no post key.
+4. Omit parent key when absent or equal to `no`; include it otherwise.
+5. Omit tag when absent; include it otherwise.
+6. Treat a response with truthy `hasError` as an application failure without clearing the editor.
+7. Treat a response with falsy `hasError` as success; isolate callback exceptions from submission completion.
+8. Treat HTTP/network rejection as failure and always clear the sending state.
+9. Keep subscription tests local and label provider outcomes as simulated; do not make network calls or require provider credentials.
+
+## Deliberately unspecified until verified
+
+- Worker request authentication, CORS, rate limiting, idempotency, spam filtering, persistence, moderation, and response schema beyond `hasError`.
+- Whether comment submission is safe to retry after an ambiguous timeout.
+- Follow.it provider status codes, duplicate handling, confirmation lifecycle, and export/deletion APIs.
+
+These are explicit evidence gaps, not permission to invent API behavior. Keep the comment and subscription adapters replaceable and keep the core local/self-hosted product usable without provider credentials.
