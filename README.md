@@ -93,6 +93,14 @@ python3 scripts/phdnews_content.py search "research methods" --type article --pa
 
 Search pagination is bounded to 1–100 records per page. The command does not search the extraction trees under `content/` or `relationships/`.
 
+Canonical snapshot export requires the exact checked-out Git commit SHA. It validates the clean database, includes both records and typed relationships, and emits deterministic JSON with schema/body-grammar versions:
+
+```bash
+python3 scripts/phdnews_content.py export --source-sha "$(git rev-parse HEAD)" --output generated/exports/phdnews-database.json
+```
+
+The exporter rejects a SHA that differs from the checked-out commit and never reads the extraction trees under `content/` or `relationships/`.
+
 Existing migration-output checks remain available:
 
 ```bash
