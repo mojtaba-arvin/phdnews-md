@@ -42,7 +42,10 @@
     "sha256_verified": true,
     "license_text_vendored": true,
     "local_css_paths_verified": true,
-    "canonical_records_schema_validated": true
+    "canonical_records_schema_validated": true,
+    "glyph_outline_render_check": true,
+    "glyph_sample": "فارسی‌زبان دکتری دانشگاه ایران ۱۲۳۴۵۶۷۸۹",
+    "glyph_render_engine": "fontTools 4.69.1 SVGPathPen"
   },
   "faces": [
     {

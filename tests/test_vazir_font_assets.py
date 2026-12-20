@@ -6,6 +6,8 @@ import unittest
 from pathlib import Path
 
 import yaml
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET_DIR = ROOT / "assets/fonts/vazir"
@@ -60,6 +62,26 @@ class VazirFontAssetTests(unittest.TestCase):
         for face in self.manifest["faces"]:
             for item in face["files"]:
                 self.assertIn("url('./" + Path(item["path"]).name + "')", css)
+
+    def test_persian_glyphs_load_and_render_as_nonempty_outlines(self) -> None:
+        sample = "فارسی‌زبان دکتری دانشگاه ایران ۱۲۳۴۵۶۷۸۹"
+        outline_characters = [char for char in sample if not char.isspace() and char not in {"\u200c", "\u200d"}]
+        for face in self.manifest["faces"]:
+            ttf = next(item for item in face["files"] if item["format"] == "ttf")
+            font = TTFont(str(ROOT / ttf["path"]))
+            cmap = {}
+            for table in font["cmap"].tables:
+                if table.isUnicode():
+                    cmap.update(table.cmap)
+            for char in sample:
+                if not char.isspace():
+                    self.assertIn(ord(char), cmap, f"{face['name']} is missing U+{ord(char):04X}")
+            glyph_set = font.getGlyphSet()
+            for char in outline_characters:
+                glyph_name = cmap[ord(char)]
+                pen = SVGPathPen(glyph_set)
+                glyph_set[glyph_name].draw(pen)
+                self.assertTrue(pen.getCommands(), f"{face['name']} has no outline for U+{ord(char):04X}")
 
     def test_license_and_canonical_media_relationships_are_present(self) -> None:
         license_text = (ASSET_DIR / "OFL.txt").read_text(encoding="utf-8")

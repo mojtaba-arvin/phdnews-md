@@ -47,5 +47,5 @@ The source stylesheet assigns `font-weight: normal` to Regular and `font-weight:
 2. **Complete:** verify byte lengths, Git blob SHA-1 values, and independent SHA-256 digests.
 3. **Complete:** vendor unchanged binaries and the OFL 1.1 license text.
 4. **Complete:** add a local font-face stylesheet with the original weights and format fallback order.
-5. **Complete:** add a deterministic asset-manifest test and canonical media/relationship records. Browser/render coverage remains a separate runtime integration check because this repository contains no renderer.
+5. **Complete:** add a deterministic asset-manifest test and canonical media/relationship records. A deterministic fontTools SVGPathPen outline-render test verifies the Persian/Arabic sample and digits in both faces; full browser shaping remains a separate integration check for the consuming renderer.
 6. **Complete:** resolve all eight migration exceptions with exact local-file and license evidence.
