@@ -377,11 +377,11 @@ def command_export(args):
 
     validation_errors = validate_dataset()
     if validation_errors:
-        raise ContentError("canonical database validation failed:\\n" + "\\n".join(validation_errors[:30]))
+        raise ContentError("canonical database validation failed:\n" + "\n".join(validation_errors[:30]))
 
     records, load_errors = load_dataset()
     if load_errors:
-        raise ContentError("canonical database cannot be exported:\\n" + "\\n".join(load_errors[:30]))
+        raise ContentError("canonical database cannot be exported:\n" + "\n".join(load_errors[:30]))
 
     exported_records = []
     schema_versions = set()
@@ -417,7 +417,7 @@ def command_export(args):
         "body_grammar_versions": sorted(body_grammar_versions),
         "records": exported_records,
     }
-    serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\\n"
+    serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
 
     if args.output == "-":
         sys.stdout.write(serialized)
@@ -427,7 +427,7 @@ def command_export(args):
         if output_path == source_root or output_path.is_relative_to(source_root):
             raise ContentError("export output must not overwrite the canonical records or relationships")
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(serialized, encoding="utf-8", newline="\\n")
+    output_path.write_text(serialized, encoding="utf-8", newline="\n")
 
 
 
