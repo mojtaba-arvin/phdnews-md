@@ -368,11 +368,26 @@ def command_export(args):
             capture_output=True,
             text=True,
         ).stdout.strip()
+        dirty_inputs = subprocess.run(
+            [
+                "git", "status", "--porcelain", "--untracked-files=all", "--",
+                "database/records", "database/relationships", "schemas/phdnews",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
     except (OSError, subprocess.CalledProcessError) as exc:
         raise ContentError(f"cannot resolve the checked-out source commit: {exc}") from exc
     if actual_sha != source_sha:
         raise ContentError(
             f"source SHA mismatch: requested {source_sha}, checked-out commit is {actual_sha}"
+        )
+
+    if dirty_inputs:
+        raise ContentError(
+            "canonical database inputs have uncommitted or untracked changes; export a clean pinned checkout"
         )
 
     validation_errors = validate_dataset()
