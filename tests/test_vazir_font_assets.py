@@ -42,7 +42,7 @@ class VazirFontAssetTests(unittest.TestCase):
                 data = path.read_bytes()
                 self.assertEqual(len(data), item["byte_size"], item["path"])
                 self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"], item["path"])
-                blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+                blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
                 self.assertEqual(blob, item["git_blob_sha1"], item["path"])
                 self.assertEqual(sums[path.name], item["sha256"], item["path"])
                 listed.append(path.name)
