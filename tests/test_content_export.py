@@ -45,7 +45,7 @@ class CanonicalExportTests(unittest.TestCase):
         args = Namespace(source_sha=source_sha, output="-")
         with patch.object(content, "validate_dataset", return_value=[]), \
              patch.object(content.subprocess, "run", return_value=subprocess.CompletedProcess(
-                 args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\\n", stderr=""
+                 args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\n", stderr=""
              )), redirect_stdout(output):
             content.command_export(args)
         return output.getvalue()
@@ -85,7 +85,7 @@ class CanonicalExportTests(unittest.TestCase):
     def test_export_rejects_a_source_sha_that_does_not_match_checkout(self):
         args = Namespace(source_sha="b" * 40, output="-")
         with patch.object(content.subprocess, "run", return_value=subprocess.CompletedProcess(
-            args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\\n", stderr=""
+            args=["git", "rev-parse", "HEAD"], returncode=0, stdout=SOURCE_SHA + "\n", stderr=""
         )):
             with self.assertRaisesRegex(content.ContentError, "source SHA mismatch"):
                 content.command_export(args)
