@@ -27,6 +27,10 @@ class CommentRequestContractTests(unittest.TestCase):
         payload = build_comment_request(post_key=None, text="comment")
         self.assertEqual(payload["p"], COMMENT_POST_KEY_FALLBACK)
 
+    def test_empty_post_key_uses_observed_fallback(self):
+        payload = build_comment_request(post_key="", text="comment")
+        self.assertEqual(payload["p"], COMMENT_POST_KEY_FALLBACK)
+
     def test_parent_key_is_omitted_when_missing_or_no(self):
         self.assertNotIn("c", build_comment_request(post_key="post-1", text="x"))
         self.assertNotIn(
