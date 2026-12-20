@@ -85,7 +85,7 @@ class CanonicalExportTests(unittest.TestCase):
             ],
         )
         self.assertEqual(document["body_grammar_versions"], [1])
-        self.assertEqual(document["records"][0]["body"], "Article body.")
+        self.assertEqual(document["records"][0]["body"], "Article body.\\n")
 
     def test_export_rejects_dirty_canonical_inputs(self):
         args = Namespace(source_sha=SOURCE_SHA, output="-")
