@@ -90,18 +90,28 @@ def validate_commit_ref(value: Any) -> bool:
     return isinstance(value, str) and bool(SHA_RE.fullmatch(value))
 
 
-def gateway_dev_version_at_or_above(actual: Any, minimum: Any) -> bool:
-    """Accept only the declared Gateway development line at or above its baseline."""
-    actual_match = GATEWAY_DEV_LINE_RE.fullmatch(actual) if isinstance(actual, str) else None
-    minimum_match = GATEWAY_DEV_LINE_RE.fullmatch(minimum) if isinstance(minimum, str) else None
+def gateway_version_at_or_above(actual: Any, minimum: Any) -> bool:
+    """Compare stable Gateway releases, while retaining same-line dev compatibility."""
+    actual_dev = GATEWAY_DEV_LINE_RE.fullmatch(actual) if isinstance(actual, str) else None
+    minimum_dev = GATEWAY_DEV_LINE_RE.fullmatch(minimum) if isinstance(minimum, str) else None
+    if actual_dev and minimum_dev:
+        return (
+            actual_dev.groups()[:3] == minimum_dev.groups()[:3]
+            and int(actual_dev.group(4)) >= int(minimum_dev.group(4))
+        )
+
+    actual_match = SEMVER_RE.fullmatch(actual) if isinstance(actual, str) else None
+    minimum_match = SEMVER_RE.fullmatch(minimum) if isinstance(minimum, str) else None
     if not actual_match or not minimum_match:
         return False
-    return actual_match.groups()[:3] == minimum_match.groups()[:3] and int(actual_match.group(4)) >= int(minimum_match.group(4))
+    if actual_match.group(4) is not None or minimum_match.group(4) is not None:
+        return False
+    return tuple(map(int, actual_match.groups()[:3])) >= tuple(map(int, minimum_match.groups()[:3]))
 
 
 def component_version_compatible(name: str, actual: Any, baseline: Any) -> bool:
     if name == "github-agent-gateway":
-        return gateway_dev_version_at_or_above(actual, baseline)
+        return gateway_version_at_or_above(actual, baseline)
     return actual == baseline
 
 
