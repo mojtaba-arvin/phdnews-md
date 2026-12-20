@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'Vazir';
+  src: url('./Vazir-Regular.eot');
+  src: url('./Vazir-Regular.eot?#iefix') format('eot'),
+       url('./Vazir-Regular.woff2') format('woff2'),
+       url('./Vazir-Regular.woff') format('woff'),
+       url('./Vazir-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazir';
+  src: url('./Vazir-Bold.eot');
+  src: url('./Vazir-Bold.eot?#iefix') format('eot'),
+       url('./Vazir-Bold.woff2') format('woff2'),
+       url('./Vazir-Bold.woff') format('woff'),
+       url('./Vazir-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-display: swap;
+}
