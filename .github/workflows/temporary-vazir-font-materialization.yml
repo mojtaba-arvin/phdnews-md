@@ -76,10 +76,14 @@ jobs:
           base_tree="$(jq -r '.tree.sha' <<< "$parent_json")"
           entries='[]'
           for filename in Vazir-Regular.eot Vazir-Regular.woff2 Vazir-Regular.woff Vazir-Regular.ttf Vazir-Bold.eot Vazir-Bold.woff2 Vazir-Bold.woff Vazir-Bold.ttf OFL.txt SHA256SUMS SOURCE.txt; do
-            content_b64="$(base64 -w0 "$output/$filename")"
-            blob_body="$(jq -n --arg content "$content_b64" '{content:$content,encoding:"base64"}')"
-            blob_json="$(curl -fsS -X POST "${headers[@]}" -H "Content-Type: application/json" -d "$blob_body" "${api}/git/blobs")"
+            content_b64_file="$(mktemp)"
+            blob_body_file="$(mktemp)"
+            base64 -w0 "$output/$filename" > "$content_b64_file"
+            jq -n --rawfile content "$content_b64_file" '{content:$content,encoding:"base64"}' > "$blob_body_file"
+            blob_json="$(curl -fsS -X POST "${headers[@]}" -H "Content-Type: application/json" --data-binary @"$blob_body_file" "${api}/git/blobs")"
+            rm -f "$content_b64_file" "$blob_body_file"
             blob_sha="$(jq -r '.sha' <<< "$blob_json")"
+            sleep 0.33
             entries="$(jq -c --arg path "assets/fonts/vazir/$filename" --arg sha "$blob_sha" '. + [{path:$path,mode:"100644",type:"blob",sha:$sha}]' <<< "$entries")"
           done
           tree_body="$(jq -n --arg base_tree "$base_tree" --argjson tree "$entries" '{base_tree:$base_tree,tree:$tree}')"
