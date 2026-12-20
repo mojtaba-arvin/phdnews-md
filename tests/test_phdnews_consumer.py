@@ -62,14 +62,23 @@ def snapshot(records):
 
 class PinnedConsumerTests(unittest.TestCase):
     def setUp(self):
-        self.records = [
+        self.records = sorted([
             record("article:one", "article", body="A canonical article."),
             record("category:research", "category", body=""),
+            record("creative:ad-1", "creative", body=""),
+            record("design_token:breakpoint", "design_token", body=""),
             record("discussion_entry:reply", "discussion_entry", body="A discussion reply."),
+            record("icon:home", "icon", body=""),
             record("media_asset:hero", "media_asset", body=""),
             record("menu:primary", "menu", body=""),
+            record("page_definition:home", "page_definition", body=""),
+            record("placement:slot-1", "placement", body=""),
             record("relationship:article-category", "relationship", body=""),
-        ]
+            record("responsive_contract:desktop", "responsive_contract", body=""),
+            record("site_setting:sitename", "site_setting", body=""),
+            record("tag:research", "tag", body=""),
+            record("topic:policy", "topic", body=""),
+        ], key=lambda item: item["id"])
         self.snapshot = snapshot(self.records)
 
     def test_projection_is_deterministic_and_bound_to_exact_snapshot_sha(self):
@@ -88,9 +97,13 @@ class PinnedConsumerTests(unittest.TestCase):
         projected = project_snapshot(self.snapshot, CONTRACT)
         self.assertEqual(
             {item["type"] for item in projected["records"]},
-            {"article", "category", "discussion_entry", "media_asset", "menu", "relationship"},
+            {
+                "article", "category", "creative", "design_token", "discussion_entry",
+                "icon", "media_asset", "menu", "page_definition", "placement",
+                "relationship", "responsive_contract", "site_setting", "tag", "topic",
+            },
         )
-        self.assertEqual(self.snapshot["records"][0]["record"]["title"] if "title" in self.snapshot["records"][0]["record"] else None, None)
+        self.assertEqual(projected["records"][0]["record"]["id"], "article:one")
 
     def test_unsupported_schema_and_body_grammar_fail_closed(self):
         bad_schema = copy.deepcopy(self.snapshot)
