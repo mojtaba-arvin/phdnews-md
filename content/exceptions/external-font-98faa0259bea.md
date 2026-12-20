@@ -7,28 +7,26 @@
   "field_path": "value[2]",
   "disposition": "unavailable",
   "resolution_status": "resolved",
-  "reason": "The exact upstream binary is now vendored locally; the original external URL is retained as source evidence and the local asset is linked to the canonical Vazir font family.",
+  "reason": "The original external font URL is superseded by the exact locally vendored binary; the face is linked to the canonical Vazir font-family token.",
   "evidence": [
     {
       "locator": "https://cdnjs.cloudflare.com/ajax/libs/vazir-font/30.1.0/Vazir-Regular.woff",
-      "note": "external font URL; local binary unavailable"
+      "note": "Original external font URL retained as migration evidence; no remote runtime dependency remains."
     },
     {
-      "kind": "local_asset",
-      "locator": "assets/fonts/vazir/Vazir-Bold.ttf",
-      "note": "Exact bytes from rastikerdar/vazirmatn v30.1.0 at 68833b2c255d96d38b517acdf327b6367e9e8d67; 101760 bytes; Git blob SHA-1 9594bf4c608bda39ffefce65815c674373c02fbd; SHA-256 26b014151db38eb6a7455c4fceaf1c6c8e58c9c96cd7d1d0abea64288d0b5c18; redistributed under SIL Open Font License 1.1."
+      "locator": "assets/fonts/vazir/Vazir-Regular.woff",
+      "digest": "d8ac444cba062f8881a04ae6c2c1b64f8e783d24077ccaeb3b253e45b0e3f68c",
+      "note": "Exact upstream v30.1.0 bytes; Git blob SHA-1 c397650b0b1dc4ade53768460a8fc6ba0898aa7b; OFL 1.1."
     }
   ],
   "provenance": {
-    "origin": "legacy_migration",
-    "recorded_at": "2026-12-18T00:00:00Z",
-    "extraction_run": "phdnews-canonical-promotion-build-31e75b2f",
-    "source_repository": "p1458/phdnews",
-    "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
-    "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
-    "source_path": "migration/inventory/assets/remote-creative-asset-snapshot.json",
-    "extractor_version": "canonical-markdown-promoter/1",
-    "mapping_rule_version": "build-to-canonical/1"
+    "origin": "editorial",
+    "recorded_at": "2026-12-20T10:57:33+04:00",
+    "extractor_version": "phdnews-font-asset-vendor/1",
+    "mapping_rule_version": "font-family-to-media-asset/1",
+    "notes": [
+      "Links the preserved Vazir font-family token to exact local Regular and Bold font faces."
+    ]
   }
 }
 ---

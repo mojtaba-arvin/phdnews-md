@@ -39,11 +39,14 @@
   },
   "media": {
     "blob_validation_errors": 0,
-    "canonical_records": 72,
+    "canonical_records": 80,
     "content_media_source_paths": 277,
+    "external_fonts_resolved": 8,
     "external_fonts_unresolved": 0,
     "missing_exact_paths": 3,
     "remote_creative_assets": 30,
+    "vazir_font_binary_variants": 8,
+    "vazir_font_faces": 2,
     "verified_same_identity_fallbacks": 3,
     "webp_only_fallbacks": 1
   },
@@ -59,7 +62,7 @@
     "unmatched_call_sites": 0
   },
   "outputs": {
-    "file_count": 679,
+    "file_count": 685,
     "sha256": {
       "content/advertising/creatives/ad-1.md": "f3532f5bd46e05a8bf2f502aade10908fc3df156dbb9aa2423fdf0b12a3e450a",
       "content/advertising/creatives/ad-10.md": "b03475f8dbe84fb95aaa96968d859070bc039770acf14774b71f65b0977c5b24",
@@ -118,7 +121,7 @@
       "content/design-tokens/font-family.arial-sans-serif.md": "6fceadbe9191c77901e3d5455dfd111ca2c985e526a36f8f1cb0bf09dfef2225",
       "content/design-tokens/font-family.inherit.md": "9d51f4a7a2f12c0390b6b8e3cab6c23d8d5d1a1442f13f367e794f3f48c94ca3",
       "content/design-tokens/font-family.monospace-monospace.md": "a28ba674d5c04dd09f8d0fb44ea7b7242b81ba26591e8a209d71eefe76231416",
-      "content/design-tokens/font-family.vazir.md": "abcae55d3d145184d59fb971812d3d2c7c3c6a974de08829cbaa82aea4e5ed83",
+      "content/design-tokens/font-family.vazir.md": "d49a1a7c4e61683d39b1aa6cf01d587c589cfb842bcfe0c4900be906f998863a",
       "content/design-tokens/sass.actions-buttons-z-index.md": "fa6b11d33791dd6c8b68e8f1c0e5bdf69fcc54250aaefd8184608d86afc50a37",
       "content/design-tokens/sass.banner-arrow-z-index.md": "a3ce3fd86c7b459d2e6ae2145fc362ceccc7260ad8ad4361ade9265852c4344a",
       "content/design-tokens/sass.big-aside-z-index.md": "1a5bf05282757847b711cfd0d9b200bd4d2f233fbd1625af8336facb1d6f873c",
@@ -162,14 +165,14 @@
       "content/exceptions/ad13-active-placement-unconfirmed.md": "6e283289f03a6543de0daaab8000f48db13f46b65c74609b72f9b425287e58cc",
       "content/exceptions/author-identities-unresolved.md": "0d949a3a668e9d6f4ace9ad86060152c860a02ec452c1ba2b2cb9d0be6b11eed",
       "content/exceptions/discussion-container-body-unavailable.md": "d6aef7c7bfefc543b4f5fbf09d10b0818a64dedc9560b66f91387b0e56da3530",
-      "content/exceptions/external-font-02bd01c0fb02.md": "0fcca4f64e3f66532dcbf06d08c6a536b54314b910ffcc30331ee39a60378303",
-      "content/exceptions/external-font-0842d7db21ff.md": "22ecde8c73e272bcfff839e108a89e58df4040a612f9dd70871baf15c7e28f05",
-      "content/exceptions/external-font-1f7184394e44.md": "184065e24335abfaf196e6444be51edd808ce51f095fdfeda55ab394776c5292",
-      "content/exceptions/external-font-2325b0e0d163.md": "2867eb7cf1caf3607de4df511b1d8f6edf25958aeabb6911e8651db8fceb9a25",
-      "content/exceptions/external-font-236fe646dc89.md": "f113375ad5f0c69bcfd360732da97610a573d1aeed69af5c64e489d5de39b1f2",
-      "content/exceptions/external-font-3aeb83c32778.md": "3f896ab9bdb0bdf44d74bb9cc91ecb38d7c7219db40c12413d0d74d1a0ffc44d",
-      "content/exceptions/external-font-3d22804456f4.md": "8a4a096fa6ace18421e431b15cb830281cd1cb07962ea96e680b4bbd098532cb",
-      "content/exceptions/external-font-98faa0259bea.md": "f97b7d60d45ef61d1a74e387d5fc294d45f0502733258789881fba2833bae494",
+      "content/exceptions/external-font-02bd01c0fb02.md": "fca45845c2acbb283f01486607323ad24d94dee2528bacd9a1134c848301aec9",
+      "content/exceptions/external-font-0842d7db21ff.md": "bf197963d2985454583b7ca98f05cc36c642ab01c059c989e762944cc021e389",
+      "content/exceptions/external-font-1f7184394e44.md": "198d23aea28f139e9736a68532e872a1fb0f520aa10d5a5417c5943e7ed95e6f",
+      "content/exceptions/external-font-2325b0e0d163.md": "f08fe588b40488087328a7c7f16ba176a4e5bba7fa5f022dc6d7ce676c3a1a81",
+      "content/exceptions/external-font-236fe646dc89.md": "c5f96655fa80355906f5129b3edaca3cf5da61cad734cf9961875fdc2fbe1c22",
+      "content/exceptions/external-font-3aeb83c32778.md": "1849628ee94add115ba47785755b2714f8cc89ecd7c00de4dcc2d993ec46f518",
+      "content/exceptions/external-font-3d22804456f4.md": "12e83c8b909a051a1758302596a493ff440236321d8ea8bdebf0914b8c04c10f",
+      "content/exceptions/external-font-98faa0259bea.md": "8c462ee9eca8e77f12a7c04833aba3fc546bb727f85c6371bf5949d98fa0a09a",
       "content/exceptions/media-151f7f295a06.md": "a76922dddf4e83fe5f360b89f91d1ba0da881315353691347105d75e6f7f3780",
       "content/exceptions/media-8589963e82a0.md": "8f40c2670e599ca2fe6a4035258b6940f8ca3030f674b2b9071437d9cd0d9007",
       "content/exceptions/media-9d8feb5291f8.md": "22ac7303af82dedd201a2e827c2a8028e2d9661161865aa6c3218385f67ca12f",
@@ -407,6 +410,8 @@
       "content/media-assets/remote-e8788b5687f0819ded75.md": "92209120cb66e3dcbb30e7c2560b278efb407b503b24cff2d109501d69864065",
       "content/media-assets/remote-eed53752dcfb9a7456eb.md": "0cd9186d27f13a37907566b83dc60c62ea83f92d4470a0d03ebb443d7d4657e1",
       "content/media-assets/remote-f6a80c6ec6ceab78fbb9.md": "a5ee41ed537f50ee1a20e75d9792d39d4cb077ca82981c715e5820b67bda85f4",
+      "content/media-assets/vazir-bold.md": "63f2e6e5a3b7e75ff72077abd2eb82595b9514165d3a75bd9a49fd0146932c15",
+      "content/media-assets/vazir-regular.md": "16208e6b05016af6944c637d5e899dd01b1c923fb3dad8514a22afd36d869be5",
       "content/menus/footer-actions.md": "ceacbae92772a302eb5cf86cebac745ea85aaa28022883c4935bc301b5674dfb",
       "content/menus/footer.md": "d60281a1591587ac43550cef2df3b141305914cac9499a6d3714307f8bc47a0c",
       "content/menus/header-social.md": "518ebfc44b1c5b62b7fbbe0fe5de5be887bc32f9db752ee7a484f5383b04c08b",
@@ -442,9 +447,11 @@
       "content/site-settings/twittersite.md": "5c9622e2b553885d5d4d7f0fa1492f3fcbe4d1b484c2e9a9e74a2e44f367188f",
       "content/site-settings/twittertextlen.md": "1fb9914f0add914ea3ad9c2643f1a1fd0525cf007dcc87f3f725b9ed35beb045",
       "content/themes/legacy-default.md": "0f8ec5f0282df0f37ab51bd8207387b41da539c5e222d75e2bc5041758c8ba11",
-      "generated/relationships/presentation-adjacency-index.json": "2ed096d6a7576688d6e0d1677defbebac826d3bba5cad411ff3fcb18c857de48",
-      "generated/relationships/presentation-forward-index.json": "478ff1cd29efe6423a136ca1b5f3893af5e039a99ebf58db18546ca16dd9383c",
-      "generated/relationships/presentation-reverse-index.json": "48f4d7de58ab1492aa9e12815c99bcda2e3313bade869b2dd38b9fef970768b7",
+      "database/relationships/presentation/26e3143e7602748732f49928.md": "baf7e74f8ab054378a089380bb13047cc160a9ec3049c422b86a601a0ec89e93",
+      "database/relationships/presentation/8306539799b659a1eda5d606.md": "b728f7b9e6f19839955ad6b925201b3b6e89fe940fe6dd9d051de4f5069e0ec5",
+      "generated/relationships/presentation-adjacency-index.json": "61d47d1b914a2c451bb31ebdba4a01dfe4f8aaf636ce9186a2a3caddab91b953",
+      "generated/relationships/presentation-forward-index.json": "74eb80648b8c434b92bcfc3519070848a06745e5e0e0774ed0c318f0700bc10e",
+      "generated/relationships/presentation-reverse-index.json": "5e68d48a48eaaaa3f471209c73a6bf5508f556523c1f2dfe6e387ddbf9354112",
       "relationships/presentation/0016c9fda331591f79ff62e5.md": "62a8c7969e3821655509669b3e8cae6ebf641c3837bf0eee1bd4619568ab5269",
       "relationships/presentation/00d1cebacbb63a5be0443182.md": "a22c34b497c7d3e52e7d8b262b2a34096778b5ff2230291c6df52e8e9c3797e5",
       "relationships/presentation/0102fd314e5ff371a3da30ee.md": "725cf437c7c8e74f80eb6ec519785d988422c8f04e626d2151581c435c963ec6",
@@ -499,6 +506,7 @@
       "relationships/presentation/26080389c9b9c472ab7ad328.md": "26906e0cc3b51a07cbc5fe6eb3ac451a9bd5d997fc97373eabb11441cb320077",
       "relationships/presentation/2653c9b7c7fc3688c71b0280.md": "964b0ad2eadf20212cb1549c66734489d98ae0d2a17ff8bd0493e172fea61fdf",
       "relationships/presentation/26d82244d684c78d926f3bc4.md": "31ec8d0c65245177e93e1dabaeb0de0f32618b0a13d1593eadb0e6f4f3b93e04",
+      "relationships/presentation/26e3143e7602748732f49928.md": "baf7e74f8ab054378a089380bb13047cc160a9ec3049c422b86a601a0ec89e93",
       "relationships/presentation/27a9c60112971c78ac32b2cd.md": "d18e4dc0b19eb0d21bec773a853087613aac0b7cb726cfe9735d4c4b2f417b03",
       "relationships/presentation/28f3b7f40077e8d4eff9b11f.md": "0c166dc12278745a00a20b58135abd1971deb0b00271c35446b59fc3ed22a41e",
       "relationships/presentation/29954d8370acbaf02367b50d.md": "39d16d21fd0f40775902d2de167c6206ba2991a9127bc26e4fde31a6d74d6d3b",
@@ -601,6 +609,7 @@
       "relationships/presentation/7ff074a8bd473eaf190517cc.md": "d4d9f30f18f8ee942e7b4d4e8a637fbf59cbc6db179967de2fd4bac9e648e675",
       "relationships/presentation/7ff101774d86e4c17d76c96e.md": "992df1148e34b3400bb4e9efcc154e314f597855a51d270fee9a24897ef45cf1",
       "relationships/presentation/8039bad8418a002b9bb22932.md": "d48e06d7fc639808990a20448b656641b27cb4f8879bf265cad90f36f38e72c5",
+      "relationships/presentation/8306539799b659a1eda5d606.md": "b728f7b9e6f19839955ad6b925201b3b6e89fe940fe6dd9d051de4f5069e0ec5",
       "relationships/presentation/8321b64ff0d14183c11b816d.md": "39ab8be832413bf549f6c828b6a83801d7cfc7f287ca58cbe072ea99359aab6b",
       "relationships/presentation/845ebbfb35c71c0bb0237723.md": "a3a87b1487d84ad9be75e4190efda5fe3d10df90c59508fc2b9949ab701f030d",
       "relationships/presentation/85467132263dc106d08f727e.md": "cf1459f09448a5f0e297575abab0256750b2c9f8c9754c6c3a6e202e4030f4c5",
@@ -744,16 +753,16 @@
   "relationships": {
     "adjacency_nodes": 291,
     "canonical_records": 296,
-    "forward_sources": 46,
+    "forward_sources": 47,
     "relationship_type_counts": {
       "maps_icon": 154,
       "navigates_to": 21,
       "uses_creative": 38,
       "uses_design_token": 46,
+      "uses_font_face": 2,
       "uses_icon": 15,
       "uses_media": 18,
-      "uses_site_setting": 2,
-      "uses_font_face": 2
+      "uses_site_setting": 2
     },
     "reverse_targets": 247
   },
@@ -775,18 +784,5 @@
     "advertising_source_blobs_match": true,
     "navigation_routes_resolve": true,
     "navigation_source_blobs_match": true
-  },
-  "vazir_font_assets": {
-    "manifest": "assets/fonts/vazir/manifest.json",
-    "media_asset_records": [
-      "media_asset:vazir-regular",
-      "media_asset:vazir-bold"
-    ],
-    "relationship_records": [
-      "relationship:vazir-regular-face",
-      "relationship:vazir-bold-face"
-    ],
-    "binary_files": 8,
-    "external_font_exceptions_resolved": 8
   }
 }

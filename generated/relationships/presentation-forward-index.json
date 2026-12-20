@@ -16,6 +16,10 @@
   "creative:ad-3": [
     "relationship:5fd17c07f128caed188b4ea5"
   ],
+  "design_token:font-family.vazir": [
+    "relationship:26e3143e7602748732f49928",
+    "relationship:8306539799b659a1eda5d606"
+  ],
   "icon_map:legacy-css-font": [
     "relationship:00d1cebacbb63a5be0443182",
     "relationship:0102fd314e5ff371a3da30ee",
