@@ -1,7 +1,10 @@
+import threading
 import unittest
 
 from scripts.phdnews_runtime_contracts import (
     COMMENT_POST_KEY_FALLBACK,
+    CommentSubmissionController,
+    build_subscription_form,
     build_comment_request,
     comment_response_has_error,
     validate_comment_request,
@@ -84,6 +87,108 @@ class CommentRequestContractTests(unittest.TestCase):
     def test_non_object_response_is_rejected(self):
         with self.assertRaises(ValueError):
             comment_response_has_error(None)
+
+
+class CommentSubmissionStateTests(unittest.TestCase):
+    def test_application_failure_preserves_editor_text_and_clears_sending(self):
+        controller = CommentSubmissionController(lambda _payload: {"hasError": True})
+        result = controller.submit(post_key="post-1", text="keep this")
+        self.assertEqual(result, "application_error")
+        self.assertEqual(controller.text, "keep this")
+        self.assertEqual(controller.error, "application_error")
+        self.assertFalse(controller.sending)
+
+    def test_timeout_does_not_retry_automatically_and_manual_retry_is_explicit(self):
+        calls = []
+        responses = iter([TimeoutError("ambiguous timeout"), {"hasError": False}])
+
+        def transport(payload):
+            calls.append(payload.copy())
+            outcome = next(responses)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        controller = CommentSubmissionController(transport)
+        self.assertEqual(controller.submit(post_key="post-1", text="same text"), "network_error")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(controller.text, "same text")
+        self.assertEqual(controller.submit(post_key="post-1", text="same text"), "success")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], calls[1])
+        self.assertEqual(controller.text, "")
+        self.assertFalse(controller.sending)
+
+    def test_duplicate_submission_while_request_is_in_flight_is_rejected(self):
+        started = threading.Event()
+        release = threading.Event()
+        calls = []
+
+        def transport(payload):
+            calls.append(payload.copy())
+            started.set()
+            self.assertTrue(release.wait(timeout=2))
+            return {"hasError": False}
+
+        controller = CommentSubmissionController(transport)
+        results = []
+        worker = threading.Thread(
+            target=lambda: results.append(
+                controller.submit(post_key="post-1", text="one comment")
+            )
+        )
+        worker.start()
+        self.assertTrue(started.wait(timeout=2))
+        self.assertEqual(
+            controller.submit(post_key="post-1", text="duplicate click"),
+            "already_sending",
+        )
+        release.set()
+        worker.join(timeout=2)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(results, ["success"])
+        self.assertEqual(len(calls), 1)
+
+    def test_invalid_response_is_not_reported_as_success(self):
+        controller = CommentSubmissionController(lambda _payload: None)
+        self.assertEqual(controller.submit(post_key="post-1", text="comment"), "invalid_response")
+        self.assertEqual(controller.text, "comment")
+        self.assertEqual(controller.error, "invalid_response")
+
+    def test_success_survives_local_callback_exception(self):
+        controller = CommentSubmissionController(
+            lambda _payload: {"hasError": False},
+            on_submit=lambda: (_ for _ in ()).throw(RuntimeError("callback failed")),
+        )
+        self.assertEqual(controller.submit(post_key="post-1", text="comment"), "success")
+        self.assertEqual(controller.text, "")
+        self.assertIsNone(controller.error)
+
+
+class SubscriptionFormContractTests(unittest.TestCase):
+    def test_form_preserves_native_post_new_tab_and_required_email_contract(self):
+        form = build_subscription_form(
+            action_url="https://provider.invalid/subscribe",
+            email="reader@example.invalid",
+        )
+        self.assertEqual(form["method"], "POST")
+        self.assertEqual(form["action"], "https://provider.invalid/subscribe")
+        self.assertEqual(form["target"], "_blank")
+        self.assertEqual(
+            form["fields"],
+            [{"name": "email", "type": "email", "required": True, "value": "reader@example.invalid"}],
+        )
+
+    def test_form_rejects_missing_or_non_http_action_and_empty_email(self):
+        for action in ("", "javascript:alert(1)", "/relative/path"):
+            with self.subTest(action=action):
+                with self.assertRaises(ValueError):
+                    build_subscription_form(action_url=action, email="reader@example.invalid")
+        with self.assertRaises(ValueError):
+            build_subscription_form(
+                action_url="https://provider.invalid/subscribe",
+                email="",
+            )
 
 
 if __name__ == "__main__":

@@ -64,3 +64,17 @@ The provider endpoint and UX are source-confirmed. Provider availability, valida
 - Follow.it provider status codes, duplicate handling, confirmation lifecycle, and export/deletion APIs.
 
 These are explicit evidence gaps, not permission to invent API behavior. Keep the comment and subscription adapters replaceable and keep the core local/self-hosted product usable without provider credentials.
+
+
+## Local/self-hosted adapter behavior
+
+The repository-owned controller preserves the observed request envelope and client states while keeping transport injection explicit:
+
+- Invalid comment input is rejected before transport; the editor text remains available.
+- An in-flight duplicate click is rejected locally. This is only a single-process UI guard, not a server-side idempotency guarantee.
+- A truthy `hasError` response is an application failure; network errors and timeouts preserve the text and clear the sending state.
+- No automatic retry is performed. A manual retry is possible, but an ambiguous timeout may have been accepted by the remote worker; because the source does not prove idempotency, a retry may create a duplicate.
+- Success clears the editor. A local callback exception does not reverse a successful transport response.
+- The subscription form builder describes the observed native POST/new-tab/required-email form. It validates only the action URL and presence of email; it does not call Follow.it or claim provider availability, delivery, confirmation, or duplicate handling.
+
+These are repository-owned adapter semantics and local test fixtures, not claims about the unverified remote worker or provider.

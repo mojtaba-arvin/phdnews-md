@@ -76,3 +76,106 @@ def comment_response_has_error(response: Any) -> bool:
     if isinstance(value, str) and value == "":
         return False
     return True
+
+
+from collections.abc import Callable
+from threading import Lock
+from urllib.parse import urlsplit
+
+
+class CommentSubmissionController:
+    """Local submission state machine around an injected, source-compatible transport.
+
+    No automatic retry is performed: the remote worker's idempotency contract is
+    unverified. A caller may offer a manual retry after failure, with the
+    documented possibility of a duplicate if the server accepted a timed-out
+    request.
+    """
+
+    def __init__(
+        self,
+        transport: Callable[[dict[str, str]], Any],
+        on_submit: Callable[[], Any] | None = None,
+    ) -> None:
+        self._transport = transport
+        self._on_submit = on_submit
+        self._in_flight = Lock()
+        self.sending = False
+        self.text = ""
+        self.error: str | None = None
+
+    def submit(
+        self,
+        *,
+        post_key: str | None,
+        text: str,
+        parent_key: str | None = None,
+        default_tag_name: str | None = None,
+    ) -> str:
+        if not self._in_flight.acquire(blocking=False):
+            return "already_sending"
+        try:
+            self.text = text
+            try:
+                payload = build_comment_request(
+                    post_key=post_key,
+                    text=text,
+                    parent_key=parent_key,
+                    default_tag_name=default_tag_name,
+                )
+            except ValueError:
+                self.error = "invalid_input"
+                return "invalid_input"
+
+            self.sending = True
+            self.error = None
+            try:
+                response = self._transport(payload)
+            except Exception:
+                self.error = "network_error"
+                return "network_error"
+
+            try:
+                failed = comment_response_has_error(response)
+            except ValueError:
+                self.error = "invalid_response"
+                return "invalid_response"
+            if failed:
+                self.error = "application_error"
+                return "application_error"
+
+            self.text = ""
+            self.error = None
+            if self._on_submit is not None:
+                try:
+                    self._on_submit()
+                except Exception:
+                    # The source client treats a successful response as success;
+                    # a local callback exception must not restore the editor.
+                    pass
+            return "success"
+        finally:
+            self.sending = False
+            self._in_flight.release()
+
+
+def build_subscription_form(*, action_url: str, email: str) -> dict[str, Any]:
+    """Describe the observed native Follow.it form without making a network call."""
+    if not isinstance(action_url, str) or not action_url:
+        raise ValueError("subscription action URL is required")
+    try:
+        parsed = urlsplit(action_url)
+    except ValueError as exc:
+        raise ValueError("subscription action URL must be a valid HTTP(S) URL") from exc
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("subscription action URL must be a valid HTTP(S) URL")
+    if not isinstance(email, str) or not email:
+        raise ValueError("subscription email is required")
+    return {
+        "method": "POST",
+        "action": action_url,
+        "target": "_blank",
+        "fields": [
+            {"name": "email", "type": "email", "required": True, "value": email}
+        ],
+    }
