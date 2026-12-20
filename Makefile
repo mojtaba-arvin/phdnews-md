@@ -109,6 +109,14 @@ database-acceptance:
 content-list:
 	python3 scripts/phdnews_content.py list
 
+consumer-test:
+	python3 -m unittest tests.test_phdnews_consumer -v
+
+consumer-project:
+	@test -n "$(SNAPSHOT)" || (echo "Set SNAPSHOT to a pinned database export JSON" >&2; exit 2)
+	@test -n "$(OUTPUT)" || (echo "Set OUTPUT to the consumer projection JSON path" >&2; exit 2)
+	python3 scripts/phdnews_consumer.py --input "$(SNAPSHOT)" --output "$(OUTPUT)"
+
 content-validate database-validate:
 	python3 scripts/phdnews_content.py validate
 
