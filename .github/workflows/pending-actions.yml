@@ -71,6 +71,6 @@ jobs:
             printf '%s\n' '- Routine state-Issue events are excluded; close/delete/edit/unlabel events are admitted for recovery.'
             printf '%s\n' '- This is an eventually consistent read model, not a real-time event ledger.'
             if [ "$BUILDER_AVAILABLE" != "true" ]; then
-              printf '%s\\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
+              printf '%s\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
