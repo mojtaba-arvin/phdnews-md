@@ -57,13 +57,32 @@ class ComponentCompatibilityTests(unittest.TestCase):
         self.assertTrue(any("supported_combinations[0].components.github-agent-gateway is not valid SemVer" in error for error in errors))
 
     def test_installed_task_workflow_matches_pinned_gateway_template_normalized_sha1(self):
-        workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\\r\\n", b"\\n")
-        digest = hashlib.sha1(workflow).hexdigest()
+        workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\r\n", b"\n")
         workflow_text = workflow.decode("utf-8")
+        start_marker = b"      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\\n"
+        end_marker = b"      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\\n"
+        self.assertEqual(workflow.count(start_marker), 1)
+        self.assertEqual(workflow.count(end_marker), 1)
+        start = workflow.index(start_marker)
+        end = workflow.index(end_marker) + len(end_marker)
+        gateway_template_workflow = workflow[:start] + workflow[end:]
+        digest = hashlib.sha1(gateway_template_workflow).hexdigest()
         self.assertIn("workflow_dispatch:", workflow_text)
         self.assertIn("gateway_request_id", workflow_text)
         expected = MATRIX["components"]["github-agent-gateway"]["contracts"]["task_workflow_normalized_sha1"]
         self.assertEqual(digest, expected)
+
+    def test_bootstrap_owner_overlay_is_ephemeral_and_uses_authenticated_owner_context(self):
+        workflow = (ROOT / ".github/workflows/agent-task.yml").read_text(encoding="utf-8")
+        start = workflow.index("      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
+        end = workflow.index("      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
+        overlay = workflow[start:end]
+        self.assertIn("task_owner_authorization.py", overlay)
+        self.assertIn("GITHUB_ACTOR_ID: ${{ github.actor_id }}", overlay)
+        self.assertIn("REPOSITORY_OWNER_ID: ${{ github.event.repository.owner.id }}", overlay)
+        self.assertIn("REPOSITORY_OWNER_TYPE: ${{ github.event.repository.owner.type }}", overlay)
+        self.assertIn('"$RUNNER_TEMP/agent-policy.runtime.json"', overlay)
+        self.assertNotIn("contents: write", overlay)
 
     def test_manifest_v2_is_supported_and_legacy_v1_is_not_a_current_combination(self):
         combo = dict(MATRIX["supported_combinations"][0])

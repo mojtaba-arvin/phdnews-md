@@ -181,7 +181,7 @@
       },
       ".github/workflows/agent-task.yml": {
         "owner": "bootstrap-managed",
-        "sha256": "616ca23746c9c534d5d2e72ce4bbad042c55a0573b10ddb88d446fe2e6e06b1e",
+        "sha256": "25319b6df48d8eaf2a8b383cb56409eafe2504ed71ff41f1ff63ee67b17d8be3",
         "source_path": ".github/workflows/agent-task.yml",
         "reconciliation": {
           "version": 1,
@@ -658,6 +658,11 @@
         "owner": "bootstrap-managed",
         "sha256": "e659d1dad84d65c8408eb9405c8580cd7d5d663378181b68b5af5d05f8e90ebf",
         "source_path": "scripts/github-repository-bootstrap/pending_actions.py"
+      },
+      "scripts/github-repository-bootstrap/task_owner_authorization.py": {
+        "owner": "bootstrap-managed",
+        "sha256": "0ab1f296d4556d77609117f499efcddb9cbe8f6869a75c343fb76722420bc6b0",
+        "source_path": "scripts/github-repository-bootstrap/task_owner_authorization.py"
       }
     }
   },
