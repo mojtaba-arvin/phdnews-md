@@ -19,6 +19,11 @@ class InitializerCoreTests(unittest.TestCase):
         (root / ".github").mkdir()
         shutil.copy2(ROOT / ".github/agent-policy.json", root / ".github/agent-policy.json")
         shutil.copy2(ROOT / "bootstrap-manifest.json", root / "bootstrap-manifest.json")
+        template_relative = Path(initializer.EXECUTION_SPEC_TEMPLATE)
+        template_source = ROOT / template_relative
+        template_target = root / template_relative
+        template_target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(template_source, template_target)
 
     def test_preview_is_deterministic_and_does_not_write_valid_v2_documents(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -29,6 +34,11 @@ class InitializerCoreTests(unittest.TestCase):
             first = initializer.transform(root, "example/project", "main", 1234)
             second = initializer.transform(root, "example/project", "main", 1234)
             self.assertEqual(first, second)
+            self.assertEqual(
+                first[str(root / initializer.EXECUTION_SPEC_PATH)],
+                (ROOT / initializer.EXECUTION_SPEC_TEMPLATE).read_text(encoding="utf-8"),
+            )
+            self.assertFalse((root / initializer.EXECUTION_SPEC_PATH).exists())
             self.assertEqual(before_policy, (root / ".github/agent-policy.json").read_bytes())
             self.assertEqual(before_manifest, (root / "bootstrap-manifest.json").read_bytes())
             output_manifest = json.loads(first[str(root / "bootstrap-manifest.json")])
