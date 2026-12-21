@@ -173,3 +173,53 @@ This final status reconciliation completes the remaining documentation item in [
 - The deterministic writer retires only the ten superseded navigation-target migration exceptions created by its own prior run; unrelated exceptions remain untouched. Check mode verifies those exact stale files are absent.
 - No page content, locale, status, layout, template, SEO fields, or component instances are inferred. Gatsby remains immutable evidence only.
 - Verified canonical inventory after the Vazir asset promotion: 717 record-family records, 326 typed relationships, 1,043 total; zero schema errors and zero dangling references.
+
+## Live operational snapshot — 2026-12-21
+
+This section supersedes earlier operational branch-count and remaining-gate statements for current execution. Historical checkpoints above remain unchanged.
+
+### Verified mainline and template state
+
+- Default branch: `main` at `da773e7e1669c036fb12cc32ef9b029d076cc766`.
+- Merged PRs: #285 (manifest/skill contract fixtures), #287 and #289 (commit-message policy), and #281 (Bootstrap template update).
+- PR #281 passed the repository-policy and canonical Markdown database workflows before merge. Its package-integrity closure now declares the linked Bootstrap skills and references; the template update includes the branch-lifecycle, issue-creation-decision, CI-optimization, fast-code-review, and versioning/release-engineering skills.
+- The merged PR branches were automatically removed. No direct push to `main` or force-push was used.
+
+### Database and consumer work
+
+- **PR #275 — search and pinned export:** open, head `c5b4da1bb03683274f802170b88c8ea80fcfcdf0`. It is not currently mergeable against the latest `main`; GitHub reports a dirty merge state. Its current-head workflow runs #50644801890 (Repository policy) and #50644801904 (Canonical Markdown database) are `action_required`. Earlier successful runs refer to an older head and do not satisfy current-head checks.
+- **PR #276 — pinned read-only consumer:** open, head `c2b339cfa3b8c439610387a6a28c80ce235bcf1e`. It is also dirty against the latest `main`. Its current-head workflow runs #50644996754 (Repository policy) and #50644996764 (Canonical Markdown database) are `action_required`. It depends on the search/export work in PR #275; preserve that merge order.
+- Updating these PR branches requires a normal merge from the current base and conflict resolution. The Gateway GH-020 branch-update operation is the appropriate supported path once the Gateway App has `pull_requests:write`; its current self-instance qualification attests `pull_requests:read` only.
+- **Issue #136 — raw taxonomy payload materialization:** 298/298 payloads are present and exact source/destination Git blob-SHA matches, with zero missing payloads or digest mismatches. The sole remaining acceptance item is running the source-root materializer against the pinned private source checkout and recording the exact verification output. That private-source execution has not been claimed as complete; it requires an authorized local checkout or separately approved private runner.
+- **Issue #148 — local runtime/PWA:** remains open as a consumer/runtime deliverable. PWA/service-worker behavior, download/copy/share interactions, and end-to-end runtime failure states are not yet implemented and verified. Keep the canonical Markdown database renderer-independent; Gatsby/Workbox must not become required database runtime dependencies.
+
+### Live branch-lifecycle inventory
+
+The current remote refs are:
+
+| Branch | Current disposition |
+|---|---|
+| `main` | Default branch; protected. |
+| `feat/issue-266-search-export` | Active PR #275. |
+| `feat/issue-267-pinned-consumer` | Active PR #276; dependent consumer work, currently diverged from PR #275 (17 ahead / 3 behind) and requiring refresh before merge. |
+| `feat/issue-266-deterministic-search` | Superseded duplicate. Its tree is identical to PR #275 head tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; Gateway deletion request #10800 is queued. |
+| `feat/issue-266-pinned-export` | Superseded duplicate. Its tree is identical to PR #275 head tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; Gateway deletion request #10752 remains dispatching without an execution result. |
+| `security/task-v1-owner-allowlist` | Obsolete/unwanted owner-specific allowlist proposal rejected by closed PR #271. Gateway DISCARD request #10737 has not produced a terminal result. |
+| `security/authorize-owner-task-v1-6056661` | Superseded security branch; Gateway request #10339 is in manual review because of queue-marker history conflict. |
+| `docs/issue-290-roadmap-reconciliation-clean` | This roadmap update. |
+
+No GH-005 deletion in this inventory is recorded as successful: the required terminal result and post-delete 404 readback have not both been observed. Earlier attempts #10750 and the initial #10726/#10727 attempts ended without mutation. Pending requests were also made stale when `main` advanced to `da773e7e1669c036fb12cc32ef9b029d076cc766`; refresh their expected default-branch SHA only after the current queue attempts reach terminal states.
+
+### External Gateway dependency
+
+- Gateway queue issue #10538 tracks the stalled scheduled Apply scans. The PhDNews requests #10737, #10752, and #10800 were added to its evidence trail. Preview admission or a cancelled queue-wake job is not execution success.
+- Gateway queue-fix PR #10674 is open and its checks are green, but it is behind Gateway `main`. Its changes overlap current-main edits in the queue processor and tests, so a blind tree overlay is unsafe. The supported GH-020 `rest.pull_requests.update_branch` operation requires `pull_requests:write` and `contents:write`; self-instance qualification #10774 currently attests `pull_requests:read`, not write.
+- The Gateway App installation must be granted `pull_requests:write` and requalified before GH-020 can safely update PR #10674 and the PhDNews PR branches. The Gateway queue must then drain the pending GH-005 requests; stale requests must be refreshed against the then-current default-branch SHA.
+
+### Remaining execution order
+
+1. Grant the Gateway App `pull_requests:write` and requalify it; then use GH-020 to update the queue-fix and PhDNews PR branches without force-pushing.
+2. Approve the current-head Actions runs for PRs #275 and #276, then resolve their merge state and merge search/export before the pinned consumer.
+3. After the Gateway queue returns terminal results, refresh the GH-005 requests against the current `main` SHA, complete eligible branch deletions, and verify each deleted ref returns 404.
+4. Run and record the pinned private-source materializer invocation for issue #136 using an authorized local checkout or approved private runner.
+5. Implement and verify the local PWA/runtime behaviors tracked by issue #148.
