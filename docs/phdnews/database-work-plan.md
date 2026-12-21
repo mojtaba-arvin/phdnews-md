@@ -192,17 +192,18 @@ This section supersedes earlier operational branch-count and remaining-gate stat
 - **PR #275 — search and pinned export:** open, head `c5b4da1bb03683274f802170b88c8ea80fcfcdf0`; 8 commits ahead / 7 behind current `main`, with GitHub reporting `mergeable=false`. Current-head Repository policy and Canonical Markdown database runs are `action_required`; no passing CI evidence exists for this head. Gateway GH-020 update-branch request [#10833](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10833) has been submitted using the exact expected head SHA; it has not returned a terminal result yet. After read-back, rerun checks and resolve any real conflicts before merge.
 - **PR #276 — pinned read-only consumer:** open, head `c2b339cfa3b8c439610387a6a28c80ce235bcf1e`; 22 commits ahead / 7 behind current `main`, with GitHub reporting `mergeable=false`. Its current-head Repository policy and Canonical Markdown database runs are also `action_required`. It depends on #275; update it only after #275 is merged, then require fresh passing checks and full consumer conformance.
 - **Issue #136 — raw taxonomy payload materialization:** 298/298 payloads are present and exact source/destination Git blob-SHA matches, with zero missing payloads or digest mismatches. The remaining acceptance item is running the source-root materializer against the pinned private source checkout and recording exact verification output. This requires an authorized private checkout or separately approved private runner.
-- **Issue #148 — local runtime/PWA:** remains open. PWA/service-worker behavior, download/copy/share interactions, and end-to-end runtime failure states are not yet implemented and verified. Keep the canonical Markdown database renderer-independent; Gatsby/Workbox must not become required database runtime dependencies.
+- **Issue #148 — local runtime/PWA:** PWA foundation is implemented in [PR #295](https://github.com/mojtaba-arvin/phdnews-md/pull/295): native service worker, source-aligned manifest, offline-shell resource gate, update registration, localized offline page, deployment docs, and contract tests. PR #295 is partial and does not close #148. The eight icon paths have pinned blob identities but their bytes are not materialized; browser-level offline/update/quota tests and the remaining download/copy/share, comments/subscriptions, navigation, and form behaviors remain open. Keep the canonical Markdown database renderer-independent; Gatsby/Workbox must not become required database runtime dependencies.
 
 ### Live branch-lifecycle inventory
 
-There are eight non-default remote branches:
+There are nine non-default remote branches:
 
 | Branch | Head SHA | Current disposition |
 |---|---|---|
 | `docs/issue-290-roadmap-reconciliation` | `b392174115d7e0fb563df3f1627ec027744cbbec` | Older roadmap snapshot; useful PR #281 workflow/skill evidence is ported to #294. Retire only after #294 merges and path-level comparison confirms no unique useful content remains. |
 | `docs/issue-290-roadmap-reconciliation-clean` | Live head: [PR #294](https://github.com/mojtaba-arvin/phdnews-md/pull/294) (this document changes its own branch head). | Active roadmap PR #294. |
 | `feat/issue-266-deterministic-search` | `f0155d2e5ad35a3168c1f22ca6eaffcfec8ce128` | Exact tree duplicate of PR #275; preserve until #275 is refreshed and the replacement remains reviewable, then retire through GH-005. |
+| `feat/issue-148-pwa-runtime` | `5b92966caca57bf10a7842f12daa8db361421ec9` | Active partial PWA implementation PR #295; merge only after exact-head tests pass. |
 | `feat/issue-266-pinned-export` | `d29e12c9be2a48c20fdcb16289b50dd63179cb0a` | Exact tree duplicate of PR #275; same guarded retirement condition. |
 | `feat/issue-266-search-export` | `c5b4da1bb03683274f802170b88c8ea80fcfcdf0` | Active PR #275; update through GH-020 request #10833. |
 | `feat/issue-267-pinned-consumer` | `c2b339cfa3b8c439610387a6a28c80ce235bcf1e` | Active PR #276; preserve until #275 merges and this dependent work is updated. |
@@ -231,4 +232,4 @@ The feature duplicate requests #10752 and #10800 have not produced terminal dele
 3. Merge Gateway PR #10828 to authorize the exact Bootstrap v0.2.2 functional source. Run the read-only GH-021 Preview for #293 at the exact current target base SHA; review every changed path and ownership classification.
 4. Apply #293 only after Gateway #10830's owner action and a fresh GH-022 read-back confirm both `issues:write` and `workflows:write`. Require a normal PR, passing CI, protected merge, and exact manifest/owner-auth read-back.
 5. After #275 and #294 merge, retire their exact duplicate refs through GH-005 with current default/head SHAs and post-delete 404 verification. Keep both Task-v1 security refs preserved until #272's runtime-only repair is verified; do not discard them.
-6. Run and record the pinned private-source materializer for #136 using an authorized private checkout or approved private runner; implement and verify the local PWA/runtime behaviors for #148.
+6. Run and record the pinned private-source materializer for #136 using an authorized private checkout or approved private runner. Merge PR #295 after exact-head checks pass, materialize the pinned PWA icon bytes, then implement the remaining #148 interactions and browser-level offline/update/quota tests.
