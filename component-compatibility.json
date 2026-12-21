@@ -7,7 +7,7 @@
       "repository": "mojtaba-arvin/github-repository-bootstrap",
       "version": "0.2.6",
       "channel": "stable",
-      "commit": "0b34cdddce0acd5e30e94e41517c09edf1873c18",
+      "commit": "dd88da09f93df369efea093e99c3cc1a148c1951",
       "contracts": {
         "manifest_schemas": [
           2
@@ -55,7 +55,14 @@
       },
       "manifest_schema": 2,
       "gateway_protocol": "gateway-request:v1",
-      "task_contract": "task-v1"
+      "task_contract": "task-v1",
+      "commits": {
+        "github-repository-bootstrap": "5567e0df7fd25bbde01494a4c712a86ac40d2437",
+        "github-agent-gateway": "3ea399043c2cddc7610c15ce75771ba18af09a49"
+      },
+      "contracts": {
+        "task_workflow_normalized_sha1": "39a40e21b6a129fc63aa0425441e23c7759d86ec"
+      }
     },
     {
       "id": "bootstrap-v0-2-6-gateway-v0-2-0",
@@ -65,7 +72,14 @@
       },
       "manifest_schema": 2,
       "gateway_protocol": "gateway-request:v1",
-      "task_contract": "task-v1"
+      "task_contract": "task-v1",
+      "commits": {
+        "github-repository-bootstrap": "dd88da09f93df369efea093e99c3cc1a148c1951",
+        "github-agent-gateway": "3a4c433942f0f35d253efb3114a7ec351d3f075b"
+      },
+      "contracts": {
+        "task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f"
+      }
     }
   ],
   "unsupported_combinations": [
