@@ -337,15 +337,19 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertIn("private, internal, or unknown target identifiers", guidance)
 
     def test_pending_work_index_workflows_use_safe_first_adoption_guard(self):
-        for workflow_path in (
-            ".github/workflows/pending-actions.yml",
-            ".github/workflows/pending-actions-manual.yml",
-        ):
-            workflow = (ROOT / workflow_path).read_text(encoding="utf-8")
-            self.assertIn("name: Rebuild and publish the labeled Issue snapshot", workflow)
-            self.assertIn("if [ -f scripts/github-repository-bootstrap/pending_actions.py ]; then", workflow)
-            self.assertIn("python scripts/github-repository-bootstrap/pending_actions.py", workflow)
-            self.assertNotIn("id: index_builder", workflow)
-            self.assertNotIn("steps.index_builder.outputs.available", workflow)
-            self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
-            self.assertNotIn("ref: ${{ github.sha }}", workflow)
+        scheduled = (ROOT / ".github/workflows/pending-actions.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Rebuild and publish the labeled Issue snapshot", scheduled)
+        self.assertIn("if [ -f scripts/github-repository-bootstrap/pending_actions.py ]; then", scheduled)
+        self.assertIn("python scripts/github-repository-bootstrap/pending_actions.py", scheduled)
+        self.assertNotIn("id: index_builder", scheduled)
+        self.assertNotIn("steps.index_builder.outputs.available", scheduled)
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", scheduled)
+        self.assertNotIn("ref: ${{ github.sha }}", scheduled)
+
+        manual = (ROOT / ".github/workflows/pending-actions-manual.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Rebuild and publish the labeled Issue snapshot", manual)
+        self.assertIn("python scripts/github-repository-bootstrap/pending_actions.py", manual)
+        self.assertNotIn("id: index_builder", manual)
+        self.assertNotIn("steps.index_builder.outputs.available", manual)
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", manual)
+        self.assertNotIn("ref: ${{ github.sha }}", manual)
