@@ -163,7 +163,7 @@
         "contracts": {
           "request_protocol": "gateway-request:v1",
           "task_contract": "task-v1",
-          "task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f"
+          "task_workflow_normalized_sha1": "d785de3bae92c46763cdb5890e0360d54d39caf1"
         }
       }
     },
@@ -312,7 +312,7 @@
       },
       ".agents/skills/README.md": {
         "owner": "bootstrap-managed",
-        "sha256": "7b3c7616a4cc14d80dc3f8283dcb6298caa92db4589d1b0415fb1e95f5d4c361",
+        "sha256": "67d63ed918397e2c7b25844e6612bad02d078e713e348468d5b2e9fab1e99181",
         "source_path": ".agents/skills/README.md"
       },
       ".agents/skills/fast-code-review/SKILL.md": {
