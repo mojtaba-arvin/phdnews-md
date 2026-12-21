@@ -336,18 +336,21 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertIn("cross-repository dispatch is used for task-v1", capabilities)
         self.assertIn("private, internal, or unknown target identifiers", guidance)
 
-    def test_pending_work_index_workflows_skip_before_trusted_helper_is_merged(self):
+    def test_pending_work_index_workflows_use_trusted_default_branch_source(self):
         for workflow_path in (
             ".github/workflows/pending-actions.yml",
             ".github/workflows/pending-actions-manual.yml",
         ):
             workflow = (ROOT / workflow_path).read_text(encoding="utf-8")
-            self.assertIn("name: Check trusted index builder availability", workflow)
-            self.assertIn("id: index_builder", workflow)
             rebuild_step = workflow.split("      - name: Rebuild and publish the labeled Issue snapshot", 1)[1].split("      - name: Report snapshot publication", 1)[0]
-            self.assertIn("if: steps.index_builder.outputs.available == 'true'", rebuild_step)
             self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
-            self.assertIn("[ -f scripts/github-repository-bootstrap/pending_actions.py ]", workflow)
-            self.assertIn("BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}", workflow)
-            self.assertIn("printf '%s\\n' '- Snapshot refresh skipped:", workflow)
+            self.assertIn("persist-credentials: false", workflow)
             self.assertNotIn("ref: ${{ github.sha }}", workflow)
+            if "[ -f scripts/github-repository-bootstrap/pending_actions.py ]" in workflow:
+                self.assertIn("name: Check trusted index builder availability", workflow)
+                self.assertIn("id: index_builder", workflow)
+                self.assertIn("if: steps.index_builder.outputs.available == 'true'", rebuild_step)
+                self.assertIn("BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}", workflow)
+                self.assertIn("printf '%s\\n' '- Snapshot refresh skipped:", workflow)
+            else:
+                self.assertIn("run: python scripts/github-repository-bootstrap/pending_actions.py", rebuild_step)
