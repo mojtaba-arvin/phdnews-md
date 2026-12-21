@@ -30,9 +30,14 @@ def run_materialization(manifest: dict, source_root: Path, repo_root: Path, appl
     duplicates = sorted({value for value in source_paths if source_paths.count(value) > 1 and value})
     duplicates += sorted({value for value in destination_paths if destination_paths.count(value) > 1 and value})
     if duplicates:
-        return {"success": False, "errors": [f"duplicate payload identity/path: {value}" for value in duplicates],
-                "summary": {"expected": len(entries), "added": 0, "unchanged": 0, "changed": 0,
-                            "unavailable": 0, "digest_mismatch": 0, "omissions": 0}, "files": []}
+        return {
+            "success": False,
+            "mode": "apply" if apply else "check",
+            "errors": [f"duplicate payload identity/path: {value}" for value in duplicates],
+            "summary": {"expected": len(entries), "added": 0, "unchanged": 0, "changed": 0,
+                        "unavailable": 0, "digest_mismatch": 0, "omissions": 0},
+            "files": [],
+        }
 
     results = []
     for item in entries:
@@ -80,6 +85,7 @@ def run_materialization(manifest: dict, source_root: Path, repo_root: Path, appl
     success = not errors and not omissions and len(results) == len(entries)
     return {
         "success": success,
+        "mode": "apply" if apply else "check",
         "errors": [f"{item['source_path']}: {item['status']}" for item in errors],
         "summary": {"expected": len(entries), "added": counts["added"], "unchanged": counts["unchanged"],
                     "changed": counts["changed"], "unavailable": counts["unavailable"],
@@ -93,16 +99,21 @@ def run_materialization(manifest: dict, source_root: Path, repo_root: Path, appl
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True,
-                        help="Checkout root of p1458/phdnews at the pinned Build commit")
+                        help="Checkout root of the pinned source commit")
     parser.add_argument("--manifest", type=Path, default=ROOT / "migration/manifests/taxonomy-route-payload-materialization.json")
     parser.add_argument("--report", type=Path, default=ROOT / "migration/reports/taxonomy-route-payload-materialization-run.json")
-    parser.add_argument("--apply", action="store_true", help="Copy missing source payloads; never overwrite changed destination files")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--apply", action="store_true",
+                      help="Copy missing source payloads; never overwrite changed destination files")
+    mode.add_argument("--check", action="store_true",
+                      help="Verify every source and destination digest without writing payload files")
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     result = run_materialization(manifest, args.source_root, ROOT, apply=args.apply)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"success": result["success"], "summary": result["summary"], "errors": result["errors"]},
+    print(json.dumps({"success": result["success"], "mode": result["mode"],
+                      "summary": result["summary"], "errors": result["errors"]},
                      ensure_ascii=False, indent=2))
     return 0 if result["success"] else 1
 
