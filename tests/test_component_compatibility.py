@@ -43,6 +43,10 @@ class ComponentCompatibilityTests(unittest.TestCase):
                 "github-repository-bootstrap": "0.2.1",
                 "github-agent-gateway": "0.1.2",
             },
+            {
+                "github-repository-bootstrap": "0.2.6",
+                "github-agent-gateway": "0.2.0",
+            },
         ]
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
         self.assertEqual(actual, expected)
@@ -100,12 +104,24 @@ class ComponentCompatibilityTests(unittest.TestCase):
         errors = validate_manifest_compatibility(manifest, MATRIX)
         self.assertTrue(any("schema_version" in error for error in errors))
 
-    def test_manifest_accepts_newer_gateway_version_with_immutable_commit(self):
+    def test_manifest_accepts_new_supported_component_pair_with_immutable_commits(self):
         manifest = json.loads(json.dumps(MANIFEST))
+        bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
+        bootstrap["version"] = "0.2.6"
+        bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
-        gateway["version"] = "0.1.3"
-        gateway["commit"] = "a" * 40
+        gateway["version"] = "0.2.0"
+        gateway["commit"] = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
+        gateway["contracts"]["task_workflow_normalized_sha1"] = "1dc085de550372caaacff649e3ebb8bbc6fb775f"
         self.assertEqual(validate_manifest_compatibility(manifest, MATRIX), [])
+
+    def test_manifest_rejects_unsupported_mixed_component_pair(self):
+        manifest = json.loads(json.dumps(MANIFEST))
+        bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
+        bootstrap["version"] = "0.2.6"
+        bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
+        errors = validate_manifest_compatibility(manifest, MATRIX)
+        self.assertTrue(any("not one explicitly supported compatibility combination" in error for error in errors))
 
     def test_manifest_rejects_gateway_version_below_compatibility_floor(self):
         manifest = json.loads(json.dumps(MANIFEST))
