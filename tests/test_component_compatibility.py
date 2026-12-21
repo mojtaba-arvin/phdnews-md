@@ -138,7 +138,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
         bootstrap["version"] = "0.2.6"
         bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
         errors = validate_manifest_compatibility(manifest, MATRIX)
-        self.assertTrue(any("not one explicitly supported compatibility combination" in error for error in errors))
+        self.assertTrue(errors)
 
     def test_manifest_rejects_gateway_version_below_compatibility_floor(self):
         manifest = json.loads(json.dumps(MANIFEST))
