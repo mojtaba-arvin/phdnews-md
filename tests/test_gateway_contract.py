@@ -55,7 +55,7 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(lock["source"]["repository_config"], ".github/agent-gateway.json")
         self.assertEqual(lock["source"]["ref_field"], "gateway_ref")
         self.assertEqual(lock["source"]["ref"], config["gateway_ref"])
-        self.assertEqual(lock["version"], "0.1.2")
+        self.assertEqual(lock["version"], "0.2.0")
         self.assertNotIn("gateway_ref", policy)
 
     def test_gateway_capability_document_matches_installed_contract_digest(self):
@@ -114,7 +114,7 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(manifest["gateway"]["repository_id"], 1485549376)
         self.assertEqual(manifest["gateway"]["app_id"], 6081322)
         self.assertEqual(manifest["gateway"]["visibility"], "public")
-        self.assertEqual(manifest["gateway"]["skill_version"], "0.1.2")
+        self.assertEqual(manifest["gateway"]["skill_version"], "0.2.0")
         gateway_component = manifest["desired_state"]["components"]["github-agent-gateway"]
         self.assertEqual(gateway_component["repository"], manifest["gateway"]["repository"])
         self.assertEqual(gateway_component["version"], manifest["gateway"]["skill_version"])
