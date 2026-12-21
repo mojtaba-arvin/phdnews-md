@@ -63,8 +63,8 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_installed_task_workflow_matches_pinned_gateway_template_normalized_sha1(self):
         workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\r\n", b"\n")
         workflow_text = workflow.decode("utf-8")
-        start_marker = b"  # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
-        end_marker = b"  # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
+        start_marker = b"      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
+        end_marker = b"      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
         self.assertEqual(workflow.count(start_marker), 1)
         self.assertEqual(workflow.count(end_marker), 1)
         start = workflow.index(start_marker)
@@ -78,8 +78,8 @@ class ComponentCompatibilityTests(unittest.TestCase):
 
     def test_bootstrap_owner_overlay_is_ephemeral_and_uses_authenticated_owner_context(self):
         workflow = (ROOT / ".github/workflows/agent-task.yml").read_text(encoding="utf-8")
-        start = workflow.index("  # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
-        end = workflow.index("  # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
+        start = workflow.index("      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
+        end = workflow.index("      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
         overlay = workflow[start:end]
         self.assertIn("task_owner_authorization.py", overlay)
         self.assertIn("GITHUB_ACTOR_ID: ${{ github.actor_id }}", overlay)
