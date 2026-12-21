@@ -12,7 +12,7 @@
   },
   "gateway": {
     "repository": "mojtaba-arvin/github-agent-gateway",
-    "commit": "3ea399043c2cddc7610c15ce75771ba18af09a49",
+    "commit": "3a4c433942f0f35d253efb3114a7ec351d3f075b",
     "enabled_task_types": [
       "inspect",
       "test",
@@ -36,15 +36,15 @@
     "repository_id": 1485549376,
     "app_id": 6081322,
     "visibility": "public",
-    "skill_version": "0.1.2",
+    "skill_version": "0.2.0",
     "child_bundle": {
       "status": "INSTALLED_QUALIFIED",
-      "source_commit": "3ea399043c2cddc7610c15ce75771ba18af09a49",
-      "skill_version": "0.1.2",
+      "source_commit": "3a4c433942f0f35d253efb3114a7ec351d3f075b",
+      "skill_version": "0.2.0",
       "files": {
         ".github/agent-capabilities.md": "a0e35caa0f3a08a49747828fe878d251f1d27dc39a704926d8700a291a605d63",
-        ".github/agent-gateway-skill.json": "a460f4c9e47418219a223fd8964609111e7e93965f9439697ae8ba5c7daf4c4d",
-        ".github/agent-gateway.json": "e27a3b568cbb4c1cb0c2d104d38d9a2141612f3a31d1592f6f856e3f3b190f8f"
+        ".github/agent-gateway-skill.json": "5090871cfd01a4a02911f8fc1d5a59648dbb02a8417e77ebed47215aebc50766",
+        ".github/agent-gateway.json": "d55ef3b52742f632ba9c8590d1c0ff48d6e6a29a403b39508ad3ea994b43196e"
       }
     }
   },
@@ -112,8 +112,8 @@
       },
       "gateway_child_read_only_qualification": {
         "status": "GATEWAY_INSTANCE_QUALIFIED",
-        "gateway_ref": "3ea399043c2cddc7610c15ce75771ba18af09a49",
-        "gateway_skill_version": "0.1.2",
+        "gateway_ref": "3a4c433942f0f35d253efb3114a7ec351d3f075b",
+        "gateway_skill_version": "0.2.0",
         "target_repository_id": 1493661212,
         "installation_id": 189590100,
         "app_id": 6081322,
@@ -121,7 +121,7 @@
           "metadata": "read",
           "contents": "read"
         },
-        "attestation_sha256": "11ebebed45b495875cf4076725ad22b07b438de29c59ab0974a497e7a92b1915"
+        "attestation_sha256": "4e6596663a04b02865294b6900ed38ee247a13fad6f15030dc840982fadd20d9"
       }
     }
   },
@@ -146,9 +146,9 @@
     "components": {
       "github-repository-bootstrap": {
         "repository": "mojtaba-arvin/github-repository-bootstrap",
-        "version": "0.2.1",
+        "version": "0.2.6",
         "channel": "stable",
-        "commit": "5567e0df7fd25bbde01494a4c712a86ac40d2437",
+        "commit": "0b34cdddce0acd5e30e94e41517c09edf1873c18",
         "contracts": {
           "manifest_schemas": [
             2
@@ -157,13 +157,13 @@
       },
       "github-agent-gateway": {
         "repository": "mojtaba-arvin/github-agent-gateway",
-        "version": "0.1.2",
+        "version": "0.2.0",
         "channel": "stable",
-        "commit": "3ea399043c2cddc7610c15ce75771ba18af09a49",
+        "commit": "3a4c433942f0f35d253efb3114a7ec351d3f075b",
         "contracts": {
           "request_protocol": "gateway-request:v1",
           "task_contract": "task-v1",
-          "task_workflow_normalized_sha1": "39a40e21b6a129fc63aa0425441e23c7759d86ec"
+          "task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f"
         }
       }
     },
@@ -312,7 +312,7 @@
       },
       ".agents/skills/README.md": {
         "owner": "bootstrap-managed",
-        "sha256": "971d33e0504bff164c7100e58bd1b9ac6e15c1e40797a367073aaf7b9702c823",
+        "sha256": "09645f071aa953558a7e49cbec2814b2b533c9092d8bc29420f9aac937bb8cf3",
         "source_path": ".agents/skills/README.md"
       },
       ".agents/skills/fast-code-review/SKILL.md": {
@@ -407,7 +407,7 @@
       },
       ".agents/skills/issue-creation-decision/references/decision-model.md": {
         "owner": "bootstrap-managed",
-        "sha256": "e84e86fc4c191ff95a03af81e5f7c65e501e306a652de2b041d4455445910731",
+        "sha256": "5bf4311b0e03fa5e718e5743cd35cb8fb1fe9ec2fc6a7bf80a082620b9de5f95",
         "source_path": ".agents/skills/issue-creation-decision/references/decision-model.md"
       },
       ".agents/skills/issue-creation-decision/references/issue-authoring.md": {
@@ -457,11 +457,11 @@
       },
       ".github/agent-gateway.json": {
         "owner": "externally-managed",
-        "sha256": "e27a3b568cbb4c1cb0c2d104d38d9a2141612f3a31d1592f6f856e3f3b190f8f"
+        "sha256": "d55ef3b52742f632ba9c8590d1c0ff48d6e6a29a403b39508ad3ea994b43196e"
       },
       ".github/agent-gateway-skill.json": {
         "owner": "externally-managed",
-        "sha256": "a460f4c9e47418219a223fd8964609111e7e93965f9439697ae8ba5c7daf4c4d"
+        "sha256": "5090871cfd01a4a02911f8fc1d5a59648dbb02a8417e77ebed47215aebc50766"
       },
       ".agents/skills/bootstrap-adoption/SKILL.md": {
         "owner": "bootstrap-managed",
@@ -475,12 +475,12 @@
       },
       "docs/architecture/bootstrap-adoption-architecture.md": {
         "owner": "bootstrap-managed",
-        "sha256": "6e1aed1cd5f29c63482d2103bad780cbf8e2414516f235619367d5d346193437",
+        "sha256": "eca1049b081305434c8c3418a5cec183b0bbc97619f8bbb5b36ca942f57465d9",
         "source_path": "docs/architecture/bootstrap-adoption-architecture.md"
       },
       "docs/architecture/adoption-execution-contract.md": {
         "owner": "bootstrap-managed",
-        "sha256": "2f627bd5cceecf8942f8657ad2eea11a1239949bc38ca15972d02253f9ed8975",
+        "sha256": "c45faad54fbff9a29dce8bcb57ce1b5ef4a24996d44fdd646a7f7d5c4a411bf9",
         "source_path": "docs/architecture/adoption-execution-contract.md"
       },
       "docs/architecture/template-maintenance.md": {
@@ -616,12 +616,12 @@
       },
       ".github/workflows/pending-actions-manual.yml": {
         "owner": "bootstrap-managed",
-        "sha256": "20c3a46ce7b0f93bdf7951d86502c35df11cc533797bce3d73b94466c7dc321c",
+        "sha256": "3cf835708dbf0749c25e311bf7b8fd758c1ee6e4a408a13f7b42aa2b680a0539",
         "source_path": ".github/workflows/pending-actions-manual.yml"
       },
       ".github/workflows/pending-actions.yml": {
         "owner": "bootstrap-managed",
-        "sha256": "d404c498d0d669e8ab1ed7b719d7ca28bedf83c9be0fa73816451aab32ad8cd1",
+        "sha256": "d11dfd9bcf334c2b912d6e3e4f16c6664f70ee3ddd280bf30521a6bafc282b28",
         "source_path": ".github/workflows/pending-actions.yml"
       },
       "docs/architecture/canonical-contracts.md": {
@@ -656,13 +656,18 @@
       },
       "scripts/github-repository-bootstrap/pending_actions.py": {
         "owner": "bootstrap-managed",
-        "sha256": "e659d1dad84d65c8408eb9405c8580cd7d5d663378181b68b5af5d05f8e90ebf",
+        "sha256": "997ad00faa2a8406fdd74196bbaf27c91371681171d69514c03aa5f02c6ed226",
         "source_path": "scripts/github-repository-bootstrap/pending_actions.py"
       },
       "scripts/github-repository-bootstrap/task_owner_authorization.py": {
         "owner": "bootstrap-managed",
         "sha256": "0ab1f296d4556d77609117f499efcddb9cbe8f6869a75c343fb76722420bc6b0",
         "source_path": "scripts/github-repository-bootstrap/task_owner_authorization.py"
+      },
+      "bootstrap-manifest.schema.json": {
+        "owner": "bootstrap-managed",
+        "sha256": "3d46b205e350d23931a3574f40aaa521e0617c70a28bdb718598557400b0dda4",
+        "source_path": "bootstrap-manifest.schema.json"
       }
     }
   },
@@ -675,236 +680,50 @@
   "applied_state": {
     "status": "APPLIED",
     "source_repository": "mojtaba-arvin/github-repository-bootstrap",
-    "source_commit": "8d648c91cca290e0b238747093491fce6d87f764",
-    "destination_base_sha": "ec0fc85b411961bcb3f770cf9e92e5e07758071e",
+    "source_commit": "dd88da09f93df369efea093e99c3cc1a148c1951",
+    "destination_base_sha": "889ddfdeefb16ebfded27a053da3fed9062cc0c6",
     "operations": [
       {
         "path": ".agents/skills/README.md",
         "action": "replace",
         "status": "applied",
-        "expected_sha256": "529bdb40b1a31cd54514b6722aa0e1fde1405db5569e5913e07eefba6610ef60"
-      },
-      {
-        "path": ".agents/skills/bootstrap-adoption/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "8063943adb3acc3676f75bbfe7f6c88decdb5b312e9f43263beaf443a43a192f"
-      },
-      {
-        "path": ".agents/skills/branch-lifecycle/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "23f4def8c6ede371a209bb9ee36ded75cd15e54535750590efef3d34e57a5e8f"
-      },
-      {
-        "path": ".agents/skills/branch-lifecycle/references/branch-disposition-playbook.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "5f7d30330c98eb354e5df2f16437a185b447da146da4f1d9e1c8e9b048907e1c"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "4ed90a817802bc8d40f77287d50d2ea5a338f9946171a9dfb9161e5ec729c0e4"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/references/actionlint-concurrency-queue.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "748fa562372c50a895554ef8ee1d249539423319a915d45dfddf6b2b22911d43"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/references/cache-security-and-correctness.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "efbfffd008fe53ac8aa91fa97ef0def8d361747e5d7ca13d639b4dcdc38335ea"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/references/language-build-adapters.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "6034647d25cdf2644b83cb0830675ba2073a79dfedd36b4d8191ea1a26e5dffa"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/references/layer-1-performance-engineering.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "56b81a412916fb3b05c34b9001cb24b2a1e04760c896f1da1915fdd02b54665f"
-      },
-      {
-        "path": ".agents/skills/ci-optimization/references/scenario-matrix.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "53141fd9ff209221506f82cd8af3ad41b4f8ae5ef0157fbecc17676456607125"
-      },
-      {
-        "path": ".agents/skills/fast-code-review/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "3d42b3a96cb4c2bf703128ca880d0e28f7b1362be888c37012c4a3b9e4a70f91"
-      },
-      {
-        "path": ".agents/skills/github-operation-routing/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "b9020bcc65ef73e1aef3a6835d8318337197d26cae59b3c558171be9a93b3ffc"
+        "expected_sha256": "7b3c7616a4cc14d80dc3f8283dcb6298caa92db4589d1b0415fb1e95f5d4c361"
       },
       {
         "path": ".agents/skills/issue-creation-decision/references/decision-model.md",
         "action": "replace",
         "status": "applied",
-        "expected_sha256": "e84e86fc4c191ff95a03af81e5f7c65e501e306a652de2b041d4455445910731"
-      },
-      {
-        "path": ".agents/skills/issue-creation-decision/references/issue-authoring.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "9b0df7663aa7c0061fb3c19f58d9f9aaa8d4835d110723bcdb6ab70b978ac64d"
-      },
-      {
-        "path": ".agents/skills/prebuilt-image-external-acceptance/ACCEPTANCE-PLAN-TEMPLATE.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "5ebed431bfdd115216b755c76c1c7dd23bd4c02ff79aedf1b9cfc0ac9aa08dc7"
-      },
-      {
-        "path": ".agents/skills/prebuilt-image-external-acceptance/SKILL.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "cbc49893cd0f06eaef6a15dc2ef21c594360675650b1b9607383250f7e7509ee"
-      },
-      {
-        "path": ".agents/skills/project-execution-specification/SKILL.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "fcc138e2c76d69525d2cec1bcaefd3c130b529ae9811ed5d32448aca0debebca"
-      },
-      {
-        "path": ".agents/skills/project-execution-specification/references/EXECUTION-SPECIFICATION-TEMPLATE.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "5a93e9d189069d4f82b14d9eadd6478e24fed43c5fb38bafad6c9eb8474ce6e5"
-      },
-      {
-        "path": ".agents/skills/versioning-and-release-engineering/SKILL.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "af73b219fd833d5b25c7b48f60482ea7c58b3733fc318f425cf406abc025317b"
-      },
-      {
-        "path": ".agents/skills/versioning-and-release-engineering/references/release-lifecycle.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "b6be52c900cbc351c4aa7c88d0af9b7d29c4af26414d981fe7d3f044edae0f1d"
-      },
-      {
-        "path": ".agents/skills/versioning-and-release-engineering/references/versioning-policy.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "490220160a6836a61ec0bea158b8dcfcbfb4471801b18331cc0087091b9e80e2"
-      },
-      {
-        "path": ".github/workflows/bootstrap-cancel-closed-pr-runs.yml",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "237ee28f2bdcb281743c462bf3dac445e91727d436bfa67aa6ee42767056f1ef"
+        "expected_sha256": "5bf4311b0e03fa5e718e5743cd35cb8fb1fe9ec2fc6a7bf80a082620b9de5f95"
       },
       {
         "path": ".github/workflows/pending-actions-manual.yml",
-        "action": "create",
+        "action": "replace",
         "status": "applied",
         "expected_sha256": "3cf835708dbf0749c25e311bf7b8fd758c1ee6e4a408a13f7b42aa2b680a0539"
       },
       {
         "path": ".github/workflows/pending-actions.yml",
-        "action": "create",
+        "action": "replace",
         "status": "applied",
-        "expected_sha256": "8cbb0b7cc8639369abd503ca2f110b3321a78fb33cfa64de19b52760f75d510f"
+        "expected_sha256": "d11dfd9bcf334c2b912d6e3e4f16c6664f70ee3ddd280bf30521a6bafc282b28"
       },
       {
         "path": "docs/architecture/adoption-execution-contract.md",
         "action": "replace",
         "status": "applied",
-        "expected_sha256": "2f627bd5cceecf8942f8657ad2eea11a1239949bc38ca15972d02253f9ed8975"
+        "expected_sha256": "c45faad54fbff9a29dce8bcb57ce1b5ef4a24996d44fdd646a7f7d5c4a411bf9"
       },
       {
         "path": "docs/architecture/bootstrap-adoption-architecture.md",
         "action": "replace",
         "status": "applied",
-        "expected_sha256": "6e1aed1cd5f29c63482d2103bad780cbf8e2414516f235619367d5d346193437"
-      },
-      {
-        "path": "docs/architecture/canonical-contracts.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "9083294a37d1b380116e7607222be22437e91a5b3cdcf9173d43fe48bef32147"
-      },
-      {
-        "path": "docs/architecture/component-ownership.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "f9504139f2276fc525f76c1e5c998e7e082a155759f282f2bcf85aeaea2aef67"
-      },
-      {
-        "path": "docs/architecture/pending-work-recovery.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "d0f20d04383872bc05437ae4f35d84e62cd3242bc440355b3b31ba566975eb1f"
-      },
-      {
-        "path": "docs/architecture/repository-administration-reconciliation.md",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "d941420f39c4066f272e2273240fe360a040ee8103c2d7e08dbf37b600f32fca"
-      },
-      {
-        "path": "docs/architecture/template-maintenance.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "81c713396171892f62f5d4a57aec756579d4c1af7efe9aaf04c247f7810e6184"
-      },
-      {
-        "path": "policies/engineering-baseline/v1/ISSUE-LIFECYCLE.md",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "7fe4ea7b560163f5aff653246ef4a878acfa184dc37b0b9637bde40a1a811ed3"
-      },
-      {
-        "path": "schemas/pending-actions-v2.schema.json",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "5151ff3c27de810e1e97168adaa963ddb312478cec197a17642dd7ebd96ddbbb"
-      },
-      {
-        "path": "scripts/github-repository-bootstrap/actionlint_compat.py",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "bd91203c5dd5b502725495cdd6b014fac99099c9d3f511bae2e1e10e09399193"
-      },
-      {
-        "path": "scripts/github-repository-bootstrap/configure_auto_merge.py",
-        "action": "create",
-        "status": "applied",
-        "expected_sha256": "2bf9ed9199b872368054cda6e5a9ef77bb3a275cdf0e5c8cf8bf1d2042603010"
-      },
-      {
-        "path": "scripts/github-repository-bootstrap/initialize-template-ci.sh",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "749a192e8ab634a54297806397f38b4a2cf40726de0de460fd719b5eb3875092"
-      },
-      {
-        "path": "scripts/github-repository-bootstrap/initialize_template.py",
-        "action": "replace",
-        "status": "applied",
-        "expected_sha256": "1d188e74b8aeea357cabe773bacee5e609511e2341b7c0ceaa168e81d32447d2"
+        "expected_sha256": "eca1049b081305434c8c3418a5cec183b0bbc97619f8bbb5b36ca942f57465d9"
       },
       {
         "path": "scripts/github-repository-bootstrap/pending_actions.py",
-        "action": "create",
+        "action": "replace",
         "status": "applied",
-        "expected_sha256": "e659d1dad84d65c8408eb9405c8580cd7d5d663378181b68b5af5d05f8e90ebf"
+        "expected_sha256": "997ad00faa2a8406fdd74196bbaf27c91371681171d69514c03aa5f02c6ed226"
       }
     ]
   },
