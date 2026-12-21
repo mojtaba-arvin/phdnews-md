@@ -206,7 +206,8 @@ The current remote refs are:
 | `feat/issue-266-pinned-export` | Superseded duplicate. Its tree is identical to PR #275 head tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; Gateway deletion request #10752 remains dispatching without an execution result. |
 | `security/task-v1-owner-allowlist` | Obsolete/unwanted owner-specific allowlist proposal rejected by closed PR #271. Gateway DISCARD request #10737 has not produced a terminal result. |
 | `security/authorize-owner-task-v1-6056661` | Superseded security branch; Gateway request #10339 is in manual review because of queue-marker history conflict. |
-| `docs/issue-290-roadmap-reconciliation-clean` | This roadmap update. |
+| `docs/issue-290-roadmap-reconciliation` | Superseded duplicate of PR #294; its tree is identical to the replacement PR and it is pending Gateway deletion. |
+| `docs/issue-290-roadmap-reconciliation-clean` | Active roadmap PR #294. |
 
 No GH-005 deletion in this inventory is recorded as successful: the required terminal result and post-delete 404 readback have not both been observed. Earlier attempts #10750 and the initial #10726/#10727 attempts ended without mutation. Pending requests were also made stale when `main` advanced to `da773e7e1669c036fb12cc32ef9b029d076cc766`; refresh their expected default-branch SHA only after the current queue attempts reach terminal states.
 
