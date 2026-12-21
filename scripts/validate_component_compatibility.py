@@ -203,7 +203,7 @@ def validate_manifest_compatibility(manifest: dict[str, Any], matrix: dict[str, 
         and item.get("task_contract") == gateway_contracts.get("task_contract")
     ]
     if len(matching) != 1:
-        errors.append("manifest component versions and contracts are not one explicitly supported compatibility combination")
+        errors.append("manifest schema_version, component versions, and contracts are not one explicitly supported compatibility combination")
         return errors
 
     combination = matching[0]
