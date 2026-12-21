@@ -616,12 +616,12 @@
       },
       ".github/workflows/pending-actions-manual.yml": {
         "owner": "bootstrap-managed",
-        "sha256": "3cf835708dbf0749c25e311bf7b8fd758c1ee6e4a408a13f7b42aa2b680a0539",
+        "sha256": "94edcffd06748180da32817268728ce31427ea01192521672cb1421e5f22ad5d",
         "source_path": ".github/workflows/pending-actions-manual.yml"
       },
       ".github/workflows/pending-actions.yml": {
         "owner": "bootstrap-managed",
-        "sha256": "8cbb0b7cc8639369abd503ca2f110b3321a78fb33cfa64de19b52760f75d510f",
+        "sha256": "00b2501f2fad4fbfe1ad263e680ee5ed9e4b6811f332f9ff62f5e3c5790f26b2",
         "source_path": ".github/workflows/pending-actions.yml"
       },
       "docs/architecture/canonical-contracts.md": {
