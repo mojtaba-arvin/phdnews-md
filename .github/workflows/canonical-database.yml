@@ -286,3 +286,20 @@ jobs:
           fi
           git commit -m "build(database): generate canonical markdown records and indexes"
           git push origin "HEAD:${BRANCH_NAME}"
+
+      - name: Verify pinned consumer against the canonical database snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          python3 scripts/phdnews_content.py export \
+            --source-sha "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/phdnews-database.json"
+          python3 scripts/phdnews_consumer.py \
+            --input "$RUNNER_TEMP/phdnews-database.json" \
+            --output "$RUNNER_TEMP/phdnews-consumer-projection.json"
+          python3 scripts/phdnews_consumer.py \
+            --input "$RUNNER_TEMP/phdnews-database.json" \
+            --output "$RUNNER_TEMP/phdnews-consumer-projection-repeat.json"
+          cmp "$RUNNER_TEMP/phdnews-consumer-projection.json" \
+            "$RUNNER_TEMP/phdnews-consumer-projection-repeat.json"

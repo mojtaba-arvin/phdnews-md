@@ -81,6 +81,10 @@ Import is a controlled transformation, not a directory copy. For each source rec
 
 A record family is cut over only after its schema, parser, reference validation, duplicate policy, representative content review, and round-trip tests pass. Until then, extracted source files remain preserved and the clean database remains explicitly incomplete.
 
+## Pinned consumer adapter
+
+The versioned read-only reference consumer is specified in [consumer-contract-v1.md](../docs/phdnews/consumer-contract-v1.md) and [consumer-contract-v1.json](../schemas/phdnews/consumer-contract-v1.json). It accepts only the version-1 pinned snapshot export, validates source SHA/count/version declarations, and emits a deterministic projection with a SHA-256 digest. It does not write canonical records. Run `make consumer-test`; use `make consumer-project SNAPSHOT=... OUTPUT=...` to build a projection from an existing pinned export. This adapter preserves supported typed record families as data; framework-specific rendering remains a separate concern.
+
 ## Renderer and build contract
 
 A consumer receives a repository revision or exported snapshot and declares supported schema/body-grammar versions. It may generate HTML, API data, search indexes, feeds, or other projections. A consumer must not write renderer-specific state back into canonical records. Gatsby is not a target dependency. Fastfeed/Astra integration is a separate adapter and must pin the exact database SHA it consumes.

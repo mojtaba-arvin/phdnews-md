@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:consumer-contract:v1",
+  "title": "PhDNews pinned snapshot consumer contract v1",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "projection_format",
+    "supported_schema_versions",
+    "supported_body_grammar_versions",
+    "read_only"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 1
+    },
+    "projection_format": {
+      "const": "phdnews-consumer-projection"
+    },
+    "supported_schema_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "article": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "author": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "media_asset": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "discussion_entry": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "category": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "tag": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "topic": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "relationship": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "page_definition": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "icon": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "icon_map": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "migration_exception": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "design_token": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "theme": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "responsive_contract": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "site_setting": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "creative": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        },
+        "placement": {
+          "type": "array",
+          "items": {
+            "const": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "supported_body_grammar_versions": {
+      "type": "array",
+      "items": {
+        "const": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "read_only": {
+      "const": true
+    }
+  },
+  "additionalProperties": false
+}
