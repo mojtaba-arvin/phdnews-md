@@ -201,7 +201,7 @@ The current remote refs are:
 |---|---|
 | `main` | Default branch; protected. |
 | `feat/issue-266-search-export` | Active PR #275. |
-| `feat/issue-267-pinned-consumer` | Active PR #276; stacked consumer work. |
+| `feat/issue-267-pinned-consumer` | Active PR #276; dependent consumer work, currently diverged from PR #275 (17 ahead / 3 behind) and requiring refresh before merge. |
 | `feat/issue-266-deterministic-search` | Superseded duplicate. Its tree is identical to PR #275 head tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; Gateway deletion request #10800 is queued. |
 | `feat/issue-266-pinned-export` | Superseded duplicate. Its tree is identical to PR #275 head tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; Gateway deletion request #10752 remains dispatching without an execution result. |
 | `security/task-v1-owner-allowlist` | Obsolete/unwanted owner-specific allowlist proposal rejected by closed PR #271. Gateway DISCARD request #10737 has not produced a terminal result. |
