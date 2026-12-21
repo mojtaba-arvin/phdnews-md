@@ -1,5 +1,7 @@
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -71,6 +73,25 @@ class PwaRuntimeContractTests(unittest.TestCase):
         self.assertIn("phdnews:pwa-update-ready", self.registration)
         self.assertIn(": 1000", self.registration)
         self.assertIn('gatsbyApi: "setPathResources"', (PWA_ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_javascript_sources_parse_when_node_is_available(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is not installed in this test environment.")
+
+        subprocess.run(
+            [node, "--check", str(PWA_ROOT / "sw.js")],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run(
+            [node, "--input-type=module", "--check"],
+            input=self.registration,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
 
     def test_offline_page_is_localized_and_self_contained(self):
         self.assertIn('<html lang="fa" dir="rtl">', self.offline_page)
