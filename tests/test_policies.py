@@ -63,6 +63,8 @@ class CommitMessageTests(unittest.TestCase):
             "docs(agents): align repository guidance with GitHub-native gateway",
             "fix(security): enforce actor authorization in target task workflow",
             "chore(bootstrap): update Bootstrap managed files",
+            "fix(compatibility): pin Bootstrap 0.2.1 combination",
+            "test(compatibility): cover Bootstrap 0.2.1 with Gateway 0.1.2",
         ]
         for message in valid:
             with self.subTest(message=message):
@@ -79,7 +81,9 @@ class CommitMessageTests(unittest.TestCase):
             "unknown(api): add a feature", "feat(BadScope): add route",
             "feat(api)!: remove route", "feat: work",
             "chore(bootstrap): update BOOTSTRAP managed files",
-            "chore(bootstrap): update BootStrap managed files", "feat(api): " + "x" * 101,
+            "chore(bootstrap): update BootStrap managed files",
+            "chore(gateway): update GATEWAY managed files",
+            "chore(gateway): update GateWay managed files", "feat(api): " + "x" * 101,
             "feat(api): remove route\n\nBREAKING CHANGE:",
         ]
         for message in invalid:
