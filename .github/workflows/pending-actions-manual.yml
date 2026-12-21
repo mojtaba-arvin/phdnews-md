@@ -37,7 +37,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check trusted index builder availability
+        id: index_builder
+        run: |
+          if [ -f scripts/github-repository-bootstrap/pending_actions.py ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Trusted default branch does not yet contain the pending work index builder; skipping this first-adoption event."
+          fi
+
       - name: Rebuild and publish the labeled Issue snapshot
+        if: steps.index_builder.outputs.available == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -46,10 +57,15 @@ jobs:
 
       - name: Report snapshot publication
         if: always()
+        env:
+          BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}
         run: |
           {
             printf '%s\n' '### Pending work index'
             printf '%s\n' "- Storage: the open Issue labeled \`bootstrap:state\`"
             printf '%s\n' "- Manual refresh request: $REQUEST_ID"
             printf '%s\n' '- The state Issue is machine-maintained and is not an event trigger.'
+            if [ "$BUILDER_AVAILABLE" != "true" ]; then
+              printf '%s\\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
