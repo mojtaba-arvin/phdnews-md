@@ -39,6 +39,10 @@ class ComponentCompatibilityTests(unittest.TestCase):
                 "github-repository-bootstrap": "0.1.0-dev.19",
                 "github-agent-gateway": "0.1.2",
             },
+            {
+                "github-repository-bootstrap": "0.2.1",
+                "github-agent-gateway": "0.1.2",
+            },
         ]
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
         self.assertEqual(actual, expected)

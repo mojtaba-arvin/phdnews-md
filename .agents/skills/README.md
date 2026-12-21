@@ -1,6 +1,6 @@
 # Public Agent Skills
 
-This catalog indexes two ownership classes: Bootstrap-managed portable Skills and repository-owned domain Skills. All canonical packages live in .agents/skills/<skill-id>/, using the open Agent Skills folder format. This path is natively discovered by OpenAI Codex and is supported by documented Copilot surfaces. Host-specific paths and limitations are in [the host compatibility guide](https://github.com/mojtaba-arvin/github-repository-bootstrap/blob/v0.1.0-dev.11/docs/architecture/agent-skill-host-compatibility.md). Package membership is tracked in package-integrity.json; bootstrap-manifest.json separately determines update ownership. Repository-owned domain Skills must survive Bootstrap updates unchanged; Bootstrap updates must preserve their content and must not overwrite, delete, or reclassify them.
+This catalog is the discovery index for the portable Skills maintained by GitHub Repository Bootstrap. The canonical packages live in .agents/skills/<skill-id>/, using the open Agent Skills folder format. This path is natively discovered by OpenAI Codex and is supported by documented Copilot surfaces. Host-specific paths and limitations are in [the host compatibility guide](https://github.com/mojtaba-arvin/github-repository-bootstrap/blob/v0.1.0-dev.11/docs/architecture/agent-skill-host-compatibility.md).
 
 A catalog entry is a selection aid, not a request to execute every Skill. Load only a matching Skill. Each Skill is independently invocable and defines its trigger, non-trigger, authority, inputs, outputs, workflow, verification, failure behavior, and owner-action boundary.
 
@@ -13,6 +13,12 @@ A catalog entry is a selection aid, not a request to execute every Skill. Load o
 | [Engineering Evidence](engineering-evidence/SKILL.md) | Planning acceptance, verifying completion, making test/release claims, or assembling requirement-to-delivery traceability. | Every trivial edit or exploratory read. |
 
 Repository guidance contains the minimum always-on GitHub routing invariants. The full routing Skill and detailed Gateway procedure load only when their triggers match.
+
+## Product definition and execution
+
+| Skill | Trigger | Non-trigger |
+|---|---|---|
+| [Project Execution Specification](project-execution-specification/SKILL.md) | Start a new project, prepare its execution plan, or create/review a missing or stale product execution specification. | Routine implementation when the current specification is adequate. |
 
 ## Backlog and issue lifecycle
 
@@ -56,13 +62,21 @@ Repository guidance contains the minimum always-on GitHub routing invariants. Th
 
 | Skill | Trigger | Non-trigger |
 |---|---|---|
-| [ci Optimization](ci-optimization/SKILL.md) | Diagnose, redesign, measure, or continuously improve ci triggers, path/job selection, duplicated runs, validation cost, or feedback latency. | Fixing an isolated test failure without a ci design/efficiency question, or bypassing required checks. |
+| [CI Optimization](ci-optimization/SKILL.md) | Diagnose and improve GitHub Actions routing, workflow scheduling, runner use, test sharding, cache correctness, or language-specific build performance. | Fixing an isolated test failure without a CI design/efficiency question, or bypassing required checks. |
 
 ## Code review
 
 | Skill | Trigger | Non-trigger |
 |---|---|---|
 | [Fast Code Review](fast-code-review/SKILL.md) | Review a specified pull request using three senior-level engineering-risk questions; comment only on material, evidence-backed findings. | Portfolio-wide PR discovery, automated lint/format checks, general code explanation, or implementation without a requested review. |
+
+## Versioning and release engineering
+
+| Skill | Trigger | Non-trigger |
+|---|---|---|
+| [Versioning and Release Engineering](versioning-and-release-engineering/SKILL.md) | Choose version semantics, determine the next version, prepare/publish a release, define artifact destinations, or manage compatibility and support. | Routine feature work, branch/PR lifecycle, general acceptance evidence, or deployment-only changes. |
+
+The canonical policies and end-to-end release procedure are in [versioning policy](versioning-and-release-engineering/references/versioning-policy.md) and [release lifecycle](versioning-and-release-engineering/references/release-lifecycle.md).
 
 ## Repository engineering governance
 
@@ -76,11 +90,30 @@ Repository guidance contains the minimum always-on GitHub routing invariants. Th
 |---|---|---|
 | [Bootstrap Adoption](bootstrap-adoption/SKILL.md) | Add Bootstrap-managed capabilities to an existing repository through read-only Preview and a reviewed PR. | New template creation, schema-v2 routine updates, or standalone Skill installation. |
 
-## PhDNews migration
+## Repository-specific skills
 
 | Skill | Trigger | Non-trigger |
 |---|---|---|
-| [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) | Discover and migrate legacy PhDNews database, source code, GraphQL, build, assets, and runtime behavior into the Markdown database with provenance and reconciliation gates. | New-content authoring or generic data import unrelated to the legacy PhDNews migration. |
+| [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) | Inventory, extract, map, validate, or reconcile legacy PhDNews content into the canonical Markdown database. | Routine Markdown editing or ordinary database CRUD work. |
+
+## Mandatory task-start recovery
+
+Before every new task and every repository switch, use GitHub Connector to find the one open Issue labeled `bootstrap:state` in the exact repository and fetch its body. Validate the reserved title, v2 marker, repository identity, schema, and collection coverage; match the task by Issue, branch, or PR identity and resume matching work instead of creating duplicates.
+
+The Issue is an eventually consistent read model, not an event ledger. Do not enumerate all Issues/PRs/branches to check freshness or search for missing work. Missing, stale, partial, or unavailable state never blocks independent work and never proves absence. If a matching Issue is marked ambiguous or unknown, do not choose a branch/PR arbitrarily or create another execution item for that Issue. The workflow is the canonical writer; agents must not edit the state Issue. See [Pending Work Recovery and Auto-merge Lifecycle](../../docs/architecture/pending-work-recovery.md).
+
+## Auto-merge policy
+
+After creating a PR, enable Auto-merge on that exact PR when repository-level Auto-merge is enabled and all repository-required checks, reviews, branch protections, and merge-queue rules remain enforced. The repository setting alone does not activate Auto-merge on each PR. When the setting is disabled, prefer the configured central Gateway operation `rest.repository.auto_merge.update` (GH-024) for an eligible target, using only `allow_auto_merge: true` and verifying the terminal read-back. If no eligible configured Gateway is available (for example, a private target with only a public Gateway), an authorized repository administrator may use `scripts/github-repository-bootstrap/configure_auto_merge.py OWNER/REPOSITORY --apply` as a fallback. Never silently broaden permissions or bypass protections.
+
+Operational sequence:
+1. If `allow_auto_merge` is false, qualify the configured Gateway and target, confirm GH-024 and `administration:write`, submit one `rest.repository.auto_merge.update` request with `allow_auto_merge: true`, and verify the terminal `verified` read-back. Use the helper only as the administrator fallback when Gateway is not eligible. Then read the exact target metadata and confirm `allow_auto_merge == true` before any per-PR Auto-merge action.
+2. Create the intended PR and retain its exact number and head SHA.
+3. Call the GitHub Connector's `enable_auto_merge` for that exact repository and PR number. Select only a merge method enabled by the repository. If the target branch uses a merge queue, do not supply a per-PR merge method that conflicts with the queue; follow the repository's queue policy.
+4. Read back the exact PR from `GET /repos/OWNER/REPOSITORY/pulls/NUMBER` and confirm its `auto_merge` field is non-null and its head SHA is still the expected SHA. Do not rely on the mutation response alone.
+5. If enablement or read-back fails, report the exact failure and leave the PR governed by normal protections. Never call an immediate merge operation as a fallback.
+
+GitHub itself must continue to enforce required status checks, reviews, branch rules, and merge queues. Enabling Auto-merge is not approval, not a bypass, and not proof that the PR has merged.
 
 ## Invocation, composition, and authority
 
@@ -93,10 +126,8 @@ Repository guidance contains the minimum always-on GitHub routing invariants. Th
 
 ## Versioning and updates
 
-- Bootstrap-managed Skills and their catalog changes are pinned to a full lowercase 40-character Bootstrap source commit; their per-file SHA-256 digests are verified through bootstrap-manifest.json.
-- Repository-owned domain Skills are versioned with the target repository and marked repository-owned in bootstrap-manifest.json. Bootstrap adoption/update must preserve their content and must not overwrite, delete, or reclassify them.
-- package-integrity.json records package membership independently of ownership; every member path must be unique and resolve to a file.
-- The Bootstrap template updater carries only Bootstrap-managed package changes through a reviewed destination PR; no floating main URL is a production version pin.
+- The public Skill library and catalog are part of the Bootstrap repository's immutable snapshot. Consumers pin the full lowercase 40-character Bootstrap source commit and verify per-file SHA-256 digests in bootstrap-manifest.json.
+- The Bootstrap template updater carries canonical Skill package changes through a reviewed destination PR; no floating main URL is a production version pin.
 - Codex consumers receive native project discovery from .agents/skills/. Other hosts can use their native install path; see the host compatibility guide. Do not copy the same Skill into multiple paths recognized by the same host unless precedence is understood.
 - gh skill can optionally install and update individual Skills with provenance and SHA pinning. It is public preview and is not required for Bootstrap or template updates.
 
