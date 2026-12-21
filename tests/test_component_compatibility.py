@@ -127,7 +127,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
         manifest = json.loads(json.dumps(MANIFEST))
         manifest["desired_state"]["components"]["github-agent-gateway"]["version"] = "0.1.1"
         errors = validate_manifest_compatibility(manifest, MATRIX)
-        self.assertTrue(any("below or outside" in error for error in errors))
+        self.assertTrue(any("not one explicitly supported compatibility combination" in error for error in errors))
 
     def test_manifest_gateway_commit_must_remain_immutable(self):
         manifest = json.loads(json.dumps(MANIFEST))
