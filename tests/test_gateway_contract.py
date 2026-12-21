@@ -120,9 +120,17 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(gateway_component["version"], manifest["gateway"]["skill_version"])
         self.assertEqual(gateway_component["commit"], manifest["gateway"]["commit"])
         matrix = json.loads((ROOT / "component-compatibility.json").read_text(encoding="utf-8"))
+        version_pair = {
+            "github-repository-bootstrap": manifest["desired_state"]["components"]["github-repository-bootstrap"]["version"],
+            "github-agent-gateway": gateway_component["version"],
+        }
+        supported_pair = next(
+            item for item in matrix["supported_combinations"]
+            if item["components"] == version_pair
+        )
         self.assertEqual(
             gateway_component["contracts"]["task_workflow_normalized_sha1"],
-            matrix["components"]["github-agent-gateway"]["contracts"]["task_workflow_normalized_sha1"],
+            supported_pair["contracts"]["task_workflow_normalized_sha1"],
         )
         for gateway_child_path in (
             ".github/agent-capabilities.md",
