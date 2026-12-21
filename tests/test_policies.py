@@ -62,6 +62,7 @@ class CommitMessageTests(unittest.TestCase):
             "feat(api)!: remove the legacy endpoint\n\nBREAKING CHANGE: clients must use the v2 endpoint",
             "docs(agents): align repository guidance with GitHub-native gateway",
             "fix(security): enforce actor authorization in target task workflow",
+            "chore(bootstrap): update Bootstrap managed files",
         ]
         for message in valid:
             with self.subTest(message=message):
@@ -76,7 +77,9 @@ class CommitMessageTests(unittest.TestCase):
         invalid = [
             "", "updates", "feat: Add uppercase summary", "feat: add period.",
             "unknown(api): add a feature", "feat(BadScope): add route",
-            "feat(api)!: remove route", "feat: work", "feat(api): " + "x" * 101,
+            "feat(api)!: remove route", "feat: work",
+            "chore(bootstrap): update BOOTSTRAP managed files",
+            "chore(bootstrap): update BootStrap managed files", "feat(api): " + "x" * 101,
             "feat(api): remove route\n\nBREAKING CHANGE:",
         ]
         for message in invalid:
