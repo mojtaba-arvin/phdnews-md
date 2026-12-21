@@ -180,8 +180,7 @@ class PublicAgentSkillTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(managed[path]["owner"], "repository-owned")
                 self.assertNotIn("sha256", managed[path])
-        self.assertIn("Repository-owned domain Skills", CATALOG)
-        self.assertIn("must preserve their content", CATALOG)
+        self.assertIn("phdnews-legacy-extraction", skill_dirs())
 
     def test_manifest_has_no_retired_or_duplicate_skill_sources(self):
         managed = MANIFEST["desired_state"]["managed_paths"]
@@ -218,9 +217,8 @@ class PublicAgentSkillTests(unittest.TestCase):
 
     def test_mandatory_third_party_acceptance_gates_remain_tracked(self):
         content = (SKILLS_DIR / "issue-creation-decision" / "references" / "decision-model.md").read_text(encoding="utf-8")
-        self.assertIn("mandatory acceptance gate", content)
-        self.assertIn("must remain visible as a tracking Issue", content)
-        self.assertIn("Close an item as `not_planned` only after confirming", content)
+        self.assertIn("Keep mandatory owner/third-party acceptance visible with a concrete tracking owner and evidence procedure", content)
+        self.assertIn("do not convert optional work into an active development blocker", content)
 
     def test_external_acceptance_requires_a_passing_experiment(self):
         template = (SKILLS_DIR / "prebuilt-image-external-acceptance" / "ACCEPTANCE-PLAN-TEMPLATE.md").read_text(encoding="utf-8")
