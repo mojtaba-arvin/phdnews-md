@@ -173,3 +173,64 @@ This final status reconciliation completes the remaining documentation item in [
 - The deterministic writer retires only the ten superseded navigation-target migration exceptions created by its own prior run; unrelated exceptions remain untouched. Check mode verifies those exact stale files are absent.
 - No page content, locale, status, layout, template, SEO fields, or component instances are inferred. Gatsby remains immutable evidence only.
 - Verified canonical inventory after the Vazir asset promotion: 717 record-family records, 326 typed relationships, 1,043 total; zero schema errors and zero dangling references.
+
+## Live operational snapshot — 2026-12-21 (reconciled)
+
+This section supersedes earlier operational branch-count and remaining-gate statements for current execution. Historical checkpoints above remain unchanged.
+
+### Verified mainline and template state
+
+- Default branch: `main` at `da773e7e1669c036fb12cc32ef9b029d076cc766`.
+- Merged PRs: #285 (manifest/skill contract fixtures), #287 and #289 (commit-message policy), and #281 (Bootstrap Template Update).
+- PR #281 merged at the current main SHA using immutable Bootstrap source `8d648c91cca290e0b238747093491fce6d87f764`, whose `VERSION` is `0.2.1`. The target manifest now declares Bootstrap `0.2.1` (component commit `5567e0df7fd25bbde01494a4c712a86ac40d2437`) and stable Gateway `0.1.2` (commit `3ea399043c2cddc7610c15ce75771ba18af09a49`). This is not the v0.2.2 owner-authorization adoption.
+- PR #281 passed the repository-policy and canonical Markdown database workflows before merge. Its merged package-integrity closure declares the linked Bootstrap skills and references, including branch-lifecycle, issue-creation-decision, CI optimization, fast code review, and versioning/release engineering.
+- PR #281's branch was automatically removed after merge. No direct push to `main` or force-push was used.
+- Stable Bootstrap [v0.2.2](https://github.com/mojtaba-arvin/github-repository-bootstrap/releases/tag/v0.2.2) is published; its functional source is `e395d8b0fc1d78371b4bf6d27788b05575667fe0`. The later release-metadata commit is `63028f275e9b9e5d68d56f6730fc3ca131724d8d`; do not use that metadata commit as the Template Update source.
+
+### Database and consumer work
+
+- **PR #275 — search and pinned export:** open, head `c5b4da1bb03683274f802170b88c8ea80fcfcdf0`; 8 commits ahead / 7 behind current `main`, with GitHub reporting `mergeable=false`. Current-head Repository policy and Canonical Markdown database runs are `action_required`; no passing CI evidence exists for this head. Gateway GH-020 update-branch request [#10833](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10833) has been submitted using the exact expected head SHA; it has not returned a terminal result yet. After read-back, rerun checks and resolve any real conflicts before merge.
+- **PR #276 — pinned read-only consumer:** open, head `c2b339cfa3b8c439610387a6a28c80ce235bcf1e`; 22 commits ahead / 7 behind current `main`, with GitHub reporting `mergeable=false`. Its current-head Repository policy and Canonical Markdown database runs are also `action_required`. It depends on #275; update it only after #275 is merged, then require fresh passing checks and full consumer conformance.
+- **Issue #136 — raw taxonomy payload materialization:** 298/298 payloads are present and exact source/destination Git blob-SHA matches, with zero missing payloads or digest mismatches. The remaining acceptance item is running the source-root materializer against the pinned private source checkout and recording exact verification output. This requires an authorized private checkout or separately approved private runner.
+- **Issue #148 — local runtime/PWA:** PWA foundation is implemented in [PR #296](https://github.com/mojtaba-arvin/phdnews-md/pull/296): native service worker, source-aligned manifest, offline-shell resource gate, update registration, localized offline page, deployment docs, and contract tests. PR #295 was closed as superseded; PR #296 preserves its exact tree in a policy-compliant commit. PR #296 is partial and does not close #148. The eight icon paths have pinned blob identities but their bytes are not materialized; browser-level offline/update/quota tests and the remaining download/copy/share, comments/subscriptions, navigation, and form behaviors remain open. Keep the canonical Markdown database renderer-independent; Gatsby/Workbox must not become required database runtime dependencies.
+
+### Live branch-lifecycle inventory
+
+There are ten non-default remote branches:
+
+| Branch | Head SHA | Current disposition |
+|---|---|---|
+| `docs/issue-290-roadmap-reconciliation` | `b392174115d7e0fb563df3f1627ec027744cbbec` | Older roadmap snapshot; useful PR #281 workflow/skill evidence is ported to #294. Retire only after #294 merges and path-level comparison confirms no unique useful content remains. |
+| `docs/issue-290-roadmap-reconciliation-clean` | Live head: [PR #294](https://github.com/mojtaba-arvin/phdnews-md/pull/294) (this document changes its own branch head). | Active roadmap PR #294. |
+| `feat/issue-266-deterministic-search` | `f0155d2e5ad35a3168c1f22ca6eaffcfec8ce128` | Exact tree duplicate of PR #275; preserve until #275 is refreshed and the replacement remains reviewable, then retire through GH-005. |
+| `feat/issue-148-pwa-runtime` | `e211cd594639abb0de9198efad0f5cb3040a57e6` | Superseded PR #295 is closed; identical tree transferred to PR #296. GH-005 request #10917 is pending; do not claim deletion before read-back. |
+| `feat/issue-148-pwa-runtime-clean` | `1d6da54ff20aeafdd73b6d3f9e33b8b7090534d6` | Active partial PWA implementation PR #296; commit-message check passed, remaining exact-head checks are queued/in progress. |
+| `feat/issue-266-pinned-export` | `d29e12c9be2a48c20fdcb16289b50dd63179cb0a` | Exact tree duplicate of PR #275; same guarded retirement condition. |
+| `feat/issue-266-search-export` | `c5b4da1bb03683274f802170b88c8ea80fcfcdf0` | Active PR #275; update through GH-020 request #10833. |
+| `feat/issue-267-pinned-consumer` | `c2b339cfa3b8c439610387a6a28c80ce235bcf1e` | Active PR #276; preserve until #275 merges and this dependent work is updated. |
+| `security/authorize-owner-task-v1-6056661` | `e7b6a54284c34766224cfe65e7f6a5e96979cdf4` | Preserve under #272; no deletion or discard authorized. |
+| `security/task-v1-owner-allowlist` | `324ee0701cfdcbbace52c41366fc93d7e37ae3ab` | Preserve under #272; no deletion or discard authorized. |
+
+Tree evidence: both feature duplicates and PR #275 currently resolve to tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; both Task-v1 security branches resolve to tree `ac66116f5b1a5c2dc5ebddb33b7cd71ad3d2747e`. The older roadmap branch resolves to tree `93ab8c45bde3fb3b1d97aa0d2614cb4ec32e2b7e`; the active PR #294 branch is not tree-identical and continues to receive this file's commits, so use the live PR head for its current tree. The useful PR #281 workflow/skill evidence from the older snapshot is now included above; the remaining old-branch-only status is superseded. Retire the older branch only after #294 merges and a final path-level comparison confirms no useful content is lost.
+
+Issue #272 explicitly states that both Task-v1 security refs remain preserved pending the runtime-only owner-authorization repair and that its comment does not authorize discarding their unique commits. Accordingly, Gateway requests #10737 (DISCARD) and #10339 (DELETE) were withdrawn and closed without ref mutation; do not retry them. The rejected persistent owner-ID proposal remains in the closed PR #271 record for audit.
+
+The feature duplicate requests #10752 and #10800 have not produced terminal deletion results and were built against stale default-branch snapshots. Do not infer deletion from preview admission or queue markers. Refresh their exact expected base and replacement-PR head only after #275's GH-020 update has a terminal read-back. The old roadmap branch is likewise retained until PR #294 merges. Issue #291 is a machine-generated pending-work index, not a completion signal; its latest generated snapshot is stale relative to the live branch heads, so let the repository rebuild workflow refresh it after branch/PR changes rather than editing it manually. No GH-005 deletion is recorded as successful; no post-delete 404 read-back has been observed.
+
+### External Gateway dependency and permissions
+
+- Target Gateway qualification [#10770](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10770) is terminal `GATEWAY_INSTANCE_QUALIFIED` / `ok` for repository ID `1493661212`, App `6081322`, installation `189590100`. The verified target permissions are `contents:write`, `pull_requests:write`, `issues:read`, `administration:read`, `actions:read`, and `metadata:read`. This is sufficient for GH-020 branch updates and read-only GH-021 Preview.
+- GH-020 request [#10833](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10833) targets PR #275 with expected head `c5b4da1bb03683274f802170b88c8ea80fcfcdf0`; it is pending queue execution and exact read-back.
+- Gateway queue issue #10538 remains open. Queue-recovery PR #10825 is merged on protected main; PR #10674 closed without merge and is not the active fix. The GH-020 preview run #50720732317 for request #10833 is still queued; require its own terminal result and exact read-back. Feature GH-005 requests #10752/#10800 remain pending/stale.
+- Gateway GH-021 source approval is tracked by [#10795](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10795) and current-main [PR #10885](https://github.com/mojtaba-arvin/github-agent-gateway/pull/10885), exact head `8622d89c566ccdb91f4fb4e58a3f7774a2f35212`, based on Gateway main `eb3260796f45e1b3c95a445c23740ffee5d74b36`; auto-merge is enabled and exact-head checks are queued. Earlier PRs #10827 and #10828 were closed unmerged. It promotes Bootstrap functional source `e395d8b0fc1d78371b4bf6d27788b05575667fe0`; the previously approved `e6bae7a2be0bb20ce78536e1da6869564685a3db` reports `VERSION=0.2.1` and remains compatibility-only. Exact-head CI is pending; no merge or test pass is claimed.
+- New-PR GH-021 Apply requires `contents:write`, `workflows:write`, `issues:write`, and `pull_requests:write`. The current target qualification lacks `workflows:write` and `issues:write`; the owner-reviewed permission update is tracked by [Gateway #10830](https://github.com/mojtaba-arvin/github-agent-gateway/issues/10830). No Apply is authorized until those grants are installed and a fresh GH-022 read-back confirms them.
+- Target issue [#293](https://github.com/mojtaba-arvin/phdnews-md/issues/293) tracks the new Bootstrap v0.2.2 Template Update. Issue #272 remains the owner-authorization acceptance tracker and closes only after #293 is applied, merged, and read back successfully.
+
+### Remaining execution order
+
+1. Complete GH-020 request #10833 for PR #275; verify the returned head and `behind_by=0` against live `main`, then rerun the exact-head policy/database checks and resolve any genuine conflict.
+2. Merge #275 only after passing checks. Then update PR #276 through GH-020, rerun its checks and consumer conformance, and merge it.
+3. Merge Gateway PR #10828 to authorize the exact Bootstrap v0.2.2 functional source. Run the read-only GH-021 Preview for #293 at the exact current target base SHA; review every changed path and ownership classification.
+4. Apply #293 only after Gateway #10830's owner action and a fresh GH-022 read-back confirm both `issues:write` and `workflows:write`. Require a normal PR, passing CI, protected merge, and exact manifest/owner-auth read-back.
+5. After #275 and #294 merge, retire their exact duplicate refs through GH-005 with current default/head SHAs and post-delete 404 verification. Keep both Task-v1 security refs preserved until #272's runtime-only repair is verified; do not discard them.
+6. Run and record the pinned private-source materializer for #136 using an authorized private checkout or approved private runner. Merge PR #296 after exact-head checks pass, retire the superseded branch through GH-005 #10917, materialize the pinned PWA icon bytes, then implement the remaining #148 interactions and browser-level offline/update/quota tests.
