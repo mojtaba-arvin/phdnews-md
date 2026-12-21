@@ -161,6 +161,9 @@ def validate_matrix(matrix: dict[str, Any], schema: dict[str, Any]) -> list[str]
                 version = versions.get(name) if isinstance(versions, dict) else None
                 if not isinstance(version, str) or not SEMVER_RE.fullmatch(version):
                     errors.append(f"{collection_name}[{index}].components.{name} is not valid SemVer")
+    current_versions = {name: components[name]["version"] for name in COMPONENTS}
+    if not any(item.get("components") == current_versions for item in supported):
+        errors.append("matrix current component versions must appear in supported_combinations")
     if not any(is_compatible(item, components) for item in supported):
         errors.append("matrix must contain at least one supported combination")
     if any(not is_compatible(item, components) for item in supported):
@@ -173,28 +176,59 @@ def validate_matrix(matrix: dict[str, Any], schema: dict[str, Any]) -> list[str]
 
 
 def validate_manifest_compatibility(manifest: dict[str, Any], matrix: dict[str, Any]) -> list[str]:
-    """Ensure the checked-in manifest uses contracts declared by the matrix."""
+    """Require one exact, explicitly supported version/contract tuple and immutable source pins."""
     errors: list[str] = []
     schema_version = manifest.get("schema_version")
-    bootstrap = matrix["components"]["github-repository-bootstrap"]
-    if schema_version not in bootstrap.get("contracts", {}).get("manifest_schemas", []):
+    bootstrap_policy = matrix["components"]["github-repository-bootstrap"]
+    if schema_version not in bootstrap_policy.get("contracts", {}).get("manifest_schemas", []):
         errors.append(
             f"manifest schema_version {schema_version!r} is not declared by the Bootstrap compatibility contract"
         )
+
     desired = manifest.get("desired_state", {}).get("components", {})
+    actual_components = {name: desired.get(name) for name in COMPONENTS}
+    if any(not isinstance(item, dict) for item in actual_components.values()):
+        for name, item in actual_components.items():
+            if not isinstance(item, dict):
+                errors.append(f"manifest desired_state.components.{name} is missing")
+        return errors
+
+    actual_versions = {name: actual_components[name].get("version") for name in COMPONENTS}
+    gateway_contracts = actual_components["github-agent-gateway"].get("contracts", {})
+    matching = [
+        item for item in matrix["supported_combinations"]
+        if item.get("components") == actual_versions
+        and item.get("manifest_schema") == schema_version
+        and item.get("gateway_protocol") == gateway_contracts.get("request_protocol")
+        and item.get("task_contract") == gateway_contracts.get("task_contract")
+    ]
+    if len(matching) != 1:
+        errors.append("manifest component versions and contracts are not one explicitly supported compatibility combination")
+        return errors
+
+    combination = matching[0]
+    expected_commits = combination.get("commits", {})
     for name in COMPONENTS:
-        declared = matrix["components"][name]
-        actual = desired.get(name)
-        if not isinstance(actual, dict):
-            errors.append(f"manifest desired_state.components.{name} is missing")
+        actual = actual_components[name]
+        commit = actual.get("commit")
+        if not validate_commit_ref(commit):
+            errors.append(f"manifest component {name} commit must be a full lowercase 40-character SHA")
             continue
-        if not component_version_compatible(name, actual.get("version"), declared.get("version")):
-            errors.append(f"manifest component {name} version is below or outside the compatibility policy")
-        if name == "github-agent-gateway":
-            if not validate_commit_ref(actual.get("commit")):
-                errors.append("manifest component github-agent-gateway commit must be a full lowercase 40-character SHA")
-        elif actual.get("commit") != declared.get("commit"):
-            errors.append(f"manifest component {name} commit disagrees with compatibility matrix")
+        expected_commit = expected_commits.get(name)
+        if expected_commit is not None and commit != expected_commit:
+            errors.append(f"manifest component {name} commit disagrees with its supported compatibility combination")
+        elif expected_commit is None and actual_versions[name] == matrix["components"][name]["version"]:
+            if commit != matrix["components"][name]["commit"]:
+                errors.append(f"manifest component {name} commit disagrees with the current compatibility baseline")
+
+    expected_digest = combination.get("contracts", {}).get("task_workflow_normalized_sha1")
+    if expected_digest is None and actual_versions == {
+        name: matrix["components"][name]["version"] for name in COMPONENTS
+    }:
+        expected_digest = matrix["components"]["github-agent-gateway"].get("contracts", {}).get("task_workflow_normalized_sha1")
+    actual_digest = gateway_contracts.get("task_workflow_normalized_sha1")
+    if expected_digest is not None and actual_digest != expected_digest:
+        errors.append("manifest Gateway task workflow digest disagrees with its supported compatibility combination")
     return errors
 
 
