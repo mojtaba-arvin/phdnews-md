@@ -201,7 +201,7 @@ There are eight non-default remote branches:
 | Branch | Head SHA | Current disposition |
 |---|---|---|
 | `docs/issue-290-roadmap-reconciliation` | `b392174115d7e0fb563df3f1627ec027744cbbec` | Older roadmap snapshot; useful PR #281 workflow/skill evidence is ported to #294. Retire only after #294 merges and path-level comparison confirms no unique useful content remains. |
-| `docs/issue-290-roadmap-reconciliation-clean` | `1df8d1ba1df9240e7c7067f96d2271e2b9f102ab` | Active roadmap PR #294. |
+| `docs/issue-290-roadmap-reconciliation-clean` | Live head: [PR #294](https://github.com/mojtaba-arvin/phdnews-md/pull/294) (this document changes its own branch head). | Active roadmap PR #294. |
 | `feat/issue-266-deterministic-search` | `f0155d2e5ad35a3168c1f22ca6eaffcfec8ce128` | Exact tree duplicate of PR #275; preserve until #275 is refreshed and the replacement remains reviewable, then retire through GH-005. |
 | `feat/issue-266-pinned-export` | `d29e12c9be2a48c20fdcb16289b50dd63179cb0a` | Exact tree duplicate of PR #275; same guarded retirement condition. |
 | `feat/issue-266-search-export` | `c5b4da1bb03683274f802170b88c8ea80fcfcdf0` | Active PR #275; update through GH-020 request #10833. |
@@ -209,7 +209,7 @@ There are eight non-default remote branches:
 | `security/authorize-owner-task-v1-6056661` | `e7b6a54284c34766224cfe65e7f6a5e96979cdf4` | Preserve under #272; no deletion or discard authorized. |
 | `security/task-v1-owner-allowlist` | `324ee0701cfdcbbace52c41366fc93d7e37ae3ab` | Preserve under #272; no deletion or discard authorized. |
 
-Tree evidence: both feature duplicates and PR #275 currently resolve to tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; both Task-v1 security branches resolve to tree `ac66116f5b1a5c2dc5ebddb33b7cd71ad3d2747e`. The older roadmap branch resolves to tree `93ab8c45bde3fb3b1d97aa0d2614cb4ec32e2b7e`; the active PR #294 branch resolves to tree `915a45e9c1d65ea51f79869d20fa9f32f56aeec3`, so they are not tree-identical. The useful PR #281 workflow/skill evidence from the older snapshot is now included above; the remaining old-branch-only status is superseded. Retire the older branch only after #294 merges and a final path-level comparison confirms no useful content is lost.
+Tree evidence: both feature duplicates and PR #275 currently resolve to tree `0b477d8e1b3e0fa73389052c5f37dde2cfc5cf1c`; both Task-v1 security branches resolve to tree `ac66116f5b1a5c2dc5ebddb33b7cd71ad3d2747e`. The older roadmap branch resolves to tree `93ab8c45bde3fb3b1d97aa0d2614cb4ec32e2b7e`; the active PR #294 branch is not tree-identical and continues to receive this file's commits, so use the live PR head for its current tree. The useful PR #281 workflow/skill evidence from the older snapshot is now included above; the remaining old-branch-only status is superseded. Retire the older branch only after #294 merges and a final path-level comparison confirms no useful content is lost.
 
 Issue #272 explicitly states that both Task-v1 security refs remain preserved pending the runtime-only owner-authorization repair and that its comment does not authorize discarding their unique commits. Accordingly, Gateway requests #10737 (DISCARD) and #10339 (DELETE) were withdrawn and closed without ref mutation; do not retry them. The rejected persistent owner-ID proposal remains in the closed PR #271 record for audit.
 
