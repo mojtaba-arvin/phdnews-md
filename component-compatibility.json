@@ -36,8 +36,7 @@
       },
       "manifest_schema": 2,
       "gateway_protocol": "gateway-request:v1",
-      "task_contract": "task-v1",
-      "contracts": {}
+      "task_contract": "task-v1"
     },
     {
       "id": "bootstrap-dev19-gateway-v0-1-2",
@@ -47,8 +46,7 @@
       },
       "manifest_schema": 2,
       "gateway_protocol": "gateway-request:v1",
-      "task_contract": "task-v1",
-      "contracts": {}
+      "task_contract": "task-v1"
     },
     {
       "id": "bootstrap-v0-2-1-gateway-v0-1-2",
