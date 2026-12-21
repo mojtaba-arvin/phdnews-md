@@ -63,8 +63,8 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_installed_task_workflow_matches_pinned_gateway_template_normalized_sha1(self):
         workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\r\n", b"\n")
         workflow_text = workflow.decode("utf-8")
-        start_marker = b"      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
-        end_marker = b"      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
+        start_marker = b"  # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
+        end_marker = b"  # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\n"
         self.assertEqual(workflow.count(start_marker), 1)
         self.assertEqual(workflow.count(end_marker), 1)
         start = workflow.index(start_marker)
@@ -78,8 +78,8 @@ class ComponentCompatibilityTests(unittest.TestCase):
 
     def test_bootstrap_owner_overlay_is_ephemeral_and_uses_authenticated_owner_context(self):
         workflow = (ROOT / ".github/workflows/agent-task.yml").read_text(encoding="utf-8")
-        start = workflow.index("      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
-        end = workflow.index("      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
+        start = workflow.index("  # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
+        end = workflow.index("  # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
         overlay = workflow[start:end]
         self.assertIn("task_owner_authorization.py", overlay)
         self.assertIn("GITHUB_ACTOR_ID: ${{ github.actor_id }}", overlay)
@@ -108,7 +108,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
         manifest = json.loads(json.dumps(MANIFEST))
         bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
         bootstrap["version"] = "0.2.6"
-        bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
+        bootstrap["commit"] = "0b34cdddce0acd5e30e94e41517c09edf1873c18"
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
         gateway["version"] = "0.2.0"
         gateway["commit"] = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
@@ -119,11 +119,15 @@ class ComponentCompatibilityTests(unittest.TestCase):
         manifest = json.loads(json.dumps(MANIFEST))
         bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
         bootstrap["version"] = "0.2.6"
-        bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
+        bootstrap["commit"] = "0b34cdddce0acd5e30e94e41517c09edf1873c18"
+        gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
+        gateway["version"] = "0.1.2"
+        gateway["commit"] = "3ea399043c2cddc7610c15ce75771ba18af09a49"
+        gateway["contracts"]["task_workflow_normalized_sha1"] = "39a40e21b6a129fc63aa0425441e23c7759d86ec"
         errors = validate_manifest_compatibility(manifest, MATRIX)
         self.assertTrue(any("not one explicitly supported compatibility combination" in error for error in errors))
 
-    def test_manifest_rejects_gateway_version_below_compatibility_floor(self):
+    def test_manifest_rejects_gateway_version_outside_supported_pairs(self):
         manifest = json.loads(json.dumps(MANIFEST))
         manifest["desired_state"]["components"]["github-agent-gateway"]["version"] = "0.1.1"
         errors = validate_manifest_compatibility(manifest, MATRIX)
