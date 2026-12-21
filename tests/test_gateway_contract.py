@@ -327,3 +327,17 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertIn("No PAT, GitHub App key, installation token", capabilities)
         self.assertIn("cross-repository dispatch is used for task-v1", capabilities)
         self.assertIn("private, internal, or unknown target identifiers", guidance)
+
+    def test_pending_work_index_workflows_skip_before_trusted_helper_is_merged(self):
+        for workflow_path in (
+            ".github/workflows/pending-actions.yml",
+            ".github/workflows/pending-actions-manual.yml",
+        ):
+            workflow = (ROOT / workflow_path).read_text(encoding="utf-8")
+            self.assertIn("name: Check trusted index builder availability", workflow)
+            self.assertIn("id: index_builder", workflow)
+            self.assertIn("if: steps.index_builder.outputs.available == 'true'", workflow)
+            self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
+            self.assertIn("[ -f scripts/github-repository-bootstrap/pending_actions.py ]", workflow)
+            self.assertIn("Snapshot refresh skipped:", workflow)
+            self.assertNotIn("ref: ${{ github.sha }}", workflow)
