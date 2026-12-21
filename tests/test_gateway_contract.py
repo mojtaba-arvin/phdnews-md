@@ -341,5 +341,5 @@ class GatewayInstallContractTests(unittest.TestCase):
             self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
             self.assertIn("[ -f scripts/github-repository-bootstrap/pending_actions.py ]", workflow)
             self.assertIn("BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}", workflow)
-            self.assertIn("printf '%s\\\\n' '- Snapshot refresh skipped:", workflow)
+            self.assertIn("printf '%s\\n' '- Snapshot refresh skipped:", workflow)
             self.assertNotIn("ref: ${{ github.sha }}", workflow)
