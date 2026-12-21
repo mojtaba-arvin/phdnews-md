@@ -12,6 +12,7 @@ SCHEMA_PATH = ROOT / "tests/fixtures/gateway-request-v1.schema.json"
 GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
 GATEWAY_SKILL_VERSION = "0.2.0"
 BOOTSTRAP_TEMPLATE_SOURCE = "dd88da09f93df369efea093e99c3cc1a148c1951"
+GATEWAY_SCHEMA_PRIMARY_SOURCE = "e395d8b0fc1d78371b4bf6d27788b05575667fe0"
 GATEWAY_REF = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
 SCHEMA_BLOB_SHA = "2317123a45f181e62365a707ddde980db166f276"
 SCHEMA_SHA256 = "aa2f82e545f8a8f0b3e15dd7ea4948367cb3fafce545804bf7ab945a4fdfec41"
@@ -98,7 +99,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_preview",
-                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
+                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
                 "existing_pr": {
                     "pull_request_number": 359,
                     "tracking_issue_number": 358,
