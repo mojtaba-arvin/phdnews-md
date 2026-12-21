@@ -90,6 +90,12 @@ The canonical policies and end-to-end release procedure are in [versioning polic
 |---|---|---|
 | [Bootstrap Adoption](bootstrap-adoption/SKILL.md) | Add Bootstrap-managed capabilities to an existing repository through read-only Preview and a reviewed PR. | New template creation, schema-v2 routine updates, or standalone Skill installation. |
 
+## Repository-specific skills
+
+| Skill | Trigger | Non-trigger |
+|---|---|---|
+| [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) | Inventory, extract, map, validate, or reconcile legacy PhDNews content into the canonical Markdown database. | Routine Markdown editing or ordinary database CRUD work. |
+
 ## Mandatory task-start recovery
 
 Before every new task and every repository switch, use GitHub Connector to find the one open Issue labeled `bootstrap:state` in the exact repository and fetch its body. Validate the reserved title, v2 marker, repository identity, schema, and collection coverage; match the task by Issue, branch, or PR identity and resume matching work instead of creating duplicates.
