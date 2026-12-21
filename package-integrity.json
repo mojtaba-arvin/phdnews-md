@@ -9,16 +9,31 @@
           "path": ".agents/skills/actions-policy-blocker-remediation/SKILL.md"
         },
         {
-          "path": ".agents/skills/bootstrap-adoption/SKILL.md"
+          "path": ".agents/skills/bootstrap-adoption/SKILL.md",
+          "sha256": "226b571cdd40e468867e58752e7576ea09efb4f7a19947973a2849aec33c7566"
         },
         {
-          "path": ".agents/skills/branch-lifecycle/references/branch-disposition-playbook.md"
+          "path": ".agents/skills/branch-lifecycle/references/branch-disposition-playbook.md",
+          "sha256": "ac903e2d265d201b5d48971ac410ede0e40be853e831914d59a6cb6c7d9ef1fb"
         },
         {
-          "path": ".agents/skills/branch-lifecycle/SKILL.md"
+          "path": ".agents/skills/branch-lifecycle/SKILL.md",
+          "sha256": "43f7a6c700611a740797e822c05a23e25b10fb76847e6e4836561fdd7b2d19ac"
         },
         {
           "path": ".agents/skills/branch-policy-implementation/SKILL.md"
+        },
+        {
+          "path": ".agents/skills/ci-optimization/references/actionlint-concurrency-queue.md"
+        },
+        {
+          "path": ".agents/skills/ci-optimization/references/cache-security-and-correctness.md"
+        },
+        {
+          "path": ".agents/skills/ci-optimization/references/language-build-adapters.md"
+        },
+        {
+          "path": ".agents/skills/ci-optimization/references/layer-1-performance-engineering.md"
         },
         {
           "path": ".agents/skills/ci-optimization/references/learning-log.md"
@@ -27,7 +42,8 @@
           "path": ".agents/skills/ci-optimization/references/scenario-matrix.md"
         },
         {
-          "path": ".agents/skills/ci-optimization/SKILL.md"
+          "path": ".agents/skills/ci-optimization/SKILL.md",
+          "sha256": "4ed90a817802bc8d40f77287d50d2ea5a338f9946171a9dfb9161e5ec729c0e4"
         },
         {
           "path": ".agents/skills/cli-data-efficiency/SKILL.md"
@@ -120,6 +136,12 @@
           "path": ".agents/skills/prebuilt-image-external-acceptance/SKILL.md"
         },
         {
+          "path": ".agents/skills/project-execution-specification/references/EXECUTION-SPECIFICATION-TEMPLATE.md"
+        },
+        {
+          "path": ".agents/skills/project-execution-specification/SKILL.md"
+        },
+        {
           "path": ".agents/skills/README.md"
         },
         {
@@ -130,6 +152,15 @@
         },
         {
           "path": ".agents/skills/repository-engineering-governance/SKILL.md"
+        },
+        {
+          "path": ".agents/skills/versioning-and-release-engineering/references/release-lifecycle.md"
+        },
+        {
+          "path": ".agents/skills/versioning-and-release-engineering/references/versioning-policy.md"
+        },
+        {
+          "path": ".agents/skills/versioning-and-release-engineering/SKILL.md"
         },
         {
           "path": "docs/phdnews/architecture/migration-and-evidence.md"
@@ -165,6 +196,11 @@
         {
           "kind": "path",
           "path": "docs/architecture/data-enablement.md",
+          "requirement": "required"
+        },
+        {
+          "kind": "path",
+          "path": "docs/architecture/pending-work-recovery.md",
           "requirement": "required"
         },
         {
@@ -210,6 +246,11 @@
         {
           "kind": "path",
           "path": "docs/phdnews/architecture/system-architecture.md",
+          "requirement": "required"
+        },
+        {
+          "kind": "path",
+          "path": "policies/engineering-baseline/v1/ISSUE-LIFECYCLE.md",
           "requirement": "required"
         },
         {

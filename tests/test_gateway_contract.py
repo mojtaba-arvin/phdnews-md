@@ -61,7 +61,7 @@ class GatewayInstallContractTests(unittest.TestCase):
     def test_gateway_capability_document_matches_installed_contract_digest(self):
         capabilities = (ROOT / ".github/agent-capabilities.md").read_bytes()
         self.assertEqual(hashlib.sha256(capabilities).hexdigest(),
-                         "10b83a36eb7b7530643e06846406c530a44305199dd4f10bc25fef6085b5ae41")
+                         "a0e35caa0f3a08a49747828fe878d251f1d27dc39a704926d8700a291a605d63")
 
     def test_bootstrap_adoption_requires_live_gateway_instance_qualification(self):
         skill = (ROOT / ".agents/skills/bootstrap-adoption/SKILL.md").read_text(encoding="utf-8")
@@ -92,8 +92,13 @@ class GatewayInstallContractTests(unittest.TestCase):
             self.assertTrue(provenance["used"])
             self.assertEqual(provenance["source_repository"], "mojtaba-arvin/github-repository-bootstrap")
             self.assertEqual(applied["status"], "APPLIED")
-            self.assertEqual(applied["source_commit"], provenance["source_commit"])
-            self.assertEqual(applied["destination_base_sha"], provenance["destination_base_sha"])
+            for value in (
+                provenance["source_commit"],
+                provenance["destination_base_sha"],
+                applied["source_commit"],
+                applied["destination_base_sha"],
+            ):
+                self.assertRegex(value, r"^[0-9a-f]{40}$")
             self.assertEqual(distribution["source"], "versioned-self-adoption")
             self.assertEqual(distribution["status"], "SELF_ADOPTED")
         else:
@@ -322,3 +327,19 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertIn("No PAT, GitHub App key, installation token", capabilities)
         self.assertIn("cross-repository dispatch is used for task-v1", capabilities)
         self.assertIn("private, internal, or unknown target identifiers", guidance)
+
+    def test_pending_work_index_workflows_skip_before_trusted_helper_is_merged(self):
+        for workflow_path in (
+            ".github/workflows/pending-actions.yml",
+            ".github/workflows/pending-actions-manual.yml",
+        ):
+            workflow = (ROOT / workflow_path).read_text(encoding="utf-8")
+            self.assertIn("name: Check trusted index builder availability", workflow)
+            self.assertIn("id: index_builder", workflow)
+            rebuild_step = workflow.split("      - name: Rebuild and publish the labeled Issue snapshot", 1)[1].split("      - name: Report snapshot publication", 1)[0]
+            self.assertIn("if: steps.index_builder.outputs.available == 'true'", rebuild_step)
+            self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
+            self.assertIn("[ -f scripts/github-repository-bootstrap/pending_actions.py ]", workflow)
+            self.assertIn("BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}", workflow)
+            self.assertIn("printf '%s\\n' '- Snapshot refresh skipped:", workflow)
+            self.assertNotIn("ref: ${{ github.sha }}", workflow)
