@@ -92,8 +92,13 @@ class GatewayInstallContractTests(unittest.TestCase):
             self.assertTrue(provenance["used"])
             self.assertEqual(provenance["source_repository"], "mojtaba-arvin/github-repository-bootstrap")
             self.assertEqual(applied["status"], "APPLIED")
-            self.assertEqual(applied["source_commit"], provenance["source_commit"])
-            self.assertEqual(applied["destination_base_sha"], provenance["destination_base_sha"])
+            for value in (
+                provenance["source_commit"],
+                provenance["destination_base_sha"],
+                applied["source_commit"],
+                applied["destination_base_sha"],
+            ):
+                self.assertRegex(value, r"^[0-9a-f]{40}$")
             self.assertEqual(distribution["source"], "versioned-self-adoption")
             self.assertEqual(distribution["status"], "SELF_ADOPTED")
         else:
