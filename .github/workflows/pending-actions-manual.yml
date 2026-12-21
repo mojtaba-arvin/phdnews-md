@@ -66,6 +66,6 @@ jobs:
             printf '%s\n' "- Manual refresh request: $REQUEST_ID"
             printf '%s\n' '- The state Issue is machine-maintained and is not an event trigger.'
             if [ "$BUILDER_AVAILABLE" != "true" ]; then
-              printf '%s\\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
+              printf '%s\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
