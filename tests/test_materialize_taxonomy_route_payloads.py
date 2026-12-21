@@ -62,5 +62,55 @@ class TaxonomyPayloadMaterializationTests(unittest.TestCase):
             self.assertEqual(second["summary"]["unchanged"], 1)
 
 
+    def test_check_mode_verifies_existing_payloads_without_writing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source_root = root / "source"
+            source = source_root / "gatsby-site/public/page-data/example/page-data.json"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"original")
+            manifest = self.manifest(b"original")
+            first = run_materialization(manifest, source_root, root, apply=True)
+            destination = root / manifest["files"][0]["destination_path"]
+            original = destination.read_bytes()
+            checked = run_materialization(manifest, source_root, root, apply=False)
+            self.assertTrue(first["success"])
+            self.assertTrue(checked["success"])
+            self.assertEqual(checked["mode"], "check")
+            self.assertEqual(checked["summary"]["unchanged"], 1)
+            self.assertEqual(destination.read_bytes(), original)
+
+    def test_check_mode_detects_missing_payload_without_creating_it(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source_root = root / "source"
+            source = source_root / "gatsby-site/public/page-data/example/page-data.json"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"original")
+            manifest = self.manifest(b"original")
+            checked = run_materialization(manifest, source_root, root, apply=False)
+            destination = root / manifest["files"][0]["destination_path"]
+            self.assertFalse(checked["success"])
+            self.assertEqual(checked["mode"], "check")
+            self.assertEqual(checked["files"][0]["status"], "missing_destination")
+            self.assertFalse(destination.exists())
+
+    def test_check_mode_detects_changed_destination_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source_root = root / "source"
+            source = source_root / "gatsby-site/public/page-data/example/page-data.json"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"original")
+            manifest = self.manifest(b"original")
+            run_materialization(manifest, source_root, root, apply=True)
+            destination = root / manifest["files"][0]["destination_path"]
+            destination.write_bytes(b"local-change")
+            checked = run_materialization(manifest, source_root, root, apply=False)
+            self.assertFalse(checked["success"])
+            self.assertEqual(checked["files"][0]["status"], "changed")
+            self.assertEqual(destination.read_bytes(), b"local-change")
+
+
 if __name__ == "__main__":
     unittest.main()
