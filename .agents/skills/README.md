@@ -94,9 +94,7 @@ The canonical policies and end-to-end release procedure are in [versioning polic
 
 Consumers may maintain repository-specific domain Skills alongside the canonical Bootstrap library. Keep their package paths marked `repository-owned` in the destination manifest and list them in this section. Bootstrap updates must preserve their content and metadata; they must not be copied, renamed, deleted, or reclassified as Bootstrap-managed.
 
-| Skill | Trigger | Non-trigger |
-|---|---|---|
-| [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) | Inventory, extract, map, validate, or reconcile legacy PhDNews content into the canonical Markdown database. | Routine Markdown editing or ordinary database CRUD work. |
+- [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) — discover, extract, audit, or migrate legacy PhDNews relational data, Gatsby/React source, public build, assets, navigation, ads, and runtime behavior.
 
 ## Mandatory task-start recovery
 
