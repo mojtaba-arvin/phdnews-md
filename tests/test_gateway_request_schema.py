@@ -119,7 +119,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_apply",
-                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
+                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
                 "destination_base_sha": "9eaa000000000000000000000000000000000000",
                 "plan_digest": "a" * 64,
                 "idempotency_key": "prefetchguard-template-update-apply-dev19-20261212",
