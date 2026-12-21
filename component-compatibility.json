@@ -23,7 +23,7 @@
         "request_protocol": "gateway-request:v1",
         "task_contract": "task-v1",
         "task_workflow_normalized_sha1": "d785de3bae92c46763cdb5890e0360d54d39caf1",
-        "installed_task_workflow_normalized_sha1": "d785de3bae92c46763cdb5890e0360d54d39caf1"
+        "installed_task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f"
       }
     }
   },
@@ -81,7 +81,7 @@
       },
       "contracts": {
         "task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f",
-        "installed_task_workflow_normalized_sha1": "d785de3bae92c46763cdb5890e0360d54d39caf1"
+        "installed_task_workflow_normalized_sha1": "1dc085de550372caaacff649e3ebb8bbc6fb775f"
       }
     },
     {
