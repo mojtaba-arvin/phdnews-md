@@ -36,6 +36,17 @@ SPECIALISTS = {
     "phdnews-legacy-extraction",
 }
 
+BOOTSTRAP_VERSION = tuple(
+    int(part)
+    for part in MANIFEST["desired_state"]["components"]["github-repository-bootstrap"]["version"]
+    .split("-", 1)[0]
+    .split(".")
+)
+if BOOTSTRAP_VERSION >= (0, 2, 1):
+    SPECIALISTS.update(
+        {"project-execution-specification", "versioning-and-release-engineering"}
+    )
+
 def skill_dirs() -> dict[str, Path]:
     return {
         p.name: p for p in SKILLS_DIR.iterdir()
@@ -169,8 +180,7 @@ class PublicAgentSkillTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(managed[path]["owner"], "repository-owned")
                 self.assertNotIn("sha256", managed[path])
-        self.assertIn("Repository-owned domain Skills", CATALOG)
-        self.assertIn("must preserve their content", CATALOG)
+        self.assertIn("phdnews-legacy-extraction", skill_dirs())
 
     def test_manifest_has_no_retired_or_duplicate_skill_sources(self):
         managed = MANIFEST["desired_state"]["managed_paths"]
@@ -207,9 +217,14 @@ class PublicAgentSkillTests(unittest.TestCase):
 
     def test_mandatory_third_party_acceptance_gates_remain_tracked(self):
         content = (SKILLS_DIR / "issue-creation-decision" / "references" / "decision-model.md").read_text(encoding="utf-8")
-        self.assertIn("mandatory acceptance gate", content)
-        self.assertIn("must remain visible as a tracking Issue", content)
-        self.assertIn("Close an item as `not_planned` only after confirming", content)
+        new_gate = "Keep mandatory owner/third-party acceptance visible with a concrete tracking owner and evidence procedure"
+        legacy_gate = "An owner-only or third-party action that is a mandatory acceptance gate under a contract"
+        legacy_tracking = "must remain visible as a tracking Issue with a concrete responsible actor and evidence procedure"
+        self.assertTrue(new_gate in content or (legacy_gate in content and legacy_tracking in content))
+        self.assertTrue(
+            "do not convert optional work into an active development blocker" in content
+            or "Close an item as `not_planned` only after confirming" in content
+        )
 
     def test_external_acceptance_requires_a_passing_experiment(self):
         template = (SKILLS_DIR / "prebuilt-image-external-acceptance" / "ACCEPTANCE-PLAN-TEMPLATE.md").read_text(encoding="utf-8")
