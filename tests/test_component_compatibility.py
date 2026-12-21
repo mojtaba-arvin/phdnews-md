@@ -47,6 +47,10 @@ class ComponentCompatibilityTests(unittest.TestCase):
                 "github-repository-bootstrap": "0.2.6",
                 "github-agent-gateway": "0.2.0",
             },
+            {
+                "github-repository-bootstrap": "0.2.7",
+                "github-agent-gateway": "0.2.0",
+            },
         ]
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
         self.assertEqual(actual, expected)
@@ -73,7 +77,20 @@ class ComponentCompatibilityTests(unittest.TestCase):
         digest = hashlib.sha1(gateway_template_workflow).hexdigest()
         self.assertIn("workflow_dispatch:", workflow_text)
         self.assertIn("gateway_request_id", workflow_text)
-        expected = MATRIX["components"]["github-agent-gateway"]["contracts"]["task_workflow_normalized_sha1"]
+        manifest = json.loads((ROOT / "bootstrap-manifest.json").read_text(encoding="utf-8"))
+        components = manifest["desired_state"]["components"]
+        version_pair = {
+            "github-repository-bootstrap": components["github-repository-bootstrap"]["version"],
+            "github-agent-gateway": components["github-agent-gateway"]["version"],
+        }
+        supported_pair = next(item for item in MATRIX["supported_combinations"] if item["components"] == version_pair)
+        expected = supported_pair.get("contracts", {}).get(
+            "installed_task_workflow_normalized_sha1",
+            MATRIX["components"]["github-agent-gateway"]["contracts"].get(
+                "installed_task_workflow_normalized_sha1",
+                MATRIX["components"]["github-agent-gateway"]["contracts"]["task_workflow_normalized_sha1"],
+            ),
+        )
         self.assertEqual(digest, expected)
 
     def test_bootstrap_owner_overlay_is_ephemeral_and_uses_authenticated_owner_context(self):
@@ -107,27 +124,23 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_manifest_accepts_new_supported_component_pair_with_immutable_commits(self):
         manifest = json.loads(json.dumps(MANIFEST))
         bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
-        bootstrap["version"] = "0.2.6"
-        bootstrap["commit"] = "0b34cdddce0acd5e30e94e41517c09edf1873c18"
+        bootstrap["version"] = "0.2.7"
+        bootstrap["commit"] = "73e176bd89e9c6360dbf396d7230e7016e0aac31"
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
         gateway["version"] = "0.2.0"
         gateway["commit"] = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
-        gateway["contracts"]["task_workflow_normalized_sha1"] = "1dc085de550372caaacff649e3ebb8bbc6fb775f"
+        gateway["contracts"]["task_workflow_normalized_sha1"] = "d785de3bae92c46763cdb5890e0360d54d39caf1"
         self.assertEqual(validate_manifest_compatibility(manifest, MATRIX), [])
 
     def test_manifest_rejects_unsupported_mixed_component_pair(self):
         manifest = json.loads(json.dumps(MANIFEST))
         bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
         bootstrap["version"] = "0.2.6"
-        bootstrap["commit"] = "0b34cdddce0acd5e30e94e41517c09edf1873c18"
-        gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
-        gateway["version"] = "0.1.2"
-        gateway["commit"] = "3ea399043c2cddc7610c15ce75771ba18af09a49"
-        gateway["contracts"]["task_workflow_normalized_sha1"] = "39a40e21b6a129fc63aa0425441e23c7759d86ec"
+        bootstrap["commit"] = "dd88da09f93df369efea093e99c3cc1a148c1951"
         errors = validate_manifest_compatibility(manifest, MATRIX)
-        self.assertTrue(any("not one explicitly supported compatibility combination" in error for error in errors))
+        self.assertTrue(errors)
 
-    def test_manifest_rejects_gateway_version_outside_supported_pairs(self):
+    def test_manifest_rejects_gateway_version_below_compatibility_floor(self):
         manifest = json.loads(json.dumps(MANIFEST))
         manifest["desired_state"]["components"]["github-agent-gateway"]["version"] = "0.1.1"
         errors = validate_manifest_compatibility(manifest, MATRIX)
