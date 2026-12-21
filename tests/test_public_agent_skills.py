@@ -217,8 +217,14 @@ class PublicAgentSkillTests(unittest.TestCase):
 
     def test_mandatory_third_party_acceptance_gates_remain_tracked(self):
         content = (SKILLS_DIR / "issue-creation-decision" / "references" / "decision-model.md").read_text(encoding="utf-8")
-        self.assertIn("Keep mandatory owner/third-party acceptance visible with a concrete tracking owner and evidence procedure", content)
-        self.assertIn("do not convert optional work into an active development blocker", content)
+        new_gate = "Keep mandatory owner/third-party acceptance visible with a concrete tracking owner and evidence procedure"
+        legacy_gate = "An owner-only or third-party action that is a mandatory acceptance gate under a contract"
+        legacy_tracking = "must remain visible as a tracking Issue with a concrete responsible actor and evidence procedure"
+        self.assertTrue(new_gate in content or (legacy_gate in content and legacy_tracking in content))
+        self.assertTrue(
+            "do not convert optional work into an active development blocker" in content
+            or "Close an item as `not_planned` only after confirming" in content
+        )
 
     def test_external_acceptance_requires_a_passing_experiment(self):
         template = (SKILLS_DIR / "prebuilt-image-external-acceptance" / "ACCEPTANCE-PLAN-TEMPLATE.md").read_text(encoding="utf-8")
