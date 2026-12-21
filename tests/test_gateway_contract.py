@@ -8,7 +8,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-GATEWAY_SHA = "3ea399043c2cddc7610c15ce75771ba18af09a49"
+GATEWAY_SHA = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
 TASK_SHA256 = {
     "inspect": "3d3e3f7afa4c3a408792b18ba3279151a2719137de746f15214ec18ac30b64a1",
     "test": "91a57d21cb72ae6cdc34e659debe9fe46df78470765adfef04fa20957e9dfda9",
@@ -50,7 +50,7 @@ class GatewayInstallContractTests(unittest.TestCase):
         self.assertEqual(config["gateway_repository_id"], 1485549376)
         self.assertEqual(config["gateway_app_id"], 6081322)
         self.assertEqual(config["gateway_visibility"], "public")
-        self.assertEqual(config["gateway_skill_version"], "0.1.2")
+        self.assertEqual(config["gateway_skill_version"], "0.2.0")
         self.assertEqual(config["gateway_ref"], GATEWAY_SHA)
         self.assertEqual(lock["source"]["repository_config"], ".github/agent-gateway.json")
         self.assertEqual(lock["source"]["ref_field"], "gateway_ref")
@@ -346,11 +346,13 @@ class GatewayInstallContractTests(unittest.TestCase):
             self.assertIn("ref: ${{ github.event.repository.default_branch }}", workflow)
             self.assertIn("persist-credentials: false", workflow)
             self.assertNotIn("ref: ${{ github.sha }}", workflow)
-            if "[ -f scripts/github-repository-bootstrap/pending_actions.py ]" in workflow:
+            if "name: Check trusted index builder availability" in workflow:
                 self.assertIn("name: Check trusted index builder availability", workflow)
                 self.assertIn("id: index_builder", workflow)
                 self.assertIn("if: steps.index_builder.outputs.available == 'true'", rebuild_step)
                 self.assertIn("BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}", workflow)
                 self.assertIn("printf '%s\\n' '- Snapshot refresh skipped:", workflow)
+            elif "[ -f scripts/github-repository-bootstrap/pending_actions.py ]" in workflow:
+                self.assertIn("Pending-work helper is not present on this default-branch revision; refresh will run after merge.", workflow)
             else:
                 self.assertIn("run: python scripts/github-repository-bootstrap/pending_actions.py", rebuild_step)
