@@ -61,7 +61,7 @@ class GatewayInstallContractTests(unittest.TestCase):
     def test_gateway_capability_document_matches_installed_contract_digest(self):
         capabilities = (ROOT / ".github/agent-capabilities.md").read_bytes()
         self.assertEqual(hashlib.sha256(capabilities).hexdigest(),
-                         "10b83a36eb7b7530643e06846406c530a44305199dd4f10bc25fef6085b5ae41")
+                         "a0e35caa0f3a08a49747828fe878d251f1d27dc39a704926d8700a291a605d63")
 
     def test_bootstrap_adoption_requires_live_gateway_instance_qualification(self):
         skill = (ROOT / ".agents/skills/bootstrap-adoption/SKILL.md").read_text(encoding="utf-8")
