@@ -90,7 +90,9 @@ The canonical policies and end-to-end release procedure are in [versioning polic
 |---|---|---|
 | [Bootstrap Adoption](bootstrap-adoption/SKILL.md) | Add Bootstrap-managed capabilities to an existing repository through read-only Preview and a reviewed PR. | New template creation, schema-v2 routine updates, or standalone Skill installation. |
 
-## Repository-specific skills
+## Repository-owned domain Skills
+
+Consumers may maintain repository-specific domain Skills alongside the canonical Bootstrap library. Keep their package paths marked `repository-owned` in the destination manifest and list them in this section. Bootstrap updates must preserve their content and metadata; they must not be copied, renamed, deleted, or reclassified as Bootstrap-managed.
 
 | Skill | Trigger | Non-trigger |
 |---|---|---|
