@@ -5,6 +5,9 @@ on:
     types: [opened, edited, assigned, unassigned, closed, reopened, labeled, unlabeled, deleted]
   create:
   push:
+    paths:
+      - scripts/github-repository-bootstrap/pending_actions.py
+      - .github/workflows/pending-actions.yml
   delete:
   schedule:
     - cron: "17,47 * * * *"
@@ -20,6 +23,7 @@ jobs:
       (github.event_name == 'issues' && (!contains(github.event.issue.labels.*.name, 'bootstrap:state') || contains(fromJSON('["closed","deleted","edited","unlabeled"]'), github.event.action))) ||
       (github.event_name == 'create' && github.event.ref_type == 'branch' && contains(github.event.ref, 'issue-')) ||
       (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && contains(github.event.ref, 'issue-')) ||
+      (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
       (github.event_name == 'delete' && github.event.ref_type == 'branch')
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -43,34 +47,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check trusted index builder availability
-        id: index_builder
-        run: |
-          if [ -f scripts/github-repository-bootstrap/pending_actions.py ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "Trusted default branch does not yet contain the pending work index builder; skipping this first-adoption event."
-          fi
-
       - name: Rebuild and publish the labeled Issue snapshot
-        if: steps.index_builder.outputs.available == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/github-repository-bootstrap/pending_actions.py
+        run: |
+          if [ -f scripts/github-repository-bootstrap/pending_actions.py ]; then
+            python scripts/github-repository-bootstrap/pending_actions.py
+          else
+            echo 'Pending-work helper is not present on this default-branch revision; refresh will run after merge.'
+          fi
 
       - name: Report snapshot publication
         if: always()
-        env:
-          BUILDER_AVAILABLE: ${{ steps.index_builder.outputs.available || 'false' }}
         run: |
           {
             printf '%s\n' '### Pending work index'
             printf '%s\n' "- Storage: the open Issue labeled \`bootstrap:state\`"
             printf '%s\n' '- Routine state-Issue events are excluded; close/delete/edit/unlabel events are admitted for recovery.'
             printf '%s\n' '- This is an eventually consistent read model, not a real-time event ledger.'
-            if [ "$BUILDER_AVAILABLE" != "true" ]; then
-              printf '%s\n' '- Snapshot refresh skipped: the trusted default branch does not yet contain the builder; it becomes available after adoption is merged.'
-            fi
           } >> "$GITHUB_STEP_SUMMARY"
