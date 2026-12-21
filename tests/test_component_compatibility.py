@@ -78,8 +78,8 @@ class ComponentCompatibilityTests(unittest.TestCase):
 
     def test_bootstrap_owner_overlay_is_ephemeral_and_uses_authenticated_owner_context(self):
         workflow = (ROOT / ".github/workflows/agent-task.yml").read_text(encoding="utf-8")
-        start = workflow.index("      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
-        end = workflow.index("      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
+        start = workflow.index("  # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY")
+        end = workflow.index("  # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY", start)
         overlay = workflow[start:end]
         self.assertIn("task_owner_authorization.py", overlay)
         self.assertIn("GITHUB_ACTOR_ID: ${{ github.actor_id }}", overlay)
