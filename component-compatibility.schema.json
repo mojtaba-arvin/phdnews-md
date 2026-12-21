@@ -152,6 +152,30 @@
         "reason": {
           "type": "string",
           "minLength": 1
+        },
+        "commits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "github-repository-bootstrap": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "github-agent-gateway": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "contracts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "task_workflow_normalized_sha1": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
         }
       }
     }
