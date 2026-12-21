@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read and safely author PhDNews clean canonical Markdown records."""
 from __future__ import annotations
-import argparse, copy, hashlib, json, math, re, sys, uuid
+import argparse, copy, hashlib, json, math, re, subprocess, sys, uuid
 import yaml
 
 try:
@@ -297,6 +297,155 @@ def command_list(args):
         output.append({"id": identity, "type": record.get("type"), "title": record.get("title") or record.get("name"), "path": str(path.relative_to(ROOT))})
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
+def _searchable_text(value):
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return " ".join(
+            f"{key} {_searchable_text(value[key])}"
+            for key in sorted(value)
+        )
+    if isinstance(value, (list, tuple)):
+        return " ".join(_searchable_text(item) for item in value)
+    if value is None or isinstance(value, (bool, int, float)):
+        return str(value)
+    return ""
+
+
+def command_search(args):
+    query = args.query.strip().casefold()
+    if not query:
+        raise ContentError("search query cannot be empty")
+    if args.page < 1:
+        raise ContentError("page must be at least 1")
+    if not 1 <= args.page_size <= 100:
+        raise ContentError("page size must be between 1 and 100")
+
+    records, errors = load_dataset()
+    if errors:
+        raise ContentError("\n".join(errors[:30]))
+
+    terms = [term for term in query.split() if term]
+    matches = []
+    for identity, (record, path, body) in records.items():
+        if args.type and record.get("type") != args.type:
+            continue
+        searchable = _searchable_text(record) + " " + (body or "")
+        searchable = searchable.casefold()
+        if all(term in searchable for term in terms):
+            matches.append({
+                "id": identity,
+                "type": record.get("type"),
+                "title": record.get("title") or record.get("name"),
+                "path": str(path.relative_to(ROOT)),
+            })
+
+    matches.sort(key=lambda item: item["id"])
+    total = len(matches)
+    start = (args.page - 1) * args.page_size
+    output = {
+        "query": args.query.strip(),
+        "type": args.type,
+        "page": args.page,
+        "page_size": args.page_size,
+        "total": total,
+        "total_pages": (total + args.page_size - 1) // args.page_size,
+        "results": matches[start:start + args.page_size],
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
+
+def command_export(args):
+    source_sha = args.source_sha
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+        raise ContentError("source SHA must be a full lowercase 40-character Git commit SHA")
+    try:
+        actual_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        dirty_inputs = subprocess.run(
+            [
+                "git", "status", "--porcelain", "--untracked-files=all", "--",
+                "database/records", "database/relationships", "schemas/phdnews",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ContentError(f"cannot resolve the checked-out source commit: {exc}") from exc
+    if actual_sha != source_sha:
+        raise ContentError(
+            f"source SHA mismatch: requested {source_sha}, checked-out commit is {actual_sha}"
+        )
+
+    if dirty_inputs:
+        raise ContentError(
+            "canonical database inputs have uncommitted or untracked changes; export a clean pinned checkout"
+        )
+
+    validation_errors = validate_dataset()
+    if validation_errors:
+        raise ContentError("canonical database validation failed:\n" + "\n".join(validation_errors[:30]))
+
+    records, load_errors = load_dataset()
+    if load_errors:
+        raise ContentError("canonical database cannot be exported:\n" + "\n".join(load_errors[:30]))
+
+    exported_records = []
+    schema_versions = set()
+    body_grammar_versions = set()
+    type_counts = {}
+    for identity in sorted(records):
+        record, path, body = records[identity]
+        record_type = record.get("type")
+        type_counts[record_type] = type_counts.get(record_type, 0) + 1
+        schema_version = record.get("schema_version")
+        if isinstance(record_type, str) and type(schema_version) is int:
+            schema_versions.add((record_type, schema_version))
+        grammar_version = record.get("body_grammar_version")
+        if type(grammar_version) is int:
+            body_grammar_versions.add(grammar_version)
+        exported_records.append({
+            "id": identity,
+            "path": str(path.relative_to(ROOT)),
+            "record": record,
+            "body": body,
+        })
+
+    document = {
+        "format": "phdnews-markdown-database-export",
+        "format_version": 1,
+        "source_commit_sha": source_sha,
+        "record_count": len(exported_records),
+        "record_type_counts": {key: type_counts[key] for key in sorted(type_counts)},
+        "schema_versions": [
+            {"record_type": record_type, "schema_version": version}
+            for record_type, version in sorted(schema_versions)
+        ],
+        "body_grammar_versions": sorted(body_grammar_versions),
+        "records": exported_records,
+    }
+    serialized = json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+    if args.output == "-":
+        sys.stdout.write(serialized)
+        return
+    output_path = Path(args.output).expanduser().resolve()
+    for source_root in (CONTENT.resolve(), RELATIONSHIPS.resolve()):
+        if output_path == source_root or output_path.is_relative_to(source_root):
+            raise ContentError("export output must not overwrite the canonical records or relationships")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(serialized, encoding="utf-8", newline="\n")
+
+
+
 def command_show(args):
     records, errors = load_dataset()
     if errors: raise ContentError("\n".join(errors[:30]))
@@ -413,6 +562,8 @@ def build_parser():
                         help="Relationship root; defaults to database/relationships")
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list"); listing.add_argument("--type", choices=sorted(SCHEMA_FILES)); listing.add_argument("--tag-id"); listing.set_defaults(func=command_list)
+    search = sub.add_parser("search"); search.add_argument("query"); search.add_argument("--type", choices=sorted(SCHEMA_FILES)); search.add_argument("--page", type=int, default=1); search.add_argument("--page-size", type=int, default=50); search.set_defaults(func=command_search)
+    export = sub.add_parser("export"); export.add_argument("--source-sha", required=True); export.add_argument("--output", default="-"); export.set_defaults(func=command_export)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
     validate = sub.add_parser("validate"); validate.add_argument("--allow-unknown-types", action="store_true", help="Migration-only compatibility mode; never use for clean database acceptance"); validate.set_defaults(func=command_validate)
     article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.set_defaults(func=command_create_article)
