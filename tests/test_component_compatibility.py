@@ -57,7 +57,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
         self.assertTrue(any("supported_combinations[0].components.github-agent-gateway is not valid SemVer" in error for error in errors))
 
     def test_installed_task_workflow_matches_pinned_gateway_template_normalized_sha1(self):
-        workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\\r\\n", b"\\n")
+        workflow = (ROOT / ".github/workflows/agent-task.yml").read_bytes().replace(b"\r\n", b"\n")
         workflow_text = workflow.decode("utf-8")
         start_marker = b"      # BEGIN BOOTSTRAP-MANAGED TASK OWNER OVERLAY\\n"
         end_marker = b"      # END BOOTSTRAP-MANAGED TASK OWNER OVERLAY\\n"
