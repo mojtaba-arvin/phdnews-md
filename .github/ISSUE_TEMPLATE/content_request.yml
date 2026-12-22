@@ -16,7 +16,7 @@ body:
         - Create
         - Update
         - Repair
-        - Archive (logical deletion — pending Issue #326)
+        - Archive (logical deletion)
     validations:
       required: true
   - type: dropdown
