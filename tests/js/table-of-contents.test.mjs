@@ -86,7 +86,8 @@ test("heading observer uses the source selector and root margin, picks the first
 
 test("heading observer degrades to a no-op without IntersectionObserver", () => {
   assert.doesNotThrow(() => observeHeadings({ document: makeDocument(), IntersectionObserver: null, onActiveId() {} }));
-  assert.doesNotThrow(() => observeHeadings({ document: null, IntersectionObserver: null, onActiveId() })());
+  const cleanup = observeHeadings({ document: null, IntersectionObserver: null, onActiveId: () => {} });
+  assert.doesNotThrow(cleanup);
 });
 
 test("hash scroll opens details and uses smooth scrolling with computed offset", () => {
