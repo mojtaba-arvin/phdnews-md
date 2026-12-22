@@ -401,7 +401,22 @@ def validation_command(
         raise ValidationFailure(f"{label} failed: {details}") from error
 
 
-def validate_worktree(branch: str, pr_body: str, subject: str) -> None:
+def validate_commit_history(base_sha: str, head_ref: str) -> None:
+    commits = run_command(["git", "rev-list", "--reverse", f"{base_sha}..{head_ref}"]).stdout.splitlines()
+    for commit in commits:
+        message = run_command(["git", "show", "-s", "--format=%B", commit]).stdout
+        validation_command(
+            ["python3", "scripts/check_commit_message.py", "--message", message],
+            f"commit message validation for {commit[:12]}",
+        )
+
+
+def validate_worktree(
+    branch: str,
+    pr_body: str,
+    subject: str,
+    expected_base_sha: str | None = None,
+) -> None:
     status_before = run_command(["git", "status", "--porcelain", "--untracked-files=all"]).stdout
     validation_command(["python3", "scripts/phdnews_content.py", "validate"], "canonical database validation")
     tests = validation_command(["make", "test"], "repository test suite", timeout=2400)
@@ -417,6 +432,8 @@ def validate_worktree(branch: str, pr_body: str, subject: str) -> None:
     env["GITHUB_REPOSITORY"] = os.environ["GITHUB_REPOSITORY"]
     env["GITHUB_TOKEN"] = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
     validation_command(["python3", "scripts/check_branch_name.py", "--check-issue"], "branch and linked issue validation", env=env)
+    if expected_base_sha:
+        validate_commit_history(expected_base_sha, "HEAD")
     status_after = run_command(["git", "status", "--porcelain", "--untracked-files=all"]).stdout
     if status_after != status_before:
         raise ValidationFailure("validation changed the request worktree")
@@ -546,7 +563,7 @@ def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expe
     return {"workflow": workflow, "run_id": int(run_id), "head_sha": final.get("headSha"), "conclusion": final.get("conclusion")}
 
 
-def run_required_checks(repository: str, branch: str) -> tuple[list[dict[str, Any]], str]:
+def run_required_checks(repository: str, branch: str, expected_base_sha: str) -> tuple[list[dict[str, Any]], str]:
     canonical_runs: list[dict[str, Any]] = []
     for attempt in range(2):
         head_before = get_remote_sha(f"refs/heads/{branch}")
@@ -564,6 +581,9 @@ def run_required_checks(repository: str, branch: str) -> tuple[list[dict[str, An
     final_head = get_remote_sha(f"refs/heads/{branch}")
     if not final_head:
         raise RequestError("request branch disappeared before policy validation")
+    fetch_remote_branch(branch)
+    run_command(["git", "switch", "--detach", f"origin/{branch}"])
+    validate_commit_history(expected_base_sha, "HEAD")
     policy_run = dispatch_workflow_and_wait(WORKFLOWS[1], repository, branch, final_head)
     if get_remote_sha(f"refs/heads/{branch}") != final_head:
         raise ValidationFailure("request branch changed during policy validation")
@@ -603,7 +623,7 @@ def create_or_resume_request(
         if record_path not in paths:
             raise RequestError("existing request PR no longer contains its requested canonical record")
         run_command(["git", "switch", "--detach", f"origin/{branch}"])
-        validate_worktree(branch, str(existing_pr.get("body", "")), subject)
+        validate_worktree(branch, str(existing_pr.get("body", "")), subject, expected_base)
         return existing_pr, record_path
 
     if branch_exists:
@@ -618,7 +638,7 @@ def create_or_resume_request(
             payload_sha256=payload_sha256,
             record_path=record_path,
         )
-        validate_worktree(branch, pr_body, subject)
+        validate_worktree(branch, pr_body, subject, expected_base)
     else:
         run_command(["git", "fetch", "origin", "main"])
         if get_main_sha() != expected_base:
@@ -643,6 +663,7 @@ def create_or_resume_request(
         validate_worktree(branch, pr_body, subject)
         metadata = commit_metadata(request, payload_sha256)
         run_command(["git", "commit", "-m", subject, "-m", metadata])
+        validate_commit_history(expected_base, "HEAD")
         changed = run_command(["git", "diff", "--name-only", f"{expected_base}..HEAD"]).stdout.splitlines()
         if changed != [record_path]:
             raise ValidationFailure(f"request commit changed unexpected paths: {changed}")
@@ -858,7 +879,7 @@ def main() -> int:
             )
             return 0
 
-        checks, final_head = run_required_checks(repository, branch)
+        checks, final_head = run_required_checks(repository, branch, expected_base)
         post_result(
             repository,
             issue_number,
