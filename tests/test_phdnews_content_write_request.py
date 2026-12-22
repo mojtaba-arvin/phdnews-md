@@ -375,6 +375,34 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertIn("--reason", command)
         self.assertIn("completed", command)
 
+    def test_terminal_success_is_not_recorded_or_closed_if_result_post_fails(self):
+        result = {
+            "status": "MERGED",
+            "merge_commit_sha": "d" * 40,
+            "request_id": "create-tag-research-methods-01",
+        }
+        with (
+            patch.object(writer, "post_result", side_effect=RuntimeError("comment API unavailable")),
+            patch.object(writer, "set_issue_status") as set_status,
+            patch.object(writer, "close_tracking_issue") as close_issue,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "comment API unavailable"):
+                writer.record_terminal_success("owner/repo", 12, result)
+        set_status.assert_not_called()
+        close_issue.assert_not_called()
+
+    def test_terminal_success_requires_a_merge_commit_sha(self):
+        with (
+            patch.object(writer, "post_result") as post_result,
+            patch.object(writer, "set_issue_status") as set_status,
+            patch.object(writer, "close_tracking_issue") as close_issue,
+        ):
+            with self.assertRaisesRegex(writer.ValidationFailure, "merge commit SHA"):
+                writer.record_terminal_success("owner/repo", 12, {"status": "MERGED"})
+        post_result.assert_not_called()
+        set_status.assert_not_called()
+        close_issue.assert_not_called()
+
     def test_error_without_branch_or_pr_is_retryable(self):
         self.assertEqual(
             writer.idempotency_decision(
