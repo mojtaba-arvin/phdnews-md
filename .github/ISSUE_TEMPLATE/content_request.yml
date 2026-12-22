@@ -61,7 +61,7 @@ body:
     id: markdown_body
     attributes:
       label: Complete Markdown content
-      description: Provide the complete desired article or record body, not a fragment. For non-article records, describe the complete intended content where applicable.
+      description: Provide the complete desired article or record body, not a fragment. For non-article records, describe the complete intended content where applicable. For updates that leave the body unchanged, leave this field empty; when changing it, provide the complete replacement body.
       placeholder: |
         ## Introduction
 
@@ -108,7 +108,7 @@ body:
     id: seo
     attributes:
       label: SEO metadata
-      description: Optional SEO title, description, canonical URL, and social metadata. Unknown values may be derived only when supported by the content and repository contract.
+      description: Optional SEO metadata using one key/value per line: title, description, canonical_url, open_graph.title, open_graph.description, open_graph.image, twitter.title, twitter.description, twitter.image. Unknown values must not be guessed.
     validations:
       required: false
   - type: dropdown
@@ -126,7 +126,7 @@ body:
     id: existing_reference
     attributes:
       label: Existing record reference
-      description: For update, repair, or archive, provide a known public URL or current title. Do not enter internal IDs.
+      description: For update, repair, or archive, provide the current title, slug, route, or a known public URL. Do not enter internal IDs.
     validations:
       required: false
   - type: textarea
