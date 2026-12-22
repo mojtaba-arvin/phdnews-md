@@ -187,6 +187,7 @@ def idempotency_decision(
     existing_pr_metadata: dict[str, str] | None = None,
     existing_branch_metadata: dict[str, str] | None = None,
 ) -> str:
+    retry_previous = False
     if prior_result:
         if prior_result.get("request_id") == request_id and prior_result.get("payload_sha256") != payload_sha256:
             return "conflict"
@@ -194,8 +195,7 @@ def idempotency_decision(
             status = prior_result.get("status")
             if status in RESULT_TERMINAL:
                 return "done"
-            if status in {"ERROR", "VALIDATION_FAILED"}:
-                return "retry"
+            retry_previous = status in {"ERROR", "VALIDATION_FAILED"}
     if existing_pr_metadata is not None:
         return (
             "existing_pr"
@@ -208,7 +208,7 @@ def idempotency_decision(
             if metadata_matches(existing_branch_metadata, request_id, payload_sha256, expected_base_sha)
             else "conflict"
         )
-    return "new"
+    return "retry" if retry_previous else "new"
 
 
 def authorized_issue_comment(event: dict[str, Any]) -> bool:
