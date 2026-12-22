@@ -7,6 +7,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Correlation ID for this validation run"
+        required: false
+        type: string
+      source_issue_number:
+        description: "Source content request Issue number"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -25,6 +34,17 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Record workflow dispatch correlation
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          SOURCE_ISSUE_NUMBER: ${{ inputs.source_issue_number }}
+        run: |
+          {
+            echo "Request ID: ${REQUEST_ID:-not supplied}"
+            echo "Source Issue: ${SOURCE_ISSUE_NUMBER:-not supplied}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
