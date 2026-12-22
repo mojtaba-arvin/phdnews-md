@@ -17,6 +17,7 @@ from jsonschema import Draft202012Validator
 if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import phdnews_content as content_module
+from scripts import phdnews_content_request_preview as content_preview
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
@@ -263,6 +264,54 @@ def authorized_issue_comment(event: dict[str, Any]) -> bool:
 def gh_json(args: list[str]) -> Any:
     result = run_command(["gh", *args])
     return json.loads(result.stdout or "null")
+
+
+def publish_request_preview(
+    repository: str,
+    issue_number: int,
+    issue_body: str,
+    request: dict[str, Any],
+    records: dict[str, Any],
+) -> str:
+    live_issue = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
+    live_body = live_issue.get("body") if isinstance(live_issue, dict) else issue_body
+    current_body = str(live_body or "")
+    preview = content_preview.render_preview(request, records)
+    updated_body = content_preview.replace_preview_block(current_body, preview)
+    content_preview.verify_preview_block(updated_body, request, records)
+    if updated_body != current_body:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            suffix=".json",
+            prefix="phdnews-content-preview-",
+            dir=os.environ.get("RUNNER_TEMP", "/tmp"),
+            delete=False,
+        ) as handle:
+            json.dump({"body": updated_body}, handle, ensure_ascii=False)
+            input_path = Path(handle.name)
+        try:
+            run_command(
+                [
+                    "gh",
+                    "api",
+                    f"repos/{repository}/issues/{issue_number}",
+                    "--method",
+                    "PATCH",
+                    "--input",
+                    str(input_path),
+                ]
+            )
+        finally:
+            try:
+                input_path.unlink()
+            except FileNotFoundError:
+                pass
+
+    readback = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
+    actual_body = readback.get("body") if isinstance(readback, dict) else None
+    content_preview.verify_preview_block(str(actual_body or ""), request, records)
+    return str(actual_body)
 
 
 def get_issue_comments(repository: str, issue_number: int) -> list[dict[str, Any]]:
@@ -625,6 +674,7 @@ def build_pr_body(
                 if request["operation"] == "delete"
                 else "The record was written through the guarded canonical CLI, schema-validated, and checked on a feature branch."
             ),
+            "The canonical human-readable Issue preview is generated from this exact payload, reference-resolved, and read back before the branch is created.",
             "The PR workflow dispatches the canonical database and repository policy checks for this exact branch head.",
             "",
             f"Refs #{issue_number}",
@@ -1234,6 +1284,52 @@ def main() -> int:
         )
         return 0
 
+    try:
+        records, dataset_errors = content_module.load_dataset()
+        if dataset_errors:
+            raise content_preview.PreviewError(
+                "The canonical database cannot resolve preview references: "
+                + "; ".join(dataset_errors[:10])
+            )
+        publish_request_preview(
+            repository,
+            issue_number,
+            str((event.get("issue") or {}).get("body") or ""),
+            request,
+            records,
+        )
+    except content_preview.PreviewError as error:
+        set_issue_status(repository, issue_number, "validation-failed")
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "VALIDATION_FAILED",
+                "issue_number": issue_number,
+                "branch": branch,
+                "expected_base_sha": expected_base,
+                "message": str(error)[:1000],
+            },
+        )
+        return 0
+    except Exception as error:
+        set_issue_status(repository, issue_number, "blocked")
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "ERROR",
+                "issue_number": issue_number,
+                "branch": branch,
+                "expected_base_sha": expected_base,
+                "message": f"could not publish/read back the canonical Issue preview: {error}"[:1000],
+            },
+        )
+        return 0
     attempt = int((prior_result or {}).get("attempt", 0)) + 1
     try:
         pr, record_path = create_or_resume_request(

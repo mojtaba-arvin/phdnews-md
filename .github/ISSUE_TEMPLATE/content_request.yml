@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe the editorial result in ordinary language. Do not provide internal record IDs, repository paths, branch names, or credentials. The full article body below is the human-readable Issue preview. The owner-authorized `content-write:v1` payload remains the machine execution contract and must be generated from this same request data; do not hand-author a second, divergent copy. Physical deletion is intentionally excluded and requires the separate high-risk authorization defined by Issue #326.
+        Describe the editorial result in ordinary language. Do not provide internal record IDs, repository paths, branch names, or credentials. The complete Markdown body remains visible in this Issue. After an owner-authorized content-write:v1 comment is submitted, the workflow appends a canonical preview generated from that exact payload, resolves references to readable names, and reads the Issue back before writing. Do not edit the generated preview block; correct the request and submit a new payload if needed. Physical deletion is intentionally excluded and requires the separate high-risk authorization defined by Issue #326.
   - type: dropdown
     id: operation
     attributes:
