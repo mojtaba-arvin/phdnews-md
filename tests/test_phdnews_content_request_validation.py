@@ -1,7 +1,12 @@
 from __future__ import annotations
 
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+from scripts import phdnews_content as content_module
 from scripts import phdnews_content_request_preview as preview
 from scripts import phdnews_content_request_validation as validation
 
@@ -16,6 +21,16 @@ def form_body(fields):
 
 class ContentRequestValidationTests(unittest.TestCase):
     def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.root = Path(self.tempdir.name)
+        media_path = self.root / "assets" / "media" / "hero.jpg"
+        media_path.parent.mkdir(parents=True, exist_ok=True)
+        media_bytes = b"hero-image"
+        media_path.write_bytes(media_bytes)
+        self.root_patch = patch.object(content_module, "ROOT", self.root)
+        self.root_patch.start()
+        self.addCleanup(self.root_patch.stop)
+        self.addCleanup(self.tempdir.cleanup)
         self.body = (
             "## Main content\n\n"
             "A [source](https://example.com/source) and "
@@ -38,6 +53,11 @@ class ContentRequestValidationTests(unittest.TestCase):
                     "title": "Hero image",
                     "original_filename": "hero.jpg",
                     "asset_path": "assets/media/hero.jpg",
+                    "byte_size": len(media_bytes),
+                    "sha256": hashlib.sha256(media_bytes).hexdigest(),
+                    "git_blob_sha1": hashlib.sha1(
+                        b"blob " + str(len(media_bytes)).encode("ascii") + b"\\0" + media_bytes
+                    ).hexdigest(),
                     "source_url": "https://example.com/hero.jpg",
                     "alt_text": "Hero alt",
                     "caption": "Hero caption",
@@ -192,6 +212,33 @@ class ContentRequestValidationTests(unittest.TestCase):
         records["media_asset:hero"] = (restricted, path, body)
         _, errors = validation.build_link_media_validation_rows(self.request, records)
         self.assertTrue(any("restricted rights" in error for error in errors))
+
+    def test_missing_media_file_blocks_publication(self):
+        records = dict(self.records)
+        asset, path, body = records["media_asset:hero"]
+        missing = dict(asset)
+        missing["asset_path"] = "assets/media/missing.jpg"
+        records["media_asset:hero"] = (missing, path, body)
+        _, errors = validation.build_link_media_validation_rows(self.request, records)
+        self.assertTrue(any("does not exist" in error for error in errors))
+
+    def test_media_digest_mismatch_blocks_publication(self):
+        records = dict(self.records)
+        asset, path, body = records["media_asset:hero"]
+        mismatched = dict(asset)
+        mismatched["sha256"] = "0" * 64
+        records["media_asset:hero"] = (mismatched, path, body)
+        _, errors = validation.build_link_media_validation_rows(self.request, records)
+        self.assertTrue(any("sha256 mismatch" in error for error in errors))
+
+    def test_media_path_traversal_is_rejected(self):
+        records = dict(self.records)
+        asset, path, body = records["media_asset:hero"]
+        escaped = dict(asset)
+        escaped["asset_path"] = "../outside.jpg"
+        records["media_asset:hero"] = (escaped, path, body)
+        _, errors = validation.build_link_media_validation_rows(self.request, records)
+        self.assertTrue(any("escapes the repository root" in error for error in errors))
 
     def test_unknown_media_rights_are_visible_as_warning(self):
         records = dict(self.records)
