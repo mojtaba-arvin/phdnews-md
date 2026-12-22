@@ -202,6 +202,43 @@ class ContentDeleteTests(unittest.TestCase):
                 writes.command_delete(args, content)
         self.assertTrue(path.exists())
 
+    def test_physical_delete_blocks_typed_relationship_endpoint_references(self):
+        target = self.record("icon:target", name="Target icon")
+        source = self.record("icon_map:source", name="Source map")
+        relationship = {
+            "id": "relationship:edge",
+            "type": "relationship",
+            "schema_version": 1,
+            "provenance": {"origin": "editorial", "recorded_at": "2026-12-22T00:00:00Z"},
+            "relationship_type": "maps_icon",
+            "from": {"type": "icon_map", "id": "icon_map:source"},
+            "to": {"type": "icon", "id": "icon:target"},
+        }
+        target_path = self.save(target)
+        source_path = self.save(source)
+        relationship_path = self.save(relationship)
+        records = {
+            "icon:target": (target, target_path, ""),
+            "icon_map:source": (source, source_path, ""),
+            "relationship:edge": (relationship, relationship_path, ""),
+        }
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({"approval": {
+            "confirm_physical_delete": True,
+            "approval_comment_id": "123",
+            "approved_by_id": "6056661",
+            "request_id": "delete-tag-target-01",
+            "payload_sha256": "c" * 64,
+            "expected_base_sha": "a" * 40,
+        }}), encoding="utf-8")
+        args = self.args("icon:target", target_path, "physical", payload)
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle-v2")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ), patch.object(content, "load_dataset", return_value=(records, [])):
+            with self.assertRaisesRegex(content.ContentError, "inbound references"):
+                writes.command_delete(args, content)
+        self.assertTrue(target_path.exists())
+
     def test_physical_delete_rejects_mismatched_approval_digest(self):
         path = self.save(self.record("tag:target", name="Target"))
         payload = self.root / "approval.json"
