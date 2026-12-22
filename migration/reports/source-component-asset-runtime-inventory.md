@@ -130,6 +130,7 @@ The exact Build artifact `gatsby-site/public/sw.js` is preserved in `migration/s
 - The browser entrypoint registers `/sw.js` and requests an update on route changes.
 
 The PWA manifest, robots.txt, font CSS and Android asset-links file are preserved alongside the service worker. This is generated Build evidence, not proof of current production cache state.
+- The eight manifest PNGs are now materialized under `runtime/pwa/ico/`; their Git blob IDs and square pixel dimensions are verified against the pinned source asset inventory. Deployment must publish them at the origin-root `/ico/` paths.
 
 
 ### Icon font and component dependency graph
