@@ -48,7 +48,7 @@ The request must not choose a repository, base ref, branch, destination path, ar
 
 Issue #266 already tracks deterministic search/export, generic schema-driven create/update for registered record families, typed-reference validation, provenance/identity checks, optimistic concurrency, and clean feature-branch guards. PR #322 adds an owner-gated `content-write:v1` issue-comment contract and workflow, request JSON Schema, idempotency, stale-base rejection, retry/resume, issue-scoped branch and PR creation, and machine-readable result comments.
 
-PR #322 is not merged as of this document's authoring. Its current request transport is a strict comment payload; the complete rendered Markdown Issue experience, general content lifecycle, automatic merge/closure, and published release channels are not claimed as implemented.
+PR #322 could not be updated because its head conflicted with the live main branch; PR #329 is the clean-mainline replacement and remains unmerged as of this document update. Its current request transport is a strict comment payload; the complete rendered Markdown Issue experience, general content lifecycle, automatic merge/closure, and published release channels are not claimed as implemented.
 
 ## 4. Issue presentation and editorial UX
 
@@ -226,7 +226,7 @@ Do not weaken branch protection to make automation pass. Keep write permissions 
 | Work | Tracking | Status at authoring |
 |---|---|---|
 | Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Implemented portions; see live acceptance report |
-| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322 | PR open; not merged |
+| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | PR #329 open; PR #322 superseded by merge conflict |
 | Consolidated architecture and decision record | #324 | This document |
 | Immutable release snapshots, manifest, channels, promotion, rollback | #325 | Planned |
 | Logical/physical delete and relationship lifecycle | #326 | Planned |

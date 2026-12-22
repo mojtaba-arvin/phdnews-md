@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:content-write-request:v1",
+  "title": "PhDNews Content Write Request v1",
+  "description": "Strict owner-authorized issue-comment request. Repository, ref, branch, and destination path are controlled by the workflow and cannot be supplied by the request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "operation",
+    "expected_base_sha",
+    "type"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 48,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,6}$"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update"
+      ]
+    },
+    "expected_base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "article",
+        "author",
+        "media_asset",
+        "discussion_entry",
+        "category",
+        "tag",
+        "topic",
+        "page_definition",
+        "menu",
+        "icon",
+        "icon_map",
+        "migration_exception",
+        "design_token",
+        "theme",
+        "responsive_contract",
+        "site_setting",
+        "creative",
+        "placement",
+        "relationship"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "record": {
+      "type": "object"
+    },
+    "patch": {
+      "type": "object"
+    },
+    "body": {
+      "type": "string"
+    },
+    "expected_record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "create"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "record"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "patch"
+              ]
+            },
+            {
+              "required": [
+                "expected_record_sha256"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "update"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "id",
+          "patch"
+        ],
+        "not": {
+          "required": [
+            "record"
+          ]
+        }
+      }
+    }
+  ]
+}
