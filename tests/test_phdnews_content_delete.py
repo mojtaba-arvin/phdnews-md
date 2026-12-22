@@ -102,6 +102,63 @@ class ContentDeleteTests(unittest.TestCase):
         self.assertTrue(path.exists())
         self.assertEqual(json.loads(output.getvalue())["action"], "archived")
 
+    def test_logical_delete_preserves_inbound_references(self):
+        target_path = self.save(self.record("tag:target", name="Target"), "Retained body.")
+        source_path = self.save(self.record("tag:source", name="Source", parent_ids=["tag:target"]))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({}), encoding="utf-8")
+        args = self.args("tag:target", target_path, "logical", payload)
+        output = io.StringIO()
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle-v2")), patch.object(
+            writes, "validate_candidate"
+        ), contextlib.redirect_stdout(output):
+            writes.command_delete(args, content)
+        archived, _ = content.parse_document(target_path)
+        source_after, _ = content.parse_document(source_path)
+        self.assertEqual(archived["status"], "archived")
+        self.assertEqual(source_after["parent_ids"], ["tag:target"])
+
+    def test_logical_delete_supports_every_configured_record_and_relationship_family(self):
+        families = []
+        for kind in writes.RECORD_FOLDERS:
+            prefix = writes.ID_PREFIXES.get(kind, kind)
+            families.append({
+                "id": f"{prefix}:archive-{kind.replace('_', '-')}",
+                "type": kind,
+                "schema_version": 1,
+                "provenance": {"origin": "editorial", "recorded_at": "2026-12-22T00:00:00Z"},
+                "name": f"Archive test {kind}",
+            })
+        for relationship_type, (from_type, to_type) in writes.RELATIONSHIP_ENDPOINTS.items():
+            target_type = to_type or "article"
+            families.append({
+                "id": f"relationship:archive-{relationship_type.replace('_', '-')}",
+                "type": "relationship",
+                "schema_version": 1,
+                "provenance": {"origin": "editorial", "recorded_at": "2026-12-22T00:00:00Z"},
+                "relationship_type": relationship_type,
+                "from": {"type": from_type, "id": f"{writes.ID_PREFIXES.get(from_type, from_type)}:from"},
+                "to": {"type": target_type, "id": f"{writes.ID_PREFIXES.get(target_type, target_type)}:to"},
+            })
+        for record in families:
+            with self.subTest(record_type=record["type"], record_id=record["id"]):
+                path = writes.record_path(content, record["type"], record)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content.serialize_document(record, "Retained body."), encoding="utf-8")
+                payload = self.root / "approval.json"
+                payload.write_text(json.dumps({}), encoding="utf-8")
+                args = self.args(record["id"], path, "logical", payload)
+                records = {record["id"]: (record, path, "Retained body.")}
+                output = io.StringIO()
+                with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle-v2")), patch.object(
+                    writes, "validate_candidate"
+                ), patch.object(content, "load_dataset", return_value=(records, [])), contextlib.redirect_stdout(output):
+                    writes.command_delete(args, content)
+                archived, body = content.parse_document(path)
+                self.assertEqual(archived["status"], "archived")
+                self.assertEqual(body, "Retained body.\n")
+                self.assertTrue(json.loads(output.getvalue())["archived"])
+
     def test_stale_record_digest_is_rejected_without_mutation(self):
         path = self.save(self.record("tag:target", name="Target"))
         payload = self.root / "approval.json"
