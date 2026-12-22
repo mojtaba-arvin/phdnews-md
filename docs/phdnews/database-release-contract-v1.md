@@ -11,6 +11,8 @@ Consumers must resolve a published channel to one immutable, validated database 
 - The snapshot and manifest are deterministic for the same source commit, publication policy, and consumer contract.
 - The manifest binds the full source commit SHA, schema/export/consumer/publication-policy versions, counts, publication eligibility, artifact size, and SHA-256 digest. Its structure is validated against `schemas/phdnews/database-release-manifest-v1.schema.json`; see [the example manifest](examples/database-release-manifest-v1.example.json).
 - A release tag is never reused for different bytes. The workflow verifies an existing tag byte-for-byte and refuses to overwrite a mismatch.
+- Repository-level GitHub immutable releases must be enabled. The publisher attaches both assets to a draft before publishing (the `gh release create` asset-upload flow), then reads back the Release API `immutable` field and fails before channel promotion unless it is `true`.
+- Existing releases published before immutable releases were enabled remain mutable unless republished. The currently active pre-setting snapshot is tracked separately in [Issue #340](https://github.com/mojtaba-arvin/phdnews-md/issues/340); its tag is protected by the `db-*` tag ruleset while that migration is assessed.
 - Consumers must verify both manifest and artifact digests, the exact source SHA, and schema compatibility before building.
 
 ## Public publication policy
