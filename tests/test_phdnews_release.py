@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 import hashlib
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 from scripts.phdnews_release import ReleaseError, build_release_documents
@@ -26,6 +28,18 @@ def item(identity, kind, body="", **fields):
 
 
 class ReleaseBuildTests(unittest.TestCase):
+    def test_release_cli_starts_when_invoked_as_a_script(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "scripts" / "phdnews_release.py"), "--help"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("build", result.stdout)
+
     def setUp(self):
         self.records = {
             "article:draft": item("article:draft", "article", "secret draft", status="draft"),
