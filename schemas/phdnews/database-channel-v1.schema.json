@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:database-channel:v1",
+  "title": "PhDNews database release channel pointer v1",
+  "type": "object",
+  "required": ["channel_format","channel_version","channel","release_tag","release_id","source_commit_sha","artifact","manifest","updated_by_workflow_run"],
+  "properties": {
+    "channel_format":{"const":"phdnews-database-channel"},
+    "channel_version":{"const":1},
+    "channel":{"enum":["preview","production"]},
+    "release_tag":{"type":"string","pattern":"^db-[0-9a-f]{40}$"},
+    "release_id":{"type":"integer","minimum":1},
+    "source_commit_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "artifact":{
+      "type":"object","required":["name","url","sha256"],
+      "properties":{
+        "name":{"const":"phdnews-database.json"},
+        "url":{"type":"string","format":"uri","pattern":"^https://github\\.com/[^/]+/[^/]+/releases/download/db-[0-9a-f]{40}/phdnews-database\\.json$"},
+        "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+      },"additionalProperties":false
+    },
+    "manifest":{
+      "type":"object","required":["name","url","sha256"],
+      "properties":{
+        "name":{"const":"manifest.json"},
+        "url":{"type":"string","format":"uri","pattern":"^https://github\\.com/[^/]+/[^/]+/releases/download/db-[0-9a-f]{40}/manifest\\.json$"},
+        "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+      },"additionalProperties":false
+    },
+    "updated_by_workflow_run":{"type":"string","pattern":"^[0-9]+$"},
+    "operation":{"enum":["publish","promote","rollback"]}
+  },
+  "additionalProperties":false
+}

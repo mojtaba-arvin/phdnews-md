@@ -110,3 +110,8 @@ The source-pinned navigation report is available at [navigation-promotion-report
 - `make design-system-check`
 
 The reports record the 47 menu items, 24 active call sites, 34 internal route checks against the 421-file Build manifest, exact source-identity destination remapping, 10 page-definition exceptions, 61 design tokens, 17 active width breakpoints, two responsive contracts, and 83 design-system relationships. The promoter refuses ambiguous canonical target matches and does not alter the extraction tree.
+
+
+## Immutable published releases
+
+See [the database release contract](../docs/phdnews/database-release-contract-v1.md). Validated snapshots are published as SHA-addressed GitHub Releases with a versioned manifest and SHA-256 digest. The `database-channels` branch exposes `preview` and `production` pointers; public snapshots exclude draft/non-publishable content. Consumers must pin and verify the exact release before building.

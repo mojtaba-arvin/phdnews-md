@@ -1,0 +1,19 @@
+{
+  "channel_format": "phdnews-database-channel",
+  "channel_version": 1,
+  "channel": "production",
+  "release_tag": "db-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "release_id": 123456,
+  "source_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "artifact": {
+    "name": "phdnews-database.json",
+    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/phdnews-database.json",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "manifest": {
+    "name": "manifest.json",
+    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "updated_by_workflow_run": "123456789"
+}

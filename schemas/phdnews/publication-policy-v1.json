@@ -1,0 +1,33 @@
+{
+  "policy_version": 1,
+  "description": "Public release eligibility. Draft editorial records and unmoderated discussions are never included in public snapshots.",
+  "article": {
+    "allowed_statuses": [
+      "published"
+    ]
+  },
+  "discussion": {
+    "allowed_moderation_statuses": [
+      "approved",
+      "published",
+      "public"
+    ]
+  },
+  "default": {
+    "allowed_statuses": [
+      "active",
+      "published"
+    ]
+  },
+  "always_excluded_types": [
+    "migration_exception",
+    "source_record",
+    "extraction_run"
+  ],
+  "media_asset": {
+    "allowed_permission_statuses": [
+      "verified",
+      "not_applicable"
+    ]
+  }
+}
