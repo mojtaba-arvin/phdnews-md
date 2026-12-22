@@ -191,43 +191,6 @@ def _reference_group(record_id: str, expected_type: str, field: str, records: di
     return _aliases(record) or [label], None
 
 
-def _reference_groups(record: dict, records: dict, field: str, expected_type: str):
-    groups = []
-    errors = []
-    values = record.get(field) or []
-    if isinstance(values, str):
-        values = [values]
-    for record_id in values:
-        aliases, error = _reference_group(record_id, expected_type, field, records)
-        if error:
-            errors.append(error)
-        else:
-            groups.append(aliases)
-    return groups, errors
-
-
-def _reference_aliases_from_items(record: dict, records: dict, allowed_types: set[str]):
-    groups = []
-    errors = []
-    for index, item in enumerate(record.get("references") or []):
-        if not isinstance(item, dict):
-            errors.append(f"references[{index}]: expected an object")
-            continue
-        target_type = item.get("target_type")
-        target_id = item.get("target_id")
-        if item.get("external") is True and isinstance(target_id, str):
-            groups.append([target_id])
-            continue
-        if target_type not in allowed_types or not isinstance(target_id, str):
-            continue
-        aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
-        if error:
-            errors.append(error)
-        else:
-            groups.append(aliases)
-    return groups, errors
-
-
 def _seo_expected(record: dict, records: dict):
     seo = record.get("seo") or {}
     if not isinstance(seo, dict):
@@ -258,7 +221,7 @@ def _seo_expected(record: dict, records: dict):
     return expected
 
 
-def _expected_groups(request: dict, record: dict, records: dict, body: str):
+def _expected_groups(record: dict, records: dict, body: str):
     groups: dict[str, list[list[str]]] = {key: [] for key in MULTI_FIELDS}
     errors: list[str] = []
     prefix_fields = {
@@ -367,7 +330,7 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
         groups[key] = unique
     return groups, errors
 
-def _simple_expected(request: dict, record: dict, current: dict | None, body: str):
+def _simple_expected(request: dict, record: dict, body: str):
     operation = request.get("operation")
     record_type = request.get("type")
     existing_reference = request.get("existing_reference") or ""
@@ -446,7 +409,7 @@ def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -
     record, current, body = _effective_record(request, records)
     if not record:
         return ["The request target could not be resolved for Issue Form reconciliation."]
-    simple = _simple_expected(request, record, current, body)
+    simple = _simple_expected(request, record, body)
     for key in (
         "operation", "entity", "content_title", "locale", "summary", "markdown_body",
         "publication_intent", "existing_reference", "validation_expectation",
@@ -460,7 +423,7 @@ def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -
                 "Correct the Issue Form value or the corresponding request field."
             )
 
-    groups, group_errors = _expected_groups(request, record, records, body)
+    groups, group_errors = _expected_groups(record, records, body)
     errors.extend(group_errors)
     for key in MULTI_FIELDS:
         _validate_multi_field(key, fields.get(key, ""), groups.get(key, []), errors)
