@@ -160,7 +160,7 @@ def _aliases(record: dict) -> list[str]:
     for key in (
         "title", "display_name", "name", "slug", "route", "url",
         "public_url", "canonical_url", "permalink", "original_filename",
-        "source_url", "alt_text",
+        "source_url", "uri_locator", "alt_text",
     ):
         value = record.get(key)
         if isinstance(value, str) and value.strip():
@@ -268,6 +268,15 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
     )
     groups["related_content"].extend(related)
     errors.extend(found)
+    if record.get("type") == "relationship":
+        for endpoint in ("from", "to"):
+            value = record.get(endpoint)
+            if isinstance(value, dict) and isinstance(value.get("id"), str) and isinstance(value.get("type"), str):
+                aliases, error = _reference_group(value["id"], value["type"], endpoint, records)
+                if error:
+                    errors.append(error)
+                else:
+                    groups["related_content"].append(aliases)
 
     media_ids = []
     for field, target_id in content_module.reference_fields(record):
@@ -299,10 +308,18 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
         )
         groups["media"].append(list(dict.fromkeys(aliases)))
 
-    source_ids = record.get("source_ids") or []
-    values, found = _reference_groups({"source_ids": source_ids}, records, "source_ids", "source_record")
-    groups["sources"].extend(values)
+    source_groups, found = _reference_aliases_from_items(record, records, {"source_record"})
+    groups["sources"].extend(source_groups)
     errors.extend(found)
+    for source_id in record.get("source_ids") or []:
+        if isinstance(source_id, dict):
+            aliases = [
+                str(source_id[key]).strip()
+                for key in ("locator", "value", "namespace", "source")
+                if source_id.get(key) is not None and str(source_id[key]).strip()
+            ]
+            if aliases:
+                groups["sources"].append(aliases)
     provenance = record.get("provenance") or {}
     if isinstance(provenance, dict):
         for key in ("source_url", "source_urls"):
@@ -448,6 +465,13 @@ def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -
     operation = request.get("operation")
     if operation in {"update", "repair", "archive"} and not request.get("existing_reference"):
         errors.append("existing_reference is required for update, repair, and archive form requests.")
+    if operation in {"update", "repair", "archive"} and current:
+        allowed_existing = {_normalize(value) for value in _aliases(current)}
+        if _normalize(request.get("existing_reference") or "") not in allowed_existing:
+            errors.append(
+                "existing_reference does not identify the canonical target record. "
+                "Use its current title, slug, route, or public URL."
+            )
     if operation == "create" and request.get("existing_reference"):
         errors.append("existing_reference must be empty for create requests.")
     if operation == "archive" and request.get("publication_intent") != "archive":
@@ -462,6 +486,7 @@ def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -
 def _markdown_destinations(body: str):
     source = content_security._without_code(body or "")
     definitions = {}
+    image_labels = {label.casefold() for label in content_security.IMAGE_REFERENCE.findall(source)}
     for match in content_security.REFERENCE_DEFINITION.finditer(source):
         definitions[match.group(1).casefold()] = match.group(2) or match.group(3) or ""
     destinations = []
@@ -474,7 +499,8 @@ def _markdown_destinations(body: str):
     for match in content_security.AUTOLINK.finditer(source):
         destinations.append((match.group(1), False))
     for match in content_security.REFERENCE_DEFINITION.finditer(source):
-        destinations.append((match.group(2) or match.group(3) or "", False))
+        label = match.group(1).casefold()
+        destinations.append((match.group(2) or match.group(3) or "", label in image_labels))
     seen = set()
     for destination, is_image in destinations:
         marker = (destination, is_image)
@@ -495,7 +521,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
     record, _, body = _effective_record(request, records)
     record_type = request.get("type") or record.get("type") or ""
     rows: list[dict] = []
-    errors: list[str] = set()
+    errors: set[str] = set()
     seen = set()
 
     for error in content_security.validate_markdown_body(body, record_type, "markdown_body"):
@@ -611,18 +637,69 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 "detail": "External reachability is not checked by this workflow.",
             })
 
-    for source_id in record.get("source_ids") or []:
-        aliases, error = _reference_group(source_id, "source_record", "source_ids", records)
+    for index, item in enumerate(record.get("references") or []):
+        if not isinstance(item, dict) or item.get("target_type") != "source_record":
+            continue
+        source_id = item.get("target_id")
+        aliases, error = _reference_group(source_id, "source_record", f"references[{index}]", records)
         if error:
             errors.add(error)
             _add_row(rows, seen, {
-                "kind": "source", "field": "source_ids", "reference": source_id,
+                "kind": "source", "field": f"references[{index}]", "reference": str(source_id),
                 "status": "error", "detail": "unresolved source record",
             })
-        else:
+            continue
+        source_record, _ = _record_entry(records, source_id)
+        locator = source_record.get("uri_locator") if isinstance(source_record, dict) else None
+        _add_row(rows, seen, {
+            "kind": "source", "field": f"references[{index}]", "reference": aliases[0],
+            "status": "resolved", "detail": locator or source_id,
+        })
+        if isinstance(locator, str) and urlsplit(locator).scheme:
+            reason = content_security.validate_url_destination(locator)
+            if reason:
+                errors.add(f"source record {aliases[0]!r} has an invalid URI locator ({reason}).")
+                locator_status = "error"
+            else:
+                locator_status = "syntax-valid; not fetched"
             _add_row(rows, seen, {
-                "kind": "source", "field": "source_ids", "reference": aliases[0],
-                "status": "resolved", "detail": source_id,
+                "kind": "link", "field": f"references[{index}].uri_locator",
+                "reference": locator, "status": locator_status,
+                "detail": "External reachability is not checked by this workflow.",
             })
+
+    provenance = record.get("provenance") if isinstance(record.get("provenance"), dict) else {}
+    for key in ("source_url", "source_urls"):
+        value = provenance.get(key)
+        values = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+        for url in values:
+            if not isinstance(url, str) or not url:
+                continue
+            reason = content_security.validate_url_destination(url)
+            if reason:
+                errors.add(f"provenance.{key} URL {url!r} is invalid ({reason}).")
+                url_status = "error"
+            else:
+                url_status = "syntax-valid; not fetched"
+            _add_row(rows, seen, {
+                "kind": "source", "field": f"provenance.{key}",
+                "reference": url, "status": url_status,
+                "detail": "External reachability is not checked by this workflow.",
+            })
+
+    if record_type == "media_asset":
+        rights = record.get("rights") if isinstance(record.get("rights"), dict) else {}
+        permission = (rights.get("permission_status") or "unknown").casefold()
+        status = "error" if permission in {"restricted", "prohibited", "denied"} else (
+            "resolved" if permission in {"verified", "cleared", "permitted", "licensed", "approved"} else "warning"
+        )
+        if status == "error":
+            errors.add("The media asset being created has restricted rights; resolve permission before publication.")
+        _add_row(rows, seen, {
+            "kind": "media", "field": "record",
+            "reference": content_preview.record_label(record),
+            "status": status,
+            "detail": f"rights={permission}; asset_path={record.get('asset_path') or 'not recorded'}",
+        })
 
     return rows, sorted(errors)
