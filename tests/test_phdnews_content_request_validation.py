@@ -51,15 +51,6 @@ class ContentRequestValidationTests(unittest.TestCase):
                 "database/records/articles/related.json",
                 "",
             ),
-            "source_record:source1": (
-                {
-                    "type": "source_record",
-                    "title": "Source Example",
-                    "uri_locator": "https://example.com/source",
-                },
-                "database/records/sources/source1.json",
-                "",
-            ),
         }
         self.request = {
             "operation": "create",
@@ -76,15 +67,14 @@ class ContentRequestValidationTests(unittest.TestCase):
                 "media_ids": ["media_asset:hero"],
                 "source_ids": [
                     {
-                        "source": "publisher",
-                        "namespace": "id",
-                        "value": "123",
+                        "source": "Source Example",
+                        "namespace": "url",
+                        "value": "https://example.com/source",
                         "locator": "https://example.com/source",
                     }
                 ],
                 "references": [
                     {"target_type": "article", "target_id": "article:related"},
-                    {"target_type": "source_record", "target_id": "source_record:source1"},
                 ],
                 "seo": {
                     "title": "SEO title",
