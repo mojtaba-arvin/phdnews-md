@@ -36,6 +36,7 @@ class EditorialOperationTests(unittest.TestCase):
             patch.object(content, "CONTENT", self.content_dir),
             patch.object(content, "RELATIONSHIPS", self.relationships_dir),
             patch.object(content, "SCHEMAS", self.schema_dir),
+            patch.object(content, "verify_write_context", return_value=("a" * 40, "feat/test")),
         ]
         for item in self.patchers:
             item.start()
@@ -75,7 +76,7 @@ class EditorialOperationTests(unittest.TestCase):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
         self.save_record("taxonomy/tags", tag)
-        args = argparse.Namespace(input=self.input_file("article.json", {
+        args = argparse.Namespace(expected_base_sha="a" * 40, input=self.input_file("article.json", {
             "title": "New story", "body": "# New story\n\nText.",
             "tag_ids": ["tag:known"]
         }))
@@ -91,7 +92,7 @@ class EditorialOperationTests(unittest.TestCase):
         self.assertTrue(path.is_file())
 
     def test_create_tag_writes_yaml_record_to_clean_taxonomy_directory(self):
-        args = argparse.Namespace(name="New canonical tag", slug="new-canonical-tag")
+        args = argparse.Namespace(name="New canonical tag", slug="new-canonical-tag", expected_base_sha="a" * 40)
         with contextlib.redirect_stdout(io.StringIO()):
             content.command_create_tag(args)
         records, errors = content.load_dataset()
@@ -117,14 +118,14 @@ class EditorialOperationTests(unittest.TestCase):
                                  "mapping_rule_version": "fixture/1"}}
         (legacy_dir / "legacy.md").write_text(content.serialize_document(legacy, ""), encoding="utf-8")
         with self.assertRaisesRegex(content.ContentError, "uncurated extraction output"):
-            content.command_create_tag(argparse.Namespace(name="Existing source tag", slug=None))
+            content.command_create_tag(argparse.Namespace(name="Existing source tag", slug=None, expected_base_sha="a" * 40))
 
     def test_create_tag_rejects_case_insensitive_duplicate(self):
         tag = {"id": "tag:known", "type": "tag", "schema_version": 1,
                "name": "Research", "provenance": self.provenance()}
         self.save_record("taxonomies/tags", tag)
         with self.assertRaises(content.ContentError):
-            content.command_create_tag(argparse.Namespace(name="research", slug="research"))
+            content.command_create_tag(argparse.Namespace(name="research", slug="research", expected_base_sha="a" * 40))
         records, errors = content.load_dataset()
         self.assertEqual(errors, [])
         self.assertEqual(sum(r.get("type") == "tag" for r, _p, _b in records.values()), 1)
@@ -136,7 +137,7 @@ class EditorialOperationTests(unittest.TestCase):
         path = self.save_record("articles", article, "Before body")
         expected = hashlib.sha256(path.read_bytes()).hexdigest()
         args = argparse.Namespace(
-            id="article:one", expected_sha256=expected,
+            id="article:one", expected_sha256=expected, expected_base_sha="a" * 40,
             input=self.input_file("update.json", {
                 "record": {"title": "After"}, "body": "After body"
             })
@@ -154,7 +155,7 @@ class EditorialOperationTests(unittest.TestCase):
         path = self.save_record("articles", article, "Before body")
         original = path.read_bytes()
         args = argparse.Namespace(
-            id="article:one", expected_sha256="0" * 64,
+            id="article:one", expected_sha256="0" * 64, expected_base_sha="a" * 40,
             input=self.input_file("stale.json", {"record": {"title": "Overwrite"}})
         )
         with self.assertRaises(content.ContentError):
@@ -176,7 +177,7 @@ class EditorialOperationTests(unittest.TestCase):
                    "provenance": self.provenance()}
         self.save_record("articles", article)
         self.save_record("discussions", parent)
-        args = argparse.Namespace(parent_id="discussion_entry:root",
+        args = argparse.Namespace(expected_base_sha="a" * 40, parent_id="discussion_entry:root",
                                   input=self.input_file("reply.json", {"body": "A reply"}))
         with contextlib.redirect_stdout(io.StringIO()):
             content.command_reply(args)

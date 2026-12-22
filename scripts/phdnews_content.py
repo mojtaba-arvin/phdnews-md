@@ -8,6 +8,10 @@ try:
     from scripts.content_security import validate_markdown_body
 except ModuleNotFoundError:
     from content_security import validate_markdown_body
+try:
+    from scripts.phdnews_content_writes import add_write_commands, validate_candidate, verify_write_context
+except ModuleNotFoundError:
+    from phdnews_content_writes import add_write_commands, validate_candidate, verify_write_context
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -43,7 +47,7 @@ EDITABLE_ARTICLE_FIELDS = {
     "title", "excerpt", "summary", "published_at", "modified_at",
     "reading_time_minutes", "author_ids", "category_ids", "tag_ids",
     "topic_ids", "featured_media_id", "media_ids", "seo", "status",
-    "slug", "route", "locale",
+    "locale",
 }
 
 class ContentError(ValueError):
@@ -275,7 +279,7 @@ def check_candidate(record, path, body=""):
     if errors: raise ContentError("\n".join(errors))
 
 def write_new(record, body, path):
-    check_candidate(record, path, body)
+    validate_candidate(sys.modules[__name__], record, body, path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists(): raise ContentError(f"refusing to overwrite existing file: {path}")
     path.write_text(serialize_document(record, body), encoding="utf-8", newline="\n")
@@ -460,6 +464,7 @@ def command_validate(args):
     print("Clean database validation passed.")
 
 def command_create_article(args):
+    verify_write_context(sys.modules[__name__], args.expected_base_sha)
     payload = read_input(args.input)
     title, body = payload.get("title"), payload.get("body")
     if not isinstance(title, str) or not title.strip() or not isinstance(body, str) or not body.strip():
@@ -491,6 +496,7 @@ def find_extraction_tag_candidate(name, slug=None):
     return None
 
 def command_create_tag(args):
+    verify_write_context(sys.modules[__name__], args.expected_base_sha)
     name = args.name.strip()
     if not name: raise ContentError("tag name cannot be empty")
     records, errors = load_dataset()
@@ -510,6 +516,7 @@ def command_create_tag(args):
     write_new(record, "", target_path("tag", suffix))
 
 def command_update_article(args):
+    verify_write_context(sys.modules[__name__], args.expected_base_sha)
     records, errors = load_dataset()
     if errors: raise ContentError("\n".join(errors[:30]))
     if args.id not in records: raise ContentError(f"article not found: {args.id}")
@@ -526,15 +533,12 @@ def command_update_article(args):
     updated = dict(record); updated.update(patch); updated["modified_at"] = now()
     new_body = payload.get("body", body)
     if not isinstance(new_body, str): raise ContentError("input.body must be a string")
-    schemas, registry = load_schema_registry()
-    validation = validate_record(updated, path, schemas, registry)
-    validation.extend(validate_references(updated, records, path))
-    validation.extend(validate_body_links(new_body, records, path))
-    if validation: raise ContentError("\n".join(validation))
+    validate_candidate(sys.modules[__name__], updated, new_body, path, existing_id=args.id)
     path.write_text(serialize_document(updated, new_body), encoding="utf-8", newline="\n")
     print(json.dumps({"id": args.id, "path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}, ensure_ascii=False))
 
 def command_reply(args):
+    verify_write_context(sys.modules[__name__], args.expected_base_sha)
     payload = read_input(args.input)
     body = payload.get("body")
     if not isinstance(body, str) or not body.strip(): raise ContentError("reply input requires a non-empty body")
@@ -566,10 +570,11 @@ def build_parser():
     export = sub.add_parser("export"); export.add_argument("--source-sha", required=True); export.add_argument("--output", default="-"); export.set_defaults(func=command_export)
     show = sub.add_parser("show"); show.add_argument("id"); show.set_defaults(func=command_show)
     validate = sub.add_parser("validate"); validate.add_argument("--allow-unknown-types", action="store_true", help="Migration-only compatibility mode; never use for clean database acceptance"); validate.set_defaults(func=command_validate)
-    article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.set_defaults(func=command_create_article)
-    tag = sub.add_parser("create-tag"); tag.add_argument("--name", required=True); tag.add_argument("--slug"); tag.set_defaults(func=command_create_tag)
-    update = sub.add_parser("update-article"); update.add_argument("--id", required=True); update.add_argument("--expected-sha256", required=True); update.add_argument("--input", required=True); update.set_defaults(func=command_update_article)
-    reply = sub.add_parser("reply"); reply.add_argument("--parent-id", required=True); reply.add_argument("--input", required=True); reply.set_defaults(func=command_reply)
+    article = sub.add_parser("create-article"); article.add_argument("--input", required=True); article.add_argument("--expected-base-sha", required=True); article.set_defaults(func=command_create_article)
+    tag = sub.add_parser("create-tag"); tag.add_argument("--name", required=True); tag.add_argument("--slug"); tag.add_argument("--expected-base-sha", required=True); tag.set_defaults(func=command_create_tag)
+    update = sub.add_parser("update-article"); update.add_argument("--id", required=True); update.add_argument("--expected-sha256", required=True); update.add_argument("--expected-base-sha", required=True); update.add_argument("--input", required=True); update.set_defaults(func=command_update_article)
+    reply = sub.add_parser("reply"); reply.add_argument("--parent-id", required=True); reply.add_argument("--input", required=True); reply.add_argument("--expected-base-sha", required=True); reply.set_defaults(func=command_reply)
+    add_write_commands(sub, sys.modules[__name__])
     return parser
 
 def main():
