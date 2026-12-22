@@ -113,6 +113,28 @@ def resolve_reference(
 def project_value(key: str | None, value: Any, records: dict[str, Any]) -> Any:
     if value is None:
         return None
+    if key == "source_ids" and isinstance(value, list):
+        return [
+            {name: item[name] for name in ("source", "namespace", "value", "locator") if name in item}
+            for item in value if isinstance(item, dict)
+        ]
+    if key == "references" and isinstance(value, list):
+        projected_references = []
+        for reference in value:
+            if not isinstance(reference, dict):
+                continue
+            target_id = reference.get("target_id")
+            target_type = reference.get("target_type")
+            item = {"type": target_type}
+            if reference.get("external") is True:
+                item["external_reference"] = target_id
+            elif isinstance(target_id, str):
+                item["record"] = resolve_reference(target_id, records, "references", target_type)
+            for name in ("role", "position", "locale", "external"):
+                if name in reference:
+                    item[name] = reference[name]
+            projected_references.append(item)
+        return projected_references
     if key in INTERNAL_FIELDS or key in HIDDEN_TECHNICAL_FIELDS:
         return None
     if key and key.endswith("_id") and key not in REFERENCE_SINGLE_FIELDS:
@@ -147,6 +169,17 @@ def project_value(key: str | None, value: Any, records: dict[str, Any]) -> Any:
 
 
 def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
+    from scripts import phdnews_content_request_validation as request_validation
+
+    validation_rows, validation_errors = request_validation.build_link_media_validation_rows(request, records)
+    if validation_errors:
+        details = "\n".join(f"- {error}" for error in validation_errors[:8])
+        raise PreviewError(
+            "Link/media validation failed before branch creation:\n"
+            + details
+            + "\nCorrect the named field/reference and submit a new request_id for the corrected payload. "
+            "External http(s) links are syntax-checked only; they are not fetched."
+        )
     operation = request.get("operation")
     record_type = request.get("type")
     if operation == "create":
@@ -190,7 +223,28 @@ def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
     ]
     if request.get("reason"):
         lines.append(f"- Reason: {request['reason']}")
-    lines.extend(["", fence + "yaml", payload_yaml, fence, "", END_MARKER])
+    if request.get("publication_intent"):
+        lines.append(f"- Publication intent: {request['publication_intent']}")
+    if request.get("existing_reference"):
+        lines.append(f"- Existing reference: {request['existing_reference']}")
+    lines.extend(["", fence + "yaml", payload_yaml, fence, "", "### Link and media validation", ""])
+    if validation_rows:
+        lines.extend([
+            "| Kind | Field | Reference | Status | Detail |",
+            "| --- | --- | --- | --- | --- |",
+        ])
+        for row in validation_rows:
+            cells = [
+                str(row.get("kind", "")),
+                str(row.get("field", "")),
+                str(row.get("reference", "")),
+                str(row.get("status", "")),
+                str(row.get("detail", "")),
+            ]
+            lines.append("| " + " | ".join(value.replace("|", "\\|").replace("\n", " ") for value in cells) + " |")
+    else:
+        lines.append("No links or media references to validate.")
+    lines.extend(["", END_MARKER])
     return "\n".join(lines)
 
 
