@@ -268,6 +268,13 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
     )
     groups["related_content"].extend(related)
     errors.extend(found)
+    for field, target_id in content_module.reference_fields(record):
+        if field in {"parent_ids", "parent_id", "thread_root_id", "commented_on_id"}:
+            aliases, error = _reference_group(target_id, "discussion_entry", field, records)
+            if error:
+                errors.append(error)
+            else:
+                groups["related_content"].append(aliases)
     if record.get("type") == "relationship":
         for endpoint in ("from", "to"):
             value = record.get(endpoint)
@@ -280,8 +287,7 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
 
     media_ids = []
     for field, target_id in content_module.reference_fields(record):
-        expected_type = content_module.EXPECTED_REFERENCE_TYPES.get(field)
-        if expected_type == "media_asset" or str(target_id).startswith("media_asset:"):
+        if str(target_id).startswith("media_asset:"):
             media_ids.append((field, target_id))
     for index, item in enumerate(record.get("references") or []):
         if isinstance(item, dict) and item.get("target_type") == "media_asset":
@@ -623,7 +629,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
 
     media_references = []
     for field, target_id in content_module.reference_fields(record):
-        if content_module.EXPECTED_REFERENCE_TYPES.get(field) == "media_asset" or str(target_id).startswith("media_asset:"):
+        if str(target_id).startswith("media_asset:"):
             media_references.append((field, target_id))
     for index, item in enumerate(record.get("references") or []):
         if isinstance(item, dict) and item.get("target_type") == "media_asset":
