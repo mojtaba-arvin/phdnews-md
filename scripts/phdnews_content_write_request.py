@@ -618,6 +618,9 @@ def create_or_resume_request(
         remote_head = get_remote_sha(f"refs/heads/{branch}")
         if existing_pr.get("headRefOid") and remote_head != existing_pr.get("headRefOid"):
             raise RequestError("pull request head does not match its remote branch ref")
+        merge_base = run_command(["git", "merge-base", expected_base, f"origin/{branch}"]).stdout.strip()
+        if merge_base != expected_base:
+            raise RequestError("existing request PR branch is not based on its expected main SHA")
         paths = run_command(["git", "diff", "--name-only", f"{expected_base}..origin/{branch}"]).stdout.splitlines()
         record_path = record_path_from_pr_body(str(existing_pr.get("body", "")))
         if record_path not in paths:
@@ -685,6 +688,8 @@ def create_or_resume_request(
     env["GITHUB_REPOSITORY"] = repository
     env["GITHUB_TOKEN"] = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
     run_command(["python3", "scripts/check_branch_name.py", "--check-issue"], env=env)
+    if get_main_sha() != expected_base:
+        raise RequestError("main advanced before pull request creation")
     try:
         run_command(
             [
@@ -861,6 +866,8 @@ def main() -> int:
             existing_pr,
             branch_exists,
         )
+        if get_main_sha() != expected_base:
+            raise RequestError("main advanced after pull request creation")
         if str(pr.get("state", "")).upper() == "MERGED":
             post_result(
                 repository,
@@ -880,6 +887,8 @@ def main() -> int:
             return 0
 
         checks, final_head = run_required_checks(repository, branch, expected_base)
+        if get_main_sha() != expected_base:
+            raise RequestError("main advanced while pull request checks were running")
         post_result(
             repository,
             issue_number,
