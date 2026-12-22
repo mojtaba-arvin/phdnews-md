@@ -64,9 +64,9 @@ PUBLICATION_INTENTS = {
 }
 MULTI_FIELDS = {"author", "taxonomy", "related_content", "media", "sources"}
 INTERNAL_RECORD_ID = re.compile(
-    r"\b(?:article|author|media_asset|category|tag|topic|discussion_entry|relationship|"
+    r"(?<![A-Za-z0-9_/:?&=])(?:article|author|media_asset|category|tag|topic|discussion_entry|relationship|"
     r"page_definition|menu|icon|icon_map|migration_exception|design_token|theme|"
-    r"responsive_contract|site_setting|creative|placement|source_record):[A-Za-z0-9._-]+\b"
+    r"responsive_contract|site_setting|creative|placement|source_record):[A-Za-z0-9._-]+(?![A-Za-z0-9._/-])"
 )
 
 
