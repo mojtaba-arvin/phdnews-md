@@ -120,6 +120,21 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertIn("--expected-record-sha256", command)
         self.assertIn(request["expected_record_sha256"], command)
 
+    def test_logical_archive_schema_applies_to_all_registered_record_families(self):
+        record_types = [
+            "article", "author", "media_asset", "discussion_entry",
+            "category", "tag", "topic", "page_definition", "menu", "icon",
+            "icon_map", "migration_exception", "design_token", "theme",
+            "responsive_contract", "site_setting", "creative", "placement",
+            "relationship",
+        ]
+        for record_type in record_types:
+            request = archive_request()
+            request["type"] = record_type
+            request["id"] = f"{record_type}:sample"
+            with self.subTest(record_type=record_type):
+                self.assertEqual(writer.validate_request(request)["operation"], "archive")
+
     def test_request_schema_rejects_untrusted_destination_fields(self):
         request = create_request()
         request["path"] = "database/records/tags/attacker.md"
