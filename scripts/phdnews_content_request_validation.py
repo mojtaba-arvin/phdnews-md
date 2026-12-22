@@ -350,7 +350,7 @@ def _simple_expected(request: dict, record: dict, current: dict | None, body: st
         "content_title": content_preview.record_label(record),
         "locale": record.get("locale") or "",
         "summary": request.get("request_summary") or "",
-        "markdown_body": body or "",
+        "markdown_body": request.get("body") or "" if "body" in request else "",
         "publication_intent": PUBLICATION_INTENTS.get(request.get("publication_intent"), ""),
         "existing_reference": existing_reference,
         "validation_expectation": request.get("reason") or "",
