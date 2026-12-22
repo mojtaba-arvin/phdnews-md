@@ -198,8 +198,10 @@ class ContentRequestValidationTests(unittest.TestCase):
         rows, errors = validation.build_link_media_validation_rows(request, self.records)
         self.assertTrue(errors)
         self.assertTrue(any(row["status"] == "error" for row in rows))
-        with self.assertRaises(preview.PreviewError):
+        with self.assertRaises(preview.PreviewError) as raised:
             preview.render_preview(request, self.records)
+        self.assertIn("Link and media validation", str(raised.exception))
+        self.assertIn("javascript:alert(1)", str(raised.exception))
 
     def test_unresolved_typed_media_reference_fails(self):
         request = dict(self.request)
