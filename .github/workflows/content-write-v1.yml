@@ -19,7 +19,9 @@ jobs:
       github.event.issue.pull_request == null &&
       github.event.issue.state == 'open' &&
       github.event.comment.user.id == github.event.repository.owner.id &&
-      startsWith(github.event.comment.body, 'content-write:v1')
+      (startsWith(github.event.comment.body, 'content-write:v1') ||
+       startsWith(github.event.comment.body, 'content-delete:v1') ||
+       startsWith(github.event.comment.body, 'content-delete-approval:v1'))
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -48,5 +50,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REPOSITORY_OWNER_ID: ${{ github.event.repository.owner.id }}
           GH_PROMPT_DISABLED: "1"
         run: python3 scripts/phdnews_content_write_request.py

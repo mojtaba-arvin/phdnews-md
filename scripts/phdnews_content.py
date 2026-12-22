@@ -220,6 +220,19 @@ def validate_references(record, records, path):
             expected = (record.get(field.split(".")[1]) or {}).get("type")
             if target[0].get("type") != expected:
                 errors.append(f"{path}: relationship endpoint {target_id} has type {target[0].get('type')}, expected {expected}")
+    for index, reference in enumerate(record.get("references", []) or []):
+        if not isinstance(reference, dict):
+            errors.append(f"{path}: references[{index}] must be an object")
+            continue
+        target_id = reference.get("target_id")
+        target_type = reference.get("target_type")
+        target = records.get(target_id)
+        if target is None:
+            errors.append(f"{path}: unresolved references[{index}] target {target_id}")
+        elif target[0].get("type") != target_type:
+            errors.append(
+                f"{path}: references[{index}] target {target_id} has type {target[0].get('type')}, expected {target_type}"
+            )
     return errors
 
 def validate_body_links(body, records, path):
