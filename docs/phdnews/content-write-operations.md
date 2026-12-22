@@ -61,7 +61,12 @@ exception and uses the **page:** prefix.
 
 ## Generic update
 
-Updates use a patch object. Omitted fields and an omitted body are preserved.
+Updates use a patch object. Omitted top-level fields and an omitted body
+are preserved. Patch application is a top-level replacement: nested objects
+are replaced as a whole, not recursively deep-merged. Supply the complete
+nested object when changing one of its members. A supplied body replaces the
+complete Markdown body.
+
 The CLI rejects changes to identity, schema version, provenance, and
 type-specific path/identity fields.
 
