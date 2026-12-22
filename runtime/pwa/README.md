@@ -41,6 +41,25 @@ The worker serves /offline.html for a navigation only when the root app shell an
 - Only same-origin GET requests are cached. Google Fonts and other external services are intentionally not required; self-hosted fonts are served as same-origin assets.
 - The source configuration does not establish explicit cache expiry or entry limits, so this implementation does not invent them. Browser quota/eviction and real-device offline/update behavior still require browser integration tests.
 
+## Runtime test coverage
+
+The Python PWA contract suite also runs the Node built-in test harness at
+`tests/js/pwa-runtime.test.mjs`. It executes the service worker in an isolated
+JavaScript VM with deterministic Cache Storage and IndexedDB shims and verifies:
+
+- install precache and activation cleanup without deleting unrelated caches;
+- route-resource registration and the all-resources-cached offline-shell rule;
+- same-origin validation and graceful IndexedDB quota failures;
+- CacheFirst and StaleWhileRevalidate behavior, including Cache Storage quota
+  failures that must not suppress a successful network response;
+- API allowlisting and the same-origin GET interception boundary;
+- registration update readiness, waiting-worker events, update polling/reload, and safe message dispatch.
+
+These are reproducible runtime simulations, not a real browser. They do not claim
+to reproduce browser-specific quota/eviction policy, installability prompts, or
+device-level offline/update behavior; those still require deployment-level
+browser verification.
+
 ## Source fidelity and intentional adaptation
 
 The behavior is reconstructed from Gatsby source commit **1f40bbc99331b82e53b96a21c5b09a392fe1a2d4** and Build commit **31e75b2f20d89b7b19db34a005246ea83cd8fae3**, recorded in migration/reports/pwa-service-worker-contract.md.

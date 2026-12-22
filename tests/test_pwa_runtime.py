@@ -117,6 +117,19 @@ class PwaRuntimeContractTests(unittest.TestCase):
             text=True,
         )
 
+        result = subprocess.run(
+            [node, "--test", str(ROOT / "tests" / "js" / "pwa-runtime.test.mjs")],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode:
+            self.fail(
+                "Node PWA runtime tests failed:\\n"
+                + result.stdout
+                + result.stderr
+            )
+
     def test_offline_page_is_localized_and_self_contained(self):
         self.assertIn('<html lang="fa" dir="rtl">', self.offline_page)
         self.assertNotIn("https://", self.offline_page)

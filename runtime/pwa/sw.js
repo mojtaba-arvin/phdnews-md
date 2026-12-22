@@ -263,6 +263,8 @@ function cacheFirst(request, cacheName) {
         if (response && response.ok) {
           return cache.put(request, response.clone()).then(function() {
             return response;
+          }).catch(function() {
+            return response;
           });
         }
         return response;
