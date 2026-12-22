@@ -55,6 +55,7 @@ class ContentRequestPreviewTests(unittest.TestCase):
             self.assertNotIn(internal, rendered)
 
         self.assertIn(preview.canonical_payload_sha256(request), rendered)
+        self.assertEqual(writer.canonical_payload_sha256(request), preview.canonical_payload_sha256(request))
 
     def test_update_preview_resolves_target_and_patch_references(self):
         request = {

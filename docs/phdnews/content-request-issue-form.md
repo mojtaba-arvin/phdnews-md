@@ -38,3 +38,6 @@ The preview is generated automatically after an owner-authorized content-write:v
 ## Validation
 
 `tests/test_content_request_issue_form.py` validates the YAML structure, operation allowlist, required fields, human-readable reference policy, Markdown rendering declaration, and explicit exclusion of physical deletion. The repository policy workflow parses the form as part of the canonical template checks.
+
+
+This change guarantees exact payload-to-preview parity. Field-by-field reconciliation between every raw Issue form field and the machine payload, plus explicit per-link/per-media validation rows, remains tracked in Issue #327. Do not mark the parent Issue complete until those checks are implemented and tested.
