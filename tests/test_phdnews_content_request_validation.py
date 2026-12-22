@@ -138,6 +138,14 @@ class ContentRequestValidationTests(unittest.TestCase):
         self.assertTrue(any("Human-readable title or name" in error for error in errors))
         self.assertTrue(any("Publication intent" in error for error in errors))
 
+    def test_internal_record_ids_are_rejected_in_human_fields(self):
+        fields = dict(self.fields)
+        fields["author"] = "Ada Lovelace (author:ada)"
+        errors = validation.validate_issue_form_payload(
+            form_body(fields), self.request, self.records
+        )
+        self.assertTrue(any("internal record ID" in error for error in errors))
+
     def test_markdown_body_cannot_reuse_a_form_heading(self):
         body = form_body(self.fields) + "\n\n### Author\n\nA heading inside the article."
         _, errors = validation.parse_issue_form_fields(body)
