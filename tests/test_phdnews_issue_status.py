@@ -28,7 +28,7 @@ class ContentRequestIssueStatusTests(unittest.TestCase):
 
     def test_logical_archive_maps_to_delete_label_without_physical_delete_option(self):
         self.assertEqual(
-            status.parse_content_request_issue(issue("Archive (logical deletion)", "Media asset")),
+            status.parse_content_request_issue(issue("Archive (logical deletion — pending Issue #326)", "Media asset")),
             {"operation_label": "content:delete", "entity_label": "entity:media"},
         )
         self.assertNotIn("Physical delete", status.OPERATIONS)
