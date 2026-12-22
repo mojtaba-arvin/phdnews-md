@@ -31,7 +31,7 @@ The existing `content-write:v1` owner-authored Issue-comment JSON contract remai
 
 For each request, the structured payload must be derived from the same editorial request object as the human-readable Issue preview. The payload must be validated against `schemas/phdnews/content-write-request-v1.schema.json`; the guarded canonical CLI and issue-linked workflow remain authoritative for writes.
 
-**Current limitation:** the form and strict comment transport are present, but automatic generation/parity enforcement between the complete form body and the machine payload, workflow-owned status labels, and terminal merge reporting are not yet implemented. Do not treat form submission alone as a canonical database write. The remaining work is tracked in Issues #327 and #330.
+**Current limitation:** the form and strict comment transport are present, and workflow-owned operation/entity/status labels plus terminal merge reporting are implemented in the content request lifecycle. Automatic generation/parity enforcement between the complete form body and the machine payload remains open. Do not treat form submission alone as a canonical database write. The remaining parity work is tracked in Issue #327.
 
 ## Validation
 
