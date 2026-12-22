@@ -277,6 +277,107 @@ class ContentRequestValidationTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertTrue(any(row["kind"] == "media" and row["status"] == "warning" for row in rows))
 
+    def test_update_without_body_preserves_existing_markdown(self):
+        request = {
+            "operation": "update",
+            "type": "article",
+            "id": "article:related",
+            "publication_intent": "update_existing_publication",
+            "request_summary": "Update metadata while preserving the existing article body.",
+            "existing_reference": "Related article",
+            "patch": {"summary": "Updated summary"},
+        }
+        fields = {
+            "operation": "Update",
+            "entity": "Article",
+            "content_title": "Related article",
+            "locale": "",
+            "summary": "Update metadata while preserving the existing article body.",
+            "markdown_body": "",
+            "author": "",
+            "taxonomy": "",
+            "related_content": "",
+            "media": "",
+            "sources": "",
+            "seo": "",
+            "publication_intent": "Update existing publication",
+            "existing_reference": "Related article",
+            "validation_expectation": "",
+        }
+        self.assertEqual(
+            validation.validate_issue_form_payload(form_body(fields), request, self.records),
+            [],
+        )
+
+    def test_archive_form_requires_archive_intent_and_current_reference(self):
+        request = {
+            "operation": "archive",
+            "type": "article",
+            "id": "article:related",
+            "publication_intent": "archive",
+            "request_summary": "Archive the outdated related article.",
+            "existing_reference": "Related article",
+            "reason": "The article is superseded and should no longer be published.",
+        }
+        fields = {
+            "operation": "Archive (logical deletion)",
+            "entity": "Article",
+            "content_title": "Related article",
+            "locale": "",
+            "summary": request["request_summary"],
+            "markdown_body": "",
+            "author": "",
+            "taxonomy": "",
+            "related_content": "",
+            "media": "",
+            "sources": "",
+            "seo": "",
+            "publication_intent": "Archive",
+            "existing_reference": "Related article",
+            "validation_expectation": request["reason"],
+        }
+        self.assertEqual(
+            validation.validate_issue_form_payload(form_body(fields), request, self.records),
+            [],
+        )
+        invalid = dict(request)
+        invalid["publication_intent"] = "draft"
+        errors = validation.validate_issue_form_payload(form_body(fields), invalid, self.records)
+        self.assertTrue(any("Archive requests must use" in error for error in errors))
+
+    def test_repair_form_reconciles_current_record_reference(self):
+        request = {
+            "operation": "repair",
+            "type": "article",
+            "id": "article:related",
+            "publication_intent": "draft",
+            "request_summary": "Repair broken metadata on the existing article.",
+            "existing_reference": "Related article",
+            "patch": {"summary": "Repaired summary"},
+            "reason": "Correct the malformed taxonomy references.",
+        }
+        fields = {
+            "operation": "Repair",
+            "entity": "Article",
+            "content_title": "Related article",
+            "locale": "",
+            "summary": request["request_summary"],
+            "markdown_body": "",
+            "author": "",
+            "taxonomy": "",
+            "related_content": "",
+            "media": "",
+            "sources": "",
+            "seo": "",
+            "publication_intent": "Draft",
+            "existing_reference": "Related article",
+            "validation_expectation": request["reason"],
+        }
+        self.assertEqual(
+            validation.validate_issue_form_payload(form_body(fields), request, self.records),
+            [],
+        )
+
     def test_update_requires_existing_reference_matching_canonical_record(self):
         request = {
             "operation": "update",
