@@ -318,7 +318,7 @@ def find_inbound_references(content_module, target_id, records=None):
                     "source_path": str(path.relative_to(content_module.ROOT)),
                     "field": "references.target_id",
                 })
-        pattern = re.compile(r'\\]\\(phdnews://([^ )\\s]+)(?:\\s+"[^"]*")?\\)')
+        pattern = re.compile(r'\]\(phdnews://([^ )\s]+)(?:\s+"[^"]*")?\)')
         target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
         for match in pattern.finditer(body or ""):
             parsed = re.fullmatch(
