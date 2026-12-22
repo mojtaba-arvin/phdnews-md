@@ -52,7 +52,8 @@ JavaScript VM with deterministic Cache Storage and IndexedDB shims and verifies:
 - same-origin validation and graceful IndexedDB quota failures;
 - CacheFirst and StaleWhileRevalidate behavior, including Cache Storage quota
   failures that must not suppress a successful network response;
-- API allowlisting and the same-origin GET interception boundary.
+- API allowlisting and the same-origin GET interception boundary;
+- registration update readiness, waiting-worker events, update polling/reload, and safe message dispatch.
 
 These are reproducible runtime simulations, not a real browser. They do not claim
 to reproduce browser-specific quota/eviction policy, installability prompts, or

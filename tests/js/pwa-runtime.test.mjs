@@ -294,3 +294,136 @@ test("worker API controls are bounded and only same-origin GET requests are inte
   });
   assert.equal(post.response, undefined);
 });
+
+
+const registrationSource = await readFile(new URL("../../runtime/pwa/register.js", import.meta.url), "utf-8");
+function loadRegistrationHelpers() {
+  const script = registrationSource.replace(/^export /gm, "") +
+    "\nglobalThis.__pwa = { registerPwa, watchForUpdateAndReload, sendPwaMessage };";
+  const context = {};
+  vm.runInNewContext(script, context, { filename: "runtime/pwa/register.js" });
+  return context.__pwa;
+}
+
+test("registration observes installing workers and tolerates an offline update check", async () => {
+  const pwa = loadRegistrationHelpers();
+  const registrationListeners = {};
+  const workerListeners = {};
+  const events = [];
+  const ready = [];
+  const attributes = {};
+  const root = {
+    getAttribute(name) { return attributes[name] || null; },
+    setAttribute(name, value) { attributes[name] = value; },
+    dispatchEvent(event) { events.push(event); }
+  };
+  const worker = {
+    state: "installing",
+    addEventListener(name, callback) { workerListeners[name] = callback; }
+  };
+  let updateCalls = 0;
+  let registerArgs;
+  const registration = {
+    installing: worker,
+    waiting: null,
+    addEventListener(name, callback) { registrationListeners[name] = callback; },
+    async update() {
+      updateCalls += 1;
+      throw new Error("offline");
+    }
+  };
+  const serviceWorker = {
+    controller: {},
+    async register(url, options) {
+      registerArgs = { url, options };
+      return registration;
+    }
+  };
+  class CustomEvent {
+    constructor(type, options) {
+      this.type = type;
+      this.detail = options.detail;
+    }
+  }
+
+  const result = await pwa.registerPwa({
+    navigator: { serviceWorker },
+    document: { querySelector: () => root, documentElement: root },
+    window: { CustomEvent },
+    onUpdateReady(value) { ready.push(value); }
+  });
+
+  assert.equal(result.status, "registered");
+  assert.deepEqual(registerArgs, { url: "/sw.js", options: { scope: "/" } });
+  assert.equal(updateCalls, 1);
+  registrationListeners.updatefound();
+  worker.state = "installed";
+  workerListeners.statechange();
+  assert.equal(root.getAttribute("data-update-available"), "true");
+  assert.equal(events[0].type, "phdnews:pwa-update-ready");
+  assert.equal(events[0].detail.registration, registration);
+  assert.deepEqual(ready, [registration]);
+});
+
+test("waiting-worker readiness, update polling, and message sending are deterministic", async () => {
+  const pwa = loadRegistrationHelpers();
+  const attributes = {};
+  const root = {
+    getAttribute(name) { return attributes[name] || null; },
+    setAttribute(name, value) { attributes[name] = value; },
+    dispatchEvent() {}
+  };
+  const registration = {
+    waiting: {},
+    addEventListener() {},
+    async update() {}
+  };
+  const serviceWorker = {
+    controller: {},
+    async register() { return registration; }
+  };
+  let timerCallback;
+  let timerDelay;
+  let cleared = 0;
+  let reloaded = 0;
+  const win = {
+    setInterval(callback, delay) {
+      timerCallback = callback;
+      timerDelay = delay;
+      return 17;
+    },
+    clearInterval(id) {
+      assert.equal(id, 17);
+      cleared += 1;
+    },
+    location: { reload() { reloaded += 1; } }
+  };
+
+  const result = await pwa.registerPwa({
+    navigator: { serviceWorker },
+    document: { querySelector: () => root, documentElement: root },
+    window: win
+  });
+  assert.equal(result.status, "registered");
+  assert.equal(root.getAttribute("data-update-available"), "true");
+
+  const dispose = pwa.watchForUpdateAndReload({
+    window: win,
+    document: { querySelector: () => root, documentElement: root },
+    intervalMs: 500
+  });
+  assert.equal(timerDelay, 500);
+  timerCallback();
+  assert.equal(reloaded, 1);
+  assert.equal(cleared, 1);
+  dispose();
+  assert.equal(cleared, 2);
+
+  const messages = [];
+  assert.equal(pwa.sendPwaMessage({ type: "setPathResources" }, { controller: null }), false);
+  assert.equal(pwa.sendPwaMessage(
+    { type: "setPathResources" },
+    { controller: { postMessage(value) { messages.push(value); } } }
+  ), true);
+  assert.deepEqual(messages, [{ type: "setPathResources" }]);
+});
