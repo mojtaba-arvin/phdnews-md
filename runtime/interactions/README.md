@@ -68,3 +68,15 @@ do not contact the Cloudflare Worker or Follow.it.
 - The selected WebP source is explicitly typed as `image/webp`; this corrects the legacy `Picture` source element's recorded `image/jpeg` MIME mismatch.
 
 The Node tests run through `tests/test_image_format_runtime.py` in the repository's normal Python test suite. They verify feature detection, failure behavior, the no-WebP body class, format fallback, and the 460px responsive boundary. They are deterministic adapter tests, not a claim of real-device browser acceptance.
+
+
+## Table of contents, heading observation and scrolling
+
+- \`buildHeadingTree(records)\` reconstructs the source's nested H2/H3 list from heading records carrying \`id\`, \`text\`, and \`level\` or \`tagName\`. \`flattenHeadingTree\` appends source-specific extra entries (for example the discussion/quote entry) at the root.
+- \`createTableOfContentsController()\` starts collapsed and exposes deterministic expanded/toggle state; \`isTableOfContentsActivationKey\` recognizes only Enter and Space for keyboard activation. A host renderer should use a native button or an equivalently focusable control.
+- \`observeHeadings\` observes \`[id^="id-"]\` with the source \`90px 0% -80% 0%\` root margin, selects the first intersecting entry, and disconnects on cleanup.
+- \`getIdOffset\` preserves page-scroll, client-border, \`scroll-margin-top\`/legacy \`scroll-snap-margin-top\`, and optional offset calculations. Missing headings and invalid style values fail safely.
+- \`scrollToSection\` preserves hash-driven smooth scrolling and opening of \`details\` elements, plus the source \`sts\` state-navigation path with a 62px header offset.
+- \`navigateToHeading\` preserves the source SharpNavigate distinction: navigate when the selected hash differs, otherwise open details and smoothly reposition the current heading.
+
+These are dependency-injected browser adapters. Node tests use deterministic DOM/observer fakes; they do not claim live browser or assistive-technology acceptance.
