@@ -1,5 +1,7 @@
+import hashlib
 import json
 import re
+import struct
 import shutil
 import subprocess
 import unittest
@@ -51,6 +53,28 @@ class PwaRuntimeContractTests(unittest.TestCase):
             self.assertTrue(icon["src"].startswith("ico/"))
             size = icon["sizes"].split("x", 1)[0]
             self.assertIn("gatsby-site/static/ico/" + size + ".png", source_paths)
+
+    def test_manifest_icon_bytes_match_pinned_source_blobs_and_dimensions(self):
+        source_blobs = {
+            item["path"]: item["blob_sha"]
+            for item in self.asset_inventory["files"]
+        }
+        for icon in self.manifest["icons"]:
+            size = int(icon["sizes"].split("x", 1)[0])
+            icon_path = PWA_ROOT / icon["src"]
+            with self.subTest(size=size):
+                self.assertTrue(icon_path.is_file(), f"missing {icon_path}")
+                content = icon_path.read_bytes()
+                git_blob = hashlib.sha1(
+                    b"blob " + str(len(content)).encode("ascii") + b"\0" + content
+                ).hexdigest()
+                source_path = f"gatsby-site/static/ico/{size}.png"
+                self.assertEqual(git_blob, source_blobs[source_path])
+                self.assertEqual(content[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertGreaterEqual(len(content), 24)
+                width, height = struct.unpack(">II", content[16:24])
+                self.assertEqual((width, height), (size, size))
+
 
     def test_worker_preserves_offline_and_cache_contract_without_generated_hashes(self):
         for required in (
