@@ -1,4 +1,5 @@
 name: Canonical Markdown database
+run-name: gateway_request_id=${{ inputs.request_id || github.run_id }} - ${{ github.workflow }}
 
 on:
   pull_request:
