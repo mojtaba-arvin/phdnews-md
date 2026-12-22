@@ -76,6 +76,14 @@ def _normalize(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", value or "").casefold().split())
 
 
+def _normalize_text(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", value or "").split())
+
+
+def _normalize_markdown(value: str) -> str:
+    return unicodedata.normalize("NFKC", value or "").replace("\\r\\n", "\\n").replace("\\r", "\\n").strip()
+
+
 def _clean_form_value(value: str) -> str:
     value = (value or "").strip()
     if re.fullmatch(r"_?no response_?", value, re.IGNORECASE):
@@ -427,8 +435,15 @@ def validate_issue_form_payload(
         "operation", "entity", "content_title", "locale", "summary", "markdown_body",
         "publication_intent", "existing_reference", "validation_expectation",
     ):
-        supplied = _normalize(fields.get(key, ""))
-        expected = _normalize(str(simple.get(key, "")))
+        if key in {"operation", "entity", "publication_intent"}:
+            supplied = _normalize(fields.get(key, ""))
+            expected = _normalize(str(simple.get(key, "")))
+        elif key == "markdown_body":
+            supplied = _normalize_markdown(fields.get(key, ""))
+            expected = _normalize_markdown(str(simple.get(key, "")))
+        else:
+            supplied = _normalize_text(fields.get(key, ""))
+            expected = _normalize_text(str(simple.get(key, "")))
         if supplied != expected:
             errors.append(
                 f"{FORM_FIELDS[key]} does not match the machine payload "
@@ -473,7 +488,7 @@ def validate_issue_form_payload(
             )
             continue
         seen_seo_keys.add(normalized_key)
-        if _normalize(value) != _normalize(seo_expected[normalized_key]):
+        if _normalize_text(value) != _normalize_text(seo_expected[normalized_key]):
             errors.append(
                 f"SEO metadata key {key!r} does not match the canonical payload value. "
                 "Correct the key/value pair or update the request seo object."
