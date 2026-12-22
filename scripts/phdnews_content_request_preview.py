@@ -169,7 +169,7 @@ def project_value(key: str | None, value: Any, records: dict[str, Any]) -> Any:
 
 
 def _inline(value: Any) -> str:
-    return str(value or "").replace("\\r", " ").replace("\\n", " ").replace("|", "\\\\|").replace("`", "\\\\`").strip()
+    return str(value or "").replace("\r", " ").replace("\n", " ").replace("|", "\\|").replace(chr(96), "\\" + chr(96)).strip()
 
 
 def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
