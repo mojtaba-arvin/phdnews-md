@@ -31,3 +31,7 @@ Automatic merge covers create, update, repair, and logical archive requests. Log
 ## Validation
 
 Unit tests cover terminal and retryable states, auto-merge command safety, pending behavior, and completed-reason Issue closure. The canonical database and repository policy workflows are still required for every request PR.
+
+## Generated-output commits
+
+The canonical database workflow may commit deterministic database and reconciliation reports back to the PR branch. That commit changes the PR head and invalidates checks attached to the earlier SHA. The writer must observe the new head, rerun the required policy, canonical-database, and release validations against that exact SHA, and request native auto-merge only after all required checks are green for the final head. A successful run on a pre-generation SHA is not merge evidence.
