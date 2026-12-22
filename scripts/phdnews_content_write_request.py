@@ -14,6 +14,10 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import phdnews_content as content_module
+
 ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
 REQUEST_MARKER = "content-write:v1"
@@ -93,6 +97,22 @@ def parse_request_comment(body: str) -> dict[str, Any]:
     except json.JSONDecodeError as error:
         raise RequestError(f"request JSON is invalid: {error.msg}") from error
     return validate_request(request)
+
+
+def validate_request_target_type(request: dict[str, Any]) -> None:
+    if request["operation"] == "create":
+        return
+    records, errors = content_module.load_dataset()
+    if errors:
+        raise RequestError("canonical dataset cannot be safely indexed: " + "; ".join(errors[:10]))
+    entry = records.get(request["id"])
+    if entry is None:
+        raise RequestError(f"record does not exist: {request['id']}")
+    existing = entry[0]
+    if existing.get("type") != request["type"]:
+        raise RequestError(
+            f"request type {request['type']} does not match existing record type {existing.get('type')}"
+        )
 
 
 def canonical_payload_sha256(request: dict[str, Any]) -> str:
@@ -760,6 +780,7 @@ def main() -> int:
     comment_id = str(comment.get("id", "unknown"))
     try:
         request = parse_request_comment(str(comment.get("body", "")))
+        validate_request_target_type(request)
     except RequestError as error:
         post_result(
             repository,
