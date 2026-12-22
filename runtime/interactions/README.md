@@ -58,3 +58,13 @@ do not contact the Cloudflare Worker or Follow.it.
 ## Navigation runtime adapter
 
 `navigation.mjs` preserves the six active top-navigation items and all 18 footer `NavItem` call sites from the source inventory. It models independent menu/options state, outside-click closure, home/back/update controls, same-path anchor and scroll-to-top behavior, cross-route navigation state, active-path matching, and the decoded share URL. The controller receives navigation, scroll, and reload callbacks so the core behavior is testable without Gatsby, browser globals, Cloudflare, or provider credentials. Static adapter tests do not claim a production browser or responsive-visibility verification.
+
+## WebP and responsive image selection
+
+- `detectWebpSupport({ document })` checks the browser's WebP canvas data URL and fails closed when canvas support is unavailable or throws.
+- `applyWebpSupportClass({ document })` adds `no-webp-supported` to the document body when WebP is unavailable and removes it when support is present. Both the document and detector are injectable for host integration and tests.
+- `selectImageSource({ webpSrc, jpgSrc, webpSupported })` selects WebP only when supported and a non-empty WebP URL exists; otherwise it returns the JPEG fallback.
+- `selectPostImageSource(...)` uses the square 640×640 rendition at viewport widths up to and including 460px, and the horizontal 640×360 rendition above that breakpoint. A post without a horizontal rendition remains unavailable, matching the source contract.
+- The selected WebP source is explicitly typed as `image/webp`; this corrects the legacy `Picture` source element's recorded `image/jpeg` MIME mismatch.
+
+The Node tests run through `tests/test_image_format_runtime.py` in the repository's normal Python test suite. They verify feature detection, failure behavior, the no-WebP body class, format fallback, and the 460px responsive boundary. They are deterministic adapter tests, not a claim of real-device browser acceptance.
