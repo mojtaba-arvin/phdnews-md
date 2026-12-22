@@ -94,6 +94,8 @@ The canonical policies and end-to-end release procedure are in [versioning polic
 
 Consumers may maintain repository-specific domain Skills alongside the canonical Bootstrap library. Keep their package paths marked `repository-owned` in the destination manifest and list them in this section. Bootstrap updates must preserve their content and metadata; they must not be copied, renamed, deleted, or reclassified as Bootstrap-managed.
 
+- [PhDNews Legacy Extraction](phdnews-legacy-extraction/SKILL.md) — repository-owned extraction workflow and templates.
+
 ## Mandatory task-start recovery
 
 Before every new task and every repository switch, use GitHub Connector to find the one open Issue labeled `bootstrap:state` in the exact repository and fetch its body. Validate the reserved title, v2 marker, repository identity, schema, and collection coverage; match the task by Issue, branch, or PR identity and resume matching work instead of creating duplicates.
