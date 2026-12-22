@@ -324,7 +324,13 @@ class ContentWriteRequestTests(unittest.TestCase):
             patch.object(
                 writer,
                 "get_pull_request_state",
-                return_value={"state": "OPEN", "headRefOid": "c" * 40},
+                return_value={
+                    "state": "OPEN",
+                    "headRefOid": "c" * 40,
+                    "reviewDecision": "REVIEW_REQUIRED",
+                    "mergeStateStatus": "BLOCKED",
+                    "autoMergeRequest": {"enabledAt": "2026-12-22T00:00:00Z"},
+                },
             ),
             patch.object(writer, "run_command"),
             patch.object(writer.time, "monotonic", side_effect=[0, 1801]),
@@ -334,6 +340,10 @@ class ContentWriteRequestTests(unittest.TestCase):
                 "owner/repo", 12, "c" * 40, timeout_seconds=1800
             )
         self.assertEqual(result["status"], "MERGE_PENDING")
+        self.assertEqual(result["review_decision"], "REVIEW_REQUIRED")
+        self.assertEqual(result["merge_state"], "BLOCKED")
+        self.assertTrue(result["auto_merge_enabled"])
+        self.assertIn("human review", result["message"])
         self.assertNotIn("merge_commit_sha", result)
 
     def test_auto_merge_refuses_stale_head_before_enabling_merge(self):
