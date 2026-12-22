@@ -167,6 +167,14 @@ class ContentRequestValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("missing the current Issue Form fields" in error for error in errors))
 
+    def test_partial_reference_labels_do_not_match_canonical_records(self):
+        fields = dict(self.fields)
+        fields["author"] = "Ada"
+        errors = validation.validate_issue_form_payload(
+            form_body(fields), self.request, self.records
+        )
+        self.assertTrue(any("Author contains" in error for error in errors))
+
     def test_internal_record_ids_are_rejected_in_human_fields(self):
         fields = dict(self.fields)
         fields["author"] = "Ada Lovelace (author:ada)"
