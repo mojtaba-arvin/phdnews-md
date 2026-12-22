@@ -33,6 +33,39 @@ export const DEFAULT_SOCIAL_LINKS = Object.freeze([
   { title: "Instagram", href: "https://www.instagram.com/phdnews.ir/" }
 ]);
 
+export const DEFAULT_ACTIVE_NAV_CLASS = "fw-600";
+
+export const DEFAULT_NAVIGATION_PRESENTATION = Object.freeze([
+  ...DEFAULT_TOP_NAV_ITEMS.map(item => ({
+    sourceLine: item.sourceLine,
+    activeClass: null,
+    containerClass: "${styleHoverBgDark15} ${styleH50} ${styleTextNowrap} ${styleTextWhite} ${styleOpacity8} ${styleHoverOpacity1} css-5 css-v pr-3 pl-3",
+    selfClosing: true
+  })),
+  { sourceLine: 166, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: true },
+  { sourceLine: 183, activeClass: null, containerClass: null, selfClosing: true },
+  { sourceLine: 197, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: true },
+  { sourceLine: 214, activeClass: null, containerClass: null, selfClosing: true },
+  { sourceLine: 226, activeClass: null, containerClass: null, selfClosing: true },
+  { sourceLine: 236, activeClass: null, containerClass: null, selfClosing: true },
+  { sourceLine: 250, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: false },
+  { sourceLine: 262, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: true },
+  { sourceLine: 272, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: true },
+  { sourceLine: 289, activeClass: null, containerClass: "fw-400 ${styleDInline} ${styleTextBlack}", selfClosing: true },
+  { sourceLine: 298, activeClass: null, containerClass: "fw-400 ${styleDInline} ${styleTextDarkBlue}", selfClosing: true },
+  { sourceLine: 311, activeClass: null, containerClass: "fw-400 ${styleDInline} ${styleTextBlack}", selfClosing: true },
+  { sourceLine: 330, activeClass: null, containerClass: "${styleDInline}", selfClosing: true },
+  { sourceLine: 341, activeClass: null, containerClass: "${styleDInline}", selfClosing: true },
+  { sourceLine: 356, activeClass: null, containerClass: "${styleDFlex} ${styleTextRight} ${styleFs20} ${styleTextDarkBlue} ${styleOverflowHidden} css-40 css-w css-o fw-600 mr-3 ml-3", selfClosing: true },
+  { sourceLine: 372, activeClass: null, containerClass: "fw-400 ${styleDInline} ${styleTextBlack}", selfClosing: true },
+  { sourceLine: 383, activeClass: null, containerClass: "fw-400 ${styleDInline}", selfClosing: true },
+  { sourceLine: 392, activeClass: null, containerClass: "fw-400 ${styleDInline} ${styleTextBlack}", selfClosing: true }
+]);
+
+export function buildTwitterUrl({ twitterSite } = {}) {
+  return twitterSite ? `https://twitter.com/${twitterSite}` : null;
+}
+
 function decodePath(path) {
   try {
     return decodeURIComponent(path);
