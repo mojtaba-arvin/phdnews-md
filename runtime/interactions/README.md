@@ -90,3 +90,10 @@ These are dependency-injected browser adapters. Node tests use deterministic DOM
 - The emitted MIME type follows the selected format. This avoids the legacy generic `Picture` component's recorded WebP-as-JPEG source MIME mismatch.
 
 The descriptors are renderer-neutral. The host must render each descriptor as a native `picture` with its `sources` followed by the `img`. Node tests validate descriptor behavior, not actual browser media-query selection or visual layout.
+
+
+## Responsive layout and typography descriptors
+
+`buildResponsiveLayoutDescriptor` accepts a viewport width, parsed canonical responsive-contract records, and parsed design-token records. It returns active width-query rules, documented behavior, unsupported active queries, matched breakpoint IDs, CSS-variable mappings, and token conflicts.
+
+Width thresholds are inclusive. Commented-out/inactive rules are excluded. Unsupported active media queries are surfaced in `unresolvedRules` rather than silently ignored. The descriptor is renderer-neutral: the host applies the returned source rules and CSS variables; this module does not apply styles or claim browser/device visual acceptance.
