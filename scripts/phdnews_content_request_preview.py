@@ -221,6 +221,8 @@ def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
         f"- Record type: {record_type}",
         f"- Target: {target}",
     ]
+    if request.get("request_summary"):
+        lines.append(f"- Request summary: {request['request_summary']}")
     if request.get("reason"):
         lines.append(f"- Reason: {request['reason']}")
     if request.get("publication_intent"):
