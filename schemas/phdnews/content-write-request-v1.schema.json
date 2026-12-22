@@ -232,7 +232,10 @@
         "properties": {
           "publication_intent": {
             "not": {
-              "const": "update_existing_publication"
+              "enum": [
+                "update_existing_publication",
+                "archive"
+              ]
             }
           }
         }
