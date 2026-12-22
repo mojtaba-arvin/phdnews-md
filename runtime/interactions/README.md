@@ -84,9 +84,16 @@ These are dependency-injected browser adapters. Node tests use deterministic DOM
 
 ## Responsive image rendering descriptors
 
-- `buildPictureDescriptor` maps the generic source `Picture` component: WebP/JPEG selection, the `(max-width: 1220px)` source entry, optional background color and CSS classes, explicit alt text, 640×360 defaults, and eager/lazy loading. Both descriptors default to the source components' initial `webpSupported=true` state; the host should pass the resolved feature-detection result when available. Both descriptors default to the source components' initial `webpSupported=true` state; the host should pass the resolved feature-detection result when available.
+- `buildPictureDescriptor` maps the generic source `Picture` component: WebP/JPEG selection, the `(max-width: 1220px)` source entry, optional background color and CSS classes, explicit alt text, 640×360 defaults, and eager/lazy loading. Both descriptors default to the source components' initial `webpSupported=true` state; the host should pass the resolved feature-detection result when available.
 - `buildPostPictureDescriptor` maps `PostPicture`: horizontal rendition as the `img` fallback, optional 640×640 square source at `(max-width: 460px)`, `post.it.alt || post.title`, `post.it.bc`, lazy loading, and the source 640×360 dimensions.
 - Horizontal and square renditions are selected independently. A missing horizontal WebP falls back to JPEG even when a square WebP exists; a post with no horizontal rendition remains unavailable.
 - The emitted MIME type follows the selected format. This avoids the legacy generic `Picture` component's recorded WebP-as-JPEG source MIME mismatch.
 
 The descriptors are renderer-neutral. The host must render each descriptor as a native `picture` with its `sources` followed by the `img`. Node tests validate descriptor behavior, not actual browser media-query selection or visual layout.
+
+
+## Responsive layout and typography descriptors
+
+`buildResponsiveLayoutDescriptor` accepts a viewport width, parsed canonical responsive-contract records, and parsed design-token records. It returns active width-query rules, documented behavior, unsupported active queries, matched breakpoint IDs, CSS-variable mappings, and token conflicts.
+
+Width thresholds are inclusive. Commented-out/inactive rules are excluded. Unsupported active media queries are surfaced in `unresolvedRules` rather than silently ignored. The descriptor is renderer-neutral: the host applies the returned source rules and CSS variables; this module does not apply styles or claim browser/device visual acceptance.
