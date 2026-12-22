@@ -81,7 +81,7 @@ def _normalize_text(value: str) -> str:
 
 
 def _normalize_markdown(value: str) -> str:
-    return unicodedata.normalize("NFKC", value or "").replace("\\r\\n", "\\n").replace("\\r", "\\n").strip()
+    return unicodedata.normalize("NFKC", value or "").replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
 def _clean_form_value(value: str) -> str:
