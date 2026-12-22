@@ -157,7 +157,7 @@ class ContentDeleteTests(unittest.TestCase):
                 archived, body = content.parse_document(path)
                 self.assertEqual(archived["status"], "archived")
                 self.assertEqual(body, "Retained body.\n")
-                self.assertTrue(json.loads(output.getvalue())["archived"])
+                self.assertEqual(json.loads(output.getvalue())["action"], "archived")
 
     def test_stale_record_digest_is_rejected_without_mutation(self):
         path = self.save(self.record("tag:target", name="Target"))
