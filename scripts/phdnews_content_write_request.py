@@ -277,7 +277,10 @@ def publish_request_preview(
     live_issue = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
     live_body = live_issue.get("body") if isinstance(live_issue, dict) else issue_body
     current_body = str(live_body or "")
-    form_errors = request_validation.validate_issue_form_payload(current_body, request, records)
+    require_form = str(issue_data.get("title") or "").strip().casefold().startswith("content:")
+    form_errors = request_validation.validate_issue_form_payload(
+        current_body, request, records, require_form=require_form
+    )
     if form_errors:
         details = "\n".join(f"- {error}" for error in form_errors[:8])
         raise content_preview.PreviewError(
