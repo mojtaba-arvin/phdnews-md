@@ -269,6 +269,16 @@ def replace_preview_block(issue_body: str, preview: str) -> str:
 
 
 def verify_preview_block(issue_body: str, request: dict[str, Any], records: dict[str, Any]) -> None:
+    from scripts import phdnews_content_request_validation as request_validation
+
+    form_errors = request_validation.validate_issue_form_payload(issue_body or "", request, records)
+    if form_errors:
+        details = "\\n".join(f"- {error}" for error in form_errors[:8])
+        raise PreviewError(
+            "Issue Form changed or no longer matches the machine payload during preview read-back:\\n"
+            + details
+            + "\\nCorrect the form or payload and submit a new request_id before writing."
+        )
     matches = BLOCK_PATTERN.findall(issue_body or "")
     if len(matches) != 1:
         raise PreviewError("The Issue must contain exactly one canonical content preview block.")
