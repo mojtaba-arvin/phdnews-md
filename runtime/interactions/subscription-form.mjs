@@ -11,6 +11,9 @@ export function buildSubscriptionFormDescriptor({ actionUrl, email } = {}) {
   if (!["http:", "https:"].includes(endpoint.protocol) || !endpoint.hostname) {
     throw new TypeError("subscription action URL must be a valid HTTP(S) URL");
   }
+  if (endpoint.username || endpoint.password) {
+    throw new TypeError("subscription action URL must not embed credentials");
+  }
   if (typeof email !== "string" || email.length === 0) {
     throw new TypeError("subscription email is required");
   }

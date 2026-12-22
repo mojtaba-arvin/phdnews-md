@@ -161,6 +161,10 @@ test("subscription descriptor rejects unsafe action URLs and empty email", () =>
     email: ""
   }), /email is required/);
   assert.throws(() => buildSubscriptionFormDescriptor({ email: "a@b.test" }), /action URL is required/);
+  assert.throws(() => buildSubscriptionFormDescriptor({
+    actionUrl: "https://user:secret@follow.example.test/form",
+    email: "a@b.test"
+  }), /must not embed credentials/);
 });
 
 test("subscription modal controller exposes deterministic open, close, and toggle state", () => {
@@ -169,4 +173,15 @@ test("subscription modal controller exposes deterministic open, close, and toggl
   assert.deepEqual(modal.open(), { isOpen: true });
   assert.deepEqual(modal.toggle(), { isOpen: false });
   assert.deepEqual(modal.close(), { isOpen: false });
+});
+
+
+test("subscription modal controller honors an initially open state without sharing state", () => {
+  const initiallyOpen = createSubscriptionModalController(true);
+  const initiallyClosed = createSubscriptionModalController(false);
+  assert.deepEqual(initiallyOpen.getState(), { isOpen: true });
+  assert.deepEqual(initiallyClosed.getState(), { isOpen: false });
+  initiallyOpen.close();
+  assert.deepEqual(initiallyOpen.getState(), { isOpen: false });
+  assert.deepEqual(initiallyClosed.getState(), { isOpen: false });
 });
