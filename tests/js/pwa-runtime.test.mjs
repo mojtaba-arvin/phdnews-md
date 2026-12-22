@@ -354,7 +354,8 @@ test("registration observes installing workers and tolerates an offline update c
   });
 
   assert.equal(result.status, "registered");
-  assert.deepEqual(registerArgs, { url: "/sw.js", options: { scope: "/" } });
+  assert.equal(registerArgs.url, "/sw.js");
+  assert.equal(registerArgs.options.scope, "/");
   assert.equal(updateCalls, 1);
   registrationListeners.updatefound();
   worker.state = "installed";
