@@ -24,7 +24,7 @@ FORM_FIELDS = {
     "sources": "External sources",
     "seo": "SEO metadata",
     "publication_intent": "Publication intent",
-    "existing_reference": "Existing public URL/title when applicable",
+    "existing_reference": "Existing record reference",
     "validation_expectation": "Special validation or acceptance notes",
 }
 FIELD_ORDER = tuple(FORM_FIELDS)
