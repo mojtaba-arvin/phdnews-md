@@ -273,11 +273,11 @@ def verify_preview_block(issue_body: str, request: dict[str, Any], records: dict
 
     form_errors = request_validation.validate_issue_form_payload(issue_body or "", request, records)
     if form_errors:
-        details = "\\n".join(f"- {error}" for error in form_errors[:8])
+        details = "\n".join(f"- {error}" for error in form_errors[:8])
         raise PreviewError(
-            "Issue Form changed or no longer matches the machine payload during preview read-back:\\n"
+            "Issue Form changed or no longer matches the machine payload during preview read-back:\n"
             + details
-            + "\\nCorrect the form or payload and submit a new request_id before writing."
+            + "\nCorrect the form or payload and submit a new request_id before writing."
         )
     matches = BLOCK_PATTERN.findall(issue_body or "")
     if len(matches) != 1:
