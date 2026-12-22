@@ -100,7 +100,7 @@ class ContentWriteRequestTests(unittest.TestCase):
             "id": request["id"],
             "expected_base_sha": request["expected_base_sha"],
             "branch": "feat/issue-12-content-write-test",
-            "path": "content/tags/research-methods.md",
+            "path": "database/records/tags/research-methods.md",
         }
         with patch.object(
             writer,
@@ -115,7 +115,7 @@ class ContentWriteRequestTests(unittest.TestCase):
             ],
         ) as run_command:
             path = writer.run_content_cli(request)
-        self.assertEqual(path, "content/tags/research-methods.md")
+        self.assertEqual(path, "database/records/tags/research-methods.md")
         command = run_command.call_args_list[0].args[0]
         self.assertEqual(command[2], "update")
         self.assertIn("--expected-record-sha256", command)
