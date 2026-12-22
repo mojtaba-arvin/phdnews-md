@@ -318,6 +318,8 @@ def verify_resumable_branch(branch: str, expected_base_sha: str, request_id: str
     count = run_command(["git", "rev-list", "--count", f"{expected_base_sha}..origin/{branch}"]).stdout.strip()
     if count != "1":
         raise RequestError("resumable branch must contain exactly one request commit")
+    subject = run_command(["git", "show", "-s", "--format=%s", f"origin/{branch}"]).stdout.strip()
+    validation_command(["python3", "scripts/check_commit_message.py", "--message", subject], "resumable commit message validation")
     paths = run_command(["git", "diff", "--name-only", f"{expected_base_sha}..origin/{branch}"]).stdout.splitlines()
     if len(paths) != 1 or not paths[0].startswith(SAFE_PATH_PREFIXES):
         raise RequestError("resumable branch must contain exactly one canonical record path")
@@ -377,9 +379,14 @@ def run_content_cli(request: dict[str, Any]) -> str:
     return normalized
 
 
-def validation_command(args: list[str], label: str, timeout: int | None = None) -> subprocess.CompletedProcess[str]:
+def validation_command(
+    args: list[str],
+    label: str,
+    timeout: int | None = None,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     try:
-        return run_command(args, timeout=timeout)
+        return run_command(args, timeout=timeout, env=env)
     except subprocess.CalledProcessError as error:
         details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-4000:]
         raise ValidationFailure(f"{label} failed: {details}") from error
