@@ -56,7 +56,7 @@ class ContentRequestValidationTests(unittest.TestCase):
                     "byte_size": len(media_bytes),
                     "sha256": hashlib.sha256(media_bytes).hexdigest(),
                     "git_blob_sha1": hashlib.sha1(
-                        b"blob " + str(len(media_bytes)).encode("ascii") + b"\\0" + media_bytes
+                        b"blob " + str(len(media_bytes)).encode("ascii") + b"\0" + media_bytes
                     ).hexdigest(),
                     "source_url": "https://example.com/hero.jpg",
                     "alt_text": "Hero alt",
