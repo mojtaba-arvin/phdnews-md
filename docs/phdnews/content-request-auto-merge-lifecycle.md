@@ -14,6 +14,8 @@ The issue-linked content writer must not stop at an open PR after validation. Th
 
 ## Merge authority and safety
 
+Automatic merge currently covers create, update, and repair requests. Logical archive remains gated by Issue #326 until its canonical tombstone/reference-integrity contract is implemented; physical deletion is never part of this writer.
+
 - The writer uses GitHub's native `gh pr merge --auto --squash` flow after canonical database and repository policy validation.
 - GitHub branch protection, required status checks, and any merge queue remain authoritative. The writer never uses `--admin`, force-push, or a protection bypass.
 - The PR head must still equal the exact SHA returned by the final validation run before auto-merge is requested. A changed head is a validation failure, not a success.
