@@ -308,6 +308,22 @@ def get_branch_metadata(branch: str) -> dict[str, str] | None:
     return parse_metadata(message)
 
 
+def verify_request_metadata_in_history(
+    branch: str,
+    expected_base_sha: str,
+    request_id: str,
+    payload_sha256: str,
+) -> None:
+    messages = run_command(
+        ["git", "log", "--format=%B", f"{expected_base_sha}..origin/{branch}"]
+    ).stdout.split("\n\n")
+    if not any(
+        metadata_matches(parse_metadata(message), request_id, payload_sha256, expected_base_sha)
+        for message in messages
+    ):
+        raise RequestError("request metadata is missing from the existing PR commit history")
+
+
 def verify_resumable_branch(branch: str, expected_base_sha: str, request_id: str, payload_sha256: str) -> None:
     metadata = get_branch_metadata(branch)
     if not metadata_matches(metadata, request_id, payload_sha256, expected_base_sha):
@@ -621,6 +637,12 @@ def create_or_resume_request(
         merge_base = run_command(["git", "merge-base", expected_base, f"origin/{branch}"]).stdout.strip()
         if merge_base != expected_base:
             raise RequestError("existing request PR branch is not based on its expected main SHA")
+        verify_request_metadata_in_history(
+            branch,
+            expected_base,
+            request["request_id"],
+            payload_sha256,
+        )
         paths = run_command(["git", "diff", "--name-only", f"{expected_base}..origin/{branch}"]).stdout.splitlines()
         record_path = record_path_from_pr_body(str(existing_pr.get("body", "")))
         if record_path not in paths:
