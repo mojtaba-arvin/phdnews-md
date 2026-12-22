@@ -58,6 +58,11 @@ Inactive footer source blocks include research-based PhD and tuition groups. The
 - Footer text warns that `phdnews.ir` is the only valid site address; copyright text includes the ۱۴۰۱–۱۳۸۹ range.
 - Responsive layout changes column spans at 900 and 490 px, hides selected copy at 666/436 px, and makes the lower action strip horizontally scrollable at smaller widths.
 
+## Runtime adapter and next validation
+
+- Implemented in `runtime/interactions/navigation.mjs` and tested in `tests/js/navigation.test.mjs`: six active top-nav items, 18 footer NavItem call sites, independent menu/options state, outside-click closure, home/back/update controls, same-path anchor and scroll-to-top actions, cross-route navigation state, active-path matching, share URL decoding, and source-backed social destinations.
+- The adapter is callback-driven and does not access browser globals. Its tests verify deterministic behavior, not actual browser layout, focus, keyboard, or responsive visibility.
+
 ## Provenance and next validation
 
 - All source file blob IDs above are from the pinned Gatsby source file manifest.

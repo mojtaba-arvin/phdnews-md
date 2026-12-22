@@ -54,3 +54,7 @@ tests/js/discussion-subscription.test.mjs is executed by
 tests/test_discussion_subscription_runtime.py as part of the repository test
 suite. These tests exercise local adapters and injected transports only; they
 do not contact the Cloudflare Worker or Follow.it.
+
+## Navigation runtime adapter
+
+`navigation.mjs` preserves the six active top-navigation items and all 18 footer `NavItem` call sites from the source inventory. It models independent menu/options state, outside-click closure, home/back/update controls, same-path anchor and scroll-to-top behavior, cross-route navigation state, active-path matching, and the decoded share URL. The controller receives navigation, scroll, and reload callbacks so the core behavior is testable without Gatsby, browser globals, Cloudflare, or provider credentials. Static adapter tests do not claim a production browser or responsive-visibility verification.
