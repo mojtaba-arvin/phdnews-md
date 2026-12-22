@@ -53,7 +53,7 @@ To keep parsing unambiguous, do not use an H3 heading that exactly matches one o
 
 ## Link and media validation
 
-Before branch creation, the workflow validates Markdown links, typed internal references, media IDs, media record types, media rights status, source locators, provenance URLs, and SEO URLs. Internal references must resolve to canonical records. Images in Markdown must use a typed media reference such as phdnews://media/<id>; external image URLs are rejected. External http(s) links are syntax-checked but are not fetched, so the preview does not claim that a remote page or asset is reachable. Unknown media rights are surfaced as warnings; restricted/prohibited rights block the request.
+Before branch creation, the workflow validates Markdown links, typed internal references, media IDs, media record types, local asset paths, declared byte sizes and digests, media variants, media rights status, source locators, provenance URLs, and SEO URLs. Local asset paths must resolve inside the repository and point to readable files; declared SHA-256 and Git blob SHA-1 values are checked. Internal references must resolve to canonical records. Images in Markdown must use a typed media reference such as phdnews://media/<id>; external image URLs are rejected. External http(s) links are syntax-checked but are not fetched, so the preview does not claim that a remote page or asset is reachable. External-only media records are warnings; unknown media rights are warnings; restricted/prohibited rights block the request.
 
 ## Validation
 
