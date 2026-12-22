@@ -330,7 +330,9 @@ def publish_request_preview(
 
     readback = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
     actual_body = readback.get("body") if isinstance(readback, dict) else None
-    content_preview.verify_preview_block(str(actual_body or ""), request, records)
+    content_preview.verify_preview_block(
+        str(actual_body or ""), request, records, require_form=require_form
+    )
     return str(actual_body)
 
 
