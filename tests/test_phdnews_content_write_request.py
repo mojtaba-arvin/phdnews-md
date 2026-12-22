@@ -303,6 +303,7 @@ class ContentWriteRequestTests(unittest.TestCase):
         with (
             patch.object(writer, "get_pull_request_state", side_effect=[open_pr, merged_pr]),
             patch.object(writer, "run_command") as run_command,
+            patch.object(writer, "verify_merge_on_main", return_value="e" * 40),
             patch.object(writer.time, "monotonic", side_effect=[0, 1]),
             patch.object(writer.time, "sleep"),
         ):
@@ -311,6 +312,7 @@ class ContentWriteRequestTests(unittest.TestCase):
             )
         self.assertEqual(result["status"], "MERGED")
         self.assertEqual(result["merge_commit_sha"], "d" * 40)
+        self.assertEqual(result["main_sha"], "e" * 40)
         command = run_command.call_args.args[0]
         self.assertIn("--auto", command)
         self.assertIn("--squash", command)
@@ -396,6 +398,7 @@ class ContentWriteRequestTests(unittest.TestCase):
         result = {
             "status": "MERGED",
             "merge_commit_sha": "d" * 40,
+            "main_sha": "e" * 40,
             "request_id": "create-tag-research-methods-01",
         }
         with (
@@ -452,7 +455,7 @@ class ContentWriteRequestTests(unittest.TestCase):
             patch.object(writer, "set_issue_status") as set_status,
             patch.object(writer, "close_tracking_issue") as close_issue,
         ):
-            with self.assertRaisesRegex(writer.ValidationFailure, "merge commit SHA"):
+            with self.assertRaisesRegex(writer.ValidationFailure, "verified merge and main SHAs"):
                 writer.record_terminal_success("owner/repo", 12, {"status": "MERGED"})
         post_result.assert_not_called()
         set_status.assert_not_called()
