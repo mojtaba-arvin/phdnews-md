@@ -408,6 +408,44 @@ class ContentWriteRequestTests(unittest.TestCase):
         set_status.assert_not_called()
         close_issue.assert_not_called()
 
+    def test_result_retry_updates_existing_bot_comment_instead_of_duplicating(self):
+        prior = {
+            "request_id": "create-tag-research-methods-01",
+            "payload_sha256": PAYLOAD_SHA,
+            "status": "MERGE_PENDING",
+        }
+        comment = {
+            "id": 99,
+            "created_at": "2026-12-22T00:00:00Z",
+            "user": {"login": "github-actions[bot]"},
+            "body": writer.result_comment_body(prior),
+        }
+        result = {**prior, "status": "MERGED", "merge_commit_sha": "d" * 40}
+        with (
+            patch.object(writer, "get_issue_comments", return_value=[comment]),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            writer.post_result("owner/repo", 12, result)
+        command = run_command.call_args.args[0]
+        self.assertIn("PATCH", command)
+        self.assertIn("repos/owner/repo/issues/comments/99", command)
+        self.assertNotIn("repos/owner/repo/issues/12/comments", command)
+
+    def test_result_post_creates_comment_when_no_prior_result_exists(self):
+        result = {
+            "request_id": "create-tag-research-methods-01",
+            "payload_sha256": PAYLOAD_SHA,
+            "status": "MERGE_PENDING",
+        }
+        with (
+            patch.object(writer, "get_issue_comments", return_value=[]),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            writer.post_result("owner/repo", 12, result)
+        command = run_command.call_args.args[0]
+        self.assertIn("POST", command)
+        self.assertIn("repos/owner/repo/issues/12/comments", command)
+
     def test_terminal_success_requires_a_merge_commit_sha(self):
         with (
             patch.object(writer, "post_result") as post_result,
