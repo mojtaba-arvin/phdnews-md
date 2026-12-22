@@ -405,7 +405,8 @@ def run_content_cli(request: dict[str, Any]) -> str:
         json.dump(build_cli_payload(request), handle, ensure_ascii=False, indent=2)
         input_path = handle.name
 
-    command = ["python3", "scripts/phdnews_content.py", request["operation"]]
+    cli_operation = "update" if request["operation"] == "repair" else request["operation"]
+    command = ["python3", "scripts/phdnews_content.py", cli_operation]
     if request["operation"] == "create":
         command.extend(["--type", request["type"]])
     else:
