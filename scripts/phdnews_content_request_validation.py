@@ -260,6 +260,9 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
         {"author_ids": author_ids}, records, "author_ids", "author"
     )
     errors.extend(found)
+    author_refs, found = _reference_aliases_from_items(record, records, {"author"})
+    groups["author"].extend(author_refs)
+    errors.extend(found)
 
     for field, expected_type in (
         ("category_ids", "category"),
@@ -269,6 +272,9 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
         values, found = _reference_groups({field: record.get(field) or []}, records, field, expected_type)
         groups["taxonomy"].extend(values)
         errors.extend(found)
+    taxonomy_refs, found = _reference_aliases_from_items(record, records, {"category", "tag", "topic"})
+    groups["taxonomy"].extend(taxonomy_refs)
+    errors.extend(found)
 
     related, found = _reference_aliases_from_items(
         record, records, {"article", "discussion_entry", "relationship"}
