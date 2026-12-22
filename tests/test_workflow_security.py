@@ -25,6 +25,7 @@ class WorkflowSecurityTests(unittest.TestCase):
 
     def test_policy_workflow_uses_read_only_token_and_pinned_actions(self):
         content = (ROOT / ".github/workflows/policy.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", content)
         self.assertIn("contents: read", content)
         self.assertNotIn("contents: write", content)
         self.assertNotIn("issues: write", content)
@@ -62,6 +63,7 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
         self.assertNotIn("github.event.pull_request.head.ref ==", database)
+        self.assertIn("workflow_dispatch:", database)
         self.assertIn("github.event_name == 'pull_request'", database)
         self.assertIn("github.event_name == 'workflow_dispatch'", database)
         self.assertIn("github.ref != 'refs/heads/main'", database)
