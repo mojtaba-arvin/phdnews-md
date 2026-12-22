@@ -247,6 +247,12 @@ def _seo_expected(record: dict, records: dict):
         if isinstance(image_id, str) and image_id:
             aliases, error = _reference_group(image_id, "media_asset", f"seo.{group}.image_id", records)
             expected[f"{group}.image"] = f"UNRESOLVED:{image_id}" if error else aliases[0]
+    breadcrumbs = seo.get("breadcrumbs") or []
+    if breadcrumbs:
+        expected["breadcrumbs"] = " | ".join(
+            f"{item.get('label', '')} — {item.get('url', '')}"
+            for item in breadcrumbs if isinstance(item, dict)
+        )
     return expected
 
 
