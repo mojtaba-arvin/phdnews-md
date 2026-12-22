@@ -23,6 +23,7 @@ REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.s
 REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
 RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
+STATUS_LABELS = ("status:received", "status:processing", "status:validation-failed", "status:ready", "status:merged", "status:blocked")
 WORKFLOWS = ("canonical-database.yml", "policy.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
@@ -271,6 +272,27 @@ def get_issue_comments(repository: str, issue_number: int) -> list[dict[str, Any
             elif isinstance(page, dict):
                 comments.append(page)
     return comments
+
+
+def set_issue_status(repository: str, issue_number: int, status: str) -> None:
+    label = f"status:{status}"
+    if label not in STATUS_LABELS:
+        raise RequestError(f"unknown content request status: {status}")
+    current = gh_json(
+        ["issue", "view", str(issue_number), "--repo", repository, "--json", "labels"]
+    )
+    existing = {
+        str(item.get("name"))
+        for item in (current.get("labels", []) if isinstance(current, dict) else [])
+        if isinstance(item, dict) and item.get("name")
+    }
+    remove = [item for item in STATUS_LABELS if item in existing and item != label]
+    if label in existing and not remove:
+        return
+    command = ["gh", "issue", "edit", str(issue_number), "--repo", repository, "--add-label", label]
+    for item in remove:
+        command.extend(["--remove-label", item])
+    run_command(command)
 
 
 def find_prior_result(comments: list[dict[str, Any]], request_id: str) -> dict[str, Any] | None:
@@ -897,6 +919,7 @@ def main() -> int:
         return 0
 
     request_id = request["request_id"]
+    set_issue_status(repository, issue_number, "processing")
     payload_sha256 = canonical_payload_sha256(request)
     branch = build_branch_name(issue_number, request_id)
     expected_base = request["expected_base_sha"]
@@ -933,10 +956,12 @@ def main() -> int:
     )
     if decision == "done":
         if prior_result and prior_result.get("status") == "MERGED":
+            set_issue_status(repository, issue_number, "merged")
             close_tracking_issue(repository, issue_number)
         print(f"Request {request_id} already has a terminal result")
         return 0
     if decision == "conflict":
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
@@ -972,6 +997,7 @@ def main() -> int:
                 "message": "the idempotent request is merged and verified on main",
             },
         )
+        set_issue_status(repository, issue_number, "merged")
         close_tracking_issue(repository, issue_number)
         return 0
 
@@ -992,6 +1018,7 @@ def main() -> int:
         )
         return 0
     if observed_main != expected_base:
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
@@ -1011,6 +1038,7 @@ def main() -> int:
     try:
         validate_request_target_type(request)
     except RequestError as error:
+        set_issue_status(repository, issue_number, "validation-failed")
         post_result(
             repository,
             issue_number,
@@ -1065,6 +1093,7 @@ def main() -> int:
             return 0
 
         checks, final_head = run_required_checks(repository, branch, expected_base)
+        set_issue_status(repository, issue_number, "ready")
         if get_main_sha() != expected_base:
             raise RequestError("main advanced while pull request checks were running")
         merge_result = request_auto_merge_and_wait(
@@ -1096,7 +1125,10 @@ def main() -> int:
             result["merge_commit_sha"] = merge_result["merge_commit_sha"]
         post_result(repository, issue_number, result)
         if merge_result["status"] == "MERGED":
+            set_issue_status(repository, issue_number, "merged")
             close_tracking_issue(repository, issue_number)
+        else:
+            set_issue_status(repository, issue_number, "ready")
         return 0
     except RequestError as error:
         message = str(error).lower()
@@ -1127,6 +1159,7 @@ def main() -> int:
         )
         return 0
     except (ValidationFailure, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        set_issue_status(repository, issue_number, "validation-failed")
         details = str(error)
         if isinstance(error, subprocess.CalledProcessError):
             details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-3000:] or str(error)
@@ -1146,6 +1179,7 @@ def main() -> int:
         )
         return 0
     except Exception as error:
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
