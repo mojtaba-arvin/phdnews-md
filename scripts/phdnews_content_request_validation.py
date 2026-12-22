@@ -377,7 +377,7 @@ def _validate_multi_field(key: str, value: str, groups: list[list[str]], errors:
             )
     for entry in entries:
         normalized_entry = _normalize(entry)
-        if not any(alias and (alias in normalized_entry or normalized_entry in alias) for alias in all_aliases):
+        if not any(alias and alias in normalized_entry for alias in all_aliases):
             errors.append(
                 f"{heading} contains {entry!r}, which does not match a canonical payload value. "
                 "Use the resolved record name, URL, filename, or metadata from the payload."
