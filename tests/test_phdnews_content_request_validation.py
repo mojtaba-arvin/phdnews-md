@@ -65,6 +65,7 @@ class ContentRequestValidationTests(unittest.TestCase):
             "operation": "create",
             "type": "article",
             "publication_intent": "draft",
+            "request_summary": "A concise summary",
             "record": {
                 "type": "article",
                 "title": "Test article",
@@ -210,6 +211,7 @@ class ContentRequestValidationTests(unittest.TestCase):
             "type": "article",
             "id": "article:related",
             "publication_intent": "update_existing_publication",
+            "request_summary": "Update summary for the existing article.",
             "existing_reference": "Wrong title",
             "patch": {"summary": "Updated summary"},
         }
@@ -218,7 +220,7 @@ class ContentRequestValidationTests(unittest.TestCase):
             "entity": "Article",
             "content_title": "Related article",
             "locale": "",
-            "summary": "Updated summary",
+            "summary": "Update summary for the existing article.",
             "markdown_body": "",
             "author": "",
             "taxonomy": "",
