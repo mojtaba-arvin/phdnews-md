@@ -1,0 +1,240 @@
+from __future__ import annotations
+
+import unittest
+
+from scripts import phdnews_content_request_preview as preview
+from scripts import phdnews_content_request_validation as validation
+
+
+def form_body(fields):
+    sections = []
+    for key, heading in validation.FORM_FIELDS.items():
+        value = fields.get(key, "") or "_No response_"
+        sections.append(f"### {heading}\n\n{value}")
+    return "\n\n".join(sections)
+
+
+class ContentRequestValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.body = (
+            "## Main content\n\n"
+            "A [source](https://example.com/source) and "
+            "![hero](phdnews://media/hero)."
+        )
+        self.records = {
+            "author:ada": (
+                {"type": "author", "name": "Ada Lovelace", "slug": "ada"},
+                "database/records/authors/ada.json",
+                "",
+            ),
+            "category:science": (
+                {"type": "category", "name": "Science"},
+                "database/records/taxonomy/science.json",
+                "",
+            ),
+            "media_asset:hero": (
+                {
+                    "type": "media_asset",
+                    "title": "Hero image",
+                    "original_filename": "hero.jpg",
+                    "asset_path": "assets/media/hero.jpg",
+                    "source_url": "https://example.com/hero.jpg",
+                    "alt_text": "Hero alt",
+                    "caption": "Hero caption",
+                    "rights": {"permission_status": "verified"},
+                },
+                "database/records/media/hero.json",
+                "",
+            ),
+            "article:related": (
+                {"type": "article", "title": "Related article", "slug": "related"},
+                "database/records/articles/related.json",
+                "",
+            ),
+            "source_record:source1": (
+                {
+                    "type": "source_record",
+                    "title": "Source Example",
+                    "uri_locator": "https://example.com/source",
+                },
+                "database/records/sources/source1.json",
+                "",
+            ),
+        }
+        self.request = {
+            "operation": "create",
+            "type": "article",
+            "publication_intent": "draft",
+            "record": {
+                "type": "article",
+                "title": "Test article",
+                "locale": "en",
+                "summary": "A concise summary",
+                "author_ids": ["author:ada"],
+                "category_ids": ["category:science"],
+                "media_ids": ["media_asset:hero"],
+                "source_ids": [
+                    {
+                        "source": "publisher",
+                        "namespace": "id",
+                        "value": "123",
+                        "locator": "https://example.com/source",
+                    }
+                ],
+                "references": [
+                    {"target_type": "article", "target_id": "article:related"},
+                    {"target_type": "source_record", "target_id": "source_record:source1"},
+                ],
+                "seo": {
+                    "title": "SEO title",
+                    "meta_description": "SEO description",
+                    "canonical_url": "https://phdnews.ir/test",
+                    "open_graph": {
+                        "title": "OG title",
+                        "description": "OG description",
+                        "image_id": "media_asset:hero",
+                    },
+                    "twitter": {
+                        "title": "TW title",
+                        "description": "TW description",
+                        "image_id": "media_asset:hero",
+                    },
+                },
+            },
+            "body": self.body,
+        }
+        self.fields = {
+            "operation": "Create",
+            "entity": "Article",
+            "content_title": "Test article",
+            "locale": "en",
+            "summary": "A concise summary",
+            "markdown_body": self.body,
+            "author": "Ada Lovelace",
+            "taxonomy": "Science",
+            "related_content": "Related article",
+            "media": "hero.jpg\nHero alt\nHero caption\nverified",
+            "sources": "Source Example\nhttps://example.com/source",
+            "seo": (
+                "title: SEO title\n"
+                "description: SEO description\n"
+                "canonical_url: https://phdnews.ir/test\n"
+                "open_graph.title: OG title\n"
+                "open_graph.description: OG description\n"
+                "open_graph.image: Hero image\n"
+                "twitter.title: TW title\n"
+                "twitter.description: TW description\n"
+                "twitter.image: Hero image"
+            ),
+            "publication_intent": "Draft",
+            "existing_reference": "",
+            "validation_expectation": "",
+        }
+
+    def test_exact_issue_form_projection_passes(self):
+        errors = validation.validate_issue_form_payload(
+            form_body(self.fields), self.request, self.records
+        )
+        self.assertEqual(errors, [])
+
+    def test_mismatched_fields_return_actionable_field_errors(self):
+        fields = dict(self.fields)
+        fields["content_title"] = "Different title"
+        fields["publication_intent"] = "Ready for publication"
+        errors = validation.validate_issue_form_payload(
+            form_body(fields), self.request, self.records
+        )
+        self.assertTrue(any("Human-readable title or name" in error for error in errors))
+        self.assertTrue(any("Publication intent" in error for error in errors))
+
+    def test_markdown_body_cannot_reuse_a_form_heading(self):
+        body = form_body(self.fields) + "\n\n### Author\n\nA heading inside the article."
+        _, errors = validation.parse_issue_form_fields(body)
+        self.assertTrue(any("appears more than once" in error for error in errors))
+
+    def test_legacy_issue_without_form_headings_is_not_reinterpreted(self):
+        fields, errors = validation.parse_issue_form_fields("A legacy issue body.")
+        self.assertIsNone(fields)
+        self.assertEqual(errors, [])
+
+    def test_preview_includes_per_link_and_media_validation(self):
+        rendered = preview.render_preview(self.request, self.records)
+        self.assertIn("Link and media validation", rendered)
+        self.assertIn("syntax-valid; not fetched", rendered)
+        self.assertIn("Hero image", rendered)
+        self.assertIn("resolved", rendered)
+
+    def test_unsafe_link_fails_before_preview(self):
+        request = dict(self.request)
+        request["body"] = "A [bad link](javascript:alert(1))."
+        rows, errors = validation.build_link_media_validation_rows(request, self.records)
+        self.assertTrue(errors)
+        self.assertTrue(any(row["status"] == "error" for row in rows))
+        with self.assertRaises(preview.PreviewError):
+            preview.render_preview(request, self.records)
+
+    def test_unresolved_typed_media_reference_fails(self):
+        request = dict(self.request)
+        request["body"] = "![missing](phdnews://media/missing)."
+        _, errors = validation.build_link_media_validation_rows(request, self.records)
+        self.assertTrue(any("does not resolve" in error for error in errors))
+
+    def test_external_image_url_is_rejected(self):
+        request = dict(self.request)
+        request["body"] = "![remote](https://example.com/remote.jpg)."
+        _, errors = validation.build_link_media_validation_rows(request, self.records)
+        self.assertTrue(errors)
+
+    def test_restricted_media_rights_block_publication(self):
+        records = dict(self.records)
+        asset, path, body = records["media_asset:hero"]
+        restricted = dict(asset)
+        restricted["rights"] = {"permission_status": "restricted"}
+        records["media_asset:hero"] = (restricted, path, body)
+        _, errors = validation.build_link_media_validation_rows(self.request, records)
+        self.assertTrue(any("restricted rights" in error for error in errors))
+
+    def test_unknown_media_rights_are_visible_as_warning(self):
+        records = dict(self.records)
+        asset, path, body = records["media_asset:hero"]
+        unverified = dict(asset)
+        unverified["rights"] = {"permission_status": "unknown"}
+        records["media_asset:hero"] = (unverified, path, body)
+        rows, errors = validation.build_link_media_validation_rows(self.request, records)
+        self.assertEqual(errors, [])
+        self.assertTrue(any(row["kind"] == "media" and row["status"] == "warning" for row in rows))
+
+    def test_update_requires_existing_reference_matching_canonical_record(self):
+        request = {
+            "operation": "update",
+            "type": "article",
+            "id": "article:related",
+            "publication_intent": "update_existing_publication",
+            "existing_reference": "Wrong title",
+            "patch": {"summary": "Updated summary"},
+        }
+        fields = {
+            "operation": "Update",
+            "entity": "Article",
+            "content_title": "Related article",
+            "locale": "",
+            "summary": "Updated summary",
+            "markdown_body": "",
+            "author": "",
+            "taxonomy": "",
+            "related_content": "",
+            "media": "",
+            "sources": "",
+            "seo": "",
+            "publication_intent": "Update existing publication",
+            "existing_reference": "Wrong title",
+            "validation_expectation": "",
+        }
+        errors = validation.validate_issue_form_payload(
+            form_body(fields), request, self.records
+        )
+        self.assertTrue(any("does not identify the canonical target record" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
