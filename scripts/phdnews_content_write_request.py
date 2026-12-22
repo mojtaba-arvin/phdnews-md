@@ -780,7 +780,6 @@ def main() -> int:
     comment_id = str(comment.get("id", "unknown"))
     try:
         request = parse_request_comment(str(comment.get("body", "")))
-        validate_request_target_type(request)
     except RequestError as error:
         post_result(
             repository,
@@ -894,6 +893,24 @@ def main() -> int:
                 "expected_base_sha": expected_base,
                 "observed_main_sha": observed_main,
                 "message": "main no longer matches expected_base_sha; submit a new request_id against the current main SHA",
+            },
+        )
+        return 0
+
+    try:
+        validate_request_target_type(request)
+    except RequestError as error:
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "REJECTED",
+                "issue_number": issue_number,
+                "branch": branch,
+                "expected_base_sha": expected_base,
+                "message": str(error)[:1000],
             },
         )
         return 0
