@@ -145,6 +145,25 @@ class ContentDeleteTests(unittest.TestCase):
                 writes.command_delete(args, content)
         self.assertTrue(path.exists())
 
+    def test_physical_delete_rejects_mismatched_approval_digest(self):
+        path = self.save(self.record("tag:target", name="Target"))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({"approval": {
+            "confirm_physical_delete": True,
+            "approval_comment_id": "123",
+            "approved_by_id": "6056661",
+            "request_id": "delete-tag-target-01",
+            "payload_sha256": "d" * 64,
+            "expected_base_sha": "a" * 40,
+        }}), encoding="utf-8")
+        args = self.args("tag:target", path, "physical", payload)
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ):
+            with self.assertRaisesRegex(content.ContentError, "separate owner-authored"):
+                writes.command_delete(args, content)
+        self.assertTrue(path.exists())
+
     def test_physical_delete_removes_only_unreferenced_record_after_approval(self):
         path = self.save(self.record("tag:target", name="Target"))
         payload = self.root / "approval.json"
