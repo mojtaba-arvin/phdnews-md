@@ -158,6 +158,14 @@ class ContentRequestValidationTests(unittest.TestCase):
         self.assertTrue(any("Human-readable title or name" in error for error in errors))
         self.assertTrue(any("Publication intent" in error for error in errors))
 
+    def test_markdown_body_parity_is_case_and_content_sensitive(self):
+        fields = dict(self.fields)
+        fields["markdown_body"] = self.body.replace("Main content", "main content")
+        errors = validation.validate_issue_form_payload(
+            form_body(fields), self.request, self.records
+        )
+        self.assertTrue(any("Complete Markdown content" in error for error in errors))
+
     def test_content_issue_requires_current_form_when_requested(self):
         errors = validation.validate_issue_form_payload(
             "A manually rewritten body with no form fields.",
