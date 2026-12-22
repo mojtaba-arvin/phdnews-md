@@ -317,6 +317,50 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertEqual(result["status"], "MERGE_PENDING")
         self.assertNotIn("merge_commit_sha", result)
 
+    def test_auto_merge_refuses_stale_head_before_enabling_merge(self):
+        with (
+            patch.object(
+                writer,
+                "get_pull_request_state",
+                return_value={"state": "OPEN", "headRefOid": "d" * 40},
+            ),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            with self.assertRaisesRegex(writer.RequestError, "head changed"):
+                writer.request_auto_merge_and_wait("owner/repo", 12, "c" * 40)
+        run_command.assert_not_called()
+
+    def test_issue_closure_retries_transient_failure(self):
+        failure = writer.subprocess.CompletedProcess(
+            args=["gh"], returncode=1, stdout="", stderr="temporary API failure"
+        )
+        success = writer.subprocess.CompletedProcess(
+            args=["gh"], returncode=0, stdout="", stderr=""
+        )
+        with (
+            patch.object(writer, "run_command", side_effect=[failure, success]) as run_command,
+            patch.object(writer.time, "sleep"),
+        ):
+            writer.close_tracking_issue("owner/repo", 12)
+        self.assertEqual(run_command.call_count, 2)
+
+    def test_status_transition_removes_old_status_labels_only(self):
+        with (
+            patch.object(writer, "gh_json", return_value={"labels": [
+                {"name": "status:processing"},
+                {"name": "status:received"},
+                {"name": "content:create"},
+            ]}),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            writer.set_issue_status("owner/repo", 12, "ready")
+        command = run_command.call_args.args[0]
+        self.assertIn("status:ready", command)
+        self.assertIn("status:processing", command)
+        self.assertIn("status:received", command)
+        self.assertIn("content:create", command)
+        self.assertIn("--remove-label", command)
+
     def test_tracking_issue_closes_only_with_completed_reason(self):
         with patch.object(
             writer,
