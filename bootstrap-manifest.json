@@ -146,9 +146,9 @@
     "components": {
       "github-repository-bootstrap": {
         "repository": "mojtaba-arvin/github-repository-bootstrap",
-        "version": "0.2.7",
+        "version": "0.2.11",
         "channel": "stable",
-        "commit": "73e176bd89e9c6360dbf396d7230e7016e0aac31",
+        "commit": "9aa3abcc471951965655fdf8c7ce7956b0830350",
         "contracts": {
           "manifest_schemas": [
             2
@@ -311,9 +311,7 @@
         "owner": "repository-owned"
       },
       ".agents/skills/README.md": {
-        "owner": "bootstrap-managed",
-        "sha256": "67d63ed918397e2c7b25844e6612bad02d078e713e348468d5b2e9fab1e99181",
-        "source_path": ".agents/skills/README.md"
+        "owner": "repository-owned"
       },
       ".agents/skills/fast-code-review/SKILL.md": {
         "owner": "bootstrap-managed",
@@ -680,8 +678,8 @@
   "applied_state": {
     "status": "APPLIED",
     "source_repository": "mojtaba-arvin/github-repository-bootstrap",
-    "source_commit": "7004bd60698fdb575a26720dfd09a1871d97d3a5",
-    "destination_base_sha": "596cd5e140cf632cba4c8842444b6d504aeeec99",
+    "source_commit": "d6a3224b288fbc5ee1afef74d691b22894589c59",
+    "destination_base_sha": "57ab72f750b2ba953ca44c915c43ff0ab7d2e2d2",
     "operations": [
       {
         "path": ".agents/skills/README.md",
