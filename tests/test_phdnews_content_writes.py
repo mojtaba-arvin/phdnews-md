@@ -28,7 +28,6 @@ class GenericRecordWriteTests(unittest.TestCase):
             patch.object(content, "CONTENT", self.records),
             patch.object(content, "RELATIONSHIPS", self.relationships),
             patch.object(content, "SCHEMAS", content.SCHEMAS),
-            patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/test")),
         ]
         for item in self.patchers:
             item.start()
@@ -48,6 +47,10 @@ class GenericRecordWriteTests(unittest.TestCase):
         path = self.root / name
         path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return str(path)
+
+    def run_write(self, function, args):
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/test")):
+            return function(args, content)
 
     def test_record_path_maps_every_supported_record_family(self):
         self.assertEqual(set(writes.RECORD_FOLDERS), set(content.SCHEMA_FILES) - {"relationship"})
@@ -120,7 +123,7 @@ class GenericRecordWriteTests(unittest.TestCase):
             input=self.input_file("create.json", payload),
         )
         with contextlib.redirect_stdout(io.StringIO()):
-            writes.command_create(args, content)
+            self.run_write(writes.command_create, args)
         created = self.records / "taxonomy" / "tags" / "new-tag.md"
         self.assertTrue(created.is_file())
         saved, body = content.parse_document(created)
@@ -136,7 +139,7 @@ class GenericRecordWriteTests(unittest.TestCase):
         }
         args.input = self.input_file("duplicate.json", duplicate)
         with self.assertRaisesRegex(content.ContentError, "duplicate tag.slug"):
-            writes.command_create(args, content)
+            self.run_write(writes.command_create, args)
         self.assertFalse((self.records / "taxonomy" / "tags" / "duplicate.md").exists())
 
     def test_create_rejects_missing_provenance_without_writing(self):
@@ -149,7 +152,7 @@ class GenericRecordWriteTests(unittest.TestCase):
             input=self.input_file("invalid.json", payload),
         )
         with self.assertRaises(content.ContentError):
-            writes.command_create(args, content)
+            self.run_write(writes.command_create, args)
         self.assertFalse((self.records / "taxonomy" / "tags" / "missing-provenance.md").exists())
 
     def test_update_preserves_provenance_and_rejects_immutable_fields(self):
@@ -164,7 +167,7 @@ class GenericRecordWriteTests(unittest.TestCase):
             input=self.input_file("update.json", {"patch": {"name": "After"}}),
         )
         with contextlib.redirect_stdout(io.StringIO()):
-            writes.command_update(args, content)
+            self.run_write(writes.command_update, args)
         updated, _body = content.parse_document(path)
         self.assertEqual(updated["name"], "After")
         self.assertEqual(updated["provenance"], self.provenance())
@@ -174,7 +177,7 @@ class GenericRecordWriteTests(unittest.TestCase):
         args.input = self.input_file("immutable.json", {"patch": {"provenance": self.provenance()}})
         args.expected_record_sha256 = None
         with self.assertRaisesRegex(content.ContentError, "immutable identity/provenance"):
-            writes.command_update(args, content)
+            self.run_write(writes.command_update, args)
         self.assertEqual(path.read_bytes(), original)
 
     def test_update_rejects_stale_record_sha_and_dangling_typed_reference(self):
@@ -219,7 +222,7 @@ class GenericRecordWriteTests(unittest.TestCase):
         )
         original = path.read_bytes()
         with self.assertRaisesRegex(content.ContentError, "not stored at its canonical path"):
-            writes.command_update(args, content)
+            self.run_write(writes.command_update, args)
         self.assertEqual(path.read_bytes(), original)
 
     def test_write_context_rejects_stale_base_main_branch_and_dirty_tree(self):
