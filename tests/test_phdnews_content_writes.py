@@ -198,7 +198,7 @@ class GenericRecordWriteTests(unittest.TestCase):
         )
         original_tag = tag_path.read_bytes()
         with self.assertRaisesRegex(content.ContentError, "stale record"):
-            writes.command_update(stale, content)
+            self.run_write(writes.command_update, stale)
         self.assertEqual(tag_path.read_bytes(), original_tag)
 
         dangling = argparse.Namespace(
@@ -207,7 +207,7 @@ class GenericRecordWriteTests(unittest.TestCase):
         )
         original_article = article_path.read_bytes()
         with self.assertRaises(content.ContentError):
-            writes.command_update(dangling, content)
+            self.run_write(writes.command_update, dangling)
         self.assertEqual(article_path.read_bytes(), original_article)
 
     def test_update_rejects_noncanonical_existing_path(self):
