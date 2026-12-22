@@ -562,19 +562,39 @@ def _iter_url_values(value, prefix="record"):
             yield from _iter_url_values(child, f"{prefix}[{index}]")
 
 
+CURRENT_RECORDS = {}
+
+
 def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set):
     reason = content_security.validate_url_destination(url)
+    detail = "External reachability is not checked by this workflow."
     if reason:
         errors.add(f"{field} URL {url!r} is invalid ({reason}).")
         status = "error"
+    elif url.startswith("phdnews://"):
+        path = url.split("://", 1)[1].split("#", 1)[0]
+        kind, _, identifier = path.partition("/")
+        expected_type = {"media": "media_asset"}.get(kind, kind)
+        aliases, error = _reference_group(f"{expected_type}:{identifier}", expected_type, field, CURRENT_RECORDS)
+        if error:
+            errors.add(f"{field} typed reference {url!r} does not resolve.")
+            status = "error"
+        elif "image" in field.casefold() and kind != "media":
+            errors.add(f"{field} image reference must target a media_asset.")
+            status = "error"
+        else:
+            status = "resolved"
+            detail = aliases[0]
     else:
         status = "syntax-valid; not fetched" if urlsplit(url).scheme in {"http", "https"} else "syntax-valid"
     _add_row(rows, seen, {
-        "kind": "source" if "source" in field.casefold() or "locator" in field.casefold() else "link",
+        "kind": "media" if "image" in field.casefold() else (
+            "source" if "source" in field.casefold() or "locator" in field.casefold() else "link"
+        ),
         "field": field,
         "reference": url,
         "status": status,
-        "detail": "External reachability is not checked by this workflow.",
+        "detail": detail,
     })
 
 
@@ -582,6 +602,8 @@ def build_link_media_validation_rows(request: dict, records: dict):
     """Return per-link/per-media rows and fail-closed errors before any branch is created."""
     record, _, body = _effective_record(request, records)
     record_type = request.get("type") or record.get("type") or ""
+    global CURRENT_RECORDS
+    CURRENT_RECORDS = records
     rows: list[dict] = []
     errors: set[str] = set()
     seen = set()
