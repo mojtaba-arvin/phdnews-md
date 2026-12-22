@@ -1089,6 +1089,7 @@ def main() -> int:
                     "message": "the idempotent request is merged and verified on main",
                 },
             )
+            set_issue_status(repository, issue_number, "merged")
             close_tracking_issue(repository, issue_number)
             return 0
 
@@ -1142,6 +1143,11 @@ def main() -> int:
             latest_main = get_main_sha()
         except Exception:
             latest_main = None
+        set_issue_status(
+            repository,
+            issue_number,
+            "blocked" if status in {"STALE_BASE", "CONFLICT"} else "validation-failed",
+        )
         post_result(
             repository,
             issue_number,
@@ -1159,7 +1165,11 @@ def main() -> int:
         )
         return 0
     except (ValidationFailure, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
-        set_issue_status(repository, issue_number, "validation-failed")
+        set_issue_status(
+            repository,
+            issue_number,
+            "validation-failed" if isinstance(error, ValidationFailure) else "blocked",
+        )
         details = str(error)
         if isinstance(error, subprocess.CalledProcessError):
             details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-3000:] or str(error)
