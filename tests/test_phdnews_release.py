@@ -28,6 +28,14 @@ def item(identity, kind, body="", **fields):
 
 
 class ReleaseBuildTests(unittest.TestCase):
+    def test_database_release_workflow_fails_closed_when_release_is_not_immutable(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "database-release.yml").read_text(encoding="utf-8")
+        self.assertIn("gh release create", workflow)
+        self.assertIn("--jq .immutable", workflow)
+        self.assertIn('if [ "$immutable" != "true" ]; then', workflow)
+        self.assertIn("Ensure repository immutable releases are enabled before publishing.", workflow)
+
     def test_release_cli_starts_when_invoked_as_a_script(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run(
