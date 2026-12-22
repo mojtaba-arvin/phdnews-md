@@ -504,6 +504,30 @@ def result_comment_body(result: dict[str, Any]) -> str:
 
 def post_result(repository: str, issue_number: int, result: dict[str, Any]) -> None:
     body = result_comment_body(result)
+    request_id = result.get("request_id")
+    comments = get_issue_comments(repository, issue_number)
+    existing: list[dict[str, Any]] = []
+    for comment in comments:
+        user = comment.get("user") or {}
+        if user.get("login") != "github-actions[bot]":
+            continue
+        prior = parse_result_comment(str(comment.get("body", "")))
+        if prior and prior.get("request_id") == request_id and comment.get("id"):
+            existing.append(comment)
+    if existing:
+        target = max(existing, key=lambda item: str(item.get("created_at", "")))
+        run_command(
+            [
+                "gh",
+                "api",
+                f"repos/{repository}/issues/comments/{target['id']}",
+                "--method",
+                "PATCH",
+                "-f",
+                f"body={body}",
+            ]
+        )
+        return
     run_command(
         [
             "gh",
