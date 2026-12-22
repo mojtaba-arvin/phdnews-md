@@ -13,7 +13,7 @@ OPERATIONS = {
     "Create": "content:create",
     "Update": "content:update",
     "Repair": "content:repair",
-    "Archive (logical deletion — pending Issue #326)": "content:delete",
+    "Archive (logical deletion)": "content:delete",
 }
 ENTITIES = {
     "Article": "entity:article",
