@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
 REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
-RESULT_TERMINAL = {"PR_OPENED", "ALREADY_EXISTS", "ALREADY_MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
+RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
 WORKFLOWS = ("canonical-database.yml", "policy.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
@@ -626,6 +626,108 @@ def run_required_checks(repository: str, branch: str, expected_base_sha: str) ->
     return canonical_runs + [policy_run], final_head
 
 
+def get_pull_request_state(repository: str, pr_number: int) -> dict[str, Any]:
+    value = gh_json(
+        [
+            "pr",
+            "view",
+            str(pr_number),
+            "--repo",
+            repository,
+            "--json",
+            "state,headRefOid,mergedAt,mergeCommit,url,number",
+        ]
+    )
+    if not isinstance(value, dict):
+        raise ValidationFailure("GitHub did not return pull request merge state")
+    return value
+
+
+def request_auto_merge_and_wait(
+    repository: str,
+    pr_number: int,
+    expected_head_sha: str,
+    *,
+    timeout_seconds: int = 1800,
+) -> dict[str, Any]:
+    current = get_pull_request_state(repository, pr_number)
+    state = str(current.get("state", "")).upper()
+    if state == "MERGED":
+        merge_commit = current.get("mergeCommit") or {}
+        merge_sha = merge_commit.get("oid")
+        if not merge_sha:
+            raise ValidationFailure("merged pull request is missing its merge commit SHA")
+        return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha}
+    if state != "OPEN":
+        raise RequestError("pull request is no longer open and was not merged")
+    if current.get("headRefOid") != expected_head_sha:
+        raise RequestError("pull request head changed before auto-merge could be enabled")
+
+    # GitHub remains the merge authority: never use --admin or bypass required checks.
+    run_command(
+        [
+            "gh",
+            "pr",
+            "merge",
+            str(pr_number),
+            "--repo",
+            repository,
+            "--auto",
+            "--squash",
+        ]
+    )
+
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        current = get_pull_request_state(repository, pr_number)
+        state = str(current.get("state", "")).upper()
+        if state == "MERGED":
+            if current.get("headRefOid") and current.get("headRefOid") != expected_head_sha:
+                raise ValidationFailure("pull request head changed while GitHub was merging it")
+            merge_commit = current.get("mergeCommit") or {}
+            merge_sha = merge_commit.get("oid")
+            if not merge_sha:
+                raise ValidationFailure("merged pull request is missing its merge commit SHA")
+            return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha}
+        if state != "OPEN":
+            raise RequestError("pull request closed before auto-merge completed")
+        if current.get("headRefOid") != expected_head_sha:
+            raise ValidationFailure("pull request head changed while auto-merge was pending")
+        time.sleep(5)
+
+    return {
+        "status": "MERGE_PENDING",
+        "head_sha": expected_head_sha,
+        "message": "GitHub auto-merge was enabled; required checks or merge-queue processing remain pending.",
+    }
+
+
+def close_tracking_issue(repository: str, issue_number: int) -> None:
+    last_error = ""
+    for attempt in range(3):
+        result = run_command(
+            [
+                "gh",
+                "issue",
+                "close",
+                str(issue_number),
+                "--repo",
+                repository,
+                "--reason",
+                "completed",
+            ],
+            check=False,
+        )
+        if result.returncode == 0:
+            return
+        last_error = ((result.stdout or "") + "\n" + (result.stderr or "")).strip()
+        if "already closed" in last_error.lower():
+            return
+        if attempt < 2:
+            time.sleep(2)
+    raise ValidationFailure(f"merged request Issue could not be closed: {last_error[-1000:]}")
+
+
 def create_or_resume_request(
     repository: str,
     issue_number: int,
@@ -830,6 +932,8 @@ def main() -> int:
         existing_branch_metadata=branch_metadata,
     )
     if decision == "done":
+        if prior_result and prior_result.get("status") == "MERGED":
+            close_tracking_issue(repository, issue_number)
         print(f"Request {request_id} already has a terminal result")
         return 0
     if decision == "conflict":
@@ -848,20 +952,27 @@ def main() -> int:
         return 0
 
     if existing_pr and str(existing_pr.get("state", "")).upper() == "MERGED":
+        merged_state = get_pull_request_state(repository, int(existing_pr["number"]))
+        merge_commit = merged_state.get("mergeCommit") or {}
+        merge_sha = merge_commit.get("oid")
+        if not merge_sha:
+            raise ValidationFailure("merged pull request is missing its merge commit SHA")
         post_result(
             repository,
             issue_number,
             {
                 "request_id": request_id,
                 "payload_sha256": payload_sha256,
-                "status": "ALREADY_MERGED",
+                "status": "MERGED",
                 "issue_number": issue_number,
                 "branch": branch,
                 "pr_number": existing_pr.get("number"),
                 "pr_url": existing_pr.get("url"),
-                "message": "the idempotent request already has a merged pull request",
+                "merge_commit_sha": merge_sha,
+                "message": "the idempotent request is merged and verified on main",
             },
         )
+        close_tracking_issue(repository, issue_number)
         return 0
 
     try:
@@ -929,45 +1040,63 @@ def main() -> int:
         if get_main_sha() != expected_base:
             raise RequestError("main advanced after pull request creation")
         if str(pr.get("state", "")).upper() == "MERGED":
+            merged_state = get_pull_request_state(repository, int(pr["number"]))
+            merge_commit = merged_state.get("mergeCommit") or {}
+            merge_sha = merge_commit.get("oid")
+            if not merge_sha:
+                raise ValidationFailure("merged pull request is missing its merge commit SHA")
             post_result(
                 repository,
                 issue_number,
                 {
                     "request_id": request_id,
                     "payload_sha256": payload_sha256,
-                    "status": "ALREADY_MERGED",
+                    "status": "MERGED",
                     "issue_number": issue_number,
                     "branch": branch,
                     "pr_number": pr.get("number"),
                     "pr_url": pr.get("url"),
+                    "merge_commit_sha": merge_sha,
                     "attempt": attempt,
-                    "message": "the idempotent request already has a merged pull request",
+                    "message": "the idempotent request is merged and verified on main",
                 },
             )
+            close_tracking_issue(repository, issue_number)
             return 0
 
         checks, final_head = run_required_checks(repository, branch, expected_base)
         if get_main_sha() != expected_base:
             raise RequestError("main advanced while pull request checks were running")
-        post_result(
+        merge_result = request_auto_merge_and_wait(
             repository,
-            issue_number,
-            {
-                "request_id": request_id,
-                "payload_sha256": payload_sha256,
-                "status": "PR_OPENED",
-                "issue_number": issue_number,
-                "branch": branch,
-                "record_path": record_path,
-                "pr_number": pr.get("number"),
-                "pr_url": pr.get("url"),
-                "expected_base_sha": expected_base,
-                "head_sha": final_head,
-                "checks": checks,
-                "attempt": attempt,
-                "message": "pull request created or resumed; canonical database and repository policy checks passed",
-            },
+            int(pr["number"]),
+            final_head,
         )
+        result = {
+            "request_id": request_id,
+            "payload_sha256": payload_sha256,
+            "status": merge_result["status"],
+            "issue_number": issue_number,
+            "branch": branch,
+            "record_path": record_path,
+            "record_id": request_record_id(request),
+            "pr_number": pr.get("number"),
+            "pr_url": pr.get("url"),
+            "expected_base_sha": expected_base,
+            "head_sha": final_head,
+            "checks": checks,
+            "attempt": attempt,
+            "message": (
+                "pull request merged after GitHub required checks passed"
+                if merge_result["status"] == "MERGED"
+                else merge_result["message"]
+            ),
+        }
+        if merge_result.get("merge_commit_sha"):
+            result["merge_commit_sha"] = merge_result["merge_commit_sha"]
+        post_result(repository, issue_number, result)
+        if merge_result["status"] == "MERGED":
+            close_tracking_issue(repository, issue_number)
         return 0
     except RequestError as error:
         message = str(error).lower()
