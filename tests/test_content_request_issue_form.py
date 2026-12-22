@@ -22,7 +22,7 @@ class ContentRequestIssueFormTests(unittest.TestCase):
         operation = next(item for item in self.form["body"] if item.get("id") == "operation")
         self.assertEqual(
             operation["attributes"]["options"],
-            ["Create", "Update", "Repair", "Archive (logical deletion)"],
+            ["Create", "Update", "Repair", "Archive (logical deletion — pending Issue #326)"],
         )
         self.assertNotIn("Physical delete", operation["attributes"]["options"])
 
