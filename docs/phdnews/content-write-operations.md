@@ -125,10 +125,113 @@ commands remain available, but now also require **--expected-base-sha**.
 **update-article** additionally requires **--expected-sha256**. These commands
 use the same guarded validation path; article slugs remain immutable.
 
+## Issue-linked pull-request workflow
+
+The repository-local workflow in `.github/workflows/content-write-v1.yml`
+accepts a strict request comment on an **open issue**. Only a comment authored
+by the repository owner is processed; pull-request comments and comments from
+other actors are ignored. The first line must be exactly
+`content-write:v1`. The JSON body is validated by
+`schemas/phdnews/content-write-request-v1.schema.json`.
+
+A request cannot select a repository, branch, ref, or destination path. The
+workflow derives the issue-scoped branch and canonical path, and requires
+`expected_base_sha` to equal the live `main` SHA before it starts and again
+before it pushes or opens a PR.
+
+### Create request
+
+~~~text
+content-write:v1
+{
+  "request_id": "create-tag-research-methods-01",
+  "operation": "create",
+  "expected_base_sha": "<current-40-character-lowercase-main-sha>",
+  "type": "tag",
+  "record": {
+    "id": "tag:research-methods",
+    "type": "tag",
+    "schema_version": 1,
+    "name": "Research methods",
+    "slug": "research-methods",
+    "provenance": {
+      "origin": "editorial",
+      "recorded_at": "2026-12-22T00:00:00Z"
+    }
+  }
+}
+~~~
+
+### Update request
+
+~~~text
+content-write:v1
+{
+  "request_id": "update-tag-research-methods-01",
+  "operation": "update",
+  "expected_base_sha": "<current-40-character-lowercase-main-sha>",
+  "type": "tag",
+  "id": "tag:research-methods",
+  "expected_record_sha256": "<optional-64-character-record-file-sha256>",
+  "patch": {
+    "name": "Research methods and practice"
+  }
+}
+~~~
+
+The request schema rejects unknown top-level properties, including caller-
+supplied paths, branch names, repository names, and refs. Create requests carry
+a complete record. Update requests carry a stable ID and a patch. The optional
+`expected_record_sha256` adds per-record optimistic concurrency on top of the
+required main-commit check. A `body` string may be supplied for Markdown-backed
+records; when omitted on update, the current body is preserved.
+
+### Execution and checks
+
+1. The workflow verifies the owner actor, open issue, request schema, and
+   deterministic payload hash.
+2. It creates `feat/issue-<number>-content-write-<request_id>` from the exact
+   expected main SHA and invokes the guarded CLI with a temporary input file
+   outside the repository.
+3. It validates the canonical database, runs the complete test suite, checks
+   the branch and commit-message policies, and confirms that the request commit
+   changes only the derived canonical record path.
+4. It pushes the feature branch and opens a PR with `Refs #<issue-number>`.
+   It never writes to `main`, closes the issue, or enables auto-merge.
+5. Because the PR is created with the workflow's scoped `GITHUB_TOKEN`, the
+   workflow explicitly dispatches `canonical-database.yml` and `policy.yml`
+   on the request branch. If canonical report generation advances the branch,
+   canonical validation is dispatched again on the final head; policy checks
+   then run against that same final head.
+6. A machine-readable `content-write-result:v1` issue comment is posted only
+   after the result is known.
+
+The writer uses only repository-local GitHub Actions and the built-in
+`GITHUB_TOKEN`; it does not depend on the Gateway, a PAT, or an external
+service. Write permissions are scoped to this owner-gated job.
+
+### Idempotency, retries, and terminal results
+
+The payload hash is computed from canonical JSON. The request ID is bound to
+that hash and to the expected base SHA.
+
+- Repeating the same request ID and payload returns the existing result.
+- Reusing a request ID with a different payload is a `CONFLICT`.
+- If a branch push succeeded but PR creation failed, a retry verifies the
+  request metadata and resumes PR creation instead of writing a second record.
+- If the PR exists but the result comment was not posted, a retry discovers the
+  matching PR and resumes the checks/result path.
+- A `STALE_BASE` result is terminal for that request ID. Refresh the main SHA
+  and submit a new request ID; the workflow does not silently rebase a write.
+
+Result statuses are `PR_OPENED`, `ALREADY_MERGED`, `STALE_BASE`,
+`REJECTED`, `CONFLICT`, `VALIDATION_FAILED`, and `ERROR`. Validation and
+runner failures are recorded with diagnostics; retrying the same request ID
+and unchanged payload resumes from any verified branch or PR state.
+
 ## Pull-request boundary
 
-The CLI leaves a validated working-tree change on the feature branch. The
-change must still be reviewed by repository CI and delivered through a PR.
-It never writes to **main** or invokes GitHub APIs. The issue-linked PR creation,
-idempotency, and retry workflow remains a separate acceptance item under
-Issue #266; this document does not claim that workflow is already available.
+The local CLI leaves a validated working-tree change on a feature branch and
+never commits, pushes, opens a PR, or writes to **main**. The repository-local
+issue-comment workflow owns the separate GitHub API boundary: it creates the
+feature branch and PR, dispatches required checks, and records the result.
