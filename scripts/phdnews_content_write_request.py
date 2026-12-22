@@ -18,6 +18,7 @@ if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import phdnews_content as content_module
 from scripts import phdnews_content_request_preview as content_preview
+from scripts import phdnews_content_request_validation as request_validation
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
@@ -276,6 +277,16 @@ def publish_request_preview(
     live_issue = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
     live_body = live_issue.get("body") if isinstance(live_issue, dict) else issue_body
     current_body = str(live_body or "")
+    form_errors = request_validation.validate_issue_form_payload(current_body, request, records)
+    if form_errors:
+        details = "\n".join(f"- {error}" for error in form_errors[:8])
+        raise content_preview.PreviewError(
+            "Issue Form and machine payload do not match:\n"
+            + details
+            + "\nCorrect the named form field or payload value. A changed payload requires a new request_id "
+            "and the current expected_base_sha; retry the same request_id only when the payload SHA-256 is unchanged. "
+            "This check runs before branch creation."
+        )
     preview = content_preview.render_preview(request, records)
     updated_body = content_preview.replace_preview_block(current_body, preview)
     content_preview.verify_preview_block(updated_body, request, records)
