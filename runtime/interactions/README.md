@@ -80,3 +80,13 @@ The Node tests run through `tests/test_image_format_runtime.py` in the repositor
 - \`navigateToHeading\` preserves the source SharpNavigate distinction: navigate when the selected hash differs, otherwise open details and smoothly reposition the current heading.
 
 These are dependency-injected browser adapters. Node tests use deterministic DOM/observer fakes; they do not claim live browser or assistive-technology acceptance.
+
+
+## Responsive image rendering descriptors
+
+- `buildPictureDescriptor` maps the generic source `Picture` component: WebP/JPEG selection, the `(max-width: 1220px)` source entry, optional background color and CSS classes, explicit alt text, 640×360 defaults, and eager/lazy loading. Both descriptors default to the source components' initial `webpSupported=true` state; the host should pass the resolved feature-detection result when available. Both descriptors default to the source components' initial `webpSupported=true` state; the host should pass the resolved feature-detection result when available.
+- `buildPostPictureDescriptor` maps `PostPicture`: horizontal rendition as the `img` fallback, optional 640×640 square source at `(max-width: 460px)`, `post.it.alt || post.title`, `post.it.bc`, lazy loading, and the source 640×360 dimensions.
+- Horizontal and square renditions are selected independently. A missing horizontal WebP falls back to JPEG even when a square WebP exists; a post with no horizontal rendition remains unavailable.
+- The emitted MIME type follows the selected format. This avoids the legacy generic `Picture` component's recorded WebP-as-JPEG source MIME mismatch.
+
+The descriptors are renderer-neutral. The host must render each descriptor as a native `picture` with its `sources` followed by the `img`. Node tests validate descriptor behavior, not actual browser media-query selection or visual layout.
