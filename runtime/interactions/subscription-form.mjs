@@ -26,10 +26,11 @@ export function buildSubscriptionFormDescriptor({ actionUrl, email } = {}) {
 
 export function createSubscriptionModalController(initiallyOpen = false) {
   let isOpen = Boolean(initiallyOpen);
+  function getState() {
+    return { isOpen };
+  }
   return {
-    getState() {
-      return { isOpen };
-    },
+    getState,
     open() {
       isOpen = true;
       return getState();
