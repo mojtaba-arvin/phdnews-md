@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import unittest
+from unittest.mock import patch
 
 from scripts import phdnews_content_write_request as writer
 
@@ -75,6 +76,27 @@ class ContentWriteRequestTests(unittest.TestCase):
         request["record"]["type"] = "article"
         with self.assertRaisesRegex(writer.RequestError, "must match"):
             writer.validate_request(request)
+
+    def test_update_type_must_match_existing_canonical_record(self):
+        records = {"tag:research-methods": ({"type": "tag"}, None, None)}
+        with patch.object(writer.content_module, "load_dataset", return_value=(records, [])):
+            writer.validate_request_target_type(update_request())
+            wrong_type = update_request()
+            wrong_type["type"] = "article"
+            with self.assertRaisesRegex(writer.RequestError, "does not match"):
+                writer.validate_request_target_type(wrong_type)
+
+    def test_update_target_must_exist_and_dataset_must_be_valid(self):
+        with patch.object(writer.content_module, "load_dataset", return_value=({}, [])):
+            with self.assertRaisesRegex(writer.RequestError, "does not exist"):
+                writer.validate_request_target_type(update_request())
+        with patch.object(writer.content_module, "load_dataset", return_value=({}, ["bad record"])):
+            with self.assertRaisesRegex(writer.RequestError, "cannot be safely indexed"):
+                writer.validate_request_target_type(update_request())
+
+    def test_create_target_type_check_does_not_read_existing_dataset(self):
+        with patch.object(writer.content_module, "load_dataset", side_effect=AssertionError("unexpected read")):
+            writer.validate_request_target_type(create_request())
 
     def test_create_cannot_supply_update_only_fields(self):
         request = create_request()
