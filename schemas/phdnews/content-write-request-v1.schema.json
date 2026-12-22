@@ -22,7 +22,8 @@
       "type": "string",
       "enum": [
         "create",
-        "update"
+        "update",
+        "repair"
       ]
     },
     "expected_base_sha": {
@@ -113,7 +114,7 @@
       "if": {
         "properties": {
           "operation": {
-            "const": "update"
+            "enum": ["update", "repair"]
           }
         },
         "required": [
