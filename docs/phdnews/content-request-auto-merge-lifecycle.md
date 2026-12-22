@@ -14,7 +14,7 @@ The issue-linked content writer must not stop at an open PR after validation. Th
 
 ## Merge authority and safety
 
-Automatic merge currently covers create, update, and repair requests. Logical archive remains gated by Issue #326 until its canonical tombstone/reference-integrity contract is implemented; physical deletion is never part of this writer.
+Automatic merge covers create, update, repair, and logical archive requests. Logical archive is a guarded update that sets the canonical envelope status to `archived`, preserving the record and all references. Physical deletion and inbound-reference removal remain separately gated by Issue #326 and are never part of this writer.
 
 - The writer uses GitHub's native `gh pr merge --auto --squash` flow after canonical database and repository policy validation.
 - GitHub branch protection, required status checks, and any merge queue remain authoritative. The writer never uses `--admin`, force-push, or a protection bypass.
