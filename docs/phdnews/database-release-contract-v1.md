@@ -40,7 +40,7 @@ Protect `database-channels` with a repository ruleset: disallow force-push and d
 ## Promotion, rollback, and consumers
 
 - Pushes to `main` run canonical validation, the full repository suite, consumer conformance tests, release-policy tests, and deterministic snapshot generation.
-- A successful run creates or byte-verifies the SHA-addressed GitHub Release, updates `preview`, and updates `production` only when production eligibility is true.
+- A successful run creates or byte-verifies the SHA-addressed GitHub Release, requires the Release API to report `immutable: true`, then updates `preview` and updates `production` only when production eligibility is true.
 - Manual `promote` and `rollback` operations require an existing `db-<sha>` release, verify both assets, require the source commit to be an ancestor of current `main`, and enforce production eligibility.
 - Rollback changes only a channel pointer to a previously validated immutable release. It does not rebuild or mutate the old release.
 - A consumer owns its own schedule (for example, hourly). It resolves the channel pointer at build start, pins the resulting release identity for that build, verifies digests and supported schema versions, and builds only that snapshot.
