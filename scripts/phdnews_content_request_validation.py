@@ -730,7 +730,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
             "status": "resolved", "detail": source_id,
         })
         for url_field, url in _iter_url_values(source_record, prefix=f"references[{index}]"):
-            _validate_url_field(url_field, url, rows, seen, errors)
+            _validate_url_field(url_field, url, rows, seen, errors, records)
 
     for url_field, url in _iter_url_values(record):
         _validate_url_field(url_field, url, rows, seen, errors)
