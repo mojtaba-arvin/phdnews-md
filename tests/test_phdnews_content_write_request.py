@@ -229,7 +229,22 @@ class ContentWriteRequestTests(unittest.TestCase):
             "conflict",
         )
 
-    def test_terminal_result_is_not_replayed(self):
+    def test_merged_result_is_terminal(self):
+        self.assertEqual(
+            writer.idempotency_decision(
+                request_id="create-tag-research-methods-01",
+                payload_sha256=PAYLOAD_SHA,
+                expected_base_sha=BASE_SHA,
+                prior_result={
+                    "request_id": "create-tag-research-methods-01",
+                    "payload_sha256": PAYLOAD_SHA,
+                    "status": "MERGED",
+                },
+            ),
+            "done",
+        )
+
+    def test_pr_opened_result_resumes_matching_existing_pr(self):
         self.assertEqual(
             writer.idempotency_decision(
                 request_id="create-tag-research-methods-01",
@@ -240,9 +255,81 @@ class ContentWriteRequestTests(unittest.TestCase):
                     "payload_sha256": PAYLOAD_SHA,
                     "status": "PR_OPENED",
                 },
+                existing_pr_metadata=metadata(),
             ),
-            "done",
+            "existing_pr",
         )
+
+    def test_merge_pending_result_resumes_matching_existing_pr(self):
+        self.assertEqual(
+            writer.idempotency_decision(
+                request_id="create-tag-research-methods-01",
+                payload_sha256=PAYLOAD_SHA,
+                expected_base_sha=BASE_SHA,
+                prior_result={
+                    "request_id": "create-tag-research-methods-01",
+                    "payload_sha256": PAYLOAD_SHA,
+                    "status": "MERGE_PENDING",
+                },
+                existing_pr_metadata=metadata(),
+            ),
+            "existing_pr",
+        )
+
+    def test_auto_merge_uses_github_checks_without_admin_or_branch_deletion(self):
+        open_pr = {"state": "OPEN", "headRefOid": "c" * 40}
+        merged_pr = {
+            "state": "MERGED",
+            "headRefOid": "c" * 40,
+            "mergeCommit": {"oid": "d" * 40},
+        }
+        with (
+            patch.object(writer, "get_pull_request_state", side_effect=[open_pr, merged_pr]),
+            patch.object(writer, "run_command") as run_command,
+            patch.object(writer.time, "monotonic", side_effect=[0, 1]),
+            patch.object(writer.time, "sleep"),
+        ):
+            result = writer.request_auto_merge_and_wait(
+                "owner/repo", 12, "c" * 40, timeout_seconds=30
+            )
+        self.assertEqual(result["status"], "MERGED")
+        self.assertEqual(result["merge_commit_sha"], "d" * 40)
+        command = run_command.call_args.args[0]
+        self.assertIn("--auto", command)
+        self.assertIn("--squash", command)
+        self.assertNotIn("--admin", command)
+        self.assertNotIn("--delete-branch", command)
+
+    def test_auto_merge_pending_does_not_claim_success(self):
+        with (
+            patch.object(
+                writer,
+                "get_pull_request_state",
+                return_value={"state": "OPEN", "headRefOid": "c" * 40},
+            ),
+            patch.object(writer, "run_command"),
+            patch.object(writer.time, "monotonic", side_effect=[0, 1801]),
+            patch.object(writer.time, "sleep"),
+        ):
+            result = writer.request_auto_merge_and_wait(
+                "owner/repo", 12, "c" * 40, timeout_seconds=1800
+            )
+        self.assertEqual(result["status"], "MERGE_PENDING")
+        self.assertNotIn("merge_commit_sha", result)
+
+    def test_tracking_issue_closes_only_with_completed_reason(self):
+        with patch.object(
+            writer,
+            "run_command",
+            return_value=writer.subprocess.CompletedProcess(
+                args=["gh"], returncode=0, stdout="", stderr=""
+            ),
+        ) as run_command:
+            writer.close_tracking_issue("owner/repo", 12)
+        command = run_command.call_args.args[0]
+        self.assertEqual(command[:3], ["gh", "issue", "close"])
+        self.assertIn("--reason", command)
+        self.assertIn("completed", command)
 
     def test_error_without_branch_or_pr_is_retryable(self):
         self.assertEqual(
