@@ -1,7 +1,7 @@
 # Submitting a PhDNews content request
 
 1. Open the **Content request** Issue form.
-2. Select create, update, repair, or reversible archive.
+2. Select create, update, or repair. Logical archive intake is marked as pending Issue #326 and must not be executed until that policy is merged.
 3. Describe the record by its human-readable title/name and known public URL. Do not look up or invent internal IDs.
 4. Provide the complete desired Markdown body when the record has one. Add author, taxonomy, related content, media, sources, SEO, and publication intent where applicable.
 5. Submit the Issue. Its body is the readable editorial request and history surface.
