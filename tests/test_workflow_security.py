@@ -62,9 +62,24 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", database)
         self.assertNotIn("github.event.pull_request.head.ref ==", database)
-        self.assertIn('if: github.event_name == \'pull_request\'', database)
+        self.assertIn("github.event_name == 'pull_request'", database)
+        self.assertIn("github.event_name == 'workflow_dispatch'", database)
+        self.assertIn("github.ref != 'refs/heads/main'", database)
         self.assertIn('git push origin "HEAD:${BRANCH_NAME}"', database)
         self.assertNotIn("pull_request_target", database)
+
+    def test_content_write_workflow_is_owner_gated_and_explicitly_scoped(self):
+        content_write = (ROOT / ".github/workflows/content-write-v1.yml").read_text(encoding="utf-8")
+        self.assertIn("permissions:\n  contents: read\n  issues: read", content_write)
+        self.assertEqual(content_write.count("contents: write"), 1)
+        self.assertEqual(content_write.count("issues: write"), 1)
+        self.assertEqual(content_write.count("pull-requests: write"), 1)
+        self.assertEqual(content_write.count("actions: write"), 1)
+        self.assertIn("github.event.issue.state == 'open'", content_write)
+        self.assertIn("github.event.comment.user.id == github.event.repository.owner.id", content_write)
+        self.assertIn("startsWith(github.event.comment.body, 'content-write:v1')", content_write)
+        self.assertNotIn("pull_request_target", content_write)
+        self.assertNotIn("secrets.", content_write)
 
 
 if __name__ == "__main__":
