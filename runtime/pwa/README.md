@@ -49,7 +49,7 @@ The original generated worker used Workbox 4.3.1, a content-hashed app bundle, a
 
 The original manifest pointed related_applications at the external original-host manifest. This local/self-hosted manifest uses the same-origin /manifest.webmanifest URL so the runtime has no hard dependency on the original host.
 
-The source manifest lists eight maskable icons. Their exact source blob identities are recorded below; the image bytes are not materialized in this repository yet, so installability is not claimed until the pinned source assets are copied and verified.
+The source manifest lists eight maskable icons. Their exact PNG bytes are now materialized under `runtime/pwa/ico/` from the pinned source commit. The PWA tests verify each file's Git blob SHA and pixel dimensions against the source asset inventory. Copy these files to `/ico/` when publishing the runtime at the web origin root. This completes the icon-asset prerequisite; browser/device installability and offline/update behavior still require deployment-level verification.
 
 | Size | Source asset path | Git blob SHA |
 |---:|---|---|
