@@ -53,3 +53,7 @@ Generic envelope references are validated against both target identity and targe
 ## Verification
 
 Run `make test` and `python3 scripts/phdnews_content.py validate`. The deletion tests cover logical retention, stale record digests, missing physical approval, typed/generic/Markdown inbound edges, and successful deletion only after a zero-reference read-back.
+
+## Verification coverage
+
+The logical-archive test matrix covers every configured record family in `RECORD_FOLDERS` and every typed relationship family in `RELATIONSHIP_ENDPOINTS`; it verifies that the record body remains intact and that inbound references are not rewritten. Physical-delete tests cover typed relationship endpoints, typed and generic references, reference cycles, `parent_ids`, and `phdnews://` Markdown links. The destructive path remains blocked until a separate owner-authored approval matches the exact request digest and expected base SHA.
