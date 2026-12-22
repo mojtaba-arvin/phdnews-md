@@ -796,7 +796,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 f"{field} media asset {content_preview.record_label(asset)!r} has restricted rights; "
                 "replace it or resolve the permission status before publication."
             )
-        elif permission not in {"verified", "cleared", "permitted", "licensed", "approved"}:
+        elif permission not in {"verified", "cleared", "permitted", "licensed", "approved", "not_applicable"}:
             status = "warning"
         else:
             status = "resolved"
@@ -863,7 +863,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
         rights = record.get("rights") if isinstance(record.get("rights"), dict) else {}
         permission = (rights.get("permission_status") or "unknown").casefold()
         status = "error" if permission in {"restricted", "prohibited", "denied"} else (
-            "resolved" if permission in {"verified", "cleared", "permitted", "licensed", "approved"} else "warning"
+            "resolved" if permission in {"verified", "cleared", "permitted", "licensed", "approved", "not_applicable"} else "warning"
         )
         if status == "error":
             errors.add("The media asset being created has restricted rights; resolve permission before publication.")
