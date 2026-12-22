@@ -749,6 +749,13 @@ def close_tracking_issue(repository: str, issue_number: int) -> None:
             time.sleep(2)
     raise ValidationFailure(f"merged request Issue could not be closed: {last_error[-1000:]}")
 
+def record_terminal_success(repository: str, issue_number: int, result: dict[str, Any]) -> None:
+    if result.get("status") != "MERGED" or not result.get("merge_commit_sha"):
+        raise ValidationFailure("terminal success requires a verified merge commit SHA")
+    post_result(repository, issue_number, result)
+    set_issue_status(repository, issue_number, "merged")
+    close_tracking_issue(repository, issue_number)
+
 
 def create_or_resume_request(
     repository: str,
@@ -982,7 +989,7 @@ def main() -> int:
         merge_sha = merge_commit.get("oid")
         if not merge_sha:
             raise ValidationFailure("merged pull request is missing its merge commit SHA")
-        post_result(
+        record_terminal_success(
             repository,
             issue_number,
             {
@@ -997,8 +1004,6 @@ def main() -> int:
                 "message": "the idempotent request is merged and verified on main",
             },
         )
-        set_issue_status(repository, issue_number, "merged")
-        close_tracking_issue(repository, issue_number)
         return 0
 
     try:
@@ -1073,7 +1078,7 @@ def main() -> int:
             merge_sha = merge_commit.get("oid")
             if not merge_sha:
                 raise ValidationFailure("merged pull request is missing its merge commit SHA")
-            post_result(
+            record_terminal_success(
                 repository,
                 issue_number,
                 {
@@ -1089,8 +1094,6 @@ def main() -> int:
                     "message": "the idempotent request is merged and verified on main",
                 },
             )
-            set_issue_status(repository, issue_number, "merged")
-            close_tracking_issue(repository, issue_number)
             return 0
 
         checks, final_head = run_required_checks(repository, branch, expected_base)
@@ -1124,11 +1127,10 @@ def main() -> int:
         }
         if merge_result.get("merge_commit_sha"):
             result["merge_commit_sha"] = merge_result["merge_commit_sha"]
-        post_result(repository, issue_number, result)
         if merge_result["status"] == "MERGED":
-            set_issue_status(repository, issue_number, "merged")
-            close_tracking_issue(repository, issue_number)
+            record_terminal_success(repository, issue_number, result)
         else:
+            post_result(repository, issue_number, result)
             set_issue_status(repository, issue_number, "ready")
         return 0
     except RequestError as error:
