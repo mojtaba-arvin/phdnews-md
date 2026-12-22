@@ -1,6 +1,7 @@
-.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check taxonomy-seo-promote taxonomy-seo-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate consumer-test consumer-project
+.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check taxonomy-seo-promote taxonomy-seo-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile taxonomy-payload-check database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate consumer-test consumer-project
 
 test:
+	python3 -m pip install --disable-pip-version-check -r requirements-test.txt
 	python3 -m unittest discover -s tests -v
 
 TAXONOMY_VALIDATION_REPORT ?= migration/reports/taxonomy-markdown-draft-validation.json
@@ -79,6 +80,10 @@ TAXONOMY_PAYLOAD_SOURCE_ROOT ?=
 taxonomy-payload-materialize:
 	@test -n "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" || (echo "Set TAXONOMY_PAYLOAD_SOURCE_ROOT to the pinned source checkout root" >&2; exit 2)
 	python3 scripts/materialize_taxonomy_route_payloads.py --source-root "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" --apply
+
+taxonomy-payload-check:
+	@test -n "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" || (echo "Set TAXONOMY_PAYLOAD_SOURCE_ROOT to the pinned source checkout root" >&2; exit 2)
+	python3 scripts/materialize_taxonomy_route_payloads.py --source-root "$(TAXONOMY_PAYLOAD_SOURCE_ROOT)" --check
 
 relationship-generate:
 	python3 scripts/generate_build_relationship_records.py
