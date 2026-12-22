@@ -562,10 +562,7 @@ def _iter_url_values(value, prefix="record"):
             yield from _iter_url_values(child, f"{prefix}[{index}]")
 
 
-CURRENT_RECORDS = {}
-
-
-def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set):
+def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set, records: dict):
     reason = content_security.validate_url_destination(url)
     detail = "External reachability is not checked by this workflow."
     if reason:
@@ -575,7 +572,7 @@ def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, error
         path = url.split("://", 1)[1].split("#", 1)[0]
         kind, _, identifier = path.partition("/")
         expected_type = {"media": "media_asset"}.get(kind, kind)
-        aliases, error = _reference_group(f"{expected_type}:{identifier}", expected_type, field, CURRENT_RECORDS)
+        aliases, error = _reference_group(f"{expected_type}:{identifier}", expected_type, field, records)
         if error:
             errors.add(f"{field} typed reference {url!r} does not resolve.")
             status = "error"
@@ -602,8 +599,6 @@ def build_link_media_validation_rows(request: dict, records: dict):
     """Return per-link/per-media rows and fail-closed errors before any branch is created."""
     record, _, body = _effective_record(request, records)
     record_type = request.get("type") or record.get("type") or ""
-    global CURRENT_RECORDS
-    CURRENT_RECORDS = records
     rows: list[dict] = []
     errors: set[str] = set()
     seen = set()
@@ -708,14 +703,14 @@ def build_link_media_validation_rows(request: dict, records: dict):
             "detail": f"rights={permission}; asset_path={asset.get('asset_path') or 'not recorded'}",
         })
         for url_field, url in _iter_url_values(asset, prefix=field):
-            _validate_url_field(url_field, url, rows, seen, errors)
+            _validate_url_field(url_field, url, rows, seen, errors, records)
 
     for index, item in enumerate(record.get("references") or []):
         if not isinstance(item, dict):
             continue
         if item.get("external") is True and isinstance(item.get("target_id"), str):
             _validate_url_field(
-                f"references[{index}].target_id", item["target_id"], rows, seen, errors
+                f"references[{index}].target_id", item["target_id"], rows, seen, errors, records
             )
             continue
         if item.get("target_type") != "source_record":
