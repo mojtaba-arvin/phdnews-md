@@ -228,8 +228,9 @@ class ContentRequestValidationTests(unittest.TestCase):
     def test_external_image_url_is_rejected(self):
         request = dict(self.request)
         request["body"] = "![remote](https://example.com/remote.jpg)."
-        _, errors = validation.build_link_media_validation_rows(request, self.records)
+        rows, errors = validation.build_link_media_validation_rows(request, self.records)
         self.assertTrue(errors)
+        self.assertTrue(any(row["kind"] == "media" and row["status"] == "error" for row in rows))
 
     def test_restricted_media_rights_block_publication(self):
         records = dict(self.records)
