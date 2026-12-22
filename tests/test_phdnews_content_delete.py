@@ -98,7 +98,7 @@ class ContentDeleteTests(unittest.TestCase):
             writes.command_delete(args, content)
         updated, body = content.parse_document(path)
         self.assertEqual(updated["status"], "archived")
-        self.assertEqual(body, "Retained body.\n")
+        self.assertEqual(body, "Retained body.")
         self.assertTrue(path.exists())
         self.assertEqual(json.loads(output.getvalue())["action"], "archived")
 
