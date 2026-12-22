@@ -11,6 +11,8 @@ Consumers must resolve a published channel to one immutable, validated database 
 - The snapshot and manifest are deterministic for the same source commit, publication policy, and consumer contract.
 - The manifest binds the full source commit SHA, schema/export/consumer/publication-policy versions, counts, publication eligibility, artifact size, and SHA-256 digest. Its structure is validated against `schemas/phdnews/database-release-manifest-v1.schema.json`; see [the example manifest](examples/database-release-manifest-v1.example.json).
 - A release tag is never reused for different bytes. The workflow verifies an existing tag byte-for-byte and refuses to overwrite a mismatch.
+- Repository-level GitHub immutable releases must be enabled. The publisher attaches both assets to a draft before publishing (the `gh release create` asset-upload flow), then reads back the Release API `immutable` field and fails before channel promotion unless it is `true`.
+- Existing releases published before immutable releases were enabled remain mutable unless republished. The currently active pre-setting snapshot is tracked separately in [Issue #340](https://github.com/mojtaba-arvin/phdnews-md/issues/340); its tag is protected by the `db-*` tag ruleset while that migration is assessed.
 - Consumers must verify both manifest and artifact digests, the exact source SHA, and schema compatibility before building.
 
 ## Public publication policy
@@ -38,7 +40,7 @@ Protect `database-channels` with a repository ruleset: disallow force-push and d
 ## Promotion, rollback, and consumers
 
 - Pushes to `main` run canonical validation, the full repository suite, consumer conformance tests, release-policy tests, and deterministic snapshot generation.
-- A successful run creates or byte-verifies the SHA-addressed GitHub Release, updates `preview`, and updates `production` only when production eligibility is true.
+- A successful run creates or byte-verifies the SHA-addressed GitHub Release, requires the Release API to report `immutable: true`, then updates `preview` and updates `production` only when production eligibility is true.
 - Manual `promote` and `rollback` operations require an existing `db-<sha>` release, verify both assets, require the source commit to be an ancestor of current `main`, and enforce production eligibility.
 - Rollback changes only a channel pointer to a previously validated immutable release. It does not rebuild or mutate the old release.
 - A consumer owns its own schedule (for example, hourly). It resolves the channel pointer at build start, pins the resulting release identity for that build, verifies digests and supported schema versions, and builds only that snapshot.

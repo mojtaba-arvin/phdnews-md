@@ -123,6 +123,12 @@ jobs:
               --title "PhDNews database $GITHUB_SHA" \
               --notes "Immutable, validated database snapshot. Source commit: $GITHUB_SHA. Draft and non-publishable records are excluded by publication policy v1."
           fi
+          immutable="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq .immutable)"
+          if [ "$immutable" != "true" ]; then
+            echo "::error::Release $tag is not immutable. Ensure repository immutable releases are enabled before publishing."
+            exit 1
+          fi
+          echo "Verified immutable GitHub Release: $tag"
 
       - name: Promote the new snapshot to preview and production when eligible
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish')
