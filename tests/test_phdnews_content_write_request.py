@@ -42,6 +42,14 @@ def update_request():
     }
 
 
+def repair_request():
+    request = update_request()
+    request["request_id"] = "repair-tag-research-methods-01"
+    request["operation"] = "repair"
+    request["patch"] = {"name": "Repaired research methods"}
+    return request
+
+
 def metadata(request_id="create-tag-research-methods-01", payload_sha=PAYLOAD_SHA, base=BASE_SHA):
     return {
         "request_id": request_id,
@@ -51,9 +59,18 @@ def metadata(request_id="create-tag-research-methods-01", payload_sha=PAYLOAD_SH
 
 
 class ContentWriteRequestTests(unittest.TestCase):
-    def test_request_schema_accepts_create_and_update(self):
+    def test_request_schema_accepts_create_update_and_repair(self):
         self.assertEqual(writer.validate_request(create_request())["operation"], "create")
         self.assertEqual(writer.validate_request(update_request())["operation"], "update")
+        self.assertEqual(writer.validate_request(repair_request())["operation"], "repair")
+        self.assertEqual(
+            writer.commit_subject(repair_request()),
+            "fix(database): repair tag research-methods",
+        )
+        self.assertEqual(
+            writer.build_cli_payload(repair_request()),
+            {"patch": {"name": "Repaired research methods"}},
+        )
 
     def test_request_schema_rejects_untrusted_destination_fields(self):
         request = create_request()
