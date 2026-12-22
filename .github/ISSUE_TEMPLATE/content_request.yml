@@ -1,0 +1,138 @@
+name: Content request
+description: Request a canonical PhDNews content create, update, repair, or archive operation.
+title: "content: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the editorial result in ordinary language. Do not provide internal record IDs, repository paths, branch names, or credentials. The full article body below is the human-readable Issue preview. The owner-authorized `content-write:v1` payload remains the machine execution contract and must be generated from this same request data; do not hand-author a second, divergent copy. Physical deletion is intentionally excluded and requires the separate high-risk authorization defined by Issue #326.
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Content operation
+      description: Choose the intended reversible or routine operation.
+      options:
+        - Create
+        - Update
+        - Repair
+        - Archive (logical deletion)
+    validations:
+      required: true
+  - type: dropdown
+    id: entity
+    attributes:
+      label: Content type
+      options:
+        - Article
+        - Author
+        - Media asset
+        - Category, tag, or topic
+        - Discussion entry
+        - Relationship
+        - Site or presentation configuration
+    validations:
+      required: true
+  - type: input
+    id: content_title
+    attributes:
+      label: Human-readable title or name
+      description: Use the existing title/name for updates and repairs.
+      placeholder: Research methods for doctoral applicants
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Locale
+      description: BCP 47 locale when known (for example fa-IR or en).
+      placeholder: fa-IR
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and intended outcome
+      description: State what should exist or change and why.
+      placeholder: A concise summary of the requested editorial change.
+    validations:
+      required: true
+  - type: textarea
+    id: markdown_body
+    attributes:
+      label: Complete Markdown content
+      description: Provide the complete desired article or record body, not a fragment. For non-article records, describe the complete intended content where applicable.
+      placeholder: |
+        ## Introduction
+
+        Write the complete content here.
+      render: markdown
+    validations:
+      required: false
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Human-readable author name; leave blank when not applicable.
+    validations:
+      required: false
+  - type: textarea
+    id: taxonomy
+    attributes:
+      label: Categories, tags, and topics
+      description: Use readable names, one per line. Do not invent canonical IDs.
+    validations:
+      required: false
+  - type: textarea
+    id: related_content
+    attributes:
+      label: Related content
+      description: List readable titles and known canonical URLs. Unknown URLs must be left blank rather than guessed.
+    validations:
+      required: false
+  - type: textarea
+    id: media
+    attributes:
+      label: Media, captions, alt text, and provenance
+      description: Include only known asset URLs or source references. State rights/provenance when known; do not invent URLs or licenses.
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: External sources
+      description: List source URLs and any attribution requirements.
+    validations:
+      required: false
+  - type: textarea
+    id: seo
+    attributes:
+      label: SEO metadata
+      description: Optional SEO title, description, canonical URL, and social metadata. Unknown values may be derived only when supported by the content and repository contract.
+    validations:
+      required: false
+  - type: dropdown
+    id: publication_intent
+    attributes:
+      label: Publication intent
+      options:
+        - Draft
+        - Ready for publication
+        - Update existing publication
+        - Archive
+    validations:
+      required: true
+  - type: input
+    id: existing_reference
+    attributes:
+      label: Existing record reference
+      description: For update, repair, or archive, provide a known public URL or current title. Do not enter internal IDs.
+    validations:
+      required: false
+  - type: textarea
+    id: validation_expectation
+    attributes:
+      label: Special validation or acceptance notes
+      description: Mention known references, constraints, or expected checks. Do not include secrets or personal data.
+    validations:
+      required: false
