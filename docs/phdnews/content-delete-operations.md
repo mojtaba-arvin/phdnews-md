@@ -48,7 +48,7 @@ A successful physical deletion retains its audit trail in the owner authorizatio
 
 ## Relationship integrity
 
-Generic envelope references are validated against both target identity and target type. Relationship endpoint checks remain type-specific. The physical-delete dependency scan includes every currently modeled inbound edge and fails closed if the canonical dataset cannot be indexed. Cyclic dependencies block deletion until their edges are explicitly repaired or removed through their own validated requests.
+Generic envelope references are validated against both target identity and target type. Relationship endpoint checks remain type-specific. The physical-delete dependency scan includes every currently modeled inbound edge and fails closed if the canonical dataset cannot be indexed. Cyclic dependencies block deletion until their edges are explicitly repaired or removed through their own validated requests. A `BLOCKED_REFERENCES` result is terminal for that request ID; after dependencies are repaired, submit a new request ID against the new main SHA. An `APPROVAL_REQUIRED` result is not terminal and can be resumed by its matching approval comment.
 
 ## Verification
 

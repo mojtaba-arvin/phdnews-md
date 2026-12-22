@@ -197,5 +197,52 @@ class ContentDeleteTests(unittest.TestCase):
         }))
 
 
+    def test_generic_references_require_matching_target_type(self):
+        target = self.record("tag:target", name="Target")
+        source = self.record(
+            "tag:source",
+            name="Source",
+            references=[{"target_id": "tag:target", "target_type": "article"}],
+        )
+        target_path = self.save(target)
+        source_path = self.save(source)
+        records = {
+            "tag:target": (target, target_path, ""),
+            "tag:source": (source, source_path, ""),
+        }
+        errors = content.validate_references(source, records, source_path)
+        self.assertTrue(any("has type tag, expected article" in error for error in errors))
+
+    def test_physical_delete_blocks_a_reference_cycle(self):
+        target = self.record(
+            "tag:target",
+            name="Target",
+            references=[{"target_id": "tag:source", "target_type": "tag"}],
+        )
+        source = self.record(
+            "tag:source",
+            name="Source",
+            references=[{"target_id": "tag:target", "target_type": "tag"}],
+        )
+        path = self.save(target)
+        self.save(source)
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({"approval": {
+            "confirm_physical_delete": True,
+            "approval_comment_id": "123",
+            "approved_by_id": "6056661",
+            "request_id": "delete-tag-target-01",
+            "payload_sha256": "c" * 64,
+            "expected_base_sha": "a" * 40,
+        }}), encoding="utf-8")
+        args = self.args("tag:target", path, "physical", payload)
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ):
+            with self.assertRaisesRegex(content.ContentError, "inbound references"):
+                writes.command_delete(args, content)
+        self.assertTrue(path.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
