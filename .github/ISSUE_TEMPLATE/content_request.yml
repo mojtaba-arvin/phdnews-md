@@ -108,7 +108,7 @@ body:
     id: seo
     attributes:
       label: SEO metadata
-      description: Optional SEO metadata using one key/value per line: title, description, canonical_url, open_graph.title, open_graph.description, open_graph.image, twitter.title, twitter.description, twitter.image. Unknown values must not be guessed.
+      description: Optional SEO metadata using one key/value per line: title, description, canonical_url, open_graph.title, open_graph.description, open_graph.image, twitter.title, twitter.description, twitter.image, breadcrumbs. Do not include generated structured_data_raw; it remains machine-owned.
     validations:
       required: false
   - type: dropdown
