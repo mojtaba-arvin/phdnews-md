@@ -399,7 +399,7 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertIn("status:ready", command)
         self.assertIn("status:processing", command)
         self.assertIn("status:received", command)
-        self.assertIn("content:create", command)
+        self.assertNotIn("content:create", command)
         self.assertIn("--remove-label", command)
 
     def test_tracking_issue_closes_only_with_completed_reason(self):
