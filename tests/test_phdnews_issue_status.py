@@ -76,7 +76,7 @@ class ContentRequestIssueStatusTests(unittest.TestCase):
         self.assertIn("--remove-label", command)
         self.assertIn("content:update", command)
         self.assertIn("entity:author", command)
-        self.assertIn("status:processing", command)
+        self.assertNotIn("status:processing", command)
         self.assertNotIn("enhancement", command)
 
     def test_label_sync_is_idempotent(self):
