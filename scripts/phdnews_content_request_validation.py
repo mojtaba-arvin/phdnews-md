@@ -343,7 +343,7 @@ def _simple_expected(request: dict, record: dict, current: dict | None, body: st
         "entity": ENTITY_LABELS.get(record_type, ""),
         "content_title": content_preview.record_label(record),
         "locale": record.get("locale") or "",
-        "summary": record.get("summary") or record.get("description") or record.get("excerpt") or record.get("bio") or "",
+        "summary": request.get("request_summary") or "",
         "markdown_body": body or "",
         "publication_intent": PUBLICATION_INTENTS.get(request.get("publication_intent"), ""),
         "existing_reference": existing_reference,
