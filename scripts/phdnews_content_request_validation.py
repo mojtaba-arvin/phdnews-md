@@ -1,0 +1,628 @@
+"""Field parity and explicit link/media validation for GitHub content-request forms."""
+from __future__ import annotations
+
+import re
+import unicodedata
+from urllib.parse import urlsplit
+
+from scripts import content_security
+from scripts import phdnews_content as content_module
+from scripts import phdnews_content_request_preview as content_preview
+
+
+FORM_FIELDS = {
+    "operation": "Content operation",
+    "entity": "Content type",
+    "content_title": "Human-readable title or name",
+    "locale": "Locale",
+    "summary": "Summary and intended outcome",
+    "markdown_body": "Complete Markdown content",
+    "author": "Author",
+    "taxonomy": "Categories, tags, and topics",
+    "related_content": "Related content",
+    "media": "Media, captions, alt text, and provenance",
+    "sources": "External sources",
+    "seo": "SEO metadata",
+    "publication_intent": "Publication intent",
+    "existing_reference": "Existing public URL/title when applicable",
+    "validation_expectation": "Special validation or acceptance notes",
+}
+FIELD_ORDER = tuple(FORM_FIELDS)
+REQUIRED_FIELDS = {"operation", "entity", "content_title", "summary", "publication_intent"}
+OPERATION_LABELS = {
+    "create": "Create",
+    "update": "Update",
+    "repair": "Repair",
+    "archive": "Archive (logical deletion)",
+}
+ENTITY_LABELS = {
+    "article": "Article",
+    "author": "Author",
+    "media_asset": "Media asset",
+    "category": "Category, tag, or topic",
+    "tag": "Category, tag, or topic",
+    "topic": "Category, tag, or topic",
+    "discussion_entry": "Discussion entry",
+    "relationship": "Relationship",
+    "page_definition": "Site or presentation configuration",
+    "menu": "Site or presentation configuration",
+    "icon": "Site or presentation configuration",
+    "icon_map": "Site or presentation configuration",
+    "migration_exception": "Site or presentation configuration",
+    "design_token": "Site or presentation configuration",
+    "theme": "Site or presentation configuration",
+    "responsive_contract": "Site or presentation configuration",
+    "site_setting": "Site or presentation configuration",
+}
+PUBLICATION_INTENTS = {
+    "draft": "Draft",
+    "ready_for_publication": "Ready for publication",
+    "update_existing_publication": "Update existing publication",
+    "archive": "Archive",
+}
+MULTI_FIELDS = {"author", "taxonomy", "related_content", "media", "sources"}
+
+
+def _normalize(value: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", value or "").casefold().split())
+
+
+def _clean_form_value(value: str) -> str:
+    value = (value or "").strip()
+    if re.fullmatch(r"_?no response_?", value, re.IGNORECASE):
+        return ""
+    return value
+
+
+def parse_issue_form_fields(body: str) -> tuple[dict[str, str] | None, list[str]]:
+    """Parse known form headings while preserving ordinary Markdown headings."""
+    cleaned = re.sub(
+        r"(?ms)^<!-- phdnews-content-preview:v1 payload_sha256=[0-9a-f]{64} -->"
+        r".*?^<!-- /phdnews-content-preview:v1 -->\s*",
+        "",
+        body or "",
+    )
+    labels = {label: key for key, label in FORM_FIELDS.items()}
+    pattern = re.compile(
+        r"(?m)^### (?:" + "|".join(re.escape(label) for label in labels) + r")\s*$"
+    )
+    matches = list(pattern.finditer(cleaned))
+    if not matches:
+        return None, []
+
+    errors: list[str] = []
+    fields: dict[str, str] = {}
+    ordered_keys: list[str] = []
+    for index, match in enumerate(matches):
+        heading = match.group(0)[4:].strip()
+        key = labels[heading]
+        ordered_keys.append(key)
+        if key in fields:
+            errors.append(
+                f"{FORM_FIELDS[key]} appears more than once. A Markdown body heading "
+                "must not exactly reuse an Issue Form field heading; use a different "
+                "heading level or wording."
+            )
+            continue
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(cleaned)
+        fields[key] = _clean_form_value(cleaned[start:end])
+
+    if ordered_keys != sorted(ordered_keys, key=FIELD_ORDER.index):
+        errors.append("Issue Form sections are out of order; recreate the request from the current content-request template.")
+    missing = [key for key in FIELD_ORDER if key not in fields]
+    if missing:
+        labels_text = ", ".join(FORM_FIELDS[key] for key in missing)
+        errors.append(f"Current content-request form is incomplete; missing sections: {labels_text}.")
+    for key in REQUIRED_FIELDS:
+        if key in fields and not fields[key]:
+            errors.append(f"{FORM_FIELDS[key]} is required.")
+    return fields, errors
+
+
+def _entry_values(value: str) -> list[str]:
+    entries = []
+    for raw in (value or "").splitlines():
+        line = re.sub(r"^\s*[-*]\s+", "", raw).strip()
+        if not line:
+            continue
+        if "://" not in line and "," in line:
+            entries.extend(part.strip() for part in line.split(",") if part.strip())
+        else:
+            entries.append(line)
+    return entries
+
+
+def _record_entry(records: dict, record_id: str):
+    entry = records.get(record_id)
+    if not entry:
+        return None, ""
+    if isinstance(entry, tuple):
+        return entry[0], entry[2] if len(entry) > 2 else ""
+    return entry, ""
+
+
+def _effective_record(request: dict, records: dict):
+    operation = request.get("operation")
+    if operation == "create":
+        return dict(request.get("record") or {}), None, request.get("body") or ""
+    current, current_body = _record_entry(records, request.get("id", ""))
+    if current is None:
+        return {}, None, ""
+    target = dict(current)
+    target.update(request.get("patch") or {})
+    body = request.get("body") if "body" in request else current_body
+    return target, current, body or ""
+
+
+def _aliases(record: dict) -> list[str]:
+    values = []
+    for key in (
+        "title", "display_name", "name", "slug", "route", "url",
+        "public_url", "canonical_url", "permalink", "original_filename",
+        "source_url", "alt_text",
+    ):
+        value = record.get(key)
+        if isinstance(value, str) and value.strip():
+            values.append(value.strip())
+    label = content_preview.record_label(record)
+    if label:
+        values.insert(0, label)
+    return list(dict.fromkeys(values))
+
+
+def _reference_group(record_id: str, expected_type: str, field: str, records: dict):
+    try:
+        label = content_preview.resolve_reference(record_id, records, field, expected_type)
+    except content_preview.PreviewError as exc:
+        return [], str(exc)
+    record, _ = _record_entry(records, record_id)
+    if record is None:
+        return [], f"{field}: unresolved reference {record_id!r}"
+    return _aliases(record) or [label], None
+
+
+def _reference_groups(record: dict, records: dict, field: str, expected_type: str):
+    groups = []
+    errors = []
+    values = record.get(field) or []
+    if isinstance(values, str):
+        values = [values]
+    for record_id in values:
+        aliases, error = _reference_group(record_id, expected_type, field, records)
+        if error:
+            errors.append(error)
+        else:
+            groups.append(aliases)
+    return groups, errors
+
+
+def _reference_aliases_from_items(record: dict, records: dict, allowed_types: set[str]):
+    groups = []
+    errors = []
+    for index, item in enumerate(record.get("references") or []):
+        if not isinstance(item, dict):
+            errors.append(f"references[{index}]: expected an object")
+            continue
+        target_type = item.get("target_type")
+        target_id = item.get("target_id")
+        if target_type not in allowed_types or not isinstance(target_id, str):
+            continue
+        aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
+        if error:
+            errors.append(error)
+        else:
+            groups.append(aliases)
+    return groups, errors
+
+
+def _seo_expected(record: dict, records: dict):
+    seo = record.get("seo") or {}
+    if not isinstance(seo, dict):
+        return {}
+    expected = {}
+    for key in ("title", "meta_description", "canonical_url"):
+        value = seo.get(key)
+        if isinstance(value, str) and value.strip():
+            expected[key] = value.strip()
+    for group in ("open_graph", "twitter"):
+        nested = seo.get(group) or {}
+        if not isinstance(nested, dict):
+            continue
+        for key in ("title", "description"):
+            value = nested.get(key)
+            if isinstance(value, str) and value.strip():
+                expected[f"{group}.{key}"] = value.strip()
+        image_id = nested.get("image_id")
+        if isinstance(image_id, str) and image_id:
+            aliases, error = _reference_group(image_id, "media_asset", f"seo.{group}.image_id", records)
+            expected[f"{group}.image"] = f"UNRESOLVED:{image_id}" if error else aliases[0]
+    return expected
+
+
+def _expected_groups(request: dict, record: dict, records: dict, body: str):
+    groups: dict[str, list[list[str]]] = {key: [] for key in MULTI_FIELDS}
+    errors: list[str] = []
+
+    author_ids = record.get("author_ids") or []
+    if not author_ids and isinstance(record.get("author"), dict):
+        author_id = record["author"].get("author_id")
+        if author_id:
+            author_ids = [author_id]
+    groups["author"], found = _reference_groups(
+        {"author_ids": author_ids}, records, "author_ids", "author"
+    )
+    errors.extend(found)
+
+    for field, expected_type in (
+        ("category_ids", "category"),
+        ("tag_ids", "tag"),
+        ("topic_ids", "topic"),
+    ):
+        values, found = _reference_groups({field: record.get(field) or []}, records, field, expected_type)
+        groups["taxonomy"].extend(values)
+        errors.extend(found)
+
+    related, found = _reference_aliases_from_items(
+        record, records, {"article", "discussion_entry", "relationship"}
+    )
+    groups["related_content"].extend(related)
+    errors.extend(found)
+
+    media_ids = []
+    for field, target_id in content_module.reference_fields(record):
+        expected_type = content_module.EXPECTED_REFERENCE_TYPES.get(field)
+        if expected_type == "media_asset" or str(target_id).startswith("media_asset:"):
+            media_ids.append((field, target_id))
+    for index, item in enumerate(record.get("references") or []):
+        if isinstance(item, dict) and item.get("target_type") == "media_asset":
+            media_ids.append((f"references[{index}]", item.get("target_id")))
+    for match in re.finditer(r"phdnews://media/([A-Za-z0-9._-]+)", body or ""):
+        media_ids.append(("markdown_body", f"media_asset:{match.group(1)}"))
+    seen_media = set()
+    for field, media_id in media_ids:
+        if not isinstance(media_id, str) or media_id in seen_media:
+            continue
+        seen_media.add(media_id)
+        aliases, error = _reference_group(media_id, "media_asset", field, records)
+        if error:
+            errors.append(error)
+            continue
+        asset, _ = _record_entry(records, media_id)
+        aliases.extend(
+            value for value in (
+                asset.get("alt_text"), asset.get("caption"), asset.get("credit"),
+                (asset.get("rights") or {}).get("permission_status")
+                if isinstance(asset.get("rights"), dict) else None,
+            )
+            if isinstance(value, str) and value.strip()
+        )
+        groups["media"].append(list(dict.fromkeys(aliases)))
+
+    source_ids = record.get("source_ids") or []
+    values, found = _reference_groups({"source_ids": source_ids}, records, "source_ids", "source_record")
+    groups["sources"].extend(values)
+    errors.extend(found)
+    provenance = record.get("provenance") or {}
+    if isinstance(provenance, dict):
+        for key in ("source_url", "source_urls"):
+            value = provenance.get(key)
+            if isinstance(value, str) and value.strip():
+                groups["sources"].append([value.strip()])
+            elif isinstance(value, list):
+                groups["sources"].extend([[item.strip()] for item in value if isinstance(item, str) and item.strip()])
+
+    return groups, errors
+
+
+def _simple_expected(request: dict, record: dict, current: dict | None, body: str):
+    operation = request.get("operation")
+    record_type = request.get("type")
+    existing_reference = request.get("existing_reference") or ""
+    if operation == "create":
+        existing_reference = ""
+    return {
+        "operation": OPERATION_LABELS.get(operation, ""),
+        "entity": ENTITY_LABELS.get(record_type, ""),
+        "content_title": content_preview.record_label(record),
+        "locale": record.get("locale") or "",
+        "summary": record.get("summary") or record.get("description") or record.get("excerpt") or record.get("bio") or "",
+        "markdown_body": body or "",
+        "publication_intent": PUBLICATION_INTENTS.get(request.get("publication_intent"), ""),
+        "existing_reference": existing_reference,
+        "validation_expectation": request.get("reason") or "",
+    }
+
+
+def _validate_multi_field(key: str, value: str, groups: list[list[str]], errors: list[str]):
+    heading = FORM_FIELDS[key]
+    entries = _entry_values(value)
+    if not groups and not entries:
+        return
+    if groups and not entries:
+        errors.append(f"{heading} is empty, but the machine payload contains references for this field.")
+        return
+    if entries and not groups:
+        errors.append(f"{heading} contains values that are absent from the machine payload.")
+        return
+    normalized_text = _normalize(value)
+    all_aliases = [_normalize(alias) for group in groups for alias in group if alias]
+    for index, group in enumerate(groups):
+        aliases = [_normalize(alias) for alias in group if alias]
+        if aliases and not any(alias in normalized_text for alias in aliases):
+            errors.append(
+                f"{heading} is missing canonical reference #{index + 1} ({group[0]}). "
+                "Add its canonical ID to the request payload or correct the form field."
+            )
+    for entry in entries:
+        normalized_entry = _normalize(entry)
+        if not any(alias and (alias in normalized_entry or normalized_entry in alias) for alias in all_aliases):
+            errors.append(
+                f"{heading} contains {entry!r}, which does not match a canonical payload value. "
+                "Use the resolved record name, URL, filename, or metadata from the payload."
+            )
+    expected_urls = {
+        _normalize(alias)
+        for group in groups for alias in group
+        if isinstance(alias, str) and re.match(r"^https?://", alias, re.IGNORECASE)
+    }
+    for url in re.findall(r"https?://[^\s<>()]+", value or "", re.IGNORECASE):
+        if _normalize(url.rstrip(".,;")) not in expected_urls:
+            errors.append(
+                f"{heading} contains URL {url!r} that is not present in the canonical payload. "
+                "Correct the URL or add the matching canonical source/reference."
+            )
+
+
+def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -> list[str]:
+    """Return field-level parity errors; legacy non-form issues are not reinterpreted."""
+    fields, errors = parse_issue_form_fields(issue_body)
+    if fields is None:
+        return []
+    if errors:
+        return errors
+
+    record, current, body = _effective_record(request, records)
+    if not record:
+        return ["The request target could not be resolved for Issue Form reconciliation."]
+    simple = _simple_expected(request, record, current, body)
+    for key in (
+        "operation", "entity", "content_title", "locale", "summary", "markdown_body",
+        "publication_intent", "existing_reference", "validation_expectation",
+    ):
+        supplied = _normalize(fields.get(key, ""))
+        expected = _normalize(str(simple.get(key, "")))
+        if supplied != expected:
+            errors.append(
+                f"{FORM_FIELDS[key]} does not match the machine payload "
+                f"(form={fields.get(key, '')!r}, payload={simple.get(key, '')!r}). "
+                "Correct the Issue Form value or the corresponding request field."
+            )
+
+    groups, group_errors = _expected_groups(request, record, records, body)
+    errors.extend(group_errors)
+    for key in MULTI_FIELDS:
+        _validate_multi_field(key, fields.get(key, ""), groups.get(key, []), errors)
+
+    seo_expected = _seo_expected(record, records)
+    seo_text = fields.get("seo", "")
+    seo_lines = [line.strip().lstrip("-* ").strip() for line in seo_text.splitlines() if line.strip()]
+    if seo_expected and not seo_lines:
+        errors.append("SEO metadata is empty, but the machine payload contains SEO values.")
+    if seo_lines and not seo_expected:
+        errors.append("SEO metadata contains values absent from the machine payload.")
+    aliases = {
+        "description": "meta_description",
+        "canonical": "canonical_url",
+        "canonical_url": "canonical_url",
+        "og_title": "open_graph.title",
+        "open_graph_title": "open_graph.title",
+        "og_description": "open_graph.description",
+        "open_graph_description": "open_graph.description",
+        "twitter_title": "twitter.title",
+        "twitter_description": "twitter.description",
+        "og_image": "open_graph.image",
+        "twitter_image": "twitter.image",
+    }
+    seen_seo_keys = set()
+    for line in seo_lines:
+        key, separator, value = line.partition(":")
+        normalized_key = key.strip().casefold().replace(" ", "_")
+        normalized_key = aliases.get(normalized_key, normalized_key)
+        if not separator or normalized_key not in seo_expected:
+            errors.append(
+                f"SEO metadata line {line!r} has an unknown key. Use title, description, "
+                "canonical_url, open_graph.title/description/image, or twitter.title/description/image."
+            )
+            continue
+        seen_seo_keys.add(normalized_key)
+        if _normalize(value) != _normalize(seo_expected[normalized_key]):
+            errors.append(
+                f"SEO metadata key {key!r} does not match the canonical payload value. "
+                "Correct the key/value pair or update the request seo object."
+            )
+    for key in seo_expected:
+        if key not in seen_seo_keys:
+            errors.append(f"SEO metadata is missing {key} from the machine payload.")
+
+    operation = request.get("operation")
+    if operation in {"update", "repair", "archive"} and not request.get("existing_reference"):
+        errors.append("existing_reference is required for update, repair, and archive form requests.")
+    if operation == "create" and request.get("existing_reference"):
+        errors.append("existing_reference must be empty for create requests.")
+    if operation == "archive" and request.get("publication_intent") != "archive":
+        errors.append("Archive requests must use publication_intent=archive.")
+    if operation in {"update", "repair"} and request.get("publication_intent") == "archive":
+        errors.append("Update/repair requests cannot use publication_intent=archive.")
+    if operation == "create" and request.get("publication_intent") == "update_existing_publication":
+        errors.append("Create requests cannot use publication_intent=update_existing_publication.")
+    return errors
+
+
+def _markdown_destinations(body: str):
+    source = content_security._without_code(body or "")
+    definitions = {}
+    for match in content_security.REFERENCE_DEFINITION.finditer(source):
+        definitions[match.group(1).casefold()] = match.group(2) or match.group(3) or ""
+    destinations = []
+    for match in content_security.INLINE_LINK.finditer(source):
+        destinations.append((match.group(2) or match.group(3) or "", bool(match.group(1))))
+    for match in content_security.IMAGE_REFERENCE.finditer(source):
+        destination = definitions.get(match.group(1).casefold())
+        if destination:
+            destinations.append((destination, True))
+    for match in content_security.AUTOLINK.finditer(source):
+        destinations.append((match.group(1), False))
+    for match in content_security.REFERENCE_DEFINITION.finditer(source):
+        destinations.append((match.group(2) or match.group(3) or "", False))
+    seen = set()
+    for destination, is_image in destinations:
+        marker = (destination, is_image)
+        if destination and marker not in seen:
+            seen.add(marker)
+            yield destination, is_image
+
+
+def _add_row(rows: list[dict], seen: set, row: dict):
+    marker = (row.get("kind"), row.get("field"), row.get("reference"), row.get("status"))
+    if marker not in seen:
+        seen.add(marker)
+        rows.append(row)
+
+
+def build_link_media_validation_rows(request: dict, records: dict):
+    """Return per-link/per-media rows and fail-closed errors before any branch is created."""
+    record, _, body = _effective_record(request, records)
+    record_type = request.get("type") or record.get("type") or ""
+    rows: list[dict] = []
+    errors: list[str] = set()
+    seen = set()
+
+    for error in content_security.validate_markdown_body(body, record_type, "markdown_body"):
+        errors.add(error + " Correct the destination or use a typed canonical reference.")
+    for error in content_module.validate_body_links(body, records, "markdown_body"):
+        errors.add(error + " Resolve the target record or correct the typed reference.")
+
+    for destination, is_image in _markdown_destinations(body):
+        reason = content_security.validate_url_destination(
+            destination, user_generated=record_type == "discussion_entry"
+        )
+        if reason:
+            _add_row(rows, seen, {
+                "kind": "media" if is_image else "link",
+                "field": "markdown_body",
+                "reference": destination,
+                "status": "error",
+                "detail": reason,
+            })
+            errors.add(
+                f"markdown_body reference {destination!r} is invalid ({reason}). "
+                "Use a safe http(s) URL or a resolvable phdnews:// typed reference."
+            )
+            continue
+        if destination.startswith("phdnews://"):
+            path = destination.split("://", 1)[1].split("#", 1)[0]
+            kind, _, identifier = path.partition("/")
+            expected_type = {"media": "media_asset"}.get(kind, kind)
+            target_id = f"{expected_type}:{identifier}"
+            aliases, error = _reference_group(target_id, expected_type, "markdown_body", records)
+            if error:
+                _add_row(rows, seen, {
+                    "kind": "media" if kind == "media" or is_image else "link",
+                    "field": "markdown_body",
+                    "reference": destination,
+                    "status": "error",
+                    "detail": "unresolved typed reference",
+                })
+                errors.add(
+                    f"markdown_body typed reference {destination!r} does not resolve. "
+                    "Add the target record or correct the ID."
+                )
+            elif is_image and kind != "media":
+                errors.add(
+                    f"markdown_body image {destination!r} must target a media_asset via phdnews://media/<id>."
+                )
+            else:
+                _add_row(rows, seen, {
+                    "kind": "media" if kind == "media" else "link",
+                    "field": "markdown_body",
+                    "reference": aliases[0],
+                    "status": "resolved",
+                    "detail": destination,
+                })
+        else:
+            parsed = urlsplit(destination)
+            status = "syntax-valid; not fetched" if parsed.scheme in {"http", "https"} else "syntax-valid"
+            _add_row(rows, seen, {
+                "kind": "media" if is_image else "link",
+                "field": "markdown_body",
+                "reference": destination,
+                "status": status,
+                "detail": "External reachability is not checked by this workflow.",
+            })
+
+    media_references = []
+    for field, target_id in content_module.reference_fields(record):
+        if content_module.EXPECTED_REFERENCE_TYPES.get(field) == "media_asset" or str(target_id).startswith("media_asset:"):
+            media_references.append((field, target_id))
+    for index, item in enumerate(record.get("references") or []):
+        if isinstance(item, dict) and item.get("target_type") == "media_asset":
+            media_references.append((f"references[{index}]", item.get("target_id")))
+
+    for field, media_id in media_references:
+        asset, _ = _record_entry(records, media_id)
+        if asset is None or asset.get("type") != "media_asset":
+            errors.add(f"{field} media reference {media_id!r} does not resolve to a media_asset record.")
+            _add_row(rows, seen, {
+                "kind": "media", "field": field, "reference": str(media_id),
+                "status": "error", "detail": "missing or wrong record type",
+            })
+            continue
+        rights = asset.get("rights") if isinstance(asset.get("rights"), dict) else {}
+        permission = (rights.get("permission_status") or "unknown").casefold()
+        if permission in {"restricted", "prohibited", "denied"}:
+            status = "error"
+            errors.add(
+                f"{field} media asset {content_preview.record_label(asset)!r} has restricted rights; "
+                "replace it or resolve the permission status before publication."
+            )
+        elif permission not in {"verified", "cleared", "permitted", "licensed", "approved"}:
+            status = "warning"
+        else:
+            status = "resolved"
+        _add_row(rows, seen, {
+            "kind": "media",
+            "field": field,
+            "reference": content_preview.record_label(asset),
+            "status": status,
+            "detail": f"rights={permission}; asset_path={asset.get('asset_path') or 'not recorded'}",
+        })
+        source_url = asset.get("source_url")
+        if isinstance(source_url, str) and source_url:
+            reason = content_security.validate_url_destination(source_url)
+            if reason:
+                errors.add(f"{field} media source URL {source_url!r} is invalid ({reason}).")
+                url_status = "error"
+            else:
+                url_status = "syntax-valid; not fetched"
+            _add_row(rows, seen, {
+                "kind": "link", "field": f"{field}.source_url",
+                "reference": source_url, "status": url_status,
+                "detail": "External reachability is not checked by this workflow.",
+            })
+
+    for source_id in record.get("source_ids") or []:
+        aliases, error = _reference_group(source_id, "source_record", "source_ids", records)
+        if error:
+            errors.add(error)
+            _add_row(rows, seen, {
+                "kind": "source", "field": "source_ids", "reference": source_id,
+                "status": "error", "detail": "unresolved source record",
+            })
+        else:
+            _add_row(rows, seen, {
+                "kind": "source", "field": "source_ids", "reference": aliases[0],
+                "status": "resolved", "detail": source_id,
+            })
+
+    return rows, sorted(errors)
