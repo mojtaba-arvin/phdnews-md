@@ -735,7 +735,25 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 f"references[{index}].target_id", item["target_id"], rows, seen, errors, records
             )
             continue
-        if item.get("target_type") != "source_record":
+        target_type = item.get("target_type")
+        target_id = item.get("target_id")
+        if target_type in {"article", "author", "category", "tag", "topic", "discussion_entry", "relationship"}:
+            aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
+            if error:
+                errors.add(error)
+                _add_row(rows, seen, {
+                    "kind": "link", "field": f"references[{index}]",
+                    "reference": str(target_id), "status": "error",
+                    "detail": f"unresolved {target_type} reference",
+                })
+            else:
+                _add_row(rows, seen, {
+                    "kind": "link", "field": f"references[{index}]",
+                    "reference": aliases[0], "status": "resolved",
+                    "detail": f"{target_type} reference",
+                })
+            continue
+        if target_type != "source_record":
             continue
         source_id = item.get("target_id")
         aliases, error = _reference_group(source_id, "source_record", f"references[{index}]", records)
