@@ -57,7 +57,7 @@ class ContentWriteRequestTests(unittest.TestCase):
     def test_request_schema_rejects_untrusted_destination_fields(self):
         request = create_request()
         request["path"] = "database/records/tags/attacker.md"
-        with self.assertRaisesRegex(writer.RequestError, "additional properties"):
+        with self.assertRaisesRegex(writer.RequestError, "Additional properties"):
             writer.validate_request(request)
 
     def test_request_schema_rejects_invalid_request_id_and_base_sha(self):
