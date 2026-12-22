@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:content-delete-request:v1",
+  "title": "PhDNews Content Delete Request v1",
+  "description": "Versioned issue-comment contract for reversible archive and separately authorized physical deletion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "operation",
+    "expected_base_sha",
+    "type",
+    "id",
+    "delete_mode",
+    "expected_record_sha256",
+    "reason"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 48,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,6}$"
+    },
+    "operation": {
+      "const": "delete"
+    },
+    "expected_base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "article",
+        "author",
+        "media_asset",
+        "discussion_entry",
+        "category",
+        "tag",
+        "topic",
+        "page_definition",
+        "menu",
+        "icon",
+        "icon_map",
+        "migration_exception",
+        "design_token",
+        "theme",
+        "responsive_contract",
+        "site_setting",
+        "creative",
+        "placement",
+        "relationship"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "delete_mode": {
+      "type": "string",
+      "enum": [
+        "logical",
+        "physical"
+      ]
+    },
+    "expected_record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    }
+  }
+}

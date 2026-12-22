@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:schema:content-delete-approval:v1",
+  "title": "PhDNews Physical Delete Approval v1",
+  "description": "Separate owner-authored confirmation bound to one exact physical-delete request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "payload_sha256",
+    "expected_base_sha",
+    "confirm_physical_delete"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 48,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){1,6}$"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "confirm_physical_delete": {
+      "const": true
+    }
+  }
+}

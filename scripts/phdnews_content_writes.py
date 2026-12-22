@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import os
 import re
 import subprocess
 
@@ -223,7 +224,7 @@ def command_create(args, content_module):
         raise content_module.ContentError(f"refusing to overwrite existing file: {path}")
     validate_candidate(content_module, record, body, path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content_module.serialize_document(record, body), encoding="utf-8", newline="\n")
+    path.write_text(content_module.serialize_document(record, body), encoding="utf-8")
     print(content_module.json.dumps({
         "action": "created",
         "id": record["id"],
@@ -291,6 +292,124 @@ def command_update(args, content_module):
     }, ensure_ascii=False))
 
 
+def find_inbound_references(content_module, target_id, records=None):
+    """Return every typed-record, generic-envelope, and Markdown reference into one target."""
+    if records is None:
+        records, errors = content_module.load_dataset()
+        if errors:
+            raise content_module.ContentError(
+                "dataset cannot be safely indexed for deletion: " + "; ".join(errors[:30])
+            )
+    inbound = []
+    for source_id, (record, path, body) in records.items():
+        if source_id == target_id:
+            continue
+        for field, referenced_id in content_module.reference_fields(record):
+            if referenced_id == target_id:
+                inbound.append({
+                    "source_id": source_id,
+                    "source_path": str(path.relative_to(content_module.ROOT)),
+                    "field": field,
+                })
+        for reference in record.get("references", []) or []:
+            if isinstance(reference, dict) and reference.get("target_id") == target_id:
+                inbound.append({
+                    "source_id": source_id,
+                    "source_path": str(path.relative_to(content_module.ROOT)),
+                    "field": "references.target_id",
+                })
+        pattern = re.compile(r'\]\((phdnews://[^ )\s]+)(?:\s+"[^"]*")?\)')
+        target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
+        for match in pattern.finditer(body or ""):
+            parsed = re.fullmatch(
+                r"phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?",
+                match.group(1),
+            )
+            if parsed:
+                kind, suffix = parsed.groups()
+                expected_type = target_types.get(kind)
+                if expected_type and f"{expected_type}:{suffix}" == target_id:
+                    inbound.append({
+                        "source_id": source_id,
+                        "source_path": str(path.relative_to(content_module.ROOT)),
+                        "field": "markdown_body.internal_link",
+                    })
+    return sorted(inbound, key=lambda item: (item["source_id"], item["field"], item["source_path"]))
+
+
+def command_delete(args, content_module):
+    """Archive reversibly or physically delete only an unreferenced, approved record."""
+    head, branch = verify_write_context(content_module, args.expected_base_sha)
+    payload = content_module.read_input(args.input)
+    if not isinstance(payload, dict):
+        raise content_module.ContentError("delete input must be an object")
+    records, load_errors = content_module.load_dataset()
+    if load_errors:
+        raise content_module.ContentError(
+            "dataset cannot be safely indexed: " + "; ".join(load_errors[:30])
+        )
+    if args.id not in records:
+        raise content_module.ContentError(f"record not found: {args.id}")
+    existing, path, body = records[args.id]
+    canonical_path = record_path(content_module, existing.get("type"), existing)
+    if path.resolve() != canonical_path.resolve():
+        raise content_module.ContentError(
+            f"record is not stored at its canonical path; refusing implicit move: {path}"
+        )
+    if not RECORD_SHA256.fullmatch(args.expected_record_sha256):
+        raise content_module.ContentError("expected-record-sha256 must be 64 lowercase hex characters")
+    actual_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual_sha != args.expected_record_sha256:
+        raise content_module.ContentError(
+            f"stale record: expected {args.expected_record_sha256}, current {actual_sha}"
+        )
+
+    if args.mode == "logical":
+        updated = copy.deepcopy(existing)
+        updated["status"] = "archived"
+        validate_candidate(content_module, updated, body, path, existing_id=args.id)
+        path.write_text(content_module.serialize_document(updated, body), encoding="utf-8")
+        action = "archived"
+    else:
+        approval = payload.get("approval")
+        owner_id = os.environ.get("GITHUB_REPOSITORY_OWNER_ID", "")
+        if (
+            not isinstance(approval, dict)
+            or approval.get("confirm_physical_delete") is not True
+            or not approval.get("approval_comment_id")
+            or approval.get("request_id") != args.request_id
+            or approval.get("payload_sha256") != args.payload_sha256
+            or approval.get("expected_base_sha") != args.expected_base_sha
+            or not owner_id
+            or str(approval.get("approved_by_id", "")) != owner_id
+        ):
+            raise content_module.ContentError(
+                "physical deletion requires a separate owner-authored content-delete-approval:v1 comment"
+            )
+        inbound = find_inbound_references(content_module, args.id, records)
+        if inbound:
+            details = "; ".join(
+                f"{item['source_id']} ({item['field']})" for item in inbound[:20]
+            )
+            raise content_module.ContentError(
+                "physical deletion is blocked by inbound references: " + details
+            )
+        path.unlink()
+        action = "deleted"
+
+    print(content_module.json.dumps({
+        "action": action,
+        "id": args.id,
+        "request_id": args.request_id,
+        "payload_sha256": args.payload_sha256,
+        "path": str(path.relative_to(content_module.ROOT)),
+        "expected_base_sha": head,
+        "branch": branch,
+        "record_sha256": actual_sha,
+        "inbound_references": 0 if args.mode == "physical" else None,
+    }, ensure_ascii=False))
+
+
 def add_write_commands(subparsers, content_module):
     create = subparsers.add_parser(
         "create", help="Create any supported canonical record on a clean feature branch"
@@ -308,3 +427,15 @@ def add_write_commands(subparsers, content_module):
     update.add_argument("--expected-record-sha256")
     update.add_argument("--input", required=True, help="JSON patch file path, or - for stdin")
     update.set_defaults(func=lambda args: command_update(args, content_module))
+
+    delete = subparsers.add_parser(
+        "delete", help="Archive or guardedly delete a canonical record on a clean feature branch"
+    )
+    delete.add_argument("--id", required=True)
+    delete.add_argument("--expected-base-sha", required=True)
+    delete.add_argument("--expected-record-sha256", required=True)
+    delete.add_argument("--request-id", required=True)
+    delete.add_argument("--payload-sha256", required=True)
+    delete.add_argument("--mode", required=True, choices=["logical", "physical"])
+    delete.add_argument("--input", required=True, help="JSON approval metadata file")
+    delete.set_defaults(func=lambda args: command_delete(args, content_module))
