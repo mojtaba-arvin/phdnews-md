@@ -22,7 +22,9 @@
       "type": "string",
       "enum": [
         "create",
-        "update"
+        "update",
+        "repair",
+        "archive"
       ]
     },
     "expected_base_sha": {
@@ -70,6 +72,11 @@
     "expected_record_sha256": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
     }
   },
   "allOf": [
@@ -113,7 +120,7 @@
       "if": {
         "properties": {
           "operation": {
-            "const": "update"
+            "enum": ["update", "repair", "archive"]
           }
         },
         "required": [
@@ -129,6 +136,42 @@
           "required": [
             "record"
           ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "archive"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "id",
+          "patch",
+          "expected_record_sha256",
+          "reason"
+        ],
+        "not": {
+          "required": [
+            "record"
+          ]
+        },
+        "properties": {
+          "patch": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": {"const": "archived"}
+            },
+            "minProperties": 1,
+            "maxProperties": 1
+          }
         }
       }
     }

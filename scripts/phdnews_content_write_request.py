@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
 REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
-RESULT_TERMINAL = {"PR_OPENED", "ALREADY_EXISTS", "ALREADY_MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
+RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
+STATUS_LABELS = ("status:received", "status:processing", "status:validation-failed", "status:ready", "status:merged", "status:blocked")
 WORKFLOWS = ("canonical-database.yml", "policy.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
@@ -273,6 +274,27 @@ def get_issue_comments(repository: str, issue_number: int) -> list[dict[str, Any
     return comments
 
 
+def set_issue_status(repository: str, issue_number: int, status: str) -> None:
+    label = f"status:{status}"
+    if label not in STATUS_LABELS:
+        raise RequestError(f"unknown content request status: {status}")
+    current = gh_json(
+        ["issue", "view", str(issue_number), "--repo", repository, "--json", "labels"]
+    )
+    existing = {
+        str(item.get("name"))
+        for item in (current.get("labels", []) if isinstance(current, dict) else [])
+        if isinstance(item, dict) and item.get("name")
+    }
+    remove = [item for item in STATUS_LABELS if item in existing and item != label]
+    if label in existing and not remove:
+        return
+    command = ["gh", "issue", "edit", str(issue_number), "--repo", repository, "--add-label", label]
+    for item in remove:
+        command.extend(["--remove-label", item])
+    run_command(command)
+
+
 def find_prior_result(comments: list[dict[str, Any]], request_id: str) -> dict[str, Any] | None:
     results: list[tuple[str, dict[str, Any]]] = []
     for comment in comments:
@@ -383,7 +405,8 @@ def run_content_cli(request: dict[str, Any]) -> str:
         json.dump(build_cli_payload(request), handle, ensure_ascii=False, indent=2)
         input_path = handle.name
 
-    command = ["python3", "scripts/phdnews_content.py", request["operation"]]
+    cli_operation = "update" if request["operation"] in {"repair", "archive"} else request["operation"]
+    command = ["python3", "scripts/phdnews_content.py", cli_operation]
     if request["operation"] == "create":
         command.extend(["--type", request["type"]])
     else:
@@ -481,6 +504,30 @@ def result_comment_body(result: dict[str, Any]) -> str:
 
 def post_result(repository: str, issue_number: int, result: dict[str, Any]) -> None:
     body = result_comment_body(result)
+    request_id = result.get("request_id")
+    comments = get_issue_comments(repository, issue_number)
+    existing: list[dict[str, Any]] = []
+    for comment in comments:
+        user = comment.get("user") or {}
+        if user.get("login") != "github-actions[bot]":
+            continue
+        prior = parse_result_comment(str(comment.get("body", "")))
+        if prior and prior.get("request_id") == request_id and comment.get("id"):
+            existing.append(comment)
+    if existing:
+        target = max(existing, key=lambda item: str(item.get("created_at", "")))
+        run_command(
+            [
+                "gh",
+                "api",
+                f"repos/{repository}/issues/comments/{target['id']}",
+                "--method",
+                "PATCH",
+                "-f",
+                f"body={body}",
+            ]
+        )
+        return
     run_command(
         [
             "gh",
@@ -512,17 +559,21 @@ def build_pr_body(
     payload_sha256: str,
     record_path: str,
 ) -> str:
-    return "\n".join(
-        (
-            "## Content write request",
-            "",
-            f"- Request ID: {request['request_id']}",
-            f"- Payload SHA-256: {payload_sha256}",
-            f"- Operation: {request['operation']}",
-            f"- Record type: {request['type']}",
-            f"- Record ID: {request_record_id(request)}",
-            f"- Canonical path: {record_path}",
-            f"- Expected base SHA: {request['expected_base_sha']}",
+    lines = [
+        "## Content write request",
+        "",
+        f"- Request ID: {request['request_id']}",
+        f"- Payload SHA-256: {payload_sha256}",
+        f"- Operation: {request['operation']}",
+        f"- Record type: {request['type']}",
+        f"- Record ID: {request_record_id(request)}",
+        f"- Canonical path: {record_path}",
+        f"- Expected base SHA: {request['expected_base_sha']}",
+    ]
+    if request.get("reason"):
+        lines.append(f"- Reason: {request['reason']}")
+    lines.extend(
+        [
             "",
             "The record was written through the guarded canonical CLI, schema-validated, and checked on a feature branch.",
             "The PR workflow dispatches the canonical database and repository policy checks for this exact branch head.",
@@ -532,8 +583,9 @@ def build_pr_body(
             f"Content-Write-Request: {request['request_id']}",
             f"Payload-SHA256: {payload_sha256}",
             f"Expected-Base-SHA: {request['expected_base_sha']}",
-        )
+        ]
     )
+    return "\n".join(lines)
 
 
 def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expected_head: str) -> dict[str, Any]:
@@ -624,6 +676,140 @@ def run_required_checks(repository: str, branch: str, expected_base_sha: str) ->
     if get_remote_sha(f"refs/heads/{branch}") != final_head:
         raise ValidationFailure("request branch changed during policy validation")
     return canonical_runs + [policy_run], final_head
+
+
+def get_pull_request_state(repository: str, pr_number: int) -> dict[str, Any]:
+    value = gh_json(
+        [
+            "pr",
+            "view",
+            str(pr_number),
+            "--repo",
+            repository,
+            "--json",
+            "state,headRefOid,mergedAt,mergeCommit,url,number,mergeStateStatus,reviewDecision,autoMergeRequest",
+        ]
+    )
+    if not isinstance(value, dict):
+        raise ValidationFailure("GitHub did not return pull request merge state")
+    return value
+
+
+def verify_merge_on_main(merge_commit_sha: str) -> str:
+    run_command(["git", "fetch", "origin", "main"])
+    main_sha = get_main_sha()
+    result = run_command(
+        ["git", "merge-base", "--is-ancestor", merge_commit_sha, "origin/main"],
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ValidationFailure("GitHub reports a merged PR but its merge commit is not reachable from main")
+    return main_sha
+
+
+def request_auto_merge_and_wait(
+    repository: str,
+    pr_number: int,
+    expected_head_sha: str,
+    *,
+    timeout_seconds: int = 1800,
+) -> dict[str, Any]:
+    current = get_pull_request_state(repository, pr_number)
+    state = str(current.get("state", "")).upper()
+    if state == "MERGED":
+        merge_commit = current.get("mergeCommit") or {}
+        merge_sha = merge_commit.get("oid")
+        if not merge_sha:
+            raise ValidationFailure("merged pull request is missing its merge commit SHA")
+        main_sha = verify_merge_on_main(merge_sha)
+        return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha, "main_sha": main_sha}
+    if state != "OPEN":
+        raise RequestError("pull request is no longer open and was not merged")
+    if current.get("headRefOid") != expected_head_sha:
+        raise RequestError("pull request head changed before auto-merge could be enabled")
+
+    # GitHub remains the merge authority: never use --admin or bypass required checks.
+    run_command(
+        [
+            "gh",
+            "pr",
+            "merge",
+            str(pr_number),
+            "--repo",
+            repository,
+            "--auto",
+            "--squash",
+        ]
+    )
+
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        current = get_pull_request_state(repository, pr_number)
+        state = str(current.get("state", "")).upper()
+        if state == "MERGED":
+            if current.get("headRefOid") and current.get("headRefOid") != expected_head_sha:
+                raise ValidationFailure("pull request head changed while GitHub was merging it")
+            merge_commit = current.get("mergeCommit") or {}
+            merge_sha = merge_commit.get("oid")
+            if not merge_sha:
+                raise ValidationFailure("merged pull request is missing its merge commit SHA")
+            main_sha = verify_merge_on_main(merge_sha)
+            return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha, "main_sha": main_sha}
+        if state != "OPEN":
+            raise RequestError("pull request closed before auto-merge completed")
+        if current.get("headRefOid") != expected_head_sha:
+            raise ValidationFailure("pull request head changed while auto-merge was pending")
+        time.sleep(5)
+
+    review_decision = current.get("reviewDecision")
+    merge_state = current.get("mergeStateStatus")
+    human_review_required = review_decision in {"REVIEW_REQUIRED", "CHANGES_REQUESTED"}
+    message = (
+        "GitHub auto-merge is waiting for a required human review."
+        if human_review_required
+        else "GitHub auto-merge was enabled; required checks or merge-queue processing remain pending."
+    )
+    return {
+        "status": "MERGE_PENDING",
+        "head_sha": expected_head_sha,
+        "merge_state": merge_state,
+        "review_decision": review_decision,
+        "auto_merge_enabled": bool(current.get("autoMergeRequest")),
+        "message": message,
+    }
+
+
+def close_tracking_issue(repository: str, issue_number: int) -> None:
+    last_error = ""
+    for attempt in range(3):
+        result = run_command(
+            [
+                "gh",
+                "issue",
+                "close",
+                str(issue_number),
+                "--repo",
+                repository,
+                "--reason",
+                "completed",
+            ],
+            check=False,
+        )
+        if result.returncode == 0:
+            return
+        last_error = ((result.stdout or "") + "\n" + (result.stderr or "")).strip()
+        if "already closed" in last_error.lower():
+            return
+        if attempt < 2:
+            time.sleep(2)
+    raise ValidationFailure(f"merged request Issue could not be closed: {last_error[-1000:]}")
+
+def record_terminal_success(repository: str, issue_number: int, result: dict[str, Any]) -> None:
+    if result.get("status") != "MERGED" or not result.get("merge_commit_sha") or not result.get("main_sha"):
+        raise ValidationFailure("terminal success requires verified merge and main SHAs")
+    post_result(repository, issue_number, result)
+    set_issue_status(repository, issue_number, "merged")
+    close_tracking_issue(repository, issue_number)
 
 
 def create_or_resume_request(
@@ -795,6 +981,7 @@ def main() -> int:
         return 0
 
     request_id = request["request_id"]
+    set_issue_status(repository, issue_number, "processing")
     payload_sha256 = canonical_payload_sha256(request)
     branch = build_branch_name(issue_number, request_id)
     expected_base = request["expected_base_sha"]
@@ -830,9 +1017,13 @@ def main() -> int:
         existing_branch_metadata=branch_metadata,
     )
     if decision == "done":
+        if prior_result and prior_result.get("status") == "MERGED":
+            set_issue_status(repository, issue_number, "merged")
+            close_tracking_issue(repository, issue_number)
         print(f"Request {request_id} already has a terminal result")
         return 0
     if decision == "conflict":
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
@@ -848,18 +1039,26 @@ def main() -> int:
         return 0
 
     if existing_pr and str(existing_pr.get("state", "")).upper() == "MERGED":
-        post_result(
+        merged_state = get_pull_request_state(repository, int(existing_pr["number"]))
+        merge_commit = merged_state.get("mergeCommit") or {}
+        merge_sha = merge_commit.get("oid")
+        if not merge_sha:
+            raise ValidationFailure("merged pull request is missing its merge commit SHA")
+        main_sha = verify_merge_on_main(merge_sha)
+        record_terminal_success(
             repository,
             issue_number,
             {
                 "request_id": request_id,
                 "payload_sha256": payload_sha256,
-                "status": "ALREADY_MERGED",
+                "status": "MERGED",
                 "issue_number": issue_number,
                 "branch": branch,
                 "pr_number": existing_pr.get("number"),
                 "pr_url": existing_pr.get("url"),
-                "message": "the idempotent request already has a merged pull request",
+                "merge_commit_sha": merge_sha,
+                "main_sha": main_sha,
+                "message": "the idempotent request is merged and verified on main",
             },
         )
         return 0
@@ -881,6 +1080,7 @@ def main() -> int:
         )
         return 0
     if observed_main != expected_base:
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
@@ -900,6 +1100,7 @@ def main() -> int:
     try:
         validate_request_target_type(request)
     except RequestError as error:
+        set_issue_status(repository, issue_number, "validation-failed")
         post_result(
             repository,
             issue_number,
@@ -929,45 +1130,70 @@ def main() -> int:
         if get_main_sha() != expected_base:
             raise RequestError("main advanced after pull request creation")
         if str(pr.get("state", "")).upper() == "MERGED":
-            post_result(
+            merged_state = get_pull_request_state(repository, int(pr["number"]))
+            merge_commit = merged_state.get("mergeCommit") or {}
+            merge_sha = merge_commit.get("oid")
+            if not merge_sha:
+                raise ValidationFailure("merged pull request is missing its merge commit SHA")
+            main_sha = verify_merge_on_main(merge_sha)
+            record_terminal_success(
                 repository,
                 issue_number,
                 {
                     "request_id": request_id,
                     "payload_sha256": payload_sha256,
-                    "status": "ALREADY_MERGED",
+                    "status": "MERGED",
                     "issue_number": issue_number,
                     "branch": branch,
                     "pr_number": pr.get("number"),
                     "pr_url": pr.get("url"),
+                    "merge_commit_sha": merge_sha,
+                    "main_sha": main_sha,
                     "attempt": attempt,
-                    "message": "the idempotent request already has a merged pull request",
+                    "message": "the idempotent request is merged and verified on main",
                 },
             )
             return 0
 
         checks, final_head = run_required_checks(repository, branch, expected_base)
+        set_issue_status(repository, issue_number, "ready")
         if get_main_sha() != expected_base:
             raise RequestError("main advanced while pull request checks were running")
-        post_result(
+        merge_result = request_auto_merge_and_wait(
             repository,
-            issue_number,
-            {
-                "request_id": request_id,
-                "payload_sha256": payload_sha256,
-                "status": "PR_OPENED",
-                "issue_number": issue_number,
-                "branch": branch,
-                "record_path": record_path,
-                "pr_number": pr.get("number"),
-                "pr_url": pr.get("url"),
-                "expected_base_sha": expected_base,
-                "head_sha": final_head,
-                "checks": checks,
-                "attempt": attempt,
-                "message": "pull request created or resumed; canonical database and repository policy checks passed",
-            },
+            int(pr["number"]),
+            final_head,
         )
+        result = {
+            "request_id": request_id,
+            "payload_sha256": payload_sha256,
+            "status": merge_result["status"],
+            "issue_number": issue_number,
+            "branch": branch,
+            "record_path": record_path,
+            "record_id": request_record_id(request),
+            "pr_number": pr.get("number"),
+            "pr_url": pr.get("url"),
+            "expected_base_sha": expected_base,
+            "head_sha": final_head,
+            "checks": checks,
+            "attempt": attempt,
+            "message": (
+                "pull request merged after GitHub required checks passed"
+                if merge_result["status"] == "MERGED"
+                else merge_result["message"]
+            ),
+        }
+        if merge_result.get("merge_commit_sha"):
+            result["merge_commit_sha"] = merge_result["merge_commit_sha"]
+        if merge_result.get("main_sha"):
+            result["main_sha"] = merge_result["main_sha"]
+        if merge_result["status"] == "MERGED":
+            record_terminal_success(repository, issue_number, result)
+        else:
+            post_result(repository, issue_number, result)
+            review_blocked = merge_result.get("review_decision") in {"REVIEW_REQUIRED", "CHANGES_REQUESTED"}
+            set_issue_status(repository, issue_number, "blocked" if review_blocked else "ready")
         return 0
     except RequestError as error:
         message = str(error).lower()
@@ -981,6 +1207,11 @@ def main() -> int:
             latest_main = get_main_sha()
         except Exception:
             latest_main = None
+        set_issue_status(
+            repository,
+            issue_number,
+            "blocked" if status in {"STALE_BASE", "CONFLICT"} else "validation-failed",
+        )
         post_result(
             repository,
             issue_number,
@@ -998,6 +1229,11 @@ def main() -> int:
         )
         return 0
     except (ValidationFailure, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        set_issue_status(
+            repository,
+            issue_number,
+            "validation-failed" if isinstance(error, ValidationFailure) else "blocked",
+        )
         details = str(error)
         if isinstance(error, subprocess.CalledProcessError):
             details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-3000:] or str(error)
@@ -1017,6 +1253,7 @@ def main() -> int:
         )
         return 0
     except Exception as error:
+        set_issue_status(repository, issue_number, "blocked")
         post_result(
             repository,
             issue_number,
