@@ -562,8 +562,15 @@ def _iter_url_values(value, prefix="record"):
             yield from _iter_url_values(child, f"{prefix}[{index}]")
 
 
+def _url_validation_reason(url: str, user_generated: bool = False):
+    try:
+        return content_security.validate_url_destination(url, user_generated=user_generated)
+    except (TypeError, ValueError) as exc:
+        return f"invalid URL syntax: {exc}"
+
+
 def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set, records: dict):
-    reason = content_security.validate_url_destination(url)
+    reason = _url_validation_reason(url)
     detail = "External reachability is not checked by this workflow."
     if reason:
         errors.add(f"{field} URL {url!r} is invalid ({reason}).")
@@ -583,7 +590,11 @@ def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, error
             status = "resolved"
             detail = aliases[0]
     else:
-        status = "syntax-valid; not fetched" if urlsplit(url).scheme in {"http", "https"} else "syntax-valid"
+        try:
+            scheme = urlsplit(url).scheme
+        except ValueError:
+            scheme = ""
+        status = "syntax-valid; not fetched" if scheme in {"http", "https"} else "syntax-valid"
     _add_row(rows, seen, {
         "kind": "media" if "image" in field.casefold() else (
             "source" if "source" in field.casefold() or "locator" in field.casefold() else "link"
@@ -603,13 +614,21 @@ def build_link_media_validation_rows(request: dict, records: dict):
     errors: set[str] = set()
     seen = set()
 
-    for error in content_security.validate_markdown_body(body, record_type, "markdown_body"):
+    try:
+        body_errors = content_security.validate_markdown_body(body, record_type, "markdown_body")
+    except (TypeError, ValueError) as exc:
+        body_errors = [f"Markdown URL parsing failed: {exc}"]
+    for error in body_errors:
         errors.add(error + " Correct the destination or use a typed canonical reference.")
-    for error in content_module.validate_body_links(body, records, "markdown_body"):
+    try:
+        reference_errors = content_module.validate_body_links(body, records, "markdown_body")
+    except (TypeError, ValueError) as exc:
+        reference_errors = [f"Typed-reference parsing failed: {exc}"]
+    for error in reference_errors:
         errors.add(error + " Resolve the target record or correct the typed reference.")
 
     for destination, is_image in _markdown_destinations(body):
-        reason = content_security.validate_url_destination(
+        reason = _url_validation_reason(
             destination, user_generated=record_type == "discussion_entry"
         )
         if reason:
@@ -656,8 +675,11 @@ def build_link_media_validation_rows(request: dict, records: dict):
                     "detail": destination,
                 })
         else:
-            parsed = urlsplit(destination)
-            status = "syntax-valid; not fetched" if parsed.scheme in {"http", "https"} else "syntax-valid"
+            try:
+                scheme = urlsplit(destination).scheme
+            except ValueError:
+                scheme = ""
+            status = "syntax-valid; not fetched" if scheme in {"http", "https"} else "syntax-valid"
             _add_row(rows, seen, {
                 "kind": "media" if is_image else "link",
                 "field": "markdown_body",
