@@ -397,7 +397,13 @@ def build_cli_payload(request: dict[str, Any]) -> dict[str, Any]:
     if request["operation"] == "create":
         payload: dict[str, Any] = {"record": request["record"]}
     elif request["operation"] == "delete":
-        payload = {"approval": request.get("approval", {})}
+        approval = dict(request.get("approval", {}))
+        approval.update({
+            "request_id": request["request_id"],
+            "payload_sha256": request["payload_sha256"],
+            "expected_base_sha": request["expected_base_sha"],
+        })
+        payload = {"approval": approval}
     else:
         payload = {"patch": request["patch"]}
     if "body" in request:
@@ -430,7 +436,11 @@ def run_content_cli(request: dict[str, Any]) -> str:
         if request.get("expected_record_sha256"):
             command.extend(["--expected-record-sha256", request["expected_record_sha256"]])
         if request["operation"] == "delete":
-            command.extend(["--mode", request["delete_mode"]])
+            command.extend([
+                "--request-id", request["request_id"],
+                "--payload-sha256", request["payload_sha256"],
+                "--mode", request["delete_mode"],
+            ])
     command.extend(["--expected-base-sha", request["expected_base_sha"], "--input", input_path])
     try:
         result = run_command(command)
@@ -453,6 +463,13 @@ def run_content_cli(request: dict[str, Any]) -> str:
         or output.get("id") != request_record_id(request)
         or output.get("expected_base_sha") != request["expected_base_sha"]
         or output.get("branch") != current_branch
+        or (
+            request["operation"] == "delete"
+            and (
+                output.get("request_id") != request["request_id"]
+                or output.get("payload_sha256") != request["payload_sha256"]
+            )
+        )
     ):
         raise ValidationFailure("content CLI result does not match the authorized request context")
     record_path = output.get("path")
@@ -582,8 +599,9 @@ def build_pr_body(
     payload_sha256: str,
     record_path: str,
 ) -> str:
+    heading = "Content lifecycle request" if request["operation"] == "delete" else "Content write request"
     lines = [
-        "## Content write request",
+        f"## {heading}",
         "",
         f"- Request ID: {request['request_id']}",
         f"- Payload SHA-256: {payload_sha256}",
@@ -602,7 +620,11 @@ def build_pr_body(
     lines.extend(
         [
             "",
-            "The record was written through the guarded canonical CLI, schema-validated, and checked on a feature branch.",
+            (
+                "The record lifecycle change was performed through the guarded canonical CLI and checked on a feature branch."
+                if request["operation"] == "delete"
+                else "The record was written through the guarded canonical CLI, schema-validated, and checked on a feature branch."
+            ),
             "The PR workflow dispatches the canonical database and repository policy checks for this exact branch head.",
             "",
             f"Refs #{issue_number}",
@@ -1049,6 +1071,7 @@ def main() -> int:
         return 0
 
     request_id = request["request_id"]
+    request["payload_sha256"] = payload_sha256
     if request.get("operation") == "delete" and request.get("delete_mode") == "physical" and not approval_comment:
         set_issue_status(repository, issue_number, "blocked")
         post_result(repository, issue_number, {

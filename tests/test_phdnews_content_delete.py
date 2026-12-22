@@ -62,6 +62,8 @@ class ContentDeleteTests(unittest.TestCase):
             expected_base_sha="a" * 40,
             expected_record_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
             mode=mode,
+            request_id="delete-tag-target-01",
+            payload_sha256="c" * 64,
             input=str(payload_path),
         )
 
@@ -131,6 +133,9 @@ class ContentDeleteTests(unittest.TestCase):
             "confirm_physical_delete": True,
             "approval_comment_id": "123",
             "approved_by_id": "6056661",
+            "request_id": "delete-tag-target-01",
+            "payload_sha256": "c" * 64,
+            "expected_base_sha": "a" * 40,
         }}), encoding="utf-8")
         args = self.args("tag:target", path, "physical", payload)
         with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
@@ -147,6 +152,9 @@ class ContentDeleteTests(unittest.TestCase):
             "confirm_physical_delete": True,
             "approval_comment_id": "123",
             "approved_by_id": "6056661",
+            "request_id": "delete-tag-target-01",
+            "payload_sha256": "c" * 64,
+            "expected_base_sha": "a" * 40,
         }}), encoding="utf-8")
         args = self.args("tag:target", path, "physical", payload)
         output = io.StringIO()

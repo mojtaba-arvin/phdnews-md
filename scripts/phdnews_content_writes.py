@@ -377,6 +377,9 @@ def command_delete(args, content_module):
             not isinstance(approval, dict)
             or approval.get("confirm_physical_delete") is not True
             or not approval.get("approval_comment_id")
+            or approval.get("request_id") != args.request_id
+            or approval.get("payload_sha256") != args.payload_sha256
+            or approval.get("expected_base_sha") != args.expected_base_sha
             or not owner_id
             or str(approval.get("approved_by_id", "")) != owner_id
         ):
@@ -397,6 +400,8 @@ def command_delete(args, content_module):
     print(content_module.json.dumps({
         "action": action,
         "id": args.id,
+        "request_id": args.request_id,
+        "payload_sha256": args.payload_sha256,
         "path": str(path.relative_to(content_module.ROOT)),
         "expected_base_sha": head,
         "branch": branch,
@@ -429,6 +434,8 @@ def add_write_commands(subparsers, content_module):
     delete.add_argument("--id", required=True)
     delete.add_argument("--expected-base-sha", required=True)
     delete.add_argument("--expected-record-sha256", required=True)
+    delete.add_argument("--request-id", required=True)
+    delete.add_argument("--payload-sha256", required=True)
     delete.add_argument("--mode", required=True, choices=["logical", "physical"])
     delete.add_argument("--input", required=True, help="JSON approval metadata file")
     delete.set_defaults(func=lambda args: command_delete(args, content_module))
