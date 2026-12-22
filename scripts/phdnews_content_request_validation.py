@@ -1,8 +1,10 @@
 """Field parity and explicit link/media validation for GitHub content-request forms."""
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from scripts import content_security
@@ -578,6 +580,77 @@ def _url_validation_reason(url: str, user_generated: bool = False):
         return f"invalid URL syntax: {exc}"
 
 
+def _validate_media_file(asset: dict, field: str, rows: list[dict], seen: set, errors: set):
+    asset_path = asset.get("asset_path")
+    if not isinstance(asset_path, str) or not asset_path.strip():
+        if asset.get("source_url"):
+            status = "warning"
+            detail = "external-only media; source URL syntax is checked but reachability is not fetched"
+        else:
+            status = "error"
+            detail = "media record has neither a local asset_path nor a source_url"
+            errors.add(f"{field} media record has no local asset_path or source_url.")
+        _add_row(rows, seen, {
+            "kind": "media", "field": f"{field}.asset_path",
+            "reference": content_preview.record_label(asset),
+            "status": status, "detail": detail,
+        })
+    else:
+        root = Path(content_module.ROOT).resolve()
+        candidate = (root / asset_path).resolve()
+        try:
+            candidate.relative_to(root)
+        except ValueError:
+            errors.add(f"{field} asset_path {asset_path!r} escapes the repository root.")
+            _add_row(rows, seen, {
+                "kind": "media", "field": f"{field}.asset_path",
+                "reference": asset_path, "status": "error",
+                "detail": "path escapes repository root",
+            })
+        else:
+            if not candidate.is_file():
+                errors.add(f"{field} asset_path {asset_path!r} does not exist in the repository.")
+                _add_row(rows, seen, {
+                    "kind": "media", "field": f"{field}.asset_path",
+                    "reference": asset_path, "status": "error",
+                    "detail": "file is missing",
+                })
+            else:
+                try:
+                    data = candidate.read_bytes()
+                except OSError as exc:
+                    errors.add(f"{field} asset_path {asset_path!r} cannot be read ({exc}).")
+                    _add_row(rows, seen, {
+                        "kind": "media", "field": f"{field}.asset_path",
+                        "reference": asset_path, "status": "error",
+                        "detail": "file cannot be read",
+                    })
+                else:
+                    checks = []
+                    if asset.get("byte_size") is not None and asset["byte_size"] != len(data):
+                        checks.append("byte_size mismatch")
+                    if asset.get("sha256") and asset["sha256"] != hashlib.sha256(data).hexdigest():
+                        checks.append("sha256 mismatch")
+                    if asset.get("git_blob_sha1"):
+                        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+                        if asset["git_blob_sha1"] != hashlib.sha1(blob).hexdigest():
+                            checks.append("git_blob_sha1 mismatch")
+                    if checks:
+                        errors.add(f"{field} asset_path {asset_path!r} failed integrity checks: {', '.join(checks)}.")
+                        status = "error"
+                    else:
+                        status = "resolved"
+                    _add_row(rows, seen, {
+                        "kind": "media", "field": f"{field}.asset_path",
+                        "reference": asset_path, "status": status,
+                        "detail": f"{len(data)} bytes; SHA-256 and Git blob checks passed when declared"
+                        if status == "resolved" else ", ".join(checks),
+                    })
+    for index, variant in enumerate(asset.get("variants") or []):
+        if isinstance(variant, dict):
+            _validate_media_file(variant, f"{field}.variants[{index}]", rows, seen, errors)
+
+
 def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set, records: dict):
     reason = _url_validation_reason(url)
     detail = "External reachability is not checked by this workflow."
@@ -714,6 +787,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 "status": "error", "detail": "missing or wrong record type",
             })
             continue
+        _validate_media_file(asset, field, rows, seen, errors)
         rights = asset.get("rights") if isinstance(asset.get("rights"), dict) else {}
         permission = (rights.get("permission_status") or "unknown").casefold()
         if permission in {"restricted", "prohibited", "denied"}:
@@ -785,6 +859,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
         _validate_url_field(url_field, url, rows, seen, errors)
 
     if record_type == "media_asset":
+        _validate_media_file(record, "record", rows, seen, errors)
         rights = record.get("rights") if isinstance(record.get("rights"), dict) else {}
         permission = (rights.get("permission_status") or "unknown").casefold()
         status = "error" if permission in {"restricted", "prohibited", "denied"} else (
