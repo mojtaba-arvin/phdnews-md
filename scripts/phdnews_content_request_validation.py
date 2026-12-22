@@ -517,12 +517,16 @@ def _add_row(rows: list[dict], seen: set, row: dict):
 
 
 def _iter_url_values(value, prefix="record"):
-    url_keys = {"url", "source_url", "canonical_url", "uri_locator", "href", "image_url", "external_url", "locator"}
+    url_keys = {"url", "source_url", "source_urls", "canonical_url", "uri_locator", "href", "image_url", "external_url", "locator"}
     if isinstance(value, dict):
         for key, child in value.items():
             path = f"{prefix}.{key}"
-            if key.casefold() in url_keys and isinstance(child, str) and urlsplit(child).scheme:
+            if key.casefold() in url_keys and isinstance(child, str) and re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", child):
                 yield path, child
+            elif key.casefold() == "source_urls" and isinstance(child, list):
+                for index, item in enumerate(child):
+                    if isinstance(item, str) and re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", item):
+                        yield f"{path}[{index}]", item
             else:
                 yield from _iter_url_values(child, path)
     elif isinstance(value, list):
@@ -657,7 +661,14 @@ def build_link_media_validation_rows(request: dict, records: dict):
             _validate_url_field(url_field, url, rows, seen, errors)
 
     for index, item in enumerate(record.get("references") or []):
-        if not isinstance(item, dict) or item.get("target_type") != "source_record":
+        if not isinstance(item, dict):
+            continue
+        if item.get("external") is True and isinstance(item.get("target_id"), str):
+            _validate_url_field(
+                f"references[{index}].target_id", item["target_id"], rows, seen, errors
+            )
+            continue
+        if item.get("target_type") != "source_record":
             continue
         source_id = item.get("target_id")
         aliases, error = _reference_group(source_id, "source_record", f"references[{index}]", records)
