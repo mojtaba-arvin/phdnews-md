@@ -168,6 +168,10 @@ def project_value(key: str | None, value: Any, records: dict[str, Any]) -> Any:
     return value
 
 
+def _inline(value: Any) -> str:
+    return str(value or "").replace("\\r", " ").replace("\\n", " ").replace("|", "\\\\|").replace("`", "\\\\`").strip()
+
+
 def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
     from scripts import phdnews_content_request_validation as request_validation
 
@@ -222,13 +226,13 @@ def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
         f"- Target: {target}",
     ]
     if request.get("request_summary"):
-        lines.append(f"- Request summary: {request['request_summary']}")
+        lines.append(f"- Request summary: {_inline(request['request_summary'])}")
     if request.get("reason"):
-        lines.append(f"- Reason: {request['reason']}")
+        lines.append(f"- Reason: {_inline(request['reason'])}")
     if request.get("publication_intent"):
-        lines.append(f"- Publication intent: {request['publication_intent']}")
+        lines.append(f"- Publication intent: {_inline(request['publication_intent'])}")
     if request.get("existing_reference"):
-        lines.append(f"- Existing reference: {request['existing_reference']}")
+        lines.append(f"- Existing reference: {_inline(request['existing_reference'])}")
     lines.extend(["", fence + "yaml", payload_yaml, fence, "", "### Link and media validation", ""])
     if validation_rows:
         lines.extend([
