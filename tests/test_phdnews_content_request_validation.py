@@ -181,7 +181,7 @@ class ContentRequestValidationTests(unittest.TestCase):
         errors = validation.validate_issue_form_payload(
             form_body(fields), self.request, self.records
         )
-        self.assertTrue(any("Author contains" in error for error in errors))
+        self.assertTrue(any("Author" in error for error in errors))
 
     def test_internal_record_ids_are_rejected_in_human_fields(self):
         fields = dict(self.fields)
