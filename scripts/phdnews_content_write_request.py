@@ -292,7 +292,9 @@ def publish_request_preview(
         )
     preview = content_preview.render_preview(request, records)
     updated_body = content_preview.replace_preview_block(current_body, preview)
-    content_preview.verify_preview_block(updated_body, request, records)
+    content_preview.verify_preview_block(
+        updated_body, request, records, require_form=require_form
+    )
     if updated_body != current_body:
         with tempfile.NamedTemporaryFile(
             mode="w",
