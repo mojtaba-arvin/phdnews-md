@@ -690,6 +690,18 @@ def get_pull_request_state(repository: str, pr_number: int) -> dict[str, Any]:
     return value
 
 
+def verify_merge_on_main(merge_commit_sha: str) -> str:
+    run_command(["git", "fetch", "origin", "main"])
+    main_sha = get_main_sha()
+    result = run_command(
+        ["git", "merge-base", "--is-ancestor", merge_commit_sha, "origin/main"],
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ValidationFailure("GitHub reports a merged PR but its merge commit is not reachable from main")
+    return main_sha
+
+
 def request_auto_merge_and_wait(
     repository: str,
     pr_number: int,
@@ -704,7 +716,8 @@ def request_auto_merge_and_wait(
         merge_sha = merge_commit.get("oid")
         if not merge_sha:
             raise ValidationFailure("merged pull request is missing its merge commit SHA")
-        return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha}
+        main_sha = verify_merge_on_main(merge_sha)
+        return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha, "main_sha": main_sha}
     if state != "OPEN":
         raise RequestError("pull request is no longer open and was not merged")
     if current.get("headRefOid") != expected_head_sha:
@@ -735,7 +748,8 @@ def request_auto_merge_and_wait(
             merge_sha = merge_commit.get("oid")
             if not merge_sha:
                 raise ValidationFailure("merged pull request is missing its merge commit SHA")
-            return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha}
+            main_sha = verify_merge_on_main(merge_sha)
+            return {"status": "MERGED", "merge_commit_sha": merge_sha, "head_sha": expected_head_sha, "main_sha": main_sha}
         if state != "OPEN":
             raise RequestError("pull request closed before auto-merge completed")
         if current.get("headRefOid") != expected_head_sha:
