@@ -258,6 +258,7 @@ def _expected_groups(record: dict, records: dict, body: str):
         prefix = target_id.split(":", 1)[0]
         destination = prefix_fields.get(prefix)
         if not destination:
+            errors.append(f"{field}: unsupported canonical reference type {prefix!r}.")
             continue
         aliases, error = _reference_group(target_id, prefix, field, records)
         if error:
@@ -280,6 +281,7 @@ def _expected_groups(record: dict, records: dict, body: str):
             continue
         destination = prefix_fields.get(target_type)
         if not destination:
+            errors.append(f"references[{index}]: unsupported target_type {target_type!r}.")
             continue
         aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
         if error:
@@ -816,6 +818,8 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 })
             continue
         if target_type != "source_record":
+            if target_type != "media_asset":
+                errors.add(f"references[{index}]: unsupported target_type {target_type!r}.")
             continue
         source_id = item.get("target_id")
         aliases, error = _reference_group(source_id, "source_record", f"references[{index}]", records)
