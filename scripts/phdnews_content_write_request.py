@@ -559,17 +559,21 @@ def build_pr_body(
     payload_sha256: str,
     record_path: str,
 ) -> str:
-    return "\n".join(
-        (
-            "## Content write request",
-            "",
-            f"- Request ID: {request['request_id']}",
-            f"- Payload SHA-256: {payload_sha256}",
-            f"- Operation: {request['operation']}",
-            f"- Record type: {request['type']}",
-            f"- Record ID: {request_record_id(request)}",
-            f"- Canonical path: {record_path}",
-            f"- Expected base SHA: {request['expected_base_sha']}",
+    lines = [
+        "## Content write request",
+        "",
+        f"- Request ID: {request['request_id']}",
+        f"- Payload SHA-256: {payload_sha256}",
+        f"- Operation: {request['operation']}",
+        f"- Record type: {request['type']}",
+        f"- Record ID: {request_record_id(request)}",
+        f"- Canonical path: {record_path}",
+        f"- Expected base SHA: {request['expected_base_sha']}",
+    ]
+    if request.get("reason"):
+        lines.append(f"- Reason: {request['reason']}")
+    lines.extend(
+        [
             "",
             "The record was written through the guarded canonical CLI, schema-validated, and checked on a feature branch.",
             "The PR workflow dispatches the canonical database and repository policy checks for this exact branch head.",
@@ -579,8 +583,9 @@ def build_pr_body(
             f"Content-Write-Request: {request['request_id']}",
             f"Payload-SHA256: {payload_sha256}",
             f"Expected-Base-SHA: {request['expected_base_sha']}",
-        )
+        ]
     )
+    return "\n".join(lines)
 
 
 def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expected_head: str) -> dict[str, Any]:
