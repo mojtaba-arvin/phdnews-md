@@ -757,13 +757,22 @@ def build_link_media_validation_rows(request: dict, records: dict):
                 scheme = urlsplit(destination).scheme
             except ValueError:
                 scheme = ""
-            status = "syntax-valid; not fetched" if scheme in {"http", "https"} else "syntax-valid"
+            if is_image:
+                status = "error"
+                detail = "Markdown images must use a resolvable phdnews://media/<id> reference."
+                errors.add(
+                    f"markdown_body image {destination!r} is not a typed media reference. "
+                    "Use phdnews://media/<id>."
+                )
+            else:
+                status = "syntax-valid; not fetched" if scheme in {"http", "https"} else "syntax-valid"
+                detail = "External reachability is not checked by this workflow."
             _add_row(rows, seen, {
                 "kind": "media" if is_image else "link",
                 "field": "markdown_body",
                 "reference": destination,
                 "status": status,
-                "detail": "External reachability is not checked by this workflow.",
+                "detail": detail,
             })
 
     media_references = []
