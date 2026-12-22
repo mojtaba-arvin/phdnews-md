@@ -29,9 +29,11 @@ The Markdown field is configured with GitHub's `render: markdown` behavior so th
 
 The existing `content-write:v1` owner-authored Issue-comment JSON contract remains the execution boundary. The form does not grant write authority and does not permit the Issue body to select a repository, ref, branch, or destination path.
 
-For each request, the structured payload must be derived from the same editorial request object as the human-readable Issue preview. The payload must be validated against `schemas/phdnews/content-write-request-v1.schema.json`; the guarded canonical CLI and issue-linked workflow remain authoritative for writes.
+For each request, the owner-authored machine payload is the canonical request object. Before any branch is created, the workflow renders a human-readable preview from that exact payload, resolves internal references to readable names, appends or replaces one generated preview block in the Issue body, reads the Issue back from GitHub, and verifies that the preview block carries the exact payload SHA-256 and expected rendered content. The payload is validated against the versioned content-write request schema; the guarded canonical CLI and issue-linked workflow remain authoritative for writes.
 
-**Current limitation:** the form and strict comment transport are present, and workflow-owned operation/entity/status labels plus terminal merge reporting are implemented in the content request lifecycle. Automatic generation/parity enforcement between the complete form body and the machine payload remains open. Do not treat form submission alone as a canonical database write. The remaining parity work is tracked in Issue #327.
+The generated preview includes the operation, record family, human-readable target, changed record fields, resolved author/taxonomy/media/relationship references, SEO fields, reason, and a digest/length for the full Markdown body (the complete body remains visible in the submitted form above). Missing references fail with plain-language guidance and the request is not written. Internal IDs, expected base SHAs, and record hashes are never shown in the preview.
+
+The preview is generated automatically after an owner-authorized content-write:v1 comment; submitters do not need to construct it or provide internal IDs. Do not edit the generated block by hand. To change the request, update the source form and submit a new request payload. The deterministic renderer is available through scripts/phdnews_content_request_preview.py, and its output is verified by tests/test_phdnews_content_request_preview.py.
 
 ## Validation
 
