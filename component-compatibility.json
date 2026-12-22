@@ -112,7 +112,7 @@
       "gateway_protocol": "gateway-request:v1",
       "task_contract": "task-v1",
       "commits": {
-        "github-repository-bootstrap": "d6a3224b288fbc5ee1afef74d691b22894589c59",
+        "github-repository-bootstrap": "9aa3abcc471951965655fdf8c7ce7956b0830350",
         "github-agent-gateway": "3a4c433942f0f35d253efb3114a7ec351d3f075b"
       },
       "contracts": {
