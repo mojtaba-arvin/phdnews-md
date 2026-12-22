@@ -188,8 +188,11 @@ The request schema rejects unknown top-level properties, including caller-
 supplied paths, branch names, repository names, and refs. Create requests carry
 a complete record. Update requests carry a stable ID and a patch. The optional
 `expected_record_sha256` adds per-record optimistic concurrency on top of the
-required main-commit check. A `body` string may be supplied for Markdown-backed
-records; when omitted on update, the current body is preserved.
+required main-commit check. For updates, `type` must match the existing
+canonical record type; the workflow loads the canonical dataset and rejects
+missing records, invalid datasets, or type mismatches before creating a branch.
+A `body` string may be supplied for Markdown-backed records; when omitted on
+update, the current body is preserved.
 
 ### Execution and checks
 
