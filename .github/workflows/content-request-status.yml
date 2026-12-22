@@ -9,7 +9,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: content-request-status-${{ github.event.issue.number }}
+  group: content-request-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
