@@ -53,6 +53,8 @@ ENTITY_LABELS = {
     "theme": "Site or presentation configuration",
     "responsive_contract": "Site or presentation configuration",
     "site_setting": "Site or presentation configuration",
+    "creative": "Site or presentation configuration",
+    "placement": "Site or presentation configuration",
 }
 PUBLICATION_INTENTS = {
     "draft": "Draft",
