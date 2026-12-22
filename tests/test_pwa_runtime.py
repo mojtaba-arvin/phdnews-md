@@ -66,11 +66,11 @@ class PwaRuntimeContractTests(unittest.TestCase):
                 self.assertTrue(icon_path.is_file(), f"missing {icon_path}")
                 content = icon_path.read_bytes()
                 git_blob = hashlib.sha1(
-                    b"blob " + str(len(content)).encode("ascii") + b"\\0" + content
+                    b"blob " + str(len(content)).encode("ascii") + b"\0" + content
                 ).hexdigest()
                 source_path = f"gatsby-site/static/ico/{size}.png"
                 self.assertEqual(git_blob, source_blobs[source_path])
-                self.assertEqual(content[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+                self.assertEqual(content[:8], b"\x89PNG\r\n\x1a\n")
                 self.assertGreaterEqual(len(content), 24)
                 width, height = struct.unpack(">II", content[16:24])
                 self.assertEqual((width, height), (size, size))
