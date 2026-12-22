@@ -92,6 +92,12 @@
       "type": "string",
       "description": "Human-readable current title, slug, route, or public URL shown in the Issue Form for update/repair/archive requests. Empty or omitted for create.",
       "maxLength": 2048
+    },
+    "request_summary": {
+      "type": "string",
+      "description": "Human-readable intent summary from the Issue Form. Workflow metadata only; it is not copied into the canonical record.",
+      "minLength": 10,
+      "maxLength": 2000
     }
   },
   "allOf": [
