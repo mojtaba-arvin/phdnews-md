@@ -758,6 +758,8 @@ def build_link_media_validation_rows(request: dict, records: dict):
     for index, item in enumerate(record.get("references") or []):
         if isinstance(item, dict) and item.get("target_type") == "media_asset":
             media_references.append((f"references[{index}]", item.get("target_id")))
+    for match in re.finditer(r"phdnews://media/([A-Za-z0-9._-]+)", body or ""):
+        media_references.append(("markdown_body", f"media_asset:{match.group(1)}"))
 
     for field, media_id in media_references:
         asset, _ = _record_entry(records, media_id)
