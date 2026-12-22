@@ -2,8 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  DEFAULT_ACTIVE_NAV_CLASS,
   DEFAULT_FOOTER_NAV_ITEMS,
+  DEFAULT_NAVIGATION_PRESENTATION,
   DEFAULT_SOCIAL_LINKS,
+  buildTwitterUrl,
   DEFAULT_TOP_NAV_ITEMS,
   buildShareUrl,
   createNavigationController,
@@ -167,4 +170,21 @@ test("social destinations retain the source-backed LinkedIn and Instagram URLs",
     "https://www.linkedin.com/company/phdnews/",
     "https://www.instagram.com/phdnews.ir/"
   ]);
+});
+
+
+test("navigation presentation metadata preserves all 24 source call-site styles", () => {
+  assert.equal(DEFAULT_ACTIVE_NAV_CLASS, "fw-600");
+  assert.equal(DEFAULT_NAVIGATION_PRESENTATION.length, 24);
+  assert.deepEqual(
+    DEFAULT_NAVIGATION_PRESENTATION.map(item => item.sourceLine),
+    [...DEFAULT_TOP_NAV_ITEMS, ...DEFAULT_FOOTER_NAV_ITEMS].map(item => item.sourceLine)
+  );
+  assert.equal(DEFAULT_NAVIGATION_PRESENTATION.find(item => item.sourceLine === 250).selfClosing, false);
+  assert.ok(DEFAULT_NAVIGATION_PRESENTATION.find(item => item.sourceLine === 269).containerClass.includes("styleHoverBgDark15"));
+});
+
+test("Twitter URL is derived only when the optional site handle is configured", () => {
+  assert.equal(buildTwitterUrl({ twitterSite: "phdnews" }), "https://twitter.com/phdnews");
+  assert.equal(buildTwitterUrl({}), null);
 });
