@@ -516,6 +516,36 @@ def _add_row(rows: list[dict], seen: set, row: dict):
         rows.append(row)
 
 
+def _iter_url_values(value, prefix="record"):
+    url_keys = {"url", "source_url", "canonical_url", "uri_locator", "href", "image_url", "external_url", "locator"}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            path = f"{prefix}.{key}"
+            if key.casefold() in url_keys and isinstance(child, str) and urlsplit(child).scheme:
+                yield path, child
+            else:
+                yield from _iter_url_values(child, path)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _iter_url_values(child, f"{prefix}[{index}]")
+
+
+def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set):
+    reason = content_security.validate_url_destination(url)
+    if reason:
+        errors.add(f"{field} URL {url!r} is invalid ({reason}).")
+        status = "error"
+    else:
+        status = "syntax-valid; not fetched" if urlsplit(url).scheme in {"http", "https"} else "syntax-valid"
+    _add_row(rows, seen, {
+        "kind": "source" if "source" in field.casefold() or "locator" in field.casefold() else "link",
+        "field": field,
+        "reference": url,
+        "status": status,
+        "detail": "External reachability is not checked by this workflow.",
+    })
+
+
 def build_link_media_validation_rows(request: dict, records: dict):
     """Return per-link/per-media rows and fail-closed errors before any branch is created."""
     record, _, body = _effective_record(request, records)
@@ -623,19 +653,8 @@ def build_link_media_validation_rows(request: dict, records: dict):
             "status": status,
             "detail": f"rights={permission}; asset_path={asset.get('asset_path') or 'not recorded'}",
         })
-        source_url = asset.get("source_url")
-        if isinstance(source_url, str) and source_url:
-            reason = content_security.validate_url_destination(source_url)
-            if reason:
-                errors.add(f"{field} media source URL {source_url!r} is invalid ({reason}).")
-                url_status = "error"
-            else:
-                url_status = "syntax-valid; not fetched"
-            _add_row(rows, seen, {
-                "kind": "link", "field": f"{field}.source_url",
-                "reference": source_url, "status": url_status,
-                "detail": "External reachability is not checked by this workflow.",
-            })
+        for url_field, url in _iter_url_values(asset, prefix=field):
+            _validate_url_field(url_field, url, rows, seen, errors)
 
     for index, item in enumerate(record.get("references") or []):
         if not isinstance(item, dict) or item.get("target_type") != "source_record":
@@ -650,42 +669,15 @@ def build_link_media_validation_rows(request: dict, records: dict):
             })
             continue
         source_record, _ = _record_entry(records, source_id)
-        locator = source_record.get("uri_locator") if isinstance(source_record, dict) else None
         _add_row(rows, seen, {
             "kind": "source", "field": f"references[{index}]", "reference": aliases[0],
-            "status": "resolved", "detail": locator or source_id,
+            "status": "resolved", "detail": source_id,
         })
-        if isinstance(locator, str) and urlsplit(locator).scheme:
-            reason = content_security.validate_url_destination(locator)
-            if reason:
-                errors.add(f"source record {aliases[0]!r} has an invalid URI locator ({reason}).")
-                locator_status = "error"
-            else:
-                locator_status = "syntax-valid; not fetched"
-            _add_row(rows, seen, {
-                "kind": "link", "field": f"references[{index}].uri_locator",
-                "reference": locator, "status": locator_status,
-                "detail": "External reachability is not checked by this workflow.",
-            })
+        for url_field, url in _iter_url_values(source_record, prefix=f"references[{index}]"):
+            _validate_url_field(url_field, url, rows, seen, errors)
 
-    provenance = record.get("provenance") if isinstance(record.get("provenance"), dict) else {}
-    for key in ("source_url", "source_urls"):
-        value = provenance.get(key)
-        values = [value] if isinstance(value, str) else value if isinstance(value, list) else []
-        for url in values:
-            if not isinstance(url, str) or not url:
-                continue
-            reason = content_security.validate_url_destination(url)
-            if reason:
-                errors.add(f"provenance.{key} URL {url!r} is invalid ({reason}).")
-                url_status = "error"
-            else:
-                url_status = "syntax-valid; not fetched"
-            _add_row(rows, seen, {
-                "kind": "source", "field": f"provenance.{key}",
-                "reference": url, "status": url_status,
-                "detail": "External reachability is not checked by this workflow.",
-            })
+    for url_field, url in _iter_url_values(record):
+        _validate_url_field(url_field, url, rows, seen, errors)
 
     if record_type == "media_asset":
         rights = record.get("rights") if isinstance(record.get("rights"), dict) else {}
