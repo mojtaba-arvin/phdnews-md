@@ -9,7 +9,7 @@ The form exposes only:
 - `Create`
 - `Update`
 - `Repair`
-- `Archive (logical deletion)`
+- `Archive (logical deletion — pending Issue #326)` (request intake is available; execution remains gated until Issue #326 defines the safe archive contract)
 
 Physical deletion is deliberately absent. It requires the separately defined high-risk authorization and complete inbound-reference checks owned by Issue #326.
 
