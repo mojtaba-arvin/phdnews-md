@@ -158,6 +158,15 @@ class ContentRequestValidationTests(unittest.TestCase):
         self.assertTrue(any("Human-readable title or name" in error for error in errors))
         self.assertTrue(any("Publication intent" in error for error in errors))
 
+    def test_content_issue_requires_current_form_when_requested(self):
+        errors = validation.validate_issue_form_payload(
+            "A manually rewritten body with no form fields.",
+            self.request,
+            self.records,
+            require_form=True,
+        )
+        self.assertTrue(any("missing the current Issue Form fields" in error for error in errors))
+
     def test_internal_record_ids_are_rejected_in_human_fields(self):
         fields = dict(self.fields)
         fields["author"] = "Ada Lovelace (author:ada)"
