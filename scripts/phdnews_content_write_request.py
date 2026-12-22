@@ -364,6 +364,15 @@ def run_content_cli(request: dict[str, Any]) -> str:
         output = json.loads(result.stdout.strip())
     except json.JSONDecodeError as error:
         raise ValidationFailure(f"content CLI did not return JSON: {result.stdout[-1000:]}") from error
+    expected_action = "created" if request["operation"] == "create" else "updated"
+    current_branch = run_command(["git", "branch", "--show-current"]).stdout.strip()
+    if (
+        output.get("action") != expected_action
+        or output.get("id") != request_record_id(request)
+        or output.get("expected_base_sha") != request["expected_base_sha"]
+        or output.get("branch") != current_branch
+    ):
+        raise ValidationFailure("content CLI result does not match the authorized request context")
     record_path = output.get("path")
     if not isinstance(record_path, str):
         raise ValidationFailure("content CLI did not return a canonical record path")
@@ -393,6 +402,7 @@ def validation_command(
 
 
 def validate_worktree(branch: str, pr_body: str, subject: str) -> None:
+    status_before = run_command(["git", "status", "--porcelain", "--untracked-files=all"]).stdout
     validation_command(["python3", "scripts/phdnews_content.py", "validate"], "canonical database validation")
     tests = validation_command(["make", "test"], "repository test suite", timeout=2400)
     if tests.stdout:
@@ -407,6 +417,9 @@ def validate_worktree(branch: str, pr_body: str, subject: str) -> None:
     env["GITHUB_REPOSITORY"] = os.environ["GITHUB_REPOSITORY"]
     env["GITHUB_TOKEN"] = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
     validation_command(["python3", "scripts/check_branch_name.py", "--check-issue"], "branch and linked issue validation", env=env)
+    status_after = run_command(["git", "status", "--porcelain", "--untracked-files=all"]).stdout
+    if status_after != status_before:
+        raise ValidationFailure("validation changed the request worktree")
 
 
 def result_comment_body(result: dict[str, Any]) -> str:
@@ -582,6 +595,9 @@ def create_or_resume_request(
         if not branch_exists:
             raise RequestError("an open pull request exists but its head branch ref is missing")
         fetch_remote_branch(branch)
+        remote_head = get_remote_sha(f"refs/heads/{branch}")
+        if existing_pr.get("headRefOid") and remote_head != existing_pr.get("headRefOid"):
+            raise RequestError("pull request head does not match its remote branch ref")
         paths = run_command(["git", "diff", "--name-only", f"{expected_base}..origin/{branch}"]).stdout.splitlines()
         record_path = record_path_from_pr_body(str(existing_pr.get("body", "")))
         if record_path not in paths:
