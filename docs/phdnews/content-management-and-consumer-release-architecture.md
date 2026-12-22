@@ -243,3 +243,8 @@ Existing Issue #266 remains the owner of the searchable export and controlled wr
 - Treating a latest-`main` checkout as a production release.
 - Silently resolving unknown media, identities, or relationships by guessing.
 - Treating schema validity as proof that a Draft article is eligible for public publication.
+
+
+## Immutable database releases
+
+The release and channel behavior is specified in [database-release-contract-v1.md](database-release-contract-v1.md). Consumers resolve `preview` or `production` through the `database-channels` branch, then verify the exact immutable release manifest and artifact digest. The database repository publishes validated data; consumer repositories own their build schedule and deployment.

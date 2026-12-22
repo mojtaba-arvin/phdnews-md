@@ -1,0 +1,44 @@
+{
+  "manifest_format": "phdnews-database-release-manifest",
+  "manifest_version": 1,
+  "release_id": "phdnews-db-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "database_schema_version": 1,
+  "export_format": "phdnews-markdown-database-export",
+  "export_format_version": 1,
+  "consumer_contract_version": 1,
+  "publication_policy_version": 1,
+  "publication_state": "validated",
+  "artifact": {
+    "name": "phdnews-database.json",
+    "path": "phdnews-database.json",
+    "media_type": "application/json",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size_bytes": 1024
+  },
+  "record_count": 1,
+  "record_type_counts": {
+    "article": 1
+  },
+  "schema_versions": [
+    {
+      "record_type": "article",
+      "schema_version": 1
+    }
+  ],
+  "body_grammar_versions": [
+    1
+  ],
+  "publication": {
+    "eligible_article_count": 1,
+    "production_eligible": true,
+    "drafts_excluded": true,
+    "non_publishable_records_excluded": true,
+    "policy": "schemas/phdnews/publication-policy-v1.json",
+    "media_rights_policy": "only verified or not_applicable permission_status"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

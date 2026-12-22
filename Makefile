@@ -1,4 +1,4 @@
-.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check taxonomy-seo-promote taxonomy-seo-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile taxonomy-payload-check database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate consumer-test consumer-project
+.PHONY: seo-route-disposition seo-route-disposition-check seo-route-metadata seo-route-metadata-check seo-discovery-artifacts seo-discovery-artifacts-check taxonomy-seo-promote taxonomy-seo-check advertising-promote advertising-check advertising-dry-run design-system-promote design-system-check design-system-dry-run navigation-promote navigation-promotion-check navigation-promotion-dry-run discussion-promote discussion-promotion-check discussion-promotion-dry-run clean-database-promote clean-database-check discussion-render-check test taxonomy-validate media-fallback-validate taxonomy-membership-reconcile taxonomy-payload-check database-check database-promote database-validate migration-database-promote migration-database-check database-acceptance manifest-validate manifest-migrate template-update template-adopt template-migrate content-list content-validate extraction-content-validate taxonomy-html-stage taxonomy-html-check article-html-stage article-html-check article-html-validate consumer-test consumer-project release-test release-build release-verify
 
 test:
 	python3 -m pip install --disable-pip-version-check -r requirements-test.txt
@@ -116,6 +116,18 @@ content-list:
 
 consumer-test:
 	python3 -m unittest discover -s tests -p test_phdnews_consumer.py -v
+
+release-test:
+	python3 -m unittest discover -s tests -p test_phdnews_release.py -v
+
+RELEASE_SOURCE_SHA ?= $(shell git rev-parse HEAD)
+RELEASE_DIR ?= dist/phdnews-database-release
+
+release-build:
+	python3 scripts/phdnews_release.py build --source-sha "$(RELEASE_SOURCE_SHA)" --artifact "$(RELEASE_DIR)/phdnews-database.json" --manifest "$(RELEASE_DIR)/manifest.json"
+
+release-verify:
+	python3 scripts/phdnews_release.py verify --artifact "$(RELEASE_DIR)/phdnews-database.json" --manifest "$(RELEASE_DIR)/manifest.json"
 
 consumer-project:
 	@test -n "$(SNAPSHOT)" || (echo "Set SNAPSHOT to a pinned database export JSON" >&2; exit 2)

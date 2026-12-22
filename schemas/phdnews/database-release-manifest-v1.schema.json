@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phdnews:database-release-manifest:v1",
+  "title": "PhDNews immutable database release manifest v1",
+  "type": "object",
+  "required": [
+    "manifest_format",
+    "manifest_version",
+    "release_id",
+    "source_commit_sha",
+    "database_schema_version",
+    "export_format",
+    "export_format_version",
+    "consumer_contract_version",
+    "publication_policy_version",
+    "publication_state",
+    "artifact",
+    "record_count",
+    "record_type_counts",
+    "schema_versions",
+    "body_grammar_versions",
+    "publication",
+    "integrity"
+  ],
+  "properties": {
+    "manifest_format": {
+      "const": "phdnews-database-release-manifest"
+    },
+    "manifest_version": {
+      "const": 1
+    },
+    "release_id": {
+      "type": "string",
+      "pattern": "^phdnews-db-[0-9a-f]{40}$"
+    },
+    "source_commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "database_schema_version": {
+      "const": 1
+    },
+    "export_format": {
+      "const": "phdnews-markdown-database-export"
+    },
+    "export_format_version": {
+      "const": 1
+    },
+    "consumer_contract_version": {
+      "const": 1
+    },
+    "publication_policy_version": {
+      "const": 1
+    },
+    "publication_state": {
+      "const": "validated"
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "name",
+        "path",
+        "media_type",
+        "sha256",
+        "size_bytes"
+      ],
+      "properties": {
+        "name": {
+          "const": "phdnews-database.json"
+        },
+        "path": {
+          "const": "phdnews-database.json"
+        },
+        "media_type": {
+          "const": "application/json"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "record_type_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "schema_versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_type",
+          "schema_version"
+        ],
+        "properties": {
+          "record_type": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "body_grammar_versions": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "uniqueItems": true
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "eligible_article_count",
+        "production_eligible",
+        "drafts_excluded",
+        "non_publishable_records_excluded",
+        "policy",
+        "media_rights_policy"
+      ],
+      "properties": {
+        "eligible_article_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "production_eligible": {
+          "type": "boolean"
+        },
+        "drafts_excluded": {
+          "const": true
+        },
+        "non_publishable_records_excluded": {
+          "const": true
+        },
+        "policy": {
+          "const": "schemas/phdnews/publication-policy-v1.json"
+        },
+        "media_rights_policy": {
+          "const": "only verified or not_applicable permission_status"
+        }
+      },
+      "additionalProperties": false
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "artifact_sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
