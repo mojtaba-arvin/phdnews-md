@@ -196,13 +196,13 @@ def idempotency_decision(
                 return "done"
             if status in {"ERROR", "VALIDATION_FAILED"}:
                 return "retry"
-    if existing_pr_metadata:
+    if existing_pr_metadata is not None:
         return (
             "existing_pr"
             if metadata_matches(existing_pr_metadata, request_id, payload_sha256, expected_base_sha)
             else "conflict"
         )
-    if existing_branch_metadata:
+    if existing_branch_metadata is not None:
         return (
             "resume_branch"
             if metadata_matches(existing_branch_metadata, request_id, payload_sha256, expected_base_sha)
@@ -353,7 +353,11 @@ def run_content_cli(request: dict[str, Any]) -> str:
         if request.get("expected_record_sha256"):
             command.extend(["--expected-record-sha256", request["expected_record_sha256"]])
     command.extend(["--expected-base-sha", request["expected_base_sha"], "--input", input_path])
-    result = run_command(command)
+    try:
+        result = run_command(command)
+    except subprocess.CalledProcessError as error:
+        details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-3000:]
+        raise ValidationFailure(f"content CLI rejected the request: {details}") from error
     try:
         output = json.loads(result.stdout.strip())
     except json.JSONDecodeError as error:
@@ -373,21 +377,29 @@ def run_content_cli(request: dict[str, Any]) -> str:
     return normalized
 
 
+def validation_command(args: list[str], label: str, timeout: int | None = None) -> subprocess.CompletedProcess[str]:
+    try:
+        return run_command(args, timeout=timeout)
+    except subprocess.CalledProcessError as error:
+        details = ((error.stdout or "") + "\n" + (error.stderr or ""))[-4000:]
+        raise ValidationFailure(f"{label} failed: {details}") from error
+
+
 def validate_worktree(branch: str, pr_body: str, subject: str) -> None:
-    run_command(["python3", "scripts/phdnews_content.py", "validate"])
-    tests = run_command(["make", "test"], timeout=2400)
+    validation_command(["python3", "scripts/phdnews_content.py", "validate"], "canonical database validation")
+    tests = validation_command(["make", "test"], "repository test suite", timeout=2400)
     if tests.stdout:
         print(tests.stdout[-5000:])
     if tests.stderr:
         print(tests.stderr[-2000:])
-    run_command(["git", "diff", "--check"])
-    run_command(["python3", "scripts/check_commit_message.py", "--message", subject])
+    validation_command(["git", "diff", "--check"], "git diff check")
+    validation_command(["python3", "scripts/check_commit_message.py", "--message", subject], "commit message validation")
     env = os.environ.copy()
     env["GITHUB_HEAD_REF"] = branch
     env["GITHUB_PR_BODY"] = pr_body
     env["GITHUB_REPOSITORY"] = os.environ["GITHUB_REPOSITORY"]
     env["GITHUB_TOKEN"] = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN", "")
-    run_command(["python3", "scripts/check_branch_name.py", "--check-issue"], env=env)
+    validation_command(["python3", "scripts/check_branch_name.py", "--check-issue"], "branch and linked issue validation", env=env)
 
 
 def result_comment_body(result: dict[str, Any]) -> str:
@@ -407,6 +419,17 @@ def post_result(repository: str, issue_number: int, result: dict[str, Any]) -> N
             f"body={body}",
         ]
     )
+
+
+def record_path_from_pr_body(body: str) -> str:
+    for line in body.splitlines():
+        if line.startswith("- Canonical path:"):
+            value = line.split(":", 1)[1].strip()
+            path = Path(value)
+            if path.is_absolute() or ".." in path.parts or not path.as_posix().startswith(SAFE_PATH_PREFIXES):
+                raise RequestError("existing PR contains a non-canonical record path")
+            return path.as_posix()
+    raise RequestError("existing PR is missing its canonical record path metadata")
 
 
 def build_pr_body(
@@ -465,12 +488,16 @@ def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expe
             ]
         )
         if isinstance(runs, list):
-            candidates = [
-                item
-                for item in runs
-                if item.get("headSha") == expected_head
-                and str(item.get("createdAt", "")) >= started.isoformat(timespec="seconds")
-            ]
+            candidates = []
+            for item in runs:
+                if item.get("headSha") != expected_head:
+                    continue
+                try:
+                    created_at = datetime.fromisoformat(str(item.get("createdAt", "")).replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                if created_at >= started:
+                    candidates.append(item)
             if candidates:
                 run_info = candidates[0]
                 break
@@ -545,11 +572,13 @@ def create_or_resume_request(
             return existing_pr, ""
         if state != "OPEN":
             raise RequestError("a closed pull request already exists for this request")
+        if not branch_exists:
+            raise RequestError("an open pull request exists but its head branch ref is missing")
         fetch_remote_branch(branch)
         paths = run_command(["git", "diff", "--name-only", f"{expected_base}..origin/{branch}"]).stdout.splitlines()
-        if len(paths) != 1 or not paths[0].startswith(SAFE_PATH_PREFIXES):
-            raise RequestError("existing request PR does not contain exactly one canonical record path")
-        record_path = paths[0]
+        record_path = record_path_from_pr_body(str(existing_pr.get("body", "")))
+        if record_path not in paths:
+            raise RequestError("existing request PR no longer contains its requested canonical record")
         run_command(["git", "switch", "--detach", f"origin/{branch}"])
         validate_worktree(branch, str(existing_pr.get("body", "")), subject)
         return existing_pr, record_path
@@ -678,13 +707,28 @@ def main() -> int:
     payload_sha256 = canonical_payload_sha256(request)
     branch = build_branch_name(issue_number, request_id)
     expected_base = request["expected_base_sha"]
-    comments = get_issue_comments(repository, issue_number)
-    prior_result = find_prior_result(comments, request_id)
-    existing_pr = get_existing_pr(repository, branch)
-    remote_sha = get_remote_sha(f"refs/heads/{branch}")
-    branch_exists = remote_sha is not None
-    branch_metadata = get_branch_metadata(branch) if branch_exists and not existing_pr else None
-    pr_metadata = parse_metadata(str(existing_pr.get("body", ""))) if existing_pr else None
+    try:
+        comments = get_issue_comments(repository, issue_number)
+        prior_result = find_prior_result(comments, request_id)
+        existing_pr = get_existing_pr(repository, branch)
+        remote_sha = get_remote_sha(f"refs/heads/{branch}")
+        branch_exists = remote_sha is not None
+        branch_metadata = get_branch_metadata(branch) if branch_exists and not existing_pr else None
+        pr_metadata = parse_metadata(str(existing_pr.get("body", ""))) if existing_pr else None
+    except Exception as error:
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "ERROR",
+                "issue_number": issue_number,
+                "branch": branch,
+                "message": f"could not inspect GitHub request state: {error}"[:1000],
+            },
+        )
+        return 0
 
     decision = idempotency_decision(
         request_id=request_id,
@@ -712,7 +756,22 @@ def main() -> int:
         )
         return 0
 
-    observed_main = get_main_sha()
+    try:
+        observed_main = get_main_sha()
+    except Exception as error:
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "ERROR",
+                "issue_number": issue_number,
+                "branch": branch,
+                "message": f"could not resolve current main SHA: {error}"[:1000],
+            },
+        )
+        return 0
     if observed_main != expected_base:
         post_result(
             repository,
@@ -781,7 +840,17 @@ def main() -> int:
         )
         return 0
     except RequestError as error:
-        status = "STALE_BASE" if "main" in str(error).lower() and ("changed" in str(error).lower() or "advanced" in str(error).lower()) else "REJECTED"
+        message = str(error).lower()
+        if "main" in message and ("changed" in message or "advanced" in message or "stale" in message):
+            status = "STALE_BASE"
+        elif "branch" in message or "metadata" in message or "pull request already exists" in message:
+            status = "CONFLICT"
+        else:
+            status = "REJECTED"
+        try:
+            latest_main = get_main_sha()
+        except Exception:
+            latest_main = None
         post_result(
             repository,
             issue_number,
@@ -792,7 +861,7 @@ def main() -> int:
                 "issue_number": issue_number,
                 "branch": branch,
                 "expected_base_sha": expected_base,
-                "observed_main_sha": get_main_sha(),
+                "observed_main_sha": latest_main,
                 "attempt": attempt,
                 "message": str(error)[:1000],
             },
