@@ -387,6 +387,12 @@ test("waiting-worker readiness, update polling, and message sending are determin
   let cleared = 0;
   let reloaded = 0;
   const win = {
+    CustomEvent: class CustomEvent {
+      constructor(type, options) {
+        this.type = type;
+        this.detail = options.detail;
+      }
+    },
     setInterval(callback, delay) {
       timerCallback = callback;
       timerDelay = delay;
