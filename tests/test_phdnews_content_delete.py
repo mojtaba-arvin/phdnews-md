@@ -1,0 +1,193 @@
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
+
+import scripts.phdnews_content as content
+import scripts.phdnews_content_writes as writes
+import scripts.phdnews_content_write_request as writer
+
+
+class ContentDeleteTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.records = self.root / "database" / "records"
+        self.relationships = self.root / "database" / "relationships"
+        self.records.mkdir(parents=True)
+        self.relationships.mkdir(parents=True)
+        self.patchers = [
+            patch.object(content, "ROOT", self.root),
+            patch.object(content, "CONTENT", self.records),
+            patch.object(content, "RELATIONSHIPS", self.relationships),
+        ]
+        for item in self.patchers:
+            item.start()
+        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(lambda: [item.stop() for item in reversed(self.patchers)])
+
+    def record(self, identity, *, name=None, parent_ids=None, references=None):
+        value = {
+            "id": identity,
+            "type": identity.split(":", 1)[0],
+            "schema_version": 1,
+            "provenance": {"origin": "editorial", "recorded_at": "2026-12-22T00:00:00Z"},
+            "name": name or identity,
+        }
+        if parent_ids is not None:
+            value["parent_ids"] = parent_ids
+        if references is not None:
+            value["references"] = references
+        return value
+
+    def save(self, record, body=""):
+        path = writes.record_path(content, record["type"], record)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content.serialize_document(record, body), encoding="utf-8")
+        return path
+
+    def args(self, record_id, path, mode, payload_path):
+        return SimpleNamespace(
+            id=record_id,
+            expected_base_sha="a" * 40,
+            expected_record_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            mode=mode,
+            input=str(payload_path),
+        )
+
+    def test_reference_inventory_finds_typed_generic_and_markdown_inbound_edges(self):
+        target = self.record("tag:target", name="Target")
+        source = self.record(
+            "tag:source",
+            name="Source",
+            parent_ids=["tag:target"],
+            references=[{"target_id": "tag:target", "target_type": "tag"}],
+        )
+        self.save(target)
+        source_path = self.save(source, "[target](phdnews://tag/target)")
+        records, errors = content.load_dataset()
+        self.assertEqual(errors, [])
+        inbound = writes.find_inbound_references(content, "tag:target", records)
+        self.assertEqual(
+            {item["field"] for item in inbound},
+            {"parent_ids", "references.target_id", "markdown_body.internal_link"},
+        )
+        self.assertTrue(all(item["source_path"] == str(source_path.relative_to(self.root)) for item in inbound))
+
+    def test_logical_delete_archives_and_preserves_record_body(self):
+        path = self.save(self.record("tag:target", name="Target"), "Retained body.")
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({}), encoding="utf-8")
+        args = self.args("tag:target", path, "logical", payload)
+        output = io.StringIO()
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.object(
+            writes, "validate_candidate"
+        ), contextlib.redirect_stdout(output):
+            writes.command_delete(args, content)
+        updated, body = content.parse_document(path)
+        self.assertEqual(updated["status"], "archived")
+        self.assertEqual(body, "Retained body.\n")
+        self.assertTrue(path.exists())
+        self.assertEqual(json.loads(output.getvalue())["action"], "archived")
+
+    def test_stale_record_digest_is_rejected_without_mutation(self):
+        path = self.save(self.record("tag:target", name="Target"))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({}), encoding="utf-8")
+        args = self.args("tag:target", path, "logical", payload)
+        args.expected_record_sha256 = "0" * 64
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")):
+            with self.assertRaisesRegex(content.ContentError, "stale record"):
+                writes.command_delete(args, content)
+        self.assertTrue(path.exists())
+
+    def test_physical_delete_requires_separate_owner_approval(self):
+        path = self.save(self.record("tag:target", name="Target"))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({}), encoding="utf-8")
+        args = self.args("tag:target", path, "physical", payload)
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ):
+            with self.assertRaisesRegex(content.ContentError, "separate owner-authored"):
+                writes.command_delete(args, content)
+        self.assertTrue(path.exists())
+
+    def test_physical_delete_fails_closed_when_any_inbound_reference_exists(self):
+        path = self.save(self.record("tag:target", name="Target"))
+        self.save(self.record("tag:source", name="Source", parent_ids=["tag:target"]))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({"approval": {
+            "confirm_physical_delete": True,
+            "approval_comment_id": "123",
+            "approved_by_id": "6056661",
+        }}), encoding="utf-8")
+        args = self.args("tag:target", path, "physical", payload)
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ):
+            with self.assertRaisesRegex(content.ContentError, "inbound references"):
+                writes.command_delete(args, content)
+        self.assertTrue(path.exists())
+
+    def test_physical_delete_removes_only_unreferenced_record_after_approval(self):
+        path = self.save(self.record("tag:target", name="Target"))
+        payload = self.root / "approval.json"
+        payload.write_text(json.dumps({"approval": {
+            "confirm_physical_delete": True,
+            "approval_comment_id": "123",
+            "approved_by_id": "6056661",
+        }}), encoding="utf-8")
+        args = self.args("tag:target", path, "physical", payload)
+        output = io.StringIO()
+        with patch.object(writes, "verify_write_context", return_value=("a" * 40, "feat/issue-326-safe-delete-lifecycle")), patch.dict(
+            os.environ, {"GITHUB_REPOSITORY_OWNER_ID": "6056661"}
+        ), contextlib.redirect_stdout(output):
+            writes.command_delete(args, content)
+        self.assertFalse(path.exists())
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["action"], "deleted")
+        self.assertEqual(result["inbound_references"], 0)
+
+    def test_delete_request_and_approval_contracts_are_versioned_and_strict(self):
+        request = {
+            "request_id": "delete-tag-target-01",
+            "operation": "delete",
+            "expected_base_sha": "a" * 40,
+            "type": "tag",
+            "id": "tag:target",
+            "delete_mode": "physical",
+            "expected_record_sha256": "b" * 64,
+            "reason": "The duplicate record is no longer referenced.",
+        }
+        parsed = writer.parse_request_comment("content-delete:v1\n" + json.dumps(request))
+        self.assertEqual(parsed, request)
+        approval_schema = writer.load_request_schema(
+            writer.ROOT / "schemas" / "phdnews" / "content-delete-approval-v1.schema.json"
+        )
+        approval = {
+            "request_id": request["request_id"],
+            "payload_sha256": writer.canonical_payload_sha256(request),
+            "expected_base_sha": request["expected_base_sha"],
+            "confirm_physical_delete": True,
+        }
+        self.assertEqual(list(Draft202012Validator(approval_schema).iter_errors(approval)), [])
+        self.assertFalse(writer.authorized_issue_comment({
+            "repository": {"owner": {"id": 1}},
+            "issue": {"state": "open"},
+            "comment": {"user": {"id": 2}, "body": "content-delete-approval:v1\n{}"},
+        }))
+
+
+if __name__ == "__main__":
+    unittest.main()

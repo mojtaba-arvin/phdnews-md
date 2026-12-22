@@ -237,6 +237,10 @@ Result statuses are `PR_OPENED`, `ALREADY_MERGED`, `STALE_BASE`,
 runner failures are recorded with diagnostics; retrying the same request ID
 and unchanged payload resumes from any verified branch or PR state.
 
+See [safe content deletion and relationship lifecycle](content-delete-operations.md) for the versioned logical/physical delete contract and separate physical-delete authorization.
+
+See [safe content deletion and relationship lifecycle](content-delete-operations.md) for the versioned logical/physical delete contract and separate physical-delete authorization.
+
 ## Pull-request boundary
 
 The local CLI leaves a validated working-tree change on a feature branch and

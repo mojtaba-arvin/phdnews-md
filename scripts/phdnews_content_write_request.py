@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
 REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
-RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT"}
+RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT", "BLOCKED_REFERENCES"}
 STATUS_LABELS = ("status:received", "status:processing", "status:validation-failed", "status:ready", "status:merged", "status:blocked")
 WORKFLOWS = ("canonical-database.yml", "policy.yml")
 REQUEST_METADATA_KEYS = {
@@ -60,16 +60,16 @@ def run_command(
     )
 
 
-def load_request_schema() -> dict[str, Any]:
-    schema = json.loads(REQUEST_SCHEMA_PATH.read_text(encoding="utf-8"))
+def load_request_schema(path: Path = REQUEST_SCHEMA_PATH) -> dict[str, Any]:
+    schema = json.loads(path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     return schema
 
 
-def validate_request(request: Any) -> dict[str, Any]:
+def validate_request(request: Any, schema_path: Path = REQUEST_SCHEMA_PATH) -> dict[str, Any]:
     if not isinstance(request, dict):
         raise RequestError("request payload must be a JSON object")
-    validator = Draft202012Validator(load_request_schema())
+    validator = Draft202012Validator(load_request_schema(schema_path))
     errors = sorted(
         validator.iter_errors(request),
         key=lambda error: tuple(str(part) for part in error.absolute_path),
@@ -89,15 +89,20 @@ def validate_request(request: Any) -> dict[str, Any]:
 
 def parse_request_comment(body: str) -> dict[str, Any]:
     lines = body.splitlines()
-    if not lines or lines[0].strip() != REQUEST_MARKER:
-        raise RequestError("comment must begin with content-write:v1")
+    marker = lines[0].strip() if lines else ""
+    if marker == REQUEST_MARKER:
+        schema_path = REQUEST_SCHEMA_PATH
+    elif marker == "content-delete:v1":
+        schema_path = ROOT / "schemas" / "phdnews" / "content-delete-request-v1.schema.json"
+    else:
+        raise RequestError("comment must begin with content-write:v1 or content-delete:v1")
     if len(lines) < 2 or not "\n".join(lines[1:]).strip():
-        raise RequestError("request JSON is missing after the content-write:v1 marker")
+        raise RequestError(f"request JSON is missing after the {marker} marker")
     try:
         request = json.loads("\n".join(lines[1:]))
     except json.JSONDecodeError as error:
         raise RequestError(f"request JSON is invalid: {error.msg}") from error
-    return validate_request(request)
+    return validate_request(request, schema_path)
 
 
 def validate_request_target_type(request: dict[str, Any]) -> None:
@@ -242,11 +247,16 @@ def authorized_issue_comment(event: dict[str, Any]) -> bool:
         trusted = int(owner.get("id", -1)) == int(actor.get("id", -2))
     except (TypeError, ValueError):
         trusted = False
+    body = str(comment.get("body", ""))
     return (
         trusted
         and issue.get("state") == "open"
         and not issue.get("pull_request")
-        and str(comment.get("body", "")).startswith(REQUEST_MARKER)
+        and (
+            body.startswith(REQUEST_MARKER)
+            or body.startswith("content-delete:v1")
+            or body.startswith("content-delete-approval:v1")
+        )
     )
 
 
@@ -386,6 +396,8 @@ def verify_resumable_branch(branch: str, expected_base_sha: str, request_id: str
 def build_cli_payload(request: dict[str, Any]) -> dict[str, Any]:
     if request["operation"] == "create":
         payload: dict[str, Any] = {"record": request["record"]}
+    elif request["operation"] == "delete":
+        payload = {"approval": request.get("approval", {})}
     else:
         payload = {"patch": request["patch"]}
     if "body" in request:
@@ -405,7 +417,11 @@ def run_content_cli(request: dict[str, Any]) -> str:
         json.dump(build_cli_payload(request), handle, ensure_ascii=False, indent=2)
         input_path = handle.name
 
-    cli_operation = "update" if request["operation"] in {"repair", "archive"} else request["operation"]
+    cli_operation = (
+        "delete" if request["operation"] == "delete"
+        else "update" if request["operation"] in {"repair", "archive"}
+        else request["operation"]
+    )
     command = ["python3", "scripts/phdnews_content.py", cli_operation]
     if request["operation"] == "create":
         command.extend(["--type", request["type"]])
@@ -413,6 +429,8 @@ def run_content_cli(request: dict[str, Any]) -> str:
         command.extend(["--id", request["id"]])
         if request.get("expected_record_sha256"):
             command.extend(["--expected-record-sha256", request["expected_record_sha256"]])
+        if request["operation"] == "delete":
+            command.extend(["--mode", request["delete_mode"]])
     command.extend(["--expected-base-sha", request["expected_base_sha"], "--input", input_path])
     try:
         result = run_command(command)
@@ -423,7 +441,12 @@ def run_content_cli(request: dict[str, Any]) -> str:
         output = json.loads(result.stdout.strip())
     except json.JSONDecodeError as error:
         raise ValidationFailure(f"content CLI did not return JSON: {result.stdout[-1000:]}") from error
-    expected_action = "created" if request["operation"] == "create" else "updated"
+    expected_action = (
+        "created" if request["operation"] == "create"
+        else "archived" if request["operation"] == "delete" and request["delete_mode"] == "logical"
+        else "deleted" if request["operation"] == "delete"
+        else "updated"
+    )
     current_branch = run_command(["git", "branch", "--show-current"]).stdout.strip()
     if (
         output.get("action") != expected_action
@@ -570,6 +593,10 @@ def build_pr_body(
         f"- Canonical path: {record_path}",
         f"- Expected base SHA: {request['expected_base_sha']}",
     ]
+    if request.get("delete_mode"):
+        lines.append(f"- Delete mode: {request['delete_mode']}")
+    if request.get("approval", {}).get("approval_comment_id"):
+        lines.append(f"- Physical deletion authorization comment: {request['approval']['approval_comment_id']}")
     if request.get("reason"):
         lines.append(f"- Reason: {request['reason']}")
     lines.extend(
@@ -964,9 +991,50 @@ def main() -> int:
     issue_number = int(event["issue"]["number"])
     comment = event["comment"]
     comment_id = str(comment.get("id", "unknown"))
+    comment_body = str(comment.get("body", ""))
+    approval_comment = comment_body.startswith("content-delete-approval:v1")
     try:
-        request = parse_request_comment(str(comment.get("body", "")))
-    except RequestError as error:
+        if approval_comment:
+            approval_lines = comment_body.splitlines()
+            if len(approval_lines) < 2:
+                raise RequestError("physical-delete approval JSON is missing")
+            approval_data = json.loads("\n".join(approval_lines[1:]))
+            approval_schema_path = ROOT / "schemas" / "phdnews" / "content-delete-approval-v1.schema.json"
+            approval_validator = Draft202012Validator(load_request_schema(approval_schema_path))
+            approval_errors = list(approval_validator.iter_errors(approval_data))
+            if approval_errors:
+                raise RequestError("invalid physical-delete approval: " + approval_errors[0].message)
+            prior_comments = get_issue_comments(repository, issue_number)
+            owner_id = str((event.get("repository") or {}).get("owner", {}).get("id", ""))
+            matches = []
+            for prior in prior_comments:
+                if str((prior.get("user") or {}).get("id", "")) != owner_id:
+                    continue
+                if str(prior.get("body", "")).startswith("content-delete:v1"):
+                    candidate = parse_request_comment(str(prior.get("body", "")))
+                    candidate_sha = canonical_payload_sha256(candidate)
+                    if candidate.get("request_id") == approval_data["request_id"]:
+                        matches.append((candidate, candidate_sha))
+            if not matches:
+                raise RequestError("no matching owner-authored content-delete:v1 request exists on this Issue")
+            if len({item[1] for item in matches}) != 1:
+                raise RequestError("request_id has conflicting owner-authored delete payloads")
+            request, payload_sha256 = matches[-1]
+            if (
+                payload_sha256 != approval_data["payload_sha256"]
+                or request["expected_base_sha"] != approval_data["expected_base_sha"]
+                or request.get("delete_mode") != "physical"
+            ):
+                raise RequestError("physical-delete approval does not match the exact request payload and base SHA")
+            request["approval"] = {
+                "approval_comment_id": str(comment_id),
+                "approved_by_id": str((comment.get("user") or {}).get("id", "")),
+                "confirm_physical_delete": approval_data["confirm_physical_delete"],
+            }
+        else:
+            request = parse_request_comment(comment_body)
+            payload_sha256 = canonical_payload_sha256(request)
+    except (RequestError, json.JSONDecodeError) as error:
         post_result(
             repository,
             issue_number,
@@ -981,8 +1049,18 @@ def main() -> int:
         return 0
 
     request_id = request["request_id"]
+    if request.get("operation") == "delete" and request.get("delete_mode") == "physical" and not approval_comment:
+        set_issue_status(repository, issue_number, "blocked")
+        post_result(repository, issue_number, {
+            "request_id": request_id,
+            "payload_sha256": payload_sha256,
+            "status": "APPROVAL_REQUIRED",
+            "issue_number": issue_number,
+            "expected_base_sha": request["expected_base_sha"],
+            "message": "Physical deletion requires a separate owner-authored content-delete-approval:v1 comment bound to this exact request_id, payload SHA-256, and expected base SHA.",
+        })
+        return 0
     set_issue_status(repository, issue_number, "processing")
-    payload_sha256 = canonical_payload_sha256(request)
     branch = build_branch_name(issue_number, request_id)
     expected_base = request["expected_base_sha"]
     try:
@@ -1099,6 +1177,23 @@ def main() -> int:
 
     try:
         validate_request_target_type(request)
+        if request.get("operation") == "delete" and request.get("delete_mode") == "physical":
+            from scripts import phdnews_content_writes as content_writes
+            records, dataset_errors = content_module.load_dataset()
+            if dataset_errors:
+                raise RequestError("canonical dataset cannot be safely indexed for deletion: " + "; ".join(dataset_errors[:20]))
+            inbound = content_writes.find_inbound_references(content_module, request["id"], records)
+            if inbound:
+                details = "; ".join(f"{item['source_id']} ({item['field']})" for item in inbound[:20])
+                set_issue_status(repository, issue_number, "blocked")
+                post_result(repository, issue_number, {
+                    "request_id": request_id,
+                    "payload_sha256": payload_sha256,
+                    "status": "BLOCKED_REFERENCES",
+                    "issue_number": issue_number,
+                    "message": "Physical deletion is blocked by inbound references: " + details,
+                })
+                return 0
     except RequestError as error:
         set_issue_status(repository, issue_number, "validation-failed")
         post_result(
