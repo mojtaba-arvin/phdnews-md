@@ -682,7 +682,7 @@ def get_pull_request_state(repository: str, pr_number: int) -> dict[str, Any]:
             "--repo",
             repository,
             "--json",
-            "state,headRefOid,mergedAt,mergeCommit,url,number",
+            "state,headRefOid,mergedAt,mergeCommit,url,number,mergeStateStatus,reviewDecision,autoMergeRequest",
         ]
     )
     if not isinstance(value, dict):
@@ -756,10 +756,21 @@ def request_auto_merge_and_wait(
             raise ValidationFailure("pull request head changed while auto-merge was pending")
         time.sleep(5)
 
+    review_decision = current.get("reviewDecision")
+    merge_state = current.get("mergeStateStatus")
+    human_review_required = review_decision in {"REVIEW_REQUIRED", "CHANGES_REQUESTED"}
+    message = (
+        "GitHub auto-merge is waiting for a required human review."
+        if human_review_required
+        else "GitHub auto-merge was enabled; required checks or merge-queue processing remain pending."
+    )
     return {
         "status": "MERGE_PENDING",
         "head_sha": expected_head_sha,
-        "message": "GitHub auto-merge was enabled; required checks or merge-queue processing remain pending.",
+        "merge_state": merge_state,
+        "review_decision": review_decision,
+        "auto_merge_enabled": bool(current.get("autoMergeRequest")),
+        "message": message,
     }
 
 
@@ -1176,7 +1187,8 @@ def main() -> int:
             record_terminal_success(repository, issue_number, result)
         else:
             post_result(repository, issue_number, result)
-            set_issue_status(repository, issue_number, "ready")
+            review_blocked = merge_result.get("review_decision") in {"REVIEW_REQUIRED", "CHANGES_REQUESTED"}
+            set_issue_status(repository, issue_number, "blocked" if review_blocked else "ready")
         return 0
     except RequestError as error:
         message = str(error).lower()
