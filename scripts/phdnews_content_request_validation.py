@@ -261,86 +261,73 @@ def _seo_expected(record: dict, records: dict):
 def _expected_groups(request: dict, record: dict, records: dict, body: str):
     groups: dict[str, list[list[str]]] = {key: [] for key in MULTI_FIELDS}
     errors: list[str] = []
+    prefix_fields = {
+        "author": "author",
+        "category": "taxonomy",
+        "tag": "taxonomy",
+        "topic": "taxonomy",
+        "media_asset": "media",
+        "source_record": "sources",
+        "article": "related_content",
+        "discussion_entry": "related_content",
+        "relationship": "related_content",
+        "design_token": "related_content",
+        "icon": "related_content",
+        "icon_map": "related_content",
+        "creative": "related_content",
+        "campaign": "related_content",
+        "page_definition": "related_content",
+        "menu": "related_content",
+        "migration_exception": "related_content",
+        "theme": "related_content",
+        "responsive_contract": "related_content",
+        "site_setting": "related_content",
+        "placement": "related_content",
+    }
 
-    author_ids = record.get("author_ids") or []
-    if not author_ids and isinstance(record.get("author"), dict):
-        author_id = record["author"].get("author_id")
-        if author_id:
-            author_ids = [author_id]
-    groups["author"], found = _reference_groups(
-        {"author_ids": author_ids}, records, "author_ids", "author"
-    )
-    errors.extend(found)
-    author_refs, found = _reference_aliases_from_items(record, records, {"author"})
-    groups["author"].extend(author_refs)
-    errors.extend(found)
-
-    for field, expected_type in (
-        ("category_ids", "category"),
-        ("tag_ids", "tag"),
-        ("topic_ids", "topic"),
-    ):
-        values, found = _reference_groups({field: record.get(field) or []}, records, field, expected_type)
-        groups["taxonomy"].extend(values)
-        errors.extend(found)
-    taxonomy_refs, found = _reference_aliases_from_items(record, records, {"category", "tag", "topic"})
-    groups["taxonomy"].extend(taxonomy_refs)
-    errors.extend(found)
-
-    related, found = _reference_aliases_from_items(
-        record, records, {"article", "discussion_entry", "relationship"}
-    )
-    groups["related_content"].extend(related)
-    errors.extend(found)
     for field, target_id in content_module.reference_fields(record):
-        if field in {"parent_ids", "parent_id", "thread_root_id", "commented_on_id"}:
-            aliases, error = _reference_group(target_id, "discussion_entry", field, records)
-            if error:
-                errors.append(error)
-            else:
-                groups["related_content"].append(aliases)
-    if record.get("type") == "relationship":
-        for endpoint in ("from", "to"):
-            value = record.get(endpoint)
-            if isinstance(value, dict) and isinstance(value.get("id"), str) and isinstance(value.get("type"), str):
-                aliases, error = _reference_group(value["id"], value["type"], endpoint, records)
-                if error:
-                    errors.append(error)
-                else:
-                    groups["related_content"].append(aliases)
-
-    media_ids = []
-    for field, target_id in content_module.reference_fields(record):
-        if str(target_id).startswith("media_asset:"):
-            media_ids.append((field, target_id))
-    for index, item in enumerate(record.get("references") or []):
-        if isinstance(item, dict) and item.get("target_type") == "media_asset":
-            media_ids.append((f"references[{index}]", item.get("target_id")))
-    for match in re.finditer(r"phdnews://media/([A-Za-z0-9._-]+)", body or ""):
-        media_ids.append(("markdown_body", f"media_asset:{match.group(1)}"))
-    seen_media = set()
-    for field, media_id in media_ids:
-        if not isinstance(media_id, str) or media_id in seen_media:
+        if not isinstance(target_id, str) or ":" not in target_id:
             continue
-        seen_media.add(media_id)
-        aliases, error = _reference_group(media_id, "media_asset", field, records)
+        prefix = target_id.split(":", 1)[0]
+        destination = prefix_fields.get(prefix)
+        if not destination:
+            continue
+        aliases, error = _reference_group(target_id, prefix, field, records)
         if error:
             errors.append(error)
-            continue
-        asset, _ = _record_entry(records, media_id)
-        aliases.extend(
-            value for value in (
-                asset.get("alt_text"), asset.get("caption"), asset.get("credit"),
-                (asset.get("rights") or {}).get("permission_status")
-                if isinstance(asset.get("rights"), dict) else None,
-            )
-            if isinstance(value, str) and value.strip()
-        )
-        groups["media"].append(list(dict.fromkeys(aliases)))
+        else:
+            groups[destination].append(aliases)
 
-    source_groups, found = _reference_aliases_from_items(record, records, {"source_record"})
-    groups["sources"].extend(source_groups)
-    errors.extend(found)
+    for index, item in enumerate(record.get("references") or []):
+        if not isinstance(item, dict):
+            errors.append(f"references[{index}]: expected an object")
+            continue
+        target_id = item.get("target_id")
+        target_type = item.get("target_type")
+        if not isinstance(target_id, str):
+            errors.append(f"references[{index}]: target_id must be a string")
+            continue
+        if item.get("external") is True:
+            destination = "sources" if target_type in {"source", "source_record", "external_source"} else "related_content"
+            groups[destination].append([target_id])
+            continue
+        destination = prefix_fields.get(target_type)
+        if not destination:
+            continue
+        aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
+        if error:
+            errors.append(error)
+        else:
+            groups[destination].append(aliases)
+
+    for match in re.finditer(r"phdnews://media/([A-Za-z0-9._-]+)", body or ""):
+        media_id = f"media_asset:{match.group(1)}"
+        aliases, error = _reference_group(media_id, "media_asset", "markdown_body", records)
+        if error:
+            errors.append(error)
+        else:
+            groups["media"].append(aliases)
+
     for source_id in record.get("source_ids") or []:
         if isinstance(source_id, dict):
             aliases = [
@@ -350,6 +337,9 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
             ]
             if aliases:
                 groups["sources"].append(aliases)
+        elif isinstance(source_id, str) and source_id.strip():
+            groups["sources"].append([source_id.strip()])
+
     provenance = record.get("provenance") or {}
     if isinstance(provenance, dict):
         for key in ("source_url", "source_urls"):
@@ -357,10 +347,25 @@ def _expected_groups(request: dict, record: dict, records: dict, body: str):
             if isinstance(value, str) and value.strip():
                 groups["sources"].append([value.strip()])
             elif isinstance(value, list):
-                groups["sources"].extend([[item.strip()] for item in value if isinstance(item, str) and item.strip()])
+                groups["sources"].extend(
+                    [[item.strip()] for item in value if isinstance(item, str) and item.strip()]
+                )
 
+    if record.get("type") == "media_asset":
+        aliases = _aliases(record)
+        if aliases:
+            groups["media"].append(aliases)
+
+    for key in groups:
+        unique = []
+        seen = set()
+        for group in groups[key]:
+            marker = tuple(_normalize(value) for value in group)
+            if marker not in seen:
+                seen.add(marker)
+                unique.append(group)
+        groups[key] = unique
     return groups, errors
-
 
 def _simple_expected(request: dict, record: dict, current: dict | None, body: str):
     operation = request.get("operation")
