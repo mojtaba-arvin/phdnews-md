@@ -213,6 +213,9 @@ def _reference_aliases_from_items(record: dict, records: dict, allowed_types: se
             continue
         target_type = item.get("target_type")
         target_id = item.get("target_id")
+        if item.get("external") is True and isinstance(target_id, str):
+            groups.append([target_id])
+            continue
         if target_type not in allowed_types or not isinstance(target_id, str):
             continue
         aliases, error = _reference_group(target_id, target_type, f"references[{index}]", records)
