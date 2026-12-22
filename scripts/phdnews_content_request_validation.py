@@ -169,11 +169,15 @@ def _aliases(record: dict) -> list[str]:
     for key in (
         "title", "display_name", "name", "slug", "route", "url",
         "public_url", "canonical_url", "permalink", "original_filename",
-        "source_url", "uri_locator", "alt_text",
+        "source_url", "uri_locator", "alt_text", "caption", "credit",
     ):
         value = record.get(key)
         if isinstance(value, str) and value.strip():
             values.append(value.strip())
+    rights = record.get("rights") if isinstance(record.get("rights"), dict) else {}
+    permission = rights.get("permission_status")
+    if isinstance(permission, str) and permission.strip():
+        values.append(permission.strip())
     label = content_preview.record_label(record)
     if label:
         values.insert(0, label)
