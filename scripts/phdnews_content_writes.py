@@ -318,7 +318,7 @@ def find_inbound_references(content_module, target_id, records=None):
                     "source_path": str(path.relative_to(content_module.ROOT)),
                     "field": "references.target_id",
                 })
-        pattern = re.compile(r'\]\(phdnews://([^ )\s]+)(?:\s+"[^"]*")?\)')
+        pattern = re.compile(r'\]\((phdnews://[^ )\s]+)(?:\s+"[^"]*")?\)')
         target_types = {"tag": "tag", "category": "category", "article": "article", "media": "media_asset"}
         for match in pattern.finditer(body or ""):
             parsed = re.fullmatch(
@@ -368,7 +368,7 @@ def command_delete(args, content_module):
         updated = copy.deepcopy(existing)
         updated["status"] = "archived"
         validate_candidate(content_module, updated, body, path, existing_id=args.id)
-        path.write_text(content_module.serialize_document(updated, body), encoding="utf-8", newline="\\n")
+        path.write_text(content_module.serialize_document(updated, body), encoding="utf-8")
         action = "archived"
     else:
         approval = payload.get("approval")
