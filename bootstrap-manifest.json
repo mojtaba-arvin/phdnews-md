@@ -311,9 +311,7 @@
         "owner": "repository-owned"
       },
       ".agents/skills/README.md": {
-        "owner": "bootstrap-managed",
-        "sha256": "7b3c7616a4cc14d80dc3f8283dcb6298caa92db4589d1b0415fb1e95f5d4c361",
-        "source_path": ".agents/skills/README.md"
+        "owner": "repository-owned"
       },
       ".agents/skills/fast-code-review/SKILL.md": {
         "owner": "bootstrap-managed",
