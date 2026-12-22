@@ -224,7 +224,7 @@ def command_create(args, content_module):
         raise content_module.ContentError(f"refusing to overwrite existing file: {path}")
     validate_candidate(content_module, record, body, path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content_module.serialize_document(record, body), encoding="utf-8", newline="\n")
+    path.write_text(content_module.serialize_document(record, body), encoding="utf-8")
     print(content_module.json.dumps({
         "action": "created",
         "id": record["id"],
