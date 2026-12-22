@@ -99,6 +99,12 @@ class ContentRequestPreviewTests(unittest.TestCase):
         with self.assertRaisesRegex(preview.PreviewError, "Choose an existing author by display name"):
             preview.render_preview(request, sample_records())
 
+    def test_reference_type_mismatch_is_rejected_with_guidance(self):
+        request = create_request()
+        request["record"]["author_ids"] = ["category:research"]
+        with self.assertRaisesRegex(preview.PreviewError, "but author is required"):
+            preview.render_preview(request, sample_records())
+
     def test_preview_replacement_is_idempotent_and_tampering_is_detected(self):
         request = create_request()
         records = sample_records()

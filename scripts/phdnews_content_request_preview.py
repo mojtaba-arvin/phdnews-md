@@ -40,6 +40,17 @@ REFERENCE_SINGLE_FIELDS = {
     "media_id",
     "parent_id",
 }
+EXPECTED_REFERENCE_TYPES = {
+    "author_ids": "author",
+    "category_ids": "category",
+    "tag_ids": "tag",
+    "topic_ids": "topic",
+    "media_ids": "media_asset",
+    "featured_media_id": "media_asset",
+    "profile_media_id": "media_asset",
+    "image_id": "media_asset",
+    "media_id": "media_asset",
+}
 
 
 class PreviewError(Exception):
@@ -70,21 +81,32 @@ def record_label(record: dict[str, Any]) -> str:
     )
 
 
-def resolve_reference(record_id: Any, records: dict[str, Any], field: str) -> str:
+def resolve_reference(
+    record_id: Any,
+    records: dict[str, Any],
+    field: str,
+    expected_type: str | None = None,
+) -> str:
+    if field == "author_ids":
+        guidance = "Choose an existing author by display name."
+    elif field in {"category_ids", "tag_ids", "topic_ids"}:
+        guidance = "Choose an existing category, tag, or topic by name."
+    elif field in {"media_ids", "featured_media_id", "profile_media_id", "image_id", "media_id"}:
+        guidance = "Choose an existing media asset by URL or readable filename."
+    else:
+        guidance = "Choose an existing related record by title or public URL."
     if not isinstance(record_id, str) or record_id not in records:
-        if field == "author_ids":
-            guidance = "Choose an existing author by display name."
-        elif field in {"category_ids", "tag_ids", "topic_ids"}:
-            guidance = "Choose an existing category, tag, or topic by name."
-        elif field in {"media_ids", "featured_media_id", "profile_media_id", "image_id", "media_id"}:
-            guidance = "Choose an existing media asset by URL or readable filename."
-        else:
-            guidance = "Choose an existing related record by title or public URL."
         raise PreviewError(
             f"A {field.replace('_', ' ')} reference is missing from the canonical database. {guidance}"
         )
     entry = records[record_id]
     record = entry[0] if isinstance(entry, tuple) else entry
+    actual_type = record.get("type")
+    if expected_type and actual_type != expected_type:
+        raise PreviewError(
+            f"A {field.replace('_', ' ')} reference points to {actual_type or 'an unknown type'}, "
+            f"but {expected_type} is required. {guidance}"
+        )
     return record_label(record)
 
 
@@ -100,12 +122,12 @@ def project_value(key: str | None, value: Any, records: dict[str, Any]) -> Any:
     if key in REFERENCE_LIST_FIELDS:
         if not isinstance(value, list):
             raise PreviewError(f"{key.replace('_', ' ')} must be a list of existing records.")
-        return [resolve_reference(item, records, key) for item in value]
+        return [resolve_reference(item, records, key, EXPECTED_REFERENCE_TYPES.get(key)) for item in value]
     if key in REFERENCE_SINGLE_FIELDS:
-        return resolve_reference(value, records, key)
+        return resolve_reference(value, records, key, EXPECTED_REFERENCE_TYPES.get(key))
     if key in {"from", "to"} and isinstance(value, dict):
         return {
-            "record": resolve_reference(value.get("id"), records, key),
+            "record": resolve_reference(value.get("id"), records, key, value.get("type")),
             "type": value.get("type"),
         }
     if isinstance(value, dict):
