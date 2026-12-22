@@ -50,6 +50,16 @@ def repair_request():
     return request
 
 
+def archive_request():
+    request = update_request()
+    request["request_id"] = "archive-tag-research-methods-01"
+    request["operation"] = "archive"
+    request["expected_record_sha256"] = "b" * 64
+    request["reason"] = "The taxonomy term is no longer maintained."
+    request["patch"] = {"status": "archived"}
+    return request
+
+
 def metadata(request_id="create-tag-research-methods-01", payload_sha=PAYLOAD_SHA, base=BASE_SHA):
     return {
         "request_id": request_id,
@@ -71,6 +81,44 @@ class ContentWriteRequestTests(unittest.TestCase):
             writer.build_cli_payload(repair_request()),
             {"patch": {"name": "Repaired research methods"}},
         )
+
+    def test_logical_archive_requires_record_hash_reason_and_archived_status(self):
+        request = archive_request()
+        self.assertEqual(writer.validate_request(request)["operation"], "archive")
+        self.assertEqual(writer.commit_subject(request), "fix(database): archive tag research-methods")
+        self.assertEqual(writer.build_cli_payload(request), {"patch": {"status": "archived"}})
+        invalid = dict(request)
+        invalid["patch"] = {"status": "deleted"}
+        with self.assertRaises(writer.ValidationFailure):
+            writer.validate_request(invalid)
+
+    def test_logical_archive_uses_guarded_update_cli(self):
+        request = archive_request()
+        output = {
+            "action": "updated",
+            "id": request["id"],
+            "expected_base_sha": request["expected_base_sha"],
+            "branch": "feat/issue-12-content-write-test",
+            "path": "content/tags/research-methods.md",
+        }
+        with patch.object(
+            writer,
+            "run_command",
+            side_effect=[
+                writer.subprocess.CompletedProcess(
+                    args=["python3"], returncode=0, stdout=json.dumps(output), stderr=""
+                ),
+                writer.subprocess.CompletedProcess(
+                    args=["git"], returncode=0, stdout="feat/issue-12-content-write-test", stderr=""
+                ),
+            ],
+        ) as run_command:
+            path = writer.run_content_cli(request)
+        self.assertEqual(path, "content/tags/research-methods.md")
+        command = run_command.call_args_list[0].args[0]
+        self.assertEqual(command[2], "update")
+        self.assertIn("--expected-record-sha256", command)
+        self.assertIn(request["expected_record_sha256"], command)
 
     def test_request_schema_rejects_untrusted_destination_fields(self):
         request = create_request()
