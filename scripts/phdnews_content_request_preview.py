@@ -268,10 +268,14 @@ def replace_preview_block(issue_body: str, preview: str) -> str:
     return body.rstrip() + "\n\n" + preview + "\n"
 
 
-def verify_preview_block(issue_body: str, request: dict[str, Any], records: dict[str, Any]) -> None:
+def verify_preview_block(
+    issue_body: str, request: dict[str, Any], records: dict[str, Any], *, require_form: bool = False
+) -> None:
     from scripts import phdnews_content_request_validation as request_validation
 
-    form_errors = request_validation.validate_issue_form_payload(issue_body or "", request, records)
+    form_errors = request_validation.validate_issue_form_payload(
+        issue_body or "", request, records, require_form=require_form
+    )
     if form_errors:
         details = "\n".join(f"- {error}" for error in form_errors[:8])
         raise PreviewError(
