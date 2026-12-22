@@ -349,6 +349,18 @@ class ContentWriteRequestTests(unittest.TestCase):
                 writer.request_auto_merge_and_wait("owner/repo", 12, "c" * 40)
         run_command.assert_not_called()
 
+    def test_failed_required_check_stops_before_merge_validation(self):
+        with (
+            patch.object(writer, "get_remote_sha", return_value="c" * 40),
+            patch.object(
+                writer,
+                "dispatch_workflow_and_wait",
+                side_effect=writer.ValidationFailure("canonical checks failed"),
+            ),
+        ):
+            with self.assertRaisesRegex(writer.ValidationFailure, "canonical checks failed"):
+                writer.run_required_checks("owner/repo", "feat/issue-12-content-write-test", BASE_SHA)
+
     def test_issue_closure_retries_transient_failure(self):
         failure = writer.subprocess.CompletedProcess(
             args=["gh"], returncode=1, stdout="", stderr="temporary API failure"
