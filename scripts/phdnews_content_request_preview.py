@@ -177,12 +177,12 @@ def render_preview(request: dict[str, Any], records: dict[str, Any]) -> str:
 
     validation_rows, validation_errors = request_validation.build_link_media_validation_rows(request, records)
     if validation_errors:
-        details = "\n".join(f"- {error}" for error in validation_errors[:8])
+        report = request_validation.format_link_media_validation_report(validation_rows, validation_errors)
         raise PreviewError(
-            "Link/media validation failed before branch creation:\n"
-            + details
-            + "\nCorrect the named field/reference and submit a new request_id for the corrected payload. "
-            "External http(s) links are syntax-checked only; they are not fetched."
+            "Link/media validation failed before branch creation. Correct the named field/reference "
+            "and submit a new request_id for the corrected payload. External http(s) links are "
+            "syntax-checked only; they are not fetched.\n\n"
+            + report
         )
     operation = request.get("operation")
     record_type = request.get("type")
@@ -276,12 +276,16 @@ def verify_preview_block(
     form_errors = request_validation.validate_issue_form_payload(
         issue_body or "", request, records, require_form=require_form
     )
-    if form_errors:
+    validation_rows, validation_errors = request_validation.build_link_media_validation_rows(request, records)
+    if form_errors or validation_errors:
         details = "\n".join(f"- {error}" for error in form_errors[:8])
+        report = request_validation.format_link_media_validation_report(validation_rows, validation_errors)
         raise PreviewError(
-            "Issue Form changed or no longer matches the machine payload during preview read-back:\n"
+            "Issue Form or link/media validation failed during preview read-back. "
+            "Correct the form or payload and submit a new request_id before writing.\n"
             + details
-            + "\nCorrect the form or payload and submit a new request_id before writing."
+            + "\n\n"
+            + report
         )
     matches = BLOCK_PATTERN.findall(issue_body or "")
     if len(matches) != 1:
