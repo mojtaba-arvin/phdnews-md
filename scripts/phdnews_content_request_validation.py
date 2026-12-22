@@ -61,6 +61,11 @@ PUBLICATION_INTENTS = {
     "archive": "Archive",
 }
 MULTI_FIELDS = {"author", "taxonomy", "related_content", "media", "sources"}
+INTERNAL_RECORD_ID = re.compile(
+    r"\\b(?:article|author|media_asset|category|tag|topic|discussion_entry|relationship|"
+    r"page_definition|menu|icon|icon_map|migration_exception|design_token|theme|"
+    r"responsive_contract|site_setting|creative|placement|source_record):[A-Za-z0-9._-]+\\b"
+)
 
 
 def _normalize(value: str) -> str:
@@ -402,6 +407,15 @@ def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -
     fields, errors = parse_issue_form_fields(issue_body)
     if fields is None:
         return []
+    if errors:
+        return errors
+    for key, value in fields.items():
+        if key == "markdown_body":
+            continue
+        if INTERNAL_RECORD_ID.search(value or ""):
+            errors.append(
+                f"{FORM_FIELDS[key]} contains an internal record ID. Use a readable title, URL, filename, or canonical label instead."
+            )
     if errors:
         return errors
 
