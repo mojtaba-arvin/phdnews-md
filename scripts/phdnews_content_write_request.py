@@ -763,6 +763,23 @@ def main() -> int:
         )
         return 0
 
+    if existing_pr and str(existing_pr.get("state", "")).upper() == "MERGED":
+        post_result(
+            repository,
+            issue_number,
+            {
+                "request_id": request_id,
+                "payload_sha256": payload_sha256,
+                "status": "ALREADY_MERGED",
+                "issue_number": issue_number,
+                "branch": branch,
+                "pr_number": existing_pr.get("number"),
+                "pr_url": existing_pr.get("url"),
+                "message": "the idempotent request already has a merged pull request",
+            },
+        )
+        return 0
+
     try:
         observed_main = get_main_sha()
     except Exception as error:
