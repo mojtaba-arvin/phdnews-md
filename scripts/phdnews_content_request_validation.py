@@ -854,3 +854,34 @@ def build_link_media_validation_rows(request: dict, records: dict):
         })
 
     return rows, sorted(errors)
+
+
+def format_link_media_validation_report(rows: list[dict], errors: list[str], *, max_rows: int = 20, max_errors: int = 12) -> str:
+    """Format actionable validation evidence for a failed pre-write result comment."""
+    lines = ["### Link and media validation", ""]
+    if rows:
+        lines.extend([
+            "| Kind | Field | Reference | Status | Detail |",
+            "| --- | --- | --- | --- | --- |",
+        ])
+        for row in rows[:max_rows]:
+            cells = [
+                str(row.get("kind", "")),
+                str(row.get("field", "")),
+                str(row.get("reference", "")),
+                str(row.get("status", "")),
+                str(row.get("detail", "")),
+            ]
+            lines.append("| " + " | ".join(
+                value.replace("|", "\\|").replace("\n", " ") for value in cells
+            ) + " |")
+        if len(rows) > max_rows:
+            lines.append(f"| … | … | … | … | {len(rows) - max_rows} additional rows omitted |")
+    else:
+        lines.append("No link or media references were found.")
+    if errors:
+        lines.extend(["", "Validation errors:"])
+        lines.extend(f"- {error}" for error in errors[:max_errors])
+        if len(errors) > max_errors:
+            lines.append(f"- {len(errors) - max_errors} additional errors omitted.")
+    return "\n".join(lines)
