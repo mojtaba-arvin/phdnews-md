@@ -393,10 +393,17 @@ def _validate_multi_field(key: str, value: str, groups: list[list[str]], errors:
             )
 
 
-def validate_issue_form_payload(issue_body: str, request: dict, records: dict) -> list[str]:
+def validate_issue_form_payload(
+    issue_body: str, request: dict, records: dict, *, require_form: bool = False
+) -> list[str]:
     """Return field-level parity errors; legacy non-form issues are not reinterpreted."""
     fields, errors = parse_issue_form_fields(issue_body)
     if fields is None:
+        if require_form:
+            return [
+                "This content: Issue is missing the current Issue Form fields. "
+                "Recreate it from .github/ISSUE_TEMPLATE/content_request.yml before submitting a write request."
+            ]
         return []
     if errors:
         return errors
