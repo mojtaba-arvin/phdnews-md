@@ -80,7 +80,7 @@ on:
       - "migration/intermediate/**"
       - "migration/mappings/**"
       - "tests/**"
-      - "!tests/test_phdnews_preview.py"
+      - "!tests/test_phdnews_preview*.py"
       - ".github/workflows/content-write-v1.yml"
 
   workflow_dispatch:
