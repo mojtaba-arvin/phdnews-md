@@ -345,7 +345,7 @@ class PreviewRendererTests(unittest.TestCase):
 
     def test_task_v1_build_bootstraps_preview_dependencies_only_once(self):
         makefile = (preview.ROOT / "Makefile").read_text(encoding="utf-8")
-        self.assertIn("\\t@python3 scripts/phdnews_preview.py build", makefile)
+        self.assertIn("\t@python3 scripts/phdnews_preview.py build", makefile)
         build = subprocess.run(
             ["make", "-n", "build"],
             cwd=preview.ROOT,
