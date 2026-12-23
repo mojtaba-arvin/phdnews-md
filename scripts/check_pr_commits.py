@@ -55,8 +55,18 @@ def load_pull_request_context(
     base = pr.get("base") or {}
     head_sha = head.get("sha")
     base_sha = base.get("sha")
-    if not isinstance(title, str) or not isinstance(head_sha, str) or not isinstance(base_sha, str):
-        raise ValueError("pull-request title, head SHA, or base SHA is malformed")
+    if not isinstance(title, str):
+        raise ValueError("pull-request title is malformed")
+    if pr_number_env and (not expected_head_sha or not expected_base_sha):
+        raise ValueError("workflow-dispatched PR validation requires exact head and base SHAs")
+    if (expected_head_sha or expected_base_sha) and (
+        not isinstance(head_sha, str) or not isinstance(base_sha, str)
+    ):
+        raise ValueError("pull-request head or base SHA is malformed")
+    if not isinstance(head_sha, str):
+        head_sha = None
+    if not isinstance(base_sha, str):
+        base_sha = None
     if expected_head_sha and head_sha != expected_head_sha:
         raise ValueError("pull-request head SHA changed before commit validation")
     if expected_base_sha and base_sha != expected_base_sha:
