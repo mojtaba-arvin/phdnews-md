@@ -77,6 +77,45 @@ class ContentMediaFallbackTests(unittest.TestCase):
         with self.assertRaises(DerivativeError):
             encode_jpeg(b"not an image", (500, 889))
 
+    def test_validates_generated_derivative_with_independent_source_and_output_hashes(self):
+        import hashlib
+        from io import BytesIO
+        from PIL import Image
+        from scripts.generate_content_media_derivatives import encode_jpeg
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            media_id = "12345678-1234-1234-1234-123456789012"
+            missing = f"docs/i/{media_id}/500x889/sample.jpg"
+            webp_source = f"docs/i/{media_id}/500x889/sample.webp"
+            source_destination = root / "migration/assets/legacy/phdnews-m" / webp_source
+            source_destination.parent.mkdir(parents=True)
+            source = BytesIO()
+            Image.new("RGB", (500, 889), (50, 90, 130)).save(source, format="WEBP")
+            source_bytes = source.getvalue()
+            source_destination.write_bytes(source_bytes)
+            jpeg_bytes = encode_jpeg(source_bytes, (500, 889))
+            generated = f"migration/assets/generated/content-media-fallbacks/{media_id}/500x889/sample.jpg"
+            generated_path = root / generated
+            generated_path.parent.mkdir(parents=True)
+            generated_path.write_bytes(jpeg_bytes)
+            item = {
+                "missing_source_path": missing, "media_id": media_id, "rendition": "500x889",
+                "occurrences": 3, "fallback_source_path": webp_source,
+                "fallback_destination_path": generated,
+                "source_blob_sha": git_blob_sha(source_bytes),
+                "destination_blob_sha": git_blob_sha(jpeg_bytes),
+                "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
+                "destination_sha256": hashlib.sha256(jpeg_bytes).hexdigest(),
+                "width": 500, "height": 889, "browser_coverage": "all_browsers",
+                "encoder": {"version": "13.0.0"}, "disposition": "generated_jpeg_derivative",
+            }
+            report = {"summary": {"affected_url_occurrences": 3}, "fallbacks": [item]}
+            self.assertNotEqual(item["source_blob_sha"], item["destination_blob_sha"])
+            self.assertEqual(validate(report, root), [])
+            generated_path.write_bytes(jpeg_bytes + b"tampered")
+            self.assertTrue(any("destination Git blob SHA mismatch" in error for error in validate(report, root)))
+
     def test_rejects_destination_blob_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
