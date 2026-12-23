@@ -10,7 +10,8 @@
     "ttf_git_blob_sha1": "5a3a8e8af2d9612d5dc3102aeaeae2bcbd5138ec",
     "license_path": "LICENSE",
     "license_name": "MIT",
-    "license_copyright": "Copyright (c) 2021 phdnews"
+    "license_copyright": "Copyright (c) 2021 phdnews",
+    "license_sha256": "ebb903ebf9fc05a5e308ec3dda14a30bccfbda01b0e08d03ede121ca9e538290"
   },
   "local": {
     "woff2_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.woff2",
