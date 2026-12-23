@@ -128,11 +128,14 @@ def preview_reference_fields(record: dict, body: str, records: dict, parse_block
         if not segment or segment[0] != "block":
             continue
         kind, props = segment[1], segment[2]
+        if not isinstance(props, dict):
+            continue
         if kind == "image":
             add("body.image.media_id", props.get("media_id"))
         elif kind == "gallery":
             for item in props.get("items") or []:
-                add("body.gallery.media_id", item.get("media_id"))
+                if isinstance(item, dict):
+                    add("body.gallery.media_id", item.get("media_id"))
         elif kind == "related_content":
             for target in props.get("items") or []:
                 add("body.related_content", target)
