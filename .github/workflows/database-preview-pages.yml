@@ -123,7 +123,6 @@ jobs:
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: ${{ runner.temp }}/phdnews-preview
-          include-hidden-files: true
 
       - name: Collect build and upload metrics
         id: metrics
@@ -217,6 +216,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify GitHub Pages is enabled for Actions
+        id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Refuse to deploy a superseded source revision
@@ -243,6 +243,8 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           RENDERER_VERSION: ${{ needs.build.outputs.renderer_version }}
           ARTIFACT_TREE_SHA256: ${{ needs.build.outputs.artifact_tree_sha256 }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -256,6 +258,10 @@ jobs:
           from datetime import datetime, timezone
           from urllib.parse import urlsplit
           page = urlsplit(os.environ["PAGE_URL"])
+          base = urlsplit(os.environ["PAGES_BASE_URL"])
+          expected_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
+          if page.netloc != base.netloc or (page.path.rstrip("/") or "") != expected_path:
+              raise SystemExit("Pages deployment URL does not match configured base path")
           robots_url = f"{page.scheme}://{page.netloc}/robots.txt"
           try:
               with urllib.request.urlopen(robots_url, timeout=10) as response:
