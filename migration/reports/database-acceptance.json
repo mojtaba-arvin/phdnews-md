@@ -124,7 +124,7 @@
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 918
+      "test_count": 919
     },
     "staged_additional_projection": {
       "creatives": 14,
@@ -199,9 +199,9 @@
     "vendor_style_file_count_excluded": 22
   },
   "exception_counts": {
-    "accepted": 5,
+    "accepted": 6,
     "canonical_records": 15,
-    "open": 2,
+    "open": 1,
     "resolved": 8
   },
   "explicit_identity_and_source_boundaries": {
@@ -230,7 +230,7 @@
     "vazir_font_binary_variants": 8,
     "vazir_font_faces": 2,
     "verified_same_identity_fallbacks": 3,
-    "webp_only_fallbacks": 1
+    "webp_only_fallbacks": 0
   },
   "navigation_call_sites": {
     "active_nav_item_call_sites": 24,

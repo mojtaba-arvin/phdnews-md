@@ -20,9 +20,9 @@
   },
   "errors": [],
   "exceptions": {
-    "accepted": 5,
+    "accepted": 6,
     "canonical_records": 15,
-    "open": 2,
+    "open": 1,
     "resolved": 8
   },
   "icons": {
@@ -48,7 +48,7 @@
     "vazir_font_binary_variants": 8,
     "vazir_font_faces": 2,
     "verified_same_identity_fallbacks": 3,
-    "webp_only_fallbacks": 1
+    "webp_only_fallbacks": 0
   },
   "menus": {
     "active_nav_item_call_sites": 24,
@@ -175,7 +175,7 @@
       "content/exceptions/external-font-98faa0259bea.md": "8c462ee9eca8e77f12a7c04833aba3fc546bb727f85c6371bf5949d98fa0a09a",
       "content/exceptions/media-151f7f295a06.md": "a76922dddf4e83fe5f360b89f91d1ba0da881315353691347105d75e6f7f3780",
       "content/exceptions/media-8589963e82a0.md": "8f40c2670e599ca2fe6a4035258b6940f8ca3030f674b2b9071437d9cd0d9007",
-      "content/exceptions/media-9d8feb5291f8.md": "22ac7303af82dedd201a2e827c2a8028e2d9661161865aa6c3218385f67ca12f",
+      "content/exceptions/media-9d8feb5291f8.md": "4bd060fbd148d9dca62ce074c17e133a48e6051a1d1ef593b822662e1cf45002",
       "content/exceptions/private-wordpress-source-endpoint-withheld.md": "4a9281fdde8fb455d16c09265d265d2905cbb6cf6fb9b8f6bc6b3f9d52ea272e",
       "content/icons/i-aa.md": "58c6fe4b13db85eaa93e9bca8c4b6a1b9a71ee44be64fc1487c558c1f69c2cba",
       "content/icons/i-ab.md": "600507cfcfc6f2355168e23b882e9fd9a778907325f348a0b41ce3c9a77db385",
@@ -345,7 +345,7 @@
       "content/media-assets/59b8a419-eb43-40bb-a542-d44286cd35c5.md": "7f6150b07eba66ff2d44249c70754c6ce221823b0ffad181cc051edf6ffc4094",
       "content/media-assets/5bdd7279-4518-4d19-b275-ef6fbc42679f.md": "ccabf3267fdc4675ebbdd7ee0e1d7d3e88a9553422a61c391dce7af81e06d834",
       "content/media-assets/61402624-6568-4443-b79d-bb8cc430e754.md": "a85ab5f90033a1ee9bc11a5d48d8d952f3b499b9b6e5afb787c8cda625f9f46c",
-      "content/media-assets/628dc425-b5ac-48cd-a4f2-c382d06bb153.md": "4f60017323b3bf9132d393e7789ee9c6d5dc29d8b94be7b03803f50b15dffedb",
+      "content/media-assets/628dc425-b5ac-48cd-a4f2-c382d06bb153.md": "cf4cbd52308878548b5ca8e09cbaaa4c50431dae583b7bab3ee17b29059f8442",
       "content/media-assets/660f5e2b-4462-4abf-aeb5-a27ed39a7317.md": "5333bd0ed8965aa0644b278e1a95f1e3eb66ec89fcad0e4b0b79f9f2b38ca1df",
       "content/media-assets/748c32a3-ed66-4824-9f65-5fd3f1fe4206.md": "6001736ed3b79b19dd1e3a8e6c996348df4a5a1853caa11d58d02f454ea9bd2e",
       "content/media-assets/8127efc6-da58-475c-8952-20b7a25f67b1.md": "a3bf44cb4caa3911c2e65be8026e901e918cbe4262f1b934ef6fc3aac82400c5",
