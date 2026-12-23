@@ -370,6 +370,7 @@ jobs:
           PY
 
       - name: Calculate p95 from comparable warm incremental deployments
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           METRICS_DIR: ${{ runner.temp }}/mdp-deployment-history
