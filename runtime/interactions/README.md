@@ -97,3 +97,14 @@ The descriptors are renderer-neutral. The host must render each descriptor as a 
 `buildResponsiveLayoutDescriptor` accepts a viewport width, parsed canonical responsive-contract records, and parsed design-token records. It returns active width-query rules, documented behavior, unsupported active queries, matched breakpoint IDs, CSS-variable mappings, and token conflicts.
 
 Width thresholds are inclusive. Commented-out/inactive rules are excluded. Unsupported active media queries are surfaced in `unresolvedRules` rather than silently ignored. The descriptor is renderer-neutral: the host applies the returned source rules and CSS variables; this module does not apply styles or claim browser/device visual acceptance.
+
+
+## SEO metadata projection
+
+- `buildSeoMetadataDescriptor({ record, route, site, mediaAssets, ... })` produces ordered, renderer-neutral title, meta, link, robots, canonical, social-image, and JSON-LD descriptors from one canonical record and its exact generated route disposition.
+- The route's approved `canonical_url` is the only default canonical source. Evidence-only `canonical_url_candidate` and record SEO candidates are never promoted; an explicit host override requires `canonicalOverrideApproved=true`.
+- Route robots state controls indexing independently of metadata availability. Missing route state fails closed to noindex, and sitemap eligibility cannot override noindex.
+- Images require an explicit canonical media URL, a retained source URL, or the configured site-image fallback. The adapter never guesses a CDN URL from a repository path.
+- Invalid structured data is replaced only by a valid pinned route projection; otherwise it is omitted with a status/warning. `noSchema` disables JSON-LD.
+
+See [the SEO metadata runtime contract](../../docs/phdnews/seo-metadata-runtime-contract.md). The Python unittest wrapper executes the Node tests in `tests/js/seo-metadata.test.mjs`; this proves descriptor behavior, not browser rendering or live search indexing.
