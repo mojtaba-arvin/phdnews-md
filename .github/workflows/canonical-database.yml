@@ -11,6 +11,10 @@ on:
       - "requirements-test.txt"
       - "package-integrity.json"
       - "scripts/validate_content_media_fallbacks.py"
+      - "scripts/generate_content_media_derivatives.py"
+      - "database/records/media/628dc425-b5ac-48cd-a4f2-c382d06bb153.md"
+      - "content/media-assets/628dc425-b5ac-48cd-a4f2-c382d06bb153.md"
+      - "migration/assets/generated/content-media-fallbacks/**"
       - "migration/reports/content-media-format-fallbacks.json"
       - "tools/migration/render_content_media.py"
       - "migration/manifests/content-media-binary-copy-plan.json"
@@ -159,6 +163,10 @@ jobs:
       - name: Verify discussion Markdown against pinned Build projections
         run: make discussion-render-check
 
+      - name: Generate the pinned 500x889 JPEG fallback for Issue 359
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'fix/issue-359-media-webp-fallback'
+        run: make media-fallback-generate
+
       - name: Validate source-backed media fallback identities and digests
         run: make media-fallback-validate
 
@@ -305,6 +313,11 @@ jobs:
           git add migration/reconciliation/taxonomy-seo-promotion-report.json
           git add migration/reports/seo-legacy-build-route-comparison.json
           git add migration/reports/content-media-render-validation.json
+          git add migration/assets/generated/content-media-fallbacks/
+          git add migration/reports/content-media-format-fallbacks.json
+          git add migration/reports/content-media-unresolved-assets.json
+          git add migration/reports/content-media-missing-path-investigation.md
+          git add migration/mappings/media-rendition-render-contract.csv
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
