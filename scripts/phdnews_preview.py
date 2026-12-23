@@ -580,7 +580,7 @@ def build_site(records, root, out, source_sha, block_schema, initial_warnings=No
     copy_fonts(root, out)
     icon_context = preview_families.copy_icon_font(root, out, records, warnings)
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    icon_css = "@font-face{font-family:PhDNewsIcons;src:url('./fonts/phdnews-icons/ico.woff2') format('woff2');font-display:block}" + chr(10) if icon_context.get("font_ready") else ""
+    icon_css = "@font-face{font-family:PhDNewsIcons;src:url('./fonts/phdnews-icons/ico.woff2') format('woff2');font-display:swap}" + chr(10) if icon_context.get("font_ready") else ""
     css = icon_css + """@font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{font-family:Vazir,system-ui,sans-serif;color:#20242a;background:#fff}*{box-sizing:border-box}
