@@ -326,6 +326,8 @@ def build_report(root: Path = ROOT) -> dict:
     fallback_occurrences = 0
     webp_required_occurrences = 0
     webp_required_urls = 0
+    generated_jpeg_fallback_urls = 0
+    generated_jpeg_fallback_occurrences = 0
     disposition_counts: dict[str, dict[str, int]] = {}
 
     for url, item in sorted(index.items(), key=lambda pair: pair[1]["source_repo_path"]):
