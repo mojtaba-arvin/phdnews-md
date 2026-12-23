@@ -883,10 +883,50 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
         "phase_timings": phase_timings,
     }
 
+def detect_changed_paths(root: Path, base_sha: str, head_sha: str):
+    if not re.fullmatch(r"[0-9a-f]{40}", base_sha or ""):
+        return None, "base SHA missing or invalid; full build required"
+    if not re.fullmatch(r"[0-9a-f]{40}", head_sha or ""):
+        return None, "head SHA missing or invalid; full build required"
+    try:
+        subprocess.run(
+            ["git", "-C", str(root), "merge-base", base_sha, head_sha],
+            check=True, capture_output=True, text=True,
+        )
+        result = subprocess.run(
+            ["git", "-C", str(root), "diff", "--name-status", "--find-renames", "-z", f"{base_sha}...{head_sha}"],
+            check=True, capture_output=True, text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None, "base/head history unavailable; full build required"
+    tokens = result.stdout.split("\0")
+    paths = []
+    index = 0
+    while index < len(tokens) and tokens[index]:
+        status = tokens[index]
+        index += 1
+        count = 2 if status.startswith(("R", "C")) else 1
+        if index + count > len(tokens):
+            return None, "git diff returned malformed path data; full build required"
+        paths.extend(path for path in tokens[index:index + count] if path)
+        index += count
+    return sorted(set(paths)), None
+
+
+def cache_key_command(_args):
+    config, _schemas, _toolchain = preview_incremental.config_fingerprint(
+        ROOT, VERSION, sys.version.split()[0]
+    )
+    print(config)
+    return 0
+
+
 def build_command(args):
     actual = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
     if args.source_sha != actual:
         raise PreviewError(f"source SHA mismatch: requested {args.source_sha}, checked-out HEAD is {actual}")
+    base_sha = args.base_sha or os.environ.get("PREVIEW_BASE_SHA", "")
+    changed_paths, force_full_reason = detect_changed_paths(ROOT, base_sha, args.source_sha)
     records, errors = phdnews_content.load_dataset()
     if errors:
         raise PreviewError("canonical records cannot be indexed safely:\n" + "\n".join(errors[:30]))
@@ -895,7 +935,10 @@ def build_command(args):
     out = Path(args.output_dir)
     if not out.is_absolute():
         out = ROOT / out
-    result = build_site(records, ROOT, out, args.source_sha, schema, validation)
+    result = build_site(
+        records, ROOT, out, args.source_sha, schema, validation,
+        changed_paths=changed_paths, force_full_reason=force_full_reason,
+    )
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     return 0
 
@@ -905,8 +948,11 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     build = sub.add_parser("build", help="build the static database preview")
     build.add_argument("--source-sha", required=True, help="exact checked-out 40-character commit SHA")
+    build.add_argument("--base-sha", default=os.environ.get("PREVIEW_BASE_SHA", ""))
     build.add_argument("--output-dir", default="dist/database-preview")
     build.set_defaults(func=build_command)
+    cache_key = sub.add_parser("cache-key", help="print the deterministic preview cache compatibility key")
+    cache_key.set_defaults(func=cache_key_command)
     args = parser.parse_args()
     try:
         return args.func(args)
