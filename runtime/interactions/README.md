@@ -108,3 +108,12 @@ Width thresholds are inclusive. Commented-out/inactive rules are excluded. Unsup
 - Invalid structured data is replaced only by a valid pinned route projection; otherwise it is omitted with a status/warning. `noSchema` disables JSON-LD.
 
 See [the SEO metadata runtime contract](../../docs/phdnews/seo-metadata-runtime-contract.md). The Python unittest wrapper executes the Node tests in `tests/js/seo-metadata.test.mjs`; this proves descriptor behavior, not browser rendering or live search indexing.
+
+## Consent-gated analytics plan
+
+- `SOURCE_ANALYTICS_CONFIG` is an immutable transcription of the pinned Clarity and Google Analytics identifiers/options, source resource hints, CSP directives, and source/build provenance.
+- `buildAnalyticsLoadPlan` returns provider adapters and provider-specific resource hints/CSP additions only when the host supplies explicit analytics consent, an explicit hosted/production mode, and an adapter. Local/self-hosted mode is disabled by default.
+- Do Not Track suppresses both providers. Google Analytics DNT behavior is source-confirmed; Clarity suppression is a conservative local policy and is not represented as source behavior.
+- The module has no browser globals, provider SDK imports, script insertion, network, cookies, or storage. It does not implement a consent UI or contact either provider.
+
+See [the analytics consent runtime contract](../../docs/phdnews/analytics-consent-runtime-contract.md). The Python unittest wrapper executes the Node tests in `tests/js/analytics-consent.test.mjs`.
