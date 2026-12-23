@@ -163,17 +163,6 @@ jobs:
       - name: Verify discussion Markdown against pinned Build projections
         run: make discussion-render-check
 
-      - name: Generate the pinned 500x889 JPEG fallback for Issue 359
-        run: make media-fallback-generate
-
-      - name: Validate source-backed media fallback identities and digests
-        run: make media-fallback-validate
-
-      - name: Validate local media MIME, rendering, and rendition fallback
-        run: |
-          make media-render-validate
-          make media-render-check
-
       - name: Dry-run discussion promotion and validate source graph
         run: make discussion-promotion-dry-run
 
@@ -185,6 +174,17 @@ jobs:
 
       - name: Verify deterministic canonical regeneration
         run: make database-check
+
+      - name: Generate the pinned 500x889 JPEG fallback for Issue 359
+        run: make media-fallback-generate
+
+      - name: Validate source-backed media fallback identities and digests
+        run: make media-fallback-validate
+
+      - name: Validate local media MIME, rendering, and rendition fallback
+        run: |
+          make media-render-validate
+          make media-render-check
 
       - name: Promote validated records into the clean canonical database
         run: make clean-database-promote
