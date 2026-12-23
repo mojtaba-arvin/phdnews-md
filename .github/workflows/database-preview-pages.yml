@@ -48,7 +48,7 @@ jobs:
       rendered_pages: ${{ steps.metrics.outputs.rendered_pages }}
       reused_pages: ${{ steps.metrics.outputs.reused_pages }}
       queue_seconds: ${{ steps.metrics.outputs.queue_seconds }}
-      upload_seconds: ${{ steps.metrics.outputs.upload_seconds }}
+      upload_seconds: ${{ steps.upload_metrics.outputs.upload_seconds }}
       build_mode: ${{ steps.metrics.outputs.build_mode }}
       cache_hit: ${{ steps.metrics.outputs.cache_hit }}
       changed_path_count: ${{ steps.metrics.outputs.changed_path_count }}
@@ -128,6 +128,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/phdnews-preview
 
+      - name: Record artifact upload duration
+        id: upload_metrics
+        run: |
+          set -euo pipefail
+          started="$(cat "$RUNNER_TEMP/phdnews-upload-start-ms")"
+          ended="$(date +%s%3N)"
+          seconds="$(awk -v start="$started" -v end="$ended" 'BEGIN { printf "%.3f", (end-start)/1000 }')"
+          echo "upload_seconds=$seconds" >> "$GITHUB_OUTPUT"
+
       - name: Collect build and upload metrics
         id: metrics
         env:
@@ -135,7 +144,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import hashlib, json, os, re, time, urllib.request
+          import hashlib, json, os, re, urllib.request
           from datetime import datetime
           from pathlib import Path
           run_id = os.environ["GITHUB_RUN_ID"]
@@ -159,8 +168,6 @@ jobs:
           build_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
           queue_seconds = (build_started - created).total_seconds()
           result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
-          upload_start = int((Path(os.environ["RUNNER_TEMP"]) / "phdnews-upload-start-ms").read_text())
-          upload_seconds = (time.time_ns() // 1_000_000 - upload_start) / 1000
           output = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview"
           artifact_bytes = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
           source = Path("scripts/phdnews_preview.py").read_text(encoding="utf-8")
@@ -175,7 +182,6 @@ jobs:
           print(f"rendered_pages={int(result.get('pages_rendered', 0))}")
           print(f"reused_pages={int(result.get('pages_reused', 0))}")
           print(f"artifact_bytes={artifact_bytes}")
-          print(f"upload_seconds={upload_seconds:.3f}")
           print(f"renderer_version={renderer_version}")
           print(f"artifact_tree_sha256={digest.hexdigest()}")
           print("build_mode=" + str(result.get("build_mode", "unknown")))
@@ -194,7 +200,7 @@ jobs:
           ARTIFACT_BYTES: ${{ steps.metrics.outputs.artifact_bytes || 'unavailable' }}
           ARTIFACT_TREE_SHA256: ${{ steps.metrics.outputs.artifact_tree_sha256 || 'unavailable' }}
           QUEUE_SECONDS: ${{ steps.metrics.outputs.queue_seconds || 'unavailable' }}
-          UPLOAD_SECONDS: ${{ steps.metrics.outputs.upload_seconds || 'unavailable' }}
+          UPLOAD_SECONDS: ${{ steps.upload_metrics.outputs.upload_seconds || 'unavailable' }}
           BUILD_MODE: ${{ steps.metrics.outputs.build_mode || 'unavailable' }}
           CACHE_HIT: ${{ steps.metrics.outputs.cache_hit || 'unavailable' }}
           CHANGED_PATH_COUNT: ${{ steps.metrics.outputs.changed_path_count || 'unavailable' }}
