@@ -371,5 +371,26 @@ class PreviewRendererTests(unittest.TestCase):
 
 
 
+    def test_media_without_verified_rights_shows_metadata_placeholder(self):
+        media = {
+            "id": "media_asset:unknown-image", "type": "media_asset", "media_type": "image",
+            "alt_text": "تصویر نمونه", "caption": "شرح تصویر",
+            "rights": {"permission_status": "unknown"},
+            "source_url": "https://example.com/image.jpg",
+        }
+        records = {"media_asset:unknown-image": (media, Path("image.md"), "")}
+        warnings = []
+        result = preview.media_figure(
+            "media_asset:unknown-image", "", "", PurePosixPath("media/unknown-image/index.html"),
+            records, self.root, self.root / "out", {}, warnings, "media_asset:unknown-image"
+        )
+        self.assertIn("Media unavailable", result)
+        self.assertIn("تصویر نمونه", result)
+        self.assertIn("شرح تصویر", result)
+        self.assertNotIn("<img", result)
+        self.assertTrue(any("rights are unknown" in warning for warning in warnings))
+
+
+
 if __name__ == "__main__":
     unittest.main()
