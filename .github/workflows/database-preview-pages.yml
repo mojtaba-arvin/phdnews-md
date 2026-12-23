@@ -386,8 +386,12 @@ jobs:
           deploy_queue_seconds = max(0.0, (deploy_started - build_completed).total_seconds())
           if build_active_seconds < 0 or deploy_active_seconds < 0:
               raise SystemExit("invalid runner timestamps; refusing to misreport active time")
-          elapsed = build_active_seconds + deploy_active_seconds
+          runner_to_live_seconds = (now - build_started).total_seconds()
+          runner_active_seconds = build_active_seconds + deploy_active_seconds
           total_queue_seconds = float(os.environ["QUEUE_SECONDS"]) + deploy_queue_seconds
+          total_wall_clock_seconds = float(os.environ["QUEUE_SECONDS"]) + runner_to_live_seconds
+          if runner_to_live_seconds < 0:
+              raise SystemExit("invalid runner-to-live duration; refusing to misreport latency")
           print(f"- URL: {os.environ['PAGE_URL']}")
           print(f"- Source SHA: {os.environ['SOURCE_SHA']}")
           print(f"- Renderer: {os.environ['RENDERER_VERSION']}")
@@ -412,7 +416,9 @@ jobs:
               "renderer_seconds": float(os.environ["RENDERER_SECONDS"]),
               "upload_seconds": float(os.environ["UPLOAD_SECONDS"]),
               "deployment_seconds": deployment_seconds,
-              "runner_to_live_seconds": round(elapsed, 3),
+              "runner_to_live_seconds": round(runner_to_live_seconds, 3),
+              "runner_active_seconds": round(runner_active_seconds, 3),
+              "total_wall_clock_seconds": round(total_wall_clock_seconds, 3),
               "page_url": os.environ["PAGE_URL"],
           }
           Path(os.environ["RUNNER_TEMP"], "phdnews-deployment-metrics.json").write_text(
@@ -421,7 +427,9 @@ jobs:
           print(f"- Build queue delay: {float(os.environ['QUEUE_SECONDS']):.3f} s")
           print(f"- Deploy queue delay: {deploy_queue_seconds:.3f} s")
           print(f"- Total queue delay: {total_queue_seconds:.3f} s")
-          print(f"- Runner-active time to verified deployment: {elapsed:.3f} s")
+          print(f"- Runner start to verified deployment (includes deploy queue): {runner_to_live_seconds:.3f} s")
+          print(f"- Runner-active time (excludes queue): {runner_active_seconds:.3f} s")
+          print(f"- Total wall-clock from workflow enqueue: {total_wall_clock_seconds:.3f} s")
           print(f"- Deployment action + live read-back duration: {deployment_seconds:.3f} s")
           PY
 
