@@ -26,7 +26,7 @@ REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
 RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT", "BLOCKED_REFERENCES"}
 STATUS_LABELS = ("status:received", "status:processing", "status:validation-failed", "status:ready", "status:merged", "status:blocked")
-WORKFLOWS = ("canonical-database.yml", "policy.yml")
+WORKFLOWS = ("canonical-database.yml", "policy.yml", "database-preview-validation.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
     "payload_sha256": "Payload-SHA256",
@@ -709,9 +709,19 @@ def build_pr_body(
     return "\n".join(lines)
 
 
-def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expected_head: str) -> dict[str, Any]:
+def dispatch_workflow_and_wait(
+    workflow: str,
+    repository: str,
+    branch: str,
+    expected_head: str,
+    *,
+    inputs: dict[str, str] | None = None,
+) -> dict[str, Any]:
     started = datetime.now(timezone.utc)
-    run_command(["gh", "workflow", "run", workflow, "--repo", repository, "--ref", branch])
+    command = ["gh", "workflow", "run", workflow, "--repo", repository, "--ref", branch]
+    for key, value in sorted((inputs or {}).items()):
+        command.extend(["--field", f"{key}={value}"])
+    run_command(command)
     deadline = time.monotonic() + 1800
     run_info: dict[str, Any] | None = None
     while time.monotonic() < deadline:
@@ -772,7 +782,12 @@ def dispatch_workflow_and_wait(workflow: str, repository: str, branch: str, expe
     return {"workflow": workflow, "run_id": int(run_id), "head_sha": final.get("headSha"), "conclusion": final.get("conclusion")}
 
 
-def run_required_checks(repository: str, branch: str, expected_base_sha: str) -> tuple[list[dict[str, Any]], str]:
+def run_required_checks(
+    repository: str,
+    branch: str,
+    expected_base_sha: str,
+    pr_number: int | None = None,
+) -> tuple[list[dict[str, Any]], str]:
     canonical_runs: list[dict[str, Any]] = []
     for attempt in range(2):
         head_before = get_remote_sha(f"refs/heads/{branch}")
@@ -793,10 +808,32 @@ def run_required_checks(repository: str, branch: str, expected_base_sha: str) ->
     fetch_remote_branch(branch)
     run_command(["git", "switch", "--detach", f"origin/{branch}"])
     validate_commit_history(expected_base_sha, "HEAD")
-    policy_run = dispatch_workflow_and_wait(WORKFLOWS[1], repository, branch, final_head)
+    policy_inputs = {}
+    if pr_number is not None:
+        policy_inputs = {
+            "pull_request_number": str(pr_number),
+            "expected_head_sha": final_head,
+            "base_sha": expected_base_sha,
+        }
+    policy_run = dispatch_workflow_and_wait(
+        WORKFLOWS[1],
+        repository,
+        branch,
+        final_head,
+        inputs=policy_inputs,
+    )
     if get_remote_sha(f"refs/heads/{branch}") != final_head:
         raise ValidationFailure("request branch changed during policy validation")
-    return canonical_runs + [policy_run], final_head
+    preview_run = dispatch_workflow_and_wait(
+        WORKFLOWS[2],
+        repository,
+        branch,
+        final_head,
+        inputs={"base_sha": expected_base_sha},
+    )
+    if get_remote_sha(f"refs/heads/{branch}") != final_head:
+        raise ValidationFailure("request branch changed during minimal preview validation")
+    return canonical_runs + [policy_run, preview_run], final_head
 
 
 def get_pull_request_state(repository: str, pr_number: int) -> dict[str, Any]:
@@ -1391,7 +1428,12 @@ def main() -> int:
             )
             return 0
 
-        checks, final_head = run_required_checks(repository, branch, expected_base)
+        checks, final_head = run_required_checks(
+            repository,
+            branch,
+            expected_base,
+            int(pr["number"]),
+        )
         set_issue_status(repository, issue_number, "ready")
         if get_main_sha() != expected_base:
             raise RequestError("main advanced while pull request checks were running")

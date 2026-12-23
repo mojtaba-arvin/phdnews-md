@@ -207,10 +207,14 @@ update, the current body is preserved.
 4. It pushes the feature branch and opens a PR with `Refs #<issue-number>`.
    It never writes to `main`, closes the issue, or enables auto-merge.
 5. Because the PR is created with the workflow's scoped `GITHUB_TOKEN`, the
-   workflow explicitly dispatches `canonical-database.yml` and `policy.yml`
-   on the request branch. If canonical report generation advances the branch,
-   canonical validation is dispatched again on the final head; policy checks
-   then run against that same final head.
+   workflow explicitly dispatches `canonical-database.yml`, `policy.yml`, and
+   `database-preview-validation.yml` on the request branch. The preview dispatch
+   receives the exact expected base SHA. If canonical report generation advances
+   the branch, canonical validation is dispatched again on the final head; policy
+   and preview checks then run against that same final head. The canonical PR
+   workflow dispatches these checks only when it actually pushes a generated
+   `GITHUB_TOKEN` commit; unchanged generated output does not create duplicate runs.
+   The follow-up `pull_request` event therefore never depends on manual approval.
 6. A machine-readable `content-write-result:v1` issue comment is posted only
    after the result is known.
 
