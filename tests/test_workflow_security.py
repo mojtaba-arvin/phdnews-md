@@ -86,7 +86,7 @@ class WorkflowSecurityTests(unittest.TestCase):
     def test_pages_workflow_aggregates_paginated_pr_inventory_with_jq(self):
         workflow = (ROOT / ".github/workflows/database-preview-pages.yml").read_text(encoding="utf-8")
         steps = re.findall(
-            r"(?ms)^      - name: List current eligible same-repository PRs\\n.*?(?=^      - name:|\\Z)",
+            r"(?ms)^      - name: List current eligible same-repository PRs\n.*?(?=^      - name:|\Z)",
             workflow,
         )
         self.assertEqual(len(steps), 2)
