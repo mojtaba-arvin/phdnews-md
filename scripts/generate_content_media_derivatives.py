@@ -9,7 +9,6 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
-import yaml
 from PIL import Image, ImageOps, __version__ as PILLOW_VERSION, features
 
 
@@ -24,7 +23,6 @@ GENERATED_ASSET_PATH = (
     f"migration/assets/generated/content-media-fallbacks/{MEDIA_ID}/{RENDITION}/{BASENAME}.jpg"
 )
 SOURCE_MEDIA_RECORD_PATH = ROOT / f"content/media-assets/{MEDIA_ID}.md"
-MEDIA_RECORD_PATH = ROOT / f"database/records/media/{MEDIA_ID}.md"
 FALLBACK_REPORT_PATH = ROOT / "migration/reports/content-media-format-fallbacks.json"
 UNRESOLVED_REPORT_PATH = ROOT / "migration/reports/content-media-unresolved-assets.json"
 EXPECTED_SOURCE_BLOB_SHA = "39615e1b28d884fc368266e50b795df0dd431b3d"
@@ -128,27 +126,6 @@ def encode_jpeg(source_bytes: bytes, expected_dimensions: tuple[int, int]) -> by
     except Exception as exc:
         raise DerivativeError(f"generated JPEG cannot be reopened: {exc}") from exc
     return result
-
-
-def read_frontmatter(path: Path) -> tuple[dict[str, Any], str]:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        raise DerivativeError(f"media record has no YAML frontmatter: {path}")
-    try:
-        frontmatter, remainder = text[4:].split("\n---", 1)
-    except ValueError as exc:
-        raise DerivativeError(f"media record frontmatter is not closed: {path}") from exc
-    body = remainder[4:] if remainder.startswith("\n---") else remainder
-    record = yaml.safe_load(frontmatter)
-    if not isinstance(record, dict):
-        raise DerivativeError(f"media record frontmatter must be an object: {path}")
-    return record, body
-
-
-def write_frontmatter(path: Path, record: dict[str, Any], body: str) -> None:
-    rendered = yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=120)
-    text = "---\n" + rendered + "---\n" + body.lstrip("\n")
-    path.write_text(text, encoding="utf-8")
 
 
 def write_json(path: Path, value: dict[str, Any]) -> None:
@@ -319,34 +296,6 @@ def update_source_media_record(root: Path, metadata: dict[str, Any]) -> None:
     path.write_text(rendered, encoding="utf-8")
 
 
-def update_media_record(root: Path, metadata: dict[str, Any]) -> None:
-    path = root / MEDIA_RECORD_PATH.relative_to(ROOT)
-    record, body = read_frontmatter(path)
-    variants = record.setdefault("variants", [])
-    variant = {
-        "rendition": "500x889-generated-jpeg-fallback",
-        "asset_path": GENERATED_ASSET_PATH,
-        "mime_type": "image/jpeg",
-        "byte_size": metadata["byte_size"],
-        "sha256": metadata["sha256"],
-        "git_blob_sha1": metadata["git_blob_sha1"],
-        "width": metadata["width"],
-        "height": metadata["height"],
-    }
-    variants[:] = [
-        item for item in variants
-        if item.get("rendition") != "500x889-generated-jpeg-fallback"
-    ]
-    variants.append(variant)
-    legacy = record.setdefault("legacy", {})
-    missing = legacy.setdefault("missing_exact_variants", [])
-    for item in missing:
-        if item.get("source_path") == MISSING_SOURCE_PATH:
-            item["generated_fallback"] = metadata
-            item["resolution_status"] = "resolved_with_generated_jpeg_and_webp_fallbacks"
-    write_frontmatter(path, record, body)
-
-
 def generate(root: Path = ROOT, *, write: bool = True) -> dict[str, Any]:
     source_path = root / SOURCE_ASSET_PATH
     if not source_path.is_file():
@@ -370,7 +319,6 @@ def generate(root: Path = ROOT, *, write: bool = True) -> dict[str, Any]:
         update_fallback_report(root, metadata)
         update_unresolved_report(root, metadata)
         update_source_media_record(root, metadata)
-        update_media_record(root, metadata)
     else:
         if not destination.is_file() or destination.read_bytes() != output_bytes:
             raise DerivativeError(f"generated JPEG is missing or not deterministic: {GENERATED_ASSET_PATH}")
