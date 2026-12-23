@@ -702,6 +702,7 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
 
         phase = time.perf_counter()
         reverse = build_reverse_references(records)
+        media_fingerprints = media_asset_fingerprints(records, root)
         dependencies = preview_incremental.build_page_dependencies(
             records, reverse, FAMILIES, TYPE_FAMILY, route, parse_blocks
         )
@@ -750,7 +751,7 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
             page_path = current.as_posix()
             dependency_ids = dependencies.get(page_path, [identity])
             page_fp = preview_incremental.record_page_fingerprint(
-                identity, entry, dependency_ids, records, config
+                identity, entry, dependency_ids, records, config, media_fingerprints
             )
             page_fingerprints[page_path] = {
                 "fingerprint": page_fp,
