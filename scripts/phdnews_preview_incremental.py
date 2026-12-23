@@ -177,12 +177,17 @@ def build_page_dependencies(records: dict, reverse: dict, families: dict, type_f
     return dependencies
 
 
-def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], records: dict, config: str) -> str:
+def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], records: dict, config: str, media_fingerprints=None) -> str:
     record, _path, body = entry
     dependency_records = {
         dep: records[dep][0]
         for dep in sorted(dependency_ids)
         if dep in records and dep != identity
+    }
+    media_dependencies = {
+        dep: (media_fingerprints or {})[dep]
+        for dep in sorted({identity, *dependency_ids})
+        if dep in (media_fingerprints or {})
     }
     return fingerprint({
         "page_type": "record",
@@ -190,6 +195,7 @@ def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], rec
         "record": record,
         "body": body,
         "dependencies": dependency_records,
+        "media_assets": media_dependencies,
         "config_fingerprint": config,
     })
 
