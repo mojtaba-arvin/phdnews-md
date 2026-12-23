@@ -127,8 +127,9 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
+          import os
           from pathlib import Path
-          result_path = Path("$RUNNER_TEMP") / "phdnews-preview-result.json"
+          result_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json"
           try:
               result = json.loads(result_path.read_text(encoding="utf-8"))
               paths = result.get("changed_paths")
