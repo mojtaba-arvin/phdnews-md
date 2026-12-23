@@ -194,6 +194,7 @@ def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], rec
         "identity": identity,
         "record": record,
         "body": body,
+        "dependency_ids": sorted(set(dependency_ids)),
         "dependencies": dependency_records,
         "media_assets": media_dependencies,
         "config_fingerprint": config,
@@ -273,6 +274,7 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
             if (
                 not isinstance(relative, str)
                 or not relative.endswith(".html")
+                or relative.startswith("assets/")
                 or relative in page_paths
                 or not isinstance(digest, str)
                 or not re.fullmatch(r"[0-9a-f]{64}", digest)
