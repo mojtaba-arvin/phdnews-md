@@ -775,7 +775,7 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
             current = PurePosixPath(family) / "index.html"
             page_path = current.as_posix()
             dependency_ids = dependencies.get(page_path, [])
-            page_fp = preview_incremental.family_page_fingerprint(family, kinds, records, config)
+            page_fp = preview_incremental.family_page_fingerprint(family, kinds, records, config, dependency_ids)
             page_fingerprints[page_path] = {
                 "fingerprint": page_fp,
                 "dependencies": dependency_ids,
