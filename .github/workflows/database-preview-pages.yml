@@ -143,8 +143,17 @@ jobs:
           with urllib.request.urlopen(request, timeout=10) as response:
               run = json.load(response)
           created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
-          started = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
-          queue_seconds = (started - created).total_seconds()
+          jobs_request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(jobs_request, timeout=10) as response:
+              jobs = json.load(response)["jobs"]
+          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at")), None)
+          if build_job is None:
+              raise SystemExit("build job start time is unavailable; refusing to misreport queue delay")
+          build_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
+          queue_seconds = (build_started - created).total_seconds()
           result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
           upload_start = int((Path(os.environ["RUNNER_TEMP"]) / "phdnews-upload-start-ms").read_text())
           upload_seconds = (time.time_ns() // 1_000_000 - upload_start) / 1000
@@ -253,6 +262,7 @@ jobs:
           deploy_seconds="$(awk -v start="$started" -v end="$ended" 'BEGIN { printf "%.3f", (end-start)/1000 }')"
           curl --fail --silent --show-error --location "$PAGE_URL" -o "$RUNNER_TEMP/phdnews-preview-live.html"
           grep -Fq 'noindex, nofollow, noarchive, nosnippet, noimageindex' "$RUNNER_TEMP/phdnews-preview-live.html"
+          grep -Fq "$SOURCE_SHA" "$RUNNER_TEMP/phdnews-preview-live.html"
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, os, urllib.error, urllib.request
           from datetime import datetime, timezone
@@ -299,8 +309,17 @@ jobs:
           )
           with urllib.request.urlopen(request, timeout=10) as response:
               run = json.load(response)
-          started = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
-          elapsed = (datetime.now(timezone.utc) - started).total_seconds()
+          jobs_request = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/jobs?per_page=100",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(jobs_request, timeout=10) as response:
+              jobs = json.load(response)["jobs"]
+          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at")), None)
+          if build_job is None:
+              raise SystemExit("build runner start time is unavailable; refusing to misreport end-to-end latency")
+          runner_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
+          elapsed = (datetime.now(timezone.utc) - runner_started).total_seconds()
           print(f"- URL: {os.environ['PAGE_URL']}")
           print(f"- Source SHA: {os.environ['SOURCE_SHA']}")
           print(f"- Renderer: {os.environ['RENDERER_VERSION']}")
