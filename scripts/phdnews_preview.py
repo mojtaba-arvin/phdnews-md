@@ -332,7 +332,14 @@ def safe_link(url, label, warnings, record_id):
 def media_figure(identity, alt, caption, current, records, root, out, copied, warnings, label):
     asset = copy_media(identity, records, root, out, copied, warnings)
     if asset is None:
-        return f'<p class="placeholder">Media unavailable: {html.escape(identity)}</p>'
+        media_entry = records.get(identity)
+        media_record = media_entry[0] if media_entry else {}
+        alt_text = alt or media_record.get("alt_text") or ""
+        caption_text = caption or media_record.get("caption") or ""
+        details = f'<p>Alt text: {html.escape(str(alt_text))}</p>' if alt_text else ""
+        if caption_text:
+            details += f'<figcaption>{html.escape(str(caption_text))}</figcaption>'
+        return f'<figure class="placeholder"><p>Media unavailable: {html.escape(identity)}</p>{details}</figure>'
     media = records[identity][0]
     src = html.escape(rel(current, asset), quote=True)
     alt = alt or media.get("alt_text") or ""
@@ -491,6 +498,9 @@ def render_record(identity, entry, records, reverse, schema, root, out, copied, 
         content = render_body(body or record.get("content") or record.get("body") or "", record, current, records, schema, root, out, copied, warnings)
     elif kind == "media_asset" and record.get("media_type") == "image":
         content = media_figure(identity, record.get("alt_text", ""), record.get("caption", ""), current, records, root, out, copied, warnings, identity)
+        content += preview_families.render_special_record(
+            record, identity, current, records, route, rel, title, safe_link, icon_context, warnings
+        ) or ""
     else:
         content = preview_families.render_special_record(
             record, identity, current, records, route, rel, title, safe_link, icon_context, warnings
