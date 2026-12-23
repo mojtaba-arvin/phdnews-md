@@ -97,3 +97,13 @@ The descriptors are renderer-neutral. The host must render each descriptor as a 
 `buildResponsiveLayoutDescriptor` accepts a viewport width, parsed canonical responsive-contract records, and parsed design-token records. It returns active width-query rules, documented behavior, unsupported active queries, matched breakpoint IDs, CSS-variable mappings, and token conflicts.
 
 Width thresholds are inclusive. Commented-out/inactive rules are excluded. Unsupported active media queries are surfaced in `unresolvedRules` rather than silently ignored. The descriptor is renderer-neutral: the host applies the returned source rules and CSS variables; this module does not apply styles or claim browser/device visual acceptance.
+
+
+## Consent-gated analytics plan
+
+- `SOURCE_ANALYTICS_CONFIG` is an immutable transcription of the pinned Clarity and Google Analytics identifiers/options, source resource hints, CSP directives, and source/build provenance.
+- `buildAnalyticsLoadPlan` returns provider adapters and provider-specific resource hints/CSP additions only when the host supplies explicit analytics consent, an explicit hosted/production mode, and an adapter. Local/self-hosted mode is disabled by default.
+- Do Not Track suppresses both providers. Google Analytics DNT behavior is source-confirmed; Clarity suppression is a conservative local policy and is not represented as source behavior.
+- The module has no browser globals, provider SDK imports, script insertion, network, cookies, or storage. It does not implement a consent UI or contact either provider.
+
+See [the analytics consent runtime contract](../../docs/phdnews/analytics-consent-runtime-contract.md). The Python unittest wrapper executes the Node tests in `tests/js/analytics-consent.test.mjs`.
