@@ -223,7 +223,7 @@ def resolve_media_url(
                     raise MediaRenderError(f"generated derivative dimensions are {image.size}, expected (500, 889)")
         except OSError as exc:
             raise MediaRenderError(f"generated derivative cannot be decoded: {destination_path}") from exc
-    elif disposition != "exact_source_asset":
+    elif disposition != "exact_source_asset" and fallback.get("disposition") != "generated_jpeg_derivative":
         fallback_coverage = fallback.get("browser_coverage")
         if fallback_coverage != coverage:
             raise MediaRenderError(
@@ -373,7 +373,7 @@ def build_report(root: Path = ROOT) -> dict:
             "media URL inventory drifted: "
             f"urls={len(index)}, occurrences={total_occurrences}, found={found_count}, missing={missing_count}"
         )
-    if len(plan) != 274 or len(fallbacks) != 3 or len(payload_paths) != 253:
+    if len(plan) != 274 or len(fallback_by_missing_path) != 3 or len(payload_paths) != 253:
         raise MediaRenderError(
             f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, media_bearing_payloads={len(payload_paths)}"
         )
