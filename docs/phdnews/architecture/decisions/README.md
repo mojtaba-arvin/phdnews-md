@@ -11,6 +11,7 @@ This register is authoritative for the target PhDNews Markdown database. ADRs de
 | ADR-005 | Dynamic page composition via versioned component contracts | Proposed pending source inventory |
 | ADR-006 | Source-aware, loss-aware, idempotent migration | Accepted migration policy |
 | ADR-007 | Generated read models for performance; SQLite is optional | Accepted target direction |
+| ADR-009 | Minimal static database preview on GitHub Pages | Accepted |
 
 ## ADR lifecycle
 
