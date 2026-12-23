@@ -164,7 +164,6 @@ jobs:
         run: make discussion-render-check
 
       - name: Generate the pinned 500x889 JPEG fallback for Issue 359
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'fix/issue-359-media-jpeg-fallback'
         run: make media-fallback-generate
 
       - name: Validate source-backed media fallback identities and digests
