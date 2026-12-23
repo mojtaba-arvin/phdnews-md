@@ -11,6 +11,10 @@ on:
       - "requirements-test.txt"
       - "package-integrity.json"
       - "scripts/validate_content_media_fallbacks.py"
+      - "scripts/generate_content_media_derivatives.py"
+      - "database/records/media/628dc425-b5ac-48cd-a4f2-c382d06bb153.md"
+      - "content/media-assets/628dc425-b5ac-48cd-a4f2-c382d06bb153.md"
+      - "migration/assets/generated/content-media-fallbacks/**"
       - "migration/reports/content-media-format-fallbacks.json"
       - "tools/migration/render_content_media.py"
       - "migration/manifests/content-media-binary-copy-plan.json"
@@ -91,6 +95,14 @@ on:
         description: "Source content request Issue number"
         required: false
         type: string
+      actor_id:
+        description: "Authenticated Gateway actor ID"
+        required: false
+        type: string
+      actor_login:
+        description: "Authenticated Gateway actor login"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -122,10 +134,14 @@ jobs:
         env:
           REQUEST_ID: ${{ inputs.request_id }}
           SOURCE_ISSUE_NUMBER: ${{ inputs.source_issue_number }}
+          ACTOR_ID: ${{ inputs.actor_id }}
+          ACTOR_LOGIN: ${{ inputs.actor_login }}
         run: |
           {
             echo "Request ID: ${REQUEST_ID:-not supplied}"
             echo "Source Issue: ${SOURCE_ISSUE_NUMBER:-not supplied}"
+            echo "Authenticated actor ID: ${ACTOR_ID:-not supplied}"
+            echo "Authenticated actor login: ${ACTOR_LOGIN:-not supplied}"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
@@ -159,14 +175,6 @@ jobs:
       - name: Verify discussion Markdown against pinned Build projections
         run: make discussion-render-check
 
-      - name: Validate source-backed media fallback identities and digests
-        run: make media-fallback-validate
-
-      - name: Validate local media MIME, rendering, and rendition fallback
-        run: |
-          make media-render-validate
-          make media-render-check
-
       - name: Dry-run discussion promotion and validate source graph
         run: make discussion-promotion-dry-run
 
@@ -178,6 +186,17 @@ jobs:
 
       - name: Verify deterministic canonical regeneration
         run: make database-check
+
+      - name: Generate the pinned 500x889 JPEG fallback for Issue 359
+        run: make media-fallback-generate
+
+      - name: Validate source-backed media fallback identities and digests
+        run: make media-fallback-validate
+
+      - name: Validate local media MIME, rendering, and rendition fallback
+        run: |
+          make media-render-validate
+          make media-render-check
 
       - name: Promote validated records into the clean canonical database
         run: make clean-database-promote
@@ -305,6 +324,11 @@ jobs:
           git add migration/reconciliation/taxonomy-seo-promotion-report.json
           git add migration/reports/seo-legacy-build-route-comparison.json
           git add migration/reports/content-media-render-validation.json
+          git add migration/assets/generated/content-media-fallbacks/
+          git add migration/reports/content-media-format-fallbacks.json
+          git add migration/reports/content-media-unresolved-assets.json
+          git add migration/reports/content-media-missing-path-investigation.md
+          git add migration/mappings/media-rendition-render-contract.csv
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
