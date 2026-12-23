@@ -4,37 +4,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - ".github/workflows/database-preview-validation.yml"
-      - ".github/workflows/database-preview-pages.yml"
-      - ".github/workflows/canonical-database.yml"
-      - "requirements-preview.txt"
-      - "scripts/phdnews_preview.py"
-      - "scripts/phdnews_preview_families.py"
-      - "scripts/phdnews_preview_incremental.py"
-      - "scripts/phdnews_preview_composite.py"
-      - "scripts/phdnews_preview_pr_snapshot.py"
-      - "scripts/phdnews_preview_artifact.py"
-      - "scripts/phdnews_preview_rebuild_all_prs.py"
-      - "scripts/phdnews_preview_pr_comment.py"
-      - "scripts/phdnews_preview_lifecycle.py"
-      - "scripts/check_pages_host_robots.py"
-      - "scripts/audit_phdnews_preview.py"
-      - "scripts/phdnews_preview_metrics.py"
-      - "scripts/benchmark_phdnews_preview_incremental.py"
-      - "Makefile"
-      - "migration/assets/legacy/phdnews-m/**"
-      - "migration/assets/generated/content-media-fallbacks/**"
-      - "content/**"
-      - "scripts/phdnews_content.py"
-      - "scripts/content_security.py"
-      - "schemas/phdnews/**"
-      - "database/records/**"
-      - "database/relationships/**"
-      - "assets/fonts/vazir/**"
-      - "assets/media/**"
-      - "tests/test_phdnews_preview*.py"
-      - "tests/test_check_pages_host_robots.py"
   push:
     branches: [main]
     paths:
@@ -52,6 +21,8 @@ on:
       - "scripts/phdnews_preview_pr_comment.py"
       - "scripts/phdnews_preview_lifecycle.py"
       - "scripts/check_pages_host_robots.py"
+      - "scripts/check_preview_validation_scope.py"
+      - "tests/test_check_preview_validation_scope.py"
       - "scripts/audit_phdnews_preview.py"
       - "scripts/phdnews_preview_metrics.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
@@ -85,12 +56,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Preview validation scope
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      run_preview: ${{ steps.scope.outputs.run_preview }}
+    steps:
+      - name: Check out exact PR head and base history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Determine whether preview validation is required
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/check_preview_validation_scope.py --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" --output "$GITHUB_OUTPUT"
+
   preview:
+    name: preview
+    needs: scope
+    if: >-
+      always() &&
+      (
+        github.event_name != 'pull_request' ||
+        needs.scope.result != 'success' ||
+        needs.scope.outputs.run_preview == 'true'
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
+      - name: Fail closed if PR preview scope could not be determined
+        if: github.event_name == 'pull_request' && needs.scope.result != 'success'
+        run: |
+          echo "Preview path scope could not be determined; refusing to skip validation." >&2
+          exit 1
       - name: Check out the exact source revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
