@@ -21,13 +21,17 @@ on:
       - "database/relationships/**"
       - "assets/fonts/vazir/**"
       - "assets/media/**"
-      - "tests/test_phdnews_preview.py"
+      - "tests/test_phdnews_preview*.py"
   push:
     branches: [main]
     paths:
       - ".github/workflows/database-preview-validation.yml"
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
+      - "scripts/phdnews_preview.py"
+      - "scripts/phdnews_preview_families.py"
+      - "scripts/phdnews_preview_incremental.py"
+      - "scripts/benchmark_phdnews_preview_incremental.py"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "Makefile"
@@ -39,7 +43,7 @@ on:
       - "database/relationships/**"
       - "assets/fonts/vazir/**"
       - "assets/media/**"
-      - "tests/test_phdnews_preview.py"
+      - "tests/test_phdnews_preview*.py"
 
 permissions:
   contents: read
