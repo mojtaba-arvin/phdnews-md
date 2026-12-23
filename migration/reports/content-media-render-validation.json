@@ -34,6 +34,8 @@
     },
     "webp_required_unique_urls": 136,
     "webp_required_occurrences": 1665,
+    "generated_jpeg_fallback_unique_urls": 1,
+    "generated_jpeg_fallback_occurrences": 14,
     "fallback_dispositions": {
       "same_identity_jpeg_fallback": {
         "unique_urls": 2,
@@ -52,6 +54,8 @@
     "exact_missing_paths_recovered": 0,
     "same_identity_alternate_renditions_are_not_claimed_byte_identical_to_missing_variants": true,
     "webp_only_fallback_requires_webp_capable_browser": true,
+    "generated_jpeg_derivative_covers_non_webp_browsers": true,
+    "generated_derivative_is_not_claimed_byte_identical_to_source": true,
     "renderer_refuses_webp_when_browser_support_is_false": true,
     "no_cross_identity_or_different_rendition_substitution": true
   },
