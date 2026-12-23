@@ -117,13 +117,14 @@
     },
     "media_fallbacks": {
       "affected_url_occurrences": 30,
-      "fallback_count": 3,
-      "status": "passed_with_documented_exception",
+      "fallback_count": 4,
+      "status": "passed",
+      "unique_missing_source_paths": 3,
       "validation_errors": []
     },
     "repository_test_suite": {
       "status": "passed",
-      "test_count": 909
+      "test_count": 918
     },
     "staged_additional_projection": {
       "creatives": 14,
@@ -214,7 +215,7 @@
     "same_identity_media_fallbacks_verified": 3,
     "special_discussion_container_body": "unavailable_in_pinned_build",
     "unresolved_graphql_author_projections": 204,
-    "webp_only_fallbacks": 1,
+    "webp_only_fallbacks": 0,
     "wordpress_database_ids_verified": 0
   },
   "identity_boundary": "Repository-local IDs are deterministic migration identities. No WordPress database IDs or foreign keys are inferred.",

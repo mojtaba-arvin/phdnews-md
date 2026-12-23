@@ -157,15 +157,42 @@ def resolve_media_url(
             raise MediaRenderError(f"fallback changes media identity, rendition, or basename: {source_path}")
         if fallback.get("media_id") != media_id or fallback.get("rendition") != rendition:
             raise MediaRenderError(f"fallback metadata does not match path identity: {source_path}")
-        expected_destination = ASSET_PREFIX + fallback["fallback_source_path"]
-        if fallback.get("fallback_destination_path") != expected_destination:
-            raise MediaRenderError(f"fallback destination is not canonical: {source_path}")
         source_sha = fallback.get("source_blob_sha", "")
-        expected_sha = fallback.get("destination_blob_sha", "")
-        if not source_sha or source_sha != expected_sha:
-            raise MediaRenderError(f"fallback source and destination blob SHAs differ: {source_path}")
-        destination_path = fallback["fallback_destination_path"]
-        disposition = fallback["disposition"]
+        if not source_sha:
+            raise MediaRenderError(f"fallback source blob SHA is missing: {source_path}")
+        if fallback["disposition"] == "generated_jpeg_derivative":
+            webp_destination = ASSET_PREFIX + fallback["fallback_source_path"]
+            webp_path = _safe_repo_path(root, webp_destination)
+            if not webp_path.is_file() or git_blob_sha(webp_path.read_bytes()) != source_sha:
+                raise MediaRenderError(f"generated derivative source WebP SHA mismatch: {source_path}")
+            if supports_webp:
+                destination_path = webp_destination
+                expected_sha = source_sha
+                disposition = "same_identity_webp_only_fallback"
+            else:
+                destination_path = fallback.get("fallback_destination_path", "")
+                expected_sha = fallback.get("destination_blob_sha", "")
+                expected_generated = (
+                    "migration/assets/generated/content-media-fallbacks/"
+                    f"{media_id}/{rendition}/{stem}.jpg"
+                )
+                if destination_path != expected_generated or not expected_sha:
+                    raise MediaRenderError(f"generated JPEG derivative provenance is incomplete: {source_path}")
+                if fallback.get("width") != 500 or fallback.get("height") != 889:
+                    raise MediaRenderError(f"generated JPEG derivative dimensions are not 500x889: {source_path}")
+                if fallback.get("source_sha256") is None or fallback.get("destination_sha256") is None:
+                    raise MediaRenderError(f"generated JPEG derivative SHA-256 provenance is incomplete: {source_path}")
+                disposition = "generated_jpeg_derivative"
+        else:
+            expected_destination = ASSET_PREFIX + fallback["fallback_source_path"]
+            if fallback.get("fallback_destination_path") != expected_destination:
+                raise MediaRenderError(f"fallback destination is not canonical: {source_path}")
+            expected_sha = fallback.get("destination_blob_sha", "")
+            if not expected_sha or source_sha != expected_sha:
+                raise MediaRenderError(f"fallback source and destination blob SHAs differ: {source_path}")
+            destination_path = fallback["fallback_destination_path"]
+            disposition = fallback["disposition"]
+
     else:
         raise MediaRenderError(f"unknown source path status for {source_path}: {item.get('source_path_status')}")
 
@@ -180,7 +207,17 @@ def resolve_media_url(
         )
     mime_type = detect_mime_type(destination_path, data)
     coverage = _browser_coverage(mime_type)
-    if disposition != "exact_source_asset":
+    if disposition == "generated_jpeg_derivative":
+        if mime_type != "image/jpeg":
+            raise MediaMimeMismatch(f"generated derivative is not JPEG: {destination_path}")
+        from PIL import Image
+        try:
+            with Image.open(asset_path) as image:
+                if image.size != (500, 889):
+                    raise MediaRenderError(f"generated derivative dimensions are {image.size}, expected (500, 889)")
+        except OSError as exc:
+            raise MediaRenderError(f"generated derivative cannot be decoded: {destination_path}") from exc
+    elif disposition != "exact_source_asset" and fallback.get("disposition") != "generated_jpeg_derivative":
         fallback_coverage = fallback.get("browser_coverage")
         if fallback_coverage != coverage:
             raise MediaRenderError(
@@ -188,7 +225,7 @@ def resolve_media_url(
             )
     if mime_type == "image/webp" and not supports_webp:
         raise MediaUnsupportedForBrowser(
-            f"{source_path} resolves only to WebP for this browser; no verified JPEG rendition is available"
+            f"{source_path} resolves only to WebP for this browser; no verified JPEG derivative is available"
         )
 
     return MediaResolution(
@@ -289,6 +326,8 @@ def build_report(root: Path = ROOT) -> dict:
     fallback_occurrences = 0
     webp_required_occurrences = 0
     webp_required_urls = 0
+    generated_jpeg_fallback_urls = 0
+    generated_jpeg_fallback_occurrences = 0
     disposition_counts: dict[str, dict[str, int]] = {}
 
     for url, item in sorted(index.items(), key=lambda pair: pair[1]["source_repo_path"]):
@@ -302,6 +341,21 @@ def build_report(root: Path = ROOT) -> dict:
             fallback_by_missing_path=fallbacks,
             supports_webp=True,
         )
+        if item.get("source_path_status") == "missing":
+            fallback = fallbacks.get(item["source_repo_path"], {})
+            if fallback.get("disposition") == "generated_jpeg_derivative":
+                non_webp = resolve_media_url(
+                    url,
+                    root=root,
+                    index_by_url=index,
+                    plan_by_source_path=plan,
+                    fallback_by_missing_path=fallbacks,
+                    supports_webp=False,
+                )
+                if non_webp.disposition != "generated_jpeg_derivative" or non_webp.mime_type != "image/jpeg":
+                    raise MediaRenderError(f"generated JPEG fallback did not resolve for non-WebP browser: {url}")
+                generated_jpeg_fallback_urls += 1
+                generated_jpeg_fallback_occurrences += non_webp.occurrences
         result = asdict(resolved)
         results.append(result)
         bucket = mime_counts.setdefault(resolved.mime_type, {"unique_urls": 0, "occurrences": 0})
@@ -348,6 +402,11 @@ def build_report(root: Path = ROOT) -> dict:
         raise MediaRenderError(f"media fallback inventory drifted: {disposition_counts}")
     if exact_occurrences != 3322 or fallback_occurrences != 30 or webp_required_urls != 136 or webp_required_occurrences != 1665:
         raise MediaRenderError("media exact/fallback occurrence or browser-format totals drifted")
+    if generated_jpeg_fallback_urls != 1 or generated_jpeg_fallback_occurrences != 14:
+        raise MediaRenderError(
+            "non-WebP browser fallback coverage drifted: "
+            f"urls={generated_jpeg_fallback_urls}, occurrences={generated_jpeg_fallback_occurrences}"
+        )
 
     return {
         "schema": "phdnews-content-media-render-validation/v1",
@@ -376,6 +435,8 @@ def build_report(root: Path = ROOT) -> dict:
             "mime_type_counts": mime_counts,
             "webp_required_unique_urls": webp_required_urls,
             "webp_required_occurrences": webp_required_occurrences,
+            "generated_jpeg_fallback_unique_urls": generated_jpeg_fallback_urls,
+            "generated_jpeg_fallback_occurrences": generated_jpeg_fallback_occurrences,
             "fallback_dispositions": disposition_counts,
             "unresolved_urls_for_webp_capable_browsers": 0,
             "mime_mismatches": 0,
@@ -385,6 +446,8 @@ def build_report(root: Path = ROOT) -> dict:
             "exact_missing_paths_recovered": 0,
             "same_identity_alternate_renditions_are_not_claimed_byte_identical_to_missing_variants": True,
             "webp_only_fallback_requires_webp_capable_browser": True,
+            "generated_jpeg_derivative_covers_non_webp_browsers": True,
+            "generated_derivative_is_not_claimed_byte_identical_to_source": True,
             "renderer_refuses_webp_when_browser_support_is_false": True,
             "no_cross_identity_or_different_rendition_substitution": True,
         },
