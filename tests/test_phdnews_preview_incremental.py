@@ -181,11 +181,11 @@ class PreviewIncrementalTests(unittest.TestCase):
         media_dir = preview.ROOT / "assets" / "media"
         media_dir.mkdir(parents=True, exist_ok=True)
         asset = media_dir / "__mdp_incremental_test.png"
-        original = b"\\x89PNG\\r\\n\\x1a\\nfirst"
+        original = bytes([137, 80, 78, 71, 13, 10, 26, 10]) + b"first"
         asset.write_bytes(original)
         self.addCleanup(lambda: asset.unlink(missing_ok=True))
         sha = hashlib.sha256(original).hexdigest()
-        blob = hashlib.sha1(b"blob " + str(len(original)).encode("ascii") + b"\\0" + original).hexdigest()
+        blob = hashlib.sha1(b"blob " + str(len(original)).encode("ascii") + bytes([0]) + original).hexdigest()
         media_record = {
             "id": "media_asset:photo", "type": "media_asset", "title": "Photo",
             "media_type": "image", "asset_path": "assets/media/__mdp_incremental_test.png",
@@ -199,7 +199,7 @@ class PreviewIncrementalTests(unittest.TestCase):
         first = self.build(records, "b" * 40)
         article_page = self.read_page("articles/a/index.html")
         self.assertIn("<img", article_page)
-        changed_bytes = b"\\x89PNG\\r\\n\\x1a\\nchanged"
+        changed_bytes = bytes([137, 80, 78, 71, 13, 10, 26, 10]) + b"changed"
         asset.write_bytes(changed_bytes)
         second = self.build(records, "c" * 40, ["assets/media/__mdp_incremental_test.png"])
         self.assertEqual(second["build_mode"], "asset-only")
