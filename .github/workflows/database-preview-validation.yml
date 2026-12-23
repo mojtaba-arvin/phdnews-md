@@ -7,7 +7,6 @@ on:
     paths:
       - ".github/workflows/database-preview-validation.yml"
       - ".github/workflows/database-preview-pages.yml"
-      - ".github/workflows/database-preview-pages.yml"
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
