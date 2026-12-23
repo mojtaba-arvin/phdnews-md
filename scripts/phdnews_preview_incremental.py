@@ -175,9 +175,19 @@ def build_reverse_references(records: dict, parse_blocks_fn) -> dict[str, list[t
 
 def build_page_dependencies(records: dict, reverse: dict, families: dict, type_family: dict, route_fn, parse_blocks_fn) -> dict[str, list[str]]:
     dependencies: dict[str, list[str]] = {}
+    icon_map_ids = {
+        identity for identity, entry in records.items()
+        if entry[0].get("type") == "icon_map"
+    }
     for identity, (record, _path, body) in records.items():
         outgoing = {target for _field, target in preview_reference_fields(record, body, records, parse_blocks_fn)}
         incoming = {source_id for source_id, _field in reverse.get(identity, []) if source_id in records}
+        references_icon = any(
+            target in records and records[target][0].get("type") == "icon"
+            for target in outgoing
+        )
+        if record.get("type") in {"icon", "menu"} or references_icon:
+            outgoing.update(icon_map_ids)
         dependencies[route_fn(record).as_posix()] = sorted({identity, *outgoing, *incoming})
 
     effective_families = dict(families)
@@ -185,9 +195,14 @@ def build_page_dependencies(records: dict, reverse: dict, families: dict, type_f
     if unknown_types:
         effective_families["other-records"] = tuple(unknown_types)
     for family, kinds in effective_families.items():
-        dependencies[(PurePosixPath(family) / "index.html").as_posix()] = sorted(
-            identity for identity, entry in records.items() if entry[0].get("type") in kinds
-        )
+        member_ids = {
+            identity for identity, entry in records.items()
+            if entry[0].get("type") in kinds
+        }
+        family_dependencies = set(member_ids)
+        if family == "icons":
+            family_dependencies.update(icon_map_ids)
+        dependencies[(PurePosixPath(family) / "index.html").as_posix()] = sorted(family_dependencies)
     dependencies["index.html"] = sorted(records)
     dependencies["diagnostics/index.html"] = sorted(records)
     dependencies["404.html"] = []
