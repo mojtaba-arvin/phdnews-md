@@ -61,13 +61,14 @@ Cloudflare, custom domains, paid hosting, and a separate preview control plane a
 
 ### 4.1 Source revision
 
-Every build is bound to one exact 40-character Git commit SHA. The generated site manifest records:
+Every build is bound to one exact 40-character Git commit SHA. A deterministic build-state manifest, stored outside the public Pages artifact, records:
 - source repository and commit SHA;
 - renderer version;
 - schema and Markdown grammar versions;
-- build configuration version;
-- page input fingerprints and output digests;
-- build timestamp and selected build mode (full or incremental).
+- build configuration and dependency-graph versions;
+- page paths, dependency IDs, input fingerprints, and output digests.
+
+The deterministic manifest deliberately excludes wall-clock timestamps, elapsed timings, cache outcomes, and selected build mode. Those run-specific metrics (full/incremental mode, cache hit/miss, changed paths, page counts, phase timings, and output size) are emitted separately in the GitHub Actions result and workflow summary. The public preview exposes only its source SHA and renderer version in the small build-information surface; it does not publish the private build-state manifest.
 
 A build must never read a floating branch or an unpinned database release while it is rendering.
 
@@ -195,7 +196,7 @@ Each page fingerprint must cover the complete transitive set of byte-affecting i
 
 If the fingerprint is unchanged, reuse the previous generated page byte-for-byte. Render only pages whose fingerprints changed. Remove output pages for deleted records and update indexes affected by additions, deletions, or status/title changes.
 
-Generate a deterministic build manifest containing each page path, fingerprint, dependency IDs, and output digest. Re-running the same renderer version against the same source revision and inputs must produce byte-identical output.
+Generate a deterministic build-state manifest outside the Pages output containing each page path, fingerprint, dependency IDs, and output digest. Re-running the same renderer version against the same source revision and inputs must produce byte-identical HTML and manifest bytes. Keep runtime measurements in CI output, not in the deterministic manifest.
 
 ### 6.4 Cache correctness
 
