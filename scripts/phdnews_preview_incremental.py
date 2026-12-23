@@ -233,17 +233,25 @@ def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], rec
     })
 
 
-def family_page_fingerprint(family: str, kinds, records: dict, config: str) -> str:
+def family_page_fingerprint(family: str, kinds, records: dict, config: str, dependency_ids=None) -> str:
     members = [
         (identity, entry[0])
         for identity, entry in records.items()
         if entry[0].get("type") in kinds
     ]
     members.sort(key=lambda pair: pair[0])
+    member_ids = {identity for identity, _record in members}
+    dependency_records = {
+        dep: records[dep][0]
+        for dep in sorted(set(dependency_ids or []))
+        if dep in records and dep not in member_ids
+    }
     return fingerprint({
         "page_type": "family",
         "family": family,
         "records": members,
+        "dependency_ids": sorted(set(dependency_ids or [])),
+        "dependencies": dependency_records,
         "config_fingerprint": config,
     })
 
