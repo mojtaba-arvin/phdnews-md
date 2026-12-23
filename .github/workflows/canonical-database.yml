@@ -392,9 +392,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH_NAME: ${{ needs.build.outputs.branch_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD_SHA: ${{ needs.build.outputs.head_sha }}
           BASE_SHA: ${{ needs.build.outputs.base_sha }}
         run: |
           set -euo pipefail
           gh workflow run canonical-database.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME"
-          gh workflow run policy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME"
+          gh workflow run policy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME" \
+            --field "pull_request_number=$PR_NUMBER" \
+            --field "expected_head_sha=$EXPECTED_HEAD_SHA" \
+            --field "base_sha=$BASE_SHA"
           gh workflow run database-preview-validation.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME" --field "base_sha=$BASE_SHA"

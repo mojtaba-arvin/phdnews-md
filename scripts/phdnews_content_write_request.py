@@ -782,7 +782,12 @@ def dispatch_workflow_and_wait(
     return {"workflow": workflow, "run_id": int(run_id), "head_sha": final.get("headSha"), "conclusion": final.get("conclusion")}
 
 
-def run_required_checks(repository: str, branch: str, expected_base_sha: str) -> tuple[list[dict[str, Any]], str]:
+def run_required_checks(
+    repository: str,
+    branch: str,
+    expected_base_sha: str,
+    pr_number: int | None = None,
+) -> tuple[list[dict[str, Any]], str]:
     canonical_runs: list[dict[str, Any]] = []
     for attempt in range(2):
         head_before = get_remote_sha(f"refs/heads/{branch}")
@@ -803,7 +808,20 @@ def run_required_checks(repository: str, branch: str, expected_base_sha: str) ->
     fetch_remote_branch(branch)
     run_command(["git", "switch", "--detach", f"origin/{branch}"])
     validate_commit_history(expected_base_sha, "HEAD")
-    policy_run = dispatch_workflow_and_wait(WORKFLOWS[1], repository, branch, final_head)
+    policy_inputs = {}
+    if pr_number is not None:
+        policy_inputs = {
+            "pull_request_number": str(pr_number),
+            "expected_head_sha": final_head,
+            "base_sha": expected_base_sha,
+        }
+    policy_run = dispatch_workflow_and_wait(
+        WORKFLOWS[1],
+        repository,
+        branch,
+        final_head,
+        inputs=policy_inputs,
+    )
     if get_remote_sha(f"refs/heads/{branch}") != final_head:
         raise ValidationFailure("request branch changed during policy validation")
     preview_run = dispatch_workflow_and_wait(
@@ -1410,7 +1428,12 @@ def main() -> int:
             )
             return 0
 
-        checks, final_head = run_required_checks(repository, branch, expected_base)
+        checks, final_head = run_required_checks(
+            repository,
+            branch,
+            expected_base,
+            int(pr["number"]),
+        )
         set_issue_status(repository, issue_number, "ready")
         if get_main_sha() != expected_base:
             raise RequestError("main advanced while pull request checks were running")

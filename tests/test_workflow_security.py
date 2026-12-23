@@ -94,6 +94,22 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("gh workflow run database-preview-validation.yml", workflow)
         self.assertIn('--field "base_sha=$BASE_SHA"', workflow)
 
+    def test_policy_workflow_dispatch_revalidates_generated_pr_commits(self):
+        policy = (ROOT / ".github/workflows/policy.yml").read_text(encoding="utf-8")
+        self.assertIn("pull_request_number:", policy)
+        self.assertIn("expected_head_sha:", policy)
+        self.assertIn("base_sha:", policy)
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.pull_request_number != ''", policy)
+        self.assertIn("GITHUB_PR_NUMBER: ${{ inputs.pull_request_number || github.event.pull_request.number }}", policy)
+        self.assertIn("EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha || github.event.pull_request.head.sha }}", policy)
+        self.assertIn('elif [ "$EVENT_NAME" = workflow_dispatch ] && [ -n "$PR_NUMBER" ]; then', policy)
+        self.assertIn('test "$COMMITS_RESULT" = success', policy)
+
+        canonical = (ROOT / ".github/workflows/canonical-database.yml").read_text(encoding="utf-8")
+        self.assertIn('--field "pull_request_number=$PR_NUMBER"', canonical)
+        self.assertIn('--field "expected_head_sha=$EXPECTED_HEAD_SHA"', canonical)
+        self.assertIn('--field "base_sha=$BASE_SHA"', canonical)
+
     def test_pages_workflow_aggregates_paginated_pr_inventory_with_jq(self):
         workflow = (ROOT / ".github/workflows/database-preview-pages.yml").read_text(encoding="utf-8")
         steps = re.findall(

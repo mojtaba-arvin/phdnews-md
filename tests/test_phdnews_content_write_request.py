@@ -672,5 +672,30 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertIn("  workflow_dispatch:\n    inputs:\n      base_sha:", workflow)
         self.assertIn("inputs.base_sha", workflow)
 
+    def test_required_checks_dispatch_policy_with_exact_pr_head(self):
+        branch = "feat/issue-12-content-write-test"
+        head_sha = "c" * 40
+        canonical = {"workflow": writer.WORKFLOWS[0], "run_id": 1, "head_sha": head_sha, "conclusion": "success"}
+        policy = {"workflow": writer.WORKFLOWS[1], "run_id": 2, "head_sha": head_sha, "conclusion": "success"}
+        preview = {"workflow": writer.WORKFLOWS[2], "run_id": 3, "head_sha": head_sha, "conclusion": "success"}
+        with (
+            patch.object(writer, "get_remote_sha", side_effect=[head_sha, head_sha, head_sha, head_sha, head_sha]),
+            patch.object(writer, "fetch_remote_branch"),
+            patch.object(writer, "run_command"),
+            patch.object(writer, "validate_commit_history"),
+            patch.object(writer, "dispatch_workflow_and_wait", side_effect=[canonical, policy, preview]) as dispatch,
+        ):
+            checks, final_head = writer.run_required_checks("owner/repo", branch, BASE_SHA, 123)
+        self.assertEqual(final_head, head_sha)
+        self.assertEqual(len(checks), 3)
+        self.assertEqual(
+            dispatch.call_args_list[1].kwargs["inputs"],
+            {
+                "pull_request_number": "123",
+                "expected_head_sha": head_sha,
+                "base_sha": BASE_SHA,
+            },
+        )
+
 if __name__ == "__main__":
     unittest.main()

@@ -25,6 +25,51 @@ def api_get(url: str, token: str):
         return json.load(response)
 
 
+
+
+def load_pull_request_context(
+    event: dict,
+    repository: str,
+    token: str,
+    *,
+    pr_number_env: str | None,
+    expected_head_sha: str | None,
+    expected_base_sha: str | None,
+) -> dict[str, object]:
+    if pr_number_env:
+        try:
+            number = int(pr_number_env)
+        except ValueError as exc:
+            raise ValueError("GITHUB_PR_NUMBER must be a positive integer") from exc
+        if number <= 0:
+            raise ValueError("GITHUB_PR_NUMBER must be a positive integer")
+        pr = api_get(f"https://api.github.com/repos/{repository}/pulls/{number}", token)
+    else:
+        pr = event.get("pull_request") or {}
+        number = pr.get("number")
+
+    if type(number) is not int or pr.get("number") != number:
+        raise ValueError("pull-request number is missing or inconsistent")
+    title = pr.get("title")
+    head = pr.get("head") or {}
+    base = pr.get("base") or {}
+    head_sha = head.get("sha")
+    base_sha = base.get("sha")
+    if not isinstance(title, str) or not isinstance(head_sha, str) or not isinstance(base_sha, str):
+        raise ValueError("pull-request title, head SHA, or base SHA is malformed")
+    if expected_head_sha and head_sha != expected_head_sha:
+        raise ValueError("pull-request head SHA changed before commit validation")
+    if expected_base_sha and base_sha != expected_base_sha:
+        raise ValueError("pull-request base SHA changed before commit validation")
+    if pr_number_env and pr.get("state") != "open":
+        raise ValueError("workflow-dispatched PR is no longer open")
+    return {
+        "number": number,
+        "title": title,
+        "head_sha": head_sha,
+        "base_sha": base_sha,
+    }
+
 def main() -> int:
     event_path = os.environ.get("GITHUB_EVENT_PATH")
     repository = os.environ.get("GITHUB_REPOSITORY")
@@ -35,11 +80,16 @@ def main() -> int:
     try:
         with open(event_path, encoding="utf-8") as handle:
             event = json.load(handle)
-        pr = event.get("pull_request") or {}
-        number = pr.get("number")
-        title = pr.get("title")
-        if not isinstance(number, int) or not isinstance(title, str):
-            raise ValueError("pull_request number/title missing from event payload")
+        pr_context = load_pull_request_context(
+            event,
+            repository,
+            token,
+            pr_number_env=os.environ.get("GITHUB_PR_NUMBER"),
+            expected_head_sha=os.environ.get("EXPECTED_HEAD_SHA"),
+            expected_base_sha=os.environ.get("EXPECTED_BASE_SHA"),
+        )
+        number = pr_context["number"]
+        title = pr_context["title"]
         failures = []
         for error in validate(title):
             failures.append(f"PR title: {error}")
@@ -70,6 +120,19 @@ def main() -> int:
                 raise ValueError("pagination exceeded 100 pages; completeness cannot be proven")
         if total == 0:
             raise ValueError("GitHub returned no PR commits; completeness cannot be proven")
+        final_context = load_pull_request_context(
+            event,
+            repository,
+            token,
+            pr_number_env=os.environ.get("GITHUB_PR_NUMBER"),
+            expected_head_sha=os.environ.get("EXPECTED_HEAD_SHA"),
+            expected_base_sha=os.environ.get("EXPECTED_BASE_SHA"),
+        )
+        if (
+            final_context["head_sha"] != pr_context["head_sha"]
+            or final_context["base_sha"] != pr_context["base_sha"]
+        ):
+            raise ValueError("pull-request head or base changed during commit validation")
         if failures:
             print("\n".join(failures), file=sys.stderr)
             return 1
