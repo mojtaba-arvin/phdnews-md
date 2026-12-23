@@ -51,6 +51,32 @@ class ContentMediaFallbackTests(unittest.TestCase):
             report["fallbacks"][0]["fallback_source_path"] = "docs/i/12345678-1234-1234-1234-123456789012/640x640/sample.jpg"
             self.assertTrue(any("dimensions" in error for error in validate(report, root)))
 
+    def test_generated_jpeg_encoder_is_deterministic_and_preserves_dimensions(self):
+        from io import BytesIO
+        from PIL import Image
+        from scripts.generate_content_media_derivatives import encode_jpeg
+
+        source = BytesIO()
+        Image.new("RGB", (500, 889), (80, 120, 160)).save(source, format="WEBP", quality=82)
+        first = encode_jpeg(source.getvalue(), (500, 889))
+        second = encode_jpeg(source.getvalue(), (500, 889))
+        self.assertEqual(first, second)
+        with Image.open(BytesIO(first)) as image:
+            self.assertEqual(image.format, "JPEG")
+            self.assertEqual(image.size, (500, 889))
+
+    def test_generated_jpeg_encoder_rejects_wrong_dimensions_and_invalid_source(self):
+        from io import BytesIO
+        from PIL import Image
+        from scripts.generate_content_media_derivatives import DerivativeError, encode_jpeg
+
+        wrong_size = BytesIO()
+        Image.new("RGB", (640, 360)).save(wrong_size, format="WEBP")
+        with self.assertRaises(DerivativeError):
+            encode_jpeg(wrong_size.getvalue(), (500, 889))
+        with self.assertRaises(DerivativeError):
+            encode_jpeg(b"not an image", (500, 889))
+
     def test_rejects_destination_blob_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
