@@ -60,3 +60,8 @@ Before branch creation, the workflow validates Markdown links, typed internal re
 tests/test_content_request_issue_form.py validates the YAML structure, operation allowlist, required fields, human-readable reference policy, Markdown rendering declaration, and explicit exclusion of physical deletion. tests/test_phdnews_content_request_validation.py covers form/payload parity, actionable field errors, typed links, unsafe URLs, missing media, rights status, and preview validation rows. The repository policy workflow parses the form as part of the canonical template checks.
 
 The form-to-payload reconciliation and link/media checks are deterministic pre-write gates. They do not prove external URL reachability, image visual quality, licensing beyond the canonical rights status, or final production rendering.
+
+
+### Reference matching precision
+
+Human-readable reference fields are checked against the canonical record's complete display labels and explicitly declared aliases (for example, a canonical slug). Arbitrary fragments of a name are not accepted as a reference. Use the complete title/name, exact canonical slug, public URL, or filename shown by the repository preview; do not rely on partial-name matching. This prevents a short fragment from accidentally matching a different canonical record.
