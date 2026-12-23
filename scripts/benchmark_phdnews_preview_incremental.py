@@ -42,9 +42,12 @@ def main():
         out = Path(directory) / "preview"
         baseline_sha = hashlib.sha1(b"mdp-benchmark-baseline").hexdigest()
         baseline_started = time.perf_counter()
+        baseline_records, baseline_errors = phdnews_content.load_dataset()
+        if baseline_errors:
+            raise SystemExit("canonical dataset cannot be benchmarked: " + "; ".join(baseline_errors[:10]))
         baseline = preview.build_site(
-            records, preview.ROOT, out, baseline_sha, schema,
-            preview.validate_loaded_records(records), changed_paths=None,
+            baseline_records, preview.ROOT, out, baseline_sha, schema,
+            preview.validate_loaded_records(baseline_records), changed_paths=None,
         )
         baseline_seconds = round(time.perf_counter() - baseline_started, 4)
 
