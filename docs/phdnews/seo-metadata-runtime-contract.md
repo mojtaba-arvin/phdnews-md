@@ -61,3 +61,8 @@ Statuses are `parsed_record_json`, `record_object`, `route_projection_fallback`,
 `tests/js/seo-metadata.test.mjs` is executed by `tests/test_seo_metadata_runtime.py` during the normal `make test` suite. Tests cover noindex and sitemap independence, candidate canonical suppression, approved canonical overrides, locale, Open Graph/Twitter, canonical and legacy image paths, site-image fallback/omission, favicon/home/RSS/pagination links, reading time, structured-data parse/fallback/disable, and route/record identity.
 
 These tests prove deterministic descriptor behavior only. They do not prove Helmet/Gatsby rendering, real browser output, accessibility, live search-engine indexing, production HTTP headers, CDN reachability, image visual parity, or provider behavior. The route metadata and canonical database remain the sources of truth; edit those inputs and this adapter, not generated SEO artifacts.
+
+
+## Host integration boundary
+
+This module is a pure descriptor producer and is not yet wired into Gatsby/Helmet page rendering, a production HTML renderer, or a deployed route pipeline. A future host integration must supply the exact canonical record and generated route entry, consume the descriptor without relaxing robots/canonical policy, and validate rendered output separately. Do not treat this implementation as proof that current production pages have changed.
