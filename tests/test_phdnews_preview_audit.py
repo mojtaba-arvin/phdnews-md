@@ -111,6 +111,27 @@ class PreviewNoindexAuditTests(unittest.TestCase):
         (self.root / "index.html").write_text(html, encoding="utf-8")
         self.audit_fails("social canonical URL metadata is forbidden")
 
+    def test_accepts_safe_inline_svg_icons(self):
+        (self.root / "home.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 1h22v22H1z" fill="currentColor"/></svg>',
+            encoding="utf-8",
+        )
+        self.assertTrue(audit.audit_site(self.root)["noindex"])
+
+    def test_rejects_active_svg_elements_and_event_handlers(self):
+        (self.root / "bad.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script></svg>',
+            encoding="utf-8",
+        )
+        self.audit_fails("active SVG element <script>")
+
+    def test_rejects_external_svg_references(self):
+        (self.root / "external.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><use href="https://attacker.example/icon.svg#x"/></svg>',
+            encoding="utf-8",
+        )
+        self.audit_fails("external or data SVG reference")
+
     def test_rejects_rss_discovery_links(self):
         html = VALID_HTML.replace(
             "</head>",
