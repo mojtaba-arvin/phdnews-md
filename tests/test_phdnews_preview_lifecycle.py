@@ -1,0 +1,102 @@
+import unittest
+
+from scripts import phdnews_preview_lifecycle as lifecycle
+
+
+HEAD = "a" * 40
+NEW_HEAD = "c" * 40
+BASE = "b" * 40
+REPOSITORY = "mojtaba-arvin/phdnews-md"
+
+
+def pr(*, state="open", head=HEAD, base=BASE, base_ref="main", head_repo=REPOSITORY):
+    return {
+        "state": state,
+        "head": {"sha": head, "repo": {"full_name": head_repo}},
+        "base": {"sha": base, "ref": base_ref},
+    }
+
+
+class PRLifecycleGuardTests(unittest.TestCase):
+    def test_accepts_exact_current_synchronize_event(self):
+        lifecycle.validate_pr_state(
+            action="synchronize", pr=pr(), repository=REPOSITORY,
+            expected_head_sha=HEAD, expected_base_sha=BASE,
+        )
+
+    def test_rejects_out_of_order_old_head_after_new_synchronize(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "head/state changed"):
+            lifecycle.validate_pr_state(
+                action="synchronize", pr=pr(head=NEW_HEAD), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_rejects_synchronize_event_that_races_with_close(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "head/state changed"):
+            lifecycle.validate_pr_state(
+                action="synchronize", pr=pr(state="closed"), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_rejects_close_event_that_races_with_reopen(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "reopened"):
+            lifecycle.validate_pr_state(
+                action="closed", pr=pr(state="open"), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_accepts_close_only_when_pr_is_still_closed(self):
+        lifecycle.validate_pr_state(
+            action="closed", pr=pr(state="closed"), repository=REPOSITORY,
+            expected_head_sha=HEAD, expected_base_sha=BASE,
+        )
+
+    def test_rejects_base_advance_during_build(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "base changed"):
+            lifecycle.validate_pr_state(
+                action="synchronize", pr=pr(base=NEW_HEAD), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_pages_workflow_serializes_every_composite_mutation(self):
+        from pathlib import Path
+        workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
+        self.assertIn("group: phdnews-mdp-pages-composite", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("pull_request_target:", workflow)
+        self.assertIn("types: [opened, synchronize, reopened, closed]", workflow)
+
+    def test_missing_or_corrupt_composite_state_rebuilds_from_github(self):
+        from pathlib import Path
+        workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
+        self.assertIn("steps.validate_previous.outputs.found != 'true'", workflow)
+        self.assertIn("scripts/phdnews_preview_rebuild_all_prs.py", workflow)
+        self.assertIn("rm -rf \"$SITE_DIR\"", workflow)
+        self.assertIn('echo "found=false" >> "$GITHUB_OUTPUT"', workflow)
+
+    def test_failed_build_does_not_replace_the_current_pages_artifact(self):
+        from pathlib import Path
+        workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
+        self.assertIn("  deploy:\n    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request_target'\n    needs: build", workflow)
+        self.assertIn("Deploy validated Pages artifact", workflow)
+        self.assertIn("Deploy complete stable-plus-PR artifact", workflow)
+
+    def test_both_pr_jobs_are_restricted_to_same_repository_main_prs(self):
+        from pathlib import Path
+        workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
+        self.assertGreaterEqual(
+            workflow.count("github.event.pull_request.head.repo.full_name == github.repository"), 2
+        )
+        self.assertIn("pull-requests: write", workflow)
+        self.assertIn("validate_pr_state(", workflow)
+
+    def test_rejects_fork_even_when_head_sha_matches(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "fork previews"):
+            lifecycle.validate_pr_state(
+                action="opened", pr=pr(head_repo="contributor/phdnews-md"),
+                repository=REPOSITORY, expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

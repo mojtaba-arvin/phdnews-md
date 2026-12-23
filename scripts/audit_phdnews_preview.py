@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -158,6 +159,46 @@ def audit_html(path: Path, relative: str) -> list[str]:
     return errors
 
 
+def audit_svg(path: Path, relative: str) -> list[str]:
+    errors = []
+    try:
+        payload = path.read_bytes()
+        if len(payload) > 2 * 1024 * 1024:
+            return [f"{relative}: SVG exceeds the 2 MiB safety limit"]
+        lowered = payload.lower()
+        if b"<!doctype" in lowered or b"<!entity" in lowered or b"<?xml-stylesheet" in lowered:
+            return [f"{relative}: SVG DTD, entity, and external stylesheet declarations are forbidden"]
+        root = ET.fromstring(payload)
+    except (OSError, ET.ParseError) as exc:
+        return [f"{relative}: invalid SVG document: {exc}"]
+
+    if root.tag.rsplit("}", 1)[-1].lower() != "svg":
+        errors.append(f"{relative}: SVG root element is not <svg>")
+    forbidden = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video"}
+    for element in root.iter():
+        tag = element.tag.rsplit("}", 1)[-1].lower() if isinstance(element.tag, str) else ""
+        if tag in forbidden:
+            errors.append(f"{relative}: active SVG element <{tag}> is forbidden")
+        for attribute, raw_value in element.attrib.items():
+            name = attribute.rsplit("}", 1)[-1].lower()
+            value = raw_value.strip()
+            lowered_value = value.lower()
+            if name.startswith("on"):
+                errors.append(f"{relative}: SVG event handler attribute {attribute!r} is forbidden")
+            if name in {"href", "src"} and value and not value.startswith("#"):
+                errors.append(f"{relative}: external or data SVG reference {attribute!r} is forbidden")
+            if "javascript:" in lowered_value or "data:" in lowered_value:
+                errors.append(f"{relative}: executable or data URI in SVG is forbidden")
+            if re.search(r"url\(\s*['\"]?(?!#)", value, re.IGNORECASE):
+                errors.append(f"{relative}: external SVG paint/filter URL is forbidden")
+        text = (element.text or "").lower()
+        if "@import" in text or "@font-face" in text or "javascript:" in text:
+            errors.append(f"{relative}: external or executable SVG style content is forbidden")
+        if re.search(r"url\(\s*['\"]?(?!#)", text, re.IGNORECASE):
+            errors.append(f"{relative}: external SVG style URL is forbidden")
+    return errors
+
+
 def audit_robots(path: Path) -> list[str]:
     errors = []
     try:
@@ -229,6 +270,8 @@ def audit_site(site_dir: Path) -> dict:
                 errors.append(f"forbidden machine/search artifact: {relative}")
             if path.suffix.lower() in {".json", ".jsonl", ".ndjson", ".xml", ".webmanifest"}:
                 errors.append(f"machine-readable data or discovery files must not be published: {relative}")
+            if path.suffix.lower() == ".svg":
+                errors.extend(audit_svg(path, relative))
 
     html_files = [(relative, path) for relative, path in files if path.suffix.lower() == ".html"]
     if not html_files:

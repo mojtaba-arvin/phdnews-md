@@ -16,18 +16,48 @@ on:
       - "scripts/content_security.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
+      - "migration/assets/generated/content-media-fallbacks/**"
+      - "content/**"
       - "schemas/phdnews/**"
       - "database/records/**"
       - "database/relationships/**"
       - "assets/**"
+      - "scripts/phdnews_preview_composite.py"
+      - "scripts/phdnews_preview_pr_snapshot.py"
+      - "scripts/phdnews_preview_artifact.py"
+      - "scripts/phdnews_preview_rebuild_all_prs.py"
+      - "scripts/phdnews_preview_pr_comment.py"
+      - "scripts/phdnews_preview_lifecycle.py"
+      - "scripts/check_pages_host_robots.py"
+      - "tests/test_phdnews_preview*.py"
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Main and PR lifecycle workflows must serialize the complete composite
+# restore/build/deploy transaction, not only the final Pages API call.
+concurrency:
+  group: phdnews-mdp-pages-composite
+  cancel-in-progress: false
+
 jobs:
+  skip_unsupported_event:
+    if: >-
+      (github.event_name == 'push' && github.ref != 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') ||
+      (github.event_name == 'pull_request_target' &&
+        (github.event.pull_request.base.ref != 'main' ||
+         github.event.pull_request.head.repo.full_name != github.repository))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain why this event does not deploy Pages
+        run: echo "No preview deployment is eligible for this branch or PR trust boundary."
+
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main'
     concurrency:
       group: phdnews-mdp-build-main
       cancel-in-progress: true
@@ -36,6 +66,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
       renderer_version: ${{ steps.metrics.outputs.renderer_version }}
@@ -102,9 +133,116 @@ jobs:
       - name: Test renderer and content contracts
         run: python -m unittest discover -s tests -p "test_phdnews_preview*.py" -v
 
-      - name: Audit the complete Pages artifact
+      - name: Restore the previous complete Pages artifact
+        id: previous_artifact
         env:
-          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview_artifact.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --destination "$RUNNER_TEMP/mdp-composite-site" \
+            --exclude-run-id "$GITHUB_RUN_ID" | tee "$RUNNER_TEMP/mdp-previous-artifact.json"
+          found="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["found"]).lower())' "$RUNNER_TEMP/mdp-previous-artifact.json")"
+          echo "found=$found" >> "$GITHUB_OUTPUT"
+
+      - name: Validate recovered composite Pages artifact
+        id: validate_previous
+        env:
+          PREVIOUS_ARTIFACT_FOUND: ${{ steps.previous_artifact.outputs.found }}
+          SITE_DIR: ${{ runner.temp }}/mdp-composite-site
+        run: |
+          set -euo pipefail
+          if [[ "$PREVIOUS_ARTIFACT_FOUND" == "true" ]]; then
+            if python3 scripts/audit_phdnews_preview.py "$SITE_DIR" | tee "$RUNNER_TEMP/mdp-previous-artifact-audit.json"; then
+              echo "found=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Previous Pages artifact failed its full audit; rebuilding the composite from GitHub source of truth."
+              rm -rf "$SITE_DIR"
+              echo "found=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: List current eligible same-repository PRs
+        id: active_prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          active="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq 'add | [.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number] | sort | join(",")')"
+          echo "numbers=$active" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c 'import sys; print(len([x for x in sys.argv[1].split(",") if x]))' "$active")" >> "$GITHUB_OUTPUT"
+
+      - name: Check other PR previews against live head and base SHAs
+        id: inventory
+        if: steps.validate_previous.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$PR_ACTION" != "closed" ]]; then
+            args+=(--ignore-pr-number "$PR_NUMBER")
+          fi
+          python3 scripts/phdnews_preview_rebuild_all_prs.py \
+            --check-only \
+            --repository "$GITHUB_REPOSITORY" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --base-sha "$GITHUB_SHA" \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --temp-root "$RUNNER_TEMP/mdp-pr-recovery" \
+            "${args[@]}" | tee "$RUNNER_TEMP/mdp-pr-inventory.json"
+          matches="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["matches"]).lower())' "$RUNNER_TEMP/mdp-pr-inventory.json")"
+          echo "matches=$matches" >> "$GITHUB_OUTPUT"
+
+      - name: Check active PR previews against current base and heads
+        id: pr_inventory
+        if: steps.validate_previous.outputs.found == 'true' && steps.active_prs.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview_rebuild_all_prs.py \
+            --check-only \
+            --repository "$GITHUB_REPOSITORY" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --base-sha "$GITHUB_SHA" \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --temp-root "$RUNNER_TEMP/mdp-pr-recovery" | tee "$RUNNER_TEMP/mdp-pr-inventory.json"
+          matches="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["matches"]).lower())' "$RUNNER_TEMP/mdp-pr-inventory.json")"
+          echo "matches=$matches" >> "$GITHUB_OUTPUT"
+
+      - name: Compose the stable root and reconcile all active PR previews
+        env:
+          PREVIOUS_ARTIFACT_FOUND: ${{ steps.validate_previous.outputs.found }}
+          PR_INVENTORY_MATCHES: ${{ steps.pr_inventory.outputs.matches || 'false' }}
+          ACTIVE_PR_NUMBERS: ${{ steps.active_prs.outputs.numbers }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview_composite.py replace-stable \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --generated "$RUNNER_TEMP/phdnews-preview"
+          if [[ -n "$ACTIVE_PR_NUMBERS" && ( "$PREVIOUS_ARTIFACT_FOUND" != "true" || "$PR_INVENTORY_MATCHES" != "true" ) ]]; then
+            python3 scripts/phdnews_preview_composite.py clear-prs --site "$RUNNER_TEMP/mdp-composite-site"
+            python3 scripts/phdnews_preview_rebuild_all_prs.py \
+              --repository "$GITHUB_REPOSITORY" \
+              --repo-root "$GITHUB_WORKSPACE" \
+              --base-sha "$GITHUB_SHA" \
+              --site "$RUNNER_TEMP/mdp-composite-site" \
+              --temp-root "$RUNNER_TEMP/mdp-pr-recovery" | tee "$RUNNER_TEMP/mdp-pr-recovery.json"
+          fi
+          python3 scripts/phdnews_preview_composite.py prune \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --active "$ACTIVE_PR_NUMBERS"
+
+      - name: Audit the complete composite Pages artifact
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-composite-site
         run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-audit.json"
 
       - name: Save trusted incremental state
@@ -123,7 +261,8 @@ jobs:
       - name: Upload the complete validated Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
-          path: ${{ runner.temp }}/phdnews-preview
+          path: ${{ runner.temp }}/mdp-composite-site
+          retention-days: 90
 
       - name: Record artifact upload duration
         id: upload_metrics
@@ -165,7 +304,7 @@ jobs:
           build_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
           queue_seconds = (build_started - created).total_seconds()
           result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
-          output = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview"
+          output = Path(os.environ["RUNNER_TEMP"]) / "mdp-composite-site"
           artifact_bytes = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
           source = Path("scripts/phdnews_preview.py").read_text(encoding="utf-8")
           renderer_version = re.search(r'^VERSION = "([^"]+)"', source, re.MULTILINE).group(1)
@@ -214,8 +353,504 @@ jobs:
             echo "- Artifact packaging/upload: $UPLOAD_SECONDS s"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  build_pr:
+    name: Build trusted PR data preview
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      base_sha: ${{ steps.source.outputs.base_sha }}
+      head_sha: ${{ steps.source.outputs.head_sha }}
+      pr_number: ${{ steps.source.outputs.pr_number }}
+      renderer_version: ${{ steps.renderer.outputs.version }}
+      preview_url: ${{ steps.compose.outputs.preview_url }}
+      artifact_tree_sha256: ${{ steps.compose.outputs.artifact_tree_sha256 }}
+      lifecycle_action: ${{ steps.source.outputs.lifecycle_action }}
+    steps:
+      - name: Check out trusted base revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify PR identity and trusted base
+        id: source
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          test "$base" = "${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          echo "base_sha=$base" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$head" >> "$GITHUB_OUTPUT"
+          echo "pr_number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+          echo "lifecycle_action=${{ github.event.action }}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up trusted Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-preview.txt
+
+      - name: Install only trusted pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-preview.txt
+
+      - name: Compute trusted renderer cache fingerprint
+        id: config
+        run: echo "fingerprint=$(python3 scripts/phdnews_preview.py cache-key)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore previous complete Pages artifact
+        id: previous_artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview_artifact.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --destination "$RUNNER_TEMP/mdp-composite-site" \
+            --exclude-run-id "$GITHUB_RUN_ID" | tee "$RUNNER_TEMP/mdp-previous-artifact.json"
+          found="$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["found"]).lower())' "$RUNNER_TEMP/mdp-previous-artifact.json")"
+          echo "found=$found" >> "$GITHUB_OUTPUT"
+
+      - name: Validate recovered composite Pages artifact
+        id: validate_previous
+        env:
+          PREVIOUS_ARTIFACT_FOUND: ${{ steps.previous_artifact.outputs.found }}
+          SITE_DIR: ${{ runner.temp }}/mdp-composite-site
+        run: |
+          set -euo pipefail
+          if [[ "$PREVIOUS_ARTIFACT_FOUND" == "true" ]]; then
+            if python3 scripts/audit_phdnews_preview.py "$SITE_DIR" | tee "$RUNNER_TEMP/mdp-previous-artifact-audit.json"; then
+              echo "found=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Previous Pages artifact failed its full audit; rebuilding the composite from GitHub source of truth."
+              rm -rf "$SITE_DIR"
+              echo "found=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: List current eligible same-repository PRs
+        id: active_prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          active="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq 'add | [.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number] | sort | join(",")')"
+          echo "numbers=$active" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c 'import sys; print(len([x for x in sys.argv[1].split(",") if x]))' "$active")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore isolated PR incremental cache
+        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true'
+        id: pr_cache
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}-state
+          key: ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}
+          restore-keys: |
+            ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.base.sha }}-
+
+      - name: Fetch exact PR head as inert Git data
+        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          actual="$(git rev-parse FETCH_HEAD)"
+          if [[ "$actual" != "$EXPECTED_HEAD_SHA" ]]; then
+            echo "::error::PR head moved before snapshot preparation: expected=$EXPECTED_HEAD_SHA fetched=$actual"
+            exit 1
+          fi
+
+      - name: Create trusted renderer worktree with allowlisted PR data only
+        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        id: snapshot
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          WORKTREE: ${{ runner.temp }}/mdp-pr-source
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview_pr_snapshot.py \
+            --repository "$GITHUB_WORKSPACE" \
+            --head-sha "$PR_HEAD_SHA" \
+            --base-sha "$BASE_SHA" \
+            --number "$PR_NUMBER" \
+            --workspace "$WORKTREE" | tee "$RUNNER_TEMP/mdp-pr-snapshot.json"
+          render_sha="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["render_tree_sha"])' "$RUNNER_TEMP/mdp-pr-snapshot.json")"
+          echo "render_sha=$render_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Render PR data with trusted main renderer
+        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        id: pr_render
+        env:
+          WORKTREE: ${{ runner.temp }}/mdp-pr-source
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+          PREVIEW_SOURCE_SHA: ${{ steps.snapshot.outputs.render_sha }}
+          PREVIEW_BASE_SHA: ${{ steps.source.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          cd "$WORKTREE"
+          started="$(date +%s%3N)"
+          make preview-build | tee "$RUNNER_TEMP/mdp-pr-render-result.json"
+          finished="$(date +%s%3N)"
+          echo "duration_ms=$((finished-started))" >> "$GITHUB_OUTPUT"
+
+      - name: Audit isolated PR renderer output
+        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+        run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/mdp-pr-audit.json"
+
+      - name: Read trusted renderer version
+        id: renderer
+        run: |
+          version="$(python3 -c 'import re; from pathlib import Path; print(re.search(r"^VERSION = \"([^\"]+)\"", Path("scripts/phdnews_preview.py").read_text(), re.M).group(1))')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the complete composite when Pages state is missing or stale
+        if: steps.validate_previous.outputs.found != 'true' || steps.inventory.outputs.matches != 'true'
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+          PREVIEW_SOURCE_SHA: ${{ steps.source.outputs.base_sha }}
+          PREVIEW_BASE_SHA: ${{ steps.source.outputs.base_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          make preview-build | tee "$RUNNER_TEMP/mdp-main-recovery-result.json"
+          python3 scripts/phdnews_preview_composite.py replace-stable \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --generated "$PREVIEW_OUTPUT_DIR"
+          python3 scripts/phdnews_preview_composite.py clear-prs --site "$RUNNER_TEMP/mdp-composite-site"
+          python3 scripts/phdnews_preview_rebuild_all_prs.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --base-sha "$PREVIEW_SOURCE_SHA" \
+            --site "$RUNNER_TEMP/mdp-composite-site" \
+            --temp-root "$RUNNER_TEMP" | tee "$RUNNER_TEMP/mdp-pr-recovery.json"
+
+      - name: Verify recovered PR cache matches the triggering event
+        id: recovery_cache
+        if: (steps.validate_previous.outputs.found != 'true' || steps.inventory.outputs.matches != 'true') && github.event.action != 'closed'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.source.outputs.base_sha }}
+          RECOVERY_RESULT: ${{ runner.temp }}/mdp-pr-recovery.json
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          current = {}
+          try:
+              result = json.load(open(os.environ["RECOVERY_RESULT"], encoding="utf-8"))
+              current = next(
+                  item for item in result.get("rebuilt_prs", [])
+                  if item.get("number") == int(os.environ["PR_NUMBER"])
+              )
+              exact = (
+                  current.get("head_sha") == os.environ["PR_HEAD_SHA"]
+                  and current.get("base_sha") == os.environ["BASE_SHA"]
+              )
+          except (OSError, ValueError, StopIteration):
+              exact = False
+          print("eligible=true" if exact else "eligible=false")
+          if exact:
+              print(f"duration_ms={current.get('render_duration_ms', 'unknown')}")
+              metrics = current.get("render_metrics") or {}
+              for key in ("build_mode", "rendered_pages", "reused_pages", "changed_path_count"):
+                  if key in metrics:
+                      print(f"{key}={metrics[key]}")
+          PY
+
+      - name: Save validated isolated PR cache
+        if: github.event.action != 'closed' && success() && ((steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true') || steps.recovery_cache.outputs.eligible == 'true')
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}-state
+          key: ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}
+
+      - name: Compose one complete stable-plus-PR artifact
+        id: compose
+        env:
+          PREVIOUS_ARTIFACT_FOUND: ${{ steps.validate_previous.outputs.found }}
+          PR_INVENTORY_MATCHES: ${{ steps.inventory.outputs.matches || 'false' }}
+          ACTIVE_PR_NUMBERS: ${{ steps.active_prs.outputs.numbers }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_ACTION: ${{ github.event.action }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.source.outputs.base_sha }}
+          RENDERER_VERSION: ${{ steps.renderer.outputs.version }}
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+          MAIN_RECOVERY_DIR: ${{ runner.temp }}/phdnews-preview
+          SITE_DIR: ${{ runner.temp }}/mdp-composite-site
+        run: |
+          set -euo pipefail
+          if [[ "$PREVIOUS_ARTIFACT_FOUND" == "true" && "$PR_INVENTORY_MATCHES" == "true" ]]; then
+            if [[ "$PR_ACTION" == "closed" ]]; then
+              python3 scripts/phdnews_preview_composite.py remove-pr --site "$SITE_DIR" --number "$PR_NUMBER"
+            else
+              python3 scripts/phdnews_preview_composite.py add-pr \
+                --site "$SITE_DIR" --generated "$PREVIEW_OUTPUT_DIR" \
+                --number "$PR_NUMBER" --head-sha "$PR_HEAD_SHA" \
+                --base-sha "$BASE_SHA" --renderer-version "$RENDERER_VERSION" | tee "$RUNNER_TEMP/mdp-pr-compose.json"
+            fi
+          fi
+          python3 scripts/phdnews_preview_composite.py prune --site "$SITE_DIR" --active "$ACTIVE_PR_NUMBERS"
+          digest="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tree_sha256"])' "$RUNNER_TEMP/mdp-pr-compose.json" 2>/dev/null || true)"
+          if [[ -z "$digest" ]]; then
+            digest="$(python3 - "$SITE_DIR" <<'PY'
+          import sys
+          from pathlib import Path
+          from scripts.phdnews_preview_composite import tree_digest
+          print(tree_digest(Path(sys.argv[1])))
+          PY
+          )"
+          fi
+          echo "artifact_tree_sha256=$digest" >> "$GITHUB_OUTPUT"
+          if [[ "$PR_ACTION" == "closed" ]]; then
+            echo "preview_url=removed" >> "$GITHUB_OUTPUT"
+          else
+            echo "preview_url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/previews/pr-$PR_NUMBER/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Audit the entire composite Pages artifact
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-composite-site
+        run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/mdp-composite-audit.json"
+
+      - name: Upload the complete composite Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ runner.temp }}/mdp-composite-site
+          retention-days: 90
+
+      - name: Report PR preview build
+        if: always()
+        env:
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.source.outputs.base_sha }}
+          PREVIEW_URL: ${{ steps.compose.outputs.preview_url }}
+          RENDERER_VERSION: ${{ steps.renderer.outputs.version }}
+          CACHE_RESULT: ${{ steps.pr_cache.outputs.cache-hit || 'not-applicable' }}
+          RENDER_DURATION_MS: ${{ steps.pr_render.outputs.duration_ms || steps.recovery_cache.outputs.duration_ms || 'not-rendered' }}
+          RENDER_RESULT: ${{ runner.temp }}/mdp-pr-render-result.json
+          RECOVERY_RESULT: ${{ runner.temp }}/mdp-pr-recovery.json
+        run: |
+          {
+            echo "## Pull request database preview"
+            echo "- Repository: $REPOSITORY"
+            echo "- PR: #$PR_NUMBER"
+            echo "- Source head SHA: $PR_HEAD_SHA"
+            echo "- Base SHA: $BASE_SHA"
+            echo "- Renderer: $RENDERER_VERSION"
+            echo "- Incremental cache hit: $CACHE_RESULT"
+            echo "- Renderer active time: $RENDER_DURATION_MS ms"
+            if [[ -f "$RENDER_RESULT" || -f "$RECOVERY_RESULT" ]]; then
+              python3 - "$RENDER_RESULT" "$RECOVERY_RESULT" "$PR_NUMBER" <<'PY'
+          import json, os, sys
+          render_path, recovery_path, pr_number = sys.argv[1:]
+          result = {}
+          if os.path.isfile(render_path):
+              result = json.load(open(render_path, encoding="utf-8"))
+          elif os.path.isfile(recovery_path):
+              recovery = json.load(open(recovery_path, encoding="utf-8"))
+              current = next(
+                  (item for item in recovery.get("rebuilt_prs", []) if item.get("number") == int(pr_number)),
+                  {},
+              )
+              result = current.get("render_metrics") or {}
+          for key, label in (
+              ("build_mode", "Build mode"),
+              ("rendered_pages", "Pages rendered"),
+              ("reused_pages", "Pages reused"),
+              ("changed_path_count", "Changed paths"),
+          ):
+              if key in result:
+                  print(f"- {label}: {result[key]}")
+          PY
+            fi
+            if [[ "$PREVIEW_URL" == "removed" ]]; then
+              echo "- Preview lifecycle: closed/merged; preview path removed"
+            elif [[ -n "$PREVIEW_URL" ]]; then
+              echo "- Preview URL: $PREVIEW_URL"
+            fi
+            echo "- Fork PRs are not eligible; no PR code or dependencies were executed."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy_pr:
+    name: Deploy and verify PR preview lifecycle
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    needs: build_pr
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out current main for exact base guard
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify main and PR lifecycle state before deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ needs.build_pr.outputs.base_sha }}
+          PR_ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          current_main="$(git rev-parse HEAD)"
+          if [[ "$current_main" != "$BASE_SHA" ]]; then
+            echo "::error::Main advanced while PR preview was building; refusing stale composite."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from scripts.phdnews_preview_lifecycle import validate_pr_state
+          repo = os.environ["GITHUB_REPOSITORY"]
+          number = os.environ["PR_NUMBER"]
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/pulls/{number}",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(request, timeout=15) as response:
+              pr = json.load(response)
+          validate_pr_state(
+              action=os.environ["PR_ACTION"],
+              pr=pr,
+              repository=repo,
+              expected_head_sha=os.environ["PR_HEAD_SHA"],
+              expected_base_sha=os.environ["BASE_SHA"],
+          )
+          PY
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+
+      - name: Verify host-root robots policy before PR publication
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: python3 scripts/check_pages_host_robots.py
+
+      - name: Record PR Pages deployment start
+        id: deploy_start
+        run: echo "started_ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy complete stable-plus-PR artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        timeout-minutes: 8
+
+      - name: Measure PR Pages deployment action latency
+        id: deploy_duration
+        run: |
+          finished="$(date +%s%3N)"
+          started="${{ steps.deploy_start.outputs.started_ms }}"
+          echo "duration_ms=$((finished-started))" >> "$GITHUB_OUTPUT"
+
+      - name: Verify PR preview path and noindex by live read-back
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_ACTION: ${{ github.event.action }}
+          DEPLOY_DURATION_MS: ${{ steps.deploy_duration.outputs.duration_ms }}
+        run: |
+          set -euo pipefail
+          base_url="${PAGE_URL%/}"
+          if [[ "$PR_ACTION" == "closed" ]]; then
+            for attempt in {1..12}; do
+              code="$(curl --silent --show-error --location -o "$RUNNER_TEMP/mdp-pr-closed.html" -w '%{http_code}' "$base_url/previews/pr-$PR_NUMBER/" || true)"
+              if [[ "$code" == "404" ]] || { [[ "$code" == "200" ]] && ! grep -Fq 'mdp-pr-preview' "$RUNNER_TEMP/mdp-pr-closed.html"; }; then
+                echo "PR preview removal verified."
+                {
+                  echo "## PR preview cleanup"
+                  echo "- PR #$PR_NUMBER is closed."
+                  echo "- The preview path is no longer served."
+                  echo "- Pages deploy action time: $DEPLOY_DURATION_MS ms"
+                } >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              if [[ "$attempt" == "12" ]]; then
+                echo "::error::Closed PR preview is still publicly served."
+                exit 1
+              fi
+              sleep 3
+            done
+          else
+            url="$base_url/previews/pr-$PR_NUMBER/"
+            curl --fail --silent --show-error --location "$url" -o "$RUNNER_TEMP/mdp-pr-live.html"
+            grep -Fq 'noindex, nofollow, noarchive, nosnippet, noimageindex' "$RUNNER_TEMP/mdp-pr-live.html"
+            grep -Fq "$PR_HEAD_SHA" "$RUNNER_TEMP/mdp-pr-live.html"
+            {
+              echo "## PR preview deployment"
+              echo "- Preview URL: $url"
+              echo "- PR head SHA: $PR_HEAD_SHA"
+              echo "- Live noindex and exact-head read-back: passed"
+              echo "- Pages deploy action time: $DEPLOY_DURATION_MS ms"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish or update the sticky PR preview comment
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_ACTION: ${{ github.event.action }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ needs.build_pr.outputs.base_sha }}
+          RENDERER_VERSION: ${{ needs.build_pr.outputs.renderer_version }}
+          PREVIEW_URL: ${{ needs.build_pr.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          if [[ "$PR_ACTION" == "closed" ]]; then status="removed"; else status="ready"; fi
+          python3 scripts/phdnews_preview_pr_comment.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --number "$PR_NUMBER" \
+            --status "$status" \
+            --preview-url "$PREVIEW_URL" \
+            --head-sha "$PR_HEAD_SHA" \
+            --base-sha "$BASE_SHA" \
+            --renderer-version "$RENDERER_VERSION"
+
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request_target'
     needs: build
     concurrency:
       group: phdnews-mdp-pages-deploy
@@ -246,71 +881,7 @@ jobs:
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import os
-          import re
-          import urllib.error
-          import urllib.request
-          from urllib.parse import urlsplit
-
-          base = urlsplit(os.environ["PAGES_BASE_URL"])
-          base_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
-          project_path = base_path + "/" if base_path else "/"
-          robots_url = f"{base.scheme}://{base.netloc}/robots.txt"
-          try:
-              with urllib.request.urlopen(robots_url, timeout=10) as response:
-                  robots_text = response.read().decode("utf-8")
-          except urllib.error.HTTPError as error:
-              if error.code != 404:
-                  raise
-              robots_text = ""
-
-          groups = []
-          group = {"agents": [], "rules": []}
-          for raw in robots_text.splitlines():
-              line = raw.split("#", 1)[0].strip()
-              if not line or ":" not in line:
-                  continue
-              key, value = (part.strip() for part in line.split(":", 1))
-              key = key.lower()
-              if key == "user-agent":
-                  if group["rules"]:
-                      groups.append(group)
-                      group = {"agents": [], "rules": []}
-                  group["agents"].append(value.lower())
-              elif key in {"allow", "disallow"} and group["agents"]:
-                  group["rules"].append((key, value))
-
-          if group["agents"]:
-              groups.append(group)
-
-          def matches(rule, path):
-              anchored = rule.endswith("$")
-              pattern = rule[:-1] if anchored else rule
-              pattern = "^" + re.escape(pattern).replace(r"\*", ".*")
-              if anchored:
-                  pattern += "$"
-              return re.match(pattern, path) is not None
-
-          agents = {"googlebot"}
-          agents.update(agent for item in groups for agent in item["agents"] if agent != "*")
-          agents.add("*")
-          for agent in sorted(agents):
-              exact = [item for item in groups if agent in item["agents"]]
-              applicable = exact or [item for item in groups if "*" in item["agents"]]
-              rules = [
-                  (len(rule.replace("*", "").replace("$", "")), directive == "allow")
-                  for item in applicable
-                  for directive, rule in item["rules"]
-                  if rule and matches(rule, project_path)
-              ]
-              if rules and not max(rules, key=lambda item: (item[0], item[1]))[1]:
-                  raise SystemExit(f"host-root robots.txt blocks {agent} from {project_path}")
-
-          print(f"Host-root robots.txt allows compliant crawlers to fetch {project_path} before publication.")
-          PY
+        run: python3 scripts/check_pages_host_robots.py
 
       - name: Refuse to deploy a superseded source revision
         env:
