@@ -417,9 +417,9 @@ The target's Gateway consumer pin is version `0.3.3` at immutable source SHA `8b
 - PR #407 remains the merged delivery for Issue #406's stable preview validation check contract.
 - There are currently zero open pull requests.
 
-### Live branch inventory
+### Branch inventory at the post-PR #408 baseline
 
-The complete live remote branch inventory contains exactly:
+At the captured baseline on main SHA `143e8de384eefec55c664076948f1849b198ae23`, before creating the Issue #409 work branch, the remote branch inventory contained exactly:
 
 | Branch | Current head | Protection | Disposition |
 |---|---|---|---|
@@ -450,6 +450,6 @@ The old Issue #381 inventory branch `fix/issue-381-repair-preview-pr-inventory`,
 
 ### Branch and issue lifecycle conclusion
 
-There are no unmerged feature or documentation branches to clean up. Both remaining refs are protected and have distinct purposes: `main` is the canonical source and `database-channels` is the immutable release-channel pointer. No Gateway deletion request is warranted for either ref. The stale PR #405 and PR #408 documentation refs are already absent, so the previously documented post-merge GH-005 retry is no longer applicable.
+At the post-PR #408 baseline, no unmerged feature or documentation branches remained. During this Issue #409 correction, the only additional ref is the temporary, issue-linked branch `docs/issue-409-reconcile-live-operational-snapshot`, which carries PR #410 and is expected to be deleted automatically after merge. The two long-lived refs are protected and have distinct purposes: `main` is the canonical source and `database-channels` is the immutable release-channel pointer. No Gateway deletion request is warranted for either protected ref. The stale PR #405 and PR #408 documentation refs are already absent, so the previously documented post-merge GH-005 retry is no longer applicable.
 
 The only currently actionable repository-owned work is this documentation reconciliation (#409). The other open items have genuine external or time-accumulation gates and must remain open without fabricated evidence.
