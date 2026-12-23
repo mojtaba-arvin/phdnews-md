@@ -11,7 +11,11 @@ import tempfile
 import time
 from pathlib import Path
 
-from scripts import phdnews_content, phdnews_preview as preview
+try:
+    from scripts import phdnews_content, phdnews_preview as preview
+except ModuleNotFoundError:
+    import phdnews_content
+    import phdnews_preview as preview
 
 
 def main():
