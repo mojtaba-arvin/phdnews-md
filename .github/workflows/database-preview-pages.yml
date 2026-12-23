@@ -368,3 +368,101 @@ jobs:
           print(f"- Deployment action duration: {deployment_seconds:.3f} s")
           PY
           echo "Deployment action duration: $deploy_seconds s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Calculate p95 from comparable warm incremental deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          METRICS_DIR: ${{ runner.temp }}/mdp-deployment-history
+          CURRENT_METRICS: ${{ runner.temp }}/phdnews-deployment-metrics.json
+          RENDERER_VERSION: ${{ needs.build.outputs.renderer_version }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io
+          import json
+          import os
+          import shutil
+          import urllib.error
+          import urllib.request
+          import zipfile
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          directory = Path(os.environ["METRICS_DIR"])
+          directory.mkdir(parents=True, exist_ok=True)
+          current = Path(os.environ["CURRENT_METRICS"])
+          if current.is_file():
+              shutil.copy2(current, directory / "current.json")
+
+          downloaded = 0
+          for page in range(1, 6):
+              url = f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=100&page={page}"
+              request = urllib.request.Request(
+                  url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      artifacts = json.load(response).get("artifacts", [])
+              except (OSError, ValueError, urllib.error.URLError):
+                  break
+              candidates = sorted(
+                  (item for item in artifacts
+                   if item.get("name", "").startswith("mdp-deploy-metrics-") and not item.get("expired")),
+                  key=lambda item: item.get("created_at", ""),
+                  reverse=True,
+              )
+              for artifact in candidates:
+                  if downloaded >= 60:
+                      break
+                  archive = artifact.get("archive_download_url")
+                  if not archive:
+                      continue
+                  try:
+                      req = urllib.request.Request(
+                          archive, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+                      )
+                      with urllib.request.urlopen(req, timeout=20) as response:
+                          payload = response.read()
+                      with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
+                          member = next(
+                              (name for name in bundle.namelist()
+                               if name.endswith("phdnews-deployment-metrics.json")),
+                              None,
+                          )
+                          if member is None:
+                              continue
+                          data = json.loads(bundle.read(member))
+                      (directory / f"artifact-{artifact['id']}.json").write_text(
+                          json.dumps(data, ensure_ascii=False), encoding="utf-8"
+                      )
+                      downloaded += 1
+                  except (OSError, ValueError, KeyError, zipfile.BadZipFile, urllib.error.URLError):
+                      continue
+              if len(artifacts) < 100 or downloaded >= 60:
+                  break
+          print(f"Retrieved {downloaded} historical deployment metric artifacts.")
+          PY
+          python3 scripts/phdnews_preview_metrics.py --metrics-dir "$METRICS_DIR" --renderer-version "$RENDERER_VERSION" | tee "$RUNNER_TEMP/mdp-deployment-p95.json"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "mdp-deployment-p95.json").read_text(encoding="utf-8"))
+          if result["status"] == "measured":
+              state = "met" if result["objective_met"] else "not met"
+              print(f"- Comparable warm incremental samples: {result['sample_count']}")
+              print(f"- p95 runner-start to verified deployment: {result['p95_runner_to_live_seconds']} s")
+              print(f"- Initial 60-second objective: {state}")
+          else:
+              print(f"- Warm incremental deployment p95: pending ({result['sample_count']}/{result['required_samples']} comparable samples)")
+          PY
+
+      - name: Retain deployment metrics for future p95 samples
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mdp-deploy-metrics-${{ github.run_id }}
+          path: ${{ runner.temp }}/phdnews-deployment-metrics.json
+          if-no-files-found: error
+          retention-days: 90
