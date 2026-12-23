@@ -89,6 +89,9 @@ class PreviewHTMLParser(HTMLParser):
                 self.fail("canonical links are forbidden in preview HTML")
             if "sitemap" in rel:
                 self.fail("sitemap discovery links are forbidden in preview HTML")
+            media_type = (attributes.get("type") or "").strip().lower()
+            if "alternate" in rel and media_type in {"application/rss+xml", "application/atom+xml"}:
+                self.fail("RSS/Atom discovery links are forbidden in preview HTML")
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
@@ -210,13 +213,10 @@ def audit_site(site_dir: Path) -> dict:
             relative = path.relative_to(root).as_posix()
             files.append((relative, path))
             name = path.name.lower()
-            if name in FORBIDDEN_NAMES or name.endswith((".sqlite", ".sqlite3")):
+            if name in FORBIDDEN_NAMES or name.endswith((".sqlite", ".sqlite3", ".db")):
                 errors.append(f"forbidden machine/search artifact: {relative}")
-            if path.suffix.lower() == ".json" and (
-                relative.startswith(("database/", "data/"))
-                or name in {"manifest.json", "database.json", "phdnews-database.json"}
-            ):
-                errors.append(f"raw database or machine JSON must not be published: {relative}")
+            if path.suffix.lower() in {".json", ".jsonl", ".ndjson", ".xml", ".webmanifest"}:
+                errors.append(f"machine-readable data or discovery files must not be published: {relative}")
 
     html_files = [(relative, path) for relative, path in files if path.suffix.lower() == ".html"]
     if not html_files:
