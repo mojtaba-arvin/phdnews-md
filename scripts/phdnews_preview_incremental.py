@@ -247,17 +247,31 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
             return None, f"cache compatibility mismatch: {key}"
     page_entries = manifest.get("pages")
     fingerprints = manifest.get("page_fingerprints")
-    if not isinstance(page_entries, list) or not isinstance(fingerprints, dict):
-        return None, "cache manifest lacks page digests/fingerprints"
+    page_warnings = manifest.get("page_warnings")
+    if not isinstance(page_entries, list) or not isinstance(fingerprints, dict) or not isinstance(page_warnings, dict):
+        return None, "cache manifest lacks page digests, fingerprints, or warnings"
+    if not re.fullmatch(r"[0-9a-f]{40}", manifest.get("source_sha", "")):
+        return None, "cache manifest source SHA is invalid"
+    if not isinstance(manifest.get("warnings"), list) or not all(isinstance(item, str) for item in manifest["warnings"]):
+        return None, "cache manifest warnings are malformed"
+    if not isinstance(manifest.get("global_warnings"), list) or not all(isinstance(item, str) for item in manifest["global_warnings"]):
+        return None, "cache manifest global warnings are malformed"
     page_paths = set()
     try:
         for page in page_entries:
             relative = page["path"]
-            if relative in page_paths or not isinstance(page.get("sha256"), str):
+            digest = page.get("sha256")
+            if (
+                not isinstance(relative, str)
+                or not relative.endswith(".html")
+                or relative in page_paths
+                or not isinstance(digest, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            ):
                 return None, "cache manifest has duplicate or malformed page entries"
             page_paths.add(relative)
             target = safe_page_path(out, relative)
-            if hashlib.sha256(target.read_bytes()).hexdigest() != page["sha256"]:
+            if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 return None, f"cache page digest mismatch: {relative}"
         for path in out.rglob("*"):
             if path.is_symlink():
@@ -266,8 +280,19 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
                 path.resolve(strict=True).relative_to(out.resolve())
     except (KeyError, OSError, ValueError):
         return None, "cache contains an unsafe path or invalid page"
-    if page_paths != set(fingerprints):
-        return None, "cache page fingerprints do not match page inventory"
+    if page_paths != set(fingerprints) or page_paths != set(page_warnings):
+        return None, "cache page fingerprints/warnings do not match page inventory"
+    for path, metadata in fingerprints.items():
+        if (
+            not isinstance(metadata, dict)
+            or not isinstance(metadata.get("fingerprint"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", metadata["fingerprint"])
+            or not isinstance(metadata.get("dependencies"), list)
+            or not all(isinstance(item, str) for item in metadata["dependencies"])
+        ):
+            return None, f"cache page fingerprint is malformed: {path}"
+    if not all(isinstance(items, list) and all(isinstance(item, str) for item in items) for items in page_warnings.values()):
+        return None, "cache page warnings are malformed"
     return manifest, None
 
 
