@@ -171,7 +171,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          active="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq 'add | [.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number] | sort | join(",")')"
+          active="$(
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
+              jq -r 'add | [.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number] | sort | join(",")'
+          )"
           echo "numbers=$active" >> "$GITHUB_OUTPUT"
           echo "count=$(python3 -c 'import sys; print(len([x for x in sys.argv[1].split(",") if x]))' "$active")" >> "$GITHUB_OUTPUT"
 
