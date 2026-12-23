@@ -239,7 +239,7 @@ class ChangedPathDetectionTests(unittest.TestCase):
             self.assertIsNone(reason)
             self.assertEqual(paths, ["database/records/articles/a.md"])
             renamed = root / "database/records/articles/b.md"
-            subprocess.run(["git", "-C", str(root), "mv", str(file_a), str(renamed)], check=True)
+            subprocess.run(["git", "-C", str(root), "mv", "database/records/articles/a.md", "database/records/articles/b.md"], check=True)
             subprocess.run(["git", "-C", str(root), "commit", "-qm", "rename"], check=True)
             renamed_head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
             rename_paths, reason = preview.detect_changed_paths(root, head, renamed_head)
