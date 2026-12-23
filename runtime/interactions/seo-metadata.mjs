@@ -42,9 +42,29 @@ function resolveMediaImage(id, mediaAssets, resolveAssetUrl) {
   };
 }
 
+function explicitImageUrl(value) {
+  const url = text(value);
+  return url && (/^https?:\/\//i.test(url) || (url.startsWith("/") && !url.startsWith("//"))) ? url : null;
+}
+
 function resolveImagePair({ seo, record, site, mediaAssets, resolveAssetUrl }) {
-  const ogAsset = resolveMediaImage(seo.open_graph?.image_id, mediaAssets, resolveAssetUrl);
-  const twitterAsset = resolveMediaImage(seo.twitter?.image_id, mediaAssets, resolveAssetUrl);
+  const legacySeo = record.legacy?.raw_non_body_projection?.seo || {};
+  const ogAsset = resolveMediaImage(seo.open_graph?.image_id, mediaAssets, resolveAssetUrl)
+    || (explicitImageUrl(legacySeo.oi?.su) ? {
+      url: explicitImageUrl(legacySeo.oi.su),
+      alt: text(legacySeo.oi?.at),
+      width: 640,
+      height: 360,
+      source: "legacy_explicit_url",
+    } : null);
+  const twitterAsset = resolveMediaImage(seo.twitter?.image_id, mediaAssets, resolveAssetUrl)
+    || (explicitImageUrl(legacySeo.ti?.su) ? {
+      url: explicitImageUrl(legacySeo.ti.su),
+      alt: text(legacySeo.ti?.at),
+      width: 640,
+      height: 360,
+      source: "legacy_explicit_url",
+    } : null);
   const siteFallback = text(site.siteImage)
     ? {
         url: text(site.siteImage),
@@ -70,7 +90,8 @@ function resolveImagePair({ seo, record, site, mediaAssets, resolveAssetUrl }) {
       width: twitter.width || (twitter.source === "site_fallback" ? 1024 : 640),
       height: twitter.height || (twitter.source === "site_fallback" ? 576 : 360),
     } : null,
-    disposition: ogAsset ? "canonical_media_asset" : siteFallback ? "explicit_site_fallback" : "omitted_missing_asset",
+    disposition: ogAsset?.source === "legacy_explicit_url" ? "explicit_legacy_asset_url"
+      : ogAsset ? "canonical_media_asset" : siteFallback ? "explicit_site_fallback" : "omitted_missing_asset",
   };
 }
 
@@ -110,6 +131,7 @@ export function buildSeoMetadataDescriptor({
   feeds = [],
   extraMeta = [],
   canonicalOverride,
+  canonicalOverrideApproved = false,
   noSchema = false,
   noIndex = false,
   nextPagePath,
@@ -130,7 +152,7 @@ export function buildSeoMetadataDescriptor({
   const seo = record.seo && typeof record.seo === "object" ? record.seo : {};
   const siteUrl = text(site.siteUrl);
   const siteName = text(site.siteName);
-  const title = text(seo.title) || text(record.title);
+  const title = text(seo.title) || text(route.title) || text(record.title);
   const description = text(seo.meta_description)
     || text(seo.open_graph?.description)
     || text(route.description);
@@ -143,8 +165,8 @@ export function buildSeoMetadataDescriptor({
   const routeNoIndex = noIndex || routeRobots.split(",").some(value => value.trim().toLowerCase() === "noindex");
   const routeNoFollow = routeRobots.split(",").some(value => value.trim().toLowerCase() === "nofollow");
   const robots = (routeNoIndex ? "noindex" : "index") + "," + (routeNoFollow ? "nofollow" : "follow");
-  const canonicalHref = text(canonicalOverride) || text(route.canonical_url);
-  const canonicalApproved = Boolean(canonicalHref && !noIndex);
+  const canonicalHref = (canonicalOverrideApproved ? text(canonicalOverride) : null) || text(route.canonical_url);
+  const canonicalApproved = Boolean(canonicalHref);
   const imagePair = resolveImagePair({ seo, record, site, mediaAssets, resolveAssetUrl });
 
   const meta = [];
@@ -184,7 +206,8 @@ export function buildSeoMetadataDescriptor({
     );
   }
 
-  const readingTime = positiveInteger(record.reading_time_minutes);
+  const readingTime = positiveInteger(record.reading_time_minutes)
+    || positiveInteger(record.legacy?.raw_non_body_projection?.seo?.rt);
   if (readingTime) {
     meta.push(
       { name: "twitter:label1", content: "زمان خواندن" },
