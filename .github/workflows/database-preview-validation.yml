@@ -11,6 +11,7 @@ on:
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
+      - "scripts/benchmark_phdnews_preview_incremental.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
       - "scripts/phdnews_content.py"
@@ -112,7 +113,12 @@ jobs:
           make preview-build | tee "$RUNNER_TEMP/phdnews-preview-result.json"
 
       - name: Test preview renderer
-        run: python -m unittest discover -s tests -p test_phdnews_preview.py -v
+        run: python -m unittest discover -s tests -p "test_phdnews_preview*.py" -v
+
+      - name: Benchmark twenty warm incremental builds
+        run: |
+          set -euo pipefail
+          python3 scripts/benchmark_phdnews_preview_incremental.py | tee "$RUNNER_TEMP/phdnews-preview-benchmark.json"
 
       - name: Verify generated HTML has noindex
         id: noindex_audit
@@ -161,6 +167,10 @@ jobs:
           print(f"- Pages rendered: **{result.get('pages_rendered', 0)}**; reused: **{result.get('pages_reused', 0)}**; deleted: **{result.get('pages_deleted', 0)}**")
           print(f"- Output size: **{result.get('output_size_bytes', 0)} bytes**")
           print(f"- Phase timings: **{result.get('phase_timings', {})}**")
+          benchmark_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-benchmark.json"
+          benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
+          print(f"- Warm incremental benchmark: **{benchmark['runs']} runs; p50 {benchmark['warm_incremental_p50_seconds']} s; p95 {benchmark['warm_incremental_p95_seconds']} s**")
+          print(f"- Median pages rendered/reused: **{benchmark['pages_rendered_median']} / {benchmark['pages_reused_median']}**")
           print(f"- Canonical records: **{result['record_count']}**")
           print(f"- Generated HTML pages: **{result['rendered_html_count']}**")
           print(f"- Media files copied: **{result['copied_media_count']}**")
