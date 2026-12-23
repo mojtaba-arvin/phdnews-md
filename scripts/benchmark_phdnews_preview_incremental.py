@@ -54,7 +54,7 @@ def main():
             if errors:
                 raise SystemExit("canonical dataset cannot be benchmarked: " + "; ".join(errors[:10]))
             record, path, body = updated[identity]
-            record["title"] = f"{record.get('title') or identity} · incremental benchmark {index}"
+            record["title"] = f"MDP incremental benchmark {index} ({identity})"
             updated[identity] = (record, path, body)
             validation = preview.validate_loaded_records(updated)
             source_sha = hashlib.sha1(f"mdp-benchmark-{index}".encode("utf-8")).hexdigest()
