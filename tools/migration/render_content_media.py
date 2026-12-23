@@ -382,7 +382,7 @@ def build_report(root: Path = ROOT) -> dict:
             "media URL inventory drifted: "
             f"urls={len(index)}, occurrences={total_occurrences}, found={found_count}, missing={missing_count}"
         )
-    if len(plan) != 274 or len(fallback_by_missing_path) != 3 or len(payload_paths) != 253:
+    if len(plan) != 274 or len(fallbacks) != 3 or len(payload_paths) != 253:
         raise MediaRenderError(
             f"media evidence inventory drifted: plan={len(plan)}, fallbacks={len(fallbacks)}, media_bearing_payloads={len(payload_paths)}"
         )
