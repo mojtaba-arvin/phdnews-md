@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:phdnews:schema:content-write-request:v1",
   "title": "PhDNews Content Write Request v1",
-  "description": "Strict owner-authorized issue-comment request. Repository, ref, branch, and destination path are controlled by the workflow and cannot be supplied by the request.",
+  "description": "Strict owner-authorized issue-comment request. Repository, ref, branch, and destination path are controlled by the workflow and cannot be supplied by the request. Form-based Issue requests also provide publication_intent and existing_reference for field-by-field reconciliation; legacy non-form requests may omit these additive metadata fields.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -77,6 +77,27 @@
       "type": "string",
       "minLength": 10,
       "maxLength": 500
+    },
+    "publication_intent": {
+      "type": "string",
+      "description": "Editorial intent from the human Issue Form. Workflow metadata only; it is not copied into the canonical record.",
+      "enum": [
+        "draft",
+        "ready_for_publication",
+        "update_existing_publication",
+        "archive"
+      ]
+    },
+    "existing_reference": {
+      "type": "string",
+      "description": "Human-readable current title, slug, route, or public URL shown in the Issue Form for update/repair/archive requests. Empty or omitted for create.",
+      "maxLength": 2048
+    },
+    "request_summary": {
+      "type": "string",
+      "description": "Human-readable intent summary from the Issue Form. Workflow metadata only; it is not copied into the canonical record.",
+      "minLength": 10,
+      "maxLength": 2000
     }
   },
   "allOf": [
@@ -120,7 +141,11 @@
       "if": {
         "properties": {
           "operation": {
-            "enum": ["update", "repair", "archive"]
+            "enum": [
+              "update",
+              "repair",
+              "archive"
+            ]
           }
         },
         "required": [
@@ -165,12 +190,83 @@
         "properties": {
           "patch": {
             "type": "object",
-            "required": ["status"],
+            "required": [
+              "status"
+            ],
             "properties": {
-              "status": {"const": "archived"}
+              "status": {
+                "const": "archived"
+              }
             },
             "minProperties": 1,
             "maxProperties": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "archive"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "publication_intent": {
+            "const": "archive"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "create"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "publication_intent": {
+            "not": {
+              "enum": [
+                "update_existing_publication",
+                "archive"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "enum": [
+              "update",
+              "repair"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "publication_intent": {
+            "not": {
+              "const": "archive"
+            }
           }
         }
       }

@@ -42,13 +42,13 @@ Target flow:
 8. Routine, low-risk, fully validated changes are eligible for automatic merge while all required branch protections and checks remain enforced.
 9. The workflow posts a clear result to the Issue and closes a successful tracking Issue when the operation reaches its terminal success state.
 
-The request must not choose a repository, base ref, branch, destination path, arbitrary command, or arbitrary file. Expected-base and optional per-record digests protect against stale writes. Retries with the same request ID and identical payload resume the existing branch/PR/result; reuse with a different payload is a conflict.
+The request must not choose a repository, base ref, branch, destination path, arbitrary command, or arbitrary file. Expected-base and optional per-record digests protect against stale writes. Form-based requests also bind request_summary, publication_intent, existing_reference, and reason to their human-readable Issue fields; author, taxonomy, related content, media, sources, SEO, and Markdown body are reconciled to canonical request data. Typed internal links and media references must resolve before branch creation. Retries with the same request ID and identical payload resume the existing branch/PR/result; a changed payload requires a new request ID.
 
 ### Current implementation boundary
 
 Issue #266 already tracks deterministic search/export, generic schema-driven create/update for registered record families, typed-reference validation, provenance/identity checks, optimistic concurrency, and clean feature-branch guards. PR #322 adds an owner-gated `content-write:v1` issue-comment contract and workflow, request JSON Schema, idempotency, stale-base rejection, retry/resume, issue-scoped branch and PR creation, and machine-readable result comments.
 
-PR #322 could not be updated because its head conflicted with the live main branch; PR #329 is the clean-mainline replacement and remains unmerged as of this document update. Its current request transport is a strict comment payload; the complete rendered Markdown Issue experience, general content lifecycle, automatic merge/closure, and published release channels are not claimed as implemented.
+PR #322 was superseded after its head conflicted with the live main branch. PR #329 is the clean-mainline replacement and is merged. PR #353 is also merged and provides the repository-owned human-facing Issue Form and generated Markdown preview. Issue #327 remains the owner of the final field-by-field form/payload reconciliation, per-link/per-media validation, and end-to-end status/error UX; those remaining checks are being completed in the current branch.
 
 ## 4. Issue presentation and editorial UX
 
@@ -88,21 +88,21 @@ Logical deletion should be the default reversible behavior where supported. Phys
 
 Relationship updates must be explicit, typed, deterministic, and validated against the full canonical dataset. Update semantics must specify whether a list is replaced or patched; nested-object replacement behavior must be documented. Stale base SHA, expected record digest mismatch, duplicate identity, unknown type, missing reference, and conflicting request ID are terminal validation/conflict conditions, not reasons to partially mutate main.
 
-Issue #326 owns the implementation of the complete safe delete and relationship lifecycle. PR #322 currently covers create/update only.
+Issue #326 owns the implementation of the complete safe delete and relationship lifecycle. PR #329 provides the merged owner-authorized create/update request and PR transport. PR #353 adds the human-facing Issue Form and generated preview. The remaining Issue #327 work adds exact form-field reconciliation and per-link/per-media validation before any branch is created.
 
 ## 6. Labels and Issue lifecycle
 
 Use a compact, machine-readable label vocabulary. Workflow-owned status labels are updated by automation; users should not have to maintain them manually.
 
-Proposed operation labels:
+Current repository labels (reconciled against the live label set):
 
+Operation labels:
 - `content:create`
 - `content:update`
 - `content:delete`
 - `content:repair`
 
-Proposed entity labels:
-
+Entity labels:
 - `entity:article`
 - `entity:author`
 - `entity:media`
@@ -111,8 +111,7 @@ Proposed entity labels:
 - `entity:relationship`
 - `entity:site-config`
 
-Proposed workflow status labels:
-
+Workflow status labels:
 - `status:received`
 - `status:processing`
 - `status:validation-failed`
@@ -120,15 +119,11 @@ Proposed workflow status labels:
 - `status:merged`
 - `status:blocked`
 
-Optional handling labels, only when they change execution:
+The only additional risk label currently present is `risk:high`. The repository does not currently define priority labels, `risk:low`, `risk:medium`, `risk:destructive`, or `approval:required`; do not treat those names as active workflow controls or create synonyms without a demonstrated execution need.
 
-- `priority:critical`, `priority:high`, `priority:normal`
-- `risk:low`, `risk:medium`, `risk:high`, `risk:destructive`
-- `approval:required`
+Use existing generic labels such as `documentation`, `enhancement`, and `bug` for engineering backlog Issues. Reconcile definitions before creating labels; do not create duplicate synonyms. An Issue should have one operation label and one workflow-status label. Entity and risk labels are conditional. Only the workflow changes status labels.
 
-Use existing generic labels such as `documentation` and `enhancement` for engineering backlog Issues. Reconcile existing definitions before creating new labels; do not create duplicate synonyms. An Issue should have one operation label and one workflow-status label. Entity, priority, risk, and approval labels are conditional. Only the workflow changes status labels.
-
-Issue #327 owns the final label definitions, content Issue Forms, Markdown preview/payload parity, readable status/error reporting, and end-to-end UX. This proposed taxonomy is not a claim that these labels already exist.
+Issue #327 owns the final label policy, content Issue Forms, field-level Markdown/payload parity, link/media validation, readable status/error reporting, and end-to-end UX. The operation/entity/status labels above are already present in GitHub; the remaining issue work is behavior and evidence, not label creation.
 
 ## 7. Automated validation and status reporting
 
@@ -226,11 +221,11 @@ Do not weaken branch protection to make automation pass. Keep write permissions 
 | Work | Tracking | Status at authoring |
 |---|---|---|
 | Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Implemented portions; see live acceptance report |
-| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | PR #329 open; PR #322 superseded by merge conflict |
+| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | PR #329 merged; PR #322 superseded |
 | Consolidated architecture and decision record | #324 | This document |
 | Immutable release snapshots, manifest, channels, promotion, rollback | #325 | Planned |
 | Logical/physical delete and relationship lifecycle | #326 | Planned |
-| Content Issue UX, Markdown/payload parity, labels, forms, status/error experience | #327 | Planned |
+| Content Issue UX, Markdown/payload parity, labels, forms, status/error experience | #327 | Form, preview, labels and status flow merged; exact field parity and link/media gates in progress |
 
 Existing Issue #266 remains the owner of the searchable export and controlled write acceptance. The new Issues split independent follow-on outcomes; they do not duplicate the already implemented search/export/create/update work.
 

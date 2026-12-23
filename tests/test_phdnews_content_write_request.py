@@ -644,5 +644,22 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertIn("Canonical path: database/records/tags/research-methods.md", body)
 
 
+    def test_issue_form_metadata_is_additive_and_constrained(self):
+        request = create_request()
+        request.update({
+            "request_summary": "Create a readable research-methods taxonomy term.",
+            "publication_intent": "draft",
+            "existing_reference": "",
+        })
+        self.assertEqual(writer.validate_request(request)["publication_intent"], "draft")
+        invalid = dict(request)
+        invalid["publication_intent"] = "archive"
+        with self.assertRaises(writer.RequestError):
+            writer.validate_request(invalid)
+        invalid = dict(request)
+        invalid["existing_reference"] = {"url": "https://example.com"}
+        with self.assertRaises(writer.RequestError):
+            writer.validate_request(invalid)
+
 if __name__ == "__main__":
     unittest.main()

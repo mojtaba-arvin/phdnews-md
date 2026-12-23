@@ -18,6 +18,7 @@ if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import phdnews_content as content_module
 from scripts import phdnews_content_request_preview as content_preview
+from scripts import phdnews_content_request_validation as request_validation
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUEST_SCHEMA_PATH = ROOT / "schemas" / "phdnews" / "content-write-request-v1.schema.json"
@@ -276,9 +277,28 @@ def publish_request_preview(
     live_issue = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
     live_body = live_issue.get("body") if isinstance(live_issue, dict) else issue_body
     current_body = str(live_body or "")
+    issue_title = live_issue.get("title") if isinstance(live_issue, dict) else ""
+    require_form = str(issue_title or "").strip().casefold().startswith("content:")
+    form_errors = request_validation.validate_issue_form_payload(
+        current_body, request, records, require_form=require_form
+    )
+    validation_rows, link_errors = request_validation.build_link_media_validation_rows(request, records)
+    if form_errors or link_errors:
+        details = "\n".join(f"- {error}" for error in form_errors[:8])
+        report = request_validation.format_link_media_validation_report(validation_rows, link_errors)
+        raise content_preview.PreviewError(
+            "Issue Form or link/media validation failed before branch creation. Correct the named form "
+            "field, payload value, or reference. A changed payload requires a new request_id and the current "
+            "expected_base_sha; retry the same request_id only when the payload SHA-256 is unchanged.\n"
+            + details
+            + "\n\n"
+            + report
+        )
     preview = content_preview.render_preview(request, records)
     updated_body = content_preview.replace_preview_block(current_body, preview)
-    content_preview.verify_preview_block(updated_body, request, records)
+    content_preview.verify_preview_block(
+        updated_body, request, records, require_form=require_form
+    )
     if updated_body != current_body:
         with tempfile.NamedTemporaryFile(
             mode="w",
@@ -310,7 +330,9 @@ def publish_request_preview(
 
     readback = gh_json(["api", f"repos/{repository}/issues/{issue_number}"])
     actual_body = readback.get("body") if isinstance(readback, dict) else None
-    content_preview.verify_preview_block(str(actual_body or ""), request, records)
+    content_preview.verify_preview_block(
+        str(actual_body or ""), request, records, require_form=require_form
+    )
     return str(actual_body)
 
 

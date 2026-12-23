@@ -17,7 +17,16 @@ def sample_records():
         "author:ada": ({"type": "author", "display_name": "Ada Lovelace"}, Path("database/records/authors/ada.md"), ""),
         "category:research": ({"type": "category", "name": "Research"}, Path("database/records/categories/research.md"), ""),
         "tag:news": ({"type": "tag", "name": "News"}, Path("database/records/tags/news.md"), ""),
-        "media_asset:chart": ({"type": "media_asset", "original_filename": "chart.png"}, Path("database/records/media-assets/chart.md"), ""),
+        "media_asset:chart": (
+            {
+                "type": "media_asset",
+                "original_filename": "chart.png",
+                "source_url": "https://example.com/chart.png",
+                "rights": {"permission_status": "not_applicable"},
+            },
+            Path("database/records/media-assets/chart.md"),
+            "",
+        ),
     }
 
 
