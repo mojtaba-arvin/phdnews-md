@@ -250,7 +250,8 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
     page_warnings = manifest.get("page_warnings")
     if not isinstance(page_entries, list) or not isinstance(fingerprints, dict) or not isinstance(page_warnings, dict):
         return None, "cache manifest lacks page digests, fingerprints, or warnings"
-    if not re.fullmatch(r"[0-9a-f]{40}", manifest.get("source_sha", "")):
+    source_sha = manifest.get("source_sha")
+    if not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", source_sha):
         return None, "cache manifest source SHA is invalid"
     if not isinstance(manifest.get("warnings"), list) or not all(isinstance(item, str) for item in manifest["warnings"]):
         return None, "cache manifest warnings are malformed"
@@ -259,7 +260,9 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
     page_paths = set()
     try:
         for page in page_entries:
-            relative = page["path"]
+            if not isinstance(page, dict):
+                return None, "cache manifest page entry is malformed"
+            relative = page.get("path")
             digest = page.get("sha256")
             if (
                 not isinstance(relative, str)
@@ -278,7 +281,7 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
                 return None, "cache contains a symlink"
             if path.is_file():
                 path.resolve(strict=True).relative_to(out.resolve())
-    except (KeyError, OSError, ValueError):
+    except (KeyError, OSError, TypeError, ValueError):
         return None, "cache contains an unsafe path or invalid page"
     if page_paths != set(fingerprints) or page_paths != set(page_warnings):
         return None, "cache page fingerprints/warnings do not match page inventory"
