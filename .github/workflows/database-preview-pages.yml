@@ -21,8 +21,6 @@ on:
       - "database/records/**"
       - "database/relationships/**"
       - "assets/**"
-      - "tests/test_phdnews_preview*.py"
-      - "!tests/test_phdnews_preview_metrics.py"
   workflow_dispatch:
 
 permissions:
