@@ -373,11 +373,21 @@ jobs:
           )
           with urllib.request.urlopen(jobs_request, timeout=10) as response:
               jobs = json.load(response)["jobs"]
-          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at")), None)
-          if build_job is None:
-              raise SystemExit("build runner start time is unavailable; refusing to misreport end-to-end latency")
-          runner_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
-          elapsed = (datetime.now(timezone.utc) - runner_started).total_seconds()
+          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at") and job.get("completed_at")), None)
+          deploy_job = next((job for job in jobs if job["name"] == "deploy" and job.get("started_at")), None)
+          if build_job is None or deploy_job is None:
+              raise SystemExit("build/deploy runner timestamps are unavailable; refusing to misreport active time")
+          build_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
+          build_completed = datetime.fromisoformat(build_job["completed_at"].replace("Z", "+00:00"))
+          deploy_started = datetime.fromisoformat(deploy_job["started_at"].replace("Z", "+00:00"))
+          now = datetime.now(timezone.utc)
+          build_active_seconds = (build_completed - build_started).total_seconds()
+          deploy_active_seconds = (now - deploy_started).total_seconds()
+          deploy_queue_seconds = max(0.0, (deploy_started - build_completed).total_seconds())
+          if build_active_seconds < 0 or deploy_active_seconds < 0:
+              raise SystemExit("invalid runner timestamps; refusing to misreport active time")
+          elapsed = build_active_seconds + deploy_active_seconds
+          total_queue_seconds = float(os.environ["QUEUE_SECONDS"]) + deploy_queue_seconds
           print(f"- URL: {os.environ['PAGE_URL']}")
           print(f"- Source SHA: {os.environ['SOURCE_SHA']}")
           print(f"- Renderer: {os.environ['RENDERER_VERSION']}")
@@ -396,7 +406,9 @@ jobs:
               "build_mode": os.environ["BUILD_MODE"],
               "cache_hit": os.environ["CACHE_HIT"].lower() == "true",
               "changed_path_count": int(os.environ["CHANGED_PATH_COUNT"]),
-              "queue_seconds": float(os.environ["QUEUE_SECONDS"]),
+              "build_queue_seconds": float(os.environ["QUEUE_SECONDS"]),
+              "deploy_queue_seconds": round(deploy_queue_seconds, 3),
+              "queue_seconds": round(total_queue_seconds, 3),
               "renderer_seconds": float(os.environ["RENDERER_SECONDS"]),
               "upload_seconds": float(os.environ["UPLOAD_SECONDS"]),
               "deployment_seconds": deployment_seconds,
@@ -406,7 +418,10 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "phdnews-deployment-metrics.json").write_text(
               json.dumps(metrics, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
           )
-          print(f"- Runner-start to verified deployment: {elapsed:.3f} s")
+          print(f"- Build queue delay: {float(os.environ['QUEUE_SECONDS']):.3f} s")
+          print(f"- Deploy queue delay: {deploy_queue_seconds:.3f} s")
+          print(f"- Total queue delay: {total_queue_seconds:.3f} s")
+          print(f"- Runner-active time to verified deployment: {elapsed:.3f} s")
           print(f"- Deployment action + live read-back duration: {deployment_seconds:.3f} s")
           PY
 
