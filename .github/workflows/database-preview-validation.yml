@@ -94,6 +94,7 @@ jobs:
 
       - name: Restore incremental preview cache
         id: preview_cache
+        continue-on-error: true
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
@@ -136,6 +137,7 @@ jobs:
 
       - name: Save incremental preview cache
         if: success()
+        continue-on-error: true
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
