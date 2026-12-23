@@ -23,6 +23,7 @@ SOURCE_ASSET_PATH = f"migration/assets/legacy/phdnews-m/{SOURCE_REPO_PATH}"
 GENERATED_ASSET_PATH = (
     f"migration/assets/generated/content-media-fallbacks/{MEDIA_ID}/{RENDITION}/{BASENAME}.jpg"
 )
+SOURCE_MEDIA_RECORD_PATH = ROOT / f"content/media-assets/{MEDIA_ID}.md"
 MEDIA_RECORD_PATH = ROOT / f"database/records/media/{MEDIA_ID}.md"
 FALLBACK_REPORT_PATH = ROOT / "migration/reports/content-media-format-fallbacks.json"
 UNRESOLVED_REPORT_PATH = ROOT / "migration/reports/content-media-unresolved-assets.json"
@@ -280,6 +281,44 @@ def update_unresolved_report(root: Path, metadata: dict[str, Any]) -> None:
     write_json(path, report)
 
 
+def update_source_media_record(root: Path, metadata: dict[str, Any]) -> None:
+    path = root / SOURCE_MEDIA_RECORD_PATH.relative_to(ROOT)
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise DerivativeError(f"source media record has no JSON frontmatter: {path}")
+    try:
+        frontmatter, body = text[4:].split("\n---", 1)
+        record = json.loads(frontmatter)
+    except (ValueError, json.JSONDecodeError) as exc:
+        raise DerivativeError(f"source media record frontmatter is invalid: {path}") from exc
+    if not isinstance(record, dict) or record.get("id") != f"media_asset:{MEDIA_ID}":
+        raise DerivativeError(f"source media record identity mismatch: {path}")
+    variants = record.setdefault("variants", [])
+    variant = {
+        "rendition": "500x889-generated-jpeg-fallback",
+        "asset_path": GENERATED_ASSET_PATH,
+        "mime_type": "image/jpeg",
+        "byte_size": metadata["byte_size"],
+        "sha256": metadata["sha256"],
+        "git_blob_sha1": metadata["git_blob_sha1"],
+        "width": metadata["width"],
+        "height": metadata["height"],
+    }
+    variants[:] = [
+        item for item in variants
+        if item.get("rendition") != "500x889-generated-jpeg-fallback"
+    ]
+    variants.append(variant)
+    legacy = record.setdefault("legacy", {})
+    missing = legacy.setdefault("missing_exact_variants", [])
+    for item in missing:
+        if item.get("source_path") == MISSING_SOURCE_PATH:
+            item["generated_fallback"] = metadata
+            item["resolution_status"] = "resolved_with_generated_jpeg_and_webp_fallbacks"
+    rendered = "---\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n---\n" + body.lstrip("\n")
+    path.write_text(rendered, encoding="utf-8")
+
+
 def update_media_record(root: Path, metadata: dict[str, Any]) -> None:
     path = root / MEDIA_RECORD_PATH.relative_to(ROOT)
     record, body = read_frontmatter(path)
@@ -330,6 +369,7 @@ def generate(root: Path = ROOT, *, write: bool = True) -> dict[str, Any]:
         destination.write_bytes(output_bytes)
         update_fallback_report(root, metadata)
         update_unresolved_report(root, metadata)
+        update_source_media_record(root, metadata)
         update_media_record(root, metadata)
     else:
         if not destination.is_file() or destination.read_bytes() != output_bytes:
