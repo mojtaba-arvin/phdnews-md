@@ -83,6 +83,16 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("pull_request_target", content_write)
         self.assertNotIn("secrets.", content_write)
 
+    def test_canonical_workflow_dispatches_checks_after_generated_pr_commit(self):
+        workflow = (ROOT / ".github/workflows/canonical-database.yml").read_text(encoding="utf-8")
+        self.assertIn("dispatch-generated-pr-checks:", workflow)
+        self.assertIn("actions: write", workflow)
+        self.assertIn("needs.build.outputs.head_sha", workflow)
+        self.assertIn("gh workflow run canonical-database.yml", workflow)
+        self.assertIn("gh workflow run policy.yml", workflow)
+        self.assertIn("gh workflow run database-preview-validation.yml", workflow)
+        self.assertIn('--field "base_sha=$BASE_SHA"', workflow)
+
     def test_pages_workflow_aggregates_paginated_pr_inventory_with_jq(self):
         workflow = (ROOT / ".github/workflows/database-preview-pages.yml").read_text(encoding="utf-8")
         steps = re.findall(

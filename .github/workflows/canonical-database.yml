@@ -118,6 +118,10 @@ jobs:
             github.ref != 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      branch_name: ${{ steps.commit_generated.outputs.branch_name }}
+      head_sha: ${{ steps.commit_generated.outputs.head_sha }}
+      base_sha: ${{ github.event.pull_request.base.sha || '' }}
     permissions:
       contents: write
     steps:
@@ -292,12 +296,14 @@ jobs:
         run: git diff --check
 
       - name: Commit generated database and reconciliation reports to this PR
+        id: commit_generated
         if: github.event_name == 'pull_request'
         env:
           BRANCH_NAME: ${{ github.event.pull_request.head.ref || github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
+          echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content relationships generated database/records database/relationships \
@@ -335,10 +341,12 @@ jobs:
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Canonical database outputs already match the pinned inputs."
+            echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "build(database): generate canonical markdown records and indexes"
           git push origin "HEAD:${BRANCH_NAME}"
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Verify pinned consumer against the canonical database snapshot
         shell: bash
@@ -356,3 +364,36 @@ jobs:
             --output "$RUNNER_TEMP/phdnews-consumer-projection-repeat.json"
           cmp "$RUNNER_TEMP/phdnews-consumer-projection.json" \
             "$RUNNER_TEMP/phdnews-consumer-projection-repeat.json"
+
+  dispatch-generated-pr-checks:
+    name: Dispatch trusted CI for generated PR head
+    if: >-
+      github.event_name == 'pull_request' &&
+      needs.build.outputs.branch_name != '' &&
+      needs.build.outputs.head_sha != ''
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Verify the generated branch still points to the exact validated head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: ${{ needs.build.outputs.branch_name }}
+          EXPECTED_HEAD_SHA: ${{ needs.build.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH_NAME" --jq '.object.sha')"
+          test "$actual" = "$EXPECTED_HEAD_SHA"
+
+      - name: Dispatch checks that are not triggered by GITHUB_TOKEN pushes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: ${{ needs.build.outputs.branch_name }}
+          BASE_SHA: ${{ needs.build.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          gh workflow run canonical-database.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME"
+          gh workflow run policy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME"
+          gh workflow run database-preview-validation.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH_NAME" --field "base_sha=$BASE_SHA"
