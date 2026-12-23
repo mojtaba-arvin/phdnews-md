@@ -13,6 +13,7 @@ on:
       - "scripts/phdnews_preview_incremental.py"
       - "scripts/audit_phdnews_preview.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
+      - "scripts/phdnews_preview_metrics.py"
       - "scripts/phdnews_content.py"
       - "scripts/content_security.py"
       - "Makefile"
@@ -48,6 +49,9 @@ jobs:
       reused_pages: ${{ steps.metrics.outputs.reused_pages }}
       queue_seconds: ${{ steps.metrics.outputs.queue_seconds }}
       upload_seconds: ${{ steps.metrics.outputs.upload_seconds }}
+      build_mode: ${{ steps.metrics.outputs.build_mode }}
+      cache_hit: ${{ steps.metrics.outputs.cache_hit }}
+      changed_path_count: ${{ steps.metrics.outputs.changed_path_count }}
     steps:
       - name: Check out the exact source revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -174,6 +178,9 @@ jobs:
           print(f"upload_seconds={upload_seconds:.3f}")
           print(f"renderer_version={renderer_version}")
           print(f"artifact_tree_sha256={digest.hexdigest()}")
+          print("build_mode=" + str(result.get("build_mode", "unknown")))
+          print("cache_hit=" + str(result.get("cache_hit") is True).lower())
+          print("changed_path_count=" + str(len(result.get("changed_paths") or [])))
           PY
 
       - name: Report build metrics
