@@ -280,6 +280,55 @@ class ContentMediaRendererTests(unittest.TestCase):
                 plan_by_source_path={}, fallback_by_missing_path={missing_path: fallback},
                 supports_webp=False)
 
+    def test_generated_jpeg_derivative_rejects_changed_source_and_wrong_dimensions(self):
+        from io import BytesIO
+        from PIL import Image
+        from scripts.generate_content_media_derivatives import encode_jpeg
+
+        missing_path = f"docs/i/{self.media_id}/{self.rendition}/{self.filename}.jpg"
+        webp_path = f"docs/i/{self.media_id}/{self.rendition}/{self.filename}.webp"
+        missing_url = f"https://phdnews.github.io/m/i/{self.media_id}/{self.rendition}/{self.filename}.jpg"
+        webp_destination = f"migration/assets/legacy/phdnews-m/{webp_path}"
+        webp_file = self.root / webp_destination
+        webp_file.parent.mkdir(parents=True, exist_ok=True)
+        source = BytesIO()
+        Image.new("RGB", (500, 889), (40, 80, 120)).save(source, format="WEBP")
+        webp_bytes = source.getvalue()
+        webp_file.write_bytes(webp_bytes)
+        jpeg_bytes = encode_jpeg(webp_bytes, (500, 889))
+        generated_path = (
+            f"migration/assets/generated/content-media-fallbacks/{self.media_id}/"
+            f"{self.rendition}/{self.filename}.jpg"
+        )
+        generated_file = self.root / generated_path
+        generated_file.parent.mkdir(parents=True, exist_ok=True)
+        generated_file.write_bytes(jpeg_bytes)
+        fallback = {
+            "missing_source_path": missing_path, "media_id": self.media_id,
+            "rendition": self.rendition, "fallback_source_path": webp_path,
+            "fallback_destination_path": generated_path,
+            "source_blob_sha": git_blob_sha(webp_bytes),
+            "destination_blob_sha": git_blob_sha(jpeg_bytes),
+            "source_sha256": __import__("hashlib").sha256(webp_bytes).hexdigest(),
+            "destination_sha256": __import__("hashlib").sha256(jpeg_bytes).hexdigest(),
+            "width": 500, "height": 889, "disposition": "generated_jpeg_derivative",
+        }
+        index = {missing_url: {
+            "url": missing_url, "source_repo_path": missing_path,
+            "source_path_status": "missing", "source_git_blob_sha": None, "occurrences": 14,
+        }}
+        fallback["width"] = 640
+        with self.assertRaises(MediaRenderError):
+            resolve_media_url(missing_url, root=self.root, index_by_url=index,
+                plan_by_source_path={}, fallback_by_missing_path={missing_path: fallback},
+                supports_webp=False)
+        fallback["width"] = 500
+        webp_file.write_bytes(webp_bytes + b"changed")
+        with self.assertRaises(MediaRenderError):
+            resolve_media_url(missing_url, root=self.root, index_by_url=index,
+                plan_by_source_path={}, fallback_by_missing_path={missing_path: fallback},
+                supports_webp=False)
+
     def test_rejects_cross_identity_fallback(self):
         missing_path = f"docs/i/{self.media_id}/{self.rendition}/{self.filename}.jwebp"
         missing_url = f"https://phdnews.github.io/m/i/{self.media_id}/{self.rendition}/{self.filename}.jwebp"
