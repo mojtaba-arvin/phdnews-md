@@ -95,7 +95,7 @@ def preview_reference_fields(record: dict, body: str, records: dict, parse_block
     refs: list[tuple[str, str]] = list(phdnews_content.reference_fields(record))
 
     def add(field: str, value):
-        if isinstance(value, str) and value in records:
+        if isinstance(value, str):
             refs.append((field, value))
 
     def walk(value, prefix="record"):
@@ -141,7 +141,7 @@ def preview_reference_fields(record: dict, body: str, records: dict, parse_block
     seen = set()
     for field, target in refs:
         pair = (str(field), target)
-        if target in records and pair not in seen:
+        if pair not in seen:
             seen.add(pair)
             unique.append(pair)
     return unique
@@ -151,7 +151,8 @@ def build_reverse_references(records: dict, parse_blocks_fn) -> dict[str, list[t
     reverse: dict[str, list[tuple[str, str]]] = {}
     for source_id, (record, _path, body) in records.items():
         for field, target_id in preview_reference_fields(record, body, records, parse_blocks_fn):
-            reverse.setdefault(target_id, []).append((source_id, field))
+            if target_id in records:
+                reverse.setdefault(target_id, []).append((source_id, field))
     return {key: sorted(set(values)) for key, values in reverse.items()}
 
 
