@@ -280,7 +280,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
 
 
     def test_existing_media_record_allows_only_verified_generated_jpeg_enrichment(self):
-        media_id = "image-one"
+        media_id = "12345678-1234-1234-1234-123456789012"
         missing = f"docs/i/{media_id}/500x889/sample.jpg"
         webp = f"docs/i/{media_id}/500x889/sample.webp"
         generated_path = (
@@ -289,7 +289,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         source_asset = f"migration/assets/legacy/phdnews-m/{webp}"
         original_variant = {
             "rendition": "640x360",
-            "asset_path": "migration/assets/legacy/phdnews-m/docs/i/image-one/640x360/sample.jpg",
+            "asset_path": "migration/assets/legacy/phdnews-m/docs/i/12345678-1234-1234-1234-123456789012/640x360/sample.jpg",
             "mime_type": "image/jpeg",
             "byte_size": 100,
             "git_blob_sha1": "a" * 40,
@@ -306,7 +306,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "disposition": "same_identity_webp_only_fallback",
         }
         previous = {
-            "id": "media_asset:image-one",
+            "id": "media_asset:12345678-1234-1234-1234-123456789012",
             "type": "media_asset",
             "schema_version": 1,
             "media_type": "image",
@@ -350,28 +350,28 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         )
         self.assertTrue(safe_media_derivative_enrichment(previous, current))
 
-        self.write_document("database/records/media/image-one.md", previous)
-        self.write_document("content/media-assets/image-one.md", current)
+        self.write_document("database/records/media/12345678-1234-1234-1234-123456789012.md", previous)
+        self.write_document("content/media-assets/12345678-1234-1234-1234-123456789012.md", current)
         report, outputs, actions = build_plan(self.root)
         self.assertEqual(actions["update"], 1)
-        rendered = outputs[self.root / "database/records/media/image-one.md"]
+        rendered = outputs[self.root / "database/records/media/12345678-1234-1234-1234-123456789012.md"]
         self.assertIn("500x889-generated-jpeg-fallback", rendered)
         self.assertIn(generated_path, rendered)
 
     def test_media_derivative_enrichment_rejects_changed_source_or_original_variants(self):
         previous = {
-            "id": "media_asset:image-one",
+            "id": "media_asset:12345678-1234-1234-1234-123456789012",
             "type": "media_asset",
             "variants": [],
             "legacy": {"missing_exact_variants": [{
-                "source_path": "docs/i/image-one/500x889/sample.jpg",
-                "fallback_source_path": "docs/i/image-one/500x889/sample.webp",
+                "source_path": "docs/i/12345678-1234-1234-1234-123456789012/500x889/sample.jpg",
+                "fallback_source_path": "docs/i/12345678-1234-1234-1234-123456789012/500x889/sample.webp",
             }]},
         }
         current = json.loads(json.dumps(previous))
         current["variants"] = [{
             "rendition": "500x889-generated-jpeg-fallback",
-            "asset_path": "migration/assets/generated/content-media-fallbacks/image-one/500x889/sample.jpg",
+            "asset_path": "migration/assets/generated/content-media-fallbacks/12345678-1234-1234-1234-123456789012/500x889/sample.jpg",
             "mime_type": "image/jpeg",
             "byte_size": 10,
             "sha256": "a" * 64,
@@ -387,7 +387,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "git_blob_sha1": "b" * 40,
             "width": 500,
             "height": 889,
-            "source_asset_path": "migration/assets/legacy/phdnews-m/docs/i/image-one/500x889/sample.webp",
+            "source_asset_path": "migration/assets/legacy/phdnews-m/docs/i/12345678-1234-1234-1234-123456789012/500x889/sample.webp",
             "source_sha256": "c" * 64,
             "source_git_blob_sha1": "d" * 40,
             "source_size_bytes": 100,
@@ -403,7 +403,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         tampered["legacy"]["missing_exact_variants"][0]["generated_fallback"]["source_git_blob_sha1"] = "not-a-sha"
         self.assertFalse(safe_media_derivative_enrichment(previous, tampered))
         tampered = json.loads(json.dumps(current))
-        tampered["variants"][0]["asset_path"] = "migration/assets/generated/content-media-fallbacks/image-one/640x360/sample.jpg"
+        tampered["variants"][0]["asset_path"] = "migration/assets/generated/content-media-fallbacks/12345678-1234-1234-1234-123456789012/640x360/sample.jpg"
         self.assertFalse(safe_media_derivative_enrichment(previous, tampered))
 
 if __name__ == "__main__":
