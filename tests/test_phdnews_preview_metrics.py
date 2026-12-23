@@ -31,7 +31,7 @@ class PreviewDeploymentMetricsTests(unittest.TestCase):
             "0.3.0",
         )
         self.assertEqual(result["status"], "measured")
-        self.assertEqual(result["p95_runner_to_live_seconds"], 20.0)
+        self.assertEqual(result["p95_runner_to_live_seconds"], 19.0)
         self.assertTrue(result["objective_met"])
 
     def test_reports_objective_miss(self):
