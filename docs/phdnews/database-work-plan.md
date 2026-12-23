@@ -453,3 +453,53 @@ The old Issue #381 inventory branch `fix/issue-381-repair-preview-pr-inventory`,
 At the post-PR #408 baseline, no unmerged feature or documentation branches remained. During this Issue #409 correction, the only additional ref is the temporary, issue-linked branch `docs/issue-409-reconcile-live-operational-snapshot`, which carries PR #410 and is expected to be deleted automatically after merge. The two long-lived refs are protected and have distinct purposes: `main` is the canonical source and `database-channels` is the immutable release-channel pointer. No Gateway deletion request is warranted for either protected ref. The stale PR #405 and PR #408 documentation refs are already absent, so the previously documented post-merge GH-005 retry is no longer applicable.
 
 The only currently actionable repository-owned work is this documentation reconciliation (#409). The other open items have genuine external or time-accumulation gates and must remain open without fabricated evidence.
+
+
+## Live operational snapshot — 2026-12-24 (post-PR #410 merge)
+
+> This snapshot supersedes the post-PR #408 snapshot above. The earlier section is retained as historical evidence only.
+
+### Canonical state and recent PRs
+
+- Default branch: `main`, exact current SHA at this snapshot baseline: `1c68d340f3abf1b85251499141efca6b1acecb57`.
+- Repository visibility is public; repository-level Auto-merge is enabled.
+- PR #410 (`docs(roadmap): reconcile current operational snapshot`) merged successfully at this SHA. Its exact-head PR gate, canonical database build, and preview-scope validation all passed.
+- Issue #409 closed automatically after PR #410 merged.
+- PR #405 is closed without merge; its branch is absent.
+- PR #410's branch `docs/issue-409-reconcile-live-operational-snapshot` is absent after merge (direct ref lookup returned 404).
+- There were zero open PRs at this snapshot baseline, before the Issue #411 documentation branch was created.
+
+### Live branch inventory at this snapshot baseline
+
+The complete live remote branch inventory contained exactly:
+
+| Branch | Head SHA | Protection | Disposition |
+|---|---|---|---|
+| `main` | `1c68d340f3abf1b85251499141efca6b1acecb57` | protected | Default branch; retain |
+| `database-channels` | `9a0498106f1654a04db8a3051cb113e11186690a` | protected | Immutable release-channel pointer; retain |
+
+`database-channels` remains intentionally separate from `main` and points to the immutable database preview release through `channels/preview.json`. It is not an abandoned development branch and must not be deleted or merged as routine cleanup. No other unmerged feature or documentation branch remained at this baseline.
+
+### CI and Pages evidence
+
+- PR #410 exact-head Repository Policy / PR gate passed (run [51437326473](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51437326473)).
+- PR #410 exact-head Canonical Markdown Database / build passed (run [51437326368](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51437326368)).
+- PR #410 preview-scope validation passed (run [51437326389](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51437326389)); the `preview` job correctly skipped for the documentation-only change.
+- The post-merge main Repository Policy run [51438919633](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51438919633) was observed in progress at snapshot capture; do not treat it as successful until its terminal conclusion is read back.
+- The privileged PR Pages lifecycle run for PR #410, [51438919362](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51438919362), ended with `startup_failure` and zero jobs. This is a pre-job runner-startup failure, not a renderer assertion. No PR-preview publication, synchronize refresh, or cleanup success can be claimed from it.
+- No new main Pages deployment is expected from PR #410 because it changed documentation only. The latest qualifying live site read-back remains the deployment evidence recorded in the historical snapshot above; its cold/cache-miss deployment is not a qualifying warm incremental sample.
+
+### Current open work and dependency order
+
+- [Issue #381](https://github.com/mojtaba-arvin/phdnews-md/issues/381): complete real PR-preview Pages open/synchronize/close publication and exact-SHA read-back. The latest privileged runner failure is run #51438919362 with zero jobs. The unprivileged preview check contract is complete through #406 / PR #407; keep #381 open until live lifecycle publication and cleanup succeed.
+- [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392): collect 20 genuine successful warm incremental deployments for renderer 0.3.0, then compute nearest-rank p95. The qualifying count remains 0/20; do not create synthetic or no-op deployments.
+- [Issue #402](https://github.com/mojtaba-arvin/phdnews-md/issues/402): add required PR and exact successful check rules to the active `protect main` ruleset. This requires `Administration:write` for the installed Gateway App; current evidence establishes only `administration:read`. Do not bypass Gateway or claim enforcement before mutation and full ruleset read-back.
+- [Issue #375](https://github.com/mojtaba-arvin/phdnews-md/issues/375): MDP coordinator; retain while required child acceptance gates #381 and #392 remain open.
+- [Issue #411](https://github.com/mojtaba-arvin/phdnews-md/issues/411): this post-PR #410 snapshot reconciliation; close after the documentation PR merges and the main/branch inventory is re-read.
+- [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained `bootstrap:state` index; do not edit manually.
+
+### Branch and issue lifecycle conclusion
+
+At the snapshot baseline, all completed feature/documentation branches had been merged or closed and their temporary refs were absent. The only two long-lived refs are protected `main` and protected `database-channels`; both are retained for their distinct canonical-source and release-channel roles. PR #410's temporary branch was absent after merge, so no Gateway deletion request was necessary. No known unmerged branch content was discarded.
+
+The remaining project work is constrained by genuine external execution, time-accumulation, and permission gates. Continue independent work when new evidence or real relevant content changes make it actionable; do not fabricate preview success, performance samples, or administrative permission.
