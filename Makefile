@@ -233,3 +233,9 @@ seo-legacy-build-comparison:
 
 seo-legacy-build-comparison-check:
 	python3 scripts/refresh_seo_legacy_build_route_comparison.py --check
+
+# Stable Task-v1 build entry point for the minimal database preview.
+.PHONY: build
+PREVIEW_OUTPUT_DIR ?= dist/database-preview
+build:
+	python3 scripts/phdnews_preview.py build --source-sha "$$(git rev-parse HEAD)" --output-dir "$(PREVIEW_OUTPUT_DIR)"
