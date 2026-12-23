@@ -21,11 +21,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 try:
-    from scripts import content_security, phdnews_content, phdnews_preview_families
+    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families
 except ModuleNotFoundError:
     import content_security
     import phdnews_content
-    import phdnews_preview_families
+    import phdnews_preview_families as preview_families
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.2.0"
