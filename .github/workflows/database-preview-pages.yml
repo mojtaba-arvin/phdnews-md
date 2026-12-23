@@ -239,6 +239,76 @@ jobs:
         id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
 
+      - name: Verify host-root robots policy before publishing
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          base = urlsplit(os.environ["PAGES_BASE_URL"])
+          base_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
+          project_path = base_path + "/" if base_path else "/"
+          robots_url = f"{base.scheme}://{base.netloc}/robots.txt"
+          try:
+              with urllib.request.urlopen(robots_url, timeout=10) as response:
+                  robots_text = response.read().decode("utf-8")
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              robots_text = ""
+
+          groups = []
+          group = {"agents": [], "rules": []}
+          for raw in robots_text.splitlines():
+              line = raw.split("#", 1)[0].strip()
+              if not line or ":" not in line:
+                  continue
+              key, value = (part.strip() for part in line.split(":", 1))
+              key = key.lower()
+              if key == "user-agent":
+                  if group["rules"]:
+                      groups.append(group)
+                      group = {"agents": [], "rules": []}
+                  group["agents"].append(value.lower())
+              elif key in {"allow", "disallow"} and group["agents"]:
+                  group["rules"].append((key, value))
+
+          if group["agents"]:
+              groups.append(group)
+
+          def matches(rule, path):
+              anchored = rule.endswith("$")
+              pattern = rule[:-1] if anchored else rule
+              pattern = "^" + re.escape(pattern).replace(r"\\*", ".*")
+              if anchored:
+                  pattern += "$"
+              return re.match(pattern, path) is not None
+
+          agents = {"googlebot"}
+          agents.update(agent for item in groups for agent in item["agents"] if agent != "*")
+          agents.add("*")
+          for agent in sorted(agents):
+              exact = [item for item in groups if agent in item["agents"]]
+              applicable = exact or [item for item in groups if "*" in item["agents"]]
+              rules = [
+                  (len(rule.replace("*", "").replace("$", "")), directive == "allow")
+                  for item in applicable
+                  for directive, rule in item["rules"]
+                  if rule and matches(rule, project_path)
+              ]
+              if rules and not max(rules, key=lambda item: (item[0], item[1]))[1]:
+                  raise SystemExit(f"host-root robots.txt blocks {agent} from {project_path}")
+
+          print(f"Host-root robots.txt allows compliant crawlers to fetch {project_path} before publication.")
+          PY
+
       - name: Refuse to deploy a superseded source revision
         env:
           BUILT_SHA: ${{ needs.build.outputs.source_sha }}
@@ -288,37 +358,6 @@ jobs:
           expected_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
           if page.netloc != base.netloc or (page.path.rstrip("/") or "") != expected_path:
               raise SystemExit("Pages deployment URL does not match configured base path")
-          robots_url = f"{page.scheme}://{page.netloc}/robots.txt"
-          try:
-              with urllib.request.urlopen(robots_url, timeout=10) as response:
-                  robots_text = response.read().decode("utf-8")
-          except urllib.error.HTTPError as error:
-              if error.code != 404:
-                  raise
-              robots_text = ""
-          groups = []
-          group = {"agents": [], "rules": []}
-          for raw in robots_text.splitlines():
-              line = raw.split("#", 1)[0].strip()
-              if not line or ":" not in line:
-                  continue
-              key, value = (part.strip() for part in line.split(":", 1))
-              key = key.lower()
-              if key == "user-agent":
-                  if group["rules"]:
-                      groups.append(group)
-                      group = {"agents": [], "rules": []}
-                  group["agents"].append(value.lower())
-              elif key in {"allow", "disallow"} and group["agents"]:
-                  group["rules"].append((key, value))
-          if group["agents"]:
-              groups.append(group)
-          path = page.path or "/"
-          for agent in ("*", "googlebot"):
-              matching = [g for g in groups if agent in g["agents"] or (agent == "googlebot" and "*" in g["agents"])]
-              rules = [(len(rule), directive == "allow") for g in matching for directive, rule in g["rules"] if rule and path.startswith(rule)]
-              if rules and not max(rules, key=lambda item: (item[0], item[1]))[1]:
-                  raise SystemExit(f"host-root robots.txt blocks {agent} from {path}")
           request = urllib.request.Request(
               f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
               headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
@@ -341,7 +380,6 @@ jobs:
           print(f"- Renderer: {os.environ['RENDERER_VERSION']}")
           print(f"- Artifact tree SHA-256: {os.environ['ARTIFACT_TREE_SHA256']}")
           print("- Live page noindex: verified")
-          print("- Host-root robots.txt: does not block Googlebot or wildcard crawler access to this project path")
           deploy_started_ms = int(Path(os.environ["RUNNER_TEMP"], "phdnews-deploy-start-ms").read_text())
           deployment_seconds = (time.time_ns() // 1_000_000 - deploy_started_ms) / 1000
           metrics = {
