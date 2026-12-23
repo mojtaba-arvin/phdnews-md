@@ -15,7 +15,7 @@ except ModuleNotFoundError:
 
 CACHE_SCHEMA_VERSION = 2
 DEPENDENCY_GRAPH_VERSION = 1
-BODY_LINK = re.compile(r"\\]\\(phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?")
+BODY_LINK = re.compile(r"\]\(phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?")
 BODY_LINK_TYPES = {"article": "article", "category": "category", "tag": "tag", "media": "media_asset"}
 
 
@@ -34,7 +34,7 @@ def _hash_files(root: Path, paths) -> str:
             continue
         relative = path.relative_to(root).as_posix()
         digest.update(relative.encode("utf-8"))
-        digest.update(b"\\0")
+        digest.update(b"\0")
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
 
@@ -155,13 +155,12 @@ def build_reverse_references(records: dict, parse_blocks_fn) -> dict[str, list[t
     return {key: sorted(set(values)) for key, values in reverse.items()}
 
 
-def build_page_dependencies(records: dict, reverse: dict, families: dict, type_family: dict, route_fn) -> dict[str, list[str]]:
+def build_page_dependencies(records: dict, reverse: dict, families: dict, type_family: dict, route_fn, parse_blocks_fn) -> dict[str, list[str]]:
     dependencies: dict[str, list[str]] = {}
     for identity, (record, _path, body) in records.items():
-        outgoing = {target for _field, target in phdnews_content.reference_fields(record) if target in records}
-        # Include preview-specific and body references, including incoming links rendered on this page.
-        outgoing.update(target for target, _field in reverse.get(identity, []) if target in records)
-        dependencies[route_fn(record).as_posix()] = sorted({identity, *outgoing})
+        outgoing = {target for _field, target in preview_reference_fields(record, body, records, parse_blocks_fn)}
+        incoming = {source_id for source_id, _field in reverse.get(identity, []) if source_id in records}
+        dependencies[route_fn(record).as_posix()] = sorted({identity, *outgoing, *incoming})
 
     effective_families = dict(families)
     unknown_types = sorted({entry[0].get("type") for entry in records.values()} - set(type_family))
