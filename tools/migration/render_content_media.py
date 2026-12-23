@@ -157,12 +157,6 @@ def resolve_media_url(
             raise MediaRenderError(f"fallback changes media identity, rendition, or basename: {source_path}")
         if fallback.get("media_id") != media_id or fallback.get("rendition") != rendition:
             raise MediaRenderError(f"fallback metadata does not match path identity: {source_path}")
-        media_id, rendition, stem = _identity(source_path)
-        fallback_id, fallback_rendition, fallback_stem = _identity(fallback["fallback_source_path"])
-        if (media_id, rendition, stem) != (fallback_id, fallback_rendition, fallback_stem):
-            raise MediaRenderError(f"fallback changes media identity, rendition, or basename: {source_path}")
-        if fallback.get("media_id") != media_id or fallback.get("rendition") != rendition:
-            raise MediaRenderError(f"fallback metadata does not match path identity: {source_path}")
         source_sha = fallback.get("source_blob_sha", "")
         if not source_sha:
             raise MediaRenderError(f"fallback source blob SHA is missing: {source_path}")
