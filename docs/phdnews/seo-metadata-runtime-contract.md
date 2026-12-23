@@ -66,3 +66,8 @@ These tests prove deterministic descriptor behavior only. They do not prove Helm
 ## Host integration boundary
 
 This module is a pure descriptor producer and is not yet wired into Gatsby/Helmet page rendering, a production HTML renderer, or a deployed route pipeline. A future host integration must supply the exact canonical record and generated route entry, consume the descriptor without relaxing robots/canonical policy, and validate rendered output separately. Do not treat this implementation as proof that current production pages have changed.
+
+
+## Renderer ordering requirement
+
+A host renderer must consume the returned `meta` and `links` arrays in their existing order. It must not sort or silently deduplicate descriptors: the source component's declaration order is part of the compatibility contract, and host-provided extra meta entries are intentionally appended after source-backed entries.
