@@ -70,7 +70,14 @@ def fixture_reports():
         },
     }
     media = {
-        "fallbacks": [{}, {}, {}],
+        "fallbacks": [
+            {"missing_source_path": "docs/i/a/100x100/one.jpg", "occurrences": 3,
+             "disposition": "same_identity_jpeg_fallback"},
+            {"missing_source_path": "docs/i/b/100x100/two.jpg", "occurrences": 14,
+             "disposition": "same_identity_webp_only_fallback"},
+            {"missing_source_path": "docs/i/c/100x100/three.webp", "occurrences": 13,
+             "disposition": "same_identity_jpeg_fallback"},
+        ],
         "summary": {
             "missing_exact_paths": 3,
             "verified_same_identity_alternate_renditions": 3,
@@ -160,6 +167,38 @@ class DatabaseAcceptanceReportTests(unittest.TestCase):
         self.assertEqual(report["checks"]["canonical_markdown_database"]["status"], "passed")
         self.assertEqual(report["checks"]["design_system_promotion"]["status"], "passed")
         self.assertEqual(report["explicit_identity_and_source_boundaries"]["unresolved_graphql_author_projections"], 204)
+
+    def test_generated_derivative_is_an_additional_entry_not_a_new_missing_path(self):
+        promotion, taxonomy, membership, media = fixture_reports()
+        media["fallbacks"].append({
+            "missing_source_path": "docs/i/b/100x100/two.jpg",
+            "occurrences": 14,
+            "disposition": "generated_jpeg_derivative",
+        })
+        report = build_report(
+            promotion, taxonomy, membership, media,
+            fixture_additional(), fixture_canonical(), fixture_design(),
+            "Ran 553 tests in 4.2s\\n\\nOK\\n", [], True, True,
+        )
+        self.assertEqual(report["checks"]["media_fallbacks"]["status"], "passed_with_documented_exception")
+        self.assertEqual(report["checks"]["media_fallbacks"]["fallback_count"], 4)
+        self.assertEqual(report["checks"]["media_fallbacks"]["unique_missing_source_paths"], 3)
+        self.assertEqual(report["explicit_identity_and_source_boundaries"]["same_identity_media_fallbacks_verified"], 3)
+
+    def test_media_summary_mismatch_fails_acceptance(self):
+        promotion, taxonomy, membership, media = fixture_reports()
+        media["fallbacks"].append({
+            "missing_source_path": "docs/i/d/100x100/four.jpg",
+            "occurrences": 1,
+            "disposition": "same_identity_jpeg_fallback",
+        })
+        report = build_report(
+            promotion, taxonomy, membership, media,
+            fixture_additional(), fixture_canonical(), fixture_design(),
+            "Ran 553 tests in 4.2s\\n\\nOK\\n", [], True, True,
+        )
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["checks"]["media_fallbacks"]["status"], "failed")
 
     def test_media_integrity_error_fails_acceptance(self):
         report = build_report(
