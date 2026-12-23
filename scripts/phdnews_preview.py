@@ -579,6 +579,9 @@ def media_asset_fingerprints(records, root):
             continue
         variant = chosen_variant(record)
         asset_path = variant.get("asset_path")
+        if not isinstance(asset_path, str) or not asset_path:
+            fingerprints[identity] = {"mode": "missing", "asset_path": None}
+            continue
         try:
             source = checked_path(root, asset_path)
         except PreviewError:
