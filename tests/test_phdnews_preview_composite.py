@@ -135,6 +135,12 @@ class CompositePreviewTests(unittest.TestCase):
         self.assertFalse((self.site / "previews").exists())
         self.assertEqual(composite.clear_pr_previews(self.site), 0)
 
+    def test_clear_pr_previews_rejects_a_symlinked_preview_tree(self):
+        self.write(self.site, "index.html", "stable")
+        (self.site / "previews").symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(composite.CompositeError):
+            composite.clear_pr_previews(self.site)
+
     def test_prune_removes_only_inactive_preview_paths(self):
         self.write(self.site, "previews/pr-1/index.html", "one")
         self.write(self.site, "previews/pr-2/index.html", "two")
