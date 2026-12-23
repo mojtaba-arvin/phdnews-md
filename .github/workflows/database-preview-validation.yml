@@ -122,7 +122,39 @@ jobs:
       - name: Test preview renderer
         run: python -m unittest discover -s tests -p "test_phdnews_preview*.py" -v
 
+      - name: Select performance benchmark scope
+        id: benchmark_gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          result_path = Path("$RUNNER_TEMP") / "phdnews-preview-result.json"
+          try:
+              result = json.loads(result_path.read_text(encoding="utf-8"))
+              paths = result.get("changed_paths")
+              available = result.get("changed_paths_available") is True
+          except (OSError, ValueError):
+              paths = None
+              available = False
+          exact = {
+              "requirements-preview.txt", "Makefile",
+              "scripts/phdnews_preview.py", "scripts/phdnews_preview_families.py",
+              "scripts/phdnews_preview_incremental.py",
+              "scripts/benchmark_phdnews_preview_incremental.py",
+              "scripts/phdnews_content.py", "scripts/content_security.py",
+          }
+          prefixes = (
+              "schemas/phdnews/", "database/records/", "database/relationships/",
+              "assets/fonts/vazir/", "assets/media/", "migration/assets/legacy/phdnews-m/",
+          )
+          relevant = (not available) or any(
+              path in exact or path.startswith(prefixes) for path in (paths or [])
+          )
+          print("run_benchmark=true" if relevant else "run_benchmark=false")
+          print("reason=renderer-or-data-change" if relevant else "reason=audit-or-docs-only")
+
       - name: Benchmark twenty warm incremental builds
+        if: success() && steps.benchmark_gate.outputs.run_benchmark == 'true'
         run: |
           set -euo pipefail
           python3 scripts/benchmark_phdnews_preview_incremental.py | tee "$RUNNER_TEMP/phdnews-preview-benchmark.json"
@@ -207,7 +239,7 @@ jobs:
               print(f"- Warm incremental benchmark: **{benchmark['runs']} runs; p50 {benchmark['warm_incremental_p50_seconds']} s; p95 {benchmark['warm_incremental_p95_seconds']} s**")
               print(f"- Median pages rendered/reused: **{benchmark['pages_rendered_median']} / {benchmark['pages_reused_median']}**")
           else:
-              print("- Warm incremental benchmark: unavailable (benchmark step did not complete)")
+              print("- Warm incremental benchmark: skipped or unavailable (non-performance changes or no completed benchmark)")
           print(f"- Canonical records: **{result['record_count']}**")
           print(f"- Generated HTML pages: **{result['rendered_html_count']}**")
           print(f"- Media files copied: **{result['copied_media_count']}**")
