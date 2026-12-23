@@ -11,6 +11,7 @@ on:
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
+      - "scripts/audit_phdnews_preview.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
