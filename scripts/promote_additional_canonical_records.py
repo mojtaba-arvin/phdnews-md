@@ -370,7 +370,11 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
                 raise ValueError(f"conflicting source media status for {source_path}")
             occurrences.setdefault(source_path, item)
 
-    fallback_by_missing = {item["missing_source_path"]: item for item in fallback_report.get("fallbacks", [])}
+    fallback_by_missing: dict[str, list[dict]] = defaultdict(list)
+    for fallback in fallback_report.get("fallbacks", []):
+        missing_source_path = fallback.get("missing_source_path")
+        if isinstance(missing_source_path, str) and missing_source_path:
+            fallback_by_missing[missing_source_path].append(fallback)
     grouped: dict[str, dict] = defaultdict(lambda: {"exact": [], "missing": []})
     errors = []
     for source_path, item in occurrences.items():
@@ -397,19 +401,59 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
                 "width": width, "height": height, "rendition": rendition or "original",
             })
         elif status == "missing":
-            fallback = fallback_by_missing.get(source_path)
-            if fallback:
+            fallback_options = fallback_by_missing.get(source_path, [])
+            if not fallback_options:
+                errors.append(f"missing media path has no documented fallback: {source_path}")
+                continue
+            verified_options = []
+            for fallback in fallback_options:
                 destination = ROOT / fallback["fallback_destination_path"]
                 if not destination.is_file() or git_blob_sha1(destination) != fallback["destination_blob_sha"]:
                     errors.append(f"fallback Git blob mismatch: {fallback['fallback_destination_path']}")
                     continue
                 width, height, rendition = dimension_from_path(source_path)
-                group["missing"].append({
+                verified_options.append({
                     **fallback, "width": width, "height": height,
                     "rendition": rendition or fallback.get("rendition"),
                 })
-            else:
-                errors.append(f"missing media path has no documented fallback: {source_path}")
+            if len(verified_options) != len(fallback_options):
+                continue
+            base_options = [
+                item for item in verified_options
+                if item.get("disposition") != "generated_jpeg_derivative"
+            ]
+            generated_options = [
+                item for item in verified_options
+                if item.get("disposition") == "generated_jpeg_derivative"
+            ]
+            if len(base_options) != 1 or len(generated_options) > 1:
+                errors.append(
+                    f"expected one same-identity fallback and at most one generated JPEG derivative: {source_path}"
+                )
+                continue
+            base = base_options[0]
+            generated = generated_options[0] if generated_options else None
+            if generated and (
+                generated.get("fallback_source_path") != base.get("fallback_source_path")
+                or generated.get("source_blob_sha") != base.get("destination_blob_sha")
+                or generated.get("browser_coverage") != "all_browsers"
+                or generated.get("mime_type") != "image/jpeg"
+                or generated.get("width") != width
+                or generated.get("height") != height
+                or generated.get("disposition") != "generated_jpeg_derivative"
+            ):
+                errors.append(f"generated JPEG derivative does not match its WebP source fallback: {source_path}")
+                continue
+            group["missing"].append({
+                "base": base,
+                "generated": generated,
+                "missing_source_path": source_path,
+                "occurrences": base["occurrences"],
+                "fallback_source_path": base["fallback_source_path"],
+                "width": width,
+                "height": height,
+                "rendition": base["rendition"],
+            })
         else:
             errors.append(f"unknown source media path status {status!r}: {source_path}")
 
@@ -431,34 +475,75 @@ def build_content_media_records(fallback_report: dict, remote_report: dict) -> t
             if item.get("source_url"):
                 url_to_id[item["source_url"]] = "media_asset:" + media_id
         for item in missing:
-            fallback_path = item["fallback_destination_path"]
+            base = item["base"]
+            fallback_path = base["fallback_destination_path"]
             variants.append({
                 "rendition": item["rendition"] + "-same-identity-fallback",
                 "asset_path": fallback_path,
                 "mime_type": mimetypes.guess_type(fallback_path)[0] or "application/octet-stream",
-                "byte_size": item["size_bytes"], "git_blob_sha1": item["destination_blob_sha"],
+                "byte_size": base["size_bytes"], "git_blob_sha1": base["destination_blob_sha"],
                 **({"width": item["width"]} if item["width"] else {}),
                 **({"height": item["height"]} if item["height"] else {}),
             })
+            generated = item["generated"]
+            if generated:
+                generated_path = generated["fallback_destination_path"]
+                variants.append({
+                    "rendition": item["rendition"] + "-generated-jpeg-fallback",
+                    "asset_path": generated_path,
+                    "mime_type": generated.get("mime_type") or mimetypes.guess_type(generated_path)[0] or "application/octet-stream",
+                    "byte_size": generated["size_bytes"],
+                    "git_blob_sha1": generated["destination_blob_sha"],
+                    "sha256": generated["destination_sha256"],
+                    "width": generated["width"],
+                    "height": generated["height"],
+                })
         primary = next((x for x in exact if x["rendition"] in {"1280x720", "1280x1280", "640x360"} and x["mime_type"] == "image/jpeg"), None)
         primary = primary or next((x for x in exact if x["mime_type"] == "image/jpeg"), None) or (exact[0] if exact else None)
         if primary is None:
-            fallback = missing[0]
+            fallback_group = next((item for item in missing if item["generated"]), missing[0])
+            fallback = fallback_group["generated"] or fallback_group["base"]
             primary_path, primary_sha, primary_size = fallback["fallback_destination_path"], fallback["destination_blob_sha"], fallback["size_bytes"]
-            primary_mime = mimetypes.guess_type(primary_path)[0] or "application/octet-stream"
-            primary_url = "https://phdnews.github.io/m/" + fallback["fallback_source_path"].removeprefix("docs/")
-            primary_width, primary_height = fallback["width"], fallback["height"]
+            primary_mime = fallback.get("mime_type") or mimetypes.guess_type(primary_path)[0] or "application/octet-stream"
+            primary_url = "https://phdnews.github.io/m/" + fallback_group["fallback_source_path"].removeprefix("docs/")
+            primary_width, primary_height = fallback_group["width"], fallback_group["height"]
         else:
             primary_path, primary_sha = primary["asset_path"], primary["git_blob_sha1"]
             primary_size, primary_mime, primary_url = primary["byte_size"], primary["mime_type"], primary["source_url"]
             primary_width, primary_height = primary["width"], primary["height"]
         source_paths = [x["source_path"] for x in exact]
-        missing_paths = [{
-            "source_path": x["missing_source_path"], "occurrences": x["occurrences"],
-            "fallback_source_path": x["fallback_source_path"], "fallback_asset_path": x["fallback_destination_path"],
-            "fallback_blob_sha1": x["destination_blob_sha"], "browser_coverage": x["browser_coverage"],
-            "disposition": x["disposition"],
-        } for x in missing]
+        missing_paths = []
+        for item in missing:
+            base = item["base"]
+            missing_record = {
+                "source_path": item["missing_source_path"],
+                "occurrences": item["occurrences"],
+                "fallback_source_path": base["fallback_source_path"],
+                "fallback_asset_path": base["fallback_destination_path"],
+                "fallback_blob_sha1": base["destination_blob_sha"],
+                "browser_coverage": base["browser_coverage"],
+                "disposition": base["disposition"],
+            }
+            generated = item["generated"]
+            if generated:
+                missing_record["generated_fallback"] = {
+                    "asset_path": generated["fallback_destination_path"],
+                    "mime_type": generated.get("mime_type") or "image/jpeg",
+                    "byte_size": generated["size_bytes"],
+                    "sha256": generated["destination_sha256"],
+                    "git_blob_sha1": generated["destination_blob_sha"],
+                    "width": generated["width"],
+                    "height": generated["height"],
+                    "source_asset_path": base["fallback_destination_path"],
+                    "source_sha256": generated["source_sha256"],
+                    "source_git_blob_sha1": generated["source_blob_sha"],
+                    "source_size_bytes": generated["source_size_bytes"],
+                    "encoder": generated["encoder"],
+                    "browser_coverage": generated["browser_coverage"],
+                    "disposition": generated["disposition"],
+                }
+                missing_record["resolution_status"] = "resolved_with_generated_jpeg_and_webp_fallbacks"
+            missing_paths.append(missing_record)
         record = {
             "id": "media_asset:" + media_id, "type": "media_asset", "schema_version": 1,
             "media_type": "image", "asset_path": primary_path, "original_filename": Path(primary_path).name,
