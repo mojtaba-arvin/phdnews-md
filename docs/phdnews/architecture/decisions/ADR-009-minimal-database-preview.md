@@ -383,3 +383,15 @@ The audit contract is:
 GitHub Pages project sites use the host-root `robots.txt` policy. A `robots.txt` placed under `/phdnews-md/` does not replace `https://mojtaba-arvin.github.io/robots.txt`. Before the first deployment, verify that the host-root policy does not block the project path. The page-level noindex directive remains the primary indexing control.
 
 Noindex is not access control, does not make public content confidential, and does not guarantee that a URL previously indexed or cached has already been removed. The preview must contain no secrets or confidential records. The selected GitHub Pages design does not provide arbitrary per-response headers; do not rely on `X-Robots-Tag`.
+
+### Audit execution and release gate
+
+The reusable command is:
+
+```sh
+python3 scripts/audit_phdnews_preview.py <complete-output-directory>
+```
+
+It emits a machine-readable JSON summary and exits non-zero on any violation. CI must invoke it after the final output directory has been assembled and before that directory is uploaded, cached as a deployable artifact, or passed to the Pages deployment action. The audit result is tied to the same workflow run and source SHA as the artifact; a result from another run or an earlier renderer output is not reusable.
+
+The adversarial test suite is `tests/test_phdnews_preview_audit.py`. It covers missing and duplicate directives, malformed document structure, canonical and social URL metadata, crawler-blocking rules, sitemap/feed discovery, machine-readable exports, active markup, empty output, symlinks, and a nested HTML page missing its directive. Any new output type or renderer route must be included in this complete-directory audit; do not replace it with a root-page-only check.
