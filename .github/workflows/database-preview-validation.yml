@@ -187,8 +187,12 @@ jobs:
           print(f"- Output size: **{result.get('output_size_bytes', 0)} bytes**")
           print(f"- Phase timings: **{result.get('phase_timings', {})}**")
           benchmark_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-benchmark.json"
-          if benchmark_path.is_file():
-              benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
+          try:
+              benchmark_text = benchmark_path.read_text(encoding="utf-8") if benchmark_path.is_file() else ""
+              benchmark = json.loads(benchmark_text) if benchmark_text.strip() else None
+          except (OSError, ValueError):
+              benchmark = None
+          if benchmark:
               print(f"- Warm incremental benchmark: **{benchmark['runs']} runs; p50 {benchmark['warm_incremental_p50_seconds']} s; p95 {benchmark['warm_incremental_p95_seconds']} s**")
               print(f"- Median pages rendered/reused: **{benchmark['pages_rendered_median']} / {benchmark['pages_reused_median']}**")
           else:
