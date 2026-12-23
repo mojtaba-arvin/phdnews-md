@@ -35,10 +35,13 @@ test("source provider identifiers, options, and provenance are exact and immutab
     "https://www.clarity.ms",
     "https://www.google-analytics.com",
   ]);
-  assert.equal(
-    SOURCE_ANALYTICS_CONFIG.sourceSecurityPolicy["script-src"],
-    "'self' *.google-analytics.com *.googletagmanager.com *.clarity.ms",
-  );
+  assert.deepEqual(SOURCE_ANALYTICS_CONFIG.sourceSecurityPolicy, {
+    "img-src": "'self' data: phdnews.github.io *.google-analytics.com *.googletagmanager.com *.clarity.ms",
+    "connect-src": "'self' *.phdnews.workers.dev",
+    "script-src": "'self' *.google-analytics.com *.googletagmanager.com *.clarity.ms",
+    "prefetch-src": "'self' phdnews.github.io cdnjs.cloudflare.com cdn.jsdelivr.net *.google-analytics.com *.googletagmanager.com *.clarity.ms",
+  });
+  assert.deepEqual(SOURCE_ANALYTICS_CONFIG.sourceResourceHints.dnsPrefetch, SOURCE_ANALYTICS_CONFIG.sourceResourceHints.preconnect);
 });
 
 test("default and local/self-hosted modes emit no provider scripts, requests, preconnects, or CSP additions", () => {
