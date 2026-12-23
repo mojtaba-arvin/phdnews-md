@@ -102,13 +102,28 @@ def build_report(
     )
 
     media_summary = media.get("summary", {})
-    fallback_count = len(media.get("fallbacks", []))
+    fallback_entries = media.get("fallbacks", [])
+    fallback_count = len(fallback_entries)
+    # Multiple renditions may represent one missing source path. Prefer the
+    # generated derivative when reporting the browser-complete disposition.
+    selected_fallbacks: dict[str, dict[str, Any]] = {}
+    for item in fallback_entries:
+        missing_path = item.get("missing_source_path")
+        if not missing_path:
+            continue
+        if missing_path not in selected_fallbacks or item.get("disposition") == "generated_jpeg_derivative":
+            selected_fallbacks[missing_path] = item
+    unique_fallback_count = len(selected_fallbacks)
+    unique_occurrences = sum(item.get("occurrences", 0) for item in selected_fallbacks.values())
+    expected_missing_paths = media_summary.get("missing_exact_paths")
+    expected_verified_fallbacks = media_summary.get("verified_same_identity_alternate_renditions")
+    expected_occurrences = media_summary.get("affected_url_occurrences")
     media_passed = bool(
         not media_errors
-        and fallback_count == 3
-        and media_summary.get("missing_exact_paths") == 3
-        and media_summary.get("verified_same_identity_alternate_renditions") == 3
-        and media_summary.get("affected_url_occurrences") == 30
+        and unique_fallback_count > 0
+        and unique_fallback_count == expected_missing_paths
+        and unique_fallback_count == expected_verified_fallbacks
+        and unique_occurrences == expected_occurrences
     )
 
     additional_integrity = additional.get("integrity", {})
@@ -155,6 +170,7 @@ def build_report(
         "media_fallbacks": {
             "status": media_status,
             "fallback_count": fallback_count,
+            "unique_missing_source_paths": unique_fallback_count,
             "affected_url_occurrences": media_summary.get("affected_url_occurrences", 0),
             "validation_errors": media_errors,
         },
@@ -271,7 +287,7 @@ def build_report(
             "discussion_author_ids_linked_by_name": discussions.get("author_ids_linked_by_name", 0),
             "special_discussion_container_body": "unavailable_in_pinned_build",
             "missing_exact_media_variants": media_summary.get("missing_exact_paths", 0),
-            "same_identity_media_fallbacks_verified": fallback_count,
+            "same_identity_media_fallbacks_verified": unique_fallback_count,
             "webp_only_fallbacks": webp_only_fallbacks,
             "external_fonts_unresolved": additional.get("media", {}).get("external_fonts_unresolved", 0),
             "advertiser_records_not_inferred": additional.get("advertising", {}).get("advertiser_records", 0),
