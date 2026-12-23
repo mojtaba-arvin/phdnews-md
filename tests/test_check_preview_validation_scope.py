@@ -44,6 +44,9 @@ class PreviewValidationScopeTests(unittest.TestCase):
         run_preview, relevant = scope.classify_paths(paths)
         self.assertTrue(run_preview)
         self.assertEqual(relevant, ("content/articles/example.md",))
+        empty_run_preview, empty_relevant = scope.classify_paths(())
+        self.assertFalse(empty_run_preview)
+        self.assertEqual(empty_relevant, ())
 
     def test_empty_or_unsafe_paths_fail_closed(self):
         for path in ("", "../outside.txt", "/absolute.txt", "content\\file.md", "content/file\nname.md"):
