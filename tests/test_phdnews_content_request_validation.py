@@ -177,7 +177,7 @@ class ContentRequestValidationTests(unittest.TestCase):
 
     def test_partial_reference_labels_do_not_match_canonical_records(self):
         fields = dict(self.fields)
-        fields["author"] = "Ada"
+        fields["author"] = "Lovelace"
         errors = validation.validate_issue_form_payload(
             form_body(fields), self.request, self.records
         )
