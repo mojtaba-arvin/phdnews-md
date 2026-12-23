@@ -282,11 +282,26 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
             target = safe_page_path(out, relative)
             if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 return None, f"cache page digest mismatch: {relative}"
+        actual_html_paths = set()
         for path in out.rglob("*"):
             if path.is_symlink():
                 return None, "cache contains a symlink"
             if path.is_file():
+                relative = path.relative_to(out).as_posix()
                 path.resolve(strict=True).relative_to(out.resolve())
+                if relative.endswith(".html"):
+                    actual_html_paths.add(relative)
+                elif relative not in {"robots.txt", ".nojekyll"} and not relative.startswith("assets/"):
+                    return None, f"cache contains an unexpected output file: {relative}"
+        if actual_html_paths != page_paths:
+            return None, "cache HTML inventory does not match manifest"
+        state_files = {
+            path.relative_to(state_dir).as_posix()
+            for path in state_dir.rglob("*")
+            if path.is_file()
+        }
+        if state_files != {"manifest.json"}:
+            return None, "cache state directory contains unexpected files"
     except (KeyError, OSError, TypeError, ValueError):
         return None, "cache contains an unsafe path or invalid page"
     if page_paths != set(fingerprints) or page_paths != set(page_warnings):
