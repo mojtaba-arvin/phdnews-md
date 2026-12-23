@@ -938,6 +938,21 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
         "phase_timings": phase_timings,
     }
 
+def validate_loaded_records(records):
+    schemas, registry = phdnews_content.load_schema_registry()
+    errors = []
+    for record, path, body in records.values():
+        kind = record.get("type")
+        if kind not in schemas:
+            errors.append(f"{path}: unsupported record type {kind!r}; add a versioned schema before import")
+            continue
+        errors.extend(phdnews_content.validate_record(record, path, schemas, registry))
+        errors.extend(phdnews_content.validate_references(record, records, path))
+        errors.extend(phdnews_content.validate_body_links(body, records, path))
+        errors.extend(phdnews_content.validate_markdown_body(body, kind, path))
+    return errors
+
+
 def detect_changed_paths(root: Path, base_sha: str, head_sha: str):
     if not re.fullmatch(r"[0-9a-f]{40}", base_sha or ""):
         return None, "base SHA missing or invalid; full build required"
