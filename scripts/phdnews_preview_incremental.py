@@ -211,8 +211,10 @@ def build_page_dependencies(records: dict, reverse: dict, families: dict, type_f
 
 def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], records: dict, config: str, media_fingerprints=None) -> str:
     record, _path, body = entry
+    # Referenced pages consume linked-record metadata (titles, labels, and IDs),
+    # not their body payloads. The source page's own body is fingerprinted below.
     dependency_records = {
-        dep: {"record": records[dep][0], "body": records[dep][2]}
+        dep: records[dep][0]
         for dep in sorted(dependency_ids)
         if dep in records and dep != identity
     }
