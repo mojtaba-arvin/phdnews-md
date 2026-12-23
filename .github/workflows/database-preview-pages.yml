@@ -259,6 +259,13 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           RENDERER_VERSION: ${{ needs.build.outputs.renderer_version }}
           ARTIFACT_TREE_SHA256: ${{ needs.build.outputs.artifact_tree_sha256 }}
+          BUILD_MODE: ${{ needs.build.outputs.build_mode }}
+          CACHE_HIT: ${{ needs.build.outputs.cache_hit }}
+          CHANGED_PATH_COUNT: ${{ needs.build.outputs.changed_path_count }}
+          QUEUE_SECONDS: ${{ needs.build.outputs.queue_seconds }}
+          RENDERER_SECONDS: ${{ needs.build.outputs.renderer_seconds }}
+          UPLOAD_SECONDS: ${{ needs.build.outputs.upload_seconds }}
+          ARTIFACT_BYTES: ${{ needs.build.outputs.artifact_bytes }}
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           GH_TOKEN: ${{ github.token }}
@@ -267,12 +274,14 @@ jobs:
           started="$(cat "$RUNNER_TEMP/phdnews-deploy-start-ms")"
           ended="$(date +%s%3N)"
           deploy_seconds="$(awk -v start="$started" -v end="$ended" 'BEGIN { printf "%.3f", (end-start)/1000 }')"
+          printf "%s" "$deploy_seconds" > "$RUNNER_TEMP/phdnews-deploy-duration-seconds"
           curl --fail --silent --show-error --location "$PAGE_URL" -o "$RUNNER_TEMP/phdnews-preview-live.html"
           grep -Fq 'noindex, nofollow, noarchive, nosnippet, noimageindex' "$RUNNER_TEMP/phdnews-preview-live.html"
           grep -Fq "$SOURCE_SHA" "$RUNNER_TEMP/phdnews-preview-live.html"
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, os, urllib.error, urllib.request
           from datetime import datetime, timezone
+          from pathlib import Path
           from urllib.parse import urlsplit
           page = urlsplit(os.environ["PAGE_URL"])
           base = urlsplit(os.environ["PAGES_BASE_URL"])
@@ -333,7 +342,29 @@ jobs:
           print(f"- Artifact tree SHA-256: {os.environ['ARTIFACT_TREE_SHA256']}")
           print("- Live page noindex: verified")
           print("- Host-root robots.txt: does not block Googlebot or wildcard crawler access to this project path")
+          deployment_seconds = float(Path(os.environ["RUNNER_TEMP"], "phdnews-deploy-duration-seconds").read_text())
+          metrics = {
+              "status": "success",
+              "deployment_verified": True,
+              "created_at": datetime.now(timezone.utc).isoformat(),
+              "source_sha": os.environ["SOURCE_SHA"],
+              "renderer_version": os.environ["RENDERER_VERSION"],
+              "artifact_tree_sha256": os.environ["ARTIFACT_TREE_SHA256"],
+              "artifact_bytes": int(os.environ["ARTIFACT_BYTES"]),
+              "build_mode": os.environ["BUILD_MODE"],
+              "cache_hit": os.environ["CACHE_HIT"].lower() == "true",
+              "changed_path_count": int(os.environ["CHANGED_PATH_COUNT"]),
+              "queue_seconds": float(os.environ["QUEUE_SECONDS"]),
+              "renderer_seconds": float(os.environ["RENDERER_SECONDS"]),
+              "upload_seconds": float(os.environ["UPLOAD_SECONDS"]),
+              "deployment_seconds": deployment_seconds,
+              "runner_to_live_seconds": round(elapsed, 3),
+              "page_url": os.environ["PAGE_URL"],
+          }
+          Path(os.environ["RUNNER_TEMP"], "phdnews-deployment-metrics.json").write_text(
+              json.dumps(metrics, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
+          )
           print(f"- Runner-start to verified deployment: {elapsed:.3f} s")
-          print("- Deployment p95: pending 20 completed comparable samples")
+          print(f"- Deployment action duration: {deployment_seconds:.3f} s")
           PY
           echo "Deployment action duration: $deploy_seconds s" >> "$GITHUB_STEP_SUMMARY"
