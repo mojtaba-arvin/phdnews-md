@@ -306,6 +306,9 @@ def validate_previous_state(out: Path, state_dir: Path, expected: dict) -> tuple
                     return None, f"cache contains an unexpected output file: {relative}"
         if actual_html_paths != page_paths:
             return None, "cache HTML inventory does not match manifest"
+        for path in state_dir.rglob("*"):
+            if path.is_symlink():
+                return None, "cache state directory contains a symlink"
         state_files = {
             path.relative_to(state_dir).as_posix()
             for path in state_dir.rglob("*")
