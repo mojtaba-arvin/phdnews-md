@@ -11,6 +11,7 @@ on:
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
+      - "scripts/audit_phdnews_preview.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
@@ -31,6 +32,7 @@ on:
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
+      - "scripts/audit_phdnews_preview.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
@@ -120,24 +122,59 @@ jobs:
       - name: Test preview renderer
         run: python -m unittest discover -s tests -p "test_phdnews_preview*.py" -v
 
+      - name: Select performance benchmark scope
+        id: benchmark_gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          from pathlib import Path
+          result_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json"
+          try:
+              result = json.loads(result_path.read_text(encoding="utf-8"))
+              paths = result.get("changed_paths")
+              available = result.get("changed_paths_available") is True
+          except (OSError, ValueError):
+              paths = None
+              available = False
+          exact = {
+              "requirements-preview.txt", "Makefile",
+              "scripts/phdnews_preview.py", "scripts/phdnews_preview_families.py",
+              "scripts/phdnews_preview_incremental.py",
+              "scripts/benchmark_phdnews_preview_incremental.py",
+              "scripts/phdnews_content.py", "scripts/content_security.py",
+          }
+          prefixes = (
+              "schemas/phdnews/", "database/records/", "database/relationships/",
+              "assets/fonts/vazir/", "assets/media/", "migration/assets/legacy/phdnews-m/",
+          )
+          relevant = (not available) or any(
+              path in exact or path.startswith(prefixes) for path in (paths or [])
+          )
+          print("run_benchmark=true" if relevant else "run_benchmark=false")
+          print("reason=renderer-or-data-change" if relevant else "reason=audit-or-docs-only")
+
       - name: Benchmark twenty warm incremental builds
+        if: success() && steps.benchmark_gate.outputs.run_benchmark == 'true'
         run: |
           set -euo pipefail
           python3 scripts/benchmark_phdnews_preview_incremental.py | tee "$RUNNER_TEMP/phdnews-preview-benchmark.json"
 
-      - name: Verify generated HTML has noindex
+      - name: Audit complete Pages artifact for noindex and safe output
         id: noindex_audit
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
         run: |
           set -euo pipefail
-          test -d "$PREVIEW_OUTPUT_DIR"
-          mapfile -t pages < <(find "$PREVIEW_OUTPUT_DIR" -type f -name '*.html' -print)
-          test "${#pages[@]}" -gt 0
-          for page in "${pages[@]}"; do
-            grep -Fq '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' "$page"
-          done
-          echo "noindex_pages=${#pages[@]}" >> "$GITHUB_OUTPUT"
+          python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-audit.json"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-audit.json").read_text(encoding="utf-8"))
+          print(f"noindex_pages={result['html_pages']}")
+          print(f"robots_policy={result['robots_txt']}")
+          PY
 
       - name: Save incremental preview cache
         if: success()
@@ -186,6 +223,13 @@ jobs:
           print(f"- Pages rendered: **{result.get('pages_rendered', 0)}**; reused: **{result.get('pages_reused', 0)}**; deleted: **{result.get('pages_deleted', 0)}**")
           print(f"- Output size: **{result.get('output_size_bytes', 0)} bytes**")
           print(f"- Phase timings: **{result.get('phase_timings', {})}**")
+          audit_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-audit.json"
+          try:
+              audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.is_file() else {}
+          except (OSError, ValueError):
+              audit = {}
+          print(f"- Artifact audit: **{audit.get('noindex')}**; crawler policy: **{audit.get('robots_txt')}**")
+          print(f"- Canonical links: **{audit.get('canonical_links', 'unavailable')}**; forbidden artifacts: **{audit.get('forbidden_artifacts', 'unavailable')}**")
           benchmark_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-benchmark.json"
           try:
               benchmark_text = benchmark_path.read_text(encoding="utf-8") if benchmark_path.is_file() else ""
@@ -196,7 +240,7 @@ jobs:
               print(f"- Warm incremental benchmark: **{benchmark['runs']} runs; p50 {benchmark['warm_incremental_p50_seconds']} s; p95 {benchmark['warm_incremental_p95_seconds']} s**")
               print(f"- Median pages rendered/reused: **{benchmark['pages_rendered_median']} / {benchmark['pages_reused_median']}**")
           else:
-              print("- Warm incremental benchmark: unavailable (benchmark step did not complete)")
+              print("- Warm incremental benchmark: skipped or unavailable (non-performance changes or no completed benchmark)")
           print(f"- Canonical records: **{result['record_count']}**")
           print(f"- Generated HTML pages: **{result['rendered_html_count']}**")
           print(f"- Media files copied: **{result['copied_media_count']}**")
