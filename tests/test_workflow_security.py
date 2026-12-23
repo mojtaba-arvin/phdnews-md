@@ -93,7 +93,8 @@ class WorkflowSecurityTests(unittest.TestCase):
         for step in steps:
             with self.subTest(step=step.splitlines()[0]):
                 self.assertIn('gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100"', step)
-                self.assertIn("--jq '.[] | select(.base.ref == \\"main\\" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number'", step)
+                expected_filter = "--jq " + "'" + '.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number' + "'"
+                self.assertIn(expected_filter, step)
                 self.assertIn("| sort -n | paste -sd, -", step)
                 self.assertNotIn("--slurp", step)
 
