@@ -300,7 +300,7 @@ These runs ended with startup_failure and zero jobs; they are pre-job runner-sta
 - main and database-channels are protected; preserve both.
 - fix/issue-381-repair-preview-pr-inventory remains while Issue #381's live preview Pages work is open.
 - docs/issue-404-final-live-operational-snapshot is the replacement documentation branch for PR #408 and will be removed automatically when that PR merges.
-- docs/issue-404-refresh-live-operational-snapshot is the superseded PR #405 branch. Its document is preserved in this PR, but Gateway GH-005 request #14066 rejected deletion before mutation (BRANCH_CONTENT_NOT_PRESERVED) because the unique tree content is not yet on default. Merge PR #408 first, then retry GH-005 with the post-merge main SHA and verify the old ref is absent; do not discard unique content.
+- docs/issue-404-refresh-live-operational-snapshot is the superseded PR #405 branch. Its full snapshot text is retained verbatim in the archived section below. Gateway GH-005 request #14066 rejected DELETE before mutation (BRANCH_CONTENT_NOT_PRESERVED) because the old file blob is not yet on default. After PR #408 merges, retry GH-005 with the post-merge main SHA and lifecycle_disposition=DISCARD plus confirm_unique_content_discard=true; the obsolete blob may be retired, but its text remains archived on main and no useful information is discarded.
 - fix/issue-398-repair-paginated-pr-inventory was deleted through Gateway GH-005 request #14012. Four obsolete unique paths were explicitly discarded: .github/workflows/canonical-database.yml, docs/phdnews/content-write-operations.md, migration/reports/database-acceptance.json, and scripts/phdnews_content_write_request.py; the other four branch-specific paths were preserved on main.
 - fix/issue-398-repair-paginated-pr-inventory-policy was deleted through Gateway GH-005 request #14013. Two obsolete unique paths were explicitly discarded: migration/reports/database-acceptance.json and scripts/check_pr_commits.py; the other nine branch-specific paths were preserved on main.
 - fix/issue-undefined-align-component-compatibility was deleted through Gateway GH-005 request #14014. It was an old main ancestor with zero changed paths and no unique content.
@@ -319,7 +319,85 @@ The target's Gateway consumer pin is version 0.3.3 at immutable source SHA 8b0b1
 
 ### Next execution order
 
-1. Merge PR #408 after its checks pass; this puts the preserved snapshot on main and closes Issue #404. Then retry Gateway GH-005 for the old PR #405 branch using the new default SHA, verify the ref is absent, and confirm PR #408's automatic branch deletion.
+1. Merge PR #408 after its checks pass; this puts the current and archived snapshots on main and closes Issue #404. Then retry Gateway GH-005 for the old PR #405 branch using the new default SHA with explicit DISCARD confirmation, verify the ref is absent, and confirm PR #408's automatic branch deletion.
 2. Complete Issue #381's live PR preview Pages open/update/close acceptance when the privileged runner can start reliably.
 3. Accumulate 20 genuine warm incremental deployment samples for Issue #392; report p95 only after the threshold is met.
 4. Complete Issue #402 only after the Gateway App has Administration:write and the active ruleset is updated and read back.
+
+
+## Archived operational snapshot from superseded PR #405 — 2026-12-23 (pre-PR407 merge)
+
+> Historical snapshot captured before PR #407 merged. Retained for audit and provenance; do not treat these values as current. The live operational snapshot above supersedes this section.
+
+### Canonical state and completed changes
+
+- Default branch: `main`; current SHA: `d9b6aa4e2cac340240bb1193523ffc5f8189036c`.
+- Public Pages site: [https://mojtaba-arvin.github.io/phdnews-md/](https://mojtaba-arvin.github.io/phdnews-md/).
+- [PR #395](https://github.com/mojtaba-arvin/phdnews-md/pull/395) merged at `64c11f0d1c59dc750e449cb337e27983115b54f9`. It advanced Bootstrap to `0.2.25`, Gateway to `0.3.3`, and merged the component-compatibility matrix, Gateway request schema fixture, and associated tests. Issues #394 and #396 are complete.
+- [PR #403](https://github.com/mojtaba-arvin/phdnews-md/pull/403) merged at `d9b6aa4e2cac340240bb1193523ffc5f8189036c`. It repaired paginated PR inventory, exact-head generated-PR validation, and preview lifecycle race coverage. Issue #398 is complete.
+- PR #395 and PR #403 branches were removed automatically after merge. Repository settings report `allow_auto_merge=true` and `delete_branch_on_merge=true`.
+
+### Verified CI and live deployment
+
+PR #403's exact head `8930d607a9bd2841853f3090ce85766f1ce511ae` passed all three observed check contexts:
+
+| Check context | Meaning | Run |
+|---|---|---|
+| `PR gate` | Repository Policy | [51403405048](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51403405048) |
+| `build` | Canonical Markdown database | [51403405392](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51403405392) |
+| `preview` | Minimal database preview validation | [51403405336](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51403405336) |
+
+After merge, the exact main SHA passed:
+- Repository Policy: [run 51405848416](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51405848416).
+- Minimal database preview validation: [run 51405848374](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51405848374).
+- Minimal database preview Pages deployment: [run 51405848376](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51405848376).
+
+The main Pages deployment verified the live site and source SHA `d9b6aa4e2cac340240bb1193523ffc5f8189036c`. Its renderer reported `cache_hit=false`, `changed_path_count=12`, zero historical metric artifacts, and warm incremental samples still at `0/20`; p95 remains pending. This cache-miss deployment is not counted as a warm incremental sample.
+
+The PR-specific Pages lifecycle is not yet end-to-end verified. PR #403's pull-request-target open run [51396005886](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51396005886) and close run [51405852512](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51405852512) both ended with `startup_failure` and zero jobs. The documentation PR #405 also encountered runner startup failures on open [51407903009](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51407903009), close [51409040427](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51409040427), reopen [51409047270](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51409047270), and synchronize [51410552016](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51410552016). These are pre-job runner-startup failures, not renderer/test assertions. Issue #381 remains open until publication, synchronize/update, and close/removal have successful live evidence.
+
+This documentation PR #405 has passed its own exact-head Repository Policy (`PR gate`) and Canonical Markdown Database (`build`) checks on head `d1f2e860c74a68ea02c75abacf0f18a61be1c1c7`:
+- Policy run [51410556685](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51410556685): success.
+- Canonical build run [51410556729](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51410556729): success.
+- The change is documentation-only; the separate `preview` validation check was not triggered by its workflow-level path filter. This check-contract gap is tracked in Issue #406; do not make `preview` an unconditional required check until that issue is complete.
+
+### Current open work
+
+- [Issue #381](https://github.com/mojtaba-arvin/phdnews-md/issues/381): complete live PR preview lifecycle acceptance. Its associated branch remains preserved while this work is active.
+- [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392): collect 20 genuine successful warm incremental deployments and evaluate p95. Current count is `0/20`; do not create synthetic commits or measurements.
+- [Issue #402](https://github.com/mojtaba-arvin/phdnews-md/issues/402): require validated checks on main. Ruleset enforcement is not yet configured; Issue #406 is a prerequisite for requiring the `preview` context safely.
+- [Issue #406](https://github.com/mojtaba-arvin/phdnews-md/issues/406): make the `preview` check context stable on every PR, with full validation for relevant paths and successful skip for irrelevant paths.
+- [Issue #375](https://github.com/mojtaba-arvin/phdnews-md/issues/375): coordinator for the minimal preview work; keep open while its child acceptance gates remain.
+- [Issue #404](https://github.com/mojtaba-arvin/phdnews-md/issues/404): this snapshot reconciliation, delivered by PR #405 and closed on merge.
+- [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291) is the bot-authored `bootstrap:state` pending-work index. It is machine-maintained and must not be edited manually.
+
+PR #405 is the only open pull request; no other open PRs remain. Its branch is configured for automatic deletion on merge.
+
+### Branch inventory and lifecycle
+
+- `main` and `database-channels` are protected; preserve both.
+- `fix/issue-381-repair-preview-pr-inventory` remains while Issue #381's live preview lifecycle work is open.
+- `docs/issue-404-refresh-live-operational-snapshot` is the documentation branch for PR #405 and will be removed automatically when that PR merges.
+- `fix/issue-398-repair-paginated-pr-inventory` was deleted through Gateway GH-005 request #14012. Four obsolete unique paths were explicitly discarded: `.github/workflows/canonical-database.yml`, `docs/phdnews/content-write-operations.md`, `migration/reports/database-acceptance.json`, and `scripts/phdnews_content_write_request.py`; the other four branch-specific paths were preserved on main.
+- `fix/issue-398-repair-paginated-pr-inventory-policy` was deleted through Gateway GH-005 request #14013. Two obsolete unique paths were explicitly discarded: `migration/reports/database-acceptance.json` and `scripts/check_pr_commits.py`; the other nine branch-specific paths were preserved on main.
+- `fix/issue-undefined-align-component-compatibility` was deleted through Gateway GH-005 request #14014. It was an old main ancestor with zero changed paths and no unique content.
+- The superseded Issue #396 branch was deleted through Gateway request #13951; all five changed paths were verified preserved on main.
+- The generated state index [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291) refreshed at `2026-12-23T18:51:04Z`: it reports the claimed work items #381 and #404 and `unlinked_branches=[]`. Issue #406 is a new unclaimed backlog item and is not yet represented in that claim index; the index remains machine-maintained.
+
+All three Issue #398/orphan branch deletions were performed through the target-pinned Gateway GH-005 single-ref path and independently read back as HTTP 404. The batch workflow attempt [Gateway Issue #13999](https://github.com/mojtaba-arvin/github-agent-gateway/issues/13999) failed during GraphQL preflight with `mutation_attempted=false`; it changed no refs. The configured owner-standing branch-lifecycle policy allows the supported single-ref `rest.refs.delete` path, which completed all three deletions without a batch authorization issue.
+
+### Governance and Gateway boundary
+
+Gateway Issue #13977 read the live `protect main` ruleset (ID `29878840`). It is active for `refs/heads/main`, has `current_user_can_bypass=never`, and currently contains only `deletion` and `non_fast_forward`. It does not require pull requests or status checks.
+
+Issue #402 therefore remains blocked on the installed `Mojtaba Repository Automation` GitHub App receiving `Administration:write` for this repository. The available qualification proves `administration:read`, not write; no ruleset mutation or direct-push test has been attempted. Do not claim required-at-merge enforcement until the rule is changed through Gateway and the complete ruleset is read back.
+
+The target's Gateway consumer pin is version `0.3.3` at immutable source SHA `8b0b156156411db9cc4ba964e71cbe420a0dc75a`. GH-005 branch deletion is operational and has been verified. A separate GH-020 branch-update permission qualification was rejected by the Gateway qualifier because it does not accept the `workflows` permission key declared by the live GH-020 API contract; no GH-020 mutation was attempted. This did not block PR #403, which was mergeable and passed the current PR check contexts.
+
+### Next execution order
+
+1. Merge PR #405 after its exact-head checks remain green; verify Issue #404 closes and its branch is automatically deleted.
+2. Implement Issue #406 so the `preview` check is present and successful for both preview-relevant and documentation-only PRs.
+3. Complete Issue #381's live PR preview open/update/close acceptance when the PR-target runner can start reliably.
+4. Accumulate 20 genuine warm incremental deployment samples for Issue #392; report p95 only after the threshold is met.
+5. Complete Issue #402 only after the Gateway App has `Administration:write` and the active ruleset is updated and read back.
