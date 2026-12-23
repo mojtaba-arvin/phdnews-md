@@ -48,6 +48,8 @@ def copy_icon_font(root: Path, out: Path, records: dict, warnings: list[str]) ->
         local = manifest["local"]
         if source.get("repository") != "phdnews/m" or source.get("license_name") != "MIT":
             raise ValueError("unexpected icon-font source or license")
+        if source.get("woff2_path") != "docs/f/ico-v1/ico.woff2" or source.get("ttf_path") != "docs/f/ico-v1/ico.ttf":
+            raise ValueError("unexpected upstream icon-font asset paths")
         media_entry = records.get(ICON_FONT_MEDIA_ID)
         if not media_entry or media_entry[0].get("type") != "media_asset":
             raise ValueError("pinned icon-font media record is missing")
@@ -61,6 +63,8 @@ def copy_icon_font(root: Path, out: Path, records: dict, warnings: list[str]) ->
         license_text = license_path.read_text(encoding="utf-8")
         if "MIT License" not in license_text or source.get("license_copyright") not in license_text:
             raise ValueError("pinned upstream MIT license content does not match")
+        if hashlib.sha256(license_path.read_bytes()).hexdigest() != source.get("license_sha256"):
+            raise ValueError("pinned upstream MIT license digest mismatch")
         woff2 = _repo_file(root, local["woff2_path"])
         ttf = _repo_file(root, local["ttf_path"])
         woff2_data = woff2.read_bytes()
