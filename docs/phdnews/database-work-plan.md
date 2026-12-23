@@ -401,3 +401,55 @@ The target's Gateway consumer pin is version `0.3.3` at immutable source SHA `8b
 3. Complete Issue #381's live PR preview open/update/close acceptance when the PR-target runner can start reliably.
 4. Accumulate 20 genuine warm incremental deployment samples for Issue #392; report p95 only after the threshold is met.
 5. Complete Issue #402 only after the Gateway App has `Administration:write` and the active ruleset is updated and read back.
+
+
+## Live operational snapshot — 2026-12-24 (post-PR #408 merge)
+
+> This is the newest verified operational snapshot and supersedes the 2026-12-23 live snapshot above. Earlier dated checkpoints are retained as historical evidence; do not use their branch counts, open-PR state, or next-step sequence as current.
+
+### Canonical state and recent PRs
+
+- Default branch: `main`, exact current SHA: `143e8de384eefec55c664076948f1849b198ae23`.
+- Repository visibility is public; repository-level Auto-merge is enabled.
+- PR #408 (`docs(roadmap): finalize live operational snapshot`) merged at this exact main SHA and closed Issue #404.
+- PR #405 is closed without merge. Its branch is absent.
+- PR #408's replacement branch is absent after merge.
+- PR #407 remains the merged delivery for Issue #406's stable preview validation check contract.
+- There are currently zero open pull requests.
+
+### Branch inventory at the post-PR #408 baseline
+
+At the captured baseline on main SHA `143e8de384eefec55c664076948f1849b198ae23`, before creating the Issue #409 work branch, the remote branch inventory contained exactly:
+
+| Branch | Current head | Protection | Disposition |
+|---|---|---|---|
+| `main` | `143e8de384eefec55c664076948f1849b198ae23` | protected | Default branch; retain |
+| `database-channels` | `9a0498106f1654a04db8a3051cb113e11186690a` | protected | Retain as the release-channel pointer branch |
+
+The `database-channels` branch is not an abandoned feature branch. Its only branch-specific path relative to the merge base is `channels/preview.json`; its latest commit updates the preview channel to immutable database release `db-82f3ff994589f7d51550b6cf265446b6731db5ec` (source SHA `82f3ff994589f7d51550b6cf265446b6731db5ec`). The branch is protected and intentionally separate from `main`; do not merge or delete it as routine cleanup.
+
+The old Issue #381 inventory branch `fix/issue-381-repair-preview-pr-inventory`, both Issue #404 documentation branches, and the superseded PR #405 branch are absent from the live branch listing. The unique lifecycle regression coverage from the old Issue #381 branch was carried into merged PR #403; the current #381 work is live publication acceptance, not preservation of that old implementation branch. No other unmerged branch content was found in the current two-branch inventory.
+
+### CI and Pages evidence
+
+- PR #408 exact-head Repository Policy / PR gate passed (run [51420217965](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51420217965)).
+- PR #408 exact-head Canonical Markdown Database / build passed (run [51419320851](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51419320851)).
+- PR #408 preview-scope validation passed (run [51419320769](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51419320769)); it correctly reported one changed path, zero preview-relevant paths, and `run_preview=false`. The exact `preview` check context was present as a successful skip.
+- The post-merge Repository Policy run for main commit `143e8de384eefec55c664076948f1849b198ae23` passed (run [51430499564](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51430499564)).
+- The latest main Pages deployment remains run [51405848376](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51405848376), which verified source SHA `d9b6aa4e2cac340240bb1193523ffc5f8189036c`. PR #408 changed documentation only, so no newer Pages deployment is expected from that merge. That deployment was a cache miss/full build and is not a qualifying warm incremental sample.
+- The latest observed privileged PR Pages lifecycle run for PR #408, [51430498491](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51430498491), ended with `startup_failure`; its job inventory is empty (zero jobs). This is a pre-job runner-startup failure, not a renderer or test assertion. There is no failed job to rerun. Do not claim live PR-preview publication, synchronize refresh, or close cleanup success from this run.
+
+### Current open work and dependency order
+
+- [Issue #381](https://github.com/mojtaba-arvin/phdnews-md/issues/381): complete real PR-preview Pages open/synchronize/close publication and exact-SHA read-back. The remaining blocker is the privileged `pull_request_target` runner startup failure; continue when GitHub can start the job. The unprivileged preview check contract is already complete through #406 / PR #407.
+- [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392): collect 20 genuine successful warm incremental deployments for renderer 0.3.0, then compute nearest-rank p95 and tune only if the 60-second objective is missed. The qualifying count remains 0/20. Do not synthesize commits or no-op deployments.
+- [Issue #402](https://github.com/mojtaba-arvin/phdnews-md/issues/402): add required PR and exact successful check rules to the active `protect main` ruleset. This requires the installed Gateway App to receive `Administration:write`; current evidence establishes only `administration:read`. Do not mutate rulesets, bypass Gateway, or claim enforcement until permission is granted and the full ruleset is read back.
+- [Issue #375](https://github.com/mojtaba-arvin/phdnews-md/issues/375): MDP coordinator; retain while its required child acceptance gates remain open.
+- [Issue #409](https://github.com/mojtaba-arvin/phdnews-md/issues/409): this post-PR #408 snapshot correction; close only after this documentation change merges and the main/branch inventory is re-read.
+- [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained `bootstrap:state` index. Do not edit it manually.
+
+### Branch and issue lifecycle conclusion
+
+At the post-PR #408 baseline, no unmerged feature or documentation branches remained. During this Issue #409 correction, the only additional ref is the temporary, issue-linked branch `docs/issue-409-reconcile-live-operational-snapshot`, which carries PR #410 and is expected to be deleted automatically after merge. The two long-lived refs are protected and have distinct purposes: `main` is the canonical source and `database-channels` is the immutable release-channel pointer. No Gateway deletion request is warranted for either protected ref. The stale PR #405 and PR #408 documentation refs are already absent, so the previously documented post-merge GH-005 retry is no longer applicable.
+
+The only currently actionable repository-owned work is this documentation reconciliation (#409). The other open items have genuine external or time-accumulation gates and must remain open without fabricated evidence.
