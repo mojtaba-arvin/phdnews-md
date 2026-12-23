@@ -84,7 +84,7 @@ class PreviewNoindexAuditTests(unittest.TestCase):
         data = self.root / "database"
         data.mkdir()
         (data / "records.json").write_text("{}", encoding="utf-8")
-        self.audit_fails("raw database or machine JSON")
+        self.audit_fails("machine-readable data or discovery files")
 
     def test_rejects_active_scripts_and_event_handlers(self):
         html = VALID_HTML.replace(
@@ -93,6 +93,23 @@ class PreviewNoindexAuditTests(unittest.TestCase):
         )
         (self.root / "index.html").write_text(html, encoding="utf-8")
         self.audit_fails("active")
+
+    def test_audits_every_generated_html_page(self):
+        family = self.root / "articles" / "example" / "index.html"
+        family.parent.mkdir(parents=True)
+        family.write_text(
+            "<!doctype html><html><head><title>Missing robots</title></head><body>x</body></html>",
+            encoding="utf-8",
+        )
+        self.audit_fails("articles/example/index.html: expected exactly one robots meta directive")
+
+    def test_rejects_rss_discovery_links(self):
+        html = VALID_HTML.replace(
+            "</head>",
+            '<link rel="alternate" type="application/rss+xml" href="/feed.xml"></head>',
+        )
+        (self.root / "index.html").write_text(html, encoding="utf-8")
+        self.audit_fails("RSS/Atom discovery links are forbidden")
 
     def test_rejects_empty_html_inventory(self):
         (self.root / "index.html").unlink()
