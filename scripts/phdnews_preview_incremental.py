@@ -14,7 +14,7 @@ except ModuleNotFoundError:
 
 
 CACHE_SCHEMA_VERSION = 2
-DEPENDENCY_GRAPH_VERSION = 1
+DEPENDENCY_GRAPH_VERSION = 2
 BODY_LINK = re.compile(r"\]\(phdnews://([a-z][a-z0-9_-]*)/([A-Za-z0-9._-]+)(?:#[A-Za-z0-9._:-]+)?")
 BODY_LINK_TYPES = {"article": "article", "category": "category", "tag": "tag", "media": "media_asset"}
 
