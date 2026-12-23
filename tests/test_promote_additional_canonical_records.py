@@ -76,7 +76,7 @@ module.exports = {
         from unittest.mock import patch
 
         def blob_sha(data):
-            return hashlib.sha1(f"blob {len(data)}".encode("utf-8") + b"\\0" + data).hexdigest()
+            return hashlib.sha1(f"blob {len(data)}".encode("utf-8") + b"\0" + data).hexdigest()
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
