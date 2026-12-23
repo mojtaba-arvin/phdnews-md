@@ -1,0 +1,332 @@
+name: Minimal database preview Pages deployment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/database-preview-validation.yml"
+      - ".github/workflows/database-preview-pages.yml"
+      - ".github/workflows/canonical-database.yml"
+      - "requirements-preview.txt"
+      - "scripts/phdnews_preview.py"
+      - "scripts/phdnews_preview_families.py"
+      - "scripts/phdnews_preview_incremental.py"
+      - "scripts/audit_phdnews_preview.py"
+      - "scripts/benchmark_phdnews_preview_incremental.py"
+      - "scripts/phdnews_content.py"
+      - "scripts/content_security.py"
+      - "Makefile"
+      - "migration/assets/legacy/phdnews-m/**"
+      - "schemas/phdnews/**"
+      - "database/records/**"
+      - "database/relationships/**"
+      - "assets/**"
+      - "tests/test_phdnews_preview*.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: phdnews-mdp-build-main
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
+      renderer_version: ${{ steps.metrics.outputs.renderer_version }}
+      artifact_tree_sha256: ${{ steps.metrics.outputs.artifact_tree_sha256 }}
+      artifact_bytes: ${{ steps.metrics.outputs.artifact_bytes }}
+      renderer_seconds: ${{ steps.metrics.outputs.renderer_seconds }}
+      rendered_pages: ${{ steps.metrics.outputs.rendered_pages }}
+      reused_pages: ${{ steps.metrics.outputs.reused_pages }}
+      queue_seconds: ${{ steps.metrics.outputs.queue_seconds }}
+      upload_seconds: ${{ steps.metrics.outputs.upload_seconds }}
+    steps:
+      - name: Check out the exact source revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-preview.txt
+
+      - name: Install pinned preview dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-preview.txt
+
+      - name: Compute preview cache fingerprint
+        id: cache_scope
+        run: echo "fingerprint=$(python3 scripts/phdnews_preview.py cache-key)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore trusted main incremental state
+        id: preview_cache
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-
+
+      - name: Record exact source SHA
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Render the incremental database preview
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+          PREVIEW_SOURCE_SHA: ${{ github.sha }}
+          PREVIEW_BASE_SHA: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          started="$(date +%s%3N)"
+          make preview-build | tee "$RUNNER_TEMP/phdnews-preview-result.json"
+          ended="$(date +%s%3N)"
+          echo "$((ended - started))" > "$RUNNER_TEMP/phdnews-render-wall-ms"
+
+      - name: Test renderer and content contracts
+        run: python -m unittest discover -s tests -p "test_phdnews_preview*.py" -v
+
+      - name: Audit the complete Pages artifact
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+        run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-audit.json"
+
+      - name: Save trusted incremental state
+        if: success()
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-${{ github.sha }}
+
+      - name: Record artifact upload start
+        run: date +%s%3N > "$RUNNER_TEMP/phdnews-upload-start-ms"
+
+      - name: Upload the complete validated Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ runner.temp }}/phdnews-preview
+
+      - name: Collect build and upload metrics
+        id: metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, json, os, re, time, urllib.request
+          from datetime import datetime
+          from pathlib import Path
+          run_id = os.environ["GITHUB_RUN_ID"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(request, timeout=10) as response:
+              run = json.load(response)
+          created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+          jobs_request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(jobs_request, timeout=10) as response:
+              jobs = json.load(response)["jobs"]
+          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at")), None)
+          if build_job is None:
+              raise SystemExit("build job start time is unavailable; refusing to misreport queue delay")
+          build_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
+          queue_seconds = (build_started - created).total_seconds()
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
+          upload_start = int((Path(os.environ["RUNNER_TEMP"]) / "phdnews-upload-start-ms").read_text())
+          upload_seconds = (time.time_ns() // 1_000_000 - upload_start) / 1000
+          output = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview"
+          artifact_bytes = sum(p.stat().st_size for p in output.rglob("*") if p.is_file())
+          source = Path("scripts/phdnews_preview.py").read_text(encoding="utf-8")
+          renderer_version = re.search(r'^VERSION = "([^"]+)"', source, re.MULTILINE).group(1)
+          digest = hashlib.sha256()
+          for path in sorted(p for p in output.rglob("*") if p.is_file()):
+              digest.update(path.relative_to(output).as_posix().encode("utf-8"))
+              digest.update(bytes([0]))
+              digest.update(hashlib.sha256(path.read_bytes()).digest())
+          print(f"queue_seconds={queue_seconds:.3f}")
+          print(f"renderer_seconds={float(result.get('elapsed_seconds', 0)):.3f}")
+          print(f"rendered_pages={int(result.get('pages_rendered', 0))}")
+          print(f"reused_pages={int(result.get('pages_reused', 0))}")
+          print(f"artifact_bytes={artifact_bytes}")
+          print(f"upload_seconds={upload_seconds:.3f}")
+          print(f"renderer_version={renderer_version}")
+          print(f"artifact_tree_sha256={digest.hexdigest()}")
+          PY
+
+      - name: Report build metrics
+        if: always()
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          RENDERER_VERSION: ${{ steps.metrics.outputs.renderer_version || 'unavailable' }}
+          RENDERER_SECONDS: ${{ steps.metrics.outputs.renderer_seconds || 'unavailable' }}
+          RENDERED_PAGES: ${{ steps.metrics.outputs.rendered_pages || 'unavailable' }}
+          REUSED_PAGES: ${{ steps.metrics.outputs.reused_pages || 'unavailable' }}
+          ARTIFACT_BYTES: ${{ steps.metrics.outputs.artifact_bytes || 'unavailable' }}
+          ARTIFACT_TREE_SHA256: ${{ steps.metrics.outputs.artifact_tree_sha256 || 'unavailable' }}
+          QUEUE_SECONDS: ${{ steps.metrics.outputs.queue_seconds || 'unavailable' }}
+          UPLOAD_SECONDS: ${{ steps.metrics.outputs.upload_seconds || 'unavailable' }}
+        run: |
+          {
+            echo "## Minimal Database Preview build"
+            echo "- Source SHA: $SOURCE_SHA"
+            echo "- Renderer: $RENDERER_VERSION ($RENDERER_SECONDS s)"
+            echo "- Pages rendered/reused: $RENDERED_PAGES / $REUSED_PAGES"
+            echo "- Artifact size: $ARTIFACT_BYTES bytes"
+            echo "- Artifact tree SHA-256: $ARTIFACT_TREE_SHA256"
+            echo "- Queue delay: $QUEUE_SECONDS s"
+            echo "- Artifact packaging/upload: $UPLOAD_SECONDS s"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    concurrency:
+      group: phdnews-mdp-pages-deploy
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out current main for stale-SHA guard
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify GitHub Pages is enabled for Actions
+        id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+
+      - name: Refuse to deploy a superseded source revision
+        env:
+          BUILT_SHA: ${{ needs.build.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          current_sha="$(git rev-parse HEAD)"
+          if [[ "$current_sha" != "$BUILT_SHA" || "$BUILT_SHA" != "${{ github.sha }}" ]]; then
+            echo "Refusing stale Pages deployment: built=$BUILT_SHA current-main=$current_sha event=${{ github.sha }}" >&2
+            exit 78
+          fi
+
+      - name: Record deployment start
+        run: date +%s%3N > "$RUNNER_TEMP/phdnews-deploy-start-ms"
+
+      - name: Deploy validated Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+
+      - name: Verify deployed preview and report deployment latency
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          SOURCE_SHA: ${{ github.sha }}
+          RENDERER_VERSION: ${{ needs.build.outputs.renderer_version }}
+          ARTIFACT_TREE_SHA256: ${{ needs.build.outputs.artifact_tree_sha256 }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          started="$(cat "$RUNNER_TEMP/phdnews-deploy-start-ms")"
+          ended="$(date +%s%3N)"
+          deploy_seconds="$(awk -v start="$started" -v end="$ended" 'BEGIN { printf "%.3f", (end-start)/1000 }')"
+          curl --fail --silent --show-error --location "$PAGE_URL" -o "$RUNNER_TEMP/phdnews-preview-live.html"
+          grep -Fq 'noindex, nofollow, noarchive, nosnippet, noimageindex' "$RUNNER_TEMP/phdnews-preview-live.html"
+          grep -Fq "$SOURCE_SHA" "$RUNNER_TEMP/phdnews-preview-live.html"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, urllib.error, urllib.request
+          from datetime import datetime, timezone
+          from urllib.parse import urlsplit
+          page = urlsplit(os.environ["PAGE_URL"])
+          base = urlsplit(os.environ["PAGES_BASE_URL"])
+          expected_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
+          if page.netloc != base.netloc or (page.path.rstrip("/") or "") != expected_path:
+              raise SystemExit("Pages deployment URL does not match configured base path")
+          robots_url = f"{page.scheme}://{page.netloc}/robots.txt"
+          try:
+              with urllib.request.urlopen(robots_url, timeout=10) as response:
+                  robots_text = response.read().decode("utf-8")
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              robots_text = ""
+          groups = []
+          group = {"agents": [], "rules": []}
+          for raw in robots_text.splitlines():
+              line = raw.split("#", 1)[0].strip()
+              if not line or ":" not in line:
+                  continue
+              key, value = (part.strip() for part in line.split(":", 1))
+              key = key.lower()
+              if key == "user-agent":
+                  if group["rules"]:
+                      groups.append(group)
+                      group = {"agents": [], "rules": []}
+                  group["agents"].append(value.lower())
+              elif key in {"allow", "disallow"} and group["agents"]:
+                  group["rules"].append((key, value))
+          if group["agents"]:
+              groups.append(group)
+          path = page.path or "/"
+          for agent in ("*", "googlebot"):
+              matching = [g for g in groups if agent in g["agents"] or (agent == "googlebot" and "*" in g["agents"])]
+              rules = [(len(rule), directive == "allow") for g in matching for directive, rule in g["rules"] if rule and path.startswith(rule)]
+              if rules and not max(rules, key=lambda item: (item[0], item[1]))[1]:
+                  raise SystemExit(f"host-root robots.txt blocks {agent} from {path}")
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(request, timeout=10) as response:
+              run = json.load(response)
+          jobs_request = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/jobs?per_page=100",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(jobs_request, timeout=10) as response:
+              jobs = json.load(response)["jobs"]
+          build_job = next((job for job in jobs if job["name"] == "build" and job.get("started_at")), None)
+          if build_job is None:
+              raise SystemExit("build runner start time is unavailable; refusing to misreport end-to-end latency")
+          runner_started = datetime.fromisoformat(build_job["started_at"].replace("Z", "+00:00"))
+          elapsed = (datetime.now(timezone.utc) - runner_started).total_seconds()
+          print(f"- URL: {os.environ['PAGE_URL']}")
+          print(f"- Source SHA: {os.environ['SOURCE_SHA']}")
+          print(f"- Renderer: {os.environ['RENDERER_VERSION']}")
+          print(f"- Artifact tree SHA-256: {os.environ['ARTIFACT_TREE_SHA256']}")
+          print("- Live page noindex: verified")
+          print("- Host-root robots.txt: does not block Googlebot or wildcard crawler access to this project path")
+          print(f"- Runner-start to verified deployment: {elapsed:.3f} s")
+          print("- Deployment p95: pending 20 completed comparable samples")
+          PY
+          echo "Deployment action duration: $deploy_seconds s" >> "$GITHUB_STEP_SUMMARY"
