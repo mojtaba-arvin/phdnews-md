@@ -70,6 +70,12 @@ on:
       - "assets/media/**"
       - "tests/test_phdnews_preview*.py"
       - "tests/test_check_pages_host_robots.py"
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Exact base SHA for the preview diff and incremental validation"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -138,7 +144,7 @@ jobs:
       - name: Render the minimal database preview
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
-          PREVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+          PREVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || inputs.base_sha || '' }}
         run: |
           set -euo pipefail
           make preview-build | tee "$RUNNER_TEMP/phdnews-preview-result.json"

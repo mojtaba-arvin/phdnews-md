@@ -661,5 +661,16 @@ class ContentWriteRequestTests(unittest.TestCase):
         with self.assertRaises(writer.RequestError):
             writer.validate_request(invalid)
 
+
+    def test_required_workflows_include_dispatchable_minimal_preview_validation(self):
+        self.assertEqual(
+            writer.WORKFLOWS,
+            ("canonical-database.yml", "policy.yml", "database-preview-validation.yml"),
+        )
+        workflow_path = writer.ROOT / ".github" / "workflows" / "database-preview-validation.yml"
+        workflow = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("  workflow_dispatch:\n    inputs:\n      base_sha:", workflow)
+        self.assertIn("inputs.base_sha", workflow)
+
 if __name__ == "__main__":
     unittest.main()

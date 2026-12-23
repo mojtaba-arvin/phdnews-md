@@ -83,6 +83,31 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("pull_request_target", content_write)
         self.assertNotIn("secrets.", content_write)
 
+    def test_canonical_workflow_dispatches_checks_after_generated_pr_commit(self):
+        workflow = (ROOT / ".github/workflows/canonical-database.yml").read_text(encoding="utf-8")
+        self.assertIn("dispatch-generated-pr-checks:", workflow)
+        self.assertIn("actions: write", workflow)
+        self.assertIn("needs.build.outputs.head_sha", workflow)
+        self.assertIn("gh workflow run canonical-database.yml", workflow)
+        self.assertIn("gh workflow run policy.yml", workflow)
+        self.assertIn("gh workflow run database-preview-validation.yml", workflow)
+        self.assertIn('--field "base_sha=$BASE_SHA"', workflow)
+
+    def test_pages_workflow_aggregates_paginated_pr_inventory_with_jq(self):
+        workflow = (ROOT / ".github/workflows/database-preview-pages.yml").read_text(encoding="utf-8")
+        steps = re.findall(
+            r"(?ms)^      - name: List current eligible same-repository PRs\n.*?(?=^      - name:|\Z)",
+            workflow,
+        )
+        self.assertEqual(len(steps), 2)
+        for step in steps:
+            with self.subTest(step=step.splitlines()[0]):
+                self.assertIn('gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100"', step)
+                expected_filter = "--jq " + "'" + '.[] | select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number' + "'"
+                self.assertIn(expected_filter, step)
+                self.assertIn("| sort -n | paste -sd, -", step)
+                self.assertNotIn("--slurp", step)
+
 
 if __name__ == "__main__":
     unittest.main()
