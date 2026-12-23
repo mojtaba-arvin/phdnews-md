@@ -103,6 +103,14 @@ class PreviewNoindexAuditTests(unittest.TestCase):
         )
         self.audit_fails("articles/example/index.html: expected exactly one robots meta directive")
 
+    def test_rejects_social_canonical_metadata(self):
+        html = VALID_HTML.replace(
+            "</head>",
+            '<meta property="og:url" content="https://phdnews.org/articles/example"></head>',
+        )
+        (self.root / "index.html").write_text(html, encoding="utf-8")
+        self.audit_fails("social canonical URL metadata is forbidden")
+
     def test_rejects_rss_discovery_links(self):
         html = VALID_HTML.replace(
             "</head>",
