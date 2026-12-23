@@ -125,19 +125,21 @@ jobs:
           set -euo pipefail
           python3 scripts/benchmark_phdnews_preview_incremental.py | tee "$RUNNER_TEMP/phdnews-preview-benchmark.json"
 
-      - name: Verify generated HTML has noindex
+      - name: Audit complete Pages artifact for noindex and safe output
         id: noindex_audit
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
         run: |
           set -euo pipefail
-          test -d "$PREVIEW_OUTPUT_DIR"
-          mapfile -t pages < <(find "$PREVIEW_OUTPUT_DIR" -type f -name '*.html' -print)
-          test "${#pages[@]}" -gt 0
-          for page in "${pages[@]}"; do
-            grep -Fq '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' "$page"
-          done
-          echo "noindex_pages=${#pages[@]}" >> "$GITHUB_OUTPUT"
+          python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-audit.json"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-audit.json").read_text(encoding="utf-8"))
+          print(f"noindex_pages={result['html_pages']}")
+          print(f"robots_policy={result['robots_txt']}")
+          PY
 
       - name: Save incremental preview cache
         if: success()
@@ -186,6 +188,13 @@ jobs:
           print(f"- Pages rendered: **{result.get('pages_rendered', 0)}**; reused: **{result.get('pages_reused', 0)}**; deleted: **{result.get('pages_deleted', 0)}**")
           print(f"- Output size: **{result.get('output_size_bytes', 0)} bytes**")
           print(f"- Phase timings: **{result.get('phase_timings', {})}**")
+          audit_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-audit.json"
+          try:
+              audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.is_file() else {}
+          except (OSError, ValueError):
+              audit = {}
+          print(f"- Artifact audit: **{audit.get('noindex')}**; crawler policy: **{audit.get('robots_txt')}**")
+          print(f"- Canonical links: **{audit.get('canonical_links', 'unavailable')}**; forbidden artifacts: **{audit.get('forbidden_artifacts', 'unavailable')}**")
           benchmark_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-benchmark.json"
           try:
               benchmark_text = benchmark_path.read_text(encoding="utf-8") if benchmark_path.is_file() else ""
