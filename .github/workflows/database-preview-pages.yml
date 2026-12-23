@@ -286,7 +286,7 @@ jobs:
           def matches(rule, path):
               anchored = rule.endswith("$")
               pattern = rule[:-1] if anchored else rule
-              pattern = "^" + re.escape(pattern).replace(r"\\*", ".*")
+              pattern = "^" + re.escape(pattern).replace(r"\*", ".*")
               if anchored:
                   pattern += "$"
               return re.match(pattern, path) is not None
