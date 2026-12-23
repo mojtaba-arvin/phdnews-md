@@ -316,6 +316,10 @@ jobs:
             migration/reconciliation/article-html-conversion-report.json \
             migration/reconciliation/article-staging-validation.json \
             migration/reconciliation/clean-database-promotion.json
+            migration/assets/generated/content-media-fallbacks/ \
+            migration/reports/content-media-format-fallbacks.json \
+            migration/reports/content-media-render-validation.json \
+            migration/reports/content-media-unresolved-assets.json \
           git add migration/reconciliation/discussion-promotion-report.json
           git add migration/reconciliation/navigation-promotion-report.json
           git add migration/reconciliation/design-system-promotion-report.json
