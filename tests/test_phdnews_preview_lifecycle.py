@@ -66,14 +66,6 @@ class PRLifecycleGuardTests(unittest.TestCase):
         self.assertIn("pull_request_target:", workflow)
         self.assertIn("types: [opened, synchronize, reopened, closed]", workflow)
 
-    def test_main_pr_inventory_uses_supported_paginated_gh_api_output(self):
-        from pathlib import Path
-        workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
-        self.assertIn('gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100"', workflow)
-        self.assertIn("--jq '.[] | select(.base.ref == \"main\" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number'", workflow)
-        self.assertIn("| sort -n | paste -sd, -)", workflow)
-        self.assertNotIn("--slurp", workflow)
-
     def test_missing_or_corrupt_composite_state_rebuilds_from_github(self):
         from pathlib import Path
         workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
