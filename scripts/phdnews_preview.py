@@ -7,12 +7,14 @@ import hashlib
 import html
 import json
 import mimetypes
+import os
 import posixpath
 import re
 import shutil
 import subprocess
 import sys
 import time
+import tempfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
@@ -21,14 +23,15 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 try:
-    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families
+    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families, phdnews_preview_incremental as preview_incremental
 except ModuleNotFoundError:
     import content_security
     import phdnews_content
     import phdnews_preview_families as preview_families
+    import phdnews_preview_incremental as preview_incremental
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 ROBOTS = "noindex, nofollow, noarchive, nosnippet, noimageindex"
 FAMILIES = {
     "articles": ("article",), "authors": ("author",),
@@ -100,6 +103,11 @@ def document(page_title: str, locale: str, body: str, current: PurePosixPath, so
     direction = "rtl" if language in RTL else "ltr"
     css = html.escape(rel(current, PurePosixPath("assets/preview.css")), quote=True)
     home = html.escape(rel(current, PurePosixPath("index.html")), quote=True)
+    source_footer = (
+        f'<footer>Technical preview · source <bdi dir="ltr">{source_sha}</bdi></footer>'
+        if current.as_posix() in {"index.html", "diagnostics/index.html"}
+        else '<footer>Technical preview · read-only</footer>'
+    )
     return (
         '<!doctype html>\n'
         f'<html lang="{html.escape(locale, quote=True)}" dir="{direction}">\n<head>\n'
@@ -109,7 +117,7 @@ def document(page_title: str, locale: str, body: str, current: PurePosixPath, so
         f'<link rel="stylesheet" href="{css}">\n</head>\n<body>\n'
         f'<header><a href="{home}">Database Preview</a></header>\n'
         f'<main>{body}</main>\n'
-        f'<footer>Technical preview · source <bdi dir="ltr">{source_sha}</bdi></footer>\n'
+        f'{source_footer}\n'
         '</body>\n</html>\n'
     )
 
@@ -444,17 +452,12 @@ def render_body(body, record, current, records, schema, root, out, copied, warni
 
 
 def build_reverse_references(records):
-    reverse = {}
-    for source_id, (record, _path, _body) in records.items():
-        for field, target_id in phdnews_content.reference_fields(record):
-            if isinstance(target_id, str) and target_id in records:
-                reverse.setdefault(target_id, []).append((source_id, field))
-    return {key: sorted(values) for key, values in reverse.items()}
+    return preview_incremental.build_reverse_references(records, parse_blocks)
 
 
-def render_relationships(record, current, records, warnings):
+def render_relationships(record, current, records, warnings, body=""):
     items, seen = [], set()
-    for field, identity in phdnews_content.reference_fields(record):
+    for field, identity in preview_incremental.preview_reference_fields(record, body, records, parse_blocks):
         if not isinstance(identity, str) or identity in seen:
             continue
         seen.add(identity)
@@ -520,7 +523,7 @@ def render_record(identity, entry, records, reverse, schema, root, out, copied, 
         f'<p class="record-id"><bdi dir="ltr">{html.escape(identity)}</bdi></p>'
         f'<h1>{html.escape(title(record))}</h1><span class="status">{status}</span>{excerpt_html}'
         f'<article>{content}</article>'
-        f'{metadata_html}{render_relationships(record, current, records, warnings)}{render_incoming(identity, current, reverse, records)}'
+        f'{metadata_html}{render_relationships(record, current, records, warnings, body)}{render_incoming(identity, current, reverse, records)}'
         f'<details><summary>Raw record data</summary><pre><code>{raw}</code></pre></details>'
     )
     return document(title(record), locale, body_html, current, source_sha)
