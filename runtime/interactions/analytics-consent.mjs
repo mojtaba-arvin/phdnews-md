@@ -110,7 +110,7 @@ function emptyPlan(status, runtimeMode, config) {
       doNotTrackSuppressesAll: true,
       clarityDoNotTrackIsConservativeLocalPolicy: true,
     },
-    provenance: config.provenance,
+    provenance: config?.provenance || null,
   };
 }
 
