@@ -14,7 +14,7 @@ def _timestamp(value: dict) -> str:
 
 
 def is_comparable_warm_sample(value: dict, renderer_version: str) -> bool:
-    elapsed = value.get("runner_to_live_seconds")
+    elapsed = value.get("runner_active_seconds")
     return (
         value.get("status") == "success"
         and value.get("deployment_verified") is True
@@ -44,7 +44,7 @@ def summarize(
         ),
         key=_timestamp,
     )[-minimum_samples:]
-    elapsed = sorted(float(value["runner_to_live_seconds"]) for value in samples)
+    elapsed = sorted(float(value["runner_active_seconds"]) for value in samples)
     count = len(elapsed)
     if count < minimum_samples:
         return {
@@ -52,7 +52,7 @@ def summarize(
             "renderer_version": renderer_version,
             "sample_count": count,
             "required_samples": minimum_samples,
-            "p95_runner_to_live_seconds": None,
+            "p95_runner_active_seconds": None,
             "objective_seconds": objective_seconds,
             "objective_met": None,
             "method": "nearest-rank",
@@ -64,7 +64,7 @@ def summarize(
         "renderer_version": renderer_version,
         "sample_count": count,
         "required_samples": minimum_samples,
-        "p95_runner_to_live_seconds": p95,
+        "p95_runner_active_seconds": p95,
         "objective_seconds": objective_seconds,
         "objective_met": p95 <= objective_seconds,
         "method": "nearest-rank",
