@@ -176,12 +176,12 @@ jobs:
         run: |
           {
             echo "## Minimal Database Preview build"
-            echo "- Source SHA: `\${{ github.sha }}`"
-            echo "- Renderer: \${{ steps.metrics.outputs.renderer_seconds || 'unavailable' }} s"
-            echo "- Pages rendered/reused: \${{ steps.metrics.outputs.rendered_pages || 'unavailable' }} / \${{ steps.metrics.outputs.reused_pages || 'unavailable' }}"
-            echo "- Artifact size: \${{ steps.metrics.outputs.artifact_bytes || 'unavailable' }} bytes"
-            echo "- Queue delay: \${{ steps.metrics.outputs.queue_seconds || 'unavailable' }} s"
-            echo "- Artifact packaging/upload: \${{ steps.metrics.outputs.upload_seconds || 'unavailable' }} s"
+            echo "- Source SHA: $SOURCE_SHA"
+            echo "- Renderer: $RENDERER_SECONDS s"
+            echo "- Pages rendered/reused: $RENDERED_PAGES / $REUSED_PAGES"
+            echo "- Artifact size: $ARTIFACT_BYTES bytes"
+            echo "- Queue delay: $QUEUE_SECONDS s"
+            echo "- Artifact packaging/upload: $UPLOAD_SECONDS s"
             echo "- No-index audit: required before upload"
           } >> "$GITHUB_STEP_SUMMARY"
 
