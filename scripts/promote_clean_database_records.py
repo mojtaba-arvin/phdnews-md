@@ -171,6 +171,109 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     return old == new
 
 
+def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
+    """Allow only one provenance-verified additive JPEG derivative for a missing rendition."""
+    if previous.get("type") != "media_asset" or current.get("type") != "media_asset":
+        return False
+    if previous.get("id") != current.get("id"):
+        return False
+    identity = previous.get("id", "")
+    if not identity.startswith("media_asset:"):
+        return False
+    media_id = identity.split(":", 1)[1]
+    old = copy.deepcopy(previous)
+    new = copy.deepcopy(current)
+    old_variants = old.pop("variants", []) or []
+    new_variants = new.pop("variants", []) or []
+    old_legacy = old.pop("legacy", {}) or {}
+    new_legacy = new.pop("legacy", {}) or {}
+    if old != new or not isinstance(old_variants, list) or not isinstance(new_variants, list):
+        return False
+    if len(new_variants) != len(old_variants) + 1:
+        return False
+    if any(variant not in new_variants for variant in old_variants):
+        return False
+    added = [variant for variant in new_variants if variant not in old_variants]
+    if len(added) != 1 or not isinstance(added[0], dict):
+        return False
+    variant = added[0]
+    rendition = "500x889"
+    missing_source = variant.get("legacy_missing_source_path")
+    # The canonical identity and generated path are derived from the exact missing variant below.
+    old_missing = old_legacy.get("missing_exact_variants")
+    new_missing = new_legacy.get("missing_exact_variants")
+    if not isinstance(old_missing, list) or not isinstance(new_missing, list) or len(old_missing) != len(new_missing):
+        return False
+    changed = []
+    for before, after in zip(old_missing, new_missing):
+        if not isinstance(before, dict) or not isinstance(after, dict):
+            return False
+        if before == after:
+            continue
+        if any(after.get(key) != value for key, value in before.items()):
+            return False
+        if set(after) - set(before) != {"generated_fallback", "resolution_status"}:
+            return False
+        if after.get("resolution_status") != "resolved_with_generated_jpeg_and_webp_fallbacks":
+            return False
+        changed.append((before, after))
+    if len(changed) != 1:
+        return False
+    before, after = changed[0]
+    source_path = before.get("source_path", "")
+    prefix = f"docs/i/{media_id}/{rendition}/"
+    if not isinstance(source_path, str) or not source_path.startswith(prefix) or not source_path.endswith(".jpg"):
+        return False
+    stem = Path(source_path).stem
+    expected_webp = prefix + stem + ".webp"
+    expected_asset = (
+        f"migration/assets/generated/content-media-fallbacks/{media_id}/"
+        f"{rendition}/{stem}.jpg"
+    )
+    if before.get("fallback_source_path") != expected_webp:
+        return False
+    if variant.get("rendition") != "500x889-generated-jpeg-fallback":
+        return False
+    if variant.get("asset_path") != expected_asset or variant.get("mime_type") != "image/jpeg":
+        return False
+    if variant.get("width") != 500 or variant.get("height") != 889:
+        return False
+    if not isinstance(variant.get("byte_size"), int) or variant["byte_size"] <= 0:
+        return False
+    if not re.fullmatch(r"[0-9a-f]{64}", str(variant.get("sha256", ""))):
+        return False
+    if not re.fullmatch(r"[0-9a-f]{40}", str(variant.get("git_blob_sha1", ""))):
+        return False
+    generated = after.get("generated_fallback")
+    if not isinstance(generated, dict):
+        return False
+    if (
+        generated.get("asset_path") != expected_asset
+        or generated.get("mime_type") != "image/jpeg"
+        or generated.get("byte_size") != variant.get("byte_size")
+        or generated.get("sha256") != variant.get("sha256")
+        or generated.get("git_blob_sha1") != variant.get("git_blob_sha1")
+        or generated.get("width") != 500
+        or generated.get("height") != 889
+        or generated.get("source_asset_path") != f"migration/assets/legacy/phdnews-m/{expected_webp}"
+        or generated.get("browser_coverage") != "all_browsers"
+        or generated.get("disposition") != "generated_jpeg_derivative"
+        or generated.get("encoder", {}).get("version") != "13.0.0"
+    ):
+        return False
+    if not re.fullmatch(r"[0-9a-f]{40}", str(generated.get("source_git_blob_sha1", ""))):
+        return False
+    if not re.fullmatch(r"[0-9a-f]{64}", str(generated.get("source_sha256", ""))):
+        return False
+    if not isinstance(generated.get("source_size_bytes"), int) or generated["source_size_bytes"] <= 0:
+        return False
+    old_legacy_without_missing = copy.deepcopy(old_legacy)
+    new_legacy_without_missing = copy.deepcopy(new_legacy)
+    old_legacy_without_missing.pop("missing_exact_variants", None)
+    new_legacy_without_missing.pop("missing_exact_variants", None)
+    return old_legacy_without_missing == new_legacy_without_missing
+
+
 def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
     files = source_files(root)
     if not files["taxonomy"] or not files["articles"] or not files["authors"] or not files["media_assets"]:
@@ -229,7 +332,8 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
             record_equal = prior_record == record
             seo_enrichment = safe_article_seo_enrichment(prior_record, record)
-            if not record_equal and not seo_enrichment:
+            media_enrichment = safe_media_derivative_enrichment(prior_record, record)
+            if not record_equal and not seo_enrichment and not media_enrichment:
                 changed_fields = sorted(
                     key for key in set(prior_record) | set(record)
                     if prior_record.get(key) != record.get(key)
