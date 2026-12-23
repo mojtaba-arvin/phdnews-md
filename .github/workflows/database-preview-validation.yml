@@ -66,8 +66,7 @@ jobs:
       - name: Render the minimal database preview
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
-          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: python3 scripts/phdnews_preview.py build --source-sha "$SOURCE_SHA" --output-dir "$PREVIEW_OUTPUT_DIR"
+        run: make preview-build
 
       - name: Test preview renderer
         run: python -m unittest discover -s tests -p test_phdnews_preview.py -v

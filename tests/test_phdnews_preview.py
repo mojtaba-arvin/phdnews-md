@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path, PurePosixPath
@@ -163,3 +164,27 @@ class PreviewRendererTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_task_v1_build_bootstraps_preview_dependencies_only_once(self):
+        build = subprocess.run(
+            ["make", "-n", "build"],
+            cwd=preview.ROOT,
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        self.assertIn(
+            "python3 -m pip install --disable-pip-version-check -r requirements-preview.txt",
+            build.stdout,
+        )
+        self.assertIn("python3 scripts/phdnews_preview.py build", build.stdout)
+
+        preview_build = subprocess.run(
+            ["make", "-n", "preview-build"],
+            cwd=preview.ROOT,
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        self.assertNotIn("pip install", preview_build.stdout)
+        self.assertIn("python3 scripts/phdnews_preview.py build", preview_build.stdout)

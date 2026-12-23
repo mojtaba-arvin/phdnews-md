@@ -234,8 +234,15 @@ seo-legacy-build-comparison:
 seo-legacy-build-comparison-check:
 	python3 scripts/refresh_seo_legacy_build_route_comparison.py --check
 
-# Stable Task-v1 build entry point for the minimal database preview.
-.PHONY: build
+# Dependency-neutral renderer command for workflows that preinstall preview requirements.
+.PHONY: preview-build
 PREVIEW_OUTPUT_DIR ?= dist/database-preview
+PREVIEW_SOURCE_SHA ?= $(shell git rev-parse HEAD)
+preview-build:
+	python3 scripts/phdnews_preview.py build --source-sha "$(PREVIEW_SOURCE_SHA)" --output-dir "$(PREVIEW_OUTPUT_DIR)"
+
+# Stable Task-v1 entry point: bootstrap the small, pinned renderer dependency set.
+.PHONY: build
 build:
-	python3 scripts/phdnews_preview.py build --source-sha "$$(git rev-parse HEAD)" --output-dir "$(PREVIEW_OUTPUT_DIR)"
+	python3 -m pip install --disable-pip-version-check -r requirements-preview.txt
+	$(MAKE) preview-build
