@@ -203,7 +203,7 @@ class PreviewIncrementalTests(unittest.TestCase):
         asset.write_bytes(changed_bytes)
         second = self.build(records, "c" * 40, ["assets/media/__mdp_incremental_test.png"])
         self.assertEqual(second["build_mode"], "asset-only")
-        self.assertIn("placeholder", self.read_page("articles/a/index.html"))
+        self.assertIn("Image unavailable", self.read_page("articles/a/index.html"))
         self.assertGreater(second["pages_rendered"], 2)
         self.assertGreater(first["rendered_html_count"], second["pages_rendered"])
 
