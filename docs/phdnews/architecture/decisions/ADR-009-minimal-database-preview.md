@@ -365,3 +365,21 @@ A successful CI run proves repository-level rendering and workflow behavior. It 
 GitHub Issues, commits, pull requests, workflow runs, and the Pages deployment are the system of record. Do not add a separate status database or external control plane.
 
 The default-branch preview is a convenience for engineering/content review. It is disposable and can be rebuilt from the canonical database at any time. If the preview is unavailable, the canonical database and immutable releases remain unaffected.
+
+## 14. Mandatory no-index and public-artifact audit
+
+The preview is intentionally public, but must not be discoverable through search engines. Before any Pages artifact can be cached or deployed, `scripts/audit_phdnews_preview.py` must audit the complete output directory and fail closed.
+
+The audit contract is:
+
+- Every HTML file, including the root index, all family and record pages, diagnostics, and `404.html`, has one well-formed HTML document and exactly one `meta name="robots"` directive containing `noindex, nofollow, noarchive, nosnippet, noimageindex`.
+- Conflicting or duplicate robot directives, bot-specific overrides, canonical links, sitemap discovery links, and meta refresh are rejected.
+- The artifact's `robots.txt` explicitly allows crawler access and contains no non-empty `Disallow` rules. Crawlers must be able to fetch HTML to observe its noindex directive.
+- The artifact contains no sitemap/RSS discovery files, raw database exports, public build manifest, search index, SQLite/database files, or symlinks. Incremental build state and its manifest remain in the sibling Actions cache path, outside the Pages artifact.
+- The audit rejects executable markup, inline event handlers, executable URLs, and malformed or empty HTML inventories. Database values remain inert data.
+- `.nojekyll` is required for the Pages artifact.
+- The deployment workflow must run this audit against the exact artifact it publishes; a grep-only check is not sufficient.
+
+GitHub Pages project sites use the host-root `robots.txt` policy. A `robots.txt` placed under `/phdnews-md/` does not replace `https://mojtaba-arvin.github.io/robots.txt`. Before the first deployment, verify that the host-root policy does not block the project path. The page-level noindex directive remains the primary indexing control.
+
+Noindex is not access control, does not make public content confidential, and does not guarantee that a URL previously indexed or cached has already been removed. The preview must contain no secrets or confidential records. The selected GitHub Pages design does not provide arbitrary per-response headers; do not rely on `X-Robots-Tag`.
