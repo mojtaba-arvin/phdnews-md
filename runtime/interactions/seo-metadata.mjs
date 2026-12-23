@@ -145,8 +145,8 @@ export function buildSeoMetadataDescriptor({
   }
   const expectedRecordId = text(route.metadata_inheritance?.source_record_id)
     || text(route.source_record_id);
-  if (expectedRecordId && text(record.id) && expectedRecordId !== record.id) {
-    throw new TypeError("route expects " + expectedRecordId + ", received " + record.id);
+  if (expectedRecordId && expectedRecordId !== text(record.id)) {
+    throw new TypeError("route expects " + expectedRecordId + ", received " + (text(record.id) || "an unidentified record"));
   }
 
   const seo = record.seo && typeof record.seo === "object" ? record.seo : {};
