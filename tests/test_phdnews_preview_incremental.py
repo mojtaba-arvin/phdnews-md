@@ -209,6 +209,16 @@ class PreviewIncrementalTests(unittest.TestCase):
 
 
 class ChangedPathDetectionTests(unittest.TestCase):
+    def test_change_classification_is_fail_closed(self):
+        self.assertEqual(incremental.classify_changed_paths(["database/records/articles/a.md"]), ("incremental", None))
+        self.assertEqual(incremental.classify_changed_paths(["assets/fonts/vazir/Vazir-Regular.woff2"]), ("asset-only", None))
+        mode, reason = incremental.classify_changed_paths(["scripts/phdnews_preview.py"])
+        self.assertEqual(mode, "full")
+        self.assertIn("non-incremental", reason)
+        mode, reason = incremental.classify_changed_paths(None)
+        self.assertEqual(mode, "full")
+        self.assertIn("unavailable", reason)
+
     def test_git_diff_reports_exact_changed_paths_and_renames(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -228,6 +238,13 @@ class ChangedPathDetectionTests(unittest.TestCase):
             paths, reason = preview.detect_changed_paths(root, base, head)
             self.assertIsNone(reason)
             self.assertEqual(paths, ["database/records/articles/a.md"])
+            renamed = root / "database/records/articles/b.md"
+            subprocess.run(["git", "-C", str(root), "mv", str(file_a), str(renamed)], check=True)
+            subprocess.run(["git", "-C", str(root), "commit", "-qm", "rename"], check=True)
+            renamed_head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+            rename_paths, reason = preview.detect_changed_paths(root, head, renamed_head)
+            self.assertIsNone(reason)
+            self.assertEqual(set(rename_paths), {"database/records/articles/a.md", "database/records/articles/b.md"})
             paths, reason = preview.detect_changed_paths(root, "0" * 40, head)
             self.assertIsNone(paths)
             self.assertIn("history unavailable", reason)
