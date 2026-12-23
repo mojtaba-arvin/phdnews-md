@@ -39,20 +39,20 @@ jobs:
       contents: read
       actions: read
     outputs:
-      source_sha: \${{ steps.source.outputs.sha }}
-      renderer_version: \${{ steps.metrics.outputs.renderer_version }}
-      artifact_tree_sha256: \${{ steps.metrics.outputs.artifact_tree_sha256 }}
-      artifact_bytes: \${{ steps.metrics.outputs.artifact_bytes }}
-      renderer_seconds: \${{ steps.metrics.outputs.renderer_seconds }}
-      rendered_pages: \${{ steps.metrics.outputs.rendered_pages }}
-      reused_pages: \${{ steps.metrics.outputs.reused_pages }}
-      queue_seconds: \${{ steps.metrics.outputs.queue_seconds }}
-      upload_seconds: \${{ steps.metrics.outputs.upload_seconds }}
+      source_sha: ${{ steps.source.outputs.sha }}
+      renderer_version: ${{ steps.metrics.outputs.renderer_version }}
+      artifact_tree_sha256: ${{ steps.metrics.outputs.artifact_tree_sha256 }}
+      artifact_bytes: ${{ steps.metrics.outputs.artifact_bytes }}
+      renderer_seconds: ${{ steps.metrics.outputs.renderer_seconds }}
+      rendered_pages: ${{ steps.metrics.outputs.rendered_pages }}
+      reused_pages: ${{ steps.metrics.outputs.reused_pages }}
+      queue_seconds: ${{ steps.metrics.outputs.queue_seconds }}
+      upload_seconds: ${{ steps.metrics.outputs.upload_seconds }}
     steps:
       - name: Check out the exact source revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -76,11 +76,11 @@ jobs:
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.0
         with:
           path: |
-            \${{ runner.temp }}/phdnews-preview
-            \${{ runner.temp }}/phdnews-preview-state
-          key: \${{ runner.os }}-mdp-v2-main-\${{ steps.cache_scope.outputs.fingerprint }}-\${{ github.sha }}
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-${{ github.sha }}
           restore-keys: |
-            \${{ runner.os }}-mdp-v2-main-\${{ steps.cache_scope.outputs.fingerprint }}-
+            ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-
 
       - name: Record exact source SHA
         id: source
@@ -88,9 +88,9 @@ jobs:
 
       - name: Render the incremental database preview
         env:
-          PREVIEW_OUTPUT_DIR: \${{ runner.temp }}/phdnews-preview
-          PREVIEW_SOURCE_SHA: \${{ github.sha }}
-          PREVIEW_BASE_SHA: \${{ github.event.before || '' }}
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+          PREVIEW_SOURCE_SHA: ${{ github.sha }}
+          PREVIEW_BASE_SHA: ${{ github.event.before || '' }}
         run: |
           set -euo pipefail
           started="$(date +%s%3N)"
@@ -103,7 +103,7 @@ jobs:
 
       - name: Audit the complete Pages artifact
         env:
-          PREVIEW_OUTPUT_DIR: \${{ runner.temp }}/phdnews-preview
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
         run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-audit.json"
 
       - name: Save trusted incremental state
@@ -112,9 +112,9 @@ jobs:
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.0
         with:
           path: |
-            \${{ runner.temp }}/phdnews-preview
-            \${{ runner.temp }}/phdnews-preview-state
-          key: \${{ runner.os }}-mdp-v2-main-\${{ steps.cache_scope.outputs.fingerprint }}-\${{ github.sha }}
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-main-${{ steps.cache_scope.outputs.fingerprint }}-${{ github.sha }}
 
       - name: Record artifact upload start
         run: date +%s%3N > "$RUNNER_TEMP/phdnews-upload-start-ms"
@@ -122,13 +122,13 @@ jobs:
       - name: Upload the complete validated Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: \${{ runner.temp }}/phdnews-preview
+          path: ${{ runner.temp }}/phdnews-preview
           include-hidden-files: true
 
       - name: Collect build and upload metrics
         id: metrics
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
@@ -171,15 +171,15 @@ jobs:
       - name: Report build metrics
         if: always()
         env:
-          SOURCE_SHA: \${{ github.sha }}
-          RENDERER_VERSION: \${{ steps.metrics.outputs.renderer_version || 'unavailable' }}
-          RENDERER_SECONDS: \${{ steps.metrics.outputs.renderer_seconds || 'unavailable' }}
-          RENDERED_PAGES: \${{ steps.metrics.outputs.rendered_pages || 'unavailable' }}
-          REUSED_PAGES: \${{ steps.metrics.outputs.reused_pages || 'unavailable' }}
-          ARTIFACT_BYTES: \${{ steps.metrics.outputs.artifact_bytes || 'unavailable' }}
-          ARTIFACT_TREE_SHA256: \${{ steps.metrics.outputs.artifact_tree_sha256 || 'unavailable' }}
-          QUEUE_SECONDS: \${{ steps.metrics.outputs.queue_seconds || 'unavailable' }}
-          UPLOAD_SECONDS: \${{ steps.metrics.outputs.upload_seconds || 'unavailable' }}
+          SOURCE_SHA: ${{ github.sha }}
+          RENDERER_VERSION: ${{ steps.metrics.outputs.renderer_version || 'unavailable' }}
+          RENDERER_SECONDS: ${{ steps.metrics.outputs.renderer_seconds || 'unavailable' }}
+          RENDERED_PAGES: ${{ steps.metrics.outputs.rendered_pages || 'unavailable' }}
+          REUSED_PAGES: ${{ steps.metrics.outputs.reused_pages || 'unavailable' }}
+          ARTIFACT_BYTES: ${{ steps.metrics.outputs.artifact_bytes || 'unavailable' }}
+          ARTIFACT_TREE_SHA256: ${{ steps.metrics.outputs.artifact_tree_sha256 || 'unavailable' }}
+          QUEUE_SECONDS: ${{ steps.metrics.outputs.queue_seconds || 'unavailable' }}
+          UPLOAD_SECONDS: ${{ steps.metrics.outputs.upload_seconds || 'unavailable' }}
         run: |
           {
             echo "## Minimal Database Preview build"
@@ -207,7 +207,7 @@ jobs:
       actions: read
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out current main for stale-SHA guard
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
@@ -221,12 +221,12 @@ jobs:
 
       - name: Refuse to deploy a superseded source revision
         env:
-          BUILT_SHA: \${{ needs.build.outputs.source_sha }}
+          BUILT_SHA: ${{ needs.build.outputs.source_sha }}
         run: |
           set -euo pipefail
           current_sha="$(git rev-parse HEAD)"
-          if [[ "$current_sha" != "$BUILT_SHA" || "$BUILT_SHA" != "\${{ github.sha }}" ]]; then
-            echo "Refusing stale Pages deployment: built=$BUILT_SHA current-main=$current_sha event=\${{ github.sha }}" >&2
+          if [[ "$current_sha" != "$BUILT_SHA" || "$BUILT_SHA" != "${{ github.sha }}" ]]; then
+            echo "Refusing stale Pages deployment: built=$BUILT_SHA current-main=$current_sha event=${{ github.sha }}" >&2
             exit 78
           fi
 
@@ -239,11 +239,11 @@ jobs:
 
       - name: Verify deployed preview and report deployment latency
         env:
-          PAGE_URL: \${{ steps.deployment.outputs.page_url }}
-          SOURCE_SHA: \${{ github.sha }}
-          RENDERER_VERSION: \${{ needs.build.outputs.renderer_version }}
-          ARTIFACT_TREE_SHA256: \${{ needs.build.outputs.artifact_tree_sha256 }}
-          GH_TOKEN: \${{ github.token }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          SOURCE_SHA: ${{ github.sha }}
+          RENDERER_VERSION: ${{ needs.build.outputs.renderer_version }}
+          ARTIFACT_TREE_SHA256: ${{ needs.build.outputs.artifact_tree_sha256 }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           started="$(cat "$RUNNER_TEMP/phdnews-deploy-start-ms")"
