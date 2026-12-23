@@ -345,6 +345,21 @@ def build_report(root: Path = ROOT) -> dict:
             fallback_by_missing_path=fallbacks,
             supports_webp=True,
         )
+        if item.get("source_path_status") == "missing":
+            fallback = fallbacks.get(item["source_repo_path"], {})
+            if fallback.get("disposition") == "generated_jpeg_derivative":
+                non_webp = resolve_media_url(
+                    url,
+                    root=root,
+                    index_by_url=index,
+                    plan_by_source_path=plan,
+                    fallback_by_missing_path=fallbacks,
+                    supports_webp=False,
+                )
+                if non_webp.disposition != "generated_jpeg_derivative" or non_webp.mime_type != "image/jpeg":
+                    raise MediaRenderError(f"generated JPEG fallback did not resolve for non-WebP browser: {url}")
+                generated_jpeg_fallback_urls += 1
+                generated_jpeg_fallback_occurrences += non_webp.occurrences
         result = asdict(resolved)
         results.append(result)
         bucket = mime_counts.setdefault(resolved.mime_type, {"unique_urls": 0, "occurrences": 0})
@@ -391,6 +406,11 @@ def build_report(root: Path = ROOT) -> dict:
         raise MediaRenderError(f"media fallback inventory drifted: {disposition_counts}")
     if exact_occurrences != 3322 or fallback_occurrences != 30 or webp_required_urls != 136 or webp_required_occurrences != 1665:
         raise MediaRenderError("media exact/fallback occurrence or browser-format totals drifted")
+    if generated_jpeg_fallback_urls != 1 or generated_jpeg_fallback_occurrences != 14:
+        raise MediaRenderError(
+            "non-WebP browser fallback coverage drifted: "
+            f"urls={generated_jpeg_fallback_urls}, occurrences={generated_jpeg_fallback_occurrences}"
+        )
 
     return {
         "schema": "phdnews-content-media-render-validation/v1",
@@ -419,6 +439,8 @@ def build_report(root: Path = ROOT) -> dict:
             "mime_type_counts": mime_counts,
             "webp_required_unique_urls": webp_required_urls,
             "webp_required_occurrences": webp_required_occurrences,
+            "generated_jpeg_fallback_unique_urls": generated_jpeg_fallback_urls,
+            "generated_jpeg_fallback_occurrences": generated_jpeg_fallback_occurrences,
             "fallback_dispositions": disposition_counts,
             "unresolved_urls_for_webp_capable_browsers": 0,
             "mime_mismatches": 0,
@@ -428,6 +450,8 @@ def build_report(root: Path = ROOT) -> dict:
             "exact_missing_paths_recovered": 0,
             "same_identity_alternate_renditions_are_not_claimed_byte_identical_to_missing_variants": True,
             "webp_only_fallback_requires_webp_capable_browser": True,
+            "generated_jpeg_derivative_covers_non_webp_browsers": True,
+            "generated_derivative_is_not_claimed_byte_identical_to_source": True,
             "renderer_refuses_webp_when_browser_support_is_false": True,
             "no_cross_identity_or_different_rendition_substitution": True,
         },
