@@ -46,6 +46,8 @@ def schema_digest(root: Path) -> str:
 
 def toolchain_digest(root: Path, python_version: str) -> str:
     requirements = root / "requirements-preview.txt"
+    if not requirements.is_file():
+        requirements = Path(__file__).resolve().parents[1] / "requirements-preview.txt"
     return fingerprint({
         "python": python_version,
         "requirements_sha256": hashlib.sha256(requirements.read_bytes()).hexdigest(),
@@ -98,9 +100,15 @@ def preview_reference_fields(record: dict, body: str, records: dict, parse_block
         if isinstance(value, str):
             refs.append((field, value))
 
+    record_type = record.get("type")
+
     def walk(value, prefix="record"):
         if isinstance(value, dict):
             for key, child in value.items():
+                if key in {"legacy", "relationship_metadata"}:
+                    continue
+                if record_type == "menu" and key == "parent_id":
+                    continue
                 field = f"{prefix}.{key}"
                 if key.endswith("_id"):
                     add(field, child)
