@@ -6,12 +6,14 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - ".github/workflows/database-preview-validation.yml"
+      - ".github/workflows/database-preview-pages.yml"
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
       - "scripts/audit_phdnews_preview.py"
+      - "scripts/phdnews_preview_metrics.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
@@ -27,12 +29,14 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/database-preview-validation.yml"
+      - ".github/workflows/database-preview-pages.yml"
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
       - "scripts/phdnews_preview_incremental.py"
       - "scripts/audit_phdnews_preview.py"
+      - "scripts/phdnews_preview_metrics.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
