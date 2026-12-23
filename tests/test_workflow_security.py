@@ -83,6 +83,17 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("pull_request_target", content_write)
         self.assertNotIn("secrets.", content_write)
 
+    def test_pages_workflow_aggregates_paginated_pr_inventory_with_jq(self):
+        workflow = (ROOT / ".github/workflows/database-preview-pages.yml").read_text(encoding="utf-8")
+        start = workflow.index("- name: List current eligible same-repository PRs")
+        end = workflow.index("\n      - name:", start + 1)
+        step = workflow[start:end]
+        self.assertIn("gh api --paginate --slurp", step)
+        self.assertIn("| jq -r 'add |", step)
+        self.assertNotIn("--jq", step)
+        self.assertIn('select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY)', step)
+        self.assertIn('sort | join(",")', step)
+
 
 if __name__ == "__main__":
     unittest.main()
