@@ -104,7 +104,7 @@ jobs:
             echo "Source SHA: ${{ github.event.pull_request.head.sha || github.sha }}"
             echo "Noindex audit: ${{ steps.noindex_audit.outcome }} (${{ steps.noindex_audit.outputs.noindex_pages || 0 }} pages)"
           } >> "$GITHUB_STEP_SUMMARY"
-          if [[ -f "$RUNNER_TEMP/phdnews-preview-result.json" ]]; then
+          if [[ -s "$RUNNER_TEMP/phdnews-preview-result.json" ]]; then
             python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           import os
