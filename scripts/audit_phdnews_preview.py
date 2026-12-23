@@ -31,6 +31,7 @@ class PreviewHTMLParser(HTMLParser):
         self.path = path
         self.errors: list[str] = []
         self.html_count = 0
+        self.html_open = False
         self.head_count = 0
         self.body_count = 0
         self.in_head = False
@@ -56,10 +57,13 @@ class PreviewHTMLParser(HTMLParser):
         if tag in ACTIVE_ELEMENTS:
             self.fail(f"active element <{tag}> is forbidden in a read-only preview")
 
+        if tag != "html" and (not self.html_open or self.html_closed):
+            self.fail(f"<{tag}> appears outside the <html> element")
         if tag == "html":
             self.html_count += 1
-            if self.html_count > 1:
-                self.fail("multiple <html> elements")
+            if self.html_count > 1 or self.html_closed:
+                self.fail("multiple or misplaced <html> elements")
+            self.html_open = True
         elif tag == "head":
             self.head_count += 1
             if self.head_count > 1 or self.body_started:
@@ -76,6 +80,9 @@ class PreviewHTMLParser(HTMLParser):
                 self.fail("metadata appears outside <head>")
             name = (attributes.get("name") or "").strip().lower()
             content = (attributes.get("content") or "").strip()
+            property_name = (attributes.get("property") or "").strip().lower()
+            if property_name == "og:url" or name == "twitter:url":
+                self.fail("social canonical URL metadata is forbidden in preview HTML")
             if name == "robots":
                 self.robots.append(content)
             elif name in BOT_SPECIFIC_ROBOTS:
@@ -105,6 +112,11 @@ class PreviewHTMLParser(HTMLParser):
                 self.fail("unexpected </body>")
             self.body_closed = True
         elif tag == "html":
+            if not self.html_open:
+                self.fail("unexpected </html>")
+            if self.in_head or (self.body_started and not self.body_closed):
+                self.fail("</html> appears before head/body closure")
+            self.html_open = False
             self.html_closed = True
 
     def finish(self) -> list[str]:
