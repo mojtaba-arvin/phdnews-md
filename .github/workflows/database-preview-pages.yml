@@ -195,12 +195,16 @@ jobs:
           ARTIFACT_TREE_SHA256: ${{ steps.metrics.outputs.artifact_tree_sha256 || 'unavailable' }}
           QUEUE_SECONDS: ${{ steps.metrics.outputs.queue_seconds || 'unavailable' }}
           UPLOAD_SECONDS: ${{ steps.metrics.outputs.upload_seconds || 'unavailable' }}
+          BUILD_MODE: ${{ steps.metrics.outputs.build_mode || 'unavailable' }}
+          CACHE_HIT: ${{ steps.metrics.outputs.cache_hit || 'unavailable' }}
+          CHANGED_PATH_COUNT: ${{ steps.metrics.outputs.changed_path_count || 'unavailable' }}
         run: |
           {
             echo "## Minimal Database Preview build"
             echo "- Source SHA: $SOURCE_SHA"
             echo "- Renderer: $RENDERER_VERSION ($RENDERER_SECONDS s)"
             echo "- Pages rendered/reused: $RENDERED_PAGES / $REUSED_PAGES"
+            echo "- Build mode/cache hit: $BUILD_MODE / $CACHE_HIT; changed paths: $CHANGED_PATH_COUNT"
             echo "- Artifact size: $ARTIFACT_BYTES bytes"
             echo "- Artifact tree SHA-256: $ARTIFACT_TREE_SHA256"
             echo "- Queue delay: $QUEUE_SECONDS s"
