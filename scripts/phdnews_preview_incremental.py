@@ -151,12 +151,18 @@ def preview_reference_fields(record: dict, body: str, records: dict, parse_block
 
 
 def build_reverse_references(records: dict, parse_blocks_fn) -> dict[str, list[tuple[str, str]]]:
-    reverse: dict[str, list[tuple[str, str]]] = {}
+    grouped: dict[str, dict[str, set[str]]] = {}
     for source_id, (record, _path, body) in records.items():
         for field, target_id in preview_reference_fields(record, body, records, parse_blocks_fn):
             if target_id in records:
-                reverse.setdefault(target_id, []).append((source_id, field))
-    return {key: sorted(set(values)) for key, values in reverse.items()}
+                grouped.setdefault(target_id, {}).setdefault(source_id, set()).add(field)
+    return {
+        target_id: [
+            (source_id, ", ".join(sorted(fields)))
+            for source_id, fields in sorted(sources.items())
+        ]
+        for target_id, sources in grouped.items()
+    }
 
 
 def build_page_dependencies(records: dict, reverse: dict, families: dict, type_family: dict, route_fn, parse_blocks_fn) -> dict[str, list[str]]:
