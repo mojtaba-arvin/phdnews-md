@@ -28,14 +28,11 @@ on:
 permissions:
   contents: read
 
-# Keep one active deployment. GitHub retains only the newest pending run.
-# Do not cancel an in-progress Pages deployment.
-concurrency:
-  group: phdnews-mdp-pages
-  cancel-in-progress: false
-
 jobs:
   build:
+    concurrency:
+      group: phdnews-mdp-build-main
+      cancel-in-progress: true
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -183,6 +180,9 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
+    concurrency:
+      group: phdnews-mdp-pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -200,6 +200,9 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Verify GitHub Pages is enabled for Actions
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+
       - name: Refuse to deploy a superseded source revision
         env:
           BUILT_SHA: ${{ needs.build.outputs.source_sha }}
@@ -210,9 +213,6 @@ jobs:
             echo "Refusing stale Pages deployment: built=$BUILT_SHA current-main=$current_sha event=${{ github.sha }}" >&2
             exit 78
           fi
-
-      - name: Verify GitHub Pages is enabled for Actions
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Record deployment start
         run: date +%s%3N > "$RUNNER_TEMP/phdnews-deploy-start-ms"
