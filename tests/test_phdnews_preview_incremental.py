@@ -147,11 +147,29 @@ class PreviewIncrementalTests(unittest.TestCase):
         records["menu:main"] = (menu, preview.ROOT / "menu.md", "[Photo](phdnews://media/photo)")
         records["site_setting:home"] = record("site_setting:home", "site_setting", key="home")
         records["icon:home"] = record("icon:home", "icon", name="Home")
+        records["icon_map:main"] = (
+            {"id": "icon_map:main", "type": "icon_map", "mappings": [{"semantic_key": "home", "icon_id": "icon:home"}]},
+            preview.ROOT / "icon-map.md", "",
+        )
         refs = incremental.preview_reference_fields(menu, records["menu:main"][2], records, preview.parse_blocks)
         targets = {target for _field, target in refs}
         self.assertTrue({"article:a", "site_setting:home", "icon:home", "media_asset:photo"}.issubset(targets))
         reverse = incremental.build_reverse_references(records, preview.parse_blocks)
         self.assertIn(("menu:main", "record.items[0].destination.target_id"), reverse["article:a"])
+        dependencies = incremental.build_page_dependencies(
+            records, reverse, preview.FAMILIES, preview.TYPE_FAMILY, preview.route, preview.parse_blocks
+        )
+        self.assertIn("icon_map:main", dependencies["menus/main/index.html"])
+        self.assertIn("icon_map:main", dependencies["icons/index.html"])
+        icon_fp = incremental.family_page_fingerprint(
+            "icons", ("icon",), records, "config", dependencies["icons/index.html"]
+        )
+        changed_map = copy.deepcopy(records)
+        changed_map["icon_map:main"][0]["mappings"][0]["context"] = "updated"
+        changed_fp = incremental.family_page_fingerprint(
+            "icons", ("icon",), changed_map, "config", dependencies["icons/index.html"]
+        )
+        self.assertNotEqual(icon_fp, changed_fp)
 
     def test_cache_path_traversal_and_symlinks_are_rejected(self):
         with self.assertRaises(ValueError):
