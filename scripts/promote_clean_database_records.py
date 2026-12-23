@@ -173,17 +173,15 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
     """Allow only one provenance-verified additive JPEG derivative for a missing rendition."""
-    def reject(reason: str) -> bool:
-        print(f"media derivative enrichment rejected: {reason}")
-        return reject("type_or_media_identity")
     if previous.get("type") != "media_asset" or current.get("type") != "media_asset":
-        return reject("identity_prefix")
+        return False
     if previous.get("id") != current.get("id"):
-        return reject("record_fields_outside_variants_and_legacy_changed")
-    identity = previous.get("id", "")
-    if not identity.startswith("media_asset:"):
-        return reject("variant_lists_invalid")
-    media_id = identity.split(":", 1)[1]
+        return False
+    identity = str(previous.get("id", ""))
+    media_id = identity.split(":", 1)[1] if identity.startswith("media_asset:") else identity
+    if not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", media_id):
+        return False
+
     old = copy.deepcopy(previous)
     new = copy.deepcopy(current)
     old_variants = old.pop("variants", []) or []
@@ -191,65 +189,64 @@ def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
     old_legacy = old.pop("legacy", {}) or {}
     new_legacy = new.pop("legacy", {}) or {}
     if old != new or not isinstance(old_variants, list) or not isinstance(new_variants, list):
-        return reject("variant_count_not_one_addition")
+        return False
     if len(new_variants) != len(old_variants) + 1:
-        return reject("original_variant_removed_or_changed")
+        return False
     if any(variant not in new_variants for variant in old_variants):
-        return reject("expected_single_added_variant_missing")
+        return False
     added = [variant for variant in new_variants if variant not in old_variants]
     if len(added) != 1 or not isinstance(added[0], dict):
-        return reject("missing_variant_lists_invalid")
+        return False
     variant = added[0]
-    rendition = "500x889"
-    missing_source = variant.get("legacy_missing_source_path")
-    # The canonical identity and generated path are derived from the exact missing variant below.
+
     old_missing = old_legacy.get("missing_exact_variants")
     new_missing = new_legacy.get("missing_exact_variants")
     if not isinstance(old_missing, list) or not isinstance(new_missing, list) or len(old_missing) != len(new_missing):
-        return reject("missing_variant_list_lengths_changed")
+        return False
     changed = []
     for before, after in zip(old_missing, new_missing):
         if not isinstance(before, dict) or not isinstance(after, dict):
-            return reject("missing_variant_entry_not_mapping")
+            return False
         if before == after:
             continue
         if any(after.get(key) != value for key, value in before.items()):
-            return reject("existing_missing_variant_fields_changed")
+            return False
         if set(after) - set(before) != {"generated_fallback", "resolution_status"}:
-            return reject("unexpected_missing_variant_fields_added")
+            return False
         if after.get("resolution_status") != "resolved_with_generated_jpeg_and_webp_fallbacks":
-            return reject("resolution_status_mismatch")
+            return False
         changed.append((before, after))
     if len(changed) != 1:
-        return reject("expected_single_missing_variant_enrichment")
+        return False
     before, after = changed[0]
     source_path = before.get("source_path", "")
-    prefix = f"docs/i/{media_id}/{rendition}/"
+    prefix = f"docs/i/{media_id}/500x889/"
     if not isinstance(source_path, str) or not source_path.startswith(prefix) or not source_path.endswith(".jpg"):
-        return reject("missing_source_path_identity_mismatch")
+        return False
     stem = Path(source_path).stem
     expected_webp = prefix + stem + ".webp"
     expected_asset = (
         f"migration/assets/generated/content-media-fallbacks/{media_id}/"
-        f"{rendition}/{stem}.jpg"
+        f"500x889/{stem}.jpg"
     )
     if before.get("fallback_source_path") != expected_webp:
-        return reject("fallback_webp_source_path_mismatch")
+        return False
     if variant.get("rendition") != "500x889-generated-jpeg-fallback":
-        return reject("generated_variant_rendition_mismatch")
+        return False
     if variant.get("asset_path") != expected_asset or variant.get("mime_type") != "image/jpeg":
-        return reject("generated_variant_path_or_mime_mismatch")
+        return False
     if variant.get("width") != 500 or variant.get("height") != 889:
-        return reject("generated_variant_dimensions_mismatch")
+        return False
     if not isinstance(variant.get("byte_size"), int) or variant["byte_size"] <= 0:
-        return reject("generated_variant_byte_size_invalid")
+        return False
     if not re.fullmatch(r"[0-9a-f]{64}", str(variant.get("sha256", ""))):
-        return reject("generated_variant_sha256_invalid")
+        return False
     if not re.fullmatch(r"[0-9a-f]{40}", str(variant.get("git_blob_sha1", ""))):
-        return reject("generated_variant_git_blob_sha1_invalid")
+        return False
+
     generated = after.get("generated_fallback")
     if not isinstance(generated, dict):
-        return reject("generated_provenance_fields_mismatch")
+        return False
     if (
         generated.get("asset_path") != expected_asset
         or generated.get("mime_type") != "image/jpeg"
@@ -263,13 +260,14 @@ def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
         or generated.get("disposition") != "generated_jpeg_derivative"
         or generated.get("encoder", {}).get("version") != "13.0.0"
     ):
-        return reject("generated_source_git_blob_sha1_invalid")
+        return False
     if not re.fullmatch(r"[0-9a-f]{40}", str(generated.get("source_git_blob_sha1", ""))):
-        return reject("generated_source_sha256_invalid")
+        return False
     if not re.fullmatch(r"[0-9a-f]{64}", str(generated.get("source_sha256", ""))):
-        return reject("generated_source_size_invalid")
+        return False
     if not isinstance(generated.get("source_size_bytes"), int) or generated["source_size_bytes"] <= 0:
-        return reject("other_legacy_fields_changed")
+        return False
+
     old_legacy_without_missing = copy.deepcopy(old_legacy)
     new_legacy_without_missing = copy.deepcopy(new_legacy)
     old_legacy_without_missing.pop("missing_exact_variants", None)
