@@ -131,6 +131,7 @@ class CompositePreviewTests(unittest.TestCase):
         self.write(self.site, "previews/pr-12/index.html", "twelve")
         self.write(self.site, "previews/pr-13/index.html", "thirteen")
         self.assertEqual(composite.clear_pr_previews(self.site), 2)
+        self.assertEqual(composite.preview_inventory(self.site), {})
         self.assertEqual((self.site / "index.html").read_text(), "stable")
         self.assertFalse((self.site / "previews").exists())
         self.assertEqual(composite.clear_pr_previews(self.site), 0)
