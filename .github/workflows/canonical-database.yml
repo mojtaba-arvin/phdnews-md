@@ -370,7 +370,8 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       needs.build.outputs.branch_name != '' &&
-      needs.build.outputs.head_sha != ''
+      needs.build.outputs.head_sha != '' &&
+      needs.build.outputs.head_sha != github.event.pull_request.head.sha
     needs: [build]
     runs-on: ubuntu-latest
     permissions:

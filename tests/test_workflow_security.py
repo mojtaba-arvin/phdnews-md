@@ -88,6 +88,7 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("dispatch-generated-pr-checks:", workflow)
         self.assertIn("actions: write", workflow)
         self.assertIn("needs.build.outputs.head_sha", workflow)
+        self.assertIn("needs.build.outputs.head_sha != github.event.pull_request.head.sha", workflow)
         self.assertIn("gh workflow run canonical-database.yml", workflow)
         self.assertIn("gh workflow run policy.yml", workflow)
         self.assertIn("gh workflow run database-preview-validation.yml", workflow)

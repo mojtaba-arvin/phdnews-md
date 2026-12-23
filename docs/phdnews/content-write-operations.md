@@ -212,8 +212,9 @@ update, the current body is preserved.
    receives the exact expected base SHA. If canonical report generation advances
    the branch, canonical validation is dispatched again on the final head; policy
    and preview checks then run against that same final head. The canonical PR
-   workflow also dispatches these checks after any generated `GITHUB_TOKEN`
-   commit, so its follow-up `pull_request` event never depends on manual approval.
+   workflow dispatches these checks only when it actually pushes a generated
+   `GITHUB_TOKEN` commit; unchanged generated output does not create duplicate runs.
+   The follow-up `pull_request` event therefore never depends on manual approval.
 6. A machine-readable `content-write-result:v1` issue comment is posted only
    after the result is known.
 
