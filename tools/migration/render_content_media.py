@@ -157,37 +157,48 @@ def resolve_media_url(
             raise MediaRenderError(f"fallback changes media identity, rendition, or basename: {source_path}")
         if fallback.get("media_id") != media_id or fallback.get("rendition") != rendition:
             raise MediaRenderError(f"fallback metadata does not match path identity: {source_path}")
-        expected_destination = ASSET_PREFIX + fallback["fallback_source_path"]
-        if fallback.get("fallback_destination_path") != expected_destination:
-            raise MediaRenderError(f"fallback destination is not canonical: {source_path}")
+        media_id, rendition, stem = _identity(source_path)
+        fallback_id, fallback_rendition, fallback_stem = _identity(fallback["fallback_source_path"])
+        if (media_id, rendition, stem) != (fallback_id, fallback_rendition, fallback_stem):
+            raise MediaRenderError(f"fallback changes media identity, rendition, or basename: {source_path}")
+        if fallback.get("media_id") != media_id or fallback.get("rendition") != rendition:
+            raise MediaRenderError(f"fallback metadata does not match path identity: {source_path}")
         source_sha = fallback.get("source_blob_sha", "")
-        if not source_sha or source_sha != fallback.get("destination_blob_sha", ""):
-            raise MediaRenderError(f"fallback source and destination blob SHAs differ: {source_path}")
-        destination_path = fallback["fallback_destination_path"]
-        disposition = fallback["disposition"]
-        if disposition == "same_identity_webp_only_fallback" and not supports_webp:
-            derivative = fallback.get("generated_derivative") or {}
-            derivative_path = derivative.get("destination_path", "")
-            derivative_id, derivative_rendition, derivative_stem = _identity(
-                derivative.get("identity_path", "")
-            )
-            if (derivative_id, derivative_rendition, derivative_stem) != (media_id, rendition, stem):
-                raise MediaRenderError(f"generated derivative changes media identity, rendition, or basename: {source_path}")
-            expected_derivative_path = (
-                "migration/assets/generated/content-media-fallbacks/"
-                f"{media_id}/{rendition}/{stem}.jpg"
-            )
-            if derivative_path != expected_derivative_path:
-                raise MediaRenderError(f"generated derivative destination is not canonical: {source_path}")
-            if derivative.get("source_blob_sha") != source_sha or not derivative.get("destination_blob_sha"):
-                raise MediaRenderError(f"generated derivative provenance is incomplete: {source_path}")
-            if derivative.get("width") != 500 or derivative.get("height") != 889:
-                raise MediaRenderError(f"generated derivative dimensions are not 500x889: {source_path}")
-            destination_path = derivative_path
-            expected_sha = derivative["destination_blob_sha"]
-            disposition = "generated_webp_to_jpeg_derivative"
+        if not source_sha:
+            raise MediaRenderError(f"fallback source blob SHA is missing: {source_path}")
+        if fallback["disposition"] == "generated_jpeg_derivative":
+            webp_destination = ASSET_PREFIX + fallback["fallback_source_path"]
+            webp_path = _safe_repo_path(root, webp_destination)
+            if not webp_path.is_file() or git_blob_sha(webp_path.read_bytes()) != source_sha:
+                raise MediaRenderError(f"generated derivative source WebP SHA mismatch: {source_path}")
+            if supports_webp:
+                destination_path = webp_destination
+                expected_sha = source_sha
+                disposition = "same_identity_webp_only_fallback"
+            else:
+                destination_path = fallback.get("fallback_destination_path", "")
+                expected_sha = fallback.get("destination_blob_sha", "")
+                expected_generated = (
+                    "migration/assets/generated/content-media-fallbacks/"
+                    f"{media_id}/{rendition}/{stem}.jpg"
+                )
+                if destination_path != expected_generated or not expected_sha:
+                    raise MediaRenderError(f"generated JPEG derivative provenance is incomplete: {source_path}")
+                if fallback.get("width") != 500 or fallback.get("height") != 889:
+                    raise MediaRenderError(f"generated JPEG derivative dimensions are not 500x889: {source_path}")
+                if fallback.get("source_sha256") is None or fallback.get("destination_sha256") is None:
+                    raise MediaRenderError(f"generated JPEG derivative SHA-256 provenance is incomplete: {source_path}")
+                disposition = "generated_jpeg_derivative"
         else:
-            expected_sha = fallback["destination_blob_sha"]
+            expected_destination = ASSET_PREFIX + fallback["fallback_source_path"]
+            if fallback.get("fallback_destination_path") != expected_destination:
+                raise MediaRenderError(f"fallback destination is not canonical: {source_path}")
+            expected_sha = fallback.get("destination_blob_sha", "")
+            if not expected_sha or source_sha != expected_sha:
+                raise MediaRenderError(f"fallback source and destination blob SHAs differ: {source_path}")
+            destination_path = fallback["fallback_destination_path"]
+            disposition = fallback["disposition"]
+
     else:
         raise MediaRenderError(f"unknown source path status for {source_path}: {item.get('source_path_status')}")
 
@@ -202,7 +213,7 @@ def resolve_media_url(
         )
     mime_type = detect_mime_type(destination_path, data)
     coverage = _browser_coverage(mime_type)
-    if disposition == "generated_webp_to_jpeg_derivative":
+    if disposition == "generated_jpeg_derivative":
         if mime_type != "image/jpeg":
             raise MediaMimeMismatch(f"generated derivative is not JPEG: {destination_path}")
         from PIL import Image
