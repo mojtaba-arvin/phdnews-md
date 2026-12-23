@@ -333,7 +333,7 @@ class PreviewRendererTests(unittest.TestCase):
 
 
     def test_icon_map_renders_semantic_key_and_linked_glyph(self):
-        icon = {"id": "icon:i-rb", "type": "icon", "name": "i-rb", "glyph": "\\ue801", "legacy": {"codepoint": "\\e801"}}
+        icon = {"id": "icon:i-rb", "type": "icon", "name": "i-rb", "glyph": "\ue801", "legacy": {"codepoint": "\\e801"}}
         icon_map = {"id": "icon_map:legacy-css-font", "type": "icon_map", "mappings": [{"semantic_key": "brand.rubika", "icon_id": "icon:i-rb", "context": "social"}]}
         records = {"icon:i-rb": (icon, Path("icon.md"), ""), "icon_map:legacy-css-font": (icon_map, Path("map.md"), "")}
         context = {"font_ready": True, "valid_icons": {"icon:i-rb"}, "semantic_keys": {"icon:i-rb": ["brand.rubika"]}}
