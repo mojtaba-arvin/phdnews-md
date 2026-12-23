@@ -648,7 +648,7 @@ def build_site(records, root, out, source_sha, block_schema, initial_warnings=No
 
     def remove_path(path):
         path = Path(path)
-        if path.is_symlink() or path.is_file():
+        if path.is_symlink() or not path.is_dir():
             path.unlink(missing_ok=True)
         elif path.exists():
             shutil.rmtree(path)
