@@ -88,11 +88,11 @@ class WorkflowSecurityTests(unittest.TestCase):
         start = workflow.index("- name: List current eligible same-repository PRs")
         end = workflow.index("\n      - name:", start + 1)
         step = workflow[start:end]
-        self.assertIn("gh api --paginate --slurp", step)
-        self.assertIn("| jq -r 'add |", step)
-        self.assertNotIn("--jq", step)
-        self.assertIn('select(.base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY)', step)
-        self.assertIn('sort | join(",")', step)
+        self.assertIn("gh api --paginate", step)
+        self.assertIn("--jq '.[] | select(.base.ref == \\"main\\" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .number'", step)
+        self.assertNotIn("--slurp", step)
+        self.assertNotIn("| jq -r", step)
+        self.assertIn("| sort -n | paste -sd, -", step)
 
 
 if __name__ == "__main__":
