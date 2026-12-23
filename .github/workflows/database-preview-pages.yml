@@ -13,7 +13,6 @@ on:
       - "scripts/phdnews_preview_incremental.py"
       - "scripts/audit_phdnews_preview.py"
       - "scripts/benchmark_phdnews_preview_incremental.py"
-      - "scripts/phdnews_preview_metrics.py"
       - "scripts/phdnews_content.py"
       - "scripts/content_security.py"
       - "Makefile"
@@ -23,6 +22,7 @@ on:
       - "database/relationships/**"
       - "assets/**"
       - "tests/test_phdnews_preview*.py"
+      - "!tests/test_phdnews_preview_metrics.py"
   workflow_dispatch:
 
 permissions:
