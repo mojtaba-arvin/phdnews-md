@@ -81,7 +81,7 @@ jobs:
           elif [[ "$GITHUB_REF_NAME" == "main" ]]; then
             scope="main"
           else
-            scope="branch-${GITHUB_REF_NAME//\\//-}"
+            scope="branch-$(printf %s "$GITHUB_REF_NAME" | tr / -)"
           fi
           echo "value=$scope" >> "$GITHUB_OUTPUT"
 
