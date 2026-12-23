@@ -335,6 +335,19 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             seo_enrichment = safe_article_seo_enrichment(prior_record, record)
             media_enrichment = safe_media_derivative_enrichment(prior_record, record)
             if not record_equal and not seo_enrichment and not media_enrichment:
+                if prior_record.get("type") == "media_asset" and record.get("type") == "media_asset":
+                    print("media derivative promotion diagnostic: " + json.dumps({
+                        "prior_id": prior_record.get("id"),
+                        "current_id": record.get("id"),
+                        "prior_type": prior_record.get("type"),
+                        "current_type": record.get("type"),
+                        "prior_variant_count": len(prior_record.get("variants") or []),
+                        "current_variant_count": len(record.get("variants") or []),
+                        "prior_variants": prior_record.get("variants"),
+                        "current_variants": record.get("variants"),
+                        "prior_missing_exact_variants": (prior_record.get("legacy") or {}).get("missing_exact_variants"),
+                        "current_missing_exact_variants": (record.get("legacy") or {}).get("missing_exact_variants"),
+                    }, ensure_ascii=False, sort_keys=True))
                 changed_fields = sorted(
                     key for key in set(prior_record) | set(record)
                     if prior_record.get(key) != record.get(key)
