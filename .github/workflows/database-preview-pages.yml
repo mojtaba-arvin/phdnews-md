@@ -511,7 +511,7 @@ jobs:
           if result["status"] == "measured":
               state = "met" if result["objective_met"] else "not met"
               print(f"- Comparable warm incremental samples: {result['sample_count']}")
-              print(f"- p95 runner-start to verified deployment: {result['p95_runner_to_live_seconds']} s")
+              print(f"- p95 active runner time to verified deployment: {result['p95_runner_to_live_seconds']} s")
               print(f"- Initial 60-second objective: {state}")
           else:
               print(f"- Warm incremental deployment p95: pending ({result['sample_count']}/{result['required_samples']} comparable samples)")
