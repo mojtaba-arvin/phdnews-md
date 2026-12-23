@@ -234,3 +234,88 @@ The feature duplicate requests #10752 and #10800 have not produced terminal dele
 4. Apply #293 only after Gateway #10830's owner action and a fresh GH-022 read-back confirm both `issues:write` and `workflows:write`. Require a normal PR, passing CI, protected merge, and exact manifest/owner-auth read-back.
 5. After #275 and #294 merge, retire their exact duplicate refs through GH-005 with current default/head SHAs and post-delete 404 verification. Keep both Task-v1 security refs preserved until #272's runtime-only repair is verified; do not discard them.
 6. Run and record the pinned private-source materializer for #136 using an authorized private checkout or approved private runner. Merge PR #296 after exact-head checks pass, retire the superseded branch through GH-005 #10917, materialize the pinned PWA icon bytes, then implement the remaining #148 interactions and browser-level offline/update/quota tests.
+
+## Live operational snapshot — 2026-12-23
+
+> This is the current operational snapshot and supersedes earlier statements in this document that describe live repository state. Historical dated checkpoints above remain unchanged.
+
+### Canonical state and merged work
+
+- Default branch: main; current SHA: 4223076cf555179643ec344b49bd8dabe5179dca.
+- Public Pages site: https://mojtaba-arvin.github.io/phdnews-md/.
+- PR #395 merged at 64c11f0d1c59dc750e449cb337e27983115b54f9. It advanced Bootstrap to 0.2.25, Gateway to 0.3.3, and merged the component-compatibility matrix, Gateway request schema fixture, and associated tests. Issues #394 and #396 are complete.
+- PR #403 merged at d9b6aa4e2cac340240bb1193523ffc5f8189036c. It repaired paginated PR inventory, exact-head generated-PR validation, and preview lifecycle race coverage. Issue #398 is complete.
+- PR #407 merged at 4223076cf555179643ec344b49bd8dabe5179dca. It delivered the stable preview validation check contract and closed Issue #406.
+- The canonical repository test count is now 1,057. The generated database acceptance report was refreshed in PR #407 and merged to main.
+- PR #395, #403, and #407 branches were removed automatically after merge. Repository settings report allow_auto_merge=true and delete_branch_on_merge=true.
+
+### Stable preview validation check contract
+
+Issue #406 is complete. The unprivileged Minimal database preview validation workflow now runs for every pull request. A scope job compares the exact PR base/head SHAs against the repository's preview-relevant path set:
+- Relevant changes run the existing full preview validation.
+- Non-relevant changes receive a skipped preview job, so the exact preview check context exists rather than remaining absent.
+- Missing/invalid SHAs, failed Git diff, or unsafe path scope fail closed; the workflow cannot silently skip when it cannot determine scope.
+- The existing push path filter remains in place, and the Repository Policy workflow parses the validation workflow YAML.
+
+PR #407's exact head  ed5ef73fe10bf7e62caac0418934802e410831c5 passed:
+- Repository Policy / PR gate: run 51414579014.
+- Canonical Markdown Database / build: run 51414578725.
+- Minimal database preview validation / preview: run 51414578735.
+- Preview scope detected five changed paths, three preview-relevant, and emitted run_preview=true. The full preview validation passed, including the 1,069-page noindex audit.
+- The Policy suite passed 1,057 tests, including the new preview-scope tests. The canonical build and pinned-consumer verification also passed.
+
+Post-merge main validation on SHA 4223076cf555179643ec344b49bd8dabe5179dca:
+- Repository Policy: run 51416049283, success.
+- Minimal database preview validation: run 51416049297, success.
+- Minimal database preview Pages deployment: run 51416049245, success.
+- The main Pages deployment reported cache_hit=false and changed_path_count=5. This is a cache-miss/full build and is not a warm incremental sample for Issue #392.
+
+The first documentation-only probe, PR #405, did not execute the new preview workflow after the base branch was updated because its head branch still carried the old workflow definition. Its branch is therefore being superseded by a fresh documentation branch created from the current main. PR #408 is the documentation-only probe for the stable skipped-preview contract; its exact check result will be recorded after CI.
+
+### PR-specific Pages publication lifecycle
+
+The privileged Minimal database preview Pages deployment workflow is separate from the unprivileged preview validation check. Its pull_request_target runs continue to fail before job creation:
+- PR #403 open: run 51396005886; close: run 51405852512.
+- PR #405 open: run 51407903009; close: run 51409040427; reopen: run 51409047270.
+- PR #405 synchronize: runs 51410552016 and 51411758530.
+- PR #405 replacement close/reopen attempts: runs 51416274591 and 51416295140.
+
+These runs ended with startup_failure and zero jobs; they are pre-job runner-startup failures, not renderer assertions or failures of the new preview check. Issue #381 remains open until a real PR preview can be published, updated on synchronize, and removed on close with successful live evidence.
+
+### Current open work
+
+- Issue #381: complete live PR preview Pages open/update/close acceptance. Preserve its associated branch while the privileged runner-startup failure remains unresolved.
+- Issue #392: collect 20 genuine successful warm incremental deployments and evaluate p95. Current count remains 0/20; do not create synthetic commits or measurements. Cache misses and full builds do not count.
+- Issue #402: enforce validated checks on main. The stable preview check prerequisite is complete through Issue #406, but ruleset enforcement remains blocked on the installed Gateway App receiving Administration:write.
+- Issue #375: coordinator for the minimal preview work; keep open while its child acceptance gates remain.
+- Issue #404: this live snapshot, delivered by PR #408 and closed on merge.
+- Issue #291: bot-authored bootstrap:state pending-work index. It is machine-maintained and must not be edited manually.
+
+### Branch inventory and lifecycle
+
+- main and database-channels are protected; preserve both.
+- fix/issue-381-repair-preview-pr-inventory remains while Issue #381's live preview Pages work is open.
+- docs/issue-404-final-live-operational-snapshot is the replacement documentation branch for PR #408 and will be removed automatically when that PR merges.
+- docs/issue-404-refresh-live-operational-snapshot was the superseded PR #405 branch. Its complete documentation content has been copied into this replacement branch; after PR #405 is closed, retire the old ref through Gateway GH-005 and verify it is absent.
+- fix/issue-398-repair-paginated-pr-inventory was deleted through Gateway GH-005 request #14012. Four obsolete unique paths were explicitly discarded: .github/workflows/canonical-database.yml, docs/phdnews/content-write-operations.md, migration/reports/database-acceptance.json, and scripts/phdnews_content_write_request.py; the other four branch-specific paths were preserved on main.
+- fix/issue-398-repair-paginated-pr-inventory-policy was deleted through Gateway GH-005 request #14013. Two obsolete unique paths were explicitly discarded: migration/reports/database-acceptance.json and scripts/check_pr_commits.py; the other nine branch-specific paths were preserved on main.
+- fix/issue-undefined-align-component-compatibility was deleted through Gateway GH-005 request #14014. It was an old main ancestor with zero changed paths and no unique content.
+- The superseded Issue #396 branch was deleted through Gateway request #13951; all five changed paths were verified preserved on main.
+- The generated state index Issue #291 refreshed at 2026-12-23T19:15:16Z. It reported the claimed work items #381 and #404 and unlinked_branches=[]. That snapshot predates replacement PR #408 and is eventually consistent; do not edit it manually.
+
+All three Issue #398/orphan branch deletions were performed through the target-pinned Gateway GH-005 single-ref path and independently read back as HTTP 404. The batch workflow attempt, Gateway Issue #13999, failed during GraphQL preflight with mutation_attempted=false and changed no refs. The configured owner-standing branch-lifecycle policy allowed the supported single-ref rest.refs.delete path, which completed the three deletions without a batch authorization issue.
+
+### Governance and Gateway boundary
+
+Gateway Issue #13977 read the live protect main ruleset (ID 29878840). It is active for refs/heads/main, has current_user_can_bypass=never, and currently contains only deletion and non_fast_forward. It does not require pull requests or status checks.
+
+Issue #402 therefore remains blocked on the installed Mojtaba Repository Automation GitHub App receiving Administration:write for this repository. The available qualification proves administration:read, not write; no ruleset mutation or direct-push test has been attempted. Do not claim required-at-merge enforcement until the rule is changed through Gateway and the complete ruleset is read back.
+
+The target's Gateway consumer pin is version 0.3.3 at immutable source SHA 8b0b156156411db9cc4ba964e71cbe420a0dc75a. GH-005 branch deletion is operational and verified. A separate GH-020 branch-update permission qualification was rejected by the Gateway qualifier because it does not accept the workflows permission key declared by the live GH-020 API contract; no GH-020 mutation was attempted. The stale PR #405 branch was replaced with a fresh branch from main rather than bypassing the Gateway branch-update policy.
+
+### Next execution order
+
+1. Verify PR #408's documentation-only preview check is present and successfully skipped; merge PR #408, verify Issue #404 closes, and verify automatic branch deletion.
+2. Complete Issue #381's live PR preview Pages open/update/close acceptance when the privileged runner can start reliably.
+3. Accumulate 20 genuine warm incremental deployment samples for Issue #392; report p95 only after the threshold is met.
+4. Complete Issue #402 only after the Gateway App has Administration:write and the active ruleset is updated and read back.
