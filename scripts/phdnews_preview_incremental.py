@@ -212,7 +212,7 @@ def build_page_dependencies(records: dict, reverse: dict, families: dict, type_f
 def record_page_fingerprint(identity: str, entry, dependency_ids: list[str], records: dict, config: str, media_fingerprints=None) -> str:
     record, _path, body = entry
     dependency_records = {
-        dep: records[dep][0]
+        dep: {"record": records[dep][0], "body": records[dep][2]}
         for dep in sorted(dependency_ids)
         if dep in records and dep != identity
     }
