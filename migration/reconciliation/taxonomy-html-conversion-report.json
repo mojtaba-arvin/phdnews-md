@@ -460,7 +460,7 @@
     "media_index_path": "migration/mappings/content-media-asset-index.csv",
     "media_index_sha256": "3d5f398220f303dfb30a84630574b1c5f7cad353851cf6eefd97bf296b724271",
     "media_records_dir": "content/media-assets",
-    "media_records_sha256": "f920f77a34e65d27517b57a5b7165bc25c10369c6eead5672b0025bda3ce1003",
+    "media_records_sha256": "3985a59e27b4fd90f72f0513947b5fe63271739c1404f6f23766849a3b07381f",
     "repository": "p1458/phdnews",
     "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
     "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
