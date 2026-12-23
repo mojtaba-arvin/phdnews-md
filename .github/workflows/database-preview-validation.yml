@@ -10,6 +10,7 @@ on:
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
+      - "scripts/phdnews_preview_incremental.py"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
       - "scripts/phdnews_content.py"
@@ -28,7 +29,6 @@ on:
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
       - "scripts/phdnews_preview_families.py"
-      - "Makefile"
       - "Makefile"
       - "migration/assets/legacy/phdnews-m/**"
       - "scripts/phdnews_content.py"
@@ -58,6 +58,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -70,9 +71,42 @@ jobs:
       - name: Install pinned preview dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-preview.txt
 
+      - name: Compute preview cache scope
+        id: cache_scope
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+        run: |
+          if [[ -n "$PR_NUMBER" ]]; then
+            scope="pr-$PR_NUMBER"
+          elif [[ "$GITHUB_REF_NAME" == "main" ]]; then
+            scope="main"
+          else
+            scope="branch-${GITHUB_REF_NAME//\\//-}"
+          fi
+          echo "value=$scope" >> "$GITHUB_OUTPUT"
+
+      - name: Compute preview configuration fingerprint
+        id: preview_config
+        run: |
+          fingerprint="$(python3 scripts/phdnews_preview.py cache-key)"
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+
+      - name: Restore incremental preview cache
+        id: preview_cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-${{ steps.cache_scope.outputs.value }}-${{ steps.preview_config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha || github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-mdp-v2-${{ steps.cache_scope.outputs.value }}-${{ steps.preview_config.outputs.fingerprint }}-
+            ${{ runner.os }}-mdp-v2-main-${{ steps.preview_config.outputs.fingerprint }}-
+
       - name: Render the minimal database preview
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
+          PREVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
         run: |
           set -euo pipefail
           make preview-build | tee "$RUNNER_TEMP/phdnews-preview-result.json"
@@ -94,6 +128,15 @@ jobs:
           done
           echo "noindex_pages=${#pages[@]}" >> "$GITHUB_OUTPUT"
 
+      - name: Save incremental preview cache
+        if: success()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ${{ runner.temp }}/phdnews-preview
+            ${{ runner.temp }}/phdnews-preview-state
+          key: ${{ runner.os }}-mdp-v2-${{ steps.cache_scope.outputs.value }}-${{ steps.preview_config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha || github.sha }}
+
       - name: Report preview build timing
         if: always()
         env:
@@ -112,6 +155,12 @@ jobs:
           result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
           manifest = json.loads((Path(result["state_dir"]) / "manifest.json").read_text())
           print(f"- Renderer wall time: **{result['elapsed_seconds']} s**")
+          print(f"- Build mode: **{result.get('build_mode')}**; cache hit: **{result.get('cache_hit')}**")
+          if result.get("cache_miss_reason"):
+              print(f"- Cache fallback reason: {result['cache_miss_reason']}")
+          print(f"- Pages rendered: **{result.get('pages_rendered', 0)}**; reused: **{result.get('pages_reused', 0)}**; deleted: **{result.get('pages_deleted', 0)}**")
+          print(f"- Output size: **{result.get('output_size_bytes', 0)} bytes**")
+          print(f"- Phase timings: **{result.get('phase_timings', {})}**")
           print(f"- Canonical records: **{result['record_count']}**")
           print(f"- Generated HTML pages: **{result['rendered_html_count']}**")
           print(f"- Media files copied: **{result['copied_media_count']}**")
