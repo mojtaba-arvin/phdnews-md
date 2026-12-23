@@ -55,6 +55,10 @@ class ComponentCompatibilityTests(unittest.TestCase):
                 "github-repository-bootstrap": "0.2.11",
                 "github-agent-gateway": "0.2.0",
             },
+            {
+                "github-repository-bootstrap": "0.2.25",
+                "github-agent-gateway": "0.3.3",
+            },
         ]
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
         self.assertEqual(actual, expected)
@@ -128,11 +132,11 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_manifest_accepts_new_supported_component_pair_with_immutable_commits(self):
         manifest = json.loads(json.dumps(MANIFEST))
         bootstrap = manifest["desired_state"]["components"]["github-repository-bootstrap"]
-        bootstrap["version"] = "0.2.7"
-        bootstrap["commit"] = "73e176bd89e9c6360dbf396d7230e7016e0aac31"
+        bootstrap["version"] = "0.2.25"
+        bootstrap["commit"] = "7d5c3fd57d4207b34ccaf002ae3140508101d24c"
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
-        gateway["version"] = "0.2.0"
-        gateway["commit"] = "3a4c433942f0f35d253efb3114a7ec351d3f075b"
+        gateway["version"] = "0.3.3"
+        gateway["commit"] = "8b0b156156411db9cc4ba964e71cbe420a0dc75a"
         gateway["contracts"]["task_workflow_normalized_sha1"] = "d785de3bae92c46763cdb5890e0360d54d39caf1"
         self.assertEqual(validate_manifest_compatibility(manifest, MATRIX), [])
 
