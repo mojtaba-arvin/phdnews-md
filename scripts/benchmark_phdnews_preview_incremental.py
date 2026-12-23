@@ -36,29 +36,29 @@ def main():
     )
     relative_path = entry[1].relative_to(preview.ROOT).as_posix()
     schema = json.loads((preview.ROOT / "schemas/phdnews/block-v1.schema.json").read_text(encoding="utf-8"))
-    validation = preview.validate_loaded_records(records)
-
     durations = []
     rendered_counts = []
     reused_counts = []
     with tempfile.TemporaryDirectory(prefix="mdp-incremental-benchmark-") as directory:
         out = Path(directory) / "preview"
-        current = records
         baseline_sha = hashlib.sha1(b"mdp-benchmark-baseline").hexdigest()
         baseline_started = time.perf_counter()
         baseline = preview.build_site(
-            current, preview.ROOT, out, baseline_sha, schema, validation,
-            changed_paths=None,
+            records, preview.ROOT, out, baseline_sha, schema,
+            preview.validate_loaded_records(records), changed_paths=None,
         )
         baseline_seconds = round(time.perf_counter() - baseline_started, 4)
 
         for index in range(1, runs + 1):
-            updated = copy.deepcopy(current)
+            started = time.perf_counter()
+            updated, errors = phdnews_content.load_dataset()
+            if errors:
+                raise SystemExit("canonical dataset cannot be benchmarked: " + "; ".join(errors[:10]))
             record, path, body = updated[identity]
             record["title"] = f"{record.get('title') or identity} · incremental benchmark {index}"
             updated[identity] = (record, path, body)
+            validation = preview.validate_loaded_records(updated)
             source_sha = hashlib.sha1(f"mdp-benchmark-{index}".encode("utf-8")).hexdigest()
-            started = time.perf_counter()
             result = preview.build_site(
                 updated, preview.ROOT, out, source_sha, schema, validation,
                 changed_paths=[relative_path],
@@ -71,7 +71,6 @@ def main():
             durations.append(elapsed)
             rendered_counts.append(result["pages_rendered"])
             reused_counts.append(result["pages_reused"])
-            current = updated
 
     ordered = sorted(durations)
     p95 = ordered[max(0, math.ceil(0.95 * len(ordered)) - 1)]
