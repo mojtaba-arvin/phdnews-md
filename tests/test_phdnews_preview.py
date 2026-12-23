@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 
 from scripts import phdnews_preview as preview
+from scripts import phdnews_preview_families as families
 
 
 def fixtures():
@@ -162,8 +163,177 @@ class PreviewRendererTests(unittest.TestCase):
         self.assertFalse((self.out / "data/manifest.json").exists())
 
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_all_canonical_records_have_a_stable_preview_route(self):
+        records, errors = preview.phdnews_content.load_dataset()
+        self.assertEqual(errors, [])
+        self.assertGreater(len(records), 900)
+        routes = [preview.route(entry[0]) for entry in records.values()]
+        self.assertEqual(len(routes), len(set(routes)))
+        self.assertTrue(all(route.name == "index.html" for route in routes))
+
+    def test_pinned_icon_font_license_and_cmap_are_verified(self):
+        records, errors = preview.phdnews_content.load_dataset()
+        self.assertEqual(errors, [])
+        warnings = []
+        output = self.root / "icon-output"
+        context = families.copy_icon_font(preview.ROOT, output, records, warnings)
+        icon_count = sum(1 for entry in records.values() if entry[0].get("type") == "icon")
+        self.assertTrue(context["font_ready"], warnings)
+        self.assertEqual(len(context["valid_icons"]), icon_count)
+        self.assertTrue((output / "assets/fonts/phdnews-icons/ico.woff2").is_file())
+        self.assertIn("MIT License", (output / "assets/fonts/phdnews-icons/LICENSE").read_text())
+
+    def test_menu_tree_preserves_parent_order_and_resolves_typed_destination(self):
+        menu = {
+            "id": "menu:footer", "type": "menu", "name": "Footer", "location": "footer", "locale": "fa",
+            "items": [
+                {"id": "menu_item:parent", "label": "والد", "position": 0,
+                 "destination": {"kind": "internal", "target_id": "page:home", "target_type": "page_definition", "anchor": "بخش"}},
+                {"id": "menu_item:child", "label": "فرزند", "position": 0, "parent_id": "menu_item:parent",
+                 "action": {"kind": "scroll_to_top"}},
+            ],
+        }
+        page = {"id": "page:home", "type": "page_definition", "route": "/"}
+        records = {
+            "menu:footer": (menu, Path("menu.md"), ""),
+            "page:home": (page, Path("home.md"), ""),
+        }
+        warnings = []
+        current = PurePosixPath("menus/footer/index.html")
+        result = families.render_special_record(menu, "menu:footer", current, records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertLess(result.index("والد"), result.index("فرزند"))
+        self.assertIn("../../pages/home/index.html#%D8%A8%D8%AE%D8%B4", result)
+        self.assertIn("Action (not executed)", result)
+        self.assertNotIn("<script>", result)
+        self.assertEqual(warnings, [])
+
+    def test_menu_unsafe_external_url_is_not_rendered_as_link(self):
+        menu = {
+            "id": "menu:unsafe", "type": "menu", "name": "Unsafe", "items": [
+                {"id": "menu_item:unsafe", "label": "Unsafe", "position": 0,
+                 "destination": {"kind": "external", "url": "javascript:alert(1)"}}
+            ],
+        }
+        records = {"menu:unsafe": (menu, Path("menu.md"), "")}
+        warnings = []
+        result = families.render_special_record(menu, "menu:unsafe", PurePosixPath("menus/unsafe/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertNotIn('href="javascript:', result)
+        self.assertTrue(any("unsafe" in warning.lower() for warning in warnings))
+
+    def test_page_definition_component_declarations_are_inspectable(self):
+        component = {"id": "component_definition:hero", "type": "component_definition", "component_version": 1, "renderer_key": "hero.banner", "props_schema": {"type": "object"}}
+        page = {
+            "id": "page:home", "type": "page_definition", "route": "/",
+            "component_instances": [{"component_id": "component_definition:hero", "position": 0, "region": "main", "props": {"heading": "سلام"}}],
+        }
+        records = {
+            "page:home": (page, Path("home.md"), ""),
+            "component_definition:hero": (component, Path("hero.md"), ""),
+        }
+        warnings = []
+        result = families.render_special_record(page, "page:home", PurePosixPath("pages/home/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertIn("hero.banner", result)
+        self.assertIn("سلام", result)
+        self.assertIn("../../component-definitions/hero/index.html", result)
+        self.assertEqual(warnings, [])
+
+    def test_relationship_record_displays_both_typed_endpoints(self):
+        relationship = {
+            "id": "relationship:r1", "type": "relationship", "relationship_type": "categorizes",
+            "from": {"id": "article:a1", "type": "article"},
+            "to": {"id": "category:c1", "type": "category"},
+            "role": "primary",
+        }
+        records = dict(self.records)
+        records["relationship:r1"] = (relationship, Path("r1.md"), "")
+        warnings = []
+        result = families.render_special_record(relationship, "relationship:r1", PurePosixPath("relationships/r1/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertIn("../../articles/a1/index.html", result)
+        self.assertIn("../../categories/c1/index.html", result)
+        self.assertIn("categorizes", result)
+        self.assertEqual(warnings, [])
+
+    def test_creative_html_is_escaped_and_placement_is_metadata_only(self):
+        creative = {"id": "creative:c1", "type": "creative", "creative_kind": "html", "html": "<script>alert(1)</script>"}
+        records = {"creative:c1": (creative, Path("creative.md"), "")}
+        warnings = []
+        result = families.render_special_record(creative, "creative:c1", PurePosixPath("ad-creatives/c1/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertNotIn("<script>", result)
+        self.assertIn("&lt;script&gt;", result)
+        self.assertTrue(any("escaped source" in warning for warning in warnings))
+
+    def test_family_index_shows_menu_and_icon_metadata(self):
+        menu = {"id": "menu:footer", "type": "menu", "name": "Footer", "location": "footer", "items": [{"id": "menu_item:one"}]}
+        entries = [("menu:footer", menu)]
+        result = families.render_family_index("menus", entries, PurePosixPath("menus/index.html"), {"menu:footer": (menu, Path("menu.md"), "")}, preview.route, preview.rel, preview.title, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, [])
+        self.assertIn("footer", result)
+        self.assertIn("1 items", result)
+
+
+    def test_menu_action_references_are_linked_without_execution(self):
+        menu = {"id": "menu:actions", "type": "menu", "name": "Actions", "items": [
+            {"id": "menu_item:newsletter", "label": "خبرنامه", "position": 0,
+             "action": {"kind": "open_modal", "setting_id": "site_setting:instagram",
+                        "media_ids": ["media_asset:m1"]}}
+        ]}
+        setting = {"id": "site_setting:instagram", "type": "site_setting", "key": "instagram", "value": "https://example.com"}
+        records = dict(self.records)
+        records["menu:actions"] = (menu, Path("menu.md"), "")
+        records["site_setting:instagram"] = (setting, Path("instagram.md"), "")
+        warnings = []
+        result = families.render_special_record(menu, "menu:actions", PurePosixPath("menus/actions/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertIn("../../site-settings/instagram/index.html", result)
+        self.assertIn("../../media/m1/index.html", result)
+        self.assertIn("Action (not executed)", result)
+        self.assertNotIn("<button", result)
+        self.assertEqual(warnings, [])
+
+    def test_creative_relative_destination_is_not_linked_to_live_site(self):
+        creative = {"id": "creative:relative", "type": "creative", "creative_kind": "native", "destination_url": "/shared/example/"}
+        result = families.render_special_record(creative, "creative:relative", PurePosixPath("ad-creatives/relative/index.html"), {"creative:relative": (creative, Path("creative.md"), "")}, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, [])
+        self.assertIn("Legacy route", result)
+        self.assertIn("<code dir=\"ltr\">/shared/example/</code>", result)
+        self.assertNotIn('href="/shared/example/"', result)
+
+    def test_theme_and_responsive_contract_link_design_tokens(self):
+        token = {"id": "design_token:breakpoint.max-width-1120px", "type": "design_token", "token_name": "breakpoint.max-width-1120px", "value": "1120px"}
+        theme = {"id": "theme:legacy-default", "type": "theme", "mode": "unknown", "token_values": [{"token_id": token["id"], "value": "1120px"}]}
+        responsive = {"id": "responsive_contract:navigation", "type": "responsive_contract", "scope": "navigation", "breakpoint_ids": [token["id"]], "rules": [{"id": "nav-1", "state": "documented_behavior", "query": "max-width: 1120px", "source_path": "legacy.scss", "line_start": 1, "line_end": 2, "description": "navigation collapses", "breakpoint_ids": [token["id"]]}]}
+        records = {token["id"]: (token, Path("token.md"), ""), theme["id"]: (theme, Path("theme.md"), ""), responsive["id"]: (responsive, Path("responsive.md"), "")}
+        warnings = []
+        theme_html = families.render_special_record(theme, theme["id"], PurePosixPath("themes/legacy-default/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        responsive_html = families.render_special_record(responsive, responsive["id"], PurePosixPath("responsive-contracts/navigation/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, warnings)
+        self.assertIn("../../design-tokens/breakpoint.max-width-1120px/index.html", theme_html)
+        self.assertIn("../../design-tokens/breakpoint.max-width-1120px/index.html", responsive_html)
+        self.assertIn("navigation collapses", responsive_html)
+        self.assertEqual(warnings, [])
+
+    def test_site_setting_value_is_escaped(self):
+        setting = {"id": "site_setting:snippet", "type": "site_setting", "key": "snippet", "value_type": "html", "value": "<script>alert(1)</script>", "scope": "global", "status": "active"}
+        result = families.render_special_record(setting, setting["id"], PurePosixPath("site-settings/snippet/index.html"), {setting["id"]: (setting, Path("setting.md"), "")}, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, [])
+        self.assertNotIn("<script>", result)
+        self.assertIn("&lt;script&gt;", result)
+
+    def test_placement_links_creatives_and_keeps_runtime_inert(self):
+        creative = {"id": "creative:c1", "type": "creative", "creative_kind": "native"}
+        placement = {"id": "placement:p1", "type": "placement", "slot_key": "AP-001", "status": "active", "position": 0, "page_scope": {"context": "topics-widget"}, "visibility_conditions": {"source_status": "active"}, "creative_ids": ["creative:c1"]}
+        records = {"creative:c1": (creative, Path("creative.md"), ""), "placement:p1": (placement, Path("placement.md"), "")}
+        result = families.render_special_record(placement, "placement:p1", PurePosixPath("ad-placements/p1/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, {"font_ready": False, "valid_icons": set(), "semantic_keys": {}}, [])
+        self.assertIn("../../ad-creatives/c1/index.html", result)
+        self.assertIn("topics-widget", result)
+        self.assertIn("metadata only", result)
+
+
+    def test_icon_map_renders_semantic_key_and_linked_glyph(self):
+        icon = {"id": "icon:i-rb", "type": "icon", "name": "i-rb", "glyph": "●", "legacy": {"codepoint": "\\e801"}}
+        icon_map = {"id": "icon_map:legacy-css-font", "type": "icon_map", "mappings": [{"semantic_key": "brand.rubika", "icon_id": "icon:i-rb", "context": "social"}]}
+        records = {"icon:i-rb": (icon, Path("icon.md"), ""), "icon_map:legacy-css-font": (icon_map, Path("map.md"), "")}
+        context = {"font_ready": True, "valid_icons": {"icon:i-rb"}, "semantic_keys": {"icon:i-rb": ["brand.rubika"]}}
+        result = families.render_special_record(icon_map, icon_map["id"], PurePosixPath("icon-maps/legacy-css-font/index.html"), records, preview.route, preview.rel, preview.title, preview.safe_link, context, [])
+        self.assertIn("brand.rubika", result)
+        self.assertIn("../../icons/i-rb/index.html", result)
+        self.assertIn('class="phdnews-icon"', result)
+
 
     def test_task_v1_build_bootstraps_preview_dependencies_only_once(self):
         build = subprocess.run(
@@ -188,3 +358,8 @@ if __name__ == "__main__":
         )
         self.assertNotIn("pip install", preview_build.stdout)
         self.assertIn("python3 scripts/phdnews_preview.py build", preview_build.stdout)
+
+
+
+if __name__ == "__main__":
+    unittest.main()

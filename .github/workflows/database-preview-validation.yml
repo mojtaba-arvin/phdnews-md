@@ -9,6 +9,9 @@ on:
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
+      - "scripts/phdnews_preview_families.py"
+      - "Makefile"
+      - "migration/assets/legacy/phdnews-m/**"
       - "scripts/phdnews_content.py"
       - "scripts/content_security.py"
       - "schemas/phdnews/**"
@@ -24,6 +27,10 @@ on:
       - ".github/workflows/canonical-database.yml"
       - "requirements-preview.txt"
       - "scripts/phdnews_preview.py"
+      - "scripts/phdnews_preview_families.py"
+      - "Makefile"
+      - "Makefile"
+      - "migration/assets/legacy/phdnews-m/**"
       - "scripts/phdnews_content.py"
       - "scripts/content_security.py"
       - "schemas/phdnews/**"
@@ -66,12 +73,16 @@ jobs:
       - name: Render the minimal database preview
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
-        run: make preview-build
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/phdnews_preview.py build --source-sha "$SOURCE_SHA" --output-dir "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/phdnews-preview-result.json"
 
       - name: Test preview renderer
         run: python -m unittest discover -s tests -p test_phdnews_preview.py -v
 
       - name: Verify generated HTML has noindex
+        id: noindex_audit
         env:
           PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
         run: |
@@ -82,11 +93,38 @@ jobs:
           for page in "${pages[@]}"; do
             grep -Fq '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">' "$page"
           done
+          echo "noindex_pages=${#pages[@]}" >> "$GITHUB_OUTPUT"
 
       - name: Report preview build timing
         if: always()
+        env:
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/phdnews-preview
         run: |
           {
-            echo "Preview validation uses an independent, path-filtered workflow."
+            echo "## Minimal database preview build"
             echo "Source SHA: ${{ github.event.pull_request.head.sha || github.sha }}"
+            echo "Noindex audit: ${{ steps.noindex_audit.outcome }} (${{ steps.noindex_audit.outputs.noindex_pages || 0 }} pages)"
           } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f "$RUNNER_TEMP/phdnews-preview-result.json" ]]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
+          manifest = json.loads((Path(result["state_dir"]) / "manifest.json").read_text())
+          print(f"- Renderer wall time: **{result['elapsed_seconds']} s**")
+          print(f"- Canonical records: **{result['record_count']}**")
+          print(f"- Generated HTML pages: **{result['rendered_html_count']}**")
+          print(f"- Media files copied: **{result['copied_media_count']}**")
+          print(f"- Warnings: **{result['warning_count']}**")
+          icon = result.get("icon_font") or {}
+          print(f"- Icon font verified: **{icon.get('ready')}**; valid glyphs: **{icon.get('valid_icon_count', 0)}**")
+          print()
+          print("| Record family | Records |")
+          print("|---|---:|")
+          for family, count in sorted(manifest["record_counts"].items()):
+              print(f"| {family} | {count} |")
+          PY
+          else
+            echo "Build metrics unavailable because the renderer did not complete." >> "$GITHUB_STEP_SUMMARY"
+          fi

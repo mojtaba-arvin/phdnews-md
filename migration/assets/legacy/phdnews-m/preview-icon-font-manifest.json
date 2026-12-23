@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "font_family": "PhDNewsIcons",
+  "source": {
+    "repository": "phdnews/m",
+    "commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+    "woff2_path": "docs/f/ico-v1/ico.woff2",
+    "woff2_git_blob_sha1": "97ad35c6a1628687fe60a0a78e89c02af220887d",
+    "ttf_path": "docs/f/ico-v1/ico.ttf",
+    "ttf_git_blob_sha1": "5a3a8e8af2d9612d5dc3102aeaeae2bcbd5138ec",
+    "license_path": "LICENSE",
+    "license_name": "MIT",
+    "license_copyright": "Copyright (c) 2021 phdnews"
+  },
+  "local": {
+    "woff2_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.woff2",
+    "ttf_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.ttf",
+    "license_path": "migration/assets/legacy/phdnews-m/LICENSE",
+    "manifest_path": "migration/assets/legacy/phdnews-m/preview-icon-font-manifest.json"
+  },
+  "scope_note": "The exact pinned upstream repository commit is MIT-licensed. This preview-only allowlist applies only to these digest-verified icon-font files; it does not change the media record's rights metadata or authorize copying other assets."
+}
