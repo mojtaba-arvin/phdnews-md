@@ -170,6 +170,14 @@ class PreviewRendererTests(unittest.TestCase):
         routes = [preview.route(entry[0]) for entry in records.values()]
         self.assertEqual(len(routes), len(set(routes)))
         self.assertTrue(all(route.name == "index.html" for route in routes))
+        family_counts = {
+            family: sum(1 for entry in records.values() if entry[0].get("type") in kinds)
+            for family, kinds in preview.FAMILIES.items()
+        }
+        unknown = {entry[0].get("type") for entry in records.values()} - set(preview.TYPE_FAMILY)
+        if unknown:
+            family_counts["other-records"] = sum(1 for entry in records.values() if entry[0].get("type") in unknown)
+        self.assertEqual(sum(family_counts.values()), len(records))
 
     def test_pinned_icon_font_license_and_cmap_are_verified(self):
         records, errors = preview.phdnews_content.load_dataset()
@@ -325,7 +333,7 @@ class PreviewRendererTests(unittest.TestCase):
 
 
     def test_icon_map_renders_semantic_key_and_linked_glyph(self):
-        icon = {"id": "icon:i-rb", "type": "icon", "name": "i-rb", "glyph": "●", "legacy": {"codepoint": "\\e801"}}
+        icon = {"id": "icon:i-rb", "type": "icon", "name": "i-rb", "glyph": "\\ue801", "legacy": {"codepoint": "\\e801"}}
         icon_map = {"id": "icon_map:legacy-css-font", "type": "icon_map", "mappings": [{"semantic_key": "brand.rubika", "icon_id": "icon:i-rb", "context": "social"}]}
         records = {"icon:i-rb": (icon, Path("icon.md"), ""), "icon_map:legacy-css-font": (icon_map, Path("map.md"), "")}
         context = {"font_ready": True, "valid_icons": {"icon:i-rb"}, "semantic_keys": {"icon:i-rb": ["brand.rubika"]}}
