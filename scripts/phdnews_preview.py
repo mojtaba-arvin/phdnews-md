@@ -612,8 +612,9 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
     counts = {family: sum(1 for e in records.values() if e[0].get("type") in kinds) for family, kinds in families.items()}
     if sum(counts.values()) != len(records):
         warnings.append(f"record family coverage mismatch: {sum(counts.values())} of {len(records)} records are assigned to a preview family")
-    diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in sorted(set(warnings)))
-    diagnostic_body = f"<h1>Render diagnostics</h1><p>{len(set(warnings))} warning(s)</p>" + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
+    warning_list = sorted(set(warnings))
+    diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in warning_list)
+    diagnostic_body = f"<h1>Render diagnostics</h1><p>{len(warning_list)} warning(s)</p>" + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
     write_page(out, PurePosixPath("diagnostics/index.html"), document("Render diagnostics", "en", diagnostic_body, PurePosixPath("diagnostics/index.html"), source_sha))
     rendered.append(PurePosixPath("diagnostics/index.html"))
     (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8", newline="\n")
@@ -635,14 +636,14 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
         "record_count": len(records), "record_counts": counts,
         "rendered_html_count": len(html_files), "elapsed_seconds": elapsed_seconds,
         "copied_media_count": len(copied), "icon_font": icon_manifest,
-        "warning_count": len(set(warnings)), "pages": pages,
+        "warning_count": len(warning_list), "warnings": warning_list, "pages": pages,
     }
     (state_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {
         "source_sha": source_sha, "record_count": len(records),
         "rendered_html_count": len(html_files), "record_counts": counts,
         "copied_media_count": len(copied), "icon_font": icon_manifest,
-        "warning_count": len(set(warnings)), "state_dir": str(state_dir),
+        "warning_count": len(warning_list), "warnings": warning_list, "state_dir": str(state_dir),
         "elapsed_seconds": elapsed_seconds,
     }
 
