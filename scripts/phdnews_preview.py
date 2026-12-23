@@ -931,6 +931,7 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
         "cache_hit": cache_hit,
         "cache_miss_reason": cache_miss_reason if not cache_hit else None,
         "changed_paths_available": changed_paths is not None,
+        "changed_paths_available": changed_paths is not None,
         "changed_paths": sorted(changed_paths or []),
         "pages_rendered": len(rendered_paths),
         "pages_reused": len(reused_paths),
