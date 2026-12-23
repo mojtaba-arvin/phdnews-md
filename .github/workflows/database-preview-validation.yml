@@ -164,8 +164,17 @@ jobs:
           import json
           import os
           from pathlib import Path
-          result = json.loads((Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json").read_text())
-          manifest = json.loads((Path(result["state_dir"]) / "manifest.json").read_text())
+          result_path = Path(os.environ["RUNNER_TEMP"]) / "phdnews-preview-result.json"
+          try:
+              result = json.loads(result_path.read_text(encoding="utf-8"))
+          except (OSError, ValueError):
+              print("- Renderer metrics unavailable (result JSON could not be read).")
+              raise SystemExit(0)
+          manifest_path = Path(result.get("state_dir", "")) / "manifest.json"
+          try:
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+          except (OSError, ValueError):
+              manifest = {}
           print(f"- Renderer wall time: **{result['elapsed_seconds']} s**")
           print(f"- Build mode: **{result.get('build_mode')}**; cache hit: **{result.get('cache_hit')}**")
           if result.get("cache_miss_reason"):
@@ -197,7 +206,7 @@ jobs:
           print()
           print("| Record family | Records |")
           print("|---|---:|")
-          for family, count in sorted(manifest["record_counts"].items()):
+          for family, count in sorted((manifest.get("record_counts") or {}).items()):
               print(f"| {family} | {count} |")
           PY
           else
