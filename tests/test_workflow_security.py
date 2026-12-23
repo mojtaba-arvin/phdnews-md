@@ -21,7 +21,7 @@ class WorkflowSecurityTests(unittest.TestCase):
             action_lines = [line for line in content.splitlines() if re.match(r"\s*-?\s*uses:", line)]
             with self.subTest(workflow=path.name):
                 for line in action_lines:
-                    self.assertRegex(line.strip(), r"^-?\s*uses:\s+[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}\s*$")
+                    self.assertRegex(line.strip(), r"^-?\s*uses:\s+[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}\s*$")
 
     def test_policy_workflow_uses_read_only_token_and_pinned_actions(self):
         content = (ROOT / ".github/workflows/policy.yml").read_text(encoding="utf-8")
