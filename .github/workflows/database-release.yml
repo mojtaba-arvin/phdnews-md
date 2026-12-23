@@ -15,6 +15,7 @@ on:
       - "tests/test_phdnews_release.py"
       - "tests/test_phdnews_consumer.py"
       - "Makefile"
+      - "requirements-test.txt"
   push:
     branches: [main]
     paths:
@@ -28,6 +29,7 @@ on:
       - "tests/test_phdnews_consumer.py"
       - ".github/workflows/database-release.yml"
       - "Makefile"
+      - "requirements-test.txt"
   workflow_dispatch:
     inputs:
       operation:

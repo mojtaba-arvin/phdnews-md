@@ -1,4 +1,3 @@
-jsonschema==4.26.0
-PyYAML==6.0.3
+-r requirements-preview.txt
 fonttools==4.69.1
 Pillow==13.0.0
