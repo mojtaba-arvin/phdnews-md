@@ -175,6 +175,10 @@ jobs:
               manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
           except (OSError, ValueError):
               manifest = {}
+          print(f"- Source SHA: **{result.get('source_sha')}**")
+          print(f"- Changed-path data available: **{result.get('changed_paths_available')}**")
+          changed_paths = result.get("changed_paths") or []
+          print(f"- Changed paths ({len(changed_paths)}): **{changed_paths[:20]}**")
           print(f"- Renderer wall time: **{result['elapsed_seconds']} s**")
           print(f"- Build mode: **{result.get('build_mode')}**; cache hit: **{result.get('cache_hit')}**")
           if result.get("cache_miss_reason"):
