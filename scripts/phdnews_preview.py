@@ -564,6 +564,57 @@ def write_page(out, relative, content):
     path.write_text(content, encoding="utf-8", newline="\n")
 
 
+def media_asset_fingerprints(records, root):
+    fingerprints = {}
+    allowed_mime = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
+    for identity, (record, _path, _body) in records.items():
+        if record.get("type") != "media_asset":
+            continue
+        permission = (record.get("rights") or {}).get("permission_status")
+        if record.get("media_type") != "image":
+            fingerprints[identity] = {"mode": "metadata-only"}
+            continue
+        if permission not in {"verified", "not_applicable"}:
+            fingerprints[identity] = {"mode": "omitted", "permission": permission or "missing"}
+            continue
+        variant = chosen_variant(record)
+        asset_path = variant.get("asset_path")
+        try:
+            source = checked_path(root, asset_path)
+        except PreviewError:
+            fingerprints[identity] = {"mode": "missing", "asset_path": asset_path}
+            continue
+        ext = source.suffix.lower()
+        mime = variant.get("mime_type") or record.get("mime_type") or mimetypes.guess_type(source.name)[0]
+        if ext not in IMAGE_EXTENSIONS or mime not in allowed_mime:
+            fingerprints[identity] = {"mode": "invalid", "reason": "unsupported-format", "asset_path": asset_path}
+            continue
+        data = source.read_bytes()
+        expected_size = variant.get("byte_size")
+        same_asset = asset_path == record.get("asset_path")
+        expected_sha = variant.get("sha256") or (record.get("sha256") if same_asset else None)
+        expected_blob = variant.get("git_blob_sha1") or (record.get("git_blob_sha1") if same_asset else None)
+        if expected_size is not None and len(data) != expected_size:
+            fingerprints[identity] = {"mode": "invalid", "reason": "byte-size-mismatch", "asset_path": asset_path}
+            continue
+        if expected_sha and hashlib.sha256(data).hexdigest() != expected_sha:
+            fingerprints[identity] = {"mode": "invalid", "reason": "sha256-mismatch", "asset_path": asset_path}
+            continue
+        blob_sha = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+        if expected_blob and blob_sha != expected_blob:
+            fingerprints[identity] = {"mode": "invalid", "reason": "git-blob-mismatch", "asset_path": asset_path}
+            continue
+        fingerprints[identity] = {
+            "mode": "copied",
+            "asset_path": asset_path,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "byte_size": len(data),
+            "mime_type": mime,
+            "output_path": f"assets/media/{suffix(identity)}{ext}",
+        }
+    return fingerprints
+
+
 def build_site(records, root, out, source_sha, block_schema, initial_warnings=None, changed_paths=None, force_full_reason=None):
     started = time.perf_counter()
     out = Path(out)
