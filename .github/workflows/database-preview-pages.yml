@@ -428,6 +428,7 @@ jobs:
 
           repo = os.environ["GITHUB_REPOSITORY"]
           token = os.environ["GH_TOKEN"]
+          renderer_version = os.environ["RENDERER_VERSION"]
           directory = Path(os.environ["METRICS_DIR"])
           directory.mkdir(parents=True, exist_ok=True)
           current = Path(os.environ["CURRENT_METRICS"])
@@ -447,12 +448,14 @@ jobs:
                   break
               candidates = sorted(
                   (item for item in artifacts
-                   if item.get("name", "").startswith("mdp-deploy-metrics-") and not item.get("expired")),
+                   if item.get("name", "").startswith("mdp-deploy-metrics-")
+                   and renderer_version in item.get("name", "")
+                   and not item.get("expired")),
                   key=lambda item: item.get("created_at", ""),
                   reverse=True,
               )
               for artifact in candidates:
-                  if downloaded >= 60:
+                  if downloaded >= 40:
                       break
                   archive = artifact.get("archive_download_url")
                   if not archive:
@@ -461,7 +464,7 @@ jobs:
                       req = urllib.request.Request(
                           archive, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
                       )
-                      with urllib.request.urlopen(req, timeout=20) as response:
+                      with urllib.request.urlopen(req, timeout=10) as response:
                           payload = response.read()
                       with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
                           member = next(
@@ -478,7 +481,7 @@ jobs:
                       downloaded += 1
                   except (OSError, ValueError, KeyError, zipfile.BadZipFile, urllib.error.URLError):
                       continue
-              if len(artifacts) < 100 or downloaded >= 60:
+              if len(artifacts) < 100 or downloaded >= 40:
                   break
           print(f"Retrieved {downloaded} historical deployment metric artifacts.")
           PY
@@ -501,7 +504,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mdp-deploy-metrics-${{ github.run_id }}
+          name: mdp-deploy-metrics-${{ needs.build.outputs.renderer_version }}-${{ github.run_id }}
           path: ${{ runner.temp }}/phdnews-deployment-metrics.json
           if-no-files-found: error
           retention-days: 90
