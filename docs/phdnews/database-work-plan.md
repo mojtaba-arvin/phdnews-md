@@ -258,6 +258,10 @@ Issue #406 is complete. The unprivileged Minimal database preview validation wor
 - The existing push path filter remains in place, and the Repository Policy workflow parses the validation workflow YAML.
 
 PR #407's exact head  ed5ef73fe10bf7e62caac0418934802e410831c5 passed:
+
+PR #408 documentation-only evidence: head ff68d7029a9d075d37c4f3a19835dbc5f6c58a88; scope run 51417085058 reported changed_path_count=1, relevant_path_count=0, run_preview=false; exact check-run preview=skipped and Preview validation scope=success. Repository Policy / PR gate and Canonical Markdown Database / build passed (runs 51417084845 and 51417084830).
+
+
 - Repository Policy / PR gate: run 51414579014.
 - Canonical Markdown Database / build: run 51414578725.
 - Minimal database preview validation / preview: run 51414578735.
@@ -270,7 +274,7 @@ Post-merge main validation on SHA 4223076cf555179643ec344b49bd8dabe5179dca:
 - Minimal database preview Pages deployment: run 51416049245, success.
 - The main Pages deployment reported cache_hit=false and changed_path_count=5. This is a cache-miss/full build and is not a warm incremental sample for Issue #392.
 
-The first documentation-only probe, PR #405, did not execute the new preview workflow after the base branch was updated because its head branch still carried the old workflow definition. Its branch is therefore being superseded by a fresh documentation branch created from the current main. PR #408 is the documentation-only probe for the stable skipped-preview contract; its exact check result will be recorded after CI.
+The first documentation-only probe, PR #405, did not execute the new preview workflow after the base branch was updated because its head branch still carried the old workflow definition. Its branch is therefore being superseded by a fresh documentation branch created from the current main. PR #408 is the documentation-only proof: preview scope run 51417085058 succeeded with one changed path, zero relevant paths, and run_preview=false. Its exact preview check context is present with conclusion skipped; Preview validation scope is success. PR gate and build also passed on this head.
 
 ### PR-specific Pages publication lifecycle
 
@@ -296,14 +300,14 @@ These runs ended with startup_failure and zero jobs; they are pre-job runner-sta
 - main and database-channels are protected; preserve both.
 - fix/issue-381-repair-preview-pr-inventory remains while Issue #381's live preview Pages work is open.
 - docs/issue-404-final-live-operational-snapshot is the replacement documentation branch for PR #408 and will be removed automatically when that PR merges.
-- docs/issue-404-refresh-live-operational-snapshot was the superseded PR #405 branch. Its complete documentation content has been copied into this replacement branch; after PR #405 is closed, retire the old ref through Gateway GH-005 and verify it is absent.
+- docs/issue-404-refresh-live-operational-snapshot is the superseded PR #405 branch. Its document is preserved in this PR, but Gateway GH-005 request #14066 rejected deletion before mutation (BRANCH_CONTENT_NOT_PRESERVED) because the unique tree content is not yet on default. Merge PR #408 first, then retry GH-005 with the post-merge main SHA and verify the old ref is absent; do not discard unique content.
 - fix/issue-398-repair-paginated-pr-inventory was deleted through Gateway GH-005 request #14012. Four obsolete unique paths were explicitly discarded: .github/workflows/canonical-database.yml, docs/phdnews/content-write-operations.md, migration/reports/database-acceptance.json, and scripts/phdnews_content_write_request.py; the other four branch-specific paths were preserved on main.
 - fix/issue-398-repair-paginated-pr-inventory-policy was deleted through Gateway GH-005 request #14013. Two obsolete unique paths were explicitly discarded: migration/reports/database-acceptance.json and scripts/check_pr_commits.py; the other nine branch-specific paths were preserved on main.
 - fix/issue-undefined-align-component-compatibility was deleted through Gateway GH-005 request #14014. It was an old main ancestor with zero changed paths and no unique content.
 - The superseded Issue #396 branch was deleted through Gateway request #13951; all five changed paths were verified preserved on main.
-- The generated state index Issue #291 refreshed at 2026-12-23T19:15:16Z. It reported the claimed work items #381 and #404 and unlinked_branches=[]. That snapshot predates replacement PR #408 and is eventually consistent; do not edit it manually.
+- The generated state index Issue #291 refreshed at 2026-12-23T19:21:46Z. It reports active Issues #381 and #404, PR #408 open, and unlinked_branches=[]. It also lists both the old PR #405 branch and replacement PR #408 branch under Issue #404 and marks the relationship ambiguous until the old ref is deleted. This is expected after GH-005 request #14066 was rejected before mutation; the index is machine-maintained and must not be edited manually.
 
-All three Issue #398/orphan branch deletions were performed through the target-pinned Gateway GH-005 single-ref path and independently read back as HTTP 404. The batch workflow attempt, Gateway Issue #13999, failed during GraphQL preflight with mutation_attempted=false and changed no refs. The configured owner-standing branch-lifecycle policy allowed the supported single-ref rest.refs.delete path, which completed the three deletions without a batch authorization issue.
+All three Issue #398/orphan branch deletions were performed through the target-pinned Gateway GH-005 single-ref path and independently read back as HTTP 404. The batch workflow attempt, Gateway Issue #13999, failed during GraphQL preflight with mutation_attempted=false and changed no refs. The configured owner-standing branch-lifecycle policy allowed the supported single-ref rest.refs.delete path, which completed the three deletions without a batch authorization issue. Later GH-005 request #14066 for the superseded PR #405 branch was rejected with BRANCH_CONTENT_NOT_PRESERVED before mutation because the replacement content was on a PR branch rather than default. Retry only after PR #408 merges and the document is present on main.
 
 ### Governance and Gateway boundary
 
@@ -315,7 +319,7 @@ The target's Gateway consumer pin is version 0.3.3 at immutable source SHA 8b0b1
 
 ### Next execution order
 
-1. Verify PR #408's documentation-only preview check is present and successfully skipped; merge PR #408, verify Issue #404 closes, and verify automatic branch deletion.
+1. Merge PR #408 after its checks pass; this puts the preserved snapshot on main and closes Issue #404. Then retry Gateway GH-005 for the old PR #405 branch using the new default SHA, verify the ref is absent, and confirm PR #408's automatic branch deletion.
 2. Complete Issue #381's live PR preview Pages open/update/close acceptance when the privileged runner can start reliably.
 3. Accumulate 20 genuine warm incremental deployment samples for Issue #392; report p95 only after the threshold is met.
 4. Complete Issue #402 only after the Gateway App has Administration:write and the active ruleset is updated and read back.
