@@ -1,19 +1,19 @@
 {
   "artifact": {
     "name": "phdnews-database.json",
-    "sha256": "41f84041929b0ea18ad4c1561219a740c770934ebf09f6c1226780412bc2d643",
-    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-c328323d39099a2922661bf76a5fdb092f2a6f94/phdnews-database.json"
+    "sha256": "cea992b00d91d16cac040a00a60f9b6338381a06ceba4dd40ca393d32a826649",
+    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-5e247ebd36b9f2a71b054a4ff46fda3bf60a6e57/phdnews-database.json"
   },
   "channel": "preview",
   "channel_format": "phdnews-database-channel",
   "channel_version": 1,
   "manifest": {
     "name": "manifest.json",
-    "sha256": "bb1630d2c73c4213990cd948a2fdbdf1af04d91dfc6d65f4e07f177bf6dfc493",
-    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-c328323d39099a2922661bf76a5fdb092f2a6f94/manifest.json"
+    "sha256": "f8b1c19dd77103e748551bd576ef2d251c7a2fe62090b180b62ed7cab069d78d",
+    "url": "https://github.com/mojtaba-arvin/phdnews-md/releases/download/db-5e247ebd36b9f2a71b054a4ff46fda3bf60a6e57/manifest.json"
   },
-  "release_id": 494076410,
-  "release_tag": "db-c328323d39099a2922661bf76a5fdb092f2a6f94",
-  "source_commit_sha": "c328323d39099a2922661bf76a5fdb092f2a6f94",
-  "updated_by_workflow_run": "51259100611"
+  "release_id": 494200814,
+  "release_tag": "db-5e247ebd36b9f2a71b054a4ff46fda3bf60a6e57",
+  "source_commit_sha": "5e247ebd36b9f2a71b054a4ff46fda3bf60a6e57",
+  "updated_by_workflow_run": "51278867352"
 }
