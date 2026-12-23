@@ -21,18 +21,27 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 try:
-    from scripts import content_security, phdnews_content
+    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families
 except ModuleNotFoundError:
     import content_security
     import phdnews_content
+    import phdnews_preview_families as preview_families
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 ROBOTS = "noindex, nofollow, noarchive, nosnippet, noimageindex"
 FAMILIES = {
     "articles": ("article",), "authors": ("author",),
     "categories": ("category",), "tags": ("tag",), "topics": ("topic",),
     "discussions": ("discussion_entry",), "media": ("media_asset",),
+    "menus": ("menu",), "icons": ("icon",), "icon-maps": ("icon_map",),
+    "pages": ("page_definition",), "component-definitions": ("component_definition",),
+    "design-tokens": ("design_token",), "themes": ("theme",),
+    "responsive-contracts": ("responsive_contract",), "site-settings": ("site_setting",),
+    "ad-creatives": ("creative",), "ad-placements": ("placement",),
+    "advertisers": ("advertiser",), "campaigns": ("campaign",),
+    "source-records": ("source_record",), "migration-exceptions": ("migration_exception",),
+    "relationships": ("relationship",),
 }
 TYPE_FAMILY = {kind: family for family, kinds in FAMILIES.items() for kind in kinds}
 RTL = {"ar", "fa", "he", "ps", "ur"}
@@ -57,10 +66,13 @@ def suffix(identity: str) -> str:
 
 
 def route(record: dict) -> PurePosixPath:
-    family = TYPE_FAMILY.get(record.get("type"))
-    if not family:
-        raise PreviewError(f"unsupported preview record type: {record.get('type')!r}")
-    return PurePosixPath(family) / suffix(record["id"]) / "index.html"
+    kind = str(record.get("type") or "unknown")
+    family = TYPE_FAMILY.get(kind)
+    if family:
+        return PurePosixPath(family) / suffix(record["id"]) / "index.html"
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", kind):
+        raise PreviewError(f"unsafe preview record type: {kind!r}")
+    return PurePosixPath("other-records") / kind.replace("_", "-") / suffix(record["id"]) / "index.html"
 
 
 def rel(from_file: PurePosixPath, target: PurePosixPath) -> str:
@@ -68,7 +80,13 @@ def rel(from_file: PurePosixPath, target: PurePosixPath) -> str:
 
 
 def title(record: dict) -> str:
-    return str(record.get("title") or record.get("display_name") or record.get("name") or record.get("id") or "Untitled")
+    if record.get("type") == "relationship":
+        return f'{record.get("relationship_type") or "relationship"} · {record.get("id") or ""}'
+    for key in ("title", "display_name", "name", "token_name", "key", "slot_key", "relationship_type", "route", "renderer_key"):
+        value = record.get(key)
+        if value not in (None, ""):
+            return str(value)
+    return str(record.get("id") or "Untitled")
 
 
 def lang_dir(record: dict) -> tuple[str, str]:
@@ -314,7 +332,14 @@ def safe_link(url, label, warnings, record_id):
 def media_figure(identity, alt, caption, current, records, root, out, copied, warnings, label):
     asset = copy_media(identity, records, root, out, copied, warnings)
     if asset is None:
-        return f'<p class="placeholder">Media unavailable: {html.escape(identity)}</p>'
+        media_entry = records.get(identity)
+        media_record = media_entry[0] if media_entry else {}
+        alt_text = alt or media_record.get("alt_text") or ""
+        caption_text = caption or media_record.get("caption") or ""
+        details = f'<p>Alt text: {html.escape(str(alt_text))}</p>' if alt_text else ""
+        if caption_text:
+            details += f'<figcaption>{html.escape(str(caption_text))}</figcaption>'
+        return f'<figure class="placeholder"><p>Media unavailable: {html.escape(identity)}</p>{details}</figure>'
     media = records[identity][0]
     src = html.escape(rel(current, asset), quote=True)
     alt = alt or media.get("alt_text") or ""
@@ -454,7 +479,7 @@ def render_incoming(identity, current, reverse, records):
     return '<section><h2>Referenced by</h2><ul>' + "".join(items) + "</ul></section>" if items else ""
 
 
-def render_record(identity, entry, records, reverse, schema, root, out, copied, warnings, source_sha):
+def render_record(identity, entry, records, reverse, schema, root, out, copied, warnings, source_sha, icon_context):
     record, _path, body = entry
     current = route(record)
     locale, _direction = lang_dir(record)
@@ -473,6 +498,13 @@ def render_record(identity, entry, records, reverse, schema, root, out, copied, 
         content = render_body(body or record.get("content") or record.get("body") or "", record, current, records, schema, root, out, copied, warnings)
     elif kind == "media_asset" and record.get("media_type") == "image":
         content = media_figure(identity, record.get("alt_text", ""), record.get("caption", ""), current, records, root, out, copied, warnings, identity)
+        content += preview_families.render_special_record(
+            record, identity, current, records, route, rel, title, safe_link, icon_context, warnings
+        ) or ""
+    else:
+        content = preview_families.render_special_record(
+            record, identity, current, records, route, rel, title, safe_link, icon_context, warnings
+        ) or ""
 
     metadata = []
     for key in ("published_at", "modified_at", "created_at", "updated_at", "reading_time_minutes", "media_type", "mime_type", "width", "height", "rights"):
@@ -494,7 +526,7 @@ def render_record(identity, entry, records, reverse, schema, root, out, copied, 
     return document(title(record), locale, body_html, current, source_sha)
 
 
-def render_family(family, kinds, records, source_sha):
+def render_family(family, kinds, records, source_sha, icon_context, warnings):
     current = PurePosixPath(family) / "index.html"
     entries = [
         (identity, entry[0])
@@ -502,31 +534,20 @@ def render_family(family, kinds, records, source_sha):
         if entry[0].get("type") in kinds
     ]
     entries.sort(key=lambda pair: (title(pair[1]).casefold(), pair[0]))
-    items = []
-    for identity, record in entries:
-        href = rel(current, route(record))
-        locale, _ = lang_dir(record)
-        status = str(record.get("status") or "unspecified")
-        excerpt = record.get("excerpt") or record.get("summary") or record.get("description") or ""
-        items.append(
-            '<li class="record-card">'
-            f'<a href="{html.escape(href, quote=True)}">{html.escape(title(record))}</a>'
-            f'<span class="status">{html.escape(status)}</span>'
-            f'<small><bdi dir="ltr">{html.escape(identity)}</bdi> · {html.escape(locale)}</small>'
-            f'<p>{html.escape(str(excerpt)[:260])}</p></li>'
-        )
-    body = f"<h1>{html.escape(family.title())}</h1><p>{len(entries)} records</p><ul>{''.join(items)}</ul>"
-    return document(family.title(), "fa-IR", body, current, source_sha)
+    body = preview_families.render_family_index(
+        family, entries, current, records, route, rel, title, icon_context, warnings
+    )
+    return document(family.replace("-", " ").title(), "fa-IR", body, current, source_sha)
 
 
-def render_root(records, source_sha):
+def render_root(records, source_sha, families):
     items = []
-    for family, kinds in FAMILIES.items():
+    for family, kinds in families.items():
         count = sum(1 for entry in records.values() if entry[0].get("type") in kinds)
-        items.append(f'<li><a href="{family}/index.html">{html.escape(family.title())}</a><span>{count} records</span></li>')
+        items.append(f'<li><a href="{family}/index.html">{html.escape(family.replace("-", " ").title())}</a><span>{count} records</span></li>')
     body = (
         "<h1>Minimal Database Preview</h1>"
-        "<p>Read-only technical rendering of the canonical database; not the immutable public release state.</p>"
+        f"<p>{len(records)} canonical records · read-only technical rendering; not the immutable public release state.</p>"
         f'<ul class="families">{"".join(items)}</ul>'
         '<p><a href="diagnostics/index.html">Render diagnostics</a></p>'
         f'<p>Source SHA: <bdi dir="ltr">{source_sha}</bdi></p>'
@@ -557,8 +578,10 @@ def build_site(records, root, out, source_sha, block_schema, initial_warnings=No
     warnings, copied = list(initial_warnings or []), {}
     reverse = build_reverse_references(records)
     copy_fonts(root, out)
+    icon_context = preview_families.copy_icon_font(root, out, records, warnings)
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    css = """@font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+    icon_css = "@font-face{font-family:PhDNewsIcons;src:url('./fonts/phdnews-icons/ico.woff2') format('woff2');font-display:swap}" + chr(10) if icon_context.get("font_ready") else ""
+    css = icon_css + """@font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{font-family:Vazir,system-ui,sans-serif;color:#20242a;background:#fff}*{box-sizing:border-box}
 body{margin:0;line-height:1.9}main{max-width:920px;margin:auto;padding:24px}header,footer{padding:12px 24px;border-bottom:1px solid #e5e7eb;color:#667085}footer{border-top:1px solid #e5e7eb;border-bottom:0}
@@ -567,24 +590,41 @@ a{color:#145da0;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3{
 table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #e5e7eb;padding:8px;text-align:start;vertical-align:top}th{background:#f8fafc}
 img{max-width:100%;height:auto}figure{margin:16px 0}figcaption{color:#667085;font-size:.9rem}blockquote{padding:8px 16px;border-inline-start:3px solid #9ca3af;background:#f8fafc}
 pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:ltr;text-align:left}.warning,.placeholder{padding:12px;border:1px solid #d1d5db;border-radius:8px;background:#fafafa}
-.broken-reference,.unsafe-link{color:#b91c1c}.table-wrap{overflow-x:auto}details{margin:12px 0}
+ .broken-reference,.unsafe-link{color:#b91c1c}.table-wrap{overflow-x:auto}details{margin:12px 0}
+.phdnews-icon{font-family:PhDNewsIcons;display:inline-block;direction:ltr;font-size:1.15em;line-height:1;vertical-align:middle}
+.icon-preview-sample{font-size:2.5rem;padding:16px;border:1px solid #e5e7eb;border-radius:8px;display:inline-block}
+.icon-glyph-unavailable{font-family:monospace;border:1px dashed #b91c1c;padding:2px 6px}
+.menu-tree{padding-inline-start:24px}.menu-item{margin:8px 0;padding:6px;border-inline-start:1px solid #e5e7eb}
+.menu-action-meta{display:block;color:#667085}.menu-commented-out{opacity:.65;text-decoration:line-through}
+.family-records{list-style:none;padding:0}.record-card .phdnews-icon{margin-inline-end:8px}
 """
     (out / "assets/preview.css").write_text(css, encoding="utf-8", newline="\n")
     rendered = []
     for identity, entry in sorted(records.items()):
-        if entry[0].get("type") in TYPE_FAMILY:
-            write_page(out, route(entry[0]), render_record(identity, entry, records, reverse, block_schema, root, out, copied, warnings, source_sha))
-            rendered.append(route(entry[0]))
-    for family, kinds in FAMILIES.items():
-        write_page(out, PurePosixPath(family) / "index.html", render_family(family, kinds, records, source_sha))
+        write_page(
+            out, route(entry[0]),
+            render_record(identity, entry, records, reverse, block_schema, root, out, copied, warnings, source_sha, icon_context)
+        )
+        rendered.append(route(entry[0]))
+    families = dict(FAMILIES)
+    known_types = set(TYPE_FAMILY)
+    unknown_types = sorted({entry[0].get("type") for entry in records.values()} - known_types)
+    if unknown_types:
+        families["other-records"] = tuple(unknown_types)
+    for family, kinds in families.items():
+        write_page(out, PurePosixPath(family) / "index.html", render_family(family, kinds, records, source_sha, icon_context, warnings))
         rendered.append(PurePosixPath(family) / "index.html")
-    write_page(out, PurePosixPath("index.html"), render_root(records, source_sha))
+    write_page(out, PurePosixPath("index.html"), render_root(records, source_sha, families))
     rendered.append(PurePosixPath("index.html"))
     not_found = '<h1>Page not found</h1><p>The requested record or route is not present in this database snapshot.</p>'
     write_page(out, PurePosixPath("404.html"), document("Page not found", "en", not_found, PurePosixPath("404.html"), source_sha))
     rendered.append(PurePosixPath("404.html"))
-    diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in sorted(set(warnings)))
-    diagnostic_body = f"<h1>Render diagnostics</h1><p>{len(set(warnings))} warning(s)</p>" + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
+    counts = {family: sum(1 for e in records.values() if e[0].get("type") in kinds) for family, kinds in families.items()}
+    if sum(counts.values()) != len(records):
+        warnings.append(f"record family coverage mismatch: {sum(counts.values())} of {len(records)} records are assigned to a preview family")
+    warning_list = sorted(set(warnings))
+    diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in warning_list)
+    diagnostic_body = f"<h1>Render diagnostics</h1><p>{len(warning_list)} warning(s)</p>" + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
     write_page(out, PurePosixPath("diagnostics/index.html"), document("Render diagnostics", "en", diagnostic_body, PurePosixPath("diagnostics/index.html"), source_sha))
     rendered.append(PurePosixPath("diagnostics/index.html"))
     (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8", newline="\n")
@@ -593,19 +633,28 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
     if not html_files:
         raise PreviewError("no HTML pages were generated")
     pages = [{"path": p.relative_to(out).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in html_files]
-    counts = {family: sum(1 for e in records.values() if e[0].get("type") in kinds) for family, kinds in FAMILIES.items()}
+    elapsed_seconds = round(time.perf_counter() - started, 4)
+    icon_manifest = {
+        "ready": bool(icon_context.get("font_ready")),
+        "license": icon_context.get("license_name"),
+        "source_commit": icon_context.get("source_commit"),
+        "valid_icon_count": len(icon_context.get("valid_icons", set())),
+    }
     manifest = {
-        "schema_version": 1, "renderer_version": VERSION,
+        "schema_version": 1, "renderer_version": VERSION, "build_mode": "full",
         "source_repository": "mojtaba-arvin/phdnews-md", "source_sha": source_sha,
-        "record_counts": counts, "rendered_html_count": len(html_files),
-        "copied_media_count": len(copied), "warning_count": len(set(warnings)), "pages": pages,
+        "record_count": len(records), "record_counts": counts,
+        "rendered_html_count": len(html_files), "elapsed_seconds": elapsed_seconds,
+        "copied_media_count": len(copied), "icon_font": icon_manifest,
+        "warning_count": len(warning_list), "warnings": warning_list, "pages": pages,
     }
     (state_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {
-        "source_sha": source_sha, "rendered_html_count": len(html_files),
-        "record_counts": counts, "copied_media_count": len(copied),
-        "warning_count": len(set(warnings)), "state_dir": str(state_dir),
-        "elapsed_seconds": round(time.perf_counter() - started, 4),
+        "source_sha": source_sha, "record_count": len(records),
+        "rendered_html_count": len(html_files), "record_counts": counts,
+        "copied_media_count": len(copied), "icon_font": icon_manifest,
+        "warning_count": len(warning_list), "warnings": warning_list, "state_dir": str(state_dir),
+        "elapsed_seconds": elapsed_seconds,
     }
 
 

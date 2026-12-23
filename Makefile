@@ -239,7 +239,7 @@ seo-legacy-build-comparison-check:
 PREVIEW_OUTPUT_DIR ?= dist/database-preview
 PREVIEW_SOURCE_SHA ?= $(shell git rev-parse HEAD)
 preview-build:
-	python3 scripts/phdnews_preview.py build --source-sha "$(PREVIEW_SOURCE_SHA)" --output-dir "$(PREVIEW_OUTPUT_DIR)"
+	@python3 scripts/phdnews_preview.py build --source-sha "$(PREVIEW_SOURCE_SHA)" --output-dir "$(PREVIEW_OUTPUT_DIR)"
 
 # Stable Task-v1 entry point: bootstrap the small, pinned renderer dependency set.
 .PHONY: build
