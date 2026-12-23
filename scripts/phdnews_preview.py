@@ -564,27 +564,72 @@ def write_page(out, relative, content):
     path.write_text(content, encoding="utf-8", newline="\n")
 
 
-def build_site(records, root, out, source_sha, block_schema, initial_warnings=None):
+def build_site(records, root, out, source_sha, block_schema, initial_warnings=None, changed_paths=None, force_full_reason=None):
     started = time.perf_counter()
-    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
-        raise PreviewError("source SHA must be a full lowercase 40-character commit SHA")
-    root, out = root.resolve(), out.resolve()
-    if out == root or out in root.parents:
-        raise PreviewError("refusing to clear repository root or one of its parent directories")
+    out = Path(out)
     state_dir = out.parent / f"{out.name}-state"
-    if out.exists():
-        shutil.rmtree(out)
-    if state_dir.exists():
-        shutil.rmtree(state_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    state_dir.mkdir(parents=True, exist_ok=True)
-    warnings, copied = list(initial_warnings or []), {}
-    reverse = build_reverse_references(records)
-    copy_fonts(root, out)
-    icon_context = preview_families.copy_icon_font(root, out, records, warnings)
-    (out / "assets").mkdir(parents=True, exist_ok=True)
-    icon_css = "@font-face{font-family:PhDNewsIcons;src:url('./fonts/phdnews-icons/ico.woff2') format('woff2');font-display:swap}" + chr(10) if icon_context.get("font_ready") else ""
-    css = icon_css + """@font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    config, schemas, toolchain = preview_incremental.config_fingerprint(
+        root, VERSION, sys.version.split()[0]
+    )
+    assets_digest = preview_incremental.asset_digest(root)
+    expected_cache = {
+        "schema_version": preview_incremental.CACHE_SCHEMA_VERSION,
+        "renderer_version": VERSION,
+        "dependency_graph_version": preview_incremental.DEPENDENCY_GRAPH_VERSION,
+        "config_fingerprint": config,
+        "schema_digest": schemas,
+        "toolchain_digest": toolchain,
+    }
+    previous_manifest, validation_reason = preview_incremental.validate_previous_state(out, state_dir, expected_cache)
+    requested_mode, classification_reason = preview_incremental.classify_changed_paths(changed_paths)
+    cache_miss_reason = force_full_reason or validation_reason or classification_reason
+    if previous_manifest is None or requested_mode == "full" or force_full_reason:
+        build_mode = "full"
+        cache_hit = False
+    else:
+        build_mode = requested_mode
+        cache_hit = True
+
+    def remove_path(path):
+        path = Path(path)
+        if path.is_symlink() or path.is_file():
+            path.unlink(missing_ok=True)
+        elif path.exists():
+            shutil.rmtree(path)
+
+    work_out = out.with_name(f".{out.name}.staging")
+    work_state = state_dir.with_name(f".{state_dir.name}.staging")
+    backup_out = out.with_name(f".{out.name}.previous")
+    backup_state = state_dir.with_name(f".{state_dir.name}.previous")
+    for path in (work_out, work_state, backup_out, backup_state):
+        remove_path(path)
+
+    phase_timings = {}
+    phase = time.perf_counter()
+    try:
+        if cache_hit:
+            shutil.copytree(out, work_out)
+        else:
+            work_out.mkdir(parents=True, exist_ok=True)
+        work_state.mkdir(parents=True, exist_ok=True)
+        phase_timings["prepare"] = round(time.perf_counter() - phase, 4)
+
+        # Assets are cheap to refresh and are independent of HTML page rendering.
+        phase = time.perf_counter()
+        remove_path(work_out / "assets")
+        (work_out / "assets").mkdir(parents=True, exist_ok=True)
+        global_warnings = list(initial_warnings or [])
+        copied = {}
+        copy_fonts(root, work_out)
+        icon_context = preview_families.copy_icon_font(root, work_out, records, global_warnings)
+        for identity, (record, _path, _body) in sorted(records.items()):
+            if record.get("type") == "media_asset":
+                copy_media(identity, records, root, work_out, copied, global_warnings)
+
+        icon_css = "@font-face{font-family:PhDNewsIcons;src:url('./fonts/phdnews-icons/ico.woff2') format('woff2');font-display:swap}" + chr(10) if icon_context.get("font_ready") else ""
+        css = icon_css + """@font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url('./fonts/vazir/Vazir-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{font-family:Vazir,system-ui,sans-serif;color:#20242a;background:#fff}*{box-sizing:border-box}
 body{margin:0;line-height:1.9}main{max-width:920px;margin:auto;padding:24px}header,footer{padding:12px 24px;border-bottom:1px solid #e5e7eb;color:#667085}footer{border-top:1px solid #e5e7eb;border-bottom:0}
@@ -601,80 +646,242 @@ pre{overflow:auto;padding:12px;background:#f3f4f6;border-radius:8px;direction:lt
 .menu-action-meta{display:block;color:#667085}.menu-commented-out{opacity:.65;text-decoration:line-through}
 .family-records{list-style:none;padding:0}.record-card .phdnews-icon{margin-inline-end:8px}
 """
-    (out / "assets/preview.css").write_text(css, encoding="utf-8", newline="\n")
-    rendered = []
-    for identity, entry in sorted(records.items()):
-        write_page(
-            out, route(entry[0]),
-            render_record(identity, entry, records, reverse, block_schema, root, out, copied, warnings, source_sha, icon_context)
+        (work_out / "assets" / "preview.css").write_text(css, encoding="utf-8", newline="\n")
+        phase_timings["assets"] = round(time.perf_counter() - phase, 4)
+
+        phase = time.perf_counter()
+        reverse = build_reverse_references(records)
+        dependencies = preview_incremental.build_page_dependencies(
+            records, reverse, FAMILIES, TYPE_FAMILY, route, parse_blocks
         )
-        rendered.append(route(entry[0]))
-    families = dict(FAMILIES)
-    known_types = set(TYPE_FAMILY)
-    unknown_types = sorted({entry[0].get("type") for entry in records.values()} - known_types)
-    if unknown_types:
-        families["other-records"] = tuple(unknown_types)
-    for family, kinds in families.items():
-        write_page(out, PurePosixPath(family) / "index.html", render_family(family, kinds, records, source_sha, icon_context, warnings))
-        rendered.append(PurePosixPath(family) / "index.html")
-    write_page(out, PurePosixPath("index.html"), render_root(records, source_sha, families))
-    rendered.append(PurePosixPath("index.html"))
-    not_found = '<h1>Page not found</h1><p>The requested record or route is not present in this database snapshot.</p>'
-    write_page(out, PurePosixPath("404.html"), document("Page not found", "en", not_found, PurePosixPath("404.html"), source_sha))
-    rendered.append(PurePosixPath("404.html"))
-    counts = {family: sum(1 for e in records.values() if e[0].get("type") in kinds) for family, kinds in families.items()}
-    if sum(counts.values()) != len(records):
-        warnings.append(f"record family coverage mismatch: {sum(counts.values())} of {len(records)} records are assigned to a preview family")
-    warning_list = sorted(set(warnings))
-    diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in warning_list)
-    diagnostic_body = f"<h1>Render diagnostics</h1><p>{len(warning_list)} warning(s)</p>" + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
-    write_page(out, PurePosixPath("diagnostics/index.html"), document("Render diagnostics", "en", diagnostic_body, PurePosixPath("diagnostics/index.html"), source_sha))
-    rendered.append(PurePosixPath("diagnostics/index.html"))
-    (out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8", newline="\n")
-    (out / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
-    html_files = sorted(p for p in out.rglob("*.html") if p.is_file())
-    if not html_files:
-        raise PreviewError("no HTML pages were generated")
-    pages = [{"path": p.relative_to(out).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in html_files]
+        families = dict(FAMILIES)
+        unknown_types = sorted({entry[0].get("type") for entry in records.values()} - set(TYPE_FAMILY))
+        if unknown_types:
+            families["other-records"] = tuple(unknown_types)
+        counts = {
+            family: sum(1 for entry in records.values() if entry[0].get("type") in kinds)
+            for family, kinds in families.items()
+        }
+        if sum(counts.values()) != len(records):
+            global_warnings.append(
+                f"record family coverage mismatch: {sum(counts.values())} of {len(records)} records are assigned to a preview family"
+            )
+
+        previous_fingerprints = (previous_manifest or {}).get("page_fingerprints") or {}
+        previous_page_warnings = (previous_manifest or {}).get("page_warnings") or {}
+        previous_pages = {
+            page["path"]: page["sha256"]
+            for page in (previous_manifest or {}).get("pages", [])
+        }
+        page_fingerprints = {}
+        page_warnings = {}
+        rendered_paths = set()
+        reused_paths = set()
+
+        def reuse_or_render(path, fingerprint):
+            old = previous_fingerprints.get(path)
+            target = work_out / PurePosixPath(path)
+            if (
+                cache_hit
+                and isinstance(old, dict)
+                and old.get("fingerprint") == fingerprint
+                and path in previous_pages
+                and target.is_file()
+            ):
+                page_warnings[path] = sorted(set(previous_page_warnings.get(path, [])))
+                reused_paths.add(path)
+                return True
+            return False
+
+        for identity, entry in sorted(records.items()):
+            record = entry[0]
+            current = route(record)
+            page_path = current.as_posix()
+            dependency_ids = dependencies.get(page_path, [identity])
+            page_fp = preview_incremental.record_page_fingerprint(
+                identity, entry, dependency_ids, records, config
+            )
+            page_fingerprints[page_path] = {
+                "fingerprint": page_fp,
+                "dependencies": dependency_ids,
+            }
+            if reuse_or_render(page_path, page_fp):
+                continue
+            local_warnings = []
+            content = render_record(
+                identity, entry, records, reverse, block_schema, root, work_out,
+                copied, local_warnings, source_sha, icon_context
+            )
+            write_page(work_out, current, content)
+            page_warnings[page_path] = sorted(set(local_warnings))
+            rendered_paths.add(page_path)
+
+        for family, kinds in families.items():
+            current = PurePosixPath(family) / "index.html"
+            page_path = current.as_posix()
+            dependency_ids = dependencies.get(page_path, [])
+            page_fp = preview_incremental.family_page_fingerprint(family, kinds, records, config)
+            page_fingerprints[page_path] = {
+                "fingerprint": page_fp,
+                "dependencies": dependency_ids,
+            }
+            if reuse_or_render(page_path, page_fp):
+                continue
+            local_warnings = []
+            content = render_family(family, kinds, records, source_sha, icon_context, local_warnings)
+            write_page(work_out, current, content)
+            page_warnings[page_path] = sorted(set(local_warnings))
+            rendered_paths.add(page_path)
+
+        root_path = "index.html"
+        root_fp = preview_incremental.global_page_fingerprint("root", source_sha, config, counts)
+        page_fingerprints[root_path] = {
+            "fingerprint": root_fp,
+            "dependencies": dependencies.get(root_path, sorted(records)),
+        }
+        write_page(work_out, PurePosixPath(root_path), render_root(records, source_sha, families))
+        page_warnings[root_path] = []
+        rendered_paths.add(root_path)
+
+        not_found_path = "404.html"
+        not_found_fp = preview_incremental.global_page_fingerprint("404", "", config)
+        page_fingerprints[not_found_path] = {
+            "fingerprint": not_found_fp,
+            "dependencies": dependencies.get(not_found_path, []),
+        }
+        if not reuse_or_render(not_found_path, not_found_fp):
+            not_found = '<h1>Page not found</h1><p>The requested record or route is not present in this database snapshot.</p>'
+            write_page(
+                work_out, PurePosixPath(not_found_path),
+                document("Page not found", "en", not_found, PurePosixPath(not_found_path), source_sha)
+            )
+            page_warnings[not_found_path] = []
+            rendered_paths.add(not_found_path)
+
+        warnings = sorted(set(global_warnings + [
+            warning for values in page_warnings.values() for warning in values
+        ]))
+        diagnostics_path = "diagnostics/index.html"
+        diagnostics_fp = preview_incremental.global_page_fingerprint(
+            "diagnostics", source_sha, config, warnings
+        )
+        page_fingerprints[diagnostics_path] = {
+            "fingerprint": diagnostics_fp,
+            "dependencies": dependencies.get(diagnostics_path, sorted(records)),
+        }
+        diagnostic_rows = "".join(f"<li>{html.escape(item)}</li>" for item in warnings)
+        diagnostic_body = (
+            f"<h1>Render diagnostics</h1><p>{len(warnings)} warning(s)</p>"
+            + (f"<ul>{diagnostic_rows}</ul>" if diagnostic_rows else "<p>No warnings.</p>")
+        )
+        write_page(
+            work_out, PurePosixPath(diagnostics_path),
+            document("Render diagnostics", "en", diagnostic_body, PurePosixPath(diagnostics_path), source_sha)
+        )
+        page_warnings[diagnostics_path] = []
+        rendered_paths.add(diagnostics_path)
+
+        current_page_paths = set(page_fingerprints)
+        deleted_paths = set()
+        for page in work_out.rglob("*.html"):
+            relative = page.relative_to(work_out).as_posix()
+            if relative not in current_page_paths:
+                page.unlink()
+                deleted_paths.add(relative)
+        for directory in sorted((p for p in work_out.rglob("*") if p.is_dir()), reverse=True):
+            if directory != work_out and not any(directory.iterdir()):
+                directory.rmdir()
+
+        (work_out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8", newline="\n")
+        (work_out / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
+        html_files = sorted(path for path in work_out.rglob("*.html") if path.is_file())
+        if not html_files:
+            raise PreviewError("no HTML pages were generated")
+        pages = [
+            {"path": path.relative_to(work_out).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+            for path in html_files
+        ]
+        icon_manifest = {
+            "ready": bool(icon_context.get("font_ready")),
+            "license": icon_context.get("license_name"),
+            "source_commit": icon_context.get("source_commit"),
+            "valid_icon_count": len(icon_context.get("valid_icons", set())),
+        }
+        manifest = {
+            "schema_version": preview_incremental.CACHE_SCHEMA_VERSION,
+            "renderer_version": VERSION,
+            "dependency_graph_version": preview_incremental.DEPENDENCY_GRAPH_VERSION,
+            "source_repository": "mojtaba-arvin/phdnews-md",
+            "source_sha": source_sha,
+            "config_fingerprint": config,
+            "schema_digest": schemas,
+            "toolchain_digest": toolchain,
+            "asset_digest": assets_digest,
+            "record_count": len(records),
+            "record_counts": counts,
+            "rendered_html_count": len(html_files),
+            "copied_media_count": len(copied),
+            "icon_font": icon_manifest,
+            "warning_count": len(warnings),
+            "warnings": warnings,
+            "global_warnings": sorted(set(global_warnings)),
+            "page_warnings": page_warnings,
+            "page_fingerprints": page_fingerprints,
+            "pages": pages,
+        }
+        manifest_text = json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        (work_state / "manifest.json").write_text(manifest_text, encoding="utf-8", newline="\n")
+        phase_timings["render_and_manifest"] = round(time.perf_counter() - phase, 4)
+
+        backup_out = out.with_name(f".{out.name}.previous")
+        backup_state = state_dir.with_name(f".{state_dir.name}.previous")
+        remove_path(backup_out)
+        remove_path(backup_state)
+        if out.exists() or out.is_symlink():
+            os.replace(out, backup_out)
+        if state_dir.exists() or state_dir.is_symlink():
+            os.replace(state_dir, backup_state)
+        try:
+            os.replace(work_out, out)
+            os.replace(work_state, state_dir)
+        except Exception:
+            remove_path(out)
+            remove_path(state_dir)
+            if backup_out.exists() or backup_out.is_symlink():
+                os.replace(backup_out, out)
+            if backup_state.exists() or backup_state.is_symlink():
+                os.replace(backup_state, state_dir)
+            raise
+        remove_path(backup_out)
+        remove_path(backup_state)
+    except Exception:
+        remove_path(work_out)
+        remove_path(work_state)
+        raise
+
     elapsed_seconds = round(time.perf_counter() - started, 4)
-    icon_manifest = {
-        "ready": bool(icon_context.get("font_ready")),
-        "license": icon_context.get("license_name"),
-        "source_commit": icon_context.get("source_commit"),
-        "valid_icon_count": len(icon_context.get("valid_icons", set())),
-    }
-    manifest = {
-        "schema_version": 1, "renderer_version": VERSION, "build_mode": "full",
-        "source_repository": "mojtaba-arvin/phdnews-md", "source_sha": source_sha,
-        "record_count": len(records), "record_counts": counts,
-        "rendered_html_count": len(html_files), "elapsed_seconds": elapsed_seconds,
-        "copied_media_count": len(copied), "icon_font": icon_manifest,
-        "warning_count": len(warning_list), "warnings": warning_list, "pages": pages,
-    }
-    (state_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
+    output_size_bytes = sum(path.stat().st_size for path in out.rglob("*") if path.is_file())
     return {
-        "source_sha": source_sha, "record_count": len(records),
-        "rendered_html_count": len(html_files), "record_counts": counts,
-        "copied_media_count": len(copied), "icon_font": icon_manifest,
-        "warning_count": len(warning_list), "warnings": warning_list, "state_dir": str(state_dir),
+        "source_sha": source_sha,
+        "record_count": len(records),
+        "rendered_html_count": len(html_files),
+        "record_counts": counts,
+        "copied_media_count": len(copied),
+        "icon_font": icon_manifest,
+        "warning_count": len(warnings),
+        "warnings": warnings,
+        "state_dir": str(state_dir),
         "elapsed_seconds": elapsed_seconds,
+        "build_mode": build_mode,
+        "cache_hit": cache_hit,
+        "cache_miss_reason": cache_miss_reason if not cache_hit else None,
+        "changed_paths": sorted(changed_paths or []),
+        "pages_rendered": len(rendered_paths),
+        "pages_reused": len(reused_paths),
+        "pages_deleted": len(deleted_paths),
+        "output_size_bytes": output_size_bytes,
+        "phase_timings": phase_timings,
     }
-
-
-def validate_loaded_records(records):
-    schemas, registry = phdnews_content.load_schema_registry()
-    errors = []
-    for record, path, body in records.values():
-        kind = record.get("type")
-        if kind not in schemas:
-            errors.append(f"{path}: unsupported record type {kind!r}; add a versioned schema before import")
-            continue
-        errors.extend(phdnews_content.validate_record(record, path, schemas, registry))
-        errors.extend(phdnews_content.validate_references(record, records, path))
-        errors.extend(phdnews_content.validate_body_links(body, records, path))
-        errors.extend(phdnews_content.validate_markdown_body(body, kind, path))
-    return errors
-
 
 def build_command(args):
     actual = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
