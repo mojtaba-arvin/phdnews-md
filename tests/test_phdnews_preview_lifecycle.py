@@ -66,6 +66,7 @@ class PRLifecycleGuardTests(unittest.TestCase):
         self.assertIn("workflow_run:", workflow)
         self.assertIn("Resolve validated PR event from trusted GitHub state", workflow)
         self.assertIn("workflow_run.head_sha", workflow)
+        self.assertIn("workflow_run.conclusion == 'success'", workflow)
         resolver_line = next(
             line for line in workflow.splitlines()
             if "--jq '.[] | select(.base.ref == \"main\" and .head.ref == env.EXPECTED_HEAD_BRANCH" in line
