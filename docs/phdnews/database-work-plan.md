@@ -620,3 +620,54 @@ The exact live branch inventory at this baseline is:
 4. [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained pending-work state; do not edit manually.
 
 The only current branch cleanup candidate has been removed through Gateway. The remaining project gate is the genuine 20-sample performance measurement; it is a time-accumulation requirement, not a reason to manufacture work.
+
+
+## Live operational snapshot — 2026-12-24 (after PR #422 merge; Issue #423 baseline)
+
+> This snapshot supersedes the immediately preceding operational snapshot. The preceding snapshot is retained as historical evidence of the state before PR #422 was merged. The SHA below is the exact `main` head observed before this documentation follow-up was committed.
+
+### Canonical database and documentation
+
+- Default branch `main` at snapshot time: `549ddb169176d9e1101fb587096a0b602b78535b` (merge commit of PR #422).
+- Canonical source remains `database/records/` and `database/relationships/`; top-level `content/` and `relationships/` remain preserved migration/extraction evidence.
+- The root README and `database/README.md` now describe the populated canonical database: 1,043 typed records (717 record-family records plus 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,061 passing repository tests, zero schema errors, zero dangling references, and one open documented exception.
+- The canonical CLI supports `list`, `show`, `validate`, authoring commands, case-insensitive `search`, and exact-checked-out-SHA `export`. Historical work-plan checkpoints that say search/export are unfinished are superseded, not deleted.
+- PR #422 merged at `549ddb169176d9e1101fb587096a0b602b78535b`; its tracking Issue #419 is closed. PR #422 changed the root README, database README, and this work plan.
+
+### Live GitHub state and governance
+
+- Open Issues at this snapshot: #291 (machine-maintained pending-work index), #375 (MDP coordinator), #392 (warm incremental deployment evidence), and #423 (this post-merge snapshot refresh).
+- Issues #376–#381 and #419 are closed. Issue #381 is closed only after the real PR-preview open, synchronize, and close-cleanup paths were verified.
+- There are no open PRs at the snapshot baseline. PR #421 and PR #422 are merged; PR #421's merge commit is `b561c7a64f235c0f7250c5993ec7733dcea489c5`.
+- Active repository rulesets read back from GitHub:
+  - `protect main` (ID `29878840`);
+  - `protect database-channels` (ID `30229697`);
+  - `protect immutable phdnews database tags` (ID `30229737`).
+- `main` and `database-channels` are protected. The latter is the intentionally retained release-channel pointer; it is not an abandoned development branch and must not be merged into or deleted.
+- Exact branch inventory at the snapshot baseline: `main` (`549ddb169176d9e1101fb587096a0b602b78535b`, protected), `database-channels` (`9a0498106f1654a04db8a3051cb113e11186690a`, protected), and the active Issue #423 branch `docs/issue-423-refresh-post-merge-operational-snapshot` (unprotected, based on the snapshot main SHA). No other development branch was present.
+- The empty, accidentally recreated `fix/issue-381-historical-base-validation` ref was deleted through Gateway GH-005 request [#14636](https://github.com/mojtaba-arvin/github-agent-gateway/issues/14636). Gateway verified the exact branch and default-branch SHA, zero changed paths, no unique content, HTTP 204 deletion, and ref read-back HTTP 404. The request used the configured public Gateway and owner-standing branch lifecycle authorization. The earlier duplicate-request attempt was rejected before mutation and was superseded by #14636.
+- Issue #291 remains machine-maintained by `.github/workflows/pending-actions-manual.yml`; do not edit its body manually.
+
+### PR-preview lifecycle: live acceptance
+
+- PR #421 open publication: workflow run [#51560220322](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51560220322) succeeded and the exact preview path was live-read-back verified with noindex and the PR head SHA.
+- PR #421 synchronize update: workflow run [#51562215012](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51562215012) succeeded after the PR head advanced; the same isolated path was rebuilt and exact-head/noindex read-back passed.
+- PR #421 close cleanup: workflow run [#51562838593](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51562838593) succeeded after merge and verified the PR preview path returned HTTP 404.
+- PR #422 close cleanup: workflow run [#51565352998](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51565352998) succeeded after merge. The deploy job revalidated the exact main/PR lifecycle state, deployed the complete artifact, and verified the closed PR path was no longer served (HTTP 404). The PR's sticky preview comment was updated to `removed`.
+- The earlier failed PR #418/#420 close attempts exposed the resolver defects that were fixed in PRs #420 and #421. They are superseded by the successful live lifecycle evidence above.
+
+### Warm incremental deployment measurement
+
+- Issue #392 remains at 0/20 qualifying samples for renderer 0.3.0.
+- The latest stable-main Pages build at this snapshot was run [#51562672658](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51562672658): `build_mode=full`, `cache_hit=false`, 1,069 pages rendered, zero reused, 1.6593 seconds renderer elapsed time. The cache miss was caused by non-incremental inputs including ADR-009, lifecycle code/tests, and the acceptance report. This is not a qualifying warm incremental sample.
+- The subsequent PR-close deployment run #51565352998 was lifecycle cleanup, not a qualifying content-change sample. It must not be counted toward #392.
+- Do not create synthetic commits, irrelevant edits, or no-op deployments to increase the sample count. Count only genuine successful cache-hit incremental deployments with relevant changed paths, the same renderer version, and live verification. Report build/deploy queue delays separately from active runner time.
+
+### Remaining work and dependency order
+
+1. [Issue #423](https://github.com/mojtaba-arvin/phdnews-md/issues/423): record this post-PR #422 snapshot, merge it through the normal PR gate, and verify the resulting main SHA and generated pending-work index.
+2. [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392): accumulate 20 genuine qualifying warm incremental deployments and tune only if the measured nearest-rank p95 misses the 60-second objective. This is a real-world evidence accumulation gate, not permission to manufacture deployments.
+3. [Issue #375](https://github.com/mojtaba-arvin/phdnews-md/issues/375): retain the MDP coordinator while #392 remains open. Child Issues #376–#381 are complete and closed.
+4. [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained pending-work index; do not edit manually.
+
+The only intentionally long-lived non-main branch is the protected `database-channels` release pointer. The remaining project gate after this documentation follow-up is the genuine 20-sample performance measurement.
