@@ -28,13 +28,17 @@ def validate_pr_state(
     base = pr.get("base") or {}
     head = pr.get("head") or {}
     head_repo = head.get("repo") or {}
-    if base.get("ref") != "main" or base.get("sha") != expected_base_sha:
-        raise LifecycleError("PR base changed during preview build; refusing stale deployment")
+    if base.get("ref") != "main":
+        raise LifecycleError("PR base ref changed during preview build; refusing stale deployment")
+    if not SHA.fullmatch(base.get("sha") or ""):
+        raise LifecycleError("PR base SHA is missing or malformed")
     if head_repo.get("full_name") != repository:
         raise LifecycleError("PR head repository changed; fork previews are not eligible")
+    if head.get("sha") != expected_head_sha:
+        raise LifecycleError("PR head changed during preview build; refusing stale deployment")
     if action == "closed":
         if pr.get("state") != "closed":
             raise LifecycleError("PR was reopened during cleanup; refusing stale removal")
         return
-    if pr.get("state") != "open" or head.get("sha") != expected_head_sha:
+    if pr.get("state") != "open":
         raise LifecycleError("PR head/state changed during preview build; refusing stale deployment")
