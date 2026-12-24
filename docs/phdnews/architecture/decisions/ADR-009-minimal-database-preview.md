@@ -413,3 +413,9 @@ The privileged workflow executes only the workflow definition and renderer from 
 The validation workflow emits a completed run for PR close events as well as open/synchronize/reopen events. The privileged workflow reads the current PR state: open PRs update their isolated preview; closed PRs remove only their own preview. Missing, ambiguous, stale, fork, or non-main PR matches are skipped safely. The full composite restore/build/audit/deploy transaction remains serialized, and the final pre-deploy live PR/base/head check remains mandatory.
 
 The trusted preview base is the exact default-branch SHA checked out by the privileged workflow, not the PR API's `base.sha` field. GitHub retains a historical PR base SHA after merge, so the guard must verify `base.ref == main`, validate the PR's exact head SHA and current state, and independently ensure the checked-out main SHA has not advanced during the build. Closed-event cleanup must also match the exact PR head SHA.
+
+| SHA | Source and meaning | Required guard |
+|---|---|---|
+| PR `base.sha` | Historical base recorded by the GitHub PR API; it can remain unchanged after merge. | Validate that it is a full SHA, but do not compare it with the current main checkout. |
+| Trusted base SHA | `github.sha` from the default-branch `workflow_run` execution. | Check out this exact main revision and verify main has not advanced before deployment. |
+| PR `head.sha` | Exact same-repository PR revision associated with the completed validation run. | Require an exact match for both open/update publication and closed-preview cleanup. |
