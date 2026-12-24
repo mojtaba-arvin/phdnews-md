@@ -37,7 +37,7 @@ ENTITY_LABELS = {
     "responsive_contract": "entity:site-config", "site_setting": "entity:site-config",
     "creative": "entity:site-config", "placement": "entity:site-config",
 }
-CLASSIFICATION_LABELS = tuple(set(OPERATION_LABELS.values()) | set(ENTITY_LABELS.values()))
+CLASSIFICATION_LABELS = tuple(sorted(set(OPERATION_LABELS.values()) | set(ENTITY_LABELS.values())))
 WORKFLOWS = ("canonical-database.yml", "policy.yml", "database-preview-validation.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
