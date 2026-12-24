@@ -374,6 +374,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           EXPECTED_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EXPECTED_BASE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100" \
@@ -405,7 +406,7 @@ jobs:
                   print("eligible=true")
                   print(f"pr_number={pr['number']}")
                   print(f"head_sha={head['sha']}")
-                  print(f"base_sha={base['sha']}")
+                  print(f"base_sha={os.environ['EXPECTED_BASE_SHA']}")
                   print(f"base_ref={base['ref']}")
                   print(f"head_repo={head['repo']['full_name']}")
                   print("lifecycle_action=" + ("closed" if pr["state"] == "closed" else "synchronize"))
