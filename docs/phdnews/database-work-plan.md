@@ -534,3 +534,31 @@ The remaining project work is constrained by genuine external execution, time-ac
 - `chore/issue-402-document-required-check-enforcement` carries PR #414 and is the valid issue-linked branch.
 - `docs/issue-402-document-required-check-enforcement` is a temporary superseded branch created before the canonical branch-name validator rejected the `docs/` prefix. Its only change is an intermediate version of the same policy document with incorrect regex escaping; the corrected content is preserved on PR #414. Retire this temporary ref through Gateway after PR #414 merges.
 - No other development branch is authorized for deletion without the normal live lifecycle preflight.
+
+
+## Live operational snapshot — 2026-12-24 (post-PR #414 merge)
+
+> This is the current post-merge baseline and supersedes the earlier pre-merge snapshot. Earlier entries remain historical evidence.
+
+### Main and governance
+
+- Current `main` SHA: `f9126312522c4eefe5e466abc236cd9eb6296c40`.
+- PR #414 is merged; Issue #402 is closed.
+- Active ruleset `protect main` (ID `29878840`) targets `refs/heads/main`, requires pull requests, and requires strict current-head GitHub Actions checks `PR gate`, `build`, and `preview` (integration ID `15368`).
+- Deletion and non-fast-forward protections remain active. There are no bypass actors or reviewer-approval requirements. Repository Auto-merge remains enabled.
+- The canonical database workflow no longer has a workflow-level path filter, so the `build` context is emitted for every PR; the same-repository trust guard remains unchanged.
+
+### Branches and repository inventory
+
+- Only the two long-lived refs remain: `main` and `database-channels`. The latter remains the protected release-channel pointer and is not to be merged into or deleted.
+- The temporary PR #414 branch and superseded invalid `docs/issue-402-document-required-check-enforcement` branch were retired; the latter's deletion was confirmed through Gateway GH-005.
+- There are no open pull requests.
+- The machine-maintained Issue #291 state index was regenerated through `.github/workflows/pending-actions-manual.yml`. It reports `active_issues=[]`, `open_pull_requests=[]`, and `unlinked_branches=[]`.
+
+### Remaining acceptance gates
+
+- Issue #381 remains open. Two same-head `pull_request_target` runs for PR #414, [#51521365759](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51521365759) and [#51522079229](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51522079229), ended as `startup_failure`; both returned zero jobs. Gateway GH-002 confirmed the second run's exact workflow path and empty job list. A safe Gateway retry probe was rejected because `POST /actions/runs/{run_id}/rerun` is not in the current REST permission catalog. No privileged preview publication, live read-back, or close cleanup is claimed.
+- Issue #392 remains at 0/20 qualifying warm incremental deployments. The post-merge Pages run [#51522079663](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51522079663) succeeded but was a full build with `cache_hit=false`, 1,069 pages rendered, 0 reused, and a p95 result of `pending` with 0/20 samples. It is not a qualifying sample; no synthetic or no-op deployment was created to inflate the count.
+- Issue #375 remains the coordinator for #381 and #392. Issue #291 remains the machine-maintained state index and must not be edited manually.
+
+The open issue set is #291, #375, #381, and #392. The state index reports no currently executable agent work; the remaining project work is limited to the two externally gated acceptance conditions above.
