@@ -466,6 +466,43 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertNotIn("content:create", command)
         self.assertIn("--remove-label", command)
 
+    def test_classification_label_registry_is_deterministic(self):
+        self.assertEqual(writer.CLASSIFICATION_LABELS, tuple(sorted(set(writer.OPERATION_LABELS.values()) | set(writer.ENTITY_LABELS.values()))))
+
+    def test_issue_classification_labels_are_derived_and_replace_stale_classification_only(self):
+        request = create_request()
+        with (
+            patch.object(writer, "gh_json", return_value={"labels": [
+                {"name": "enhancement"}, {"name": "content:update"},
+                {"name": "entity:article"}, {"name": "status:processing"},
+            ]}),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            writer.set_issue_classification("owner/repo", 12, request)
+        command = run_command.call_args.args[0]
+        self.assertIn("content:create", command)
+        self.assertIn("entity:taxonomy", command)
+        self.assertIn("content:update", command)
+        self.assertIn("entity:article", command)
+        self.assertNotIn("enhancement", command)
+        self.assertNotIn("status:processing", command)
+
+    def test_issue_classification_is_idempotent(self):
+        request = create_request()
+        with (
+            patch.object(writer, "gh_json", return_value={"labels": [
+                {"name": "content:create"}, {"name": "entity:taxonomy"},
+            ]}),
+            patch.object(writer, "run_command") as run_command,
+        ):
+            writer.set_issue_classification("owner/repo", 12, request)
+        run_command.assert_not_called()
+
+    def test_issue_classification_maps_archive_and_non_article_families(self):
+        self.assertEqual(writer.OPERATION_LABELS["archive"], "content:delete")
+        self.assertEqual(writer.ENTITY_LABELS["site_setting"], "entity:site-config")
+        self.assertEqual(writer.ENTITY_LABELS["discussion_entry"], "entity:discussion")
+
     def test_tracking_issue_closes_only_with_completed_reason(self):
         with patch.object(
             writer,
@@ -696,6 +733,25 @@ class ContentWriteRequestTests(unittest.TestCase):
                 "base_sha": BASE_SHA,
             },
         )
+
+
+    def test_issue_classification_rejects_unsupported_mappings_before_side_effects(self):
+        for field, value in (("operation", "publish"), ("type", "unknown")):
+            request = create_request()
+            request[field] = value
+            with (
+                self.subTest(field=field),
+                patch.object(writer, "gh_json") as gh_json,
+                patch.object(writer, "run_command") as run_command,
+            ):
+                with self.assertRaisesRegex(
+                    writer.RequestError,
+                    "no supported operation/entity label mapping",
+                ):
+                    writer.set_issue_classification("owner/repo", 12, request)
+                gh_json.assert_not_called()
+                run_command.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

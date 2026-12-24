@@ -26,6 +26,18 @@ REQUEST_MARKER = "content-write:v1"
 RESULT_MARKER = "content-write-result:v1"
 RESULT_TERMINAL = {"MERGED", "STALE_BASE", "REJECTED", "CONFLICT", "BLOCKED_REFERENCES"}
 STATUS_LABELS = ("status:received", "status:processing", "status:validation-failed", "status:ready", "status:merged", "status:blocked")
+OPERATION_LABELS = {"create": "content:create", "update": "content:update", "repair": "content:repair", "archive": "content:delete", "delete": "content:delete"}
+ENTITY_LABELS = {
+    "article": "entity:article", "author": "entity:author", "media_asset": "entity:media",
+    "category": "entity:taxonomy", "tag": "entity:taxonomy", "topic": "entity:taxonomy",
+    "discussion_entry": "entity:discussion", "relationship": "entity:relationship",
+    "page_definition": "entity:site-config", "menu": "entity:site-config", "icon": "entity:site-config",
+    "icon_map": "entity:site-config", "migration_exception": "entity:site-config",
+    "design_token": "entity:site-config", "theme": "entity:site-config",
+    "responsive_contract": "entity:site-config", "site_setting": "entity:site-config",
+    "creative": "entity:site-config", "placement": "entity:site-config",
+}
+CLASSIFICATION_LABELS = tuple(sorted(set(OPERATION_LABELS.values()) | set(ENTITY_LABELS.values())))
 WORKFLOWS = ("canonical-database.yml", "policy.yml", "database-preview-validation.yml")
 REQUEST_METADATA_KEYS = {
     "request_id": "Content-Write-Request",
@@ -375,6 +387,26 @@ def set_issue_status(repository: str, issue_number: int, status: str) -> None:
         command.extend(["--remove-label", item])
     run_command(command)
 
+
+def set_issue_classification(repository: str, issue_number: int, request: dict[str, Any]) -> None:
+    """Apply exactly one operation and one entity label without disturbing other labels."""
+    operation_label = OPERATION_LABELS.get(str(request.get("operation", "")))
+    entity_label = ENTITY_LABELS.get(str(request.get("type", "")))
+    if not operation_label or not entity_label:
+        raise RequestError("content request has no supported operation/entity label mapping")
+    current = gh_json(["issue", "view", str(issue_number), "--repo", repository, "--json", "labels"])
+    existing = {str(item.get("name")) for item in (current.get("labels", []) if isinstance(current, dict) else []) if isinstance(item, dict) and item.get("name")}
+    desired = {operation_label, entity_label}
+    remove = sorted((existing & set(CLASSIFICATION_LABELS)) - desired)
+    add = sorted(desired - existing)
+    if not add and not remove:
+        return
+    command = ["gh", "issue", "edit", str(issue_number), "--repo", repository]
+    for label in add:
+        command.extend(["--add-label", label])
+    for label in remove:
+        command.extend(["--remove-label", label])
+    run_command(command)
 
 def find_prior_result(comments: list[dict[str, Any]], request_id: str) -> dict[str, Any] | None:
     results: list[tuple[str, dict[str, Any]]] = []
@@ -1181,6 +1213,7 @@ def main() -> int:
 
     request_id = request["request_id"]
     request["payload_sha256"] = payload_sha256
+    set_issue_classification(repository, issue_number, request)
     if request.get("operation") == "delete" and request.get("delete_mode") == "physical" and not approval_comment:
         set_issue_status(repository, issue_number, "blocked")
         post_result(repository, issue_number, {
