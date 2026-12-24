@@ -1087,6 +1087,9 @@ jobs:
               shutil.copy2(current, directory / "current.json")
 
           downloaded = 0
+          candidate_count = 0
+          failures = []
+          skipped_without_metrics = 0
           for page in range(1, 6):
               url = f"https://api.github.com/repos/{repo}/actions/artifacts?per_page=100&page={page}"
               request = urllib.request.Request(
@@ -1095,7 +1098,8 @@ jobs:
               try:
                   with urllib.request.urlopen(request, timeout=15) as response:
                       artifacts = json.load(response).get("artifacts", [])
-              except (OSError, ValueError, urllib.error.URLError):
+              except (OSError, ValueError, urllib.error.URLError) as exc:
+                  failures.append(f"artifact-list page {page}: {type(exc).__name__}")
                   break
               candidates = sorted(
                   (item for item in artifacts
@@ -1105,11 +1109,13 @@ jobs:
                   key=lambda item: item.get("created_at", ""),
                   reverse=True,
               )
+              candidate_count += len(candidates)
               for artifact in candidates:
                   if downloaded >= 40:
                       break
                   archive = artifact.get("archive_download_url")
                   if not archive:
+                      skipped_without_metrics += 1
                       continue
                   try:
                       req = urllib.request.Request(
@@ -1124,17 +1130,41 @@ jobs:
                               None,
                           )
                           if member is None:
+                              skipped_without_metrics += 1
                               continue
                           data = json.loads(bundle.read(member))
                       (directory / f"artifact-{artifact['id']}.json").write_text(
                           json.dumps(data, ensure_ascii=False), encoding="utf-8"
                       )
                       downloaded += 1
-                  except (OSError, ValueError, KeyError, zipfile.BadZipFile, urllib.error.URLError):
-                      continue
+                  except urllib.error.HTTPError as exc:
+                      failures.append(f"artifact {artifact.get('id')}: HTTP {exc.code}")
+                  except urllib.error.URLError as exc:
+                      failures.append(f"artifact {artifact.get('id')}: URL error {type(exc.reason).__name__}")
+                  except zipfile.BadZipFile:
+                      failures.append(f"artifact {artifact.get('id')}: invalid ZIP")
+                  except (OSError, ValueError, KeyError, TypeError) as exc:
+                      failures.append(f"artifact {artifact.get('id')}: {type(exc).__name__}")
               if len(artifacts) < 100 or downloaded >= 40:
                   break
-          print(f"Retrieved {downloaded} historical deployment metric artifacts.")
+          print(
+              f"Historical metric artifacts: candidates={candidate_count}, "
+              f"downloaded={downloaded}, skipped_without_metrics={skipped_without_metrics}, "
+              f"failures={len(failures)}."
+          )
+          for failure in failures[:10]:
+              print(f"::warning::{failure}")
+          if candidate_count and downloaded == 0:
+              print("::warning::Historical metric artifacts exist but none could be read; p95 is incomplete.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("\\n## Historical deployment metric retrieval\\n")
+              summary.write(
+                  f"- Renderer: {renderer_version}; artifacts found: {candidate_count}; "
+                  f"downloaded: {downloaded}; skipped: {skipped_without_metrics}; "
+                  f"retrieval failures: {len(failures)}.\\n"
+              )
+              for failure in failures[:10]:
+                  summary.write(f"- {failure}\\n")
           PY
           python3 scripts/phdnews_preview_metrics.py --metrics-dir "$METRICS_DIR" --renderer-version "$RENDERER_VERSION" | tee "$RUNNER_TEMP/mdp-deployment-p95.json"
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
