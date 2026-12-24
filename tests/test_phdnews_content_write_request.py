@@ -466,6 +466,9 @@ class ContentWriteRequestTests(unittest.TestCase):
         self.assertNotIn("content:create", command)
         self.assertIn("--remove-label", command)
 
+    def test_classification_label_registry_is_deterministic(self):
+        self.assertEqual(writer.CLASSIFICATION_LABELS, tuple(sorted(set(writer.OPERATION_LABELS.values()) | set(writer.ENTITY_LABELS.values()))))
+
     def test_issue_classification_labels_are_derived_and_replace_stale_classification_only(self):
         request = create_request()
         with (
