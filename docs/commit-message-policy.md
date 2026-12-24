@@ -28,6 +28,7 @@ Agent-authored commits have a mandatory **pre-creation gate**: before invoking l
 - `scripts/install_git_hooks.py` installs an advisory native `commit-msg` hook without overwriting an existing hook.
 - `scripts/check_pr_commits.py` validates the PR title and every commit subject using complete paginated GitHub API enumeration; it fails closed on API and pagination errors.
 - `.github/workflows/policy.yml` runs policy tests, validates branch and Issue linkage, validates the PR title and all commits, and emits the aggregate `PR gate`.
+- `.github/workflows/canonical-database.yml` is triggered for every PR without a workflow-level path filter, so the `build` check context is always emitted; its existing same-repository trust guard remains in place.
 - The PR workflow explicitly includes the `edited` activity so title edits are revalidated. It also runs on new commits and reopened PRs.
 
 The validator checks deterministic syntax, allowed types, scope, length, punctuation, generic subjects, and breaking-change footer structure. Whether a sentence is genuinely imperative or meaningful remains editorial guidance, not a false machine-verifiable claim.
