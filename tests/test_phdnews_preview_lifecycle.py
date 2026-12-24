@@ -77,6 +77,8 @@ class PRLifecycleGuardTests(unittest.TestCase):
             if 'gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100"' in line
         )
         self.assertEqual(len(resolver_api_line) - len(resolver_api_line.rstrip(chr(92))), 1)
+        self.assertIn("| @json", resolver_line)
+        self.assertIn("candidates.append(json.loads(json.loads(line)))", workflow)
         validation = (Path(__file__).parents[1] / ".github/workflows/database-preview-validation.yml").read_text()
         self.assertIn("types: [opened, synchronize, reopened, ready_for_review, closed]", validation)
         self.assertIn("types: [completed]", workflow)
