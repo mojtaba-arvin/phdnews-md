@@ -25,7 +25,7 @@ class PRLifecycleGuardTests(unittest.TestCase):
         )
 
     def test_rejects_out_of_order_old_head_after_new_synchronize(self):
-        with self.assertRaisesRegex(lifecycle.LifecycleError, "head/state changed"):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "head changed"):
             lifecycle.validate_pr_state(
                 action="synchronize", pr=pr(head=NEW_HEAD), repository=REPOSITORY,
                 expected_head_sha=HEAD, expected_base_sha=BASE,
