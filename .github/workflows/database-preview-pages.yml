@@ -377,7 +377,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100" \
-            --jq '.[] | select(.base.ref == "main" and .head.ref == env.EXPECTED_HEAD_BRANCH and .head.repo.full_name == env.GITHUB_REPOSITORY)' \
+            --jq '.[] | select(.base.ref == "main" and .head.ref == env.EXPECTED_HEAD_BRANCH and .head.repo.full_name == env.GITHUB_REPOSITORY) | @json' \
             > "$RUNNER_TEMP/mdp-pr-candidates.jsonl"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -385,7 +385,7 @@ jobs:
           candidates = []
           for line in (Path(os.environ["RUNNER_TEMP"]) / "mdp-pr-candidates.jsonl").read_text().splitlines():
               if line.strip():
-                  candidates.append(json.loads(line))
+                  candidates.append(json.loads(json.loads(line)))
           expected = os.environ["EXPECTED_HEAD_SHA"]
           exact = [item for item in candidates if item.get("head", {}).get("sha") == expected]
           if len(exact) != 1:
