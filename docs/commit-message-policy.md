@@ -11,7 +11,7 @@ Use this Conventional Commit header:
 The deterministic header grammar is:
 
 ```regex
-^(feat|fix|docs|test|refactor|perf|build|ci|chore|revert)(\([a-z0-9]+(-[a-z0-9]+)*\))?(!)?: [a-z0-9][a-z0-9 .,:'"/()+=_-]*$
+^(feat|fix|docs|test|refactor|perf|build|ci|chore|revert)(\\([a-z0-9]+(-[a-z0-9]+)*\\))?(!)?: [a-z0-9][a-z0-9 .,:'"/()+=_-]*$
 ```
 
 Allowed types are exactly `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, and `revert`. Scope is optional and, when present, must be lowercase kebab-case. The subject must be at most 100 characters and must not end in a period. The validator permits exact canonical capitalization only for the approved product names `GitHub`, `Bootstrap`, and `Gateway` and acronym `API`; all other summary text remains lowercase. Periods are permitted inside version literals, but a summary must not end in a period.
@@ -36,6 +36,14 @@ The validator checks deterministic syntax, allowed types, scope, length, punctua
 
 The intended merge strategy is squash. The bootstrap script configures squash-only merging and preserves the GitHub setting that uses the PR title as the squash commit title. The PR title and every PR commit subject are both validated.
 
-The local hook is advisory and can be bypassed. PR CI validates after a PR exists; it does not prevent arbitrary ref creation. The aggregate `PR gate` becomes a merge control only after the active `main` ruleset requires that exact successful check context. Until the bootstrap script has applied the ruleset and a fresh read-back confirms it, required-at-merge enforcement is `UNVERIFIED`.
+The local hook is advisory and can be bypassed. PR CI validates after a PR exists; it does not prevent arbitrary ref creation. Required-at-merge enforcement is now **VERIFIED** by the active repository ruleset `protect main` (ID `29878840`), which targets `refs/heads/main` and requires pull requests plus all three successful check contexts on the current PR head:
+
+- `PR gate` — GitHub Actions.
+- `build` — GitHub Actions.
+- `preview` — GitHub Actions.
+
+The required-check rule uses strict current-head validation and binds each context to GitHub Actions (`integration_id: 15368`). The `preview` job remains a required context for every PR; when a PR does not touch preview inputs, the workflow emits that job as skipped/successful instead of omitting the check.
+
+The ruleset preserves deletion and non-fast-forward protections, has no bypass actors, and requires zero reviewer approvals. Auto-merge remains enabled. The ruleset was updated through Gateway GH-014 and read back successfully from GitHub on 2026-12-24; that read-back is the evidence for the `VERIFIED` status.
 
 The historical initial commit subject `Initial commit` is preserved and is not rewritten. This policy applies prospectively.
