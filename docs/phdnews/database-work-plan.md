@@ -605,7 +605,7 @@ The exact live branch inventory at this baseline is:
 |---|---|---|---|
 | `main` | `b561c7a64f235c0f7250c5993ec7733dcea489c5` | protected | Default branch; retain |
 | `database-channels` | `9a0498106f1654a04db8a3051cb113e11186690a` | protected | Immutable release-channel pointer; retain |
-| `docs/issue-419-reconcile-readme-and-work-plan` | `6e97481ed775d12efceb88faf36293b28a888992` | unprotected | Active issue-linked documentation branch; retain through PR #419 |
+| `docs/issue-419-reconcile-readme-and-work-plan` | active issue-linked head (advances with this snapshot) | unprotected | Active documentation branch for Issue #419; retain through its PR |
 
 - Gateway GH-022 qualification: [Gateway Issue #14532](https://github.com/mojtaba-arvin/github-agent-gateway/issues/14532) verified the target Gateway instance, installed App, and required execution path.
 - Gateway GH-005 [request #14542](https://github.com/mojtaba-arvin/github-agent-gateway/issues/14542) deleted superseded branch `fix/issue-381-trusted-preview-lifecycle` only after exact four-path blob-SHA equality was proven against replacement PR #418. Result: `transferred_to_open_pr=true`, `changed_paths_preserved=true`, `unique_content_discarded=false`, HTTP 204, and ref read-back HTTP 404.
