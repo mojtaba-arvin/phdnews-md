@@ -503,3 +503,34 @@ The complete live remote branch inventory contained exactly:
 At the snapshot baseline, all completed feature/documentation branches had been merged or closed and their temporary refs were absent. The only two long-lived refs are protected `main` and protected `database-channels`; both are retained for their distinct canonical-source and release-channel roles. PR #410's temporary branch was absent after merge, so no Gateway deletion request was necessary. No known unmerged branch content was discarded.
 
 The remaining project work is constrained by genuine external execution, time-accumulation, and permission gates. Continue independent work when new evidence or real relevant content changes make it actionable; do not fabricate preview success, performance samples, or administrative permission.
+
+
+## Live operational snapshot — 2026-12-24 (after ruleset activation; PR #414 open)
+
+> This snapshot supersedes the earlier post-PR #410 snapshot. Earlier entries are retained as historical evidence.
+
+### Main governance state
+
+- Default branch: `main`, baseline SHA before PR #414: `b956e684a84a0f2fe306707830d4e599c0773c45`.
+- Active ruleset: `protect main` (ID `29878840`), targeting only `refs/heads/main`.
+- The ruleset now requires pull requests and the exact GitHub Actions check contexts `PR gate`, `build`, and `preview`, with strict current-head validation and integration ID `15368`.
+- Existing deletion and non-fast-forward protections remain active. The ruleset has no bypass actors and requires zero reviewer approvals. Repository Auto-merge remains enabled.
+- Gateway GH-014 updated the ruleset and recorded a successful GitHub GET read-back: [Gateway result #14437](https://github.com/mojtaba-arvin/github-agent-gateway/issues/14437).
+- [PR #414](https://github.com/mojtaba-arvin/phdnews-md/pull/414) documents the verified merge contract and removes the workflow-level path filter from `.github/workflows/canonical-database.yml`. This is necessary because an unconditional required `build` context cannot be guaranteed while the workflow itself is suppressed by path filtering.
+- Until PR #414 merges, the base-branch workflow definition still has its previous path filter. This snapshot file is included in that existing filter so PR #414 receives the canonical database build check on its exact head. After merge, the workflow will emit the `build` context for every PR; its existing same-repository trust guard remains unchanged.
+- The unprivileged preview workflow already emits the `preview` context for documentation-only PRs; its preview job is skipped successfully when preview inputs are unchanged.
+
+### Remaining project work
+
+- [Issue #381](https://github.com/mojtaba-arvin/phdnews-md/issues/381): privileged PR Pages open/synchronize/close lifecycle remains blocked by repeated `startup_failure` runs with zero jobs. No successful publication or cleanup is claimed.
+- [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392): collect 20 genuine successful warm incremental deployments for renderer 0.3.0. The qualifying count remains 0/20; no synthetic or no-op deployments are permitted.
+- [Issue #402](https://github.com/mojtaba-arvin/phdnews-md/issues/402): ruleset enforcement is now active and read back. The documentation and stable-build-check PR #414 must merge before the Issue closes.
+- [Issue #375](https://github.com/mojtaba-arvin/phdnews-md/issues/375): retain the MDP coordinator while child acceptance gates #381 and #392 remain open.
+- [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained `bootstrap:state` index; do not edit manually.
+
+### Branch inventory and cleanup
+
+- `main` and `database-channels` remain the two long-lived refs; `database-channels` remains the immutable release-channel pointer and must not be merged into or deleted.
+- `chore/issue-402-document-required-check-enforcement` carries PR #414 and is the valid issue-linked branch.
+- `docs/issue-402-document-required-check-enforcement` is a temporary superseded branch created before the canonical branch-name validator rejected the `docs/` prefix. Its only change is an intermediate version of the same policy document with incorrect regex escaping; the corrected content is preserved on PR #414. Retire this temporary ref through Gateway after PR #414 merges.
+- No other development branch is authorized for deletion without the normal live lifecycle preflight.
