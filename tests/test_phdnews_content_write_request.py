@@ -739,7 +739,8 @@ class ContentWriteRequestTests(unittest.TestCase):
         for field, value in (("operation", "publish"), ("type", "unknown")):
             request = create_request()
             request[field] = value
-            with self.subTest(field=field), (
+            with (
+                self.subTest(field=field),
                 patch.object(writer, "gh_json") as gh_json,
                 patch.object(writer, "run_command") as run_command,
             ):
