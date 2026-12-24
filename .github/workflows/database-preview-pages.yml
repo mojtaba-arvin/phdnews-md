@@ -33,7 +33,6 @@ on:
   workflow_run:
     workflows: ["Minimal database preview validation"]
     types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -49,7 +48,7 @@ jobs:
   skip_unsupported_event:
     if: >-
       (github.event_name == 'push' && github.ref != 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Explain why this event does not deploy Pages
