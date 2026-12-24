@@ -6,7 +6,7 @@ A renderer-independent, Git-native Markdown database for PhDNews.
 
 ## Current status
 
-The repository currently contains migration/extraction outputs and the initial schemas, relationship models, and content tooling. A clean canonical database is being built separately under [`database/`](database/). Existing top-level `content/` and `relationships/` records are retained as source-derived migration outputs until each family has been reconciled and imported. They must not be assumed to be clean canonical records.
+The canonical database is now populated under [`database/records/`](database/records/) and [`database/relationships/`](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,061 passing repository tests, zero schema errors, zero dangling references, and one open documented exception. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence; they are not the canonical source of truth. Broader source reconciliation and consumer/runtime acceptance work remains tracked in the [database work plan](docs/phdnews/database-work-plan.md).
 
 See the [clean database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
 
@@ -25,7 +25,7 @@ See the [clean database work plan](docs/phdnews/database-work-plan.md), [databas
 
 | Path | Responsibility |
 |---|---|
-| `database/` | Clean canonical database target and its contracts |
+| `database/` | Canonical source of truth for supported record families, typed relationships, and contracts |
 | `content/`, `relationships/` | Existing migration/extraction outputs pending reconciliation |
 | `migration/` | Extraction evidence, mappings, reconciliation, exceptions, and reports |
 | `schemas/` | Versioned record and relationship schemas |
@@ -108,4 +108,11 @@ make database-check
 make content-validate
 ```
 
-These commands validate the current migration outputs and tooling; they do not certify that the clean database has been fully populated or accepted.
+Useful validation commands:
+
+- `make content-validate` validates canonical database records and relationships.
+- `make database-check` runs canonical database validation and migration checks.
+- `make extraction-content-validate` validates the preserved extraction trees separately.
+- `make test` runs the complete repository test suite.
+
+The consolidated evidence is recorded in [`migration/reports/database-acceptance.json`](migration/reports/database-acceptance.json); it distinguishes schema/reference validity from the remaining documented migration and consumer gates.
