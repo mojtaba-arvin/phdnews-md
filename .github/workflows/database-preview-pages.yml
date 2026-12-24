@@ -377,7 +377,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100" \\
-            --jq '.[] | select(.base.ref == "main" and .head.ref == env.EXPECTED_HEAD_BRANCH and .head.repo.full_name == env.GITHUB_REPOSITORY)' \\
+            --jq '.[] | select(.base.ref == "main" and .head.ref == env.EXPECTED_HEAD_BRANCH and .head.repo.full_name == env.GITHUB_REPOSITORY)' \
             > "$RUNNER_TEMP/mdp-pr-candidates.jsonl"
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
