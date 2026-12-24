@@ -30,8 +30,9 @@ on:
       - "scripts/phdnews_preview_lifecycle.py"
       - "scripts/check_pages_host_robots.py"
       - "tests/test_phdnews_preview*.py"
-  pull_request_target:
-    types: [opened, synchronize, reopened, closed]
+  workflow_run:
+    workflows: ["Minimal database preview validation"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -47,17 +48,14 @@ jobs:
   skip_unsupported_event:
     if: >-
       (github.event_name == 'push' && github.ref != 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') ||
-      (github.event_name == 'pull_request_target' &&
-        (github.event.pull_request.base.ref != 'main' ||
-         github.event.pull_request.head.repo.full_name != github.repository))
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Explain why this event does not deploy Pages
         run: echo "No preview deployment is eligible for this branch or PR trust boundary."
 
   build:
-    if: github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'workflow_run' && github.ref == 'refs/heads/main'
     concurrency:
       group: phdnews-mdp-build-main
       cancel-in-progress: true
@@ -180,8 +178,8 @@ jobs:
         if: steps.validate_previous.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_ACTION: ${{ github.event.action }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_ACTION: ${{ needs.resolve_pr.outputs.lifecycle_action }}
         run: |
           set -euo pipefail
           args=()
@@ -353,12 +351,69 @@ jobs:
             echo "- Artifact packaging/upload: $UPLOAD_SECONDS s"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  resolve_pr:
+    name: Resolve validated PR event from trusted GitHub state
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Minimal database preview validation' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      eligible: ${{ steps.resolve.outputs.eligible }}
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+      base_sha: ${{ steps.resolve.outputs.base_sha }}
+      base_ref: ${{ steps.resolve.outputs.base_ref }}
+      head_repo: ${{ steps.resolve.outputs.head_repo }}
+      lifecycle_action: ${{ steps.resolve.outputs.lifecycle_action }}
+    steps:
+      - name: Resolve exact PR head without trusting PR artifacts
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100" \\
+            --jq '.[] | select(.base.ref == "main" and .head.ref == env.EXPECTED_HEAD_BRANCH and .head.repo.full_name == env.GITHUB_REPOSITORY)' \
+            > "$RUNNER_TEMP/mdp-pr-candidates.jsonl"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from pathlib import Path
+          candidates = []
+          for line in (Path(os.environ["RUNNER_TEMP"]) / "mdp-pr-candidates.jsonl").read_text().splitlines():
+              if line.strip():
+                  candidates.append(json.loads(line))
+          expected = os.environ["EXPECTED_HEAD_SHA"]
+          exact = [item for item in candidates if item.get("head", {}).get("sha") == expected]
+          if len(exact) != 1:
+              print("eligible=false")
+              print("reason=missing-or-ambiguous-current-same-repository-pr")
+          else:
+              pr = exact[0]
+              head = pr.get("head") or {}
+              base = pr.get("base") or {}
+              if (pr.get("state") not in {"open", "closed"}
+                      or base.get("ref") != "main"
+                      or head.get("repo", {}).get("full_name") != os.environ["GITHUB_REPOSITORY"]):
+                  print("eligible=false")
+                  print("reason=pr-failed-trust-or-base-check")
+              else:
+                  print("eligible=true")
+                  print(f"pr_number={pr['number']}")
+                  print(f"head_sha={head['sha']}")
+                  print(f"base_sha={base['sha']}")
+                  print(f"base_ref={base['ref']}")
+                  print(f"head_repo={head['repo']['full_name']}")
+                  print("lifecycle_action=" + ("closed" if pr["state"] == "closed" else "synchronize"))
+          PY
+
   build_pr:
     name: Build trusted PR data preview
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+    if: needs.resolve_pr.outputs.eligible == 'true'
+    needs: resolve_pr
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -386,13 +441,13 @@ jobs:
         run: |
           set -euo pipefail
           base="$(git rev-parse HEAD)"
-          test "$base" = "${{ github.event.pull_request.base.sha }}"
-          head="${{ github.event.pull_request.head.sha }}"
+          test "$base" = "${{ needs.resolve_pr.outputs.base_sha }}"
+          head="${{ needs.resolve_pr.outputs.head_sha }}"
           [[ "$head" =~ ^[0-9a-f]{40}$ ]]
           echo "base_sha=$base" >> "$GITHUB_OUTPUT"
           echo "head_sha=$head" >> "$GITHUB_OUTPUT"
-          echo "pr_number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
-          echo "lifecycle_action=${{ github.event.action }}" >> "$GITHUB_OUTPUT"
+          echo "pr_number=${{ needs.resolve_pr.outputs.pr_number }}" >> "$GITHUB_OUTPUT"
+          echo "lifecycle_action=${{ needs.resolve_pr.outputs.lifecycle_action }}" >> "$GITHUB_OUTPUT"
 
       - name: Set up trusted Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -451,23 +506,23 @@ jobs:
           echo "count=$(python3 -c 'import sys; print(len([x for x in sys.argv[1].split(",") if x]))' "$active")" >> "$GITHUB_OUTPUT"
 
       - name: Restore isolated PR incremental cache
-        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true'
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true'
         id: pr_cache
         continue-on-error: true
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
-            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
-            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}-state
-          key: ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}
+            ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}
+            ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}-state
+          key: ${{ runner.os }}-mdp-v2-pr-${{ needs.resolve_pr.outputs.pr_number }}-${{ steps.config.outputs.fingerprint }}-${{ needs.resolve_pr.outputs.head_sha }}-${{ needs.resolve_pr.outputs.base_sha }}
           restore-keys: |
-            ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.base.sha }}-
+            ${{ runner.os }}-mdp-v2-pr-${{ needs.resolve_pr.outputs.pr_number }}-${{ steps.config.outputs.fingerprint }}-${{ needs.resolve_pr.outputs.base_sha }}-
 
       - name: Fetch exact PR head as inert Git data
-        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && steps.validate_previous.outputs.found == 'true'
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
         run: |
           set -euo pipefail
           git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
@@ -478,12 +533,12 @@ jobs:
           fi
 
       - name: Create trusted renderer worktree with allowlisted PR data only
-        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && steps.validate_previous.outputs.found == 'true'
         id: snapshot
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
+          BASE_SHA: ${{ needs.resolve_pr.outputs.base_sha }}
           WORKTREE: ${{ runner.temp }}/mdp-pr-source
         run: |
           set -euo pipefail
@@ -497,11 +552,11 @@ jobs:
           echo "render_sha=$render_sha" >> "$GITHUB_OUTPUT"
 
       - name: Render PR data with trusted main renderer
-        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && steps.validate_previous.outputs.found == 'true'
         id: pr_render
         env:
           WORKTREE: ${{ runner.temp }}/mdp-pr-source
-          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}
           PREVIEW_SOURCE_SHA: ${{ steps.snapshot.outputs.render_sha }}
           PREVIEW_BASE_SHA: ${{ steps.source.outputs.base_sha }}
         run: |
@@ -513,9 +568,9 @@ jobs:
           echo "duration_ms=$((finished-started))" >> "$GITHUB_OUTPUT"
 
       - name: Audit isolated PR renderer output
-        if: github.event.action != 'closed' && steps.validate_previous.outputs.found == 'true'
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && steps.validate_previous.outputs.found == 'true'
         env:
-          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}
         run: python3 scripts/audit_phdnews_preview.py "$PREVIEW_OUTPUT_DIR" | tee "$RUNNER_TEMP/mdp-pr-audit.json"
 
       - name: Read trusted renderer version
@@ -547,10 +602,10 @@ jobs:
 
       - name: Verify recovered PR cache matches the triggering event
         id: recovery_cache
-        if: (steps.validate_previous.outputs.found != 'true' || steps.inventory.outputs.matches != 'true') && github.event.action != 'closed'
+        if: (steps.validate_previous.outputs.found != 'true' || steps.inventory.outputs.matches != 'true') && needs.resolve_pr.outputs.lifecycle_action != 'closed'
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
           BASE_SHA: ${{ steps.source.outputs.base_sha }}
           RECOVERY_RESULT: ${{ runner.temp }}/mdp-pr-recovery.json
         run: |
@@ -579,14 +634,14 @@ jobs:
           PY
 
       - name: Save validated isolated PR cache
-        if: github.event.action != 'closed' && success() && ((steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true') || steps.recovery_cache.outputs.eligible == 'true')
+        if: needs.resolve_pr.outputs.lifecycle_action != 'closed' && success() && ((steps.validate_previous.outputs.found == 'true' && steps.inventory.outputs.matches == 'true') || steps.recovery_cache.outputs.eligible == 'true')
         continue-on-error: true
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
-            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
-            ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}-state
-          key: ${{ runner.os }}-mdp-v2-pr-${{ github.event.pull_request.number }}-${{ steps.config.outputs.fingerprint }}-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}
+            ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}
+            ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}-state
+          key: ${{ runner.os }}-mdp-v2-pr-${{ needs.resolve_pr.outputs.pr_number }}-${{ steps.config.outputs.fingerprint }}-${{ needs.resolve_pr.outputs.head_sha }}-${{ needs.resolve_pr.outputs.base_sha }}
 
       - name: Compose one complete stable-plus-PR artifact
         id: compose
@@ -594,12 +649,12 @@ jobs:
           PREVIOUS_ARTIFACT_FOUND: ${{ steps.validate_previous.outputs.found }}
           PR_INVENTORY_MATCHES: ${{ steps.inventory.outputs.matches || 'false' }}
           ACTIVE_PR_NUMBERS: ${{ steps.active_prs.outputs.numbers }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_ACTION: ${{ github.event.action }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_ACTION: ${{ needs.resolve_pr.outputs.lifecycle_action }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
           BASE_SHA: ${{ steps.source.outputs.base_sha }}
           RENDERER_VERSION: ${{ steps.renderer.outputs.version }}
-          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ github.event.pull_request.number }}
+          PREVIEW_OUTPUT_DIR: ${{ runner.temp }}/mdp-pr-${{ needs.resolve_pr.outputs.pr_number }}
           MAIN_RECOVERY_DIR: ${{ runner.temp }}/phdnews-preview
           SITE_DIR: ${{ runner.temp }}/mdp-composite-site
         run: |
@@ -647,8 +702,8 @@ jobs:
         if: always()
         env:
           REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
           BASE_SHA: ${{ steps.source.outputs.base_sha }}
           PREVIEW_URL: ${{ steps.compose.outputs.preview_url }}
           RENDERER_VERSION: ${{ steps.renderer.outputs.version }}
@@ -700,11 +755,8 @@ jobs:
 
   deploy_pr:
     name: Deploy and verify PR preview lifecycle
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    needs: build_pr
+    if: needs.resolve_pr.outputs.eligible == 'true'
+    needs: [resolve_pr, build_pr]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -727,10 +779,10 @@ jobs:
       - name: Verify main and PR lifecycle state before deploy
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
           BASE_SHA: ${{ needs.build_pr.outputs.base_sha }}
-          PR_ACTION: ${{ github.event.action }}
+          PR_ACTION: ${{ needs.resolve_pr.outputs.lifecycle_action }}
         run: |
           set -euo pipefail
           current_main="$(git rev-parse HEAD)"
@@ -787,9 +839,9 @@ jobs:
       - name: Verify PR preview path and noindex by live read-back
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_ACTION: ${{ github.event.action }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
+          PR_ACTION: ${{ needs.resolve_pr.outputs.lifecycle_action }}
           DEPLOY_DURATION_MS: ${{ steps.deploy_duration.outputs.duration_ms }}
         run: |
           set -euo pipefail
@@ -831,9 +883,9 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_ACTION: ${{ github.event.action }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ needs.resolve_pr.outputs.pr_number }}
+          PR_ACTION: ${{ needs.resolve_pr.outputs.lifecycle_action }}
+          PR_HEAD_SHA: ${{ needs.resolve_pr.outputs.head_sha }}
           BASE_SHA: ${{ needs.build_pr.outputs.base_sha }}
           RENDERER_VERSION: ${{ needs.build_pr.outputs.renderer_version }}
           PREVIEW_URL: ${{ needs.build_pr.outputs.preview_url }}
@@ -850,7 +902,7 @@ jobs:
             --renderer-version "$RENDERER_VERSION"
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request_target'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_run'
     needs: build
     concurrency:
       group: phdnews-mdp-pages-deploy
