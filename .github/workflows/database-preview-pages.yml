@@ -385,7 +385,8 @@ jobs:
           candidates = []
           for line in (Path(os.environ["RUNNER_TEMP"]) / "mdp-pr-candidates.jsonl").read_text().splitlines():
               if line.strip():
-                  candidates.append(json.loads(json.loads(line)))
+                  value = json.loads(line)
+                  candidates.append(json.loads(value) if isinstance(value, str) else value)
           expected = os.environ["EXPECTED_HEAD_SHA"]
           exact = [item for item in candidates if item.get("head", {}).get("sha") == expected]
           if len(exact) != 1:
