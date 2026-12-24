@@ -734,5 +734,23 @@ class ContentWriteRequestTests(unittest.TestCase):
             },
         )
 
+
+    def test_issue_classification_rejects_unsupported_mappings_before_side_effects(self):
+        for field, value in (("operation", "publish"), ("type", "unknown")):
+            request = create_request()
+            request[field] = value
+            with self.subTest(field=field), (
+                patch.object(writer, "gh_json") as gh_json,
+                patch.object(writer, "run_command") as run_command,
+            ):
+                with self.assertRaisesRegex(
+                    writer.RequestError,
+                    "no supported operation/entity label mapping",
+                ):
+                    writer.set_issue_classification("owner/repo", 12, request)
+                gh_json.assert_not_called()
+                run_command.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
