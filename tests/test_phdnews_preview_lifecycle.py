@@ -67,11 +67,21 @@ class PRLifecycleGuardTests(unittest.TestCase):
         self.assertIn("Resolve validated PR event from trusted GitHub state", workflow)
         self.assertIn("workflow_run.head_sha", workflow)
         self.assertIn("workflow_run.conclusion == 'success'", workflow)
+        self.assertIn("EXPECTED_BASE_SHA: ${{ github.sha }}", workflow)
+        self.assertIn("base_sha={os.environ['EXPECTED_BASE_SHA']}", workflow)
         resolver_line = next(
             line for line in workflow.splitlines()
             if "--jq '.[] | select(.base.ref == \"main\" and .head.ref == env.EXPECTED_HEAD_BRANCH" in line
         )
         self.assertEqual(len(resolver_line) - len(resolver_line.rstrip(chr(92))), 1)
+        resolver_api_line = next(
+            line for line in workflow.splitlines()
+            if 'gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=all&per_page=100"' in line
+        )
+        self.assertEqual(len(resolver_api_line) - len(resolver_api_line.rstrip(chr(92))), 1)
+        self.assertIn("| @json", resolver_line)
+        self.assertIn("value = json.loads(line)", workflow)
+        self.assertIn("candidates.append(json.loads(value) if isinstance(value, str) else value)", workflow)
         validation = (Path(__file__).parents[1] / ".github/workflows/database-preview-validation.yml").read_text()
         self.assertIn("types: [opened, synchronize, reopened, ready_for_review, closed]", validation)
         self.assertIn("types: [completed]", workflow)
