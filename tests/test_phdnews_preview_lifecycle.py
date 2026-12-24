@@ -51,10 +51,36 @@ class PRLifecycleGuardTests(unittest.TestCase):
             expected_head_sha=HEAD, expected_base_sha=BASE,
         )
 
-    def test_rejects_base_advance_during_build(self):
-        with self.assertRaisesRegex(lifecycle.LifecycleError, "base changed"):
+    def test_accepts_open_pr_with_historical_base_sha(self):
+        lifecycle.validate_pr_state(
+            action="synchronize", pr=pr(base=NEW_HEAD), repository=REPOSITORY,
+            expected_head_sha=HEAD, expected_base_sha=BASE,
+        )
+
+    def test_accepts_closed_pr_with_historical_base_sha(self):
+        lifecycle.validate_pr_state(
+            action="closed", pr=pr(state="closed", base=NEW_HEAD), repository=REPOSITORY,
+            expected_head_sha=HEAD, expected_base_sha=BASE,
+        )
+
+    def test_rejects_base_ref_change_during_build(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "base ref changed"):
             lifecycle.validate_pr_state(
-                action="synchronize", pr=pr(base=NEW_HEAD), repository=REPOSITORY,
+                action="synchronize", pr=pr(base_ref="release"), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_rejects_malformed_pr_base_sha(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "base SHA is missing or malformed"):
+            lifecycle.validate_pr_state(
+                action="synchronize", pr=pr(base="not-a-sha"), repository=REPOSITORY,
+                expected_head_sha=HEAD, expected_base_sha=BASE,
+            )
+
+    def test_rejects_close_event_after_head_changed(self):
+        with self.assertRaisesRegex(lifecycle.LifecycleError, "head changed"):
+            lifecycle.validate_pr_state(
+                action="closed", pr=pr(state="closed", head=NEW_HEAD), repository=REPOSITORY,
                 expected_head_sha=HEAD, expected_base_sha=BASE,
             )
 
