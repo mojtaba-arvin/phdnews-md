@@ -63,8 +63,10 @@ class PRLifecycleGuardTests(unittest.TestCase):
         workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
         self.assertIn("group: phdnews-mdp-pages-composite", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
-        self.assertIn("pull_request_target:", workflow)
-        self.assertIn("types: [opened, synchronize, reopened, closed]", workflow)
+        self.assertIn("workflow_run:", workflow)
+        self.assertIn("Resolve validated PR event from trusted GitHub state", workflow)
+        self.assertIn("workflow_run.head_sha", workflow)
+        self.assertIn("types: [completed]", workflow)
 
     def test_main_pr_inventory_uses_supported_paginated_gh_api_output(self):
         from pathlib import Path
@@ -85,17 +87,18 @@ class PRLifecycleGuardTests(unittest.TestCase):
     def test_failed_build_does_not_replace_the_current_pages_artifact(self):
         from pathlib import Path
         workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
-        self.assertIn("  deploy:\n    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request_target'\n    needs: build", workflow)
+        self.assertIn("  deploy:\n    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_run'\n    needs: build", workflow)
         self.assertIn("Deploy validated Pages artifact", workflow)
         self.assertIn("Deploy complete stable-plus-PR artifact", workflow)
 
     def test_both_pr_jobs_are_restricted_to_same_repository_main_prs(self):
         from pathlib import Path
         workflow = (Path(__file__).parents[1] / ".github/workflows/database-preview-pages.yml").read_text()
-        self.assertGreaterEqual(
-            workflow.count("github.event.pull_request.head.repo.full_name == github.repository"), 2
-        )
+        self.assertIn("head.repo.full_name == env.GITHUB_REPOSITORY", workflow)
+        self.assertIn("needs.resolve_pr.outputs.eligible", workflow)
         self.assertIn("pull-requests: write", workflow)
+        self.assertIn("needs.resolve_pr.outputs.head_sha", workflow)
+        self.assertNotIn("pull_request_target:", workflow)
         self.assertIn("validate_pr_state(", workflow)
 
     def test_rejects_fork_even_when_head_sha_matches(self):
