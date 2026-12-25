@@ -427,10 +427,10 @@ def render_special_record(record, identity, current, records, route, rel, title,
     if kind == "media_asset":
         return (
             f'<section><h2>Media asset · metadata</h2><p>Media type: {esc(record.get("media_type") or "unknown")} · MIME: <code>{esc(record.get("mime_type") or "unknown")}</code></p>'
-            f'<p>Asset path: <code dir="ltr">{esc(record.get("asset_path") or "not stored locally")}</code></p>'
+            f'<p>Migration-local build locator (not a public URL): <code dir="ltr">{esc(record.get("asset_path") or "not stored locally")}</code></p>'
             f'<p>Alt text: {esc(record.get("alt_text") or "not provided")}</p><p>Caption: {esc(record.get("caption") or "not provided")}</p>'
             f'<p>Size: {esc(record.get("byte_size") or "unknown")} bytes · Rights: <code>{esc((record.get("rights") or {}).get("permission_status") or "unknown")}</code></p>'
-            f'<p>Source URL: {safe_link(record.get("source_url") or "", record.get("source_url") or "not provided", warnings, identity) if record.get("source_url") else "not provided"}</p></section>'
+            f'<p>Public source URL: {safe_link(record.get("source_url") or "", record.get("source_url") or "not provided", warnings, identity) if record.get("source_url") else "not provided"}</p></section>'
         )
     if kind in {"advertiser", "campaign", "source_record", "migration_exception"}:
         return f'<section><h2>{esc(kind.replace("_", " ").title())} · generic record inspector</h2><pre><code>{json_value(record)}</code></pre></section>'
