@@ -134,11 +134,16 @@ def serialize_document(record: dict[str, Any], body: str) -> str:
 def load_schema_registry():
     registry = Registry()
     for filename in ("record-envelope-v1.schema.json", "record-envelope-v2.schema.json"):
-        envelope = json.loads((SCHEMAS / filename).read_text(encoding="utf-8"))
+        schema_path = SCHEMAS / filename
+        if not schema_path.is_file():
+            continue
+        envelope = json.loads(schema_path.read_text(encoding="utf-8"))
         registry = registry.with_resource(envelope["$id"], Resource.from_contents(envelope))
     schemas = {kind: json.loads((SCHEMAS / filename).read_text(encoding="utf-8")) for kind, filename in SCHEMA_FILES.items()}
     for key, filename in VERSIONED_SCHEMA_FILES.items():
-        schemas[key] = json.loads((SCHEMAS / filename).read_text(encoding="utf-8"))
+        schema_path = SCHEMAS / filename
+        if schema_path.is_file():
+            schemas[key] = json.loads(schema_path.read_text(encoding="utf-8"))
     return schemas, registry
 
 def validate_record(record, path, schemas, registry):
