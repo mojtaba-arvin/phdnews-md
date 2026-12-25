@@ -27,7 +27,7 @@ def fixtures():
             "locale": "fa-IR", "description": "توضیح دسته",
         }, Path("database/records/taxonomy/categories/c1.md"), ""),
         "media_asset:m1": ({
-            "id": "media_asset:m1", "type": "media_asset", "media_type": "image",
+            "id": "media_asset:m1", "type": "media_asset", "schema_version": 2, "media_type": "image",
             "rights": {"permission_status": "unknown"}, "alt_text": "تصویر",
         }, Path("database/records/media/m1.md"), ""),
     }
@@ -114,12 +114,24 @@ class PreviewRendererTests(unittest.TestCase):
         source.write_bytes(data)
         blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
         record = {
-            "id": "media_asset:verified", "type": "media_asset", "media_type": "image",
-            "asset_path": "assets/source.png", "mime_type": "image/png",
+            "id": "media_asset:verified", "type": "media_asset", "schema_version": 2, "media_type": "image",
+            "mime_type": "image/png",
             "byte_size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
             "git_blob_sha1": blob, "rights": {"permission_status": "verified"},
         }
         records = {"media_asset:verified": (record, Path("record.md"), "")}
+        manifest_path = self.root / "migration/manifests/media-asset-build-inputs.json"
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps({
+            "schema_version": 1,
+            "kind": "phdnews-media-asset-build-inputs",
+            "assets": {
+                "media_asset:verified": {
+                    "build_inputs": {"primary_path": "assets/source.png", "variants": []},
+                    "source_provenance": {},
+                }
+            },
+        }), encoding="utf-8")
         target = preview.copy_media("media_asset:verified", records, self.root, self.out, {}, [])
         self.assertEqual(target, PurePosixPath("assets/media/verified.png"))
         self.assertEqual((self.out / "assets/media/verified.png").read_bytes(), data)
@@ -393,7 +405,7 @@ class PreviewRendererTests(unittest.TestCase):
 
     def test_media_without_verified_rights_shows_metadata_placeholder(self):
         media = {
-            "id": "media_asset:unknown-image", "type": "media_asset", "media_type": "image",
+            "id": "media_asset:unknown-image", "type": "media_asset", "schema_version": 2, "media_type": "image",
             "alt_text": "تصویر نمونه", "caption": "شرح تصویر",
             "rights": {"permission_status": "unknown"},
             "source_url": "https://example.com/image.jpg",

@@ -10,6 +10,11 @@ from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
+try:
+    from scripts import media_asset_manifest
+except ModuleNotFoundError:
+    import media_asset_manifest
+
 
 ICON_FONT_MEDIA_ID = "media_asset:remote-774ceb4f509498863c76"
 
@@ -54,11 +59,13 @@ def copy_icon_font(root: Path, out: Path, records: dict, warnings: list[str]) ->
         if not media_entry or media_entry[0].get("type") != "media_asset":
             raise ValueError("pinned icon-font media record is missing")
         media = media_entry[0]
-        legacy = media.get("legacy") or {}
+        provenance = media_asset_manifest.media_source_provenance(root, ICON_FONT_MEDIA_ID, media)
+        legacy = provenance.get("legacy") or {}
         if legacy.get("source_repository") != source["repository"] or legacy.get("source_commit") != source["commit"]:
             raise ValueError("icon-font media provenance does not match the pinned upstream commit")
-        if media.get("asset_path") != "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.eot":
-            raise ValueError("icon-font media record path changed; review the asset manifest")
+        build_inputs = media_asset_manifest.media_build_inputs(root, ICON_FONT_MEDIA_ID, media)
+        if build_inputs.get("primary_path") != "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.eot":
+            raise ValueError("icon-font media build input changed; review the migration manifest")
         license_path = _repo_file(root, local["license_path"])
         license_text = license_path.read_text(encoding="utf-8")
         if "MIT License" not in license_text or source.get("license_copyright") not in license_text:
@@ -281,7 +288,7 @@ def _render_menu(record, identity, current, records, route, rel, title, safe_lin
     )
 
 
-def render_special_record(record, identity, current, records, route, rel, title, safe_link, icon_context, warnings):
+def render_special_record(record, identity, current, records, route, rel, title, safe_link, icon_context, warnings, root=None):
     kind = record.get("type")
     if kind == "menu":
         return _render_menu(record, identity, current, records, route, rel, title, safe_link, icon_context, warnings)
@@ -425,9 +432,10 @@ def render_special_record(record, identity, current, records, route, rel, title,
             f'<h3>Relationship metadata</h3><pre><code>{json_value(record.get("relationship_metadata") or {})}</code></pre></section>'
         )
     if kind == "media_asset":
+        build_input_status = "available" if root and media_asset_manifest.media_build_inputs(root, identity, record).get("primary_path") else "not available"
         return (
             f'<section><h2>Media asset · metadata</h2><p>Media type: {esc(record.get("media_type") or "unknown")} · MIME: <code>{esc(record.get("mime_type") or "unknown")}</code></p>'
-            f'<p>Migration-local build locator (not a public URL): <code dir="ltr">{esc(record.get("asset_path") or "not stored locally")}</code></p>'
+            f'<p>Local build input: <code>{esc(build_input_status)}</code> (not a public URL)</p>'
             f'<p>Alt text: {esc(record.get("alt_text") or "not provided")}</p><p>Caption: {esc(record.get("caption") or "not provided")}</p>'
             f'<p>Size: {esc(record.get("byte_size") or "unknown")} bytes · Rights: <code>{esc((record.get("rights") or {}).get("permission_status") or "unknown")}</code></p>'
             f'<p>Public source URL: {safe_link(record.get("source_url") or "", record.get("source_url") or "not provided", warnings, identity) if record.get("source_url") else "not provided"}</p></section>'

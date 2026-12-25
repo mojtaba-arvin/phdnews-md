@@ -63,7 +63,7 @@ IMMUTABLE_FIELDS_BY_TYPE = {
     "design_token": {"token_name"},
     "site_setting": {"key"},
     "placement": {"slot_key"},
-    "media_asset": {"asset_path", "checksum"},
+    "media_asset": {"checksum", "sha256", "git_blob_sha1"},
     "discussion_entry": {"permalink_key", "parent_id", "thread_root_id", "commented_on_id", "author"},
     "relationship": {"relationship_type", "from", "to"},
 }
@@ -79,7 +79,6 @@ UNIQUE_FIELDS = {
     "design_token": {"token_name"},
     "site_setting": {"key"},
     "placement": {"slot_key"},
-    "media_asset": {"asset_path"},
     "discussion_entry": {"permalink_key"},
 }
 SAFE_SUFFIX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")

@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from scripts import content_security
 from scripts import phdnews_content as content_module
 from scripts import phdnews_content_request_preview as content_preview
+from scripts import media_asset_manifest
 
 
 FORM_FIELDS = {
@@ -577,74 +578,89 @@ def _url_validation_reason(url: str, user_generated: bool = False):
 
 
 def _validate_media_file(asset: dict, field: str, rows: list[dict], seen: set, errors: set):
-    asset_path = asset.get("asset_path")
-    if not isinstance(asset_path, str) or not asset_path.strip():
+    root = Path(content_module.ROOT).resolve()
+    identity = asset.get("id")
+    build_inputs = media_asset_manifest.media_build_inputs(root, identity, asset) if identity else {}
+    candidates = []
+    primary_path = build_inputs.get("primary_path")
+    if primary_path:
+        candidates.append((field, primary_path, asset))
+    variant_paths = build_inputs.get("variants") or []
+    for index, variant in enumerate(asset.get("variants") or []):
+        if not isinstance(variant, dict):
+            continue
+        path_entry = next((item for item in variant_paths if item.get("index") == index), None)
+        if path_entry and path_entry.get("path"):
+            candidates.append((f"{field}.variants[{index}]", path_entry["path"], variant))
+
+    if not candidates:
         if asset.get("source_url"):
-            status = "warning"
-            detail = "external-only media; source URL syntax is checked but reachability is not fetched"
+            _add_row(rows, seen, {
+                "kind": "media", "field": f"{field}.local_build_input",
+                "reference": content_preview.record_label(asset),
+                "status": "warning",
+                "detail": "external-only media; source URL syntax is checked but reachability is not fetched",
+            })
         else:
-            status = "error"
-            detail = "media record has neither a local asset_path nor a source_url"
-            errors.add(f"{field} media record has no local asset_path or source_url.")
-        _add_row(rows, seen, {
-            "kind": "media", "field": f"{field}.asset_path",
-            "reference": content_preview.record_label(asset),
-            "status": status, "detail": detail,
-        })
-    else:
-        root = Path(content_module.ROOT).resolve()
-        candidate = (root / asset_path).resolve()
+            errors.add(f"{field} media record has neither a local build input nor a source_url.")
+            _add_row(rows, seen, {
+                "kind": "media", "field": f"{field}.local_build_input",
+                "reference": content_preview.record_label(asset),
+                "status": "error",
+                "detail": "no local build input or public source URL is available",
+            })
+        return
+
+    for candidate_field, relative, metadata in candidates:
+        candidate = (root / relative).resolve()
         try:
             candidate.relative_to(root)
         except ValueError:
-            errors.add(f"{field} asset_path {asset_path!r} escapes the repository root.")
+            errors.add(f"{candidate_field} build input {relative!r} escapes the repository root.")
             _add_row(rows, seen, {
-                "kind": "media", "field": f"{field}.asset_path",
-                "reference": asset_path, "status": "error",
+                "kind": "media", "field": f"{candidate_field}.local_build_input",
+                "reference": relative, "status": "error",
                 "detail": "path escapes repository root",
             })
+            continue
+        if not candidate.is_file():
+            errors.add(f"{candidate_field} build input {relative!r} does not exist in the repository.")
+            _add_row(rows, seen, {
+                "kind": "media", "field": f"{candidate_field}.local_build_input",
+                "reference": relative, "status": "error",
+                "detail": "file is missing",
+            })
+            continue
+        try:
+            data = candidate.read_bytes()
+        except OSError as exc:
+            errors.add(f"{candidate_field} build input {relative!r} cannot be read ({exc}).")
+            _add_row(rows, seen, {
+                "kind": "media", "field": f"{candidate_field}.local_build_input",
+                "reference": relative, "status": "error",
+                "detail": "file cannot be read",
+            })
+            continue
+        checks = []
+        if metadata.get("byte_size") is not None and metadata["byte_size"] != len(data):
+            checks.append("byte_size mismatch")
+        if metadata.get("sha256") and metadata["sha256"] != hashlib.sha256(data).hexdigest():
+            checks.append("sha256 mismatch")
+        if metadata.get("git_blob_sha1"):
+            blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+            if metadata["git_blob_sha1"] != hashlib.sha1(blob).hexdigest():
+                checks.append("git_blob_sha1 mismatch")
+        if checks:
+            errors.add(f"{candidate_field} build input {relative!r} failed integrity checks: {', '.join(checks)}.")
+            status = "error"
         else:
-            if not candidate.is_file():
-                errors.add(f"{field} asset_path {asset_path!r} does not exist in the repository.")
-                _add_row(rows, seen, {
-                    "kind": "media", "field": f"{field}.asset_path",
-                    "reference": asset_path, "status": "error",
-                    "detail": "file is missing",
-                })
-            else:
-                try:
-                    data = candidate.read_bytes()
-                except OSError as exc:
-                    errors.add(f"{field} asset_path {asset_path!r} cannot be read ({exc}).")
-                    _add_row(rows, seen, {
-                        "kind": "media", "field": f"{field}.asset_path",
-                        "reference": asset_path, "status": "error",
-                        "detail": "file cannot be read",
-                    })
-                else:
-                    checks = []
-                    if asset.get("byte_size") is not None and asset["byte_size"] != len(data):
-                        checks.append("byte_size mismatch")
-                    if asset.get("sha256") and asset["sha256"] != hashlib.sha256(data).hexdigest():
-                        checks.append("sha256 mismatch")
-                    if asset.get("git_blob_sha1"):
-                        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
-                        if asset["git_blob_sha1"] != hashlib.sha1(blob).hexdigest():
-                            checks.append("git_blob_sha1 mismatch")
-                    if checks:
-                        errors.add(f"{field} asset_path {asset_path!r} failed integrity checks: {', '.join(checks)}.")
-                        status = "error"
-                    else:
-                        status = "resolved"
-                    _add_row(rows, seen, {
-                        "kind": "media", "field": f"{field}.asset_path",
-                        "reference": asset_path, "status": status,
-                        "detail": f"{len(data)} bytes; SHA-256 and Git blob checks passed when declared"
-                        if status == "resolved" else ", ".join(checks),
-                    })
-    for index, variant in enumerate(asset.get("variants") or []):
-        if isinstance(variant, dict):
-            _validate_media_file(variant, f"{field}.variants[{index}]", rows, seen, errors)
+            status = "resolved"
+        _add_row(rows, seen, {
+            "kind": "media", "field": f"{candidate_field}.local_build_input",
+            "reference": relative, "status": status,
+            "detail": f"{len(data)} bytes; SHA-256 and Git blob checks passed when declared"
+            if status == "resolved" else ", ".join(checks),
+        })
 
 
 def _validate_url_field(field: str, url: str, rows: list[dict], seen: set, errors: set, records: dict):
@@ -812,7 +828,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
             "field": field,
             "reference": content_preview.record_label(asset),
             "status": status,
-            "detail": f"rights={permission}; asset_path={asset.get('asset_path') or 'not recorded'}",
+            "detail": f"rights={permission}; local build input is recorded in the migration manifest",
         })
         for url_field, url in _iter_url_values(asset, prefix=field):
             _validate_url_field(url_field, url, rows, seen, errors, records)
@@ -880,7 +896,7 @@ def build_link_media_validation_rows(request: dict, records: dict):
             "kind": "media", "field": "record",
             "reference": content_preview.record_label(record),
             "status": status,
-            "detail": f"rights={permission}; asset_path={record.get('asset_path') or 'not recorded'}",
+            "detail": f"rights={permission}; local build input is recorded in the migration manifest",
         })
 
     return rows, sorted(errors)

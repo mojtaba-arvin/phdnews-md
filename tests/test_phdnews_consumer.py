@@ -15,7 +15,7 @@ CONTRACT = {
     "contract_version": 1,
     "projection_format": "phdnews-consumer-projection",
     "supported_schema_versions": {
-        "article": [1], "author": [1], "media_asset": [1],
+        "article": [1], "author": [1], "media_asset": [1, 2],
         "discussion_entry": [1], "category": [1], "tag": [1], "topic": [1],
         "relationship": [1], "page_definition": [1], "menu": [1], "icon": [1],
         "icon_map": [1], "migration_exception": [1], "design_token": [1],
@@ -27,8 +27,8 @@ CONTRACT = {
 }
 
 
-def record(identity, kind, schema=1, grammar=1, body=""):
-    value = {"id": identity, "type": kind, "schema_version": schema}
+def record(identity, kind, schema=1, grammar=1, body="", **extra):
+    value = {"id": identity, "type": kind, "schema_version": schema, **extra}
     if grammar is not None:
         value["body_grammar_version"] = grammar
     return {"id": identity, "path": f"database/records/{kind}/{identity.split(':', 1)[-1]}.md",
@@ -70,6 +70,7 @@ class PinnedConsumerTests(unittest.TestCase):
             record("discussion_entry:reply", "discussion_entry", body="A discussion reply."),
             record("icon:home", "icon", body=""),
             record("media_asset:hero", "media_asset", body=""),
+            record("media_asset:hero-v2", "media_asset", schema=2, body="", source_url="https://example.com/hero.webp", rights={"permission_status": "unknown"}),
             record("menu:primary", "menu", body=""),
             record("page_definition:home", "page_definition", body=""),
             record("placement:slot-1", "placement", body=""),
@@ -86,7 +87,7 @@ class PinnedConsumerTests(unittest.TestCase):
         second = project_snapshot(copy.deepcopy(self.snapshot), CONTRACT)
         self.assertEqual(canonical_json(first), canonical_json(second))
         self.assertEqual(first["source_commit_sha"], SOURCE_SHA)
-        self.assertEqual(first["record_count"], 15)
+        self.assertEqual(first["record_count"], 16)
         self.assertEqual(first["records"][0]["id"], "article:one")
         self.assertEqual(first["records"][0]["body"], "A canonical article.")
         digest = first["projection_sha256"]
@@ -104,6 +105,14 @@ class PinnedConsumerTests(unittest.TestCase):
             },
         )
         self.assertEqual(projected["records"][0]["record"]["id"], "article:one")
+
+    def test_media_v2_is_accepted_without_migration_local_locators(self):
+        projected = project_snapshot(self.snapshot, CONTRACT)
+        media = next(item for item in projected["records"] if item["id"] == "media_asset:hero-v2")
+        self.assertEqual(media["schema_version"], 2)
+        self.assertEqual(media["record"]["source_url"], "https://example.com/hero.webp")
+        self.assertNotIn("asset_path", media["record"])
+        self.assertNotIn("legacy", media["record"])
 
     def test_unsupported_schema_and_body_grammar_fail_closed(self):
         bad_schema = copy.deepcopy(self.snapshot)

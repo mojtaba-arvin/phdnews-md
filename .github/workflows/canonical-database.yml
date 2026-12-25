@@ -151,6 +151,8 @@ jobs:
         run: |
           make clean-database-promote
           make clean-database-check
+          make media-contract-migrate
+          make clean-database-check
 
       - name: Dry-run design-token and responsive-contract promotion
         run: make design-system-dry-run
@@ -237,6 +239,7 @@ jobs:
             migration/reports/taxonomy-membership-reconciliation.json \
             migration/reports/database-acceptance.json \
             migration/reports/additional-canonical-promotion.json \
+            migration/manifests/media-asset-build-inputs.json \
             migration/intermediate/markdown-converted/taxonomies/ \
             migration/reconciliation/taxonomy-html-conversion-report.json \
             migration/intermediate/markdown-converted/articles/ \

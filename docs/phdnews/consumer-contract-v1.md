@@ -14,7 +14,7 @@ A consumer reads one immutable PhDNews Markdown database export and produces a d
 
 ## Supported versions
 
-Contract v1 supports schema version 1 for the record families declared in `schemas/phdnews/consumer-contract-v1.json` and body grammar version 1. This is a versioned compatibility declaration, not a claim that every family has a bespoke rendering implementation. The reference adapter preserves each validated record and body as typed data so framework-specific renderers can be added independently.
+Contract v1 supports schema version 1 for the declared record families and media-asset schema versions 1 and 2, as listed in `schemas/phdnews/consumer-contract-v1.json`; body grammar version 1 remains supported. Media v2 deliberately excludes migration-local filesystem paths and keeps build inputs in a separate migration manifest that this read-only consumer does not need or read. This is a versioned compatibility declaration, not a claim that every family has a bespoke rendering implementation. The reference adapter preserves each validated record and body as typed data so framework-specific renderers can be added independently.
 
 Unsupported schema or body-grammar versions are rejected with a clear error. A future version must update the contract, fixtures, and compatibility tests rather than silently reinterpret records.
 

@@ -31,7 +31,7 @@ INTERNAL_FIELDS = {
     "sha256",
     "legacy",
 }
-HIDDEN_TECHNICAL_FIELDS = {"asset_path", "byte_size"}
+HIDDEN_TECHNICAL_FIELDS = {"byte_size"}
 REFERENCE_LIST_FIELDS = {"author_ids", "category_ids", "tag_ids", "topic_ids", "media_ids"}
 REFERENCE_SINGLE_FIELDS = {
     "featured_media_id",

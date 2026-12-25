@@ -43,6 +43,9 @@ SCHEMA_FILES = {
     "creative": "creative-v1.schema.json",
     "placement": "placement-v1.schema.json",
 }
+VERSIONED_SCHEMA_FILES = {
+    ("media_asset", 2): "media-asset-v2.schema.json",
+}
 EDITABLE_ARTICLE_FIELDS = {
     "title", "excerpt", "summary", "published_at", "modified_at",
     "reading_time_minutes", "author_ids", "category_ids", "tag_ids",
@@ -129,16 +132,26 @@ def serialize_document(record: dict[str, Any], body: str) -> str:
     return document + "\n" + body.rstrip() + "\n"
 
 def load_schema_registry():
-    envelope = json.loads((SCHEMAS / "record-envelope-v1.schema.json").read_text(encoding="utf-8"))
-    registry = Registry().with_resource(envelope["$id"], Resource.from_contents(envelope))
+    registry = Registry()
+    for filename in ("record-envelope-v1.schema.json", "record-envelope-v2.schema.json"):
+        schema_path = SCHEMAS / filename
+        if not schema_path.is_file():
+            continue
+        envelope = json.loads(schema_path.read_text(encoding="utf-8"))
+        registry = registry.with_resource(envelope["$id"], Resource.from_contents(envelope))
     schemas = {kind: json.loads((SCHEMAS / filename).read_text(encoding="utf-8")) for kind, filename in SCHEMA_FILES.items()}
+    for key, filename in VERSIONED_SCHEMA_FILES.items():
+        schema_path = SCHEMAS / filename
+        if schema_path.is_file():
+            schemas[key] = json.loads(schema_path.read_text(encoding="utf-8"))
     return schemas, registry
 
 def validate_record(record, path, schemas, registry):
     kind = record.get("type")
-    if kind not in schemas:
+    schema = schemas.get((kind, record.get("schema_version")), schemas.get(kind))
+    if schema is None:
         return []
-    validator = Draft202012Validator(schemas[kind], registry=registry, format_checker=FormatChecker())
+    validator = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
     return [f"{path}: {error.message} at {list(error.absolute_path)}" for error in validator.iter_errors(record)]
 
 def record_files():

@@ -6,6 +6,8 @@ import unittest
 from pathlib import Path
 
 import yaml
+
+from scripts import media_asset_manifest
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
@@ -93,7 +95,11 @@ class VazirFontAssetTests(unittest.TestCase):
             self.assertEqual(media["media_type"], "font")
             self.assertEqual(media["rights"]["license"], "SIL Open Font License 1.1")
             self.assertEqual(media["rights"]["permission_status"], "verified")
-            self.assertEqual({v["asset_path"] for v in media["variants"]}, {v["path"] for v in face["files"]})
+            build_inputs = media_asset_manifest.media_build_inputs(ROOT, media["id"], media)
+            self.assertEqual({v["path"] for v in build_inputs.get("variants", []) if v.get("path")}, {v["path"] for v in face["files"]})
+            if media.get("schema_version") == 2:
+                self.assertNotIn("asset_path", media)
+                self.assertNotIn("legacy", media)
             relationship = read_frontmatter(ROOT / "database/relationships/presentation" / (face["relationship_id"].split(":", 1)[1] + ".md"))
             self.assertEqual(relationship["relationship_type"], "uses_font_face")
             self.assertEqual(relationship["from"]["id"], "design_token:font-family.vazir")

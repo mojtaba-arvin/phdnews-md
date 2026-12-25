@@ -1,0 +1,3635 @@
+{
+  "assets": {
+    "media_asset:0b8358a2-b5a0-4d07-a1d1-19017862887e": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x720/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x720/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/500x889/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/500x889/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x360/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x360/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x640/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x640/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x720/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x720/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/500x889/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/500x889/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x360/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x360/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x640/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/640x640/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "0b8358a2-b5a0-4d07-a1d1-19017862887e",
+          "source_path_identity": "0b8358a2-b5a0-4d07-a1d1-19017862887e",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/0b8358a2-b5a0-4d07-a1d1-19017862887e/1280x1280/نکات-دفترچه-انتخاب-رشته-دکتری-دانشگاه-آزاد.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:107da4e3-e6b6-4e19-bac2-2b7e9448e364": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x360/زرین-زمان-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/500x889/زرین-زمان-دکتری-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/500x889/زرین-زمان-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x360/زرین-زمان-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x360/زرین-زمان-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x640/زرین-زمان-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x640/زرین-زمان-دکتری-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/500x889/زرین-زمان-دکتری-1401.jpg",
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/500x889/زرین-زمان-دکتری-1401.webp",
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x360/زرین-زمان-دکتری-1401.jpg",
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x360/زرین-زمان-دکتری-1401.webp",
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x640/زرین-زمان-دکتری-1401.jpg",
+            "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/640x640/زرین-زمان-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "107da4e3-e6b6-4e19-bac2-2b7e9448e364",
+          "source_path_identity": "107da4e3-e6b6-4e19-bac2-2b7e9448e364",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/107da4e3-e6b6-4e19-bac2-2b7e9448e364/500x889/زرین-زمان-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:1619e613-5d3b-4352-8175-55a3b9a662e2": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x360/مشکلات-آزمون-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/500x889/مشکلات-آزمون-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/500x889/مشکلات-آزمون-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x360/مشکلات-آزمون-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x360/مشکلات-آزمون-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x640/مشکلات-آزمون-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x640/مشکلات-آزمون-دکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/500x889/مشکلات-آزمون-دکتری.jpg",
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/500x889/مشکلات-آزمون-دکتری.webp",
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x360/مشکلات-آزمون-دکتری.jpg",
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x360/مشکلات-آزمون-دکتری.webp",
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x640/مشکلات-آزمون-دکتری.jpg",
+            "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/640x640/مشکلات-آزمون-دکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "1619e613-5d3b-4352-8175-55a3b9a662e2",
+          "source_path_identity": "1619e613-5d3b-4352-8175-55a3b9a662e2",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/1619e613-5d3b-4352-8175-55a3b9a662e2/500x889/مشکلات-آزمون-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:179fd779-d6cd-428d-ba98-761e78a13102": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/179fd779-d6cd-428d-ba98-761e78a13102/1412x2968/ظرفیت-پذیرش-دکتری-مدیریت-بازرگانی-2162.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/179fd779-d6cd-428d-ba98-761e78a13102/1412x2968/ظرفیت-پذیرش-دکتری-مدیریت-بازرگانی-2162.jpg",
+            "rendition": "1412x2968"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/179fd779-d6cd-428d-ba98-761e78a13102/1412x2968/ظرفیت-پذیرش-دکتری-مدیریت-بازرگانی-2162.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "179fd779-d6cd-428d-ba98-761e78a13102",
+          "source_path_identity": "179fd779-d6cd-428d-ba98-761e78a13102",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/179fd779-d6cd-428d-ba98-761e78a13102/1412x2968/ظرفیت-پذیرش-دکتری-مدیریت-بازرگانی-2162.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:1b7b003a-4e01-41a7-a72f-288881832eb0": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/500x889/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x360/شهریه-دکتری-دانشگاه-آزاد.webp",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.jpg",
+            "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/640x640/شهریه-دکتری-دانشگاه-آزاد.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "1b7b003a-4e01-41a7-a72f-288881832eb0",
+          "source_path_identity": "1b7b003a-4e01-41a7-a72f-288881832eb0",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/1b7b003a-4e01-41a7-a72f-288881832eb0/1280x720/شهریه-دکتری-دانشگاه-آزاد.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:24916c8f-4eb3-43fe-937d-731a95b85c22": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/500x889/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/500x889/تکمیل-ظرفیت-دکتری-1400.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x360/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x360/تکمیل-ظرفیت-دکتری-1400.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x640/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x640/تکمیل-ظرفیت-دکتری-1400.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.webp",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/500x889/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/500x889/تکمیل-ظرفیت-دکتری-1400.webp",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x360/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x360/تکمیل-ظرفیت-دکتری-1400.webp",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x640/تکمیل-ظرفیت-دکتری-1400.jpg",
+            "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/640x640/تکمیل-ظرفیت-دکتری-1400.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "24916c8f-4eb3-43fe-937d-731a95b85c22",
+          "source_path_identity": "24916c8f-4eb3-43fe-937d-731a95b85c22",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/24916c8f-4eb3-43fe-937d-731a95b85c22/1280x720/تکمیل-ظرفیت-دکتری-1400.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:2dd67fca-3527-4804-a849-5e345691f615": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "rendition": "1280x1280-same-identity-fallback"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x720/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/500x889/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x360/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+            "docs/i/2dd67fca-3527-4804-a849-5e345691f615/640x640/تراز-قبولی-دعوت-به-مصاحبه-دکتری.webp"
+          ],
+          "missing_exact_variants": [
+            {
+              "browser_coverage": "all_browsers",
+              "disposition": "same_identity_jpeg_fallback",
+              "fallback_asset_path": "migration/assets/legacy/phdnews-m/docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+              "fallback_blob_sha1": "5a34692891260057f6147fab5e2053e746fc976d",
+              "fallback_source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+              "occurrences": 3,
+              "source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jwebp"
+            }
+          ],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "2dd67fca-3527-4804-a849-5e345691f615",
+          "source_path_identity": "2dd67fca-3527-4804-a849-5e345691f615",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/2dd67fca-3527-4804-a849-5e345691f615/1280x1280/تراز-قبولی-دعوت-به-مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:308d2659-0aab-45a8-a838-0fe9959b40f7": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.webp",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.jpg",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/500x889/حدنصاب-زبان-دکتری.webp",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.jpg",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x360/حدنصاب-زبان-دکتری.webp",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.jpg",
+            "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/640x640/حدنصاب-زبان-دکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "308d2659-0aab-45a8-a838-0fe9959b40f7",
+          "source_path_identity": "308d2659-0aab-45a8-a838-0fe9959b40f7",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/308d2659-0aab-45a8-a838-0fe9959b40f7/1280x720/حدنصاب-زبان-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:3f440bdc-c077-48dd-911f-40a82775ad48": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.webp",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x720/ثبت-نام-دکتری-آزاد-1402.webp",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/500x889/ثبت-نام-دکتری-آزاد-1402.webp",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x360/ثبت-نام-دکتری-آزاد-1402.webp",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.jpg",
+            "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/640x640/ثبت-نام-دکتری-آزاد-1402.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "3f440bdc-c077-48dd-911f-40a82775ad48",
+          "source_path_identity": "3f440bdc-c077-48dd-911f-40a82775ad48",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/3f440bdc-c077-48dd-911f-40a82775ad48/1280x1280/ثبت-نام-دکتری-آزاد-1402.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.webp",
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x360/دکتری-بدون-آزمون-هرمزگان.webp",
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.jpg",
+            "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/640x640/دکتری-بدون-آزمون-هرمزگان.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9",
+          "source_path_identity": "4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9/500x889/دکتری-بدون-آزمون-هرمزگان.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:59b8a419-eb43-40bb-a542-d44286cd35c5": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg",
+            "rendition": "1280x1280"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "59b8a419-eb43-40bb-a542-d44286cd35c5",
+          "source_path_identity": "59b8a419-eb43-40bb-a542-d44286cd35c5",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/59b8a419-eb43-40bb-a542-d44286cd35c5/1280x1280/امتیاز۰داشتن-مقاله-مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:5bdd7279-4518-4d19-b275-ef6fbc42679f": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x360/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp",
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+            "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/640x640/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "5bdd7279-4518-4d19-b275-ef6fbc42679f",
+          "source_path_identity": "5bdd7279-4518-4d19-b275-ef6fbc42679f",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/5bdd7279-4518-4d19-b275-ef6fbc42679f/500x889/امتیاز-چاپ-کتاب۰مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:61402624-6568-4443-b79d-bb8cc430e754": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp",
+            "rendition": "3164x1780"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "61402624-6568-4443-b79d-bb8cc430e754",
+          "source_path_identity": "61402624-6568-4443-b79d-bb8cc430e754",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/61402624-6568-4443-b79d-bb8cc430e754/3164x1780/بهترین-گرایش-دکتری-مدیریت-بازرگانی.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:628dc425-b5ac-48cd-a4f2-c382d06bb153": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.webp",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+            "rendition": "500x889-same-identity-fallback"
+          },
+          {
+            "index": 10,
+            "path": "migration/assets/generated/content-media-fallbacks/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+            "rendition": "500x889-generated-jpeg-fallback"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.jpg",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.webp",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.jpg",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x720/نتایج-دکتری-1401.webp",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.jpg",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x360/نتایج-دکتری-1401.webp",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.jpg",
+            "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/640x640/نتایج-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [
+            {
+              "browser_coverage": "webp_capable_browsers_only",
+              "disposition": "same_identity_webp_only_fallback",
+              "fallback_asset_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+              "fallback_blob_sha1": "39615e1b28d884fc368266e50b795df0dd431b3d",
+              "fallback_source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+              "generated_fallback": {
+                "asset_path": "migration/assets/generated/content-media-fallbacks/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg",
+                "browser_coverage": "all_browsers",
+                "byte_size": 65243,
+                "disposition": "generated_jpeg_derivative",
+                "encoder": {
+                  "alpha_matte": "#ffffff",
+                  "dpi": [
+                    72,
+                    72
+                  ],
+                  "format": "JPEG",
+                  "jpeg_codec_version": "6.2",
+                  "metadata": "EXIF and ICC profile stripped",
+                  "name": "Pillow",
+                  "optimize": false,
+                  "progressive": false,
+                  "quality": 92,
+                  "resize": "none",
+                  "subsampling": 0,
+                  "version": "13.0.0"
+                },
+                "git_blob_sha1": "43f1040cb9ede956504b77c1f0c07b331c59123a",
+                "height": 889,
+                "mime_type": "image/jpeg",
+                "sha256": "cb1110f9c6175f7ce4d753ae20ec6335685da48fc355435d293b4046c827b8a9",
+                "source_asset_path": "migration/assets/legacy/phdnews-m/docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.webp",
+                "source_git_blob_sha1": "39615e1b28d884fc368266e50b795df0dd431b3d",
+                "source_sha256": "73642f3405282794b585543665e81c6318332bfc6eaf37a64d725c103dcd0c1e",
+                "source_size_bytes": 14774,
+                "width": 500
+              },
+              "occurrences": 14,
+              "resolution_status": "resolved_with_generated_jpeg_and_webp_fallbacks",
+              "source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/500x889/نتایج-دکتری-1401.jpg"
+            }
+          ],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "628dc425-b5ac-48cd-a4f2-c382d06bb153",
+          "source_path_identity": "628dc425-b5ac-48cd-a4f2-c382d06bb153",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/628dc425-b5ac-48cd-a4f2-c382d06bb153/1280x1280/نتایج-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:660f5e2b-4462-4abf-aeb5-a27ed39a7317": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp",
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x360/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp",
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+            "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/640x640/مقاله-کنفرانسی-برای-مصاحبه-دکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "660f5e2b-4462-4abf-aeb5-a27ed39a7317",
+          "source_path_identity": "660f5e2b-4462-4abf-aeb5-a27ed39a7317",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/660f5e2b-4462-4abf-aeb5-a27ed39a7317/500x889/مقاله-کنفرانسی-برای-مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:748c32a3-ed66-4824-9f65-5fd3f1fe4206": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x360/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp",
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+            "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/640x640/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "748c32a3-ed66-4824-9f65-5fd3f1fe4206",
+          "source_path_identity": "748c32a3-ed66-4824-9f65-5fd3f1fe4206",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/748c32a3-ed66-4824-9f65-5fd3f1fe4206/500x889/ثبت-نام-دکتری-بدون-آزمون-دانشگاه-بیرجند.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:8127efc6-da58-475c-8952-20b7a25f67b1": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/پسادکتری-چیست.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/پسادکتری-چیست.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.jpg",
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.webp",
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.jpg",
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x360/پسادکتری-چیست.webp",
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/پسادکتری-چیست.jpg",
+            "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/640x640/پسادکتری-چیست.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "8127efc6-da58-475c-8952-20b7a25f67b1",
+          "source_path_identity": "8127efc6-da58-475c-8952-20b7a25f67b1",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/8127efc6-da58-475c-8952-20b7a25f67b1/500x889/پسادکتری-چیست.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:87b3781c-ff45-4027-ae3b-50320eb4357e": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x720/امتیازات-دکتری-بدون-آزمون.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x720/امتیازات-دکتری-بدون-آزمون.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/500x889/امتیازات-دکتری-بدون-آزمون.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/500x889/امتیازات-دکتری-بدون-آزمون.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.jpg",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.webp",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x720/امتیازات-دکتری-بدون-آزمون.jpg",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x720/امتیازات-دکتری-بدون-آزمون.webp",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/500x889/امتیازات-دکتری-بدون-آزمون.jpg",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/500x889/امتیازات-دکتری-بدون-آزمون.webp",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.jpg",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x360/امتیازات-دکتری-بدون-آزمون.webp",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.jpg",
+            "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/640x640/امتیازات-دکتری-بدون-آزمون.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "87b3781c-ff45-4027-ae3b-50320eb4357e",
+          "source_path_identity": "87b3781c-ff45-4027-ae3b-50320eb4357e",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/87b3781c-ff45-4027-ae3b-50320eb4357e/1280x1280/امتیازات-دکتری-بدون-آزمون.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:9bd505e2-38a2-447a-9e00-7a463320dbcf": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x720/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/500x889/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x360/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+            "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/640x640/جوایز-رتبه-های-تک-رقمی-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "9bd505e2-38a2-447a-9e00-7a463320dbcf",
+          "source_path_identity": "9bd505e2-38a2-447a-9e00-7a463320dbcf",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/9bd505e2-38a2-447a-9e00-7a463320dbcf/1280x1280/جوایز-رتبه-های-تک-رقمی-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:a92dab8d-da54-4363-9253-ae3c73cd4a39": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.webp",
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.jpg",
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x360/نتایح-دکتری-1402-سنجش.webp",
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.jpg",
+            "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/640x640/نتایح-دکتری-1402-سنجش.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "a92dab8d-da54-4363-9253-ae3c73cd4a39",
+          "source_path_identity": "a92dab8d-da54-4363-9253-ae3c73cd4a39",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/a92dab8d-da54-4363-9253-ae3c73cd4a39/500x889/نتایح-دکتری-1402-سنجش.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:ab276f7f-88df-4eb3-918c-d1c4431e27b9": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.jpg",
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.webp",
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.jpg",
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x360/تاریخ-آزمون-دکتری-1401.webp",
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.jpg",
+            "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/640x640/تاریخ-آزمون-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "ab276f7f-88df-4eb3-918c-d1c4431e27b9",
+          "source_path_identity": "ab276f7f-88df-4eb3-918c-d1c4431e27b9",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/ab276f7f-88df-4eb3-918c-d1c4431e27b9/500x889/تاریخ-آزمون-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:afb07567-511e-4468-818f-558354987a5e": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "rendition": "1280x1280-same-identity-fallback"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x720/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/500x889/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/640x360/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+            "docs/i/afb07567-511e-4468-818f-558354987a5e/640x640/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp"
+          ],
+          "missing_exact_variants": [
+            {
+              "browser_coverage": "all_browsers",
+              "disposition": "same_identity_jpeg_fallback",
+              "fallback_asset_path": "migration/assets/legacy/phdnews-m/docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+              "fallback_blob_sha1": "3fc41145611b0a3c64729322d2a6515403baaa58",
+              "fallback_source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+              "occurrences": 13,
+              "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.webp"
+            }
+          ],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "afb07567-511e-4468-818f-558354987a5e",
+          "source_path_identity": "afb07567-511e-4468-818f-558354987a5e",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/afb07567-511e-4468-818f-558354987a5e/1280x1280/نتایج-دکتری-۱۴۰۱-اعلام-شد.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:b04973c9-a522-4f63-8d9c-4e2030835ea9": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x720/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x720/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x720/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x720/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/500x889/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x360/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+            "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/640x640/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "b04973c9-a522-4f63-8d9c-4e2030835ea9",
+          "source_path_identity": "b04973c9-a522-4f63-8d9c-4e2030835ea9",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/b04973c9-a522-4f63-8d9c-4e2030835ea9/1280x1280/ثبت-نام-بدون-آزمون-دانشگاه-آزاد-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:bcea6639-f0d7-4b35-a8c4-cde37e502ac8": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.webp",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.jpg",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/500x889/کلید-دکتری-1401.webp",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.jpg",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x360/کلید-دکتری-1401.webp",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.jpg",
+            "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/640x640/کلید-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "bcea6639-f0d7-4b35-a8c4-cde37e502ac8",
+          "source_path_identity": "bcea6639-f0d7-4b35-a8c4-cde37e502ac8",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/bcea6639-f0d7-4b35-a8c4-cde37e502ac8/1280x720/کلید-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:bef072af-4757-4f8a-a10a-c505b145bbcf": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x640/فروش-مدرک-دکتری-مدیریت.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x640/فروش-مدرک-دکتری-مدیریت.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.jpg",
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.webp",
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.jpg",
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x360/فروش-مدرک-دکتری-مدیریت.webp",
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x640/فروش-مدرک-دکتری-مدیریت.jpg",
+            "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/640x640/فروش-مدرک-دکتری-مدیریت.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "bef072af-4757-4f8a-a10a-c505b145bbcf",
+          "source_path_identity": "bef072af-4757-4f8a-a10a-c505b145bbcf",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/bef072af-4757-4f8a-a10a-c505b145bbcf/500x889/فروش-مدرک-دکتری-مدیریت.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c44d928a-1171-4612-a834-d2a6c26c3d71": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c44d928a-1171-4612-a834-d2a6c26c3d71/1280x1280/جدول-امتیازات-زبان-مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c44d928a-1171-4612-a834-d2a6c26c3d71/1280x1280/جدول-امتیازات-زبان-مصاحبه-دکتری.jpg",
+            "rendition": "1280x1280"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c44d928a-1171-4612-a834-d2a6c26c3d71/1280x1280/جدول-امتیازات-زبان-مصاحبه-دکتری.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c44d928a-1171-4612-a834-d2a6c26c3d71",
+          "source_path_identity": "c44d928a-1171-4612-a834-d2a6c26c3d71",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c44d928a-1171-4612-a834-d2a6c26c3d71/1280x1280/جدول-امتیازات-زبان-مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c4f3a681-ca40-4b95-8464-4c5553c9e362": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x720/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/500x889/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x360/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/640x640/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c4f3a681-ca40-4b95-8464-4c5553c9e362",
+          "source_path_identity": "c4f3a681-ca40-4b95-8464-4c5553c9e362",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c4f3a681-ca40-4b95-8464-4c5553c9e362/1280x1280/انتخاب-رشته-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c6a68c06-1c4d-42e7-b133-1b6d404a0c1f": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.webp",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/500x889/ثبت-نام-آزمون-دکتری-1402.webp",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x360/ثبت-نام-آزمون-دکتری-1402.webp",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.jpg",
+            "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/640x640/ثبت-نام-آزمون-دکتری-1402.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c6a68c06-1c4d-42e7-b133-1b6d404a0c1f",
+          "source_path_identity": "c6a68c06-1c4d-42e7-b133-1b6d404a0c1f",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c6a68c06-1c4d-42e7-b133-1b6d404a0c1f/1280x720/ثبت-نام-آزمون-دکتری-1402.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c7f0722b-4fac-4b4a-bb5a-b955bff19623": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.jpg",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.webp",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.jpg",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x720/دکتری-مدیریت-بازاریابی.webp",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.jpg",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/500x889/دکتری-مدیریت-بازاریابی.webp",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.jpg",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x360/دکتری-مدیریت-بازاریابی.webp",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.jpg",
+            "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/640x640/دکتری-مدیریت-بازاریابی.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c7f0722b-4fac-4b4a-bb5a-b955bff19623",
+          "source_path_identity": "c7f0722b-4fac-4b4a-bb5a-b955bff19623",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c7f0722b-4fac-4b4a-bb5a-b955bff19623/1280x1280/دکتری-مدیریت-بازاریابی.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x720/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/500x889/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x360/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+            "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/640x640/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1",
+          "source_path_identity": "c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1/1280x1280/منابع-استعداد-تحصیلی-پی-اچ-دی-نیوز.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c8f543c2-824b-4e5b-a02e-b870dc47ffa7": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.webp",
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.jpg",
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x360/کبگانیان-دکتری-1402.webp",
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.jpg",
+            "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/640x640/کبگانیان-دکتری-1402.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c8f543c2-824b-4e5b-a02e-b870dc47ffa7",
+          "source_path_identity": "c8f543c2-824b-4e5b-a02e-b870dc47ffa7",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c8f543c2-824b-4e5b-a02e-b870dc47ffa7/500x889/کبگانیان-دکتری-1402.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:c9a8344d-e601-4709-8cfe-1e9d5b75bd6b": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x720/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/500x889/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x360/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+            "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/640x640/حذف-سربازی-برای-دکتری-امریه-پسادکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "c9a8344d-e601-4709-8cfe-1e9d5b75bd6b",
+          "source_path_identity": "c9a8344d-e601-4709-8cfe-1e9d5b75bd6b",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/c9a8344d-e601-4709-8cfe-1e9d5b75bd6b/1280x1280/حذف-سربازی-برای-دکتری-امریه-پسادکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:d6f008c5-f53c-466c-b9fa-16791614475d": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/500x889/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x360/طرح-حذف-خدمت-سربازی-دکتری.webp",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+            "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/640x640/طرح-حذف-خدمت-سربازی-دکتری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "d6f008c5-f53c-466c-b9fa-16791614475d",
+          "source_path_identity": "d6f008c5-f53c-466c-b9fa-16791614475d",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/d6f008c5-f53c-466c-b9fa-16791614475d/1280x720/طرح-حذف-خدمت-سربازی-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:df2f960a-6b3b-4a97-877a-b4f82fb75b46": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.webp",
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x360/دکتری-بدون-آزمون-روانشناسی.webp",
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.jpg",
+            "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/640x640/دکتری-بدون-آزمون-روانشناسی.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "df2f960a-6b3b-4a97-877a-b4f82fb75b46",
+          "source_path_identity": "df2f960a-6b3b-4a97-877a-b4f82fb75b46",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/df2f960a-6b3b-4a97-877a-b4f82fb75b46/500x889/دکتری-بدون-آزمون-روانشناسی.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:dfafb7f1-9049-4647-97cb-38a84dddb9c6": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+            "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "dfafb7f1-9049-4647-97cb-38a84dddb9c6",
+          "source_path_identity": "dfafb7f1-9049-4647-97cb-38a84dddb9c6",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:edc72c77-18d4-453f-b755-e0ac99584e9d": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
+            "rendition": "1280x1280"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "edc72c77-18d4-453f-b755-e0ac99584e9d",
+          "source_path_identity": "edc72c77-18d4-453f-b755-e0ac99584e9d",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/edc72c77-18d4-453f-b755-e0ac99584e9d/1280x1280/جدول-امتیاز-معدل-مصاحبه-دکتری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:f0e8087d-b268-42c6-af5a-4c0bc1cdf09b": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.webp",
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x360/زمان-انتخاب-رشته-دکتری-1401.webp",
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.jpg",
+            "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/640x640/زمان-انتخاب-رشته-دکتری-1401.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "f0e8087d-b268-42c6-af5a-4c0bc1cdf09b",
+          "source_path_identity": "f0e8087d-b268-42c6-af5a-4c0bc1cdf09b",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/f0e8087d-b268-42c6-af5a-4c0bc1cdf09b/500x889/زمان-انتخاب-رشته-دکتری-1401.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:f6b80ea5-a0c5-4859-a6ad-266cf952052d": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 1,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "1280x1280"
+          },
+          {
+            "index": 2,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 3,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "1280x720"
+          },
+          {
+            "index": 4,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "500x889"
+          },
+          {
+            "index": 5,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "500x889"
+          },
+          {
+            "index": 6,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "640x360"
+          },
+          {
+            "index": 7,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "640x360"
+          },
+          {
+            "index": 8,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "rendition": "640x640"
+          },
+          {
+            "index": 9,
+            "path": "migration/assets/legacy/phdnews-m/docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "rendition": "640x640"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x720/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/500x889/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x360/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+            "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/640x640/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "media UUID in source path",
+          "source_media_uuid": "f6b80ea5-a0c5-4859-a6ad-266cf952052d",
+          "source_path_identity": "f6b80ea5-a0c5-4859-a6ad-266cf952052d",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/f6b80ea5-a0c5-4859-a6ad-266cf952052d/1280x1280/زمان-مصاحبه-دکتری-دانشگاه-آزاد-۱۴۰۱.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-1dc512fadd93a181": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.webp",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/320-mojtaba.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-1dc512fadd93a181",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/320-mojtaba.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-7df784d1807d2b55": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.webp",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-afshar.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-7df784d1807d2b55",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-afshar.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-a7e6cabd70c8ea3b": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.jpg",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/320-afshar.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-a7e6cabd70c8ea3b",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/320-afshar.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-bcfc77b7304ff9a0": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.jpg",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-mojtaba.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-bcfc77b7304ff9a0",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-mojtaba.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-be2653b29ee8e973": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/320-afshar.webp",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/320-afshar.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-be2653b29ee8e973",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/320-afshar.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-c1112d615b18e694": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/320-mojtaba.jpg",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/320-mojtaba.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-c1112d615b18e694",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/320-mojtaba.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-c99ab5aecd44a4c2": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.webp",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-meysam.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-c99ab5aecd44a4c2",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-meysam.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-e484c30851f9a0a8": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.webp",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-mojtaba.webp",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-mojtaba.webp"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-e484c30851f9a0a8",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-mojtaba.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-f1499e16d2dfa09f": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.jpg",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-afshar.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-f1499e16d2dfa09f",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-afshar.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:path-f1dbab328fda0e76": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.jpg",
+        "variants": [
+          {
+            "index": 0,
+            "path": "migration/assets/legacy/phdnews-m/docs/u/48-meysam.jpg",
+            "rendition": "original"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": {
+          "exact_source_paths": [
+            "docs/u/48-meysam.jpg"
+          ],
+          "missing_exact_variants": [],
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_identity_basis": "stable source repository path; no media UUID exposed",
+          "source_media_uuid": null,
+          "source_path_identity": "path-f1dbab328fda0e76",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-meysam.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-013ae3025d8d7f65fa5d": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.ttf",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "icon-font",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/f/ico-v1/ico.ttf",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/f/ico-v1/ico.ttf",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-28e2db4048d23b6aa285": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/s/1035x300.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "subscription-banner-1035",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/s/1035x300.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/s/1035x300.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-302270afb9341f9f1ce1": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-640x640",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-321f59bd30c1a0d5c627": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/b/1920x450.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "footer-banner",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/b/1920x450.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/b/1920x450.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-343d027bafd8766d8453": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/s/1035x300.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "subscription-banner-1035",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/s/1035x300.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/s/1035x300.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-3839b82f909ada5bd318": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-1280x720",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-3fdff5f42774d0b5ac73": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/i/phd-interview.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "phd-interview",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/i/phd-interview.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/i/phd-interview.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-4501cc402e480a049e05": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/w/why-phdnews.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "why-phdnews",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/w/why-phdnews.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/w/why-phdnews.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-51b22d17b603219b4af6": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-640x640",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x640/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-53bafb3cda4084908d93": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-1280x720",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/1280x720/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-74dc40bd22b64c6736c5": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-480x211",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-758095027b103e09fe11": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-640x360",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-75956d1e4948059babb6": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/s/600x300.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "subscription-banner-600",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/s/600x300.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/s/600x300.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-7640612da88ae2a2d8e5": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/l/1024x576/phd-news-logo.png",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "site-logo-1024x576",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/l/1024x576/phd-news-logo.png",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/l/1024x576/phd-news-logo.png",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-774ceb4f509498863c76": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.eot",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "icon-font",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/f/ico-v1/ico.eot",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/f/ico-v1/ico.eot",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-7ff24fd350137683e2a9": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-640x360",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/640x360/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-9ac1a89ff4876727eee3": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.woff",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "icon-font",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/f/ico-v1/ico.woff",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/f/ico-v1/ico.woff",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-9cb354bc78093f685c97": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/l/1024x576/phd-news-logo.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "site-logo-1024x576",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/l/1024x576/phd-news-logo.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/l/1024x576/phd-news-logo.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-9da9a8145b01df74f3e1": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/s/600x300.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "subscription-banner-600",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/s/600x300.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/s/600x300.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-aa25947f980c20f2a321": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-480x211",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/480x211/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-c0a03869d209ae44409a": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/v/493bae86-a58d-42ba-89af-b9fd3414a166/314x180.mp4",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad3-promo-video",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/v/493bae86-a58d-42ba-89af-b9fd3414a166/314x180.mp4",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/v/493bae86-a58d-42ba-89af-b9fd3414a166/314x180.mp4",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-c8c6507be61bb0786c35": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.woff2",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "icon-font",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/f/ico-v1/ico.woff2",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/f/ico-v1/ico.woff2",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-d343e9cca29287d8171d": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-500x889",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-d99a17f0338b18fd4253": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/w/why-phdnews.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "why-phdnews",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/w/why-phdnews.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/w/why-phdnews.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-db64493eb1c7b78a2286": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-author-avatar",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/u/48-afshar.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-afshar.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-df3394b065bec5203741": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/b/1920x450.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "footer-banner",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/b/1920x450.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/b/1920x450.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-e6b3077e83d88facb54f": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-article-image-500x889",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/i/dfafb7f1-9049-4647-97cb-38a84dddb9c6/500x889/مشاوره-ثبت-اختراع-برای-مصاحبه-دکنری.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-e8788b5687f0819ded75": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/a/i/phd-interview.webp",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "phd-interview",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/a/i/phd-interview.webp",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/a/i/phd-interview.webp",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-eed53752dcfb9a7456eb": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/f/ico-v1/ico.svg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "icon-font",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/f/ico-v1/ico.svg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/f/ico-v1/ico.svg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:remote-f6a80c6ec6ceab78fbb9": {
+      "build_inputs": {
+        "primary_path": "migration/assets/legacy/phdnews-m/docs/u/48-afshar.jpg",
+        "variants": []
+      },
+      "source_provenance": {
+        "legacy": {
+          "asset_family": "ad1-author-avatar",
+          "copy_integrity": "destination_git_blob_sha_equals_source_git_blob_sha",
+          "source_commit": "6584e2c43e3fb81e7c1d1195af5d415eee057870",
+          "source_path": "docs/u/48-afshar.jpg",
+          "source_repository": "phdnews/m"
+        },
+        "legacy_present": true,
+        "source_build_commit": "31e75b2f20d89b7b19db34a005246ea83cd8fae3",
+        "source_commit": "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4",
+        "source_path": "docs/u/48-afshar.jpg",
+        "source_path_present": true,
+        "source_repository": "p1458/phdnews"
+      }
+    },
+    "media_asset:vazir-bold": {
+      "build_inputs": {
+        "primary_path": "assets/fonts/vazir/Vazir-Bold.woff2",
+        "variants": [
+          {
+            "index": 0,
+            "path": "assets/fonts/vazir/Vazir-Bold.eot",
+            "rendition": "eot"
+          },
+          {
+            "index": 1,
+            "path": "assets/fonts/vazir/Vazir-Bold.woff2",
+            "rendition": "woff2"
+          },
+          {
+            "index": 2,
+            "path": "assets/fonts/vazir/Vazir-Bold.woff",
+            "rendition": "woff"
+          },
+          {
+            "index": 3,
+            "path": "assets/fonts/vazir/Vazir-Bold.ttf",
+            "rendition": "ttf"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": null,
+        "legacy_present": false,
+        "source_build_commit": null,
+        "source_commit": "68833b2c255d96d38b517acdf327b6367e9e8d67",
+        "source_path": "dist/Vazir-Bold.woff2",
+        "source_path_present": true,
+        "source_repository": "rastikerdar/vazirmatn"
+      }
+    },
+    "media_asset:vazir-regular": {
+      "build_inputs": {
+        "primary_path": "assets/fonts/vazir/Vazir-Regular.woff2",
+        "variants": [
+          {
+            "index": 0,
+            "path": "assets/fonts/vazir/Vazir-Regular.eot",
+            "rendition": "eot"
+          },
+          {
+            "index": 1,
+            "path": "assets/fonts/vazir/Vazir-Regular.woff2",
+            "rendition": "woff2"
+          },
+          {
+            "index": 2,
+            "path": "assets/fonts/vazir/Vazir-Regular.woff",
+            "rendition": "woff"
+          },
+          {
+            "index": 3,
+            "path": "assets/fonts/vazir/Vazir-Regular.ttf",
+            "rendition": "ttf"
+          }
+        ]
+      },
+      "source_provenance": {
+        "legacy": null,
+        "legacy_present": false,
+        "source_build_commit": null,
+        "source_commit": "68833b2c255d96d38b517acdf327b6367e9e8d67",
+        "source_path": "dist/Vazir-Regular.woff2",
+        "source_path_present": true,
+        "source_repository": "rastikerdar/vazirmatn"
+      }
+    }
+  },
+  "kind": "phdnews-media-asset-build-inputs",
+  "schema_version": 1
+}

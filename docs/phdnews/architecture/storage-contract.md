@@ -1,6 +1,6 @@
 # Markdown storage and schema contract
 
-**Status:** Versioned v1 record and block schemas are defined. A safe YAML frontmatter parser, deterministic YAML serializer, schema validator, and basic stable-ID reference resolver are implemented for the clean database CLI. Full typed-body directive parsing, complete entity-schema coverage, graph-wide invariants, and conformance/round-trip tests remain required before production-scale import.
+**Status:** Versioned v1 record and block schemas are defined; media assets use the v2 record contract with a noncanonical migration manifest. A safe YAML frontmatter parser, deterministic YAML serializer, schema validator, and basic stable-ID reference resolver are implemented for the clean database CLI. Full typed-body directive parsing, complete entity-schema coverage, graph-wide invariants, and conformance/round-trip tests remain required before production-scale import.
 
 ## 1. Canonical record format
 
@@ -88,6 +88,14 @@ The existing top-level `content/` and `relationships/` directories are preserved
 ## 4. Naming and paths
 
 Use stable, filesystem-safe filenames derived from immutable IDs or an explicit deterministic ID-to-path mapping. Do not use mutable titles as filenames. Slugs are stored as metadata. Avoid case-only path distinctions. A record's path may change without changing its ID; generated indexes resolve ID to path.
+
+## 4a. Media URL, build-input, and provenance boundary
+
+Canonical media records use `schema_version: 2`. `source_url` is an optional public HTTP(S) URL and is preserved only when it is genuinely known; it is never synthesized from a repository path. Media v2 records do not contain top-level `asset_path`, `variants[].asset_path`, `legacy`, or `provenance.source_path` fields.
+
+Local binary build inputs and exact historical source paths are kept outside the canonical record in `migration/manifests/media-asset-build-inputs.json`, keyed by the immutable media asset ID. Each entry keeps the primary/variant build paths and source provenance, including source repository, source commit, and exact source paths. The manifest is migration/build input only: it is not part of canonical exports, public pages, or consumer snapshots.
+
+Preview and content-request validators resolve local bytes through this manifest and verify path containment, byte size, SHA-256, and Git blob identity. Canonical consumers use record metadata and `source_url`; they must not depend on migration-local filesystem paths. `rights.permission_status: unknown` remains unchanged unless independent evidence verifies copying/rehosting permission. Displaying an existing validated remote URL is separate from copying local bytes.
 
 ## 5. Schema validation
 
