@@ -10,7 +10,7 @@
 - The pinned read-only consumer contract v1 accepts media schema versions 1 and 2. The v2 consumer path uses canonical metadata and public `source_url` values only; it does not read the migration manifest.
 - The consolidated acceptance report is `passed_with_documented_exceptions`: 1,076 tests passed, zero schema errors, zero dangling references, and one open documented exception.
 - PR #440 implements issue #437 and has Auto Merge enabled. The old feature branches for issues #435/#436 were removed through Gateway after their useful changes were preserved in `main`.
-- The only other non-default branch is `database-channels`, an intentionally protected release-channel pointer branch. The release contract requires it for `channels/preview.json` and explicitly forbids deletion/force-push; it is not a stale work branch and must be retained.
+- After PR #440 merges, the only non-default branch intentionally retained will be `database-channels`, an intentionally protected release-channel pointer branch. The release contract requires it for `channels/preview.json` and explicitly forbids deletion/force-push; it is not a stale work branch and must be retained.
 
 ## Historical baseline at PR #237
 
