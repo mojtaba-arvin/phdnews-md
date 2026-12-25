@@ -205,8 +205,8 @@ class PreviewIncrementalTests(unittest.TestCase):
         sha = hashlib.sha256(original).hexdigest()
         blob = hashlib.sha1(b"blob " + str(len(original)).encode("ascii") + bytes([0]) + original).hexdigest()
         media_record = {
-            "id": "media_asset:photo", "type": "media_asset", "title": "Photo",
-            "media_type": "image", "asset_path": "assets/media/__mdp_incremental_test.png",
+            "id": "media_asset:photo", "type": "media_asset", "schema_version": 2, "title": "Photo",
+            "media_type": "image",
             "mime_type": "image/png", "byte_size": len(original), "sha256": sha,
             "git_blob_sha1": blob, "rights": {"permission_status": "verified"},
         }
@@ -214,12 +214,15 @@ class PreviewIncrementalTests(unittest.TestCase):
         article = copy.deepcopy(records["article:a"][0])
         article["media_ids"] = ["media_asset:photo"]
         records["article:a"] = (article, records["article:a"][1], "![Photo](phdnews://media/photo)")
-        first = self.build(records, "b" * 40)
+        build_input = {"primary_path": "assets/media/__mdp_incremental_test.png", "variants": []}
+        with patch.object(preview.media_asset_manifest, "media_build_inputs", return_value=build_input):
+            first = self.build(records, "b" * 40)
         article_page = self.read_page("articles/a/index.html")
         self.assertIn("<img", article_page)
         changed_bytes = bytes([137, 80, 78, 71, 13, 10, 26, 10]) + b"changed"
         asset.write_bytes(changed_bytes)
-        second = self.build(records, "c" * 40, ["assets/media/__mdp_incremental_test.png"])
+        with patch.object(preview.media_asset_manifest, "media_build_inputs", return_value=build_input):
+            second = self.build(records, "c" * 40, ["assets/media/__mdp_incremental_test.png"])
         self.assertEqual(second["build_mode"], "asset-only")
         self.assertIn("Image unavailable", self.read_page("articles/a/index.html"))
         self.assertGreater(second["pages_rendered"], 2)

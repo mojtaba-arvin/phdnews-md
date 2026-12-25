@@ -12,7 +12,9 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 | `relationship-v1.schema.json` | Typed directed relationship records with explicit endpoints and ordering |
 | `author-v1.schema.json` | Author profile and identity-status contract; display names are not join keys |
 | `taxonomy-term-v1.schema.json` | Category, tag, and topic records with explicit parent IDs |
-| `media-asset-v1.schema.json` | Media binary integrity, dimensions, rights, and rendition variants |
+| `media-asset-v1.schema.json` | Backward-compatible media records awaiting migration |
+| `media-asset-v2.schema.json` | Canonical media metadata, integrity, rights, and rendition variants without local filesystem locators |
+| `record-envelope-v2.schema.json` | Version-2 record envelope; media provenance excludes source-local paths |
 | `page-definition-v1.schema.json` | Route-to-layout/template composition and ordered component instances |
 | `component-definition-v1.schema.json` | Versioned renderer key, props, slots, and compatibility contract |
 | `menu-v1.schema.json` | Ordered navigation items with typed internal/external destinations |
@@ -26,11 +28,12 @@ These JSON Schemas define the first versioned frontmatter and typed-block contra
 
 ## Normative rules
 
-- Every canonical record has an immutable type-prefixed `id`, a `type`, `schema_version: 1`, and a provenance envelope.
+- Every canonical record has an immutable type-prefixed `id`, a `type`, a versioned schema, and a provenance envelope. Current media assets use `schema_version: 2`; other current record families remain on v1.
 - A migrated record's provenance includes the pinned source repository/commit, extraction run, extractor version, and mapping-rule version.
 - Every internal reference uses a stable ID and an explicit expected type. Display names, slugs, permalinks, and URLs are not identity keys.
 - The Markdown body is outside the frontmatter schema and is governed by [Markdown grammar v1](../../docs/phdnews/architecture/markdown-grammar-v1.md).
-- Unknown source values remain under an explicitly namespaced `extensions` or `legacy` object until mapped. Do not silently drop them or promote them to canonical fields without evidence.
+- Unknown source values remain under an explicitly namespaced `extensions` or migration manifest until mapped. Do not silently drop them or promote them to canonical fields without evidence.
+- Media v2 exposes `source_url` only when a genuine public URL is known. Local build inputs and exact source paths are stored in the noncanonical `migration/manifests/media-asset-build-inputs.json`, keyed by media asset ID; canonical consumers must not read filesystem paths from media records.
 - The discussion schema allows an unresolved or unexposed author identity. A display name/profile projection is not a stable author key.
 - Typed blocks are declarative data. `legacy_html` is marked untrusted and must be sanitized by a renderer.
 

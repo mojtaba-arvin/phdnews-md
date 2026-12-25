@@ -62,7 +62,7 @@ database/
     advertising/
 ```
 
-Binary media bytes are stored separately from Markdown records. Each media record carries stable identity, checksums, rights, provenance, and asset locations.
+Binary media bytes are stored separately from Markdown records. Each media record carries stable identity, checksums, rights, and source provenance. Local build inputs and exact historical source paths are held in the noncanonical `migration/manifests/media-asset-build-inputs.json` manifest; canonical records do not expose filesystem locators.
 
 ## Canonical record rules
 

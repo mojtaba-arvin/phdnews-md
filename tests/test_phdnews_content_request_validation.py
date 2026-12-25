@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,7 @@ from unittest.mock import patch
 from scripts import phdnews_content as content_module
 from scripts import phdnews_content_request_preview as preview
 from scripts import phdnews_content_request_validation as validation
+from scripts import media_asset_manifest
 
 
 def form_body(fields):
@@ -31,6 +33,7 @@ class ContentRequestValidationTests(unittest.TestCase):
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
         self.addCleanup(self.tempdir.cleanup)
+        self.set_build_path("assets/media/hero.jpg")
         self.body = (
             "## Main content\n\n"
             "A [source](https://example.com/source) and "
@@ -49,10 +52,11 @@ class ContentRequestValidationTests(unittest.TestCase):
             ),
             "media_asset:hero": (
                 {
+                    "id": "media_asset:hero",
                     "type": "media_asset",
+                    "schema_version": 2,
                     "title": "Hero image",
                     "original_filename": "hero.jpg",
-                    "asset_path": "assets/media/hero.jpg",
                     "byte_size": len(media_bytes),
                     "sha256": hashlib.sha256(media_bytes).hexdigest(),
                     "git_blob_sha1": hashlib.sha1(
@@ -225,6 +229,21 @@ class ContentRequestValidationTests(unittest.TestCase):
         _, errors = validation.build_link_media_validation_rows(request, self.records)
         self.assertTrue(any("does not resolve" in error for error in errors))
 
+    def set_build_path(self, path):
+        manifest_path = self.root / "migration/manifests/media-asset-build-inputs.json"
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps({
+            "schema_version": 1,
+            "kind": "phdnews-media-asset-build-inputs",
+            "assets": {
+                "media_asset:hero": {
+                    "build_inputs": {"primary_path": path, "variants": []},
+                    "source_provenance": {},
+                }
+            },
+        }), encoding="utf-8")
+        media_asset_manifest.clear_media_manifest_cache()
+
     def test_external_image_url_is_rejected(self):
         request = dict(self.request)
         request["body"] = "![remote](https://example.com/remote.jpg)."
@@ -245,7 +264,7 @@ class ContentRequestValidationTests(unittest.TestCase):
         records = dict(self.records)
         asset, path, body = records["media_asset:hero"]
         missing = dict(asset)
-        missing["asset_path"] = "assets/media/missing.jpg"
+        self.set_build_path("assets/media/missing.jpg")
         records["media_asset:hero"] = (missing, path, body)
         _, errors = validation.build_link_media_validation_rows(self.request, records)
         self.assertTrue(any("does not exist" in error for error in errors))
@@ -263,7 +282,7 @@ class ContentRequestValidationTests(unittest.TestCase):
         records = dict(self.records)
         asset, path, body = records["media_asset:hero"]
         escaped = dict(asset)
-        escaped["asset_path"] = "../outside.jpg"
+        self.set_build_path("../outside.jpg")
         records["media_asset:hero"] = (escaped, path, body)
         _, errors = validation.build_link_media_validation_rows(self.request, records)
         self.assertTrue(any("escapes the repository root" in error for error in errors))

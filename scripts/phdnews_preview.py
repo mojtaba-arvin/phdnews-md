@@ -23,12 +23,13 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 try:
-    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families, phdnews_preview_incremental as preview_incremental
+    from scripts import content_security, phdnews_content, phdnews_preview_families as preview_families, phdnews_preview_incremental as preview_incremental, media_asset_manifest
 except ModuleNotFoundError:
     import content_security
     import phdnews_content
     import phdnews_preview_families as preview_families
     import phdnews_preview_incremental as preview_incremental
+    import media_asset_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.3.0"
@@ -158,12 +159,28 @@ def copy_fonts(root: Path, out: Path) -> None:
     shutil.copyfile(license_file, target / "OFL.txt")
 
 
-def chosen_variant(record: dict) -> dict:
-    variants = [v for v in (record.get("variants") or []) if isinstance(v, dict) and v.get("asset_path")]
+def chosen_variant(record: dict, build_inputs: dict) -> dict:
+    variants = []
+    for index, variant in enumerate(record.get("variants") or []):
+        if not isinstance(variant, dict):
+            continue
+        manifest_variant = next(
+            (item for item in (build_inputs.get("variants") or []) if item.get("index") == index),
+            None,
+        )
+        path = (manifest_variant or {}).get("path")
+        if path:
+            variants.append({**variant, "path": path})
     if not variants:
-        return {key: record.get(key) for key in ("asset_path", "byte_size", "sha256", "git_blob_sha1", "mime_type")}
+        return {
+            "path": build_inputs.get("primary_path"),
+            "byte_size": record.get("byte_size"),
+            "sha256": record.get("sha256"),
+            "git_blob_sha1": record.get("git_blob_sha1"),
+            "mime_type": record.get("mime_type"),
+        }
     large = [v for v in variants if int(v.get("width") or 0) >= 640 and int(v.get("height") or 0) >= 360]
-    return min(large or variants, key=lambda v: (int(v.get("byte_size") or 2**63 - 1), str(v["asset_path"])))
+    return min(large or variants, key=lambda v: (int(v.get("byte_size") or 2**63 - 1), str(v["path"])))
 
 
 def copy_media(identity: str, records: dict, root: Path, out: Path, cache: dict, warnings: list[str]):
@@ -181,9 +198,10 @@ def copy_media(identity: str, records: dict, root: Path, out: Path, cache: dict,
     if permission not in {"verified", "not_applicable"}:
         warnings.append(f"{identity}: local bytes not copied because media rights are {permission or 'missing'}; a validated remote source may still be displayed")
         return None
-    variant = chosen_variant(record)
+    build_inputs = media_asset_manifest.media_build_inputs(root, identity, record)
+    variant = chosen_variant(record, build_inputs)
     try:
-        source = checked_path(root, variant.get("asset_path"))
+        source = checked_path(root, variant.get("path"))
     except PreviewError as exc:
         warnings.append(f"{identity}: {exc}")
         return None
@@ -194,7 +212,7 @@ def copy_media(identity: str, records: dict, root: Path, out: Path, cache: dict,
         return None
     data = source.read_bytes()
     expected_size = variant.get("byte_size")
-    same_asset = variant.get("asset_path") == record.get("asset_path")
+    same_asset = variant.get("path") == build_inputs.get("primary_path")
     expected_sha = variant.get("sha256") or (record.get("sha256") if same_asset else None)
     expected_blob = variant.get("git_blob_sha1") or (record.get("git_blob_sha1") if same_asset else None)
     if expected_size is not None and len(data) != expected_size:
@@ -213,7 +231,6 @@ def copy_media(identity: str, records: dict, root: Path, out: Path, cache: dict,
     destination.write_bytes(data)
     cache[identity] = target
     return target
-
 
 def rewrite_tokens(tokens, current, records, root, out, copied, warnings, label):
     type_names = {"article": "article", "category": "category", "tag": "tag", "media": "media_asset"}
@@ -522,7 +539,7 @@ def render_record(identity, entry, records, reverse, schema, root, out, copied, 
     elif kind == "media_asset" and record.get("media_type") == "image":
         content = media_figure(identity, record.get("alt_text", ""), record.get("caption", ""), current, records, root, out, copied, warnings, identity)
         content += preview_families.render_special_record(
-            record, identity, current, records, route, rel, title, safe_link, icon_context, warnings
+            record, identity, current, records, route, rel, title, safe_link, icon_context, warnings, root
         ) or ""
     else:
         content = preview_families.render_special_record(
@@ -597,46 +614,46 @@ def media_asset_fingerprints(records, root):
         if permission not in {"verified", "not_applicable"}:
             fingerprints[identity] = {"mode": "omitted", "permission": permission or "missing"}
             continue
-        variant = chosen_variant(record)
-        asset_path = variant.get("asset_path")
-        if not isinstance(asset_path, str) or not asset_path:
-            fingerprints[identity] = {"mode": "missing", "asset_path": None}
+        build_inputs = media_asset_manifest.media_build_inputs(root, identity)
+        variant = chosen_variant(record, build_inputs)
+        build_path = variant.get("path")
+        if not isinstance(build_path, str) or not build_path:
+            fingerprints[identity] = {"mode": "missing", "build_input_path": None}
             continue
         try:
-            source = checked_path(root, asset_path)
+            source = checked_path(root, build_path)
         except PreviewError:
-            fingerprints[identity] = {"mode": "missing", "asset_path": asset_path}
+            fingerprints[identity] = {"mode": "missing", "build_input_path": build_path}
             continue
         ext = source.suffix.lower()
         mime = variant.get("mime_type") or record.get("mime_type") or mimetypes.guess_type(source.name)[0]
         if ext not in IMAGE_EXTENSIONS or mime not in allowed_mime:
-            fingerprints[identity] = {"mode": "invalid", "reason": "unsupported-format", "asset_path": asset_path}
+            fingerprints[identity] = {"mode": "invalid", "reason": "unsupported-format", "build_input_path": build_path}
             continue
         data = source.read_bytes()
         expected_size = variant.get("byte_size")
-        same_asset = asset_path == record.get("asset_path")
+        same_asset = build_path == build_inputs.get("primary_path")
         expected_sha = variant.get("sha256") or (record.get("sha256") if same_asset else None)
         expected_blob = variant.get("git_blob_sha1") or (record.get("git_blob_sha1") if same_asset else None)
         if expected_size is not None and len(data) != expected_size:
-            fingerprints[identity] = {"mode": "invalid", "reason": "byte-size-mismatch", "asset_path": asset_path}
+            fingerprints[identity] = {"mode": "invalid", "reason": "byte-size-mismatch", "build_input_path": build_path}
             continue
         if expected_sha and hashlib.sha256(data).hexdigest() != expected_sha:
-            fingerprints[identity] = {"mode": "invalid", "reason": "sha256-mismatch", "asset_path": asset_path}
+            fingerprints[identity] = {"mode": "invalid", "reason": "sha256-mismatch", "build_input_path": build_path}
             continue
         blob_sha = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
         if expected_blob and blob_sha != expected_blob:
-            fingerprints[identity] = {"mode": "invalid", "reason": "git-blob-mismatch", "asset_path": asset_path}
+            fingerprints[identity] = {"mode": "invalid", "reason": "git-blob-mismatch", "build_input_path": build_path}
             continue
         fingerprints[identity] = {
             "mode": "copied",
-            "asset_path": asset_path,
+            "build_input_path": build_path,
             "sha256": hashlib.sha256(data).hexdigest(),
             "byte_size": len(data),
             "mime_type": mime,
             "output_path": f"assets/media/{suffix(identity)}{ext}",
         }
     return fingerprints
-
 
 def build_site(records, root, out, source_sha, block_schema, initial_warnings=None, changed_paths=None, force_full_reason=None):
     started = time.perf_counter()

@@ -18,9 +18,11 @@ def load_schema(name: str) -> dict:
 
 
 def envelope_registry() -> Registry:
-    envelope = load_schema("record-envelope-v1.schema.json")
-    resource = Resource.from_contents(envelope)
-    return Registry().with_resource(envelope["$id"], resource)
+    registry = Registry()
+    for filename in ("record-envelope-v1.schema.json", "record-envelope-v2.schema.json"):
+        envelope = load_schema(filename)
+        registry = registry.with_resource(envelope["$id"], Resource.from_contents(envelope))
+    return registry
 
 
 class PhdNewsSchemaTests(unittest.TestCase):
@@ -35,6 +37,7 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "author": load_schema("author-v1.schema.json"),
             "taxonomy": load_schema("taxonomy-term-v1.schema.json"),
             "media": load_schema("media-asset-v1.schema.json"),
+            "media_v2": load_schema("media-asset-v2.schema.json"),
             "page": load_schema("page-definition-v1.schema.json"),
             "component": load_schema("component-definition-v1.schema.json"),
             "menu": load_schema("menu-v1.schema.json"),
@@ -51,6 +54,7 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "migration_exception": load_schema("migration-exception-v1.schema.json"),
         }
         Draft202012Validator.check_schema(load_schema("record-envelope-v1.schema.json"))
+        Draft202012Validator.check_schema(load_schema("record-envelope-v2.schema.json"))
         for schema in cls.schemas.values():
             Draft202012Validator.check_schema(schema)
 
@@ -238,6 +242,44 @@ class PhdNewsSchemaTests(unittest.TestCase):
             "provenance": self.editorial_provenance(),
         }
         self.assertEqual(list(self.validator("media").iter_errors(record)), [])
+
+    def test_media_schema_v2_excludes_local_paths_and_legacy_provenance(self):
+        record = {
+            "id": "media_asset:01JIMAGE",
+            "type": "media_asset",
+            "schema_version": 2,
+            "media_type": "image",
+            "original_filename": "cover.webp",
+            "mime_type": "image/webp",
+            "byte_size": 1024,
+            "sha256": "a" * 64,
+            "git_blob_sha1": "b" * 40,
+            "variants": [{"rendition": "640x360", "mime_type": "image/webp"}],
+            "provenance": self.editorial_provenance(),
+        }
+        validator = self.validator("media_v2")
+        self.assertEqual(list(validator.iter_errors(record)), [])
+        for field in ("asset_path", "legacy"):
+            invalid = dict(record, **{field: "migration/assets/local.webp"})
+            self.assertTrue(list(validator.iter_errors(invalid)), field)
+        invalid_provenance = dict(record, provenance={**record["provenance"], "source_path": "docs/image.webp"})
+        self.assertTrue(list(validator.iter_errors(invalid_provenance)))
+        invalid_variant = dict(record, variants=[{"rendition": "640x360", "asset_path": "assets/local.webp"}])
+        self.assertTrue(list(validator.iter_errors(invalid_variant)))
+
+    def test_canonical_media_validation_dispatches_by_schema_version(self):
+        schemas, registry = phdnews_content.load_schema_registry()
+        record = {
+            "id": "media_asset:01JIMAGE",
+            "type": "media_asset",
+            "schema_version": 2,
+            "media_type": "image",
+            "original_filename": "cover.webp",
+            "mime_type": "image/webp",
+            "provenance": self.editorial_provenance(),
+        }
+        self.assertEqual(phdnews_content.validate_record(record, "media.md", schemas, registry), [])
+        self.assertIn(("media_asset", 2), schemas)
 
     def test_page_definition_is_registered_for_canonical_database_validation(self):
         schemas, _registry = phdnews_content.load_schema_registry()

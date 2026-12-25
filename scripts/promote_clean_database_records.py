@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts import phdnews_content as content  # noqa: E402
+from scripts import media_asset_manifest  # noqa: E402
 from scripts.convert_article_html_to_markdown import neutralize_unmapped_remote_images  # noqa: E402
 from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     SOURCE_BUILD_COMMIT,
@@ -172,6 +173,8 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
 
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
+    # This compares migration-staging v1 shapes; canonical v2 records are restored
+    # from the noncanonical build-input/provenance manifest before this function runs.
     """Allow only one provenance-verified additive JPEG derivative for a missing rendition."""
     if previous.get("type") != "media_asset" or current.get("type") != "media_asset":
         return False
@@ -312,6 +315,7 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
     existing, load_errors = content.load_dataset()
     if load_errors:
         raise PromotionError("existing canonical dataset is invalid:\n" + "\n".join(load_errors[:30]))
+    media_manifest = media_asset_manifest.load_media_manifest(root)
 
     planned = dict(existing)
     outputs: dict[Path, str] = {}
@@ -331,9 +335,15 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != target:
                 raise PromotionError(f"canonical path collision for {identity}: {prior_path} != {target}")
-            record_equal = prior_record == record
-            seo_enrichment = safe_article_seo_enrichment(prior_record, record)
-            media_enrichment = safe_media_derivative_enrichment(prior_record, record)
+            comparable_prior = prior_record
+            if prior_record.get("type") == "media_asset" and prior_record.get("schema_version") == 2:
+                manifest_entry = (media_manifest.get("assets") or {}).get(identity)
+                if not manifest_entry:
+                    raise PromotionError(f"media build-input manifest entry is missing for {identity}")
+                comparable_prior = media_asset_manifest.restore_v1_media_record(prior_record, manifest_entry)
+            record_equal = comparable_prior == record
+            seo_enrichment = safe_article_seo_enrichment(comparable_prior, record)
+            media_enrichment = safe_media_derivative_enrichment(comparable_prior, record)
             if not record_equal and not seo_enrichment and not media_enrichment:
                 if prior_record.get("type") == "media_asset" and record.get("type") == "media_asset":
                     print("media derivative promotion diagnostic: " + json.dumps({
@@ -341,16 +351,16 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                         "current_id": record.get("id"),
                         "prior_type": prior_record.get("type"),
                         "current_type": record.get("type"),
-                        "prior_variant_count": len(prior_record.get("variants") or []),
+                        "prior_variant_count": len(comparable_prior.get("variants") or []),
                         "current_variant_count": len(record.get("variants") or []),
-                        "prior_variants": prior_record.get("variants"),
+                        "prior_variants": comparable_prior.get("variants"),
                         "current_variants": record.get("variants"),
-                        "prior_missing_exact_variants": (prior_record.get("legacy") or {}).get("missing_exact_variants"),
+                        "prior_missing_exact_variants": (comparable_prior.get("legacy") or {}).get("missing_exact_variants"),
                         "current_missing_exact_variants": (record.get("legacy") or {}).get("missing_exact_variants"),
                     }, ensure_ascii=False, sort_keys=True))
                 changed_fields = sorted(
-                    key for key in set(prior_record) | set(record)
-                    if prior_record.get(key) != record.get(key)
+                    key for key in set(comparable_prior) | set(record)
+                    if comparable_prior.get(key) != record.get(key)
                 )
                 raise PromotionError(
                     f"refusing to overwrite existing canonical record {identity} "
