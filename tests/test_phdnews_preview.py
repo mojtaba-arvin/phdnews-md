@@ -87,6 +87,26 @@ class PreviewRendererTests(unittest.TestCase):
         self.assertFalse((self.out / "assets/media/m1.jpg").exists())
         self.assertTrue(any("rights" in item for item in warnings))
 
+    def test_unknown_rights_media_uses_public_source_without_copying(self):
+        record = dict(self.records["media_asset:m1"][0], source_url="https://phdnews.github.io/m/i/m1/640x360/photo.jpg")
+        records = dict(self.records)
+        records["media_asset:m1"] = (record, Path("record.md"), "")
+        warnings, copied = [], {}
+        result = preview.media_figure("media_asset:m1", "تصویر", "", PurePosixPath("media/m1/index.html"), records, self.root, self.out, copied, warnings, "media_asset:m1")
+        self.assertIn('src="https://phdnews.github.io/m/i/m1/640x360/photo.jpg"', result)
+        self.assertIn('referrerpolicy="no-referrer"', result)
+        self.assertFalse((self.out / "assets/media/m1.jpg").exists())
+        self.assertEqual(copied, {})
+
+    def test_markdown_body_renders_bold_and_legacy_html_stays_escaped(self):
+        current = PurePosixPath("articles/a1/index.html")
+        markdown = preview.render_body("متن **پررنگ**", self.records["article:a1"][0], current, self.records, self.schema, self.root, self.out, {}, [], "article:a1")
+        self.assertIn("<strong>پررنگ</strong>", markdown)
+        legacy_record = dict(self.records["article:a1"][0], body_format="legacy_html")
+        legacy = preview.render_body("<p>**not bold**</p>", legacy_record, current, self.records, self.schema, self.root, self.out, {}, [], "article:a1")
+        self.assertIn("&lt;p&gt;**not bold**&lt;/p&gt;", legacy)
+        self.assertNotIn("<strong>", legacy)
+
     def test_verified_media_requires_digest_and_is_copied(self):
         source = self.root / "assets/source.png"
         source.parent.mkdir(parents=True)
