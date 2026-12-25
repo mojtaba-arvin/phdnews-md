@@ -2,6 +2,16 @@
 
 **Goal:** Replace the current extraction-shaped record tree with a curated, renderer-independent Markdown database. Gatsby is not a target runtime or compatibility requirement.
 
+## Current snapshot — 2026-12-25
+
+- The canonical database contains 1,043 typed records: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms.
+- All 80 canonical media assets use schema v2. Canonical media records no longer expose `asset_path`, `variants[].asset_path`, `legacy`, or `provenance.source_path`.
+- The migration-only `migration/manifests/media-asset-build-inputs.json` contains 80 ID-keyed entries and preserves 274 exact historical source paths. Three source renditions lack exact paths and remain explicitly documented; three same-identity fallbacks are verified. Blob validation errors: zero.
+- The pinned read-only consumer contract v1 accepts media schema versions 1 and 2. The v2 consumer path uses canonical metadata and public `source_url` values only; it does not read the migration manifest.
+- The consolidated acceptance report is `passed_with_documented_exceptions`: 1,076 tests passed, zero schema errors, zero dangling references, and one open documented exception.
+- PR #440 implements issue #437 and has Auto Merge enabled. The old feature branches for issues #435/#436 were removed through Gateway after their useful changes were preserved in `main`.
+- The only other non-default branch is `database-channels`, an intentionally protected release-channel pointer branch. The release contract requires it for `channels/preview.json` and explicitly forbids deletion/force-push; it is not a stale work branch and must be retained.
+
 ## Historical baseline at PR #237
 
 At the PR #237 head, the canonical database is YAML-first under `database/records/` with typed relationships under `database/relationships/`. It contains 704 record-family records and 324 relationship records (1,028 typed records total): 382 core records, 45 discussions, four menus, 154 icons, one icon map, two page definitions, 61 design tokens, one theme, two responsive contracts, 14 advertising creatives, and 38 advertising placements. The relationships comprise 203 navigation, 83 design-system, and 38 advertising edges. The ten previous home/topics navigation exceptions have been retired after exact typed page-definition targets were added. Top-level `content/` and `relationships/` remain migration/extraction staging outputs; they are not the canonical source of truth.
