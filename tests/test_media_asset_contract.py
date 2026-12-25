@@ -81,6 +81,16 @@ class MediaAssetContractTests(unittest.TestCase):
         self.assertEqual(entry["source_provenance"]["legacy"]["exact_source_paths"], original["legacy"]["exact_source_paths"])
         self.assertEqual(entry["source_provenance"]["source_path"], original["provenance"]["source_path"])
 
+    def test_restore_preserves_absence_of_legacy_and_source_path_fields(self):
+        original = v1_record()
+        original.pop("legacy")
+        original["provenance"].pop("source_path")
+        migrated, entry = migrate_media_record(original)
+        restored = restore_v1_media_record(migrated, entry)
+        self.assertEqual(restored, original)
+        self.assertNotIn("legacy", restored)
+        self.assertNotIn("source_path", restored["provenance"])
+
     def test_manifest_validation_requires_exact_ids_and_rejects_unsafe_paths(self):
         original = v1_record()
         migrated, entry = migrate_media_record(original)
