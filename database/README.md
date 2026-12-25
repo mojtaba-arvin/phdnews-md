@@ -1,6 +1,6 @@
 # PhDNews Markdown Database
 
-**Status:** The canonical dataset is populated and validated for 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed [acceptance report](../migration/reports/database-acceptance.json) records 1,066 passing repository tests, zero schema errors, zero dangling references, and one open documented exception. Remaining work concerns broader source reconciliation and consumer/runtime acceptance; it does not mean the implemented canonical dataset is still being built. This directory remains the renderer-independent source of truth for record families that have passed their promotion gates.
+**Status:** The canonical dataset is populated and validated for 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed [acceptance report](../migration/reports/database-acceptance.json) records 1,076 passing repository tests, zero schema errors, zero dangling references, and one open documented exception. Media assets use schema v2; local build inputs and exact historical source paths remain outside canonical records. Remaining work concerns broader source reconciliation and consumer/runtime acceptance; it does not mean the implemented canonical dataset is still being built. This directory remains the renderer-independent source of truth for record families that have passed their promotion gates.
 
 ## Purpose
 
