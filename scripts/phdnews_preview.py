@@ -179,7 +179,7 @@ def copy_media(identity: str, records: dict, root: Path, out: Path, cache: dict,
         return None
     permission = (record.get("rights") or {}).get("permission_status")
     if permission not in {"verified", "not_applicable"}:
-        warnings.append(f"{identity}: bytes omitted because media rights are {permission or 'missing'}")
+        warnings.append(f"{identity}: local bytes not copied because media rights are {permission or 'missing'}; a validated remote source may still be displayed")
         return None
     variant = chosen_variant(record)
     try:
@@ -231,14 +231,19 @@ def rewrite_tokens(tokens, current, records, root, out, copied, warnings, label)
                 continue
             identity = f"media_asset:{match.group(2)}"
             asset = copy_media(identity, records, root, out, copied, warnings)
-            if asset is None:
+            media_entry = records.get(identity)
+            media_record = media_entry[0] if media_entry else {}
+            remote_url = remote_media_url(media_record)
+            if asset is None and remote_url is None:
                 token.type, token.tag, token.nesting, token.attrs, token.children = "text", "", 0, None, None
                 token.content = f"[Image unavailable: {alt}]"
             else:
-                token.attrSet("src", rel(current, asset))
+                token.attrSet("src", rel(current, asset) if asset is not None else remote_url)
                 token.attrSet("alt", alt)
                 token.attrSet("loading", "lazy")
                 token.attrSet("decoding", "async")
+                if asset is None:
+                    token.attrSet("referrerpolicy", "no-referrer")
         elif token.type == "link_open":
             href = token.attrGet("href") or ""
             if href.startswith("phdnews://"):
@@ -337,22 +342,35 @@ def safe_link(url, label, warnings, record_id):
     return f'<a href="{html.escape(url, quote=True)}"{target}>{html.escape(label)}</a>'
 
 
+def remote_media_url(record: dict) -> str | None:
+    """Return a safe externally hosted image URL without copying or rehosting bytes."""
+    url = record.get("source_url") if isinstance(record, dict) else None
+    if not isinstance(url, str) or not url:
+        return None
+    parsed = urlsplit(url)
+    reason = content_security.validate_url_destination(url)
+    if reason or parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username or parsed.password:
+        return None
+    return url
+
+
 def media_figure(identity, alt, caption, current, records, root, out, copied, warnings, label):
     asset = copy_media(identity, records, root, out, copied, warnings)
-    if asset is None:
-        media_entry = records.get(identity)
-        media_record = media_entry[0] if media_entry else {}
-        alt_text = alt or media_record.get("alt_text") or ""
-        caption_text = caption or media_record.get("caption") or ""
+    media_entry = records.get(identity)
+    media = media_entry[0] if media_entry else {}
+    remote_url = remote_media_url(media)
+    if asset is None and remote_url is None:
+        alt_text = alt or media.get("alt_text") or ""
+        caption_text = caption or media.get("caption") or ""
         details = f'<p>Alt text: {html.escape(str(alt_text))}</p>' if alt_text else ""
         if caption_text:
             details += f'<figcaption>{html.escape(str(caption_text))}</figcaption>'
         return f'<figure class="placeholder"><p>Media unavailable: {html.escape(identity)}</p>{details}</figure>'
-    media = records[identity][0]
-    src = html.escape(rel(current, asset), quote=True)
+    src = html.escape(rel(current, asset) if asset is not None else remote_url, quote=True)
     alt = alt or media.get("alt_text") or ""
     caption = caption or media.get("caption")
-    result = f'<figure><img src="{src}" alt="{html.escape(str(alt), quote=True)}" loading="lazy" decoding="async">'
+    remote_attr = ' referrerpolicy="no-referrer"' if asset is None else ""
+    result = f'<figure><img src="{src}" alt="{html.escape(str(alt), quote=True)}" loading="lazy" decoding="async"{remote_attr}>'
     if caption:
         result += f'<figcaption>{html.escape(str(caption))}</figcaption>'
     return result + "</figure>"
