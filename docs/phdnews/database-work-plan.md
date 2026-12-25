@@ -671,3 +671,52 @@ The only current branch cleanup candidate has been removed through Gateway. The 
 4. [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained pending-work index; do not edit manually.
 
 The only intentionally long-lived non-main branch is the protected `database-channels` release pointer. The remaining project gate after this documentation follow-up is the genuine 20-sample performance measurement.
+
+
+## Live operational snapshot — 2026-12-25 (before Issue #433 merge)
+
+> This snapshot supersedes the 2026-12-24 operational snapshot below. It records the exact live state observed on 2026-12-25 before the documentation PR for Issue #433 is opened. Historical migration and operational checkpoints are retained unchanged.
+
+### Canonical database and acceptance evidence
+
+- The canonical source remains `database/records/` and `database/relationships/`; the top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence.
+- The committed acceptance report `migration/reports/database-acceptance.json` reports **1,043 typed records** (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms.
+- The report records **1,066 passing repository tests**, zero canonical schema errors, zero dangling references, one open documented exception, and overall status `passed_with_documented_exceptions`.
+- The canonical CLI supports `list`, `show`, `validate`, authoring commands, case-insensitive `search`, and exact-checked-out-SHA `export`. Older work-plan checkpoints that describe search/export as unfinished are historical.
+- The root README and `database/README.md` now state the acceptance report's current 1,066-test count; the report itself remains the source of truth.
+
+### Exact live GitHub state
+
+- Default branch `main`: `8b7eb50a38313247fba7c7a1e2e7a000a8f5443c` (commit `feat(content): classify content request issues (#432)`).
+- At this pre-PR baseline, there were **zero open PRs**. Issue #433 owns this documentation reconciliation and its issue-linked branch is active; its PR will be created after the content is validated.
+- Open Issues:
+  - [#392 — warm incremental Pages deployment p95](https://github.com/mojtaba-arvin/phdnews-md/issues/392): deferred, non-blocking operational evidence accumulation; qualifying samples remain 0/20. Count only genuine cache-hit incremental deployments from relevant content changes. Do not manufacture commits or no-op deployments.
+  - [#291 — Bootstrap pending-work state](https://github.com/mojtaba-arvin/phdnews-md/issues/291): machine-maintained state index; never edit or close it manually. Its latest generated payload records empty active-issue, open-PR, and unlinked-branch collections.
+  - [#433 — refresh acceptance count and live status snapshot](https://github.com/mojtaba-arvin/phdnews-md/issues/433): this documentation-only reconciliation, to close after its PR is merged and verified.
+- The Minimal Database Preview coordinator [#375](https://github.com/mojtaba-arvin/phdnews-md/issues/375) is closed as completed. Its child implementation Issues #376–#381 are complete; #392 remains separate and non-blocking.
+- Complete branch inventory at the baseline:
+  - `main` — `8b7eb50a38313247fba7c7a1e2e7a000a8f5443c`, protected default branch; retain.
+  - `database-channels` — `9a0498106f1654a04db8a3051cb113e11186690a`, protected operational release-channel branch; retain.
+  - `docs/issue-433-refresh-database-status` — issue-linked documentation work branch; retain through its PR, then allow normal auto-delete after merge.
+- The `database-channels` branch currently contains `channels/preview.json`, pointing to immutable release `db-82f3ff994589f7d51550b6cf265446b6731db5ec`. It is not a development branch. `channels/production.json` is not present at this snapshot; the release workflow creates/updates that pointer only when at least one published article is eligible. Do not infer a production promotion or modify the channel branch as part of this documentation task.
+- Active repository rulesets read back from GitHub:
+  - `protect main` (ID `29878840`): pull-request-only changes and strict required check contexts `PR gate`, `build`, and `preview`.
+  - `protect database-channels` (ID `30229697`): deletion and non-fast-forward updates prohibited.
+  - `protect immutable phdnews database tags` (ID `30229737`): `db-*` tags cannot be updated or deleted.
+- Auto-merge is enabled at repository level. Do not bypass rulesets or write directly to `main`.
+
+### Actions and verification evidence
+
+- The latest pending-work index refresh, [run #51705280377](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51705280377), completed successfully on the exact `main` SHA above and refreshed Issue #291.
+- The latest observed `PR gate` check on the current main SHA completed successfully in [run #51674219656](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51674219656).
+- The trusted PR-preview lifecycle completed successfully in [run #51674254330](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/51674254330); the repository's exact-head preview and policy evidence remain governed by the active required checks.
+- No new release, Production promotion, or warm-incremental performance sample was created for this documentation work.
+
+### Remaining work and dependency order
+
+1. **Issue #433:** merge this README/work-plan reconciliation through the normal PR gate, verify the resulting main SHA, and read back the regenerated pending-work index; then close #433.
+2. **Issue #392:** retain as deferred, non-blocking work until 20 genuine qualifying warm incremental deployments exist and the 60-second p95 objective can be evaluated. No artificial activity is authorized or needed.
+3. **Issue #291:** retain as the machine-maintained Bootstrap index; workflow-owned only.
+4. **No other agent-executable backlog item was identified** at this snapshot. The protected `database-channels` branch is intentionally retained, not cleanup debt.
+
+The repository is software-complete for the delivered canonical database and Minimal Database Preview scope, with the documented migration exception and the separate deferred #392 performance measurement remaining visible. This snapshot does not claim that all source-reconciliation or future consumer/runtime work is complete.
