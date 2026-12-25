@@ -344,7 +344,9 @@ def safe_link(url, label, warnings, record_id):
 
 def remote_media_url(record: dict) -> str | None:
     """Return a safe externally hosted image URL without copying or rehosting bytes."""
-    url = record.get("source_url") if isinstance(record, dict) else None
+    if not isinstance(record, dict) or record.get("media_type") != "image":
+        return None
+    url = record.get("source_url")
     if not isinstance(url, str) or not url:
         return None
     parsed = urlsplit(url)
