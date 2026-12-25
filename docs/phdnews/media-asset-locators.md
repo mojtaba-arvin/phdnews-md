@@ -10,7 +10,7 @@ Media records distinguish three concepts:
 
 `rights.permission_status: unknown` means the right to copy or redistribute the bytes has not been established. It must not be silently promoted to `verified` because a repository or URL is public.
 
-Displaying an existing externally hosted image by its validated `source_url` is distinct from copying or rehosting its bytes. The preview may therefore load a validated HTTP(S) source URL when local copying is disallowed or unavailable. Local copying into preview output remains restricted to `verified` and `not_applicable`. Remote images are not downloaded, cached, or included in generated-site output by this fallback.
+Displaying an existing externally hosted image by its validated `source_url` is distinct from copying or rehosting its bytes. The preview may therefore load a validated HTTP(S) source URL when local copying is disallowed or unavailable. Local copying into preview output remains restricted to `verified` and `not_applicable`. Remote images are not downloaded, cached, or included in generated-site output by this fallback. The preview rejects remote media URLs without a host or with embedded username/password credentials before emitting the image reference.
 
 ## Markdown rendering
 
