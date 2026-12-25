@@ -103,7 +103,7 @@ class PreviewRendererTests(unittest.TestCase):
         markdown = preview.render_body("متن **پررنگ**", self.records["article:a1"][0], current, self.records, self.schema, self.root, self.out, {}, [])
         self.assertIn("<strong>پررنگ</strong>", markdown)
         legacy_record = dict(self.records["article:a1"][0], body_format="legacy_html")
-        legacy = preview.render_body("<p>**not bold**</p>", legacy_record, current, self.records, self.schema, self.root, self.out, [])
+        legacy = preview.render_body("<p>**not bold**</p>", legacy_record, current, self.records, self.schema, self.root, self.out, {}, [])
         self.assertIn("&lt;p&gt;**not bold**&lt;/p&gt;", legacy)
         self.assertNotIn("<strong>", legacy)
 
