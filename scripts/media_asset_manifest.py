@@ -36,7 +36,8 @@ def build_manifest_entry(record: dict) -> dict:
     if primary_path is not None and not _safe_repo_path(primary_path):
         raise ValueError(f"{record.get('id')}: unsafe primary build path {primary_path!r}")
     provenance = copy.deepcopy(record.get("provenance") or {})
-    legacy = copy.deepcopy(record.get("legacy") or {})
+    legacy_present = "legacy" in record
+    legacy = copy.deepcopy(record.get("legacy"))
     return {
         "build_inputs": {
             "primary_path": primary_path,
@@ -46,7 +47,9 @@ def build_manifest_entry(record: dict) -> dict:
             "source_repository": provenance.get("source_repository"),
             "source_commit": provenance.get("source_commit"),
             "source_build_commit": provenance.get("source_build_commit"),
+            "source_path_present": "source_path" in provenance,
             "source_path": provenance.get("source_path"),
+            "legacy_present": legacy_present,
             "legacy": legacy,
         },
     }
@@ -83,11 +86,10 @@ def restore_v1_media_record(record: dict, entry: dict) -> dict:
         if path_entry and path_entry.get("path"):
             variant["asset_path"] = path_entry["path"]
     provenance = entry.get("source_provenance") or {}
-    source_path = provenance.get("source_path")
-    if source_path:
-        restored.setdefault("provenance", {})["source_path"] = source_path
-    if "legacy" in provenance:
-        restored["legacy"] = copy.deepcopy(provenance["legacy"])
+    if provenance.get("source_path_present"):
+        restored.setdefault("provenance", {})["source_path"] = copy.deepcopy(provenance.get("source_path"))
+    if provenance.get("legacy_present"):
+        restored["legacy"] = copy.deepcopy(provenance.get("legacy"))
     return restored
 
 
