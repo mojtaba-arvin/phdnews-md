@@ -100,10 +100,10 @@ class PreviewRendererTests(unittest.TestCase):
 
     def test_markdown_body_renders_bold_and_legacy_html_stays_escaped(self):
         current = PurePosixPath("articles/a1/index.html")
-        markdown = preview.render_body("متن **پررنگ**", self.records["article:a1"][0], current, self.records, self.schema, self.root, self.out, {}, [], "article:a1")
+        markdown = preview.render_body("متن **پررنگ**", self.records["article:a1"][0], current, self.records, self.schema, self.root, self.out, [])
         self.assertIn("<strong>پررنگ</strong>", markdown)
         legacy_record = dict(self.records["article:a1"][0], body_format="legacy_html")
-        legacy = preview.render_body("<p>**not bold**</p>", legacy_record, current, self.records, self.schema, self.root, self.out, {}, [], "article:a1")
+        legacy = preview.render_body("<p>**not bold**</p>", legacy_record, current, self.records, self.schema, self.root, self.out, [])
         self.assertIn("&lt;p&gt;**not bold**&lt;/p&gt;", legacy)
         self.assertNotIn("<strong>", legacy)
 
@@ -404,10 +404,11 @@ class PreviewRendererTests(unittest.TestCase):
             "media_asset:unknown-image", "", "", PurePosixPath("media/unknown-image/index.html"),
             records, self.root, self.root / "out", {}, warnings, "media_asset:unknown-image"
         )
-        self.assertIn("Media unavailable", result)
-        self.assertIn("تصویر نمونه", result)
-        self.assertIn("شرح تصویر", result)
-        self.assertNotIn("<img", result)
+        self.assertIn('src="https://example.com/image.jpg"', result)
+        self.assertIn('alt="تصویر نمونه"', result)
+        self.assertIn("<figcaption>شرح تصویر</figcaption>", result)
+        self.assertIn('referrerpolicy="no-referrer"', result)
+        self.assertFalse((self.root / "out/assets/media/unknown-image.jpg").exists())
         self.assertTrue(any("rights are unknown" in warning for warning in warnings))
 
 
