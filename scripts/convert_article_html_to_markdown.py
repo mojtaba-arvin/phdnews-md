@@ -33,7 +33,7 @@ from scripts.convert_taxonomy_html_descriptions import (  # noqa: E402
     normalize_route,
 )
 
-ARTICLE_CONVERTER_VERSION = "article-html-to-markdown/0.2.1"
+ARTICLE_CONVERTER_VERSION = "article-html-to-markdown/0.2.2"
 ARTICLE_MAPPING_RULE_VERSION = "article-canonicalization/2"
 RECORDED_AT = "2026-12-18T00:00:00Z"
 EXTRACTION_RUN = "phdnews-article-clean-db-20261218-batch-001"
