@@ -70,7 +70,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         self.write_staged_core_records()
 
 
-    def test_curated_taxonomy_allows_only_exact_strong_boundary_normalization(self):
+    def test_curated_taxonomy_allows_only_strong_boundary_restoration_and_link_trimming(self):
         ticks = chr(96) * 3
         previous = f"text ** linked phrase ** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
         current = f"text  **linked phrase**  and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
@@ -79,15 +79,22 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "text ** ** after", "text   after"
         ))
         self.assertTrue(safe_markdown_emphasis_normalization(
+            "word****after", "word after"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "word**bold**next", "word **bold** next"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
             "text **[ link ](https://example.test)**",
             "text **[link](https://example.test)**",
         ))
         self.assertTrue(safe_markdown_emphasis_normalization(
-            "Label:** [link](https://example.test) **",
-            "Label: **[link](https://example.test)** ",
+            "text [**bold label **](https://example.test)",
+            "text [**bold label**](https://example.test)",
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "text **bold** after", "text  **bold** after"
+            "Label: **[link](https://example.test)**",
+            "Label:**[link](https://example.test)**",
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
             "text **two words** after", "text **twowords** after"
@@ -96,10 +103,13 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "text **[link](https://a.example)**",
             "text **[link](https://b.example)**",
         ))
-        ticks_one = chr(96)
         self.assertFalse(safe_markdown_emphasis_normalization(
-            f"inline {ticks_one}** literal **{ticks_one}",
-            f"inline {ticks_one}**literal **{ticks_one}",
+            "label [link](https://example.test)",
+            "label[link](https://example.test)",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            f"inline {ticks} [ label ](https://example.test) {ticks}",
+            f"inline {ticks}[label](https://example.test){ticks}",
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
             f"{ticks}md\n** literal code **\n{ticks}",
@@ -109,11 +119,15 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "    ** literal code **\n", "    **literal code **\n"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "outside **bold** ", "outside **bold**"
+            "outside **bold** after ", "outside **bold** after"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "outside **bold** after", "outside **bold**  after"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
             previous, current.replace("linked phrase", "different phrase")
         ))
+
 
     def write_document(self, relative_path: str, record: dict, body: str = ""):
         path = self.root / relative_path
@@ -248,10 +262,10 @@ class CleanDatabasePromotionTests(unittest.TestCase):
 
     def test_existing_article_rejects_whitespace_changes_outside_strong_boundaries(self):
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "word **bold** after", "word  **bold** after"
+            "word **bold** after ", "word **bold** after"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "word **bold** after ", "word **bold** after"
+            "word **bold** after", "word **bold**  after"
         ))
 
     def test_existing_article_remote_images_are_neutralized_during_promotion(self):

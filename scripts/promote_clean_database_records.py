@@ -223,16 +223,25 @@ def _markdown_code_ranges(text: str) -> list[tuple[int, int]]:
 
 
 def _trim_markdown_link_labels(markdown: str) -> str:
-    """Trim only leading/trailing ASCII space and tab inside Markdown link labels."""
-    pattern = re.compile(r"(?<!\\)\[([^\]\n]*)\]\(([^)\n]*)\)")
-    return pattern.sub(
-        lambda match: f"[{match.group(1).strip(' \t')}]({match.group(2)})",
-        markdown,
-    )
+    """Trim HTML-derived Markdown link-label boundary spaces/tabs outside code."""
+    pattern = re.compile(r"(?<![!\\])\[([^\]\n]*)\]\(([^)\n]*)\)")
+    code_ranges = _markdown_code_ranges(markdown)
+    for match in reversed(list(pattern.finditer(markdown))):
+        if any(start < match.end() and match.start() < end for start, end in code_ranges):
+            continue
+        label = match.group(1)
+        trimmed = label.strip(" \t")
+        if trimmed != label:
+            markdown = markdown[:match.start(1)] + trimmed + markdown[match.end(1):]
+    return markdown
 
 
-def _normalize_markdown_strong_boundaries(markdown: str) -> str:
-    """Move only whitespace inside strong delimiters to the immediately outer boundary."""
+_EMPTY_STRONG_SENTINEL = "\x00phdnews-empty-strong\x00"
+
+
+def _strong_boundary_skeleton(markdown: str):
+    """Return a boundary-insensitive skeleton and separator-preservation profile."""
+    markdown = _trim_markdown_link_labels(markdown)
     code_ranges = _markdown_code_ranges(markdown)
     delimiters = []
     for match in re.finditer(r"\*\*", markdown):
@@ -246,45 +255,84 @@ def _normalize_markdown_strong_boundaries(markdown: str) -> str:
         if backslashes % 2:
             continue
         delimiters.append((match.start(), match.end()))
+    if len(delimiters) % 2:
+        return None
+    if not delimiters:
+        return markdown, []
 
-    pairs = [
-        (delimiters[index], delimiters[index + 1])
-        for index in range(0, len(delimiters) - 1, 2)
-    ]
-    for (open_start, open_end), (close_start, close_end) in reversed(pairs):
-        if any(
-            code_start < close_end and open_start < code_end
-            for code_start, code_end in code_ranges
-        ):
-            continue
+    pieces = []
+    profiles = []
+    cursor = 0
+    for index in range(0, len(delimiters), 2):
+        open_start, open_end = delimiters[index]
+        close_start, close_end = delimiters[index + 1]
+        if any(start < close_end and open_start < end for start, end in code_ranges):
+            return None
         inner = markdown[open_end:close_start]
-        if not inner.strip(" \t"):
-            # Empty/whitespace-only emphasis loses its delimiters, never its spacing.
-            if inner:
-                replacement = inner
-            else:
-                continue
+        leading_match = re.match(r"[ \t]*", inner)
+        trailing_match = re.search(r"[ \t]*$", inner)
+        leading = leading_match.group(0) if leading_match else ""
+        trailing = trailing_match.group(0) if trailing_match else ""
+        core_end = len(inner) - len(trailing) if trailing else len(inner)
+        core = inner[len(leading):core_end]
+        before_match = re.search(r"[ \t]*$", markdown[:open_start])
+        after_match = re.match(r"[ \t]*", markdown[close_end:])
+        before = before_match.group(0) if before_match else ""
+        after = after_match.group(0) if after_match else ""
+
+        pieces.append(markdown[cursor:open_start].rstrip(" \t"))
+        if core.strip(" \t"):
+            pieces.append("**" + core + "**")
+            profiles.append((core, before, after))
+            cursor = close_end
         else:
-            leading_match = re.match(r"[ \t]*", inner)
-            trailing_match = re.search(r"[ \t]*$", inner)
-            leading = leading_match.group(0) if leading_match else ""
-            trailing = trailing_match.group(0) if trailing_match else ""
-            core_end = len(inner) - len(trailing) if trailing else len(inner)
-            core = inner[len(leading):core_end]
-            core = _trim_markdown_link_labels(core)
-            replacement = leading + "**" + core + "**" + trailing
-        markdown = markdown[:open_start] + replacement + markdown[close_end:]
-    return markdown
+            boundary_whitespace = before + inner + after
+            pieces.append(boundary_whitespace if boundary_whitespace else _EMPTY_STRONG_SENTINEL)
+            cursor = close_end + len(after)
+
+    pieces.append(markdown[cursor:].lstrip(" \t"))
+    return "".join(pieces), profiles
+
+
+def _empty_strong_only_difference(previous: str, current: str) -> bool:
+    matcher = difflib.SequenceMatcher(a=previous, b=current, autojunk=False)
+    for operation, start, stop, new_start, new_stop in matcher.get_opcodes():
+        if operation == "equal":
+            continue
+        old_part = previous[start:stop]
+        new_part = current[new_start:new_stop]
+        if old_part == _EMPTY_STRONG_SENTINEL and new_part in {"", " "}:
+            continue
+        if new_part == _EMPTY_STRONG_SENTINEL and old_part in {"", " "}:
+            continue
+        return False
+    return True
 
 
 def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
-    """Accept only strong-boundary whitespace relocation and bold link-label trimming."""
+    """Allow only strong-boundary whitespace restoration/relocation and link-label trimming."""
     if not isinstance(previous, str) or not isinstance(current, str):
         return False
-    return (
-        _normalize_markdown_strong_boundaries(previous)
-        == _normalize_markdown_strong_boundaries(current)
-    )
+    old = _strong_boundary_skeleton(previous)
+    new = _strong_boundary_skeleton(current)
+    if old is None or new is None:
+        return False
+    old_skeleton, old_profiles = old
+    new_skeleton, new_profiles = new
+    if not _empty_strong_only_difference(old_skeleton, new_skeleton):
+        return False
+    if len(old_profiles) != len(new_profiles):
+        return False
+    for (old_core, old_before, old_after), (new_core, new_before, new_after) in zip(old_profiles, new_profiles):
+        if old_core != new_core:
+            return False
+        if new_before.count(" ") < old_before.count(" ") or new_before.count("\t") < old_before.count("\t"):
+            return False
+        if new_after.count(" ") < old_after.count(" ") or new_after.count("\t") < old_after.count("\t"):
+            return False
+    return True
+
+
 
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:

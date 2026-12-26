@@ -5,9 +5,9 @@
 ## 1. Converter behavior
 
 - HTML strong and b elements become Markdown strong-emphasis delimiters.
-- Leading and trailing ASCII spaces/tabs inside a non-empty strong element are moved immediately outside the generated strong delimiters; they are not discarded, and pre-existing surrounding whitespace is preserved exactly.
-- Whitespace-only strong elements emit no emphasis delimiters and retain their whitespace so adjacent text cannot be concatenated. Empty strong elements emit no delimiters.
-- A strong element containing a link trims only leading/trailing ASCII spaces/tabs inside each Markdown link label. Whitespace before the link is moved outside the strong delimiters; the destination and every non-whitespace label character remain unchanged.
+- Leading and trailing ASCII spaces/tabs inside non-empty strong elements are moved to the immediately adjacent outside boundary. Source-derived boundary whitespace may be restored when the older converter had discarded it, but existing separators may never be removed.
+- Whitespace-only strong elements retain their whitespace without empty emphasis delimiters; truly empty strong elements emit no delimiters.
+- Leading/trailing ASCII spaces/tabs are trimmed only inside Markdown link labels generated from HTML anchors, whether the anchor is inside strong markup or strong markup is inside the anchor. Separators outside the link label, link destinations, and all non-whitespace label characters remain unchanged.
 - Converter behavior is deterministic for pinned source data and tool versions.
 
 A patch-version change is an explicit provenance-only update; promotion may accept it only when the mapping-rule version and every other record field remain identical.
@@ -23,11 +23,11 @@ Any behavior change requires a converter-version increment and regression fixtur
 Canonical Markdown is editorial source of truth; generated staging output is not allowed to overwrite it merely because a converter changed.
 
 Promotion compares exact canonical and staged bodies. It may accept only:
-- relocation of ASCII spaces/tabs immediately inside a matched strong delimiter to immediately before its opening or after its closing delimiter, preserving the exact whitespace characters and counts;
-- removal of leading/trailing ASCII spaces/tabs inside a Markdown link label enclosed by a strong span; and
-- removal of empty/whitespace-only strong delimiters while preserving the enclosed whitespace exactly.
+- restoration/relocation of ASCII spaces/tabs at the immediate boundaries of matched strong spans, provided the staged body never removes whitespace that already separated surrounding text;
+- trimming leading/trailing ASCII spaces/tabs inside an HTML-derived Markdown link label, including labels that contain strong markup; and
+- removal of empty/whitespace-only strong delimiters while preserving whitespace-only content.
 
-Existing whitespace outside those boundaries is never normalized. Fenced, inline, and indented code spans are excluded from normalization; any change inside code remains a hard mismatch. No insertion or deletion of other characters, whitespace between words, punctuation change, link destination change, or semantic edit is eligible. All other differences fail closed and retain the existing canonical body.
+The comparison removes only these boundary positions from its semantic skeleton. Whitespace between words, separators outside link labels, punctuation, link destinations, non-boundary text, and all semantic content must remain identical. Fenced, inline, and indented code spans are excluded from normalization; any change inside code remains a hard mismatch. All other differences fail closed and retain the existing canonical body.
 
 The comparison is performed against the exact canonical and staged bodies, including terminal whitespace. This is not a blanket Markdown cleanup rule and must not approve unrelated editorial edits.
 

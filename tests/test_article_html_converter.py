@@ -30,6 +30,23 @@ class ArticleHtmlConverterTests(unittest.TestCase):
         self.assertIn("outside   after", markdown)
         self.assertNotIn("****", markdown)
 
+    def test_strong_inside_link_trims_link_label_without_losing_link_separator(self):
+        resolver = LinkResolver(
+            {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},
+            "https://phdnews.ir/",
+        )
+        parser = HtmlToMarkdown(resolver, "article:bef4")
+        parser.feed(
+            '<p>قبل <a href="/channels/azad-university-phdtest/"> '
+            '<strong>اخبار دکتری آزاد </strong> </a> بعد</p>'
+        )
+        parser.close()
+        markdown = parser.finish().strip()
+        self.assertIn(
+            "قبل [**اخبار دکتری آزاد**](phdnews://category/d4f307e7a3b0c673c578e8b955) بعد",
+            markdown,
+        )
+
     def test_strong_link_conversion_moves_boundary_space_and_trims_label(self):
         resolver = LinkResolver(
             {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},
