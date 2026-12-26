@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import difflib
 import hashlib
 import json
 import os
@@ -392,7 +393,18 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             if not body_normalization:
                 body_normalization = safe_markdown_emphasis_normalization(prior_body, body)
             if not body_equal and not body_normalization:
-                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+                body_diff = list(difflib.unified_diff(
+                    prior_body.splitlines(),
+                    body.splitlines(),
+                    fromfile="canonical",
+                    tofile="staged",
+                    lineterm="",
+                ))
+                diagnostic = "\n".join(body_diff[:40])
+                raise PromotionError(
+                    f"refusing to overwrite existing canonical record {identity} "
+                    f"from {source_path}; body difference:\n{diagnostic}"
+                )
             if not record_equal or not body_equal:
                 planned[identity] = (record, target, body)
                 actions["update"] += 1
