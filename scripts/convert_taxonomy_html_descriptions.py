@@ -315,6 +315,7 @@ class HtmlToMarkdown(HTMLParser):
         self.owner = owner
         self.parts = []
         self.links = []
+        self.strong_stack = []
         self.list_stack = []
         self.blockquote_depth = 0
         self.suppress_depth = 0
@@ -390,6 +391,7 @@ class HtmlToMarkdown(HTMLParser):
             else:
                 self.blank()
         elif tag in {"strong", "b"}:
+            self.strong_stack.append(False)
             self.parts.append("**")
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
@@ -485,6 +487,10 @@ class HtmlToMarkdown(HTMLParser):
             if self.parts and not self.parts[-1].endswith("\n"):
                 self.parts.append("\n")
         elif tag in {"strong", "b"}:
+            if self.strong_stack:
+                if self.parts and isinstance(self.parts[-1], str):
+                    self.parts[-1] = self.parts[-1].rstrip()
+                self.strong_stack.pop()
             self.parts.append("**")
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
@@ -509,6 +515,10 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_caption.append(re.sub(r"\s+", " ", data))
             return
         value = re.sub(r"\s+", " ", data)
+        if self.strong_stack and not self.strong_stack[-1]:
+            value = value.lstrip()
+            if value:
+                self.strong_stack[-1] = True
         if value:
             self.parts.append(value)
 
