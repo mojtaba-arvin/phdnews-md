@@ -173,6 +173,35 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     return old == new
 
 
+def _markdown_code_ranges(text: str) -> list[tuple[int, int]]:
+    """Return fenced and inline Markdown code spans so normalization cannot alter them."""
+    ranges = []
+    offset = 0
+    fence = None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^[ \t]*(\x60{3,}|~{3,})", line)
+        if fence is None and marker:
+            fence = (marker.group(1)[0], len(marker.group(1)), offset)
+        elif fence is not None and marker:
+            char, length, start = fence
+            candidate = marker.group(1)
+            if candidate[0] == char and len(candidate) >= length:
+                ranges.append((start, offset + len(line)))
+                fence = None
+        offset += len(line)
+    if fence is not None:
+        ranges.append((fence[2], len(text)))
+    for match in re.finditer(r"(?<!\x60)(\x60+)(?!\x60)([^\x60\n]*?)\1(?!\x60)", text):
+        if not any(start <= match.start() < end for start, end in ranges):
+            ranges.append((match.start(), match.end()))
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        if line.startswith("    ") or line.startswith("\t"):
+            ranges.append((offset, offset + len(line)))
+        offset += len(line)
+    return ranges
+
+
 def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
     """Allow whitespace deletions inside strong delimiters and their link labels only."""
     if not isinstance(previous, str) or not isinstance(current, str):
@@ -191,7 +220,11 @@ def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
         inside_opening = old[max(0, start - 2):start] == "**"
         inside_closing = old[stop:stop + 2] == "**"
         inside_bold_link_label = old[max(0, start - 3):start] == "**["
-        if not (inside_opening or inside_closing or inside_bold_link_label):
+        inside_code = any(
+            code_start < stop and start < code_stop
+            for code_start, code_stop in _markdown_code_ranges(old)
+        )
+        if inside_code or not (inside_opening or inside_closing or inside_bold_link_label):
             return False
     return True
 

@@ -295,3 +295,8 @@ The known legacy source location is https://gitlab.com/p1458/phdnews, with the p
 - [Storage contract](../architecture/storage-contract.md)
 - [Migration and evidence overview](../architecture/migration-and-evidence.md)
 - [PhDNews Legacy Extraction Skill](../../../.agents/skills/phdnews-legacy-extraction/SKILL.md)
+
+
+## 17. Markdown conversion and canonical reconciliation
+
+The deterministic HTML-to-Markdown and canonical-promotion rules are specified in [Markdown conversion contract](markdown-conversion-contract.md). Converter behavior changes require a version increment, fixtures for the affected HTML structures, deterministic staging checks, and exact canonical-promotion validation. Canonical editorial content must never be overwritten by a generated body unless the difference is proven to be an explicitly allowed, non-semantic normalization.

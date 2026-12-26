@@ -23,7 +23,7 @@ except ModuleNotFoundError:
 SOURCE_REPOSITORY = "p1458/phdnews"
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 SOURCE_BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
-CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.0"
+CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.1"
 MAPPING_RULE_VERSION = "taxonomy-canonicalization/1"
 
 

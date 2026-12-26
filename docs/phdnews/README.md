@@ -42,6 +42,7 @@ Git and Markdown are the system of record. Generated files and databases are dis
 | [Presentation model](architecture/presentation-model.md) | Pages, layouts, components, navigation, ads, design |
 | [Storage contract](architecture/storage-contract.md) | Markdown syntax, frontmatter, blocks, schemas, versioning |
 | [Migration and evidence](architecture/migration-and-evidence.md) | Source inventory, extraction, provenance, reconciliation, acceptance |
+| [Markdown conversion contract](migration/markdown-conversion-contract.md) | Deterministic HTML conversion and safe canonical reconciliation |
 | [Architecture decisions](architecture/decisions/README.md) | Decision register and ADRs |
 
 ## Status vocabulary
