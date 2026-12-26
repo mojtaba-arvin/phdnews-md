@@ -129,7 +129,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "outside **bold** after ", "outside **bold** after"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "outside **bold** after", "outside **bold**  after"
+            "outside **bold** after text", "outside **bold** after  text"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
             previous, current.replace("linked phrase", "different phrase")
@@ -272,7 +272,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "word **bold** after ", "word **bold** after"
         ))
         self.assertFalse(safe_markdown_emphasis_normalization(
-            "word **bold** after", "word **bold**  after"
+            "word **bold** after text", "word **bold** after  text"
         ))
 
     def test_existing_article_remote_images_are_neutralized_during_promotion(self):
