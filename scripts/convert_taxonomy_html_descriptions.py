@@ -515,10 +515,10 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_caption.append(re.sub(r"\s+", " ", data))
             return
         value = re.sub(r"\s+", " ", data)
-        if self.strong_stack and not self.strong_stack[-1]:
+        if self.strong_stack and not all(self.strong_stack):
             value = value.lstrip()
             if value:
-                self.strong_stack[-1] = True
+                self.strong_stack = [True] * len(self.strong_stack)
         if value:
             self.parts.append(value)
 
