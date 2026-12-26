@@ -2,16 +2,20 @@
 
 **Goal:** Replace the current extraction-shaped record tree with a curated, renderer-independent Markdown database. Gatsby is not a target runtime or compatibility requirement.
 
-## Current snapshot — 2026-12-25
+## Current snapshot — 2026-12-26 (after PR #448)
 
-- The canonical database contains 1,043 typed records: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms.
-- All 80 canonical media assets use schema v2. Canonical media records no longer expose `asset_path`, `variants[].asset_path`, `legacy`, or `provenance.source_path`.
-- The migration-only `migration/manifests/media-asset-build-inputs.json` contains 80 ID-keyed entries and preserves 274 exact historical source paths. Three source renditions lack exact paths and remain explicitly documented; three same-identity fallbacks are verified. Blob validation errors: zero.
-- The pinned read-only consumer contract v1 accepts media schema versions 1 and 2. The v2 consumer path uses canonical metadata and public `source_url` values only; it does not read the migration manifest.
-- The consolidated acceptance report is `passed_with_documented_exceptions`: 1,076 tests passed, zero schema errors, zero dangling references, and one open documented exception.
-- The sole open migration exception is `migration_exception:author-identities-unresolved` (Issue #427). The pinned private source exposes only `author.node.name`; its Gatsby config falls back to a local WPGraphQL endpoint and its CI has no Gatsby build job. Resolution requires a rebuilt source projection or verified export containing `User.databaseId`; name-based joins and guessed IDs remain prohibited.
-- PR #440 implements issue #437 and has Auto Merge enabled. The old feature branches for issues #435/#436 were removed through Gateway after their useful changes were preserved in `main`.
-- After PR #440 merges, the only non-default branch intentionally retained will be `database-channels`, an intentionally protected release-channel pointer branch. The release contract requires it for `channels/preview.json` and explicitly forbids deletion/force-push; it is not a stale work branch and must be retained.
+- Default branch `main` is at `b2914786f11e13cd03058457fd9a8df9a856cba4`; PR #448 merged and closed Issue #445.
+- The canonical database contains 1,043 typed records: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms. All 80 canonical media assets use schema v2; migration-only source-path evidence remains outside canonical records.
+- The clean-database promotion and read-back report passed: 395 records were promoted/reconciled; 1,043 canonical records validated; schema errors, dangling references, and body-link errors are all zero.
+- The complete repository test suite passed **1,086 tests**. Pinned consumer, preview validation, and repository policy checks passed.
+- The pinned read-only consumer contract v1 accepts media schema versions 1 and 2. The v2 consumer path uses canonical metadata and public `source_url` values only; it does not read the migration manifest or write back to the source database.
+- **W3 — database operations is complete.** The CLI supports list/show/validate/search/export and schema-driven create/update across registered entity families. Optimistic concurrency uses an expected base SHA and optional expected record digest. The issue-linked `content-write-v1` workflow validates requests, creates an isolated branch and PR, checks the exact head, and enables auto-merge only after required checks. See `content-write-operations.md` and `content-request-auto-merge-lifecycle.md`; Issues #266 and #325–#327 are closed, and PRs #329/#353 are merged.
+- **W4 — consumer contract is complete.** Immutable release snapshots, manifests, preview/production channels, and the pinned consumer contract are implemented; `database-channels` remains the protected release-channel pointer.
+- The one accepted migration exception remains `migration_exception:author-identities-unresolved` (closed Issue #427). The pinned private source exposes only `author.node.name`; a verified source projection containing `User.databaseId` is still required. Name-based joins and guessed IDs remain prohibited.
+- Issue #392 is a deferred, non-blocking operational measurement: **0/20** qualifying warm incremental Pages samples. The latest main Pages deployment (run [52002909027](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52002909027), source `b2914786f11e13cd03058457fd9a8df9a856cba4`) used renderer 0.3.0 but was a cold build (`cache_hit=false`, 1,069 pages rendered, zero reused); it is not counted.
+- The only branches remaining are `main` and the intentionally protected `database-channels`. Superseded feature branches for PRs #442, #446, and #447 were deleted through Gateway after preservation/disposition review; the PR #448 branch was automatically deleted on merge.
+- Machine-managed Issue #291 now reports no active issues, open PRs, or unlinked branches; do not edit that generated state directly.
+- No other agent-executable implementation backlog is known. The remaining follow-ups are the accepted source-identity exception and the naturally accumulated Pages measurement; neither blocks normal development or releases.
 
 ## Historical baseline at PR #237
 
@@ -59,17 +63,17 @@ The repository has versioned schemas for core content, discussions, media, navig
 
 ### W3 — Database operations
 
-- Keep all content reads and validation on `database/records/` and `database/relationships/`; the current CLI already supports list/show/validate and limited article/tag/reply writes.
-- Add search and export, broaden create/update operations to every supported entity family, and complete optimistic-concurrency and PR-based writes.
-- Generate indexes deterministically from the clean records.
-- **Exit:** full integration tests against fixtures and a representative migrated dataset, including stale-base rejection and PR-based mutation evidence.
+- Keep all content reads and validation on `database/records/` and `database/relationships/`; generated indexes/exports are deterministic projections of the clean records.
+- The CLI supports list/show/validate/search/export and schema-driven create/update for registered entity families. Writes pin the expected base SHA and can pin an expected record digest.
+- The issue-linked `content-write-v1` workflow validates payloads and references, enforces idempotency and stale-base rejection, creates an isolated branch/PR, validates the exact final head, and enables auto-merge only after required checks. Direct agent writes to `main` remain prohibited.
+- **Exit: Complete.** Integration tests cover fixtures and the representative migrated dataset, stale-base rejection, optimistic concurrency, and PR-based mutation evidence. See `content-write-operations.md` and `content-request-auto-merge-lifecycle.md`.
 
 ### W4 — Consumer contract
 
-- Export a pinned database snapshot with its exact Git SHA and schema versions.
-- Define a consumer adapter independent of a particular framework.
-- Add Fastfeed/Astra integration only as a separate consumer adapter; it must not alter canonical records or introduce runtime dependence on Gatsby.
-- **Exit:** consumer conformance test proving that the same pinned database revision can be consumed without writing back into the source database.
+- Publish immutable, pinned database snapshots with exact Git SHAs, schema versions, manifests, and preview/production channel pointers.
+- Define and test a consumer adapter independent of a particular framework; the pinned read-only consumer contract v1 validates the same database revision without writing back into canonical records.
+- Keep Fastfeed/Astra integrations as separate consumer adapters; they must not alter canonical records or introduce runtime dependence on Gatsby.
+- **Exit: Complete.** Consumer conformance, immutable release verification, and channel resolution are implemented; `database-channels` is intentionally protected.
 
 ## Acceptance criteria
 
@@ -731,3 +735,8 @@ The only intentionally long-lived non-main branch is the protected `database-cha
 4. **No other agent-executable backlog item was identified** at this snapshot. The protected `database-channels` branch is intentionally retained, not cleanup debt.
 
 The repository is software-complete for the delivered canonical database and Minimal Database Preview scope, with the documented migration exception and the separate deferred #392 performance measurement remaining visible. This snapshot does not claim that all source-reconciliation or future consumer/runtime work is complete.
+
+
+## Live operational snapshot — 2026-12-26 (PR #448)
+
+PR #448 merged at `b2914786f11e13cd03058457fd9a8df9a856cba4`. The canonical database promotion/read-back and all 1,086 tests passed. The repository has only `main` and protected `database-channels` branches; superseded feature branches were removed through Gateway. W3 database operations and W4 consumer contract are complete. Remaining follow-ups are Issue #427's accepted author-identity source exception and Issue #392's non-blocking 0/20 warm incremental Pages measurement. The latest Pages run was a cold build and is not a qualifying sample.
