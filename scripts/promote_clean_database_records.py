@@ -280,7 +280,8 @@ def _strong_boundary_skeleton(markdown: str):
         before = before_match.group(0) if before_match else ""
         after = after_match.group(0) if after_match else ""
 
-        pieces.append(markdown[cursor:open_start].rstrip(" \t"))
+        segment = markdown[cursor:open_start]
+        pieces.append(segment.rstrip(" \t") if index == 0 else segment.strip(" \t"))
         if core.strip(" \t"):
             pieces.append("**" + core + "**")
             profiles.append((core, before, after))
