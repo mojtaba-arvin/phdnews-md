@@ -13,6 +13,7 @@ from scripts.promote_clean_database_records import (
     build_plan,
     check_plan,
     safe_media_derivative_enrichment,
+    safe_markdown_emphasis_normalization,
 )
 from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
 
@@ -66,6 +67,14 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         self.tag_suffix = self.tag_id.split(":", 1)[1]
         self.write_source_taxonomy()
         self.write_staged_core_records()
+
+
+    def test_curated_taxonomy_allows_only_strong_boundary_whitespace_normalization(self):
+        previous = "text ** linked phrase ** and **bold**\n\n\`\`\`md\n** literal code **\n\`\`\`\n"
+        current = "text **linked phrase** and **bold**\n\n\`\`\`md\n** literal code **\n\`\`\`\n"
+        self.assertTrue(safe_markdown_emphasis_normalization(previous, current))
+        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("linked phrase", "different phrase")))
+        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("literal code", "changed code")))
 
     def write_document(self, relative_path: str, record: dict, body: str = ""):
         path = self.root / relative_path

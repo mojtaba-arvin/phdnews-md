@@ -172,6 +172,25 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     return old == new
 
 
+def _normalize_strong_boundary_whitespace(body: str) -> str:
+    """Remove only converter-introduced padding inside Markdown strong delimiters."""
+    parts = re.split(r"(\`\`\`[\s\S]*?\`\`\`|~~~[\s\S]*?~~~|\`+[^\`\n]*?\`+)", body)
+    for index in range(0, len(parts), 2):
+        text = re.sub(r"(?<!\*)\*\*[ \t]+", "**", parts[index])
+        text = re.sub(r"[ \t]+\*\*(?!\*)", "**", text)
+        parts[index] = text
+    return "".join(parts)
+
+
+def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
+    """Allow a staged taxonomy body update only when strong-boundary padding is the sole change."""
+    if not isinstance(previous, str) or not isinstance(current, str):
+        return False
+    old = previous.rstrip()
+    new = current.rstrip()
+    return _normalize_strong_boundary_whitespace(old) == new and _normalize_strong_boundary_whitespace(new) == new
+
+
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
     # This compares migration-staging v1 shapes; canonical v2 records are restored
     # from the noncanonical build-input/provenance manifest before this function runs.
@@ -395,8 +414,12 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             if prior_path != canonical_path(root, identity):
                 raise PromotionError(f"canonical path collision for {identity}")
             if body and prior_body.strip() and prior_body.rstrip() != body.rstrip():
-                raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
-            if body and not prior_body.strip():
+                if not safe_markdown_emphasis_normalization(prior_body, body):
+                    raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
+                planned[identity] = (prior_record, prior_path, body)
+                outputs[prior_path] = content.serialize_document(prior_record, body)
+                actions["update"] += 1
+            elif body and not prior_body.strip():
                 planned[identity] = (prior_record, prior_path, body)
                 outputs[prior_path] = content.serialize_document(prior_record, body)
                 actions["update"] += 1
