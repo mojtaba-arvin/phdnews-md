@@ -12,6 +12,7 @@ from scripts.promote_clean_database_records import (
     apply_plan,
     build_plan,
     check_plan,
+    safe_article_converter_version_update,
     safe_media_derivative_enrichment,
     safe_markdown_emphasis_normalization,
 )
