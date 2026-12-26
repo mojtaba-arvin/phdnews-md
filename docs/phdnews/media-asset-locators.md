@@ -4,7 +4,8 @@ Canonical media records use `schema_version: 2` and separate public metadata fro
 
 ## Canonical fields
 
-- `source_url` is an optional public HTTP(S) URL used to display an already-hosted rendition. It is included only when a genuine URL is known; it is never synthesized from a repository-relative path.
+- `source_url` is an optional public HTTP(S) URL used directly by consumers as an image `src`; consumers do not download, copy, cache, or re-host image bytes. It is included only when a genuine public URL is known; it is never synthesized from a repository-relative path.
+- Each `variants[]` entry may carry its own `source_url` for that exact rendition. The record-level `source_url` identifies the primary rendition only; consumers must not assume it also identifies every alternate variant. A variant without a public URL is unavailable to URL-only consumers and must not be reconstructed from `git_blob_sha1`.
 - `provenance.source_repository` and `provenance.source_commit` preserve the immutable source identity at repository/commit level.
 - Rights, MIME type, dimensions, byte size, checksums, captions, alt text, and rendition metadata remain canonical record fields.
 - Canonical media records do not contain `asset_path`, `variants[].asset_path`, `legacy.exact_source_paths`, `legacy`, or `provenance.source_path`.
@@ -24,7 +25,17 @@ The manifest is a noncanonical migration/build input. It is not exported in cano
 
 `rights.permission_status: unknown` means the right to copy or redistribute the bytes has not been established. It must not be silently promoted to `verified` because a repository or URL is public.
 
-Displaying an existing externally hosted image through a validated `source_url` is distinct from copying or rehosting its bytes. The preview may therefore emit the validated remote URL when local copying is disallowed or unavailable. Remote image bytes are not downloaded, cached, or bundled in generated-site output; the HTML retains only the validated source URL. Local copying remains restricted to `verified` and `not_applicable`. URLs without a host or with embedded username/password credentials are rejected before an image reference is emitted.
+Consumers use the validated `source_url` (or the selected variant's `source_url`) directly in rendered markup. They are not expected to fetch the bytes at build time or serve a local copy. The browser requests the image from its existing host. The database build validates URL syntax and safety but does not promise that a remote host will remain available. No URL is synthesized from a Git blob hash or migration-only path. Any optional mirroring/re-hosting is a separate capability and remains restricted to `verified` and `not_applicable` rights. URLs without a host or with embedded username/password credentials are rejected before an image reference is emitted.
+
+## Consumer resolution
+
+1. Resolve the media record by its typed `media_asset:<id>` reference.
+2. If the consumer selects a rendition, use that variant's `source_url` when present.
+3. For the primary rendition only, fall back to the record-level `source_url` when no variant URL is supplied.
+4. Emit the selected URL directly as `img src` (and optionally build responsive `srcset` entries from other variants that have their own URLs).
+5. If no applicable public URL exists, treat that rendition as unavailable; do not derive a URL from `git_blob_sha1`, `sha256`, `asset_path`, or the migration manifest.
+
+Consumers must not download or re-serve image bytes as part of the normal database build.
 
 ## Markdown rendering
 
