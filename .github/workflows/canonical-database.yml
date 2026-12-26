@@ -136,8 +136,14 @@ jobs:
         with:
           name: taxonomy-staging-diagnostics-${{ github.run_id }}
           path: |
-            migration/intermediate/markdown-converted/taxonomies/categories/
+            migration/intermediate/markdown-converted/taxonomies/
+            migration/intermediate/markdown-converted/articles/
+            migration/intermediate/markdown-converted/authors/
+            database/records/taxonomy/
+            database/records/articles/
+            database/records/authors/
             migration/reports/taxonomy-html-conversion-report.json
+            migration/reports/article-html-conversion-report.json
           if-no-files-found: warn
           retention-days: 7
 
