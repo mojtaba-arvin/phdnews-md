@@ -13,10 +13,33 @@ from scripts.convert_article_html_to_markdown import (
     map_relationship_ids,
     neutralize_unmapped_remote_images,
 )
-from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
+from scripts.convert_taxonomy_html_descriptions import (
+    HtmlToMarkdown,
+    LinkResolver,
+    canonical_taxonomy_id,
+)
 
 
 class ArticleHtmlConverterTests(unittest.TestCase):
+    def test_strong_link_conversion_trims_whitespace_inside_emphasis(self):
+        resolver = LinkResolver(
+            {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},
+            "https://phdnews.ir/",
+        )
+        parser = HtmlToMarkdown(resolver, "article:bef4")
+        parser.feed(
+            '<p>صفحه مرتبط :<strong> <a href="/channels/azad-university-phdtest/">'
+            'اخبار دکتری آزاد</a> </strong></p>'
+        )
+        parser.close()
+        markdown = "".join(parser.parts).strip()
+        self.assertIn(
+            "**[اخبار دکتری آزاد](phdnews://category/d4f307e7a3b0c673c578e8b955)**",
+            markdown,
+        )
+        self.assertNotIn("** [اخبار", markdown)
+        self.assertNotIn("آزاد ]**", markdown)
+
     def test_tag_ids_are_remapped_through_extracted_taxonomy_records(self):
         record = {
             "id": "tag:old-one",
