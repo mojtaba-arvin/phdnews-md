@@ -21,6 +21,15 @@ from scripts.convert_taxonomy_html_descriptions import (
 
 
 class ArticleHtmlConverterTests(unittest.TestCase):
+    def test_empty_strong_element_does_not_trim_surrounding_text(self):
+        resolver = LinkResolver({}, "https://phdnews.ir/")
+        parser = HtmlToMarkdown(resolver, "article:1982")
+        parser.feed("<p>outside <strong> </strong> after</p>")
+        parser.close()
+        markdown = "".join(parser.parts)
+        self.assertIn("outside **** after", markdown)
+        self.assertNotIn("outside**** after", markdown)
+
     def test_strong_link_conversion_trims_whitespace_inside_emphasis(self):
         resolver = LinkResolver(
             {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},

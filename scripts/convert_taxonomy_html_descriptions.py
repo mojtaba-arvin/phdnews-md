@@ -391,8 +391,8 @@ class HtmlToMarkdown(HTMLParser):
             else:
                 self.blank()
         elif tag in {"strong", "b"}:
-            self.strong_stack.append(False)
             self.parts.append("**")
+            self.strong_stack.append({"content_start": len(self.parts), "has_content": False})
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
         elif tag == "a":
@@ -488,9 +488,14 @@ class HtmlToMarkdown(HTMLParser):
                 self.parts.append("\n")
         elif tag in {"strong", "b"}:
             if self.strong_stack:
-                if self.parts and isinstance(self.parts[-1], str):
+                state = self.strong_stack.pop()
+                if (
+                    state["has_content"]
+                    and len(self.parts) > state["content_start"]
+                    and self.parts
+                    and isinstance(self.parts[-1], str)
+                ):
                     self.parts[-1] = self.parts[-1].rstrip()
-                self.strong_stack.pop()
             self.parts.append("**")
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
@@ -515,10 +520,11 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_caption.append(re.sub(r"\s+", " ", data))
             return
         value = re.sub(r"\s+", " ", data)
-        if self.strong_stack and not all(self.strong_stack):
+        if self.strong_stack and not all(state["has_content"] for state in self.strong_stack):
             value = value.lstrip()
             if value:
-                self.strong_stack = [True] * len(self.strong_stack)
+                for state in self.strong_stack:
+                    state["has_content"] = True
         if value:
             self.parts.append(value)
 
