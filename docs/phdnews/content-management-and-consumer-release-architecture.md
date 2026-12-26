@@ -48,7 +48,7 @@ The request must not choose a repository, base ref, branch, destination path, ar
 
 Issue #266 already tracks deterministic search/export, generic schema-driven create/update for registered record families, typed-reference validation, provenance/identity checks, optimistic concurrency, and clean feature-branch guards. PR #322 adds an owner-gated `content-write:v1` issue-comment contract and workflow, request JSON Schema, idempotency, stale-base rejection, retry/resume, issue-scoped branch and PR creation, and machine-readable result comments.
 
-PR #322 was superseded after its head conflicted with the live main branch. PR #329 is the clean-mainline replacement and is merged. PR #353 is also merged and provides the repository-owned human-facing Issue Form and generated Markdown preview. Issue #327 remains the owner of the final field-by-field form/payload reconciliation, per-link/per-media validation, and end-to-end status/error UX; those remaining checks are being completed in the current branch.
+PR #322 was superseded after its head conflicted with the live main branch. PR #329 is the clean-mainline replacement and is merged. PR #353 is also merged and provides the repository-owned human-facing Issue Form and generated Markdown preview. Issue #327 is closed. PR #353 completed the human-facing Issue Form and generated Markdown preview; final field-by-field form/payload reconciliation, per-link/per-media validation, and end-to-end status/error UX are implemented and covered by repository tests. No owner-only follow-up remains.
 
 ## 4. Issue presentation and editorial UX
 
@@ -88,7 +88,7 @@ Logical deletion should be the default reversible behavior where supported. Phys
 
 Relationship updates must be explicit, typed, deterministic, and validated against the full canonical dataset. Update semantics must specify whether a list is replaced or patched; nested-object replacement behavior must be documented. Stale base SHA, expected record digest mismatch, duplicate identity, unknown type, missing reference, and conflicting request ID are terminal validation/conflict conditions, not reasons to partially mutate main.
 
-Issue #326 owns the implementation of the complete safe delete and relationship lifecycle. PR #329 provides the merged owner-authorized create/update request and PR transport. PR #353 adds the human-facing Issue Form and generated preview. The remaining Issue #327 work adds exact form-field reconciliation and per-link/per-media validation before any branch is created.
+Issue #326 is closed; safe delete and relationship lifecycle are implemented. PR #329 provides the merged owner-authorized create/update request and PR transport. PR #353 adds the human-facing Issue Form and generated preview. Issue #327 is closed after exact form-field reconciliation and per-link/per-media validation were completed before branch creation.
 
 ## 6. Labels and Issue lifecycle
 
@@ -123,7 +123,7 @@ The only additional risk label currently present is `risk:high`. The repository 
 
 Use existing generic labels such as `documentation`, `enhancement`, and `bug` for engineering backlog Issues. Reconcile definitions before creating labels; do not create duplicate synonyms. An Issue should have one operation label and one workflow-status label. Entity and risk labels are conditional. Only the workflow changes status labels.
 
-Issue #327 owns the final label policy, content Issue Forms, field-level Markdown/payload parity, link/media validation, readable status/error reporting, and end-to-end UX. The operation/entity/status labels above are already present in GitHub; the remaining issue work is behavior and evidence, not label creation.
+Issue #327 is closed; the final label policy, content Issue Forms, field-level Markdown/payload parity, link/media validation, readable status/error reporting, and end-to-end UX are implemented. The operation/entity/status labels above are present in GitHub; no additional label or owner-only work remains.
 
 ## 7. Automated validation and status reporting
 
@@ -216,18 +216,18 @@ Use repository-native capabilities where possible:
 
 Do not weaken branch protection to make automation pass. Keep write permissions limited to the exact workflow job that performs the guarded content write.
 
-## 10. Delivery map and current status
+## 10. Delivery map and current status (reconciled 2026-12-26)
 
 | Work | Tracking | Status at authoring |
 |---|---|---|
-| Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Implemented portions; see live acceptance report |
-| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | PR #329 merged; PR #322 superseded |
+| Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Complete; schema-driven writes, search/export, optimistic concurrency, and integration tests are implemented. |
+| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | Complete; PR #329 merged, PR #322 superseded, and the final Issue #327 form/payload gates are closed. |
 | Consolidated architecture and decision record | #324 | This document |
-| Immutable release snapshots, manifest, channels, promotion, rollback | #325 | Planned |
-| Logical/physical delete and relationship lifecycle | #326 | Planned |
-| Content Issue UX, Markdown/payload parity, labels, forms, status/error experience | #327 | Form, preview, labels and status flow merged; exact field parity and link/media gates in progress |
+| Immutable release snapshots, manifest, channels, promotion, rollback | #325 | Implemented; immutable manifests, channel pointers, promotion, and rollback are covered by the merged release workflow. |
+| Logical/physical delete and relationship lifecycle | #326 | Implemented; safe deletion and relationship lifecycle are covered by merged workflows and tests. |
+| Content Issue UX, Markdown/payload parity, labels, forms, status/error experience | #327 | Implemented; PR #353 merged and Issue #327 closed after final field parity, per-link/media validation, and status/error UX. |
 
-Existing Issue #266 remains the owner of the searchable export and controlled write acceptance. The new Issues split independent follow-on outcomes; they do not duplicate the already implemented search/export/create/update work.
+Issue #266 is closed; searchable export and controlled write acceptance are complete. Issues #325, #326, and #327 are also closed after their separate release, delete-lifecycle, and content-UX outcomes were implemented.
 
 ## 11. Explicit non-goals
 
