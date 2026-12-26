@@ -173,21 +173,26 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     return old == new
 
 
-def _normalize_strong_boundary_whitespace(body: str) -> str:
-    """Remove only converter-introduced padding inside Markdown strong delimiters."""
-    parts = re.split(r"(\x60{3}[\s\S]*?\x60{3}|~~~[\s\S]*?~~~|\x60+[^\x60\n]*?\x60+)", body)
-    for index in range(0, len(parts), 2):
-        parts[index] = re.sub(r"\*\*([ \t]*)(.*?)([ \t]*)\*\*", r"**\2**", parts[index], flags=re.DOTALL)
-    return "".join(parts)
-
-
 def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
-    """Allow a staged taxonomy body update only when strong-boundary padding is the sole change."""
+    """Allow only whitespace deletions immediately inside Markdown strong delimiters."""
     if not isinstance(previous, str) or not isinstance(current, str):
         return False
     old = previous.rstrip()
     new = current.rstrip()
-    return _normalize_strong_boundary_whitespace(old) == new and _normalize_strong_boundary_whitespace(new) == new
+    matcher = difflib.SequenceMatcher(a=old, b=new, autojunk=False)
+    for operation, start, stop, _new_start, _new_stop in matcher.get_opcodes():
+        if operation == "equal":
+            continue
+        if operation != "delete":
+            return False
+        removed = old[start:stop]
+        if not removed or any(character not in " \t" for character in removed):
+            return False
+        inside_opening = old[max(0, start - 2):start] == "**"
+        inside_closing = old[stop:stop + 2] == "**"
+        if not (inside_opening or inside_closing):
+            return False
+    return True
 
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
