@@ -3,7 +3,7 @@
   "packages": [
     {
       "id": "public-agent-skills",
-      "version": 1,
+      "version": 2,
       "members": [
         {
           "path": ".agents/skills/actions-policy-blocker-remediation/SKILL.md"
@@ -167,6 +167,9 @@
         },
         {
           "path": "docs/phdnews/migration/extraction-model.md"
+        },
+        {
+          "path": "docs/phdnews/migration/markdown-conversion-contract.md"
         },
         {
           "path": "docs/phdnews/README.md"
