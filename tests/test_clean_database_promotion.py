@@ -70,17 +70,71 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         self.write_staged_core_records()
 
 
-    def test_curated_taxonomy_allows_only_strong_boundary_whitespace_normalization(self):
+    def test_curated_taxonomy_allows_only_strong_boundary_restoration_and_link_trimming(self):
         ticks = chr(96) * 3
         previous = f"text ** linked phrase ** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
-        current = f"text **linked phrase** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
+        current = f"text  **linked phrase**  and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
         self.assertTrue(safe_markdown_emphasis_normalization(previous, current))
-        self.assertTrue(safe_markdown_emphasis_normalization("text ** ** after", "text **** after"))
-        self.assertTrue(safe_markdown_emphasis_normalization("text **[ link](https://example.test)**", "text **[link](https://example.test)**"))
-        self.assertFalse(safe_markdown_emphasis_normalization("text **two words** after", "text **twowords** after"))
-        self.assertFalse(safe_markdown_emphasis_normalization("~~~md\n** literal code **\n~~~", "~~~md\n**literal code **\n~~~"))
-        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("linked phrase", "different phrase")))
-        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("literal code", "changed code")))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "text ** ** after", "text   after"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "word****after", "word after"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "**نمره **TOFEL IBT****", "**نمره TOFEL IBT**"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "****[link](https://example.test)****",
+            "**[link](https://example.test)**",
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "word**bold**next", "word **bold** next"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "text **[ link ](https://example.test)**",
+            "text **[link](https://example.test)**",
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "text [**bold label **](https://example.test)",
+            "text [**bold label**](https://example.test)",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "Label: **[link](https://example.test)**",
+            "Label:**[link](https://example.test)**",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "text **two words** after", "text **twowords** after"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "text **[link](https://a.example)**",
+            "text **[link](https://b.example)**",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "label [link](https://example.test)",
+            "label[link](https://example.test)",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            f"inline {ticks} [ label ](https://example.test) {ticks}",
+            f"inline {ticks}[label](https://example.test){ticks}",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            f"{ticks}md\n** literal code **\n{ticks}",
+            f"{ticks}md\n**literal code **\n{ticks}",
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "    ** literal code **\n", "    **literal code **\n"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "outside **bold** after ", "outside **bold** after"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "outside **bold** after text", "outside **bold** after  text"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            previous, current.replace("linked phrase", "different phrase")
+        ))
+
 
     def write_document(self, relative_path: str, record: dict, body: str = ""):
         path = self.root / relative_path
@@ -175,7 +229,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "type": "article",
             "provenance": {
                 "mapping_rule_version": "article-canonicalization/2",
-                "extractor_version": "article-html-to-markdown/0.2.0",
+                "extractor_version": "article-html-to-markdown/0.2.1",
                 "source_commit": "source-sha",
             },
         }
@@ -184,7 +238,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "type": "article",
             "provenance": {
                 "mapping_rule_version": "article-canonicalization/2",
-                "extractor_version": "article-html-to-markdown/0.2.1",
+                "extractor_version": "article-html-to-markdown/0.2.2",
                 "source_commit": "source-sha",
             },
         }
@@ -201,7 +255,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "media_ids": ["media_asset:image-one"], "provenance": self.provenance,
         }
         previous = "A ** linked phrase ** and **bold**"
-        current = "A **linked phrase** and **bold**"
+        current = "A  **linked phrase**  and **bold**"
         self.write_document("database/records/articles/story.md", article, previous)
         self.write_document(
             "migration/intermediate/markdown-converted/articles/story.md",
@@ -212,6 +266,14 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         rendered = outputs[self.root / "database/records/articles/story.md"]
         self.assertIn(current, rendered)
         self.assertNotIn(previous, rendered)
+
+    def test_existing_article_rejects_whitespace_changes_outside_strong_boundaries(self):
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "word **bold** after ", "word **bold** after"
+        ))
+        self.assertFalse(safe_markdown_emphasis_normalization(
+            "word **bold** after text", "word **bold** after  text"
+        ))
 
     def test_existing_article_remote_images_are_neutralized_during_promotion(self):
         article = {

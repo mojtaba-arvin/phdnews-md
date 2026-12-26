@@ -30,6 +30,39 @@ class TaxonomyHtmlConverterTests(unittest.TestCase):
         self.assertIn("[تگ](phdnews://tag/abc123)", markdown)
         self.assertEqual(exceptions, [])
 
+    def test_strong_boundary_whitespace_moves_outside_delimiters(self):
+        markdown, exceptions = convert_html_description(
+            "<p>before <strong> bold </strong> after</p>",
+            self.resolver,
+            "tag:owner",
+        )
+        self.assertEqual(markdown.strip(), "before  **bold**  after")
+        self.assertEqual(exceptions, [])
+
+    def test_whitespace_only_strong_preserves_separation_without_empty_emphasis(self):
+        markdown, _ = convert_html_description(
+            "<p>outside <strong> </strong> after</p>",
+            self.resolver,
+            "tag:owner",
+        )
+        self.assertEqual(markdown.strip(), "outside   after")
+        self.assertNotIn("****", markdown)
+        adjacent, _ = convert_html_description(
+            "<p>outside<strong> </strong>after</p>",
+            self.resolver,
+            "tag:owner",
+        )
+        self.assertEqual(adjacent.strip(), "outside after")
+
+    def test_nested_and_adjacent_strong_elements_render_without_nested_emphasis(self):
+        markdown, _ = convert_html_description(
+            "<p><strong>outer <strong>inner</strong> end</strong>"
+            "<strong>next</strong></p>",
+            self.resolver,
+            "tag:owner",
+        )
+        self.assertEqual(markdown.strip(), "**outer inner end****next**")
+
     def test_article_route_maps_to_permalink_key_identity(self):
         html = '<p><a href="/shared/1982/example/">مقاله</a></p>'
         markdown, _ = convert_html_description(html, self.resolver, "tag:owner")
