@@ -6,7 +6,7 @@ A renderer-independent, Git-native Markdown database for PhDNews.
 
 ## Current status
 
-The canonical database is now populated under [`database/records/`](database/records/) and [`database/relationships/`](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,076 passing repository tests, zero schema errors, zero dangling references, and one open documented exception. Media assets use schema v2: canonical records contain no local filesystem locators; local build inputs and exact historical source paths are held in the noncanonical `migration/manifests/media-asset-build-inputs.json` manifest. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence; they are not the canonical source of truth. Broader source reconciliation and consumer/runtime acceptance work remains tracked in the [database work plan](docs/phdnews/database-work-plan.md).
+The canonical database is populated under [`database/records/`](database/records/) and [`database/relationships/`](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,086 passing repository tests, zero schema errors, zero dangling references, and one accepted documented migration exception. Media assets use schema v2: canonical records contain no local filesystem locators; local build inputs and exact historical source paths are held in the noncanonical `migration/manifests/media-asset-build-inputs.json` manifest. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence; they are not the canonical source of truth. W3 database operations (schema-driven writes, optimistic concurrency, and issue-linked PR transport) and W4 pinned consumer/release contracts are complete. Remaining follow-ups are the accepted author-identity source exception (#427) and the non-blocking 20-sample warm incremental Pages measurement (#392); see the [database work plan](docs/phdnews/database-work-plan.md).
 
 See the [clean database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
 
@@ -100,6 +100,9 @@ python3 scripts/phdnews_content.py export --source-sha "$(git rev-parse HEAD)" -
 ```
 
 The exporter rejects a SHA that differs from the checked-out commit and never reads the extraction trees under `content/` or `relationships/`.
+
+Schema-driven content writes are available through the generic `create`/`update` commands and the issue-linked `content-write-v1` workflow. Requests pin the expected base SHA (and optionally the record digest), validate references, create an isolated branch and PR, and auto-merge only after required checks. See [Content write operations](docs/phdnews/content-write-operations.md) and [Content request auto-merge lifecycle](docs/phdnews/content-request-auto-merge-lifecycle.md).
+
 
 Existing migration-output checks remain available:
 
