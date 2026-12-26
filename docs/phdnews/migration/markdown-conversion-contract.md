@@ -10,6 +10,8 @@
 - A strong element containing a link may trim whitespace at the beginning of the link label, but must preserve the link destination and all non-whitespace label text.
 - Converter behavior is deterministic for pinned source data and tool versions.
 
+A patch-version change is an explicit provenance-only update; promotion may accept it only when the mapping-rule version and every other record field remain identical.
+
 Current converter versions:
 - Taxonomy HTML: taxonomy-html-to-markdown/0.1.1
 - Article HTML: article-html-to-markdown/0.2.1

@@ -173,6 +173,26 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     return old == new
 
 
+def safe_article_converter_version_update(previous: dict, current: dict) -> bool:
+    """Allow only the explicit article converter patch-version transition."""
+    if previous.get("type") != "article" or current.get("type") != "article":
+        return False
+    old = copy.deepcopy(previous)
+    new = copy.deepcopy(current)
+    old_provenance = old.get("provenance", {}) or {}
+    new_provenance = new.get("provenance", {}) or {}
+    if (
+        old_provenance.get("mapping_rule_version") != "article-canonicalization/2"
+        or new_provenance.get("mapping_rule_version") != "article-canonicalization/2"
+        or old_provenance.get("extractor_version") != "article-html-to-markdown/0.2.0"
+        or new_provenance.get("extractor_version") != "article-html-to-markdown/0.2.1"
+    ):
+        return False
+    old_provenance.pop("extractor_version", None)
+    new_provenance.pop("extractor_version", None)
+    return old == new
+
+
 def _markdown_code_ranges(text: str) -> list[tuple[int, int]]:
     """Return fenced and inline Markdown code spans so normalization cannot alter them."""
     ranges = []
@@ -400,8 +420,9 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                 comparable_prior = media_asset_manifest.restore_v1_media_record(prior_record, manifest_entry)
             record_equal = comparable_prior == record
             seo_enrichment = safe_article_seo_enrichment(comparable_prior, record)
+            converter_version_update = safe_article_converter_version_update(comparable_prior, record)
             media_enrichment = safe_media_derivative_enrichment(comparable_prior, record)
-            if not record_equal and not seo_enrichment and not media_enrichment:
+            if not record_equal and not seo_enrichment and not converter_version_update and not media_enrichment:
                 if prior_record.get("type") == "media_asset" and record.get("type") == "media_asset":
                     print("media derivative promotion diagnostic: " + json.dumps({
                         "prior_id": prior_record.get("id"),

@@ -168,6 +168,30 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             build_plan(self.root)
         self.assertEqual(list((self.root / "database/records").rglob("*.md")), [])
 
+    def test_existing_article_allows_only_patch_converter_version_update(self):
+        previous = {
+            "id": "article:one",
+            "type": "article",
+            "provenance": {
+                "mapping_rule_version": "article-canonicalization/2",
+                "extractor_version": "article-html-to-markdown/0.2.0",
+                "source_commit": "source-sha",
+            },
+        }
+        current = {
+            "id": "article:one",
+            "type": "article",
+            "provenance": {
+                "mapping_rule_version": "article-canonicalization/2",
+                "extractor_version": "article-html-to-markdown/0.2.1",
+                "source_commit": "source-sha",
+            },
+        }
+        self.assertTrue(safe_article_converter_version_update(previous, current))
+        changed = dict(current)
+        changed["title"] = "changed"
+        self.assertFalse(safe_article_converter_version_update(previous, changed))
+
     def test_existing_article_allows_only_strong_boundary_whitespace_normalization(self):
         article = {
             "id": "article:story", "type": "article", "schema_version": 1,
