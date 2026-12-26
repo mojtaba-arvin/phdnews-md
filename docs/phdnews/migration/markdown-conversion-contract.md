@@ -49,3 +49,6 @@ A converter/promotion change is complete only when:
 3. canonical promotion and deterministic promotion read-back pass;
 4. the complete repository test suite passes; and
 5. the pinned consumer and consolidated database validation pass on the exact PR head.
+## 5. Distribution
+
+This contract is included in the `public-agent-skills` distributable package, version 2. The package-integrity manifest must include this document and be versioned whenever package membership changes.
