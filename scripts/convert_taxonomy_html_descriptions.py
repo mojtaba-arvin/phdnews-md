@@ -23,7 +23,7 @@ except ModuleNotFoundError:
 SOURCE_REPOSITORY = "p1458/phdnews"
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 SOURCE_BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
-CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.1"
+CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.2"
 MAPPING_RULE_VERSION = "taxonomy-canonicalization/1"
 
 
@@ -301,6 +301,53 @@ class LinkResolver:
         return urljoin(self.base_url, src)
 
 
+_STRONG_OPEN_MARKER = re.compile(r"\x00phdnews-strong-open:(\d+)\x00")
+_STRONG_CLOSE_MARKER = re.compile(r"\x00phdnews-strong-close:(\d+)\x00")
+_STRONG_RENDER_OPEN = "\x00phdnews-strong-render-open\x00"
+_STRONG_RENDER_CLOSE = "\x00phdnews-strong-render-close\x00"
+_MARKDOWN_LINK_LABEL = re.compile(r"(?<!\\)\[([^\]\n]*)\]\(([^)\n]*)\)")
+
+
+def _trim_bold_link_labels(markdown: str) -> str:
+    return _MARKDOWN_LINK_LABEL.sub(
+        lambda match: f"[{match.group(1).strip(' \t')}]({match.group(2)})",
+        markdown,
+    )
+
+
+def _render_strong_markers(markdown: str) -> str:
+    """Render HTML strong markers while moving boundary whitespace outside delimiters."""
+    while True:
+        openings = list(_STRONG_OPEN_MARKER.finditer(markdown))
+        if not openings:
+            break
+        opening = openings[-1]
+        marker_id = opening.group(1)
+        close_token = f"\x00phdnews-strong-close:{marker_id}\x00"
+        close_start = markdown.find(close_token, opening.end())
+        if close_start < 0:
+            markdown = markdown[:opening.start()] + "**" + markdown[opening.end():]
+            continue
+        close_end = close_start + len(close_token)
+        inner = markdown[opening.end():close_start]
+        if not inner.strip(" \t"):
+            replacement = inner
+        else:
+            leading_match = re.match(r"[ \t]*", inner)
+            trailing_match = re.search(r"[ \t]*$", inner)
+            leading = leading_match.group(0) if leading_match else ""
+            trailing = trailing_match.group(0) if trailing_match else ""
+            core_end = len(inner) - len(trailing) if trailing else len(inner)
+            core = inner[len(leading):core_end]
+            # Nested HTML strong elements are redundant inside their parent.
+            core = core.replace(_STRONG_RENDER_OPEN, "").replace(_STRONG_RENDER_CLOSE, "")
+            core = _trim_bold_link_labels(core)
+            replacement = leading + _STRONG_RENDER_OPEN + core + _STRONG_RENDER_CLOSE + trailing
+        markdown = markdown[:opening.start()] + replacement + markdown[close_end:]
+    markdown = _STRONG_CLOSE_MARKER.sub("**", markdown)
+    return markdown.replace(_STRONG_RENDER_OPEN, "**").replace(_STRONG_RENDER_CLOSE, "**")
+
+
 class HtmlToMarkdown(HTMLParser):
     KNOWN_TAGS = {
         "h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i",
@@ -316,6 +363,7 @@ class HtmlToMarkdown(HTMLParser):
         self.parts = []
         self.links = []
         self.strong_stack = []
+        self._strong_marker_sequence = 0
         self.list_stack = []
         self.blockquote_depth = 0
         self.suppress_depth = 0
@@ -332,6 +380,19 @@ class HtmlToMarkdown(HTMLParser):
     def blank(self):
         if self.parts and not self.parts[-1].endswith("\n\n"):
             self.parts.append("\n" if self.parts[-1].endswith("\n") else "\n\n")
+
+    def _open_strong(self, target):
+        self._strong_marker_sequence += 1
+        marker_id = self._strong_marker_sequence
+        self.strong_stack.append((marker_id, target))
+        target.append(f"\x00phdnews-strong-open:{marker_id}\x00")
+
+    def _close_strong(self, fallback):
+        if self.strong_stack:
+            marker_id, target = self.strong_stack.pop()
+            target.append(f"\x00phdnews-strong-close:{marker_id}\x00")
+        else:
+            fallback.append("**")
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -356,7 +417,7 @@ class HtmlToMarkdown(HTMLParser):
             elif tag == "br" and self.table_cell is not None:
                 self.table_cell.append(" ")
             elif tag in {"strong", "b"} and self.table_cell is not None:
-                self.table_cell.append("**")
+                self._open_strong(self.table_cell)
             elif tag in {"em", "i", "cite"} and self.table_cell is not None:
                 self.table_cell.append("*")
             elif tag == "a" and self.table_cell is not None:
@@ -391,8 +452,7 @@ class HtmlToMarkdown(HTMLParser):
             else:
                 self.blank()
         elif tag in {"strong", "b"}:
-            self.parts.append("**")
-            self.strong_stack.append({"content_start": len(self.parts), "has_content": False})
+            self._open_strong(self.parts)
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
         elif tag == "a":
@@ -458,7 +518,7 @@ class HtmlToMarkdown(HTMLParser):
 
         if self.table_rows is not None:
             if tag in {"td", "th"} and self.table_cell is not None:
-                self.table_row.append("".join(self.table_cell).strip())
+                self.table_row.append(_render_strong_markers("".join(self.table_cell)).strip())
                 self.table_cell = None
             elif tag == "tr" and self.table_row is not None:
                 self.table_rows.append(self.table_row)
@@ -468,7 +528,7 @@ class HtmlToMarkdown(HTMLParser):
             elif tag == "table":
                 self.render_table()
             elif tag in {"strong", "b"} and self.table_cell is not None:
-                self.table_cell.append("**")
+                self._close_strong(self.table_cell)
             elif tag in {"em", "i", "cite"} and self.table_cell is not None:
                 self.table_cell.append("*")
             elif tag == "a" and self.table_cell is not None:
@@ -487,16 +547,7 @@ class HtmlToMarkdown(HTMLParser):
             if self.parts and not self.parts[-1].endswith("\n"):
                 self.parts.append("\n")
         elif tag in {"strong", "b"}:
-            if self.strong_stack:
-                state = self.strong_stack.pop()
-                if (
-                    state["has_content"]
-                    and len(self.parts) > state["content_start"]
-                    and self.parts
-                    and isinstance(self.parts[-1], str)
-                ):
-                    self.parts[-1] = self.parts[-1].rstrip()
-            self.parts.append("**")
+            self._close_strong(self.parts)
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
         elif tag == "a":
@@ -520,11 +571,6 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_caption.append(re.sub(r"\s+", " ", data))
             return
         value = re.sub(r"\s+", " ", data)
-        if self.strong_stack and not all(state["has_content"] for state in self.strong_stack):
-            value = value.lstrip()
-            if value:
-                for state in self.strong_stack:
-                    state["has_content"] = True
         if value:
             self.parts.append(value)
 
@@ -564,7 +610,7 @@ class HtmlToMarkdown(HTMLParser):
     def finish(self):
         if self.table_rows is not None:
             self.render_table()
-        raw = "".join(self.parts).replace("\xa0", " ")
+        raw = _render_strong_markers("".join(self.parts)).replace("\xa0", " ")
         raw = re.sub(r"[ \t]+\n", "\n", raw)
         lines = [line.rstrip() for line in raw.splitlines()]
         output = []

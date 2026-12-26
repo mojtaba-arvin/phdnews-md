@@ -5,16 +5,16 @@
 ## 1. Converter behavior
 
 - HTML strong and b elements become Markdown strong-emphasis delimiters.
-- Leading and trailing spaces inside a non-empty strong element are removed; surrounding text outside the element is preserved.
-- Whitespace-only/empty strong elements must not trim or otherwise mutate adjacent text.
-- A strong element containing a link may trim whitespace at the beginning of the link label, but must preserve the link destination and all non-whitespace label text.
+- Leading and trailing ASCII spaces/tabs inside a non-empty strong element are moved immediately outside the generated strong delimiters; they are not discarded, and pre-existing surrounding whitespace is preserved exactly.
+- Whitespace-only strong elements emit no emphasis delimiters and retain their whitespace so adjacent text cannot be concatenated. Empty strong elements emit no delimiters.
+- A strong element containing a link trims only leading/trailing ASCII spaces/tabs inside each Markdown link label. Whitespace before the link is moved outside the strong delimiters; the destination and every non-whitespace label character remain unchanged.
 - Converter behavior is deterministic for pinned source data and tool versions.
 
 A patch-version change is an explicit provenance-only update; promotion may accept it only when the mapping-rule version and every other record field remain identical.
 
 Current converter versions:
-- Taxonomy HTML: taxonomy-html-to-markdown/0.1.1
-- Article HTML: article-html-to-markdown/0.2.1
+- Taxonomy HTML: taxonomy-html-to-markdown/0.1.2
+- Article HTML: article-html-to-markdown/0.2.2
 
 Any behavior change requires a converter-version increment and regression fixtures for the affected HTML structure. Staging generation and its read-only determinism check must both pass.
 
@@ -22,14 +22,14 @@ Any behavior change requires a converter-version increment and regression fixtur
 
 Canonical Markdown is editorial source of truth; generated staging output is not allowed to overwrite it merely because a converter changed.
 
-Promotion may accept a body difference only when every edit is a deletion of ASCII space or tab that is proven to be:
-- immediately inside an existing Markdown strong delimiter;
-- immediately after the opening **[ of a bold link label; and
-- outside fenced, inline, or indented code spans.
+Promotion compares exact canonical and staged bodies. It may accept only:
+- relocation of ASCII spaces/tabs immediately inside a matched strong delimiter to immediately before its opening or after its closing delimiter, preserving the exact whitespace characters and counts;
+- removal of leading/trailing ASCII spaces/tabs inside a Markdown link label enclosed by a strong span; and
+- removal of empty/whitespace-only strong delimiters while preserving the enclosed whitespace exactly.
 
-No insertion, replacement, word/punctuation change, link destination change, or whitespace change outside those exact boundaries is eligible for normalization. All other differences fail closed and retain the existing canonical body.
+Existing whitespace outside those boundaries is never normalized. Fenced, inline, and indented code spans are excluded from normalization; any change inside code remains a hard mismatch. No insertion or deletion of other characters, whitespace between words, punctuation change, link destination change, or semantic edit is eligible. All other differences fail closed and retain the existing canonical body.
 
-The comparison is performed against the exact canonical and staged bodies. The accepted normalization is not a blanket Markdown cleanup rule and must not be used to approve unrelated editorial edits.
+The comparison is performed against the exact canonical and staged bodies, including terminal whitespace. This is not a blanket Markdown cleanup rule and must not approve unrelated editorial edits.
 
 ## 3. Required regression coverage
 
