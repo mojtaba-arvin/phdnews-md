@@ -389,6 +389,8 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             )
             body_equal = prior_body.rstrip() == body.rstrip()
             body_normalization = normalized_prior_body.rstrip() == body.rstrip()
+            if not body_normalization:
+                body_normalization = safe_markdown_emphasis_normalization(prior_body, body)
             if not body_equal and not body_normalization:
                 raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
             if not record_equal or not body_equal:
