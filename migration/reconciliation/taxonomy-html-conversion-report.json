@@ -117,7 +117,7 @@
     },
     "output_files": 46
   },
-  "converter_version": "taxonomy-html-to-markdown/0.1.0",
+  "converter_version": "taxonomy-html-to-markdown/0.1.1",
   "inventory": {
     "article_routes": 33,
     "category_descriptions": 9,

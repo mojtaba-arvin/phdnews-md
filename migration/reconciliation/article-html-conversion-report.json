@@ -394,7 +394,7 @@
       "typed_media_resolved": 1
     }
   },
-  "converter_version": "article-html-to-markdown/0.2.0",
+  "converter_version": "article-html-to-markdown/0.2.1",
   "inventory": {
     "article_records": 33,
     "author_id_aliases_mapped": 3,
