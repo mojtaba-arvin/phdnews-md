@@ -174,7 +174,7 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
 
 def _normalize_strong_boundary_whitespace(body: str) -> str:
     """Remove only converter-introduced padding inside Markdown strong delimiters."""
-    parts = re.split(r"(\`\`\`[\s\S]*?\`\`\`|~~~[\s\S]*?~~~|\`+[^\`\n]*?\`+)", body)
+    parts = re.split(r"(\x60{3}[\s\S]*?\x60{3}|~~~[\s\S]*?~~~|\x60+[^\x60\n]*?\x60+)", body)
     for index in range(0, len(parts), 2):
         text = re.sub(r"(?<!\*)\*\*[ \t]+", "**", parts[index])
         text = re.sub(r"[ \t]+\*\*(?!\*)", "**", text)

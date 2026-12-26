@@ -70,8 +70,9 @@ class CleanDatabasePromotionTests(unittest.TestCase):
 
 
     def test_curated_taxonomy_allows_only_strong_boundary_whitespace_normalization(self):
-        previous = "text ** linked phrase ** and **bold**\n\n\`\`\`md\n** literal code **\n\`\`\`\n"
-        current = "text **linked phrase** and **bold**\n\n\`\`\`md\n** literal code **\n\`\`\`\n"
+        ticks = chr(96) * 3
+        previous = f"text ** linked phrase ** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
+        current = f"text **linked phrase** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
         self.assertTrue(safe_markdown_emphasis_normalization(previous, current))
         self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("linked phrase", "different phrase")))
         self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("literal code", "changed code")))
