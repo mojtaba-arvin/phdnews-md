@@ -216,12 +216,12 @@ Use repository-native capabilities where possible:
 
 Do not weaken branch protection to make automation pass. Keep write permissions limited to the exact workflow job that performs the guarded content write.
 
-## 10. Delivery map and current status
+## 10. Delivery map and current status (reconciled 2026-12-26)
 
 | Work | Tracking | Status at authoring |
 |---|---|---|
-| Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Implemented portions; see live acceptance report |
-| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | PR #329 merged; PR #322 superseded |
+| Canonical records, schemas, typed relationships, search, pinned export, generic create/update | #266 and merged PRs #298, #320, #321 | Complete; schema-driven writes, search/export, optimistic concurrency, and integration tests are implemented. |
+| Issue-linked owner-authorized create/update request and PR transport | #266, PR #322, PR #329 | Complete; PR #329 merged, PR #322 superseded, and the final Issue #327 form/payload gates are closed. |
 | Consolidated architecture and decision record | #324 | This document |
 | Immutable release snapshots, manifest, channels, promotion, rollback | #325 | Implemented; immutable manifests, channel pointers, promotion, and rollback are covered by the merged release workflow. |
 | Logical/physical delete and relationship lifecycle | #326 | Implemented; safe deletion and relationship lifecycle are covered by merged workflows and tests. |
