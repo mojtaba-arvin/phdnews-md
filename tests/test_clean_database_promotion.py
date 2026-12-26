@@ -75,6 +75,7 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         current = f"text **linked phrase** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
         self.assertTrue(safe_markdown_emphasis_normalization(previous, current))
         self.assertTrue(safe_markdown_emphasis_normalization("text ** ** after", "text **** after"))
+        self.assertTrue(safe_markdown_emphasis_normalization("text **[ link](https://example.test)**", "text **[link](https://example.test)**"))
         self.assertFalse(safe_markdown_emphasis_normalization("text **two words** after", "text **twowords** after"))
         self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("linked phrase", "different phrase")))
         self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("literal code", "changed code")))

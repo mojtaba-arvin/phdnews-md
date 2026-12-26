@@ -174,7 +174,7 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
 
 
 def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
-    """Allow only whitespace deletions immediately inside Markdown strong delimiters."""
+    """Allow whitespace deletions inside strong delimiters and their link labels only."""
     if not isinstance(previous, str) or not isinstance(current, str):
         return False
     old = previous.rstrip()
@@ -190,7 +190,8 @@ def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
             return False
         inside_opening = old[max(0, start - 2):start] == "**"
         inside_closing = old[stop:stop + 2] == "**"
-        if not (inside_opening or inside_closing):
+        inside_bold_link_label = old[max(0, start - 3):start] == "**["
+        if not (inside_opening or inside_closing or inside_bold_link_label):
             return False
     return True
 
