@@ -35,7 +35,7 @@ provenance:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
   source_path: content/articles/bef4.md
-  extractor_version: article-html-to-markdown/0.2.1
+  extractor_version: article-html-to-markdown/0.2.2
   mapping_rule_version: article-canonicalization/2
 extensions:
   migration:
@@ -165,7 +165,7 @@ seo:
 
 در صورتی که از داوطلبان آزمون دکتری مدیریت بازرگانی هستید لطفا در دایرکت [اینستاگرام پی اچ دی نیوز](https://www.instagram.com/phdnews.ir/) ( phdnews.ir ) پیام بگذارید تا [اخبار دکتری](https://phdnews.ir/) مدیریت بازاریابی ، ثبت نام [دکتری بدون کنکور](phdnews://category/352342ebdd7d8eaf052a6685c5) مدیریت بازرگانی پردیس های بین الملل و … را در دایرکت اینستاگرام دریافت کنید.
 
-**پی اچ دی نیوز**تلاش می کند به همه سوالات عمومی کاربران در کامنت های اینستاگرام پاسخ دهد.
+**پی اچ دی نیوز** تلاش می کند به همه سوالات عمومی کاربران در کامنت های اینستاگرام پاسخ دهد.
 
 همچنین داوطلبان می توانند برای [تبادل نظر دکتری ۱۴۰۱](https://phdnews.ir/topics/) درباره [مصاحبه دکتری](phdnews://category/641039554eed3254b4da23488d) مدیریت بازرگانی در توییتر از هشتگ #پی_اچ_دی_نیوز استفاده کنند.
 
