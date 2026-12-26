@@ -246,6 +246,9 @@ def _collapse_nested_strong_markup(markdown: str) -> str:
     for match in reversed(list(pattern.finditer(markdown))):
         if any(start < match.end() and match.start() < end for start, end in code_ranges):
             continue
+        prefix = match.group(1)
+        if prefix and not prefix.endswith((" ", "\t")):
+            continue
         markdown = markdown[:match.start()] + "**" + match.group(1) + match.group(2) + "**" + markdown[match.end():]
     return markdown
 
