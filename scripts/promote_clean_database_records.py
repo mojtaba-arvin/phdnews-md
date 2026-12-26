@@ -239,6 +239,17 @@ def _trim_markdown_link_labels(markdown: str) -> str:
 _EMPTY_STRONG_SENTINEL = "\x00phdnews-empty-strong\x00"
 
 
+def _collapse_nested_strong_markup(markdown: str) -> str:
+    """Collapse the legacy nested-strong form emitted as four adjacent delimiters."""
+    pattern = re.compile(r"\*\*([^*\n]*?)\*\*([^*\n]*?)\*\*\*\*")
+    code_ranges = _markdown_code_ranges(markdown)
+    for match in reversed(list(pattern.finditer(markdown))):
+        if any(start < match.end() and match.start() < end for start, end in code_ranges):
+            continue
+        markdown = markdown[:match.start()] + "**" + match.group(1) + match.group(2) + "**" + markdown[match.end():]
+    return markdown
+
+
 def _strong_boundary_skeleton(markdown: str):
     """Return a boundary-insensitive skeleton and separator-preservation profile."""
     markdown = _trim_markdown_link_labels(markdown)
@@ -314,8 +325,8 @@ def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
     """Allow only strong-boundary whitespace restoration/relocation and link-label trimming."""
     if not isinstance(previous, str) or not isinstance(current, str):
         return False
-    old = _strong_boundary_skeleton(previous)
-    new = _strong_boundary_skeleton(current)
+    old = _strong_boundary_skeleton(_collapse_nested_strong_markup(previous))
+    new = _strong_boundary_skeleton(_collapse_nested_strong_markup(current))
     if old is None or new is None:
         return False
     old_skeleton, old_profiles = old

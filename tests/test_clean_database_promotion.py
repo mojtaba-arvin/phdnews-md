@@ -82,6 +82,13 @@ class CleanDatabasePromotionTests(unittest.TestCase):
             "word****after", "word after"
         ))
         self.assertTrue(safe_markdown_emphasis_normalization(
+            "**نمره **TOFEL IBT****", "**نمره TOFEL IBT**"
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
+            "****[link](https://example.test)****",
+            "**[link](https://example.test)**",
+        ))
+        self.assertTrue(safe_markdown_emphasis_normalization(
             "word**bold**next", "word **bold** next"
         ))
         self.assertTrue(safe_markdown_emphasis_normalization(
