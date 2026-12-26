@@ -305,14 +305,8 @@ _STRONG_OPEN_MARKER = re.compile(r"\x00phdnews-strong-open:(\d+)\x00")
 _STRONG_CLOSE_MARKER = re.compile(r"\x00phdnews-strong-close:(\d+)\x00")
 _STRONG_RENDER_OPEN = "\x00phdnews-strong-render-open\x00"
 _STRONG_RENDER_CLOSE = "\x00phdnews-strong-render-close\x00"
-_MARKDOWN_LINK_LABEL = re.compile(r"(?<!\\)\[([^\]\n]*)\]\(([^)\n]*)\)")
-
-
-def _trim_bold_link_labels(markdown: str) -> str:
-    return _MARKDOWN_LINK_LABEL.sub(
-        lambda match: f"[{match.group(1).strip(' \t')}]({match.group(2)})",
-        markdown,
-    )
+_LINK_OPEN_MARKER = re.compile(r"\x00phdnews-link-open:(\d+)\x00")
+_LINK_CLOSE_MARKER = re.compile(r"\x00phdnews-link-close:(\d+)\x00")
 
 
 def _render_strong_markers(markdown: str) -> str:
@@ -339,13 +333,29 @@ def _render_strong_markers(markdown: str) -> str:
             trailing = trailing_match.group(0) if trailing_match else ""
             core_end = len(inner) - len(trailing) if trailing else len(inner)
             core = inner[len(leading):core_end]
-            # Nested HTML strong elements are redundant inside their parent.
             core = core.replace(_STRONG_RENDER_OPEN, "").replace(_STRONG_RENDER_CLOSE, "")
-            core = _trim_bold_link_labels(core)
             replacement = leading + _STRONG_RENDER_OPEN + core + _STRONG_RENDER_CLOSE + trailing
         markdown = markdown[:opening.start()] + replacement + markdown[close_end:]
     markdown = _STRONG_CLOSE_MARKER.sub("**", markdown)
     return markdown.replace(_STRONG_RENDER_OPEN, "**").replace(_STRONG_RENDER_CLOSE, "**")
+
+
+def _render_link_markers(markdown: str) -> str:
+    """Trim only boundary whitespace inside HTML anchor labels."""
+    while True:
+        openings = list(_LINK_OPEN_MARKER.finditer(markdown))
+        if not openings:
+            break
+        opening = openings[-1]
+        close_token = f"\x00phdnews-link-close:{opening.group(1)}\x00"
+        close_start = markdown.find(close_token, opening.end())
+        if close_start < 0:
+            markdown = markdown[:opening.start()] + markdown[opening.end():]
+            continue
+        close_end = close_start + len(close_token)
+        label = markdown[opening.end():close_start]
+        markdown = markdown[:opening.start()] + label.strip(" \t") + markdown[close_end:]
+    return _LINK_CLOSE_MARKER.sub("", markdown)
 
 
 class HtmlToMarkdown(HTMLParser):
@@ -362,8 +372,10 @@ class HtmlToMarkdown(HTMLParser):
         self.owner = owner
         self.parts = []
         self.links = []
+        self.link_stack = []
         self.strong_stack = []
         self._strong_marker_sequence = 0
+        self._link_marker_sequence = 0
         self.list_stack = []
         self.blockquote_depth = 0
         self.suppress_depth = 0
@@ -393,6 +405,19 @@ class HtmlToMarkdown(HTMLParser):
             target.append(f"\x00phdnews-strong-close:{marker_id}\x00")
         else:
             fallback.append("**")
+
+    def _open_link(self, target):
+        self._link_marker_sequence += 1
+        marker_id = self._link_marker_sequence
+        self.link_stack.append((marker_id, target))
+        target.append(f"\x00phdnews-link-open:{marker_id}\x00")
+
+    def _close_link(self, fallback):
+        if self.link_stack:
+            marker_id, target = self.link_stack.pop()
+            target.append(f"\x00phdnews-link-close:{marker_id}\x00")
+        else:
+            fallback.append("")
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -425,6 +450,7 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_links.append(target)
                 if target:
                     self.table_cell.append("[")
+                    self._open_link(self.table_cell)
             elif tag == "img" and self.table_cell is not None:
                 alt = attrs.get("alt", "").replace("]", r"\]")
                 src = self.resolver.resolve_image(attrs.get("src", ""), alt, self.owner)
@@ -460,6 +486,7 @@ class HtmlToMarkdown(HTMLParser):
             self.links.append(target)
             if target:
                 self.parts.append("[")
+                self._open_link(self.parts)
         elif tag in {"ul", "ol"}:
             self.blank()
             start = attrs.get("start", "1")
@@ -518,7 +545,7 @@ class HtmlToMarkdown(HTMLParser):
 
         if self.table_rows is not None:
             if tag in {"td", "th"} and self.table_cell is not None:
-                self.table_row.append(_render_strong_markers("".join(self.table_cell)).strip())
+                self.table_row.append(_render_link_markers(_render_strong_markers("".join(self.table_cell))).strip())
                 self.table_cell = None
             elif tag == "tr" and self.table_row is not None:
                 self.table_rows.append(self.table_row)
@@ -534,6 +561,7 @@ class HtmlToMarkdown(HTMLParser):
             elif tag == "a" and self.table_cell is not None:
                 target = self.table_links.pop() if self.table_links else None
                 if target:
+                    self._close_link(self.table_cell)
                     self.table_cell.append(f"]({target})")
             return
 
@@ -553,6 +581,7 @@ class HtmlToMarkdown(HTMLParser):
         elif tag == "a":
             target = self.links.pop() if self.links else None
             if target:
+                self._close_link(self.parts)
                 self.parts.append(f"]({target})")
         elif tag in {"blockquote", "address"}:
             self.blockquote_depth = max(0, self.blockquote_depth - 1)
@@ -610,7 +639,7 @@ class HtmlToMarkdown(HTMLParser):
     def finish(self):
         if self.table_rows is not None:
             self.render_table()
-        raw = _render_strong_markers("".join(self.parts)).replace("\xa0", " ")
+        raw = _render_link_markers(_render_strong_markers("".join(self.parts))).replace("\xa0", " ")
         raw = re.sub(r"[ \t]+\n", "\n", raw)
         lines = [line.rstrip() for line in raw.splitlines()]
         output = []
