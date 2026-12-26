@@ -21,16 +21,33 @@ from scripts.convert_taxonomy_html_descriptions import (
 
 
 class ArticleHtmlConverterTests(unittest.TestCase):
-    def test_empty_strong_element_does_not_trim_surrounding_text(self):
+    def test_empty_strong_element_preserves_text_separation_without_empty_emphasis(self):
         resolver = LinkResolver({}, "https://phdnews.ir/")
         parser = HtmlToMarkdown(resolver, "article:1982")
         parser.feed("<p>outside <strong> </strong> after</p>")
         parser.close()
-        markdown = "".join(parser.parts)
-        self.assertIn("outside **** after", markdown)
-        self.assertNotIn("outside**** after", markdown)
+        markdown = parser.finish()
+        self.assertIn("outside   after", markdown)
+        self.assertNotIn("****", markdown)
 
-    def test_strong_link_conversion_trims_whitespace_inside_emphasis(self):
+    def test_strong_inside_link_trims_link_label_without_losing_link_separator(self):
+        resolver = LinkResolver(
+            {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},
+            "https://phdnews.ir/",
+        )
+        parser = HtmlToMarkdown(resolver, "article:bef4")
+        parser.feed(
+            '<p>قبل <a href="/channels/azad-university-phdtest/"> '
+            '<strong>اخبار دکتری آزاد </strong> </a> بعد</p>'
+        )
+        parser.close()
+        markdown = parser.finish().strip()
+        self.assertIn(
+            "قبل [**اخبار دکتری آزاد**](phdnews://category/d4f307e7a3b0c673c578e8b955) بعد",
+            markdown,
+        )
+
+    def test_strong_link_conversion_moves_boundary_space_and_trims_label(self):
         resolver = LinkResolver(
             {"/channels/azad-university-phdtest/": ("category", "d4f307e7a3b0c673c578e8b955")},
             "https://phdnews.ir/",
@@ -38,16 +55,16 @@ class ArticleHtmlConverterTests(unittest.TestCase):
         parser = HtmlToMarkdown(resolver, "article:bef4")
         parser.feed(
             '<p>صفحه مرتبط :<strong> <a href="/channels/azad-university-phdtest/">'
-            'اخبار دکتری آزاد</a> </strong></p>'
+            ' اخبار دکتری آزاد </a> </strong></p>'
         )
         parser.close()
-        markdown = "".join(parser.parts).strip()
+        markdown = parser.finish().strip()
         self.assertIn(
-            "**[اخبار دکتری آزاد](phdnews://category/d4f307e7a3b0c673c578e8b955)**",
+            "صفحه مرتبط : **[اخبار دکتری آزاد](phdnews://category/d4f307e7a3b0c673c578e8b955)**",
             markdown,
         )
         self.assertNotIn("** [اخبار", markdown)
-        self.assertNotIn("آزاد ]**", markdown)
+        self.assertNotIn("آزاد ]", markdown)
 
     def test_tag_ids_are_remapped_through_extracted_taxonomy_records(self):
         record = {

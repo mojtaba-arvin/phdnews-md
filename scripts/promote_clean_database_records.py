@@ -184,8 +184,8 @@ def safe_article_converter_version_update(previous: dict, current: dict) -> bool
     if (
         old_provenance.get("mapping_rule_version") != "article-canonicalization/2"
         or new_provenance.get("mapping_rule_version") != "article-canonicalization/2"
-        or old_provenance.get("extractor_version") != "article-html-to-markdown/0.2.0"
-        or new_provenance.get("extractor_version") != "article-html-to-markdown/0.2.1"
+        or old_provenance.get("extractor_version") != "article-html-to-markdown/0.2.1"
+        or new_provenance.get("extractor_version") != "article-html-to-markdown/0.2.2"
     ):
         return False
     old_provenance.pop("extractor_version", None)
@@ -222,31 +222,132 @@ def _markdown_code_ranges(text: str) -> list[tuple[int, int]]:
     return ranges
 
 
-def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
-    """Allow whitespace deletions inside strong delimiters and their link labels only."""
-    if not isinstance(previous, str) or not isinstance(current, str):
-        return False
-    old = previous.rstrip()
-    new = current.rstrip()
-    matcher = difflib.SequenceMatcher(a=old, b=new, autojunk=False)
-    for operation, start, stop, _new_start, _new_stop in matcher.get_opcodes():
+def _trim_markdown_link_labels(markdown: str) -> str:
+    """Trim HTML-derived Markdown link-label boundary spaces/tabs outside code."""
+    pattern = re.compile(r"(?<![!\\])\[([^\]\n]*)\]\(([^)\n]*)\)")
+    code_ranges = _markdown_code_ranges(markdown)
+    for match in reversed(list(pattern.finditer(markdown))):
+        if any(start < match.end() and match.start() < end for start, end in code_ranges):
+            continue
+        label = match.group(1)
+        trimmed = label.strip(" \t")
+        if trimmed != label:
+            markdown = markdown[:match.start(1)] + trimmed + markdown[match.end(1):]
+    return markdown
+
+
+_EMPTY_STRONG_SENTINEL = "\x00phdnews-empty-strong\x00"
+
+
+def _collapse_nested_strong_markup(markdown: str) -> str:
+    """Collapse the legacy nested-strong form emitted as four adjacent delimiters."""
+    pattern = re.compile(r"\*\*([^*\n]*?)\*\*([^*\n]*?)\*\*\*\*")
+    code_ranges = _markdown_code_ranges(markdown)
+    for match in reversed(list(pattern.finditer(markdown))):
+        if any(start < match.end() and match.start() < end for start, end in code_ranges):
+            continue
+        prefix = match.group(1)
+        if prefix and not prefix.endswith((" ", "\t")):
+            continue
+        markdown = markdown[:match.start()] + "**" + match.group(1) + match.group(2) + "**" + markdown[match.end():]
+    return markdown
+
+
+def _strong_boundary_skeleton(markdown: str):
+    """Return a boundary-insensitive skeleton and separator-preservation profile."""
+    markdown = _trim_markdown_link_labels(markdown)
+    code_ranges = _markdown_code_ranges(markdown)
+    delimiters = []
+    for match in re.finditer(r"\*\*", markdown):
+        if any(start <= match.start() < end for start, end in code_ranges):
+            continue
+        backslashes = 0
+        cursor = match.start() - 1
+        while cursor >= 0 and markdown[cursor] == "\\":
+            backslashes += 1
+            cursor -= 1
+        if backslashes % 2:
+            continue
+        delimiters.append((match.start(), match.end()))
+    if len(delimiters) % 2:
+        return None
+    if not delimiters:
+        return markdown, []
+
+    pieces = []
+    profiles = []
+    cursor = 0
+    for index in range(0, len(delimiters), 2):
+        open_start, open_end = delimiters[index]
+        close_start, close_end = delimiters[index + 1]
+        if any(start < close_end and open_start < end for start, end in code_ranges):
+            return None
+        inner = markdown[open_end:close_start]
+        leading_match = re.match(r"[ \t]*", inner)
+        trailing_match = re.search(r"[ \t]*$", inner)
+        leading = leading_match.group(0) if leading_match else ""
+        trailing = trailing_match.group(0) if trailing_match else ""
+        core_end = len(inner) - len(trailing) if trailing else len(inner)
+        core = inner[len(leading):core_end]
+        before_match = re.search(r"[ \t]*$", markdown[:open_start])
+        after_match = re.match(r"[ \t]*", markdown[close_end:])
+        before = before_match.group(0) if before_match else ""
+        after = after_match.group(0) if after_match else ""
+
+        segment = markdown[cursor:open_start]
+        pieces.append(segment.rstrip(" \t") if index == 0 else segment.strip(" \t"))
+        if core.strip(" \t"):
+            pieces.append("**" + core + "**")
+            profiles.append((core, before, after))
+            cursor = close_end
+        else:
+            boundary_whitespace = before + inner + after
+            pieces.append(boundary_whitespace if boundary_whitespace else _EMPTY_STRONG_SENTINEL)
+            cursor = close_end + len(after)
+
+    pieces.append(markdown[cursor:].lstrip(" \t"))
+    return "".join(pieces), profiles
+
+
+def _empty_strong_only_difference(previous: str, current: str) -> bool:
+    matcher = difflib.SequenceMatcher(a=previous, b=current, autojunk=False)
+    for operation, start, stop, new_start, new_stop in matcher.get_opcodes():
         if operation == "equal":
             continue
-        if operation != "delete":
+        old_part = previous[start:stop]
+        new_part = current[new_start:new_stop]
+        if old_part == _EMPTY_STRONG_SENTINEL and new_part in {"", " "}:
+            continue
+        if new_part == _EMPTY_STRONG_SENTINEL and old_part in {"", " "}:
+            continue
+        return False
+    return True
+
+
+def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
+    """Allow only strong-boundary whitespace restoration/relocation and link-label trimming."""
+    if not isinstance(previous, str) or not isinstance(current, str):
+        return False
+    old = _strong_boundary_skeleton(_collapse_nested_strong_markup(previous))
+    new = _strong_boundary_skeleton(_collapse_nested_strong_markup(current))
+    if old is None or new is None:
+        return False
+    old_skeleton, old_profiles = old
+    new_skeleton, new_profiles = new
+    if not _empty_strong_only_difference(old_skeleton, new_skeleton):
+        return False
+    if len(old_profiles) != len(new_profiles):
+        return False
+    for (old_core, old_before, old_after), (new_core, new_before, new_after) in zip(old_profiles, new_profiles):
+        if old_core != new_core:
             return False
-        removed = old[start:stop]
-        if not removed or any(character not in " \t" for character in removed):
+        if new_before.count(" ") < old_before.count(" ") or new_before.count("\t") < old_before.count("\t"):
             return False
-        inside_opening = old[max(0, start - 2):start] == "**"
-        inside_closing = old[stop:stop + 2] == "**"
-        inside_bold_link_label = old[max(0, start - 3):start] == "**["
-        inside_code = any(
-            code_start < stop and start < code_stop
-            for code_start, code_stop in _markdown_code_ranges(old)
-        )
-        if inside_code or not (inside_opening or inside_closing or inside_bold_link_label):
+        if new_after.count(" ") < old_after.count(" ") or new_after.count("\t") < old_after.count("\t"):
             return False
     return True
+
+
 
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
@@ -448,8 +549,8 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                 neutralize_unmapped_remote_images(prior_body)
                 if record.get("type") == "article" else prior_body
             )
-            body_equal = prior_body.rstrip() == body.rstrip()
-            body_normalization = normalized_prior_body.rstrip() == body.rstrip()
+            body_equal = prior_body == body
+            body_normalization = normalized_prior_body == body
             if not body_normalization:
                 body_normalization = safe_markdown_emphasis_normalization(prior_body, body)
             if not body_equal and not body_normalization:
@@ -485,7 +586,7 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             prior_record, prior_path, prior_body = prior
             if prior_path != canonical_path(root, identity):
                 raise PromotionError(f"canonical path collision for {identity}")
-            if body and prior_body.strip() and prior_body.rstrip() != body.rstrip():
+            if body and prior_body.strip() and prior_body != body:
                 if not safe_markdown_emphasis_normalization(prior_body, body):
                     raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
                 planned[identity] = (prior_record, prior_path, body)
