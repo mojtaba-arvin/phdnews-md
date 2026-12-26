@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import difflib
 import hashlib
 import json
 import os
@@ -170,6 +171,82 @@ def safe_article_seo_enrichment(previous: dict, current: dict) -> bool:
     new_migration.pop("raw_schema_org_graph_excluded", None)
     new_migration.pop("raw_schema_org_graph_promoted_to_seo", None)
     return old == new
+
+
+def safe_article_converter_version_update(previous: dict, current: dict) -> bool:
+    """Allow only the explicit article converter patch-version transition."""
+    if previous.get("type") != "article" or current.get("type") != "article":
+        return False
+    old = copy.deepcopy(previous)
+    new = copy.deepcopy(current)
+    old_provenance = old.get("provenance", {}) or {}
+    new_provenance = new.get("provenance", {}) or {}
+    if (
+        old_provenance.get("mapping_rule_version") != "article-canonicalization/2"
+        or new_provenance.get("mapping_rule_version") != "article-canonicalization/2"
+        or old_provenance.get("extractor_version") != "article-html-to-markdown/0.2.0"
+        or new_provenance.get("extractor_version") != "article-html-to-markdown/0.2.1"
+    ):
+        return False
+    old_provenance.pop("extractor_version", None)
+    new_provenance.pop("extractor_version", None)
+    return old == new
+
+
+def _markdown_code_ranges(text: str) -> list[tuple[int, int]]:
+    """Return fenced and inline Markdown code spans so normalization cannot alter them."""
+    ranges = []
+    offset = 0
+    fence = None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^[ \t]*(\x60{3,}|~{3,})", line)
+        if fence is None and marker:
+            fence = (marker.group(1)[0], len(marker.group(1)), offset)
+        elif fence is not None and marker:
+            char, length, start = fence
+            candidate = marker.group(1)
+            if candidate[0] == char and len(candidate) >= length:
+                ranges.append((start, offset + len(line)))
+                fence = None
+        offset += len(line)
+    if fence is not None:
+        ranges.append((fence[2], len(text)))
+    for match in re.finditer(r"(?<!\x60)(\x60+)(?!\x60)([^\x60\n]*?)\1(?!\x60)", text):
+        if not any(start <= match.start() < end for start, end in ranges):
+            ranges.append((match.start(), match.end()))
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        if line.startswith("    ") or line.startswith("\t"):
+            ranges.append((offset, offset + len(line)))
+        offset += len(line)
+    return ranges
+
+
+def safe_markdown_emphasis_normalization(previous: str, current: str) -> bool:
+    """Allow whitespace deletions inside strong delimiters and their link labels only."""
+    if not isinstance(previous, str) or not isinstance(current, str):
+        return False
+    old = previous.rstrip()
+    new = current.rstrip()
+    matcher = difflib.SequenceMatcher(a=old, b=new, autojunk=False)
+    for operation, start, stop, _new_start, _new_stop in matcher.get_opcodes():
+        if operation == "equal":
+            continue
+        if operation != "delete":
+            return False
+        removed = old[start:stop]
+        if not removed or any(character not in " \t" for character in removed):
+            return False
+        inside_opening = old[max(0, start - 2):start] == "**"
+        inside_closing = old[stop:stop + 2] == "**"
+        inside_bold_link_label = old[max(0, start - 3):start] == "**["
+        inside_code = any(
+            code_start < stop and start < code_stop
+            for code_start, code_stop in _markdown_code_ranges(old)
+        )
+        if inside_code or not (inside_opening or inside_closing or inside_bold_link_label):
+            return False
+    return True
 
 
 def safe_media_derivative_enrichment(previous: dict, current: dict) -> bool:
@@ -343,8 +420,9 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
                 comparable_prior = media_asset_manifest.restore_v1_media_record(prior_record, manifest_entry)
             record_equal = comparable_prior == record
             seo_enrichment = safe_article_seo_enrichment(comparable_prior, record)
+            converter_version_update = safe_article_converter_version_update(comparable_prior, record)
             media_enrichment = safe_media_derivative_enrichment(comparable_prior, record)
-            if not record_equal and not seo_enrichment and not media_enrichment:
+            if not record_equal and not seo_enrichment and not converter_version_update and not media_enrichment:
                 if prior_record.get("type") == "media_asset" and record.get("type") == "media_asset":
                     print("media derivative promotion diagnostic: " + json.dumps({
                         "prior_id": prior_record.get("id"),
@@ -372,8 +450,21 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             )
             body_equal = prior_body.rstrip() == body.rstrip()
             body_normalization = normalized_prior_body.rstrip() == body.rstrip()
+            if not body_normalization:
+                body_normalization = safe_markdown_emphasis_normalization(prior_body, body)
             if not body_equal and not body_normalization:
-                raise PromotionError(f"refusing to overwrite existing canonical record {identity} from {source_path}")
+                body_diff = list(difflib.unified_diff(
+                    prior_body.splitlines(),
+                    body.splitlines(),
+                    fromfile="canonical",
+                    tofile="staged",
+                    lineterm="",
+                ))
+                diagnostic = "\n".join(body_diff[:40])
+                raise PromotionError(
+                    f"refusing to overwrite existing canonical record {identity} "
+                    f"from {source_path}; body difference:\n{diagnostic}"
+                )
             if not record_equal or not body_equal:
                 planned[identity] = (record, target, body)
                 actions["update"] += 1
@@ -395,8 +486,12 @@ def build_plan(root: Path) -> tuple[dict, dict[Path, str], dict[str, int]]:
             if prior_path != canonical_path(root, identity):
                 raise PromotionError(f"canonical path collision for {identity}")
             if body and prior_body.strip() and prior_body.rstrip() != body.rstrip():
-                raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
-            if body and not prior_body.strip():
+                if not safe_markdown_emphasis_normalization(prior_body, body):
+                    raise PromotionError(f"staged taxonomy body conflicts with curated canonical body: {identity}")
+                planned[identity] = (prior_record, prior_path, body)
+                outputs[prior_path] = content.serialize_document(prior_record, body)
+                actions["update"] += 1
+            elif body and not prior_body.strip():
                 planned[identity] = (prior_record, prior_path, body)
                 outputs[prior_path] = content.serialize_document(prior_record, body)
                 actions["update"] += 1

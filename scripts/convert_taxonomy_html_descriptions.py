@@ -23,7 +23,7 @@ except ModuleNotFoundError:
 SOURCE_REPOSITORY = "p1458/phdnews"
 SOURCE_COMMIT = "1f40bbc99331b82e53b96a21c5b09a392fe1a2d4"
 SOURCE_BUILD_COMMIT = "31e75b2f20d89b7b19db34a005246ea83cd8fae3"
-CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.0"
+CONVERTER_VERSION = "taxonomy-html-to-markdown/0.1.1"
 MAPPING_RULE_VERSION = "taxonomy-canonicalization/1"
 
 
@@ -315,6 +315,7 @@ class HtmlToMarkdown(HTMLParser):
         self.owner = owner
         self.parts = []
         self.links = []
+        self.strong_stack = []
         self.list_stack = []
         self.blockquote_depth = 0
         self.suppress_depth = 0
@@ -391,6 +392,7 @@ class HtmlToMarkdown(HTMLParser):
                 self.blank()
         elif tag in {"strong", "b"}:
             self.parts.append("**")
+            self.strong_stack.append({"content_start": len(self.parts), "has_content": False})
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
         elif tag == "a":
@@ -485,6 +487,15 @@ class HtmlToMarkdown(HTMLParser):
             if self.parts and not self.parts[-1].endswith("\n"):
                 self.parts.append("\n")
         elif tag in {"strong", "b"}:
+            if self.strong_stack:
+                state = self.strong_stack.pop()
+                if (
+                    state["has_content"]
+                    and len(self.parts) > state["content_start"]
+                    and self.parts
+                    and isinstance(self.parts[-1], str)
+                ):
+                    self.parts[-1] = self.parts[-1].rstrip()
             self.parts.append("**")
         elif tag in {"em", "i", "cite"}:
             self.parts.append("*")
@@ -509,6 +520,11 @@ class HtmlToMarkdown(HTMLParser):
                 self.table_caption.append(re.sub(r"\s+", " ", data))
             return
         value = re.sub(r"\s+", " ", data)
+        if self.strong_stack and not all(state["has_content"] for state in self.strong_stack):
+            value = value.lstrip()
+            if value:
+                for state in self.strong_stack:
+                    state["has_content"] = True
         if value:
             self.parts.append(value)
 

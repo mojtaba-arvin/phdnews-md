@@ -12,7 +12,9 @@ from scripts.promote_clean_database_records import (
     apply_plan,
     build_plan,
     check_plan,
+    safe_article_converter_version_update,
     safe_media_derivative_enrichment,
+    safe_markdown_emphasis_normalization,
 )
 from scripts.convert_taxonomy_html_descriptions import canonical_taxonomy_id
 
@@ -66,6 +68,19 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         self.tag_suffix = self.tag_id.split(":", 1)[1]
         self.write_source_taxonomy()
         self.write_staged_core_records()
+
+
+    def test_curated_taxonomy_allows_only_strong_boundary_whitespace_normalization(self):
+        ticks = chr(96) * 3
+        previous = f"text ** linked phrase ** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
+        current = f"text **linked phrase** and **bold**\n\n{ticks}md\n** literal code **\n{ticks}\n"
+        self.assertTrue(safe_markdown_emphasis_normalization(previous, current))
+        self.assertTrue(safe_markdown_emphasis_normalization("text ** ** after", "text **** after"))
+        self.assertTrue(safe_markdown_emphasis_normalization("text **[ link](https://example.test)**", "text **[link](https://example.test)**"))
+        self.assertFalse(safe_markdown_emphasis_normalization("text **two words** after", "text **twowords** after"))
+        self.assertFalse(safe_markdown_emphasis_normalization("~~~md\n** literal code **\n~~~", "~~~md\n**literal code **\n~~~"))
+        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("linked phrase", "different phrase")))
+        self.assertFalse(safe_markdown_emphasis_normalization(previous, current.replace("literal code", "changed code")))
 
     def write_document(self, relative_path: str, record: dict, body: str = ""):
         path = self.root / relative_path
@@ -153,6 +168,50 @@ class CleanDatabasePromotionTests(unittest.TestCase):
         with self.assertRaises(PromotionError):
             build_plan(self.root)
         self.assertEqual(list((self.root / "database/records").rglob("*.md")), [])
+
+    def test_existing_article_allows_only_patch_converter_version_update(self):
+        previous = {
+            "id": "article:one",
+            "type": "article",
+            "provenance": {
+                "mapping_rule_version": "article-canonicalization/2",
+                "extractor_version": "article-html-to-markdown/0.2.0",
+                "source_commit": "source-sha",
+            },
+        }
+        current = {
+            "id": "article:one",
+            "type": "article",
+            "provenance": {
+                "mapping_rule_version": "article-canonicalization/2",
+                "extractor_version": "article-html-to-markdown/0.2.1",
+                "source_commit": "source-sha",
+            },
+        }
+        self.assertTrue(safe_article_converter_version_update(previous, current))
+        changed = dict(current)
+        changed["title"] = "changed"
+        self.assertFalse(safe_article_converter_version_update(previous, changed))
+
+    def test_existing_article_allows_only_strong_boundary_whitespace_normalization(self):
+        article = {
+            "id": "article:story", "type": "article", "schema_version": 1,
+            "title": "Example story", "body_format": "markdown",
+            "author_ids": ["author:one"], "tag_ids": [self.tag_id],
+            "media_ids": ["media_asset:image-one"], "provenance": self.provenance,
+        }
+        previous = "A ** linked phrase ** and **bold**"
+        current = "A **linked phrase** and **bold**"
+        self.write_document("database/records/articles/story.md", article, previous)
+        self.write_document(
+            "migration/intermediate/markdown-converted/articles/story.md",
+            article, current
+        )
+        report, outputs, actions = build_plan(self.root)
+        self.assertEqual(actions["update"], 1)
+        rendered = outputs[self.root / "database/records/articles/story.md"]
+        self.assertIn(current, rendered)
+        self.assertNotIn(previous, rendered)
 
     def test_existing_article_remote_images_are_neutralized_during_promotion(self):
         article = {

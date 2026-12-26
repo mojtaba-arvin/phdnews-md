@@ -394,7 +394,7 @@
       "typed_media_resolved": 1
     }
   },
-  "converter_version": "article-html-to-markdown/0.2.0",
+  "converter_version": "article-html-to-markdown/0.2.1",
   "inventory": {
     "article_records": 33,
     "author_id_aliases_mapped": 3,
@@ -433,11 +433,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "00e4c7008a39397b7d8f43d125adf76ae317597351120da9570db2c10df0d2c8",
+      "body_sha256": "302939d3c0edbec83f716a497c86edf4cd55152572068317b3a4d5204db4379d",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:1982",
-      "markdown_body_characters": 7018,
+      "markdown_body_characters": 7004,
       "media_ids": [
         "media_asset:8127efc6-da58-475c-8952-20b7a25f67b1"
       ],
@@ -457,11 +457,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "53ab7c363ee7cc375dd4ecb5c6b57bb06fc5b6170d1fdc066346b79e07867922",
+      "body_sha256": "ae54c13989508b02d689df1628d826a8f46c5f82a5182b7f522306b7604a225b",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:2ef6",
-      "markdown_body_characters": 14783,
+      "markdown_body_characters": 14780,
       "media_ids": [
         "media_asset:9bd505e2-38a2-447a-9e00-7a463320dbcf"
       ],
@@ -505,11 +505,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "52f38c51ac8b6c8f98e22eb93b94c1f94287826ceeeefc38153a5d1c94a862c4",
+      "body_sha256": "4d506e8a019d764dca758f5a14f68391afad0c20a149c946efc0b2911a4124a9",
       "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:38f1",
-      "markdown_body_characters": 7031,
+      "markdown_body_characters": 7030,
       "media_ids": [
         "media_asset:c4f3a681-ca40-4b95-8464-4c5553c9e362"
       ],
@@ -553,11 +553,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "500e86245c74b477f5b79a2572c396f08fb6b99601a9dd4bd5a372573d620184",
+      "body_sha256": "614edf80b77cf5e957556321452bd91de36e0bd40e9a085230124789a40de624",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:3fa2",
-      "markdown_body_characters": 5749,
+      "markdown_body_characters": 5748,
       "media_ids": [
         "media_asset:24916c8f-4eb3-43fe-937d-731a95b85c22"
       ],
@@ -577,11 +577,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "91e6b6bfbba3c09a4ff55048b35801c612057b803b77e38cfe944219d4aa1fea",
+      "body_sha256": "9ec558fd7bc35e37b8dfb1f7368e07f7d67c2a5dcb24be4a1baa275d327165da",
       "breadcrumb_count": 3,
       "category_count": 3,
       "id": "article:41a0",
-      "markdown_body_characters": 6834,
+      "markdown_body_characters": 6832,
       "media_ids": [
         "media_asset:bcea6639-f0d7-4b35-a8c4-cde37e502ac8"
       ],
@@ -649,11 +649,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "699f8af484e842e1c938117f14e83c3e35900515e486dac7be2f589556fcdd5f",
+      "body_sha256": "1da19efa643fbfbd4f5272f8e5bbc72f96f8d622038e6e361c1dbf4917aee2d9",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:5135",
-      "markdown_body_characters": 5847,
+      "markdown_body_characters": 5846,
       "media_ids": [
         "media_asset:107da4e3-e6b6-4e19-bac2-2b7e9448e364"
       ],
@@ -673,11 +673,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "8cb5431268a36029d4feb38704cb1ca42c66fe23ff1c4e50878f1cfb7d2cee20",
+      "body_sha256": "c249460857190233d1b1b3b61a743bc7223658032390fb0d94376f4621a40201",
       "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:56a4",
-      "markdown_body_characters": 6903,
+      "markdown_body_characters": 6900,
       "media_ids": [
         "media_asset:628dc425-b5ac-48cd-a4f2-c382d06bb153"
       ],
@@ -697,11 +697,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "79df3218b32a82d912615330373e709e0be7f734e8b6cfc9586050c9cf8d04fd",
+      "body_sha256": "ddcfc4ade99ca4366cf43487ddd2da790b5f085198cadb73b17c2b20dca73317",
       "breadcrumb_count": 3,
       "category_count": 4,
       "id": "article:647f",
-      "markdown_body_characters": 16856,
+      "markdown_body_characters": 16854,
       "media_ids": [
         "media_asset:87b3781c-ff45-4027-ae3b-50320eb4357e"
       ],
@@ -721,11 +721,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "e67a8eb9b8e937e360103cb4226a1e3dcb1b4a722d55d52b423fc45035a21512",
+      "body_sha256": "d592da799c555a703c8ab2be8020ae6d0a730d3d27e2115f7924b0b65b4e5ad1",
       "breadcrumb_count": 3,
       "category_count": 3,
       "id": "article:6af2",
-      "markdown_body_characters": 3957,
+      "markdown_body_characters": 3954,
       "media_ids": [
         "media_asset:f6b80ea5-a0c5-4859-a6ad-266cf952052d"
       ],
@@ -745,11 +745,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "e02c5166ccda2b6f6b213bdadaf39e7e0665ad71b9fe754a0fc4ef0c77bd1297",
+      "body_sha256": "88a84b43d21f350a79ccb95e56b7c3811d511dc3c8e0732adb8bfc91088f61d3",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:6bd2",
-      "markdown_body_characters": 3075,
+      "markdown_body_characters": 3074,
       "media_ids": [
         "media_asset:df2f960a-6b3b-4a97-877a-b4f82fb75b46"
       ],
@@ -793,11 +793,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "2e15e9811eba10ab1ecbf2a64bbc3e220d4f97497a58269448ac50c3c4797c84",
+      "body_sha256": "496d9b5a3d7d417e7d677b95425e558f9665b34ea910a2d34c1ccb449c48b85a",
       "breadcrumb_count": 3,
       "category_count": 5,
       "id": "article:8f90",
-      "markdown_body_characters": 6357,
+      "markdown_body_characters": 6355,
       "media_ids": [
         "media_asset:b04973c9-a522-4f63-8d9c-4e2030835ea9"
       ],
@@ -817,11 +817,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "005adbb741d8e05bf5478b4b1921c1cbb9e4cbe4b97dec89440ca9e3db97d96c",
+      "body_sha256": "8c7d1670ee45b3c13da0e2de87719ec2778d9f48f4faf78133b923cf3565ff79",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:93cf",
-      "markdown_body_characters": 14758,
+      "markdown_body_characters": 14755,
       "media_ids": [
         "media_asset:afb07567-511e-4468-818f-558354987a5e"
       ],
@@ -889,11 +889,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "4c4ed7845a786fa736275e2365357654b0bb1e1846b6b46bff5696d21aa02d42",
+      "body_sha256": "35a8ff06bf0c28c061c94f0f5d3fd19fc89218559c062bc5a7eba36bd2aaab6d",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:9bbe",
-      "markdown_body_characters": 7879,
+      "markdown_body_characters": 7878,
       "media_ids": [
         "media_asset:2dd67fca-3527-4804-a849-5e345691f615"
       ],
@@ -913,11 +913,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "77c0b0c11be44756888df857585c54ef0397d4d70aacf730029dccd96726d660",
+      "body_sha256": "bebe44e71f741c852b816f5b2748016fcac4bd611f4981d71adcd9111a83d054",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:b058",
-      "markdown_body_characters": 6140,
+      "markdown_body_characters": 6138,
       "media_ids": [
         "media_asset:f0e8087d-b268-42c6-af5a-4c0bc1cdf09b"
       ],
@@ -937,11 +937,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "fe578b114fbda5f793c0037f702b9b205c02b08cf64d6ae025c76a0494b96e2b",
+      "body_sha256": "b629975acf592de4cfffc4eab5d6979eb967372772a6a9cb381ae8e580e42d2c",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:bef4",
-      "markdown_body_characters": 8906,
+      "markdown_body_characters": 8904,
       "media_ids": [
         "media_asset:61402624-6568-4443-b79d-bb8cc430e754",
         "media_asset:c7f0722b-4fac-4b4a-bb5a-b955bff19623"
@@ -962,11 +962,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "6b30a9646b33c7b98ad7f64c21796199fcbbf0130a4523b3bf6d28d06fbffcba",
+      "body_sha256": "0922e89dbfaa1a26119c8b34597b9bec05df1ccd9fbf63e1efb02c2732aea737",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:c798",
-      "markdown_body_characters": 4014,
+      "markdown_body_characters": 4013,
       "media_ids": [
         "media_asset:c9a8344d-e601-4709-8cfe-1e9d5b75bd6b"
       ],
@@ -986,11 +986,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "ccfe1d9e8888cd469b20aa6aa8fe9f36ccd073fb63966076fc4b1ca21fa8bd4f",
+      "body_sha256": "85e464bf24f7dc400a606d4d602f41d6d4b41694ee21c18dd5fd79eded9b6feb",
       "breadcrumb_count": 3,
       "category_count": 1,
       "id": "article:c91b",
-      "markdown_body_characters": 6244,
+      "markdown_body_characters": 6240,
       "media_ids": [
         "media_asset:1619e613-5d3b-4352-8175-55a3b9a662e2"
       ],
@@ -1010,11 +1010,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "f66996615a8c567d8c544e3922185f4872d64781a11209f045d01a80dbf799f3",
+      "body_sha256": "d20eadaf335fcc7ab536a7686f309fab6742eeec10dfaade80fd4191921ea3dc",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:ca00",
-      "markdown_body_characters": 4736,
+      "markdown_body_characters": 4735,
       "media_ids": [
         "media_asset:0b8358a2-b5a0-4d07-a1d1-19017862887e"
       ],
@@ -1034,11 +1034,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "5f3b31e85c7ee395dba3450fdaad8b7451e96dc5681646b7bd4a979a5fba5528",
+      "body_sha256": "94ba3c722e5c7c6cbdec9a2ca2dbe4f75ffb7aa77414350c241b2e31dad0c1f4",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:cf3a",
-      "markdown_body_characters": 4223,
+      "markdown_body_characters": 4222,
       "media_ids": [
         "media_asset:4c6aad3f-e9ca-4b48-ac30-4f0d62b293a9"
       ],
@@ -1082,11 +1082,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "1b2fe8aa97955da0b9e04b597436174ef034d47aa8e4e1bf78bbe097e79ebf19",
+      "body_sha256": "32e83f90c32d8723b5ff5a8b6dd523df8e4309c1d52d2724cdda5055af4cb83a",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:d657",
-      "markdown_body_characters": 2868,
+      "markdown_body_characters": 2867,
       "media_ids": [
         "media_asset:1b7b003a-4e01-41a7-a72f-288881832eb0"
       ],
@@ -1106,11 +1106,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "acfd538eed541699f497075bdb40ec85a2d5cff73707afa2adef4d2bfed239ce",
+      "body_sha256": "e947375a3c09a0dd084c88f6f7915052927f90367413982d5795953857286333",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:dc05",
-      "markdown_body_characters": 11950,
+      "markdown_body_characters": 11945,
       "media_ids": [
         "media_asset:c8f543c2-824b-4e5b-a02e-b870dc47ffa7"
       ],
@@ -1154,11 +1154,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "4ee127ad6aee1992170fab30fe7f5fcae16c5d380034dc0b1f954e1d85c299f9",
+      "body_sha256": "bab2b699444aa97db87aef0db1374b0f9633a46ef164bd4d4745f0ad39b9ce6f",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:ed5f",
-      "markdown_body_characters": 6158,
+      "markdown_body_characters": 6155,
       "media_ids": [
         "media_asset:3f440bdc-c077-48dd-911f-40a82775ad48"
       ],
@@ -1178,11 +1178,11 @@
     },
     {
       "author_count": 1,
-      "body_sha256": "d45326dc1ace7531bbd52a0b16abb46962926a5241f99a2237eac2202447b459",
+      "body_sha256": "81cbd6dae91c04ecb320934cb43aa6ce5daf8ab0aa2911682716e72eb171644f",
       "breadcrumb_count": 3,
       "category_count": 2,
       "id": "article:f531",
-      "markdown_body_characters": 19577,
+      "markdown_body_characters": 19576,
       "media_ids": [
         "media_asset:c841bb15-a53a-4fe7-a4a5-2c2bbd66c3a1"
       ],

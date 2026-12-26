@@ -40,7 +40,7 @@ provenance:
   source_commit: 1f40bbc99331b82e53b96a21c5b09a392fe1a2d4
   source_build_commit: 31e75b2f20d89b7b19db34a005246ea83cd8fae3
   source_path: content/articles/cf3a.md
-  extractor_version: article-html-to-markdown/0.2.0
+  extractor_version: article-html-to-markdown/0.2.1
   mapping_rule_version: article-canonicalization/2
 extensions:
   migration:
@@ -140,4 +140,4 @@ seo:
 
 ### صفحه اینستاگرام پی اچ دی نیوز، آخرین اخبار دکتری بدون آزمون را پوشش می دهد
 
-برای اطلاع از آخرین [اخبار آزمون دکتری](phdnews://category/296b0b6d3e5b18c75446eb2247) و پذیرش دکتری بدون آزمون،**[ اینستاگرام پی اچ دی نیوز](https://www.instagram.com/phdnews.ir/)** را دنبال کنید.
+برای اطلاع از آخرین [اخبار آزمون دکتری](phdnews://category/296b0b6d3e5b18c75446eb2247) و پذیرش دکتری بدون آزمون،**[اینستاگرام پی اچ دی نیوز](https://www.instagram.com/phdnews.ir/)** را دنبال کنید.
