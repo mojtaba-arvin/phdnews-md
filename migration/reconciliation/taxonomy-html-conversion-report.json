@@ -131,14 +131,14 @@
   "mapping_rule_version": "taxonomy-canonicalization/1",
   "records": [
     {
-      "body_sha256": "b6759dec686c8ab83a121d08c0ead5e7e6af87aa11f0232efc8422dffdd57bf4",
+      "body_sha256": "49d14344b8432cfcc63e029199134835902ae50c57156112845e3b56b1d0a7a3",
       "id": "category:0b60260f0a8df47576414e0334",
       "name": "تحصیل دکتری در خارج از کشور",
       "output_path": "categories/0b60260f0a8df47576414e0334.md",
       "source_uri": "/channels/phd-study-abroad/"
     },
     {
-      "body_sha256": "cfb2f54a5584a3db7b7fcc471bda04b2e2a91f2fb85b210bc423e7a7ca389375",
+      "body_sha256": "29869d6b68148a3d212409656daf26d127196173fe480f7cc4290b65f7d65a2e",
       "id": "category:296b0b6d3e5b18c75446eb2247",
       "name": "آزمون دکتری تخصصی PhD",
       "output_path": "categories/296b0b6d3e5b18c75446eb2247.md",
@@ -159,7 +159,7 @@
       "source_uri": "/channels/english-language-test/"
     },
     {
-      "body_sha256": "7346cfd4d9e6e21263f24c74d4e0988dca2ab700f901f1301940db34c392ad0b",
+      "body_sha256": "c99c1c7e5c666e4e08dc9afb51385b534a4a85904da6b099ffb3ab89f19fea56",
       "id": "category:641039554eed3254b4da23488d",
       "name": "مصاحبه دکتری",
       "output_path": "categories/641039554eed3254b4da23488d.md",
@@ -187,14 +187,14 @@
       "source_uri": "/channels/azad-university-phdtest/"
     },
     {
-      "body_sha256": "703cbb20f54be3d18688d6b3dba354dd6080460b040b4af1f098f351bf4509ee",
+      "body_sha256": "5280abbc238fbfa8ab9f3fb11c7cd65f2357020f417c9e9ddfb3bb30c37d065e",
       "id": "category:dadc11cdf3a186f9960ab3cf63",
       "name": "دکتری مدیریت کسب و کار ( دکترای مدیریت بازرگانی و راهبردی )",
       "output_path": "categories/dadc11cdf3a186f9960ab3cf63.md",
       "source_uri": "/channels/phd-in-business-administration/"
     },
     {
-      "body_sha256": "78603e0a112239d33a84e9e323c41934da2666d3a6af57b4ca042e15205fee26",
+      "body_sha256": "ec59d116b995b8962164fbcc71bb90390de93cbcff259d4b1948e6731c1bef53",
       "id": "tag:02116086d763a86ac31cb29517",
       "name": "نکات کلیدی آزمون استعداد تحصیلی دکتری نوشته مجید رضایی",
       "output_path": "tags/02116086d763a86ac31cb29517.md",
@@ -236,7 +236,7 @@
       "source_uri": "/hashtags/%d8%b1%d8%aa%d8%a8%d9%87_%d9%87%d8%a7%db%8c_%d8%a8%d8%b1%d8%aa%d8%b1_%da%a9%d9%86%da%a9%d9%88%d8%b1_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%b3%d8%a7%d9%84/"
     },
     {
-      "body_sha256": "bae8abfa5417f86cb3e24266e1d22679d18acb0e44dc02e684bd14cc4998279a",
+      "body_sha256": "938a1f3f03632268d093fa2749e86464d8a4f2d98b8cc356d895a8858d1c5114",
       "id": "tag:3027861e5f3fd1ea9b32c59eff",
       "name": "مهلت انتخاب رشته دکتری 1401",
       "output_path": "tags/3027861e5f3fd1ea9b32c59eff.md",
@@ -250,14 +250,14 @@
       "source_uri": "/hashtags/%d8%b3%d8%a7%db%8c%d8%aa_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%aa%d8%ae%d8%b5%d8%b5%db%8c_%d8%b3%d9%86%d8%ac%d8%b4_%d9%be%d8%b2%d8%b4%da%a9%db%8c_sanjeshp/"
     },
     {
-      "body_sha256": "8a46172771e541c94291431dbb10cb88871e44e20d131c33b4fcfef640388bef",
+      "body_sha256": "b48a1dcdd890d3975217530c04b87c32795a57c00759745cba8b3faa5a44b1e6",
       "id": "tag:339d06297f4fb654b5adb7f33f",
       "name": "زمان برگزاری آزمون دکتری ۱۴۰۲",
       "output_path": "tags/339d06297f4fb654b5adb7f33f.md",
       "source_uri": "/hashtags/%d8%b2%d9%85%d8%a7%d9%86_%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%db%8c_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/"
     },
     {
-      "body_sha256": "ca7c7591acd912ed2865c3abcb0a9c925184a436adc4a251aab2116477d9fc8b",
+      "body_sha256": "06dea0c2eb9cc5fd6fc74cbd7d4922f168ff71d0880ab0b6656c3d19d5b30481",
       "id": "tag:37244bbdf6d4cfcaf7c3e99a99",
       "name": "دکتری بدون آزمون پردیس",
       "output_path": "tags/37244bbdf6d4cfcaf7c3e99a99.md",
@@ -278,7 +278,7 @@
       "source_uri": "/hashtags/%d8%af%d8%b1%db%8c%d8%a7%d9%81%d8%aa_%da%a9%d8%a7%d8%b1%d9%86%d8%a7%d9%85%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%b1_%d8%b3%d8%a7%db%8c%d8%aa_%d8%b3%d9%86%d8%ac%d8%b4/"
     },
     {
-      "body_sha256": "5e07a06d9d5f1a16ccae8522e2388542e4fa44b0f3590e410e6f8fa47dcec38c",
+      "body_sha256": "68ef5a1fe7717cdaba5950842e5f6f8c78e7589c89bd2d5a99095bec4cba20c8",
       "id": "tag:4c80ef026061418abb1a4c9c94",
       "name": "نتایج دکتری بدون آزمون دانشگاه آزاد ۱۴۰۱",
       "output_path": "tags/4c80ef026061418abb1a4c9c94.md",
@@ -306,14 +306,14 @@
       "source_uri": "/hashtags/%d8%a7%d8%b9%d9%84%d8%a7%d9%85_%d9%86%d8%aa%d8%a7%db%8c%d8%ac_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
     },
     {
-      "body_sha256": "85f23759a7e032751a174180e01f72793526dde7e49fa19ef55287e8cb667c75",
+      "body_sha256": "14fb1d4614f51c043714eaf27a922585f9f21ab7d40485f0a9bc43ddd28ad0f3",
       "id": "tag:681fab4bb11e8f24eef0276b7c",
       "name": "انتخاب رشته دکتری دانشگاه آزاد 1401",
       "output_path": "tags/681fab4bb11e8f24eef0276b7c.md",
       "source_uri": "/hashtags/%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8_%d8%b1%d8%b4%d8%aa%d9%87_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%d8%af%d8%a7%d9%86%d8%b4%da%af%d8%a7%d9%87_%d8%a2%d8%b2%d8%a7%d8%af_1401/"
     },
     {
-      "body_sha256": "c3c5ce2c3dc5d4adc9b0db737f983fb914db41e9a3ea0fb144f42931395059c9",
+      "body_sha256": "a257d3e9b3a2f48c1763793bfbe8b2eb8414c9dbf68ad09adcf6fd53f96f360c",
       "id": "tag:6ac3148476c9ec4a79899fee0a",
       "name": "نتایج انتخاب رشته دکتری ۱۴۰۱",
       "output_path": "tags/6ac3148476c9ec4a79899fee0a.md",
@@ -341,7 +341,7 @@
       "source_uri": "/hashtags/%d8%af%d9%81%d8%aa%d8%b1%da%86%d9%87_%d8%ab%d8%a8%d8%aa_%d9%86%d8%a7%d9%85_%d8%a2%d8%b2%d9%85%d9%88%d9%86_%d8%af%da%a9%d8%aa%d8%b1%db%8c_%db%b1%db%b4%db%b0%db%b2/"
     },
     {
-      "body_sha256": "11004f8908e7c9b6ee062b8581b62946314dedc4365a8b20d21de842321cb73e",
+      "body_sha256": "baf39a090d696a34ff4baaea1ce7e83a43c7598dde55381b0473996c1a76dc83",
       "id": "tag:76e569a7b755062f041b8f39aa",
       "name": "زمان انتخاب رشته دکتری آزاد ۱۴۰۱",
       "output_path": "tags/76e569a7b755062f041b8f39aa.md",
