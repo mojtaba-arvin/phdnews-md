@@ -2,7 +2,7 @@
 
 ## Current snapshot — 2026-12-27 (main base 09b9879232cd786f2d8bc7d374c44dfc0872a515)
 
-> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the earlier 2026-12-27 snapshot below without rewriting historical checkpoints. PR #459 is the active documentation/Roadmap change; it does not change canonical records or migration evidence.
+> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the earlier 2026-12-27 snapshot below without rewriting historical checkpoints. PR #461 is the active documentation/Roadmap change; original PR #459 was closed as superseded after its commit-message policy failure; it does not change canonical records or migration evidence.
 
 ### Canonical database and acceptance evidence
 
@@ -19,8 +19,8 @@
 - Default branch `main`: `09b9879232cd786f2d8bc7d374c44dfc0872a515`.
 - Open non-PR Issues: #458 (documentation/Roadmap work), #392 (deferred warm incremental measurement), and #291 (machine-maintained pending-work state). PR #459 is the active pull request linked to Issue #458.
 - Issue #451 and Issue #455 are closed. PR #452 and PR #456 are closed without merge; PR #460 is merged.
-- PR #459 targets `main` from `docs/issue-458-align-project-docs-and-roadmap`, head `937526f47bf3602bc614756a95e393c01d041964`, based on the older main SHA `da8c972b1acec39fe8a98816ac4ae483ae776bab`. It has a conflicting generated acceptance-report change; the current main report at 1,091 tests must be retained and the documentation regression suite rerun on the final head.
-- The latest main preview-reconstruction failure was caused by PR #459 retaining the stale base SHA; it is not evidence that the stale-base guard should be weakened. Update the PR branch and re-run preview validation.
+- PR #461 targets main from docs/issue-458-align-project-docs-and-roadmap-recovery-1, head 91c250e1c68d294b77bb0e366c4c056eb295ca9b, based directly on main SHA 09b9879232cd786f2d8bc7d374c44dfc0872a515. Original PR #459 was closed as superseded because its branch contained two commit subjects rejected by the repository commit policy; its history was not rewritten. The replacement branch contains the seven intended documentation/test files and retains the current main acceptance report pending canonical regeneration.
+- The stale-base preview reconstruction was repaired by updating the original branch with the current main ancestry; preview validation and the follow-on Pages workflow both succeeded on the current main base. PR #461 must still pass the full canonical database workflow and repository policy checks on its final head.
 
 ### Branch inventory and lifecycle
 
@@ -29,8 +29,9 @@
 - `chore/issue-451-bootstrap-gateway-refresh` — unprotected, no unique commits relative to main, no open PR; terminal candidate for guarded deletion after linked-work and workflow checks.
 - `chore/issue-451` — unprotected branch at `fd6db5b36cda46c8561bb90297b8312eb59c4ddc`; contains 28 useful Bootstrap-managed changes from the v1.1.3 source used by closed PR #452. Preserve until the v1.1.4 replacement path is available and the changed-file set is reconciled.
 - `fix/issue-455-tolerate-empty-recovery-output` — unprotected branch at `62d963a20948fb5f3623082793aa594a34aed5f4`; superseded by merged PR #460. Verify every changed path against the merge tree before guarded deletion.
-- `docs/issue-457-align-project-docs-and-roadmap` — branch from closed PR #457; its documentation work was transferred to the replacement PR #459. Preserve until PR #459 is merged and path/blob equivalence is verified.
-- `docs/issue-458-align-project-docs-and-roadmap` — active PR #459 branch; retain through merge, then complete branch lifecycle and read-back.
+- docs/issue-457-align-project-docs-and-roadmap — branch from closed PR #457; its commit history is an ancestor of the replacement documentation work. Preserve until PR #461 is merged and path/blob equivalence is verified.
+- docs/issue-458-align-project-docs-and-roadmap — original PR #459 branch, now closed as superseded after commit-policy failure; its content is preserved in the recovery PR. Retain until PR #461 merges, then verify exact path/blob equivalence before guarded deletion.
+- docs/issue-458-align-project-docs-and-roadmap-recovery-1 — active PR #461 branch based on current main; retain through merge, then complete branch lifecycle and read-back.
 - The generated Issue #291 state must be refreshed by its workflow after terminal branch dispositions; do not edit its JSON body directly.
 
 ### Shared baseline dependency
@@ -39,7 +40,7 @@ Bootstrap v1.1.4 is published as an immutable release. The configured Gateway co
 
 ### Operational conclusion
 
-The canonical database and consumer contracts are implemented and pass their committed acceptance gates with the documented source exception. The remaining product evidence gate is Issue #392; Issue #427 remains an accepted source limitation. PR #459 is the active independent documentation task. The protected `database-channels` branch is intentionally retained. Branch cleanup is pending Gateway write-permission qualification; the configured App installation currently exposes only `metadata:read` and `contents:read`, insufficient for GH-005 guarded deletion or GH-020 PR-branch update. This snapshot does not claim that source rights, privacy, author identity, performance, or downstream production-service questions are resolved.
+The canonical database and consumer contracts are implemented and pass their committed acceptance gates with the documented source exception. The remaining product evidence gate is Issue #392; Issue #427 remains an accepted source limitation. PR #461 is the active independent documentation task. The protected `database-channels` branch is intentionally retained. Branch cleanup is pending Gateway write-permission qualification; the configured App installation currently exposes only `metadata:read` and `contents:read`, insufficient for GH-005 guarded deletion or GH-020 PR-branch update. This snapshot does not claim that source rights, privacy, author identity, performance, or downstream production-service questions are resolved.
 
 **Goal:** Replace the current extraction-shaped record tree with a curated, renderer-independent Markdown database. Gatsby is not a target runtime or compatibility requirement.
 
