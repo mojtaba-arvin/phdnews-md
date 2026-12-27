@@ -2,13 +2,13 @@
 
 ## Current snapshot — 2026-12-27 (main base da8c972b1acec39fe8a98816ac4ae483ae776bab)
 
-> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the 2026-12-26 snapshot below without rewriting historical checkpoints. The documentation-only work in Issue #457 does not alter canonical records or migration evidence.
+> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the 2026-12-26 snapshot below without rewriting historical checkpoints. The documentation-only work in Issue #458 / PR #459 does not alter canonical records or migration evidence.
 
 ### Canonical database and acceptance evidence
 
 - The canonical source remains database/records/ and database/relationships/. The top-level content/ and relationships/ trees remain preserved migration/extraction evidence.
 - The accepted baseline contains **1,043 typed records**: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms. All 80 canonical media assets use schema v2; local build inputs and historical source paths remain in the noncanonical migration manifest.
-- The committed acceptance report at this base SHA records **1,086 tests**, zero canonical schema errors, zero dangling references, and zero body-link errors. Its overall status is passed_with_documented_exceptions. Issue #457 adds four documentation regression tests; the canonical-database workflow must regenerate the report against the PR head, so the report remains the authority for the post-change test count.
+- The committed acceptance report at this base SHA records **1,086 tests**, zero canonical schema errors, zero dangling references, and zero body-link errors. Its overall status is passed_with_documented_exceptions. Issue #458 adds four documentation regression tests; the canonical-database workflow must regenerate the report against the PR head, so the report remains the authority for the post-change test count.
 - W3 database operations and W4 read-only consumer/release contracts are implemented. Content writes are issue-linked and expected-SHA-bound; consumer reads are pinned and read-only.
 - Issue #427 is closed with an accepted unresolved author-identity exception. The pinned source projection exposes author.node.name but no verified stable numeric identity. Name-based joins and guessed IDs remain prohibited.
 - Issue #392 remains deferred and non-blocking at **0/20** qualifying warm incremental Pages samples. The 60-second p95 objective is evaluated only from genuine cache-hit incremental deployments; cold builds, synthetic commits, and no-op deployments do not count.
@@ -16,10 +16,10 @@
 ### Exact live GitHub state
 
 - Default branch main: da8c972b1acec39fe8a98816ac4ae483ae776bab.
-- Open Issues at this snapshot: #451 (shared Bootstrap update), #455 (preview recovery), #457 (this documentation task), and #291 (machine-maintained pending-work state). Issue #392 is deferred; #427 is closed with an accepted exception.
+- Open Issues at this snapshot: #451 (shared Bootstrap update), #455 (preview recovery), #458 (this documentation task), and #291 (machine-maintained pending-work state). Issue #392 is deferred; #427 is closed with an accepted exception.
 - Open PR #452 is linked to Issue #451. Its branch chore/issue-451 is behind main, and its name does not satisfy the destination branch validator. It contains useful baseline-update changes; preserve them until a valid replacement update is merged.
 - Open PR #456 is linked to Issue #455. Its head is 62d963a20948fb5f3623082793aa594a34aed5f4. Automated checks are green and native auto-merge is enabled, but GitHub reports the PR as blocked by the repository's independent-approval rule. Do not bypass the rule.
-- Issue #291 is generated state, not a manually maintained checklist. Its latest payload records active Issues #451, #455, and #457; it reports the #451 claim as ambiguous and the #455/#457 claims as matched. Do not edit its generated JSON directly.
+- Issue #291 is generated state, not a manually maintained checklist. Its latest payload (generated 2026-12-27T14:15:39Z) records active Issues #451, #455, and #458; its open-PR inventory still lists PR #457 even though that PR has since been closed. The #451 claim is ambiguous and the #455/#458 claims are matched. The state workflow must refresh this stale PR inventory; do not edit its generated JSON directly.
 
 ### Branch inventory and lifecycle
 
@@ -28,7 +28,8 @@
 - chore/issue-451-bootstrap-gateway-refresh — unprotected branch at the same SHA as main, with no unique tree changes or PR. It is stale, but cleanup must wait until Issue #451 is closed and its lifecycle disposition is recorded.
 - chore/issue-451 — unprotected branch at fd6db5b36cda46c8561bb90297b8312eb59c4ddc, currently used by PR #452. Preserve until the v1.1.4 Template Update replacement has retained all useful changes.
 - fix/issue-455-tolerate-empty-recovery-output — unprotected branch at 62d963a20948fb5f3623082793aa594a34aed5f4; retain until PR #456 merges or receives an explicit terminal disposition.
-- docs/issue-457-align-project-docs-and-roadmap — documentation work branch created from the exact main base above; retain through its PR, then clean up through the normal branch lifecycle.
+- docs/issue-457-align-project-docs-and-roadmap — branch from closed PR #457, retained as the exact source of the replacement branch; it has no unique changes and should be deleted after PR #459 merges.
+- docs/issue-458-align-project-docs-and-roadmap — active documentation branch for PR #459, created from the same commit; retain through merge, then delete through the normal branch lifecycle.
 
 ### Shared baseline dependency
 

@@ -279,7 +279,7 @@ Do not duplicate existing Issues. The current known items are:
 - **Issue #455 / PR #456 — preview recovery:** automated checks are green and native auto-merge is enabled, but the repository's independent-approval rule currently blocks merge. Do not bypass the rule.
 - **Issue #451 / PR #452 — shared baseline update:** existing Bootstrap update is stale and its branch name does not satisfy the destination validator; preserve its useful changes and replace it through the qualified Template Update path after the Gateway compatibility source is reconciled.
 - **Issue #291:** machine-maintained pending-work state. Do not edit the generated payload manually.
-- **Issue #457:** this documentation alignment work; it does not change canonical records or migration evidence.
+- **Issue #458 / PR #459:** this documentation alignment work; it does not change canonical records or migration evidence.
 
 ## 18. Release and Distribution
 
@@ -300,7 +300,7 @@ Do not duplicate existing Issues. The current known items are:
 | Warm incremental performance baseline absent. | Medium / Medium | Collect natural cache-hit deployments; do not synthesize samples. | Operations owner OPEN | Issue #392 at 0/20. |
 | Downstream production availability/SLO not documented. | Medium / Medium | Define consumer ownership, monitoring, and SLO before production claims. | Consumer owner OPEN | No repository-wide SLA evidence. |
 | GitHub Actions/API availability and quotas. | Medium / Medium | Idempotent retries, exact-SHA binding, immutable artifacts, documented fallbacks. | Repository maintainers | Workflow/API failures and rate limits. |
-| Documentation drift. | Low / Medium | Documentation regression tests and acceptance-report links. | Repository maintainers | Issue #457 and docs checks. |
+| Documentation drift. | Low / Medium | Documentation regression tests and acceptance-report links. | Repository maintainers | Issue #458 / PR #459 and docs checks. |
 
 ## 20. Success Metrics and Product Validation
 
@@ -338,4 +338,4 @@ Do not duplicate existing Issues. The current known items are:
 
 | Date | Version | Change | Evidence / decision |
 |---|---|---|---|
-| 2026-12-27 | 1.0 | Initial evidence-grounded execution specification. | Issue #457; repository README, contracts, acceptance report, and work plan. |
+| 2026-12-27 | 1.0 | Initial evidence-grounded execution specification. | Issue #458 / PR #459; repository README, contracts, acceptance report, and work plan. |
