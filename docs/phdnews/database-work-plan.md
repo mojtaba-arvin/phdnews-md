@@ -1,43 +1,45 @@
 # Clean Markdown database implementation work plan
 
-## Current snapshot — 2026-12-27 (main base da8c972b1acec39fe8a98816ac4ae483ae776bab)
+## Current snapshot — 2026-12-27 (main base 09b9879232cd786f2d8bc7d374c44dfc0872a515)
 
-> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the 2026-12-26 snapshot below without rewriting historical checkpoints. The documentation-only work in Issue #458 / PR #459 does not alter canonical records or migration evidence.
+> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the earlier 2026-12-27 snapshot below without rewriting historical checkpoints. PR #459 is the active documentation/Roadmap change; it does not change canonical records or migration evidence.
 
 ### Canonical database and acceptance evidence
 
-- The canonical source remains database/records/ and database/relationships/. The top-level content/ and relationships/ trees remain preserved migration/extraction evidence.
+- The canonical source remains `database/records/` and `database/relationships/`. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence.
 - The accepted baseline contains **1,043 typed records**: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms. All 80 canonical media assets use schema v2; local build inputs and historical source paths remain in the noncanonical migration manifest.
-- The committed acceptance report at this base SHA records **1,086 tests**, zero canonical schema errors, zero dangling references, and zero body-link errors. Its overall status is passed_with_documented_exceptions. Issue #458 adds four documentation regression tests; the canonical-database workflow must regenerate the report against the PR head, so the report remains the authority for the post-change test count.
+- The committed acceptance report at this base SHA records **1,091 tests**, zero canonical schema errors, zero dangling references, and zero body-link errors. Its overall status remains `passed_with_documented_exceptions`.
 - W3 database operations and W4 read-only consumer/release contracts are implemented. Content writes are issue-linked and expected-SHA-bound; consumer reads are pinned and read-only.
-- Issue #427 is closed with an accepted unresolved author-identity exception. The pinned source projection exposes author.node.name but no verified stable numeric identity. Name-based joins and guessed IDs remain prohibited.
+- Issue #427 is closed with an accepted unresolved author-identity exception. The pinned source projection exposes `author.node.name` but no verified stable numeric identity. Name-based joins and guessed IDs remain prohibited.
 - Issue #392 remains deferred and non-blocking at **0/20** qualifying warm incremental Pages samples. The 60-second p95 objective is evaluated only from genuine cache-hit incremental deployments; cold builds, synthetic commits, and no-op deployments do not count.
+- PR #460 merged the preview-recovery correction at this base SHA. Empty optional report output no longer causes a secondary JSON decode failure; malformed non-empty evidence and stale-base PR reconstruction remain fail-closed.
 
 ### Exact live GitHub state
 
-- Default branch main: da8c972b1acec39fe8a98816ac4ae483ae776bab.
-- Open Issues at this snapshot: #451 (shared Bootstrap update), #455 (preview recovery), #458 (this documentation task), and #291 (machine-maintained pending-work state). Issue #392 is deferred; #427 is closed with an accepted exception.
-- Open PR #452 is linked to Issue #451. Its branch chore/issue-451 is behind main, and its name does not satisfy the destination branch validator. It contains useful baseline-update changes; preserve them until a valid replacement update is merged.
-- Open PR #456 is linked to Issue #455. Its head is 62d963a20948fb5f3623082793aa594a34aed5f4. Automated checks are green and native auto-merge is enabled, but GitHub reports the PR as blocked by the repository's independent-approval rule. Do not bypass the rule.
-- Issue #291 is generated state, not a manually maintained checklist. Its latest payload (generated 2026-12-27T14:15:39Z) records active Issues #451, #455, and #458; its open-PR inventory still lists PR #457 even though that PR has since been closed. The #451 claim is ambiguous and the #455/#458 claims are matched. The state workflow must refresh this stale PR inventory; do not edit its generated JSON directly.
+- Default branch `main`: `09b9879232cd786f2d8bc7d374c44dfc0872a515`.
+- Open non-PR Issues: #458 (documentation/Roadmap work), #392 (deferred warm incremental measurement), and #291 (machine-maintained pending-work state). PR #459 is the active pull request linked to Issue #458.
+- Issue #451 and Issue #455 are closed. PR #452 and PR #456 are closed without merge; PR #460 is merged.
+- PR #459 targets `main` from `docs/issue-458-align-project-docs-and-roadmap`, head `937526f47bf3602bc614756a95e393c01d041964`, based on the older main SHA `da8c972b1acec39fe8a98816ac4ae483ae776bab`. It has a conflicting generated acceptance-report change; the current main report at 1,091 tests must be retained and the documentation regression suite rerun on the final head.
+- The latest main preview-reconstruction failure was caused by PR #459 retaining the stale base SHA; it is not evidence that the stale-base guard should be weakened. Update the PR branch and re-run preview validation.
 
 ### Branch inventory and lifecycle
 
-- main — default branch at da8c972b1acec39fe8a98816ac4ae483ae776bab; retain.
-- database-channels — protected branch at 59bc8507947f6ab3e74567b65cb6201cd8050ec7. It contains the preview channel pointer and is operational release state, not a development branch. Retain.
-- chore/issue-451-bootstrap-gateway-refresh — unprotected branch at the same SHA as main, with no unique tree changes or PR. It is stale, but cleanup must wait until Issue #451 is closed and its lifecycle disposition is recorded.
-- chore/issue-451 — unprotected branch at fd6db5b36cda46c8561bb90297b8312eb59c4ddc, currently used by PR #452. Preserve until the v1.1.4 Template Update replacement has retained all useful changes.
-- fix/issue-455-tolerate-empty-recovery-output — unprotected branch at 62d963a20948fb5f3623082793aa594a34aed5f4; retain until PR #456 merges or receives an explicit terminal disposition.
-- docs/issue-457-align-project-docs-and-roadmap — branch from closed PR #457, retained as the exact source of the replacement branch; it has no unique changes and should be deleted after PR #459 merges.
-- docs/issue-458-align-project-docs-and-roadmap — active documentation branch for PR #459, created from the same commit; retain through merge, then delete through the normal branch lifecycle.
+- `main` — default branch at `09b9879232cd786f2d8bc7d374c44dfc0872a515`; retain.
+- `database-channels` — protected release-channel pointer at `59bc8507947f6ab3e74567b65cb6201cd8050ec7`; retain as operational state.
+- `chore/issue-451-bootstrap-gateway-refresh` — unprotected, no unique commits relative to main, no open PR; terminal candidate for guarded deletion after linked-work and workflow checks.
+- `chore/issue-451` — unprotected branch at `fd6db5b36cda46c8561bb90297b8312eb59c4ddc`; contains 28 useful Bootstrap-managed changes from the v1.1.3 source used by closed PR #452. Preserve until the v1.1.4 replacement path is available and the changed-file set is reconciled.
+- `fix/issue-455-tolerate-empty-recovery-output` — unprotected branch at `62d963a20948fb5f3623082793aa594a34aed5f4`; superseded by merged PR #460. Verify every changed path against the merge tree before guarded deletion.
+- `docs/issue-457-align-project-docs-and-roadmap` — branch from closed PR #457; its documentation work was transferred to the replacement PR #459. Preserve until PR #459 is merged and path/blob equivalence is verified.
+- `docs/issue-458-align-project-docs-and-roadmap` — active PR #459 branch; retain through merge, then complete branch lifecycle and read-back.
+- The generated Issue #291 state must be refreshed by its workflow after terminal branch dispositions; do not edit its JSON body directly.
 
 ### Shared baseline dependency
 
-Bootstrap v1.1.4 is published as an immutable release. The current Gateway GH-021 capability catalog still identifies the Bootstrap v1.1.3 release as its primary Template Update source; the Gateway compatibility reconciler must qualify v1.1.4 before the target repository applies the new template. Do not bypass the pinned source/capability contract or reuse the stale PR #452 branch name.
+Bootstrap v1.1.4 is published as an immutable release. The configured Gateway consumer pin remains v0.3.3, and its executable GH-021 Template Update source contract still names the v1.1.3 commit `944e2a687ca46dd47eab3f801056e1f9c04024bc`. The v1.1.4 source commit is `b4832535dfa02725f0585025fc3cc428d3c0d104`; it is not accepted by the currently pinned GH-021 source contract. Do not send an unqualified Preview or copy files manually. Reconcile/upgrade the Gateway contract first, then create a fresh issue-linked v1.1.4 update PR while preserving the useful v1.1.3 branch changes.
 
 ### Operational conclusion
 
-The canonical database and consumer contracts are implemented and pass their committed acceptance gates with the documented source exception. The remaining product evidence gate is Issue #392; Issue #427 remains an accepted source limitation. PR #456 is an independent repository-automation fix awaiting the repository's required approval. The protected database-channels branch is intentionally retained. This snapshot does not claim that all source rights, privacy, author identity, performance, or downstream production-service questions are resolved.
+The canonical database and consumer contracts are implemented and pass their committed acceptance gates with the documented source exception. The remaining product evidence gate is Issue #392; Issue #427 remains an accepted source limitation. PR #459 is the active independent documentation task. The protected `database-channels` branch is intentionally retained. Branch cleanup is pending Gateway write-permission qualification; the configured App installation currently exposes only `metadata:read` and `contents:read`, insufficient for GH-005 guarded deletion or GH-020 PR-branch update. This snapshot does not claim that source rights, privacy, author identity, performance, or downstream production-service questions are resolved.
 
 **Goal:** Replace the current extraction-shaped record tree with a curated, renderer-independent Markdown database. Gatsby is not a target runtime or compatibility requirement.
 
