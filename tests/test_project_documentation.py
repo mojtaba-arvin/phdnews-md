@@ -43,7 +43,7 @@ class ProjectDocumentationTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("Current snapshot — 2026-12-27", work_plan)
-        self.assertIn("da8c972b1acec39fe8a98816ac4ae483ae776bab", work_plan)
+        self.assertIn("09b9879232cd786f2d8bc7d374c44dfc0872a515", work_plan)
         self.assertIn("Issue #392", work_plan)
         self.assertIn("Issue #427", work_plan)
 
