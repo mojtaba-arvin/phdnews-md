@@ -723,20 +723,12 @@ jobs:
             echo "- Renderer: $RENDERER_VERSION"
             echo "- Incremental cache hit: $CACHE_RESULT"
             echo "- Renderer active time: $RENDER_DURATION_MS ms"
-            if [[ -f "$RENDER_RESULT" || -f "$RECOVERY_RESULT" ]]; then
-              python3 - "$RENDER_RESULT" "$RECOVERY_RESULT" "$PR_NUMBER" <<'PY'
-          import json, os, sys
+            python3 - "$RENDER_RESULT" "$RECOVERY_RESULT" "$PR_NUMBER" <<'PY'
+          import sys
+          from pathlib import Path
+          from scripts.phdnews_preview_rebuild_all_prs import preview_report_metrics
           render_path, recovery_path, pr_number = sys.argv[1:]
-          result = {}
-          if os.path.isfile(render_path):
-              result = json.load(open(render_path, encoding="utf-8"))
-          elif os.path.isfile(recovery_path):
-              recovery = json.load(open(recovery_path, encoding="utf-8"))
-              current = next(
-                  (item for item in recovery.get("rebuilt_prs", []) if item.get("number") == int(pr_number)),
-                  {},
-              )
-              result = current.get("render_metrics") or {}
+          result = preview_report_metrics(Path(render_path), Path(recovery_path), int(pr_number))
           for key, label in (
               ("build_mode", "Build mode"),
               ("rendered_pages", "Pages rendered"),
@@ -746,7 +738,6 @@ jobs:
               if key in result:
                   print(f"- {label}: {result[key]}")
           PY
-            fi
             if [[ "$PREVIEW_URL" == "removed" ]]; then
               echo "- Preview lifecycle: closed/merged; preview path removed"
             elif [[ -n "$PREVIEW_URL" ]]; then
