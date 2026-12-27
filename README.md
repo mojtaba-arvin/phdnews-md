@@ -10,7 +10,7 @@ The canonical database is populated under [database/records](database/records/) 
 
 Remaining product evidence gates are the accepted author-identity source exception tracked by [Issue #427](https://github.com/mojtaba-arvin/phdnews-md/issues/427) and the non-blocking 20-sample warm incremental Pages measurement tracked by [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392). The pinned source projection exposes an author name but no verified stable numeric identity; name-based joins and guessed IDs remain prohibited. Issue #392 remains at 0/20 qualifying samples; only genuine cache-hit incremental deployments count, not cold, synthetic, or no-op runs.
 
-The preview-recovery fix for [Issue #455 / PR #456](https://github.com/mojtaba-arvin/phdnews-md/pull/456) has green automated checks and native auto-merge enabled, but the repository's independent-approval rule remains authoritative; no protection bypass is used.
+The preview-recovery fix tracked by [Issue #455](https://github.com/mojtaba-arvin/phdnews-md/issues/455) was merged through [PR #460](https://github.com/mojtaba-arvin/phdnews-md/pull/460). The fix tolerates absent or empty optional metrics output while preserving fail-closed handling for malformed non-empty evidence and stale-base PR reconstruction.
 
 See the [project positioning](docs/project-positioning.md), [execution specification](docs/EXECUTION-SPECIFICATION.md), [database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
 
