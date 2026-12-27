@@ -6,12 +6,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ProjectDocumentationTests(unittest.TestCase):
-    def test_readme_describes_phdnews_without_bootstrap_initializer_copy(self):
+    def test_readme_preserves_template_consumer_contract_and_phdnews_identity(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("PhDNews Markdown Database", readme)
         self.assertIn("renderer-independent", readme)
-        self.assertNotIn("Use this template to create a repository", readme)
-        self.assertNotIn("Organization Projects v2", readme)
+        self.assertIn("Use this template to create a repository with the managed baseline.", readme)
+        self.assertIn("The standard Gateway path supports both Personal and Organization-owned destinations.", readme)
+        self.assertIn("Applying requires destination Contents:write, Workflows:write, Issues:write, and Pull requests:write.", readme)
+        self.assertIn("### Propose a shared baseline update", readme)
 
     def test_project_positioning_describes_phdnews_not_bootstrap(self):
         positioning = (ROOT / "docs" / "project-positioning.md").read_text(
