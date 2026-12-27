@@ -2,120 +2,90 @@
 
 A renderer-independent, Git-native Markdown database for PhDNews.
 
-**The database is the product. A website framework or build system is only a consumer.** Gatsby is not a required runtime. Future consumers may include Fastfeed/Astra or other renderers without changing the canonical data model.
+**The database is the product. A website framework or build system is only a consumer.** Gatsby is not a required runtime. Fastfeed, Astra, or another renderer may consume an exact database snapshot without changing the canonical data model.
 
 ## Current status
 
-The canonical database is populated under [`database/records/`](database/records/) and [`database/relationships/`](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,086 passing repository tests, zero schema errors, zero dangling references, and one accepted documented migration exception. Media assets use schema v2: canonical records contain no local filesystem locators; local build inputs and exact historical source paths are held in the noncanonical `migration/manifests/media-asset-build-inputs.json` manifest. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence; they are not the canonical source of truth. W3 database operations (schema-driven writes, optimistic concurrency, and issue-linked PR transport) and W4 pinned consumer/release contracts are complete. Remaining follow-ups are the accepted author-identity source exception (#427) and the non-blocking 20-sample warm incremental Pages measurement (#392); see the [database work plan](docs/phdnews/database-work-plan.md).
+The canonical database lives in [database/records](database/records/) and [database/relationships](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), including 80 media assets and 268 taxonomy terms. The latest committed [acceptance report](migration/reports/database-acceptance.json) is authoritative for the exact test count and validation evidence. At the current baseline it records zero schema errors, zero dangling references, and zero body-link errors, with overall status **passed with documented exceptions**.
 
-See the [clean database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
+The accepted author-identity exception tracked by [Issue #427](https://github.com/mojtaba-arvin/phdnews-md/issues/427) remains unresolved at the source boundary: the pinned source projection exposes an author name but not a verified stable numeric identity. Name-based joins and guessed IDs are prohibited. The non-blocking Pages performance gate [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392) remains at 0/20 qualifying warm incremental samples; only genuine cache-hit incremental deployments count, and synthetic/no-op runs must not be manufactured.
+
+W3 database operations and W4 read-only consumer/release contracts are implemented. The preview-recovery fix for [Issue #455 / PR #456](https://github.com/mojtaba-arvin/phdnews-md/pull/456) has green automated checks and native auto-merge enabled, but the repository's independent-approval rule remains authoritative; no protection bypass is used.
+
+See the [project positioning](docs/project-positioning.md), [execution specification](docs/EXECUTION-SPECIFICATION.md), [database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
 
 ## Principles
 
 - Git and structured Markdown are the canonical source of truth.
-- YAML 1.2 frontmatter carries stable identity, typed metadata, references, and provenance.
+- YAML 1.2 frontmatter carries stable identity, typed metadata, references, lifecycle state, and provenance.
 - Markdown bodies contain editorial prose and renderer-neutral declarative blocks.
 - Stable IDs, not titles, slugs, URLs, or legacy keys, identify records.
-- Relationships are explicit and validated.
+- Relationships are explicit and validated against the expected record type.
 - Migration evidence is preserved separately from curated canonical records.
 - Generated indexes and exports are deterministic projections of a pinned commit.
 - Renderers consume an exact database SHA; they do not define or mutate the canonical model.
+- Unknown source values remain explicit; they are not inferred from names or presentation fields.
 
 ## Repository areas
 
 | Path | Responsibility |
 |---|---|
-| `database/` | Canonical source of truth for supported record families, typed relationships, and contracts |
-| `content/`, `relationships/` | Existing migration/extraction outputs pending reconciliation |
-| `migration/` | Extraction evidence, mappings, reconciliation, exceptions, and reports |
-| `schemas/` | Versioned record and relationship schemas |
-| `scripts/`, `tools/` | Importers, parsers, validators, and projections |
-| `generated/` | Reproducible derived indexes and exports |
-| `tests/` | Unit, integration, and conformance tests |
+| database/ | Canonical records, typed relationships, entity model, and storage contract |
+| content/, relationships/ | Preserved migration/extraction outputs; not the canonical source |
+| migration/ | Source inventories, mappings, reconciliation, exceptions, and acceptance reports |
+| schemas/ | Versioned record and relationship schemas |
+| scripts/, tools/ | Importers, parsers, validators, authoring commands, and projections |
+| generated/ | Reproducible derived indexes and exports |
+| tests/ | Unit, integration, and conformance tests |
+| docs/phdnews/ | Consumer, write, release, and operational contracts |
+
+## Product and engineering contracts
+
+- [Project positioning](docs/project-positioning.md) explains the product boundary and evidence-backed value proposition.
+- [Execution specification](docs/EXECUTION-SPECIFICATION.md) records functional requirements, non-functional gates, risks, and open decisions.
+- [Consumer contract v1](docs/phdnews/consumer-contract-v1.md) defines the pinned, read-only consumer boundary.
+- [Database release contract v1](docs/phdnews/database-release-contract-v1.md) defines immutable snapshots and release verification.
+- [Content write operations](docs/phdnews/content-write-operations.md) and the [content request auto-merge lifecycle](docs/phdnews/content-request-auto-merge-lifecycle.md) define issue-linked writes.
+- [Database work plan](docs/phdnews/database-work-plan.md) records implementation milestones and operational evidence.
 
 ## GitHub automation and agent guidance
 
-The public Agent Skill catalog is maintained at [`.agents/skills/README.md`](.agents/skills/README.md). Read [Gateway operation routing](docs/gateway-operation-routing.md) before privileged repository administration; routine GitHub collaboration should use the connected GitHub integration when it supports the exact action.
+The repository-specific Agent Skill catalog is maintained in [.agents/skills/README.md](.agents/skills/README.md). Read [Gateway operation routing](docs/gateway-operation-routing.md) before privileged repository administration. Gateway is an optional authorized control plane for repository operations; it is not a runtime dependency of the canonical database or read-only consumer contract.
 
-Use this template to create a repository with the managed baseline. The initializer binds trusted identity to the numeric GitHub user ID; no Organization is required for a personal repository. Template enabled is a prerequisite before adopters can use it. Organization Projects v2 (GH-018) is an optional organization capability, not a prerequisite for personal repositories.
+Canonical content changes use the issue-linked content-write-v1 workflow and a reviewable pull request. The workflow pins the expected base SHA, validates schema and references, and creates an isolated branch/PR. A separate lifecycle workflow enables native auto-merge only after the exact validated PR head has all required checks; the source Issue is closed only after the merge SHA is read back and a terminal success result is posted. Direct writes to main are not part of this workflow.
 
-The standard Gateway path supports both Personal and Organization-owned destinations. Keep any emergency/developer fallback explicitly separate from the standard Gateway path and subject to the target repository's permissions and governance.
+This repository is an existing Bootstrap consumer. For shared-baseline maintenance, use the existing-consumer Template Update route documented in [Gateway operation routing](docs/gateway-operation-routing.md), with an immutable, qualified source and a read-only Preview before Apply. Do not use the initial-adoption route for this schema-v2 consumer. Generated branches must satisfy the destination repository's branch-name validator.
 
-### Propose a shared baseline update
-
-Use the connected Gateway contract for shared baseline changes. Preview is read-only and returns the deterministic plan digest and destination base SHA. Apply must reuse those exact values and the deterministic idempotency key returned by Preview; it must also inspect an existing PR before creating another one. Applying requires destination Contents:write, Workflows:write, Issues:write, and Pull requests:write.
-
-Bootstrap adoption uses the registered operation:
-
-```json
-{
-  "operation": "bootstrap.adoption",
-  "destination_repository": "OWNER/REPOSITORY"
-}
-```
-
-For an existing adopter, request Preview:
-
-```json
-{
-  "operation": "template_update_preview",
-  "destination_repository": "OWNER/REPOSITORY",
-  "destination_base_sha": "FULL_BASE_SHA"
-}
-```
-
-Apply only the plan returned by Preview:
-
-```json
-{
-  "operation": "template_update_apply",
-  "destination_repository": "OWNER/REPOSITORY",
-  "destination_base_sha": "FULL_BASE_SHA",
-  "plan_digest": "EXACT_PLAN_DIGEST_FROM_PREVIEW",
-  "idempotency_key": "EXACT_IDEMPOTENCY_KEY_FROM_PREVIEW",
-  "existing_pr": "INSPECT_BEFORE_CREATE"
-}
-```
+The protected database-channels branch contains release-channel pointers and is an operational branch, not disposable development work. It must not be deleted as part of feature-branch cleanup.
 
 ## Development and validation
 
-Python 3 is required. Install test dependencies from `requirements-test.txt`.
+Python 3 is required. Install test dependencies from requirements-test.txt.
 
-```bash
-make test
-```
+    make test
+    make database-check
+    make content-validate
+    make extraction-content-validate
 
-Canonical record search reads only `database/records/` and `database/relationships/`. It searches frontmatter and Markdown bodies case-insensitively, supports a record-type filter, and returns stable ID-ordered pages:
+Canonical record search reads only database/records and database/relationships. It searches frontmatter and Markdown bodies case-insensitively, supports a record-type filter, and returns stable ID-ordered pages:
 
-```bash
-python3 scripts/phdnews_content.py search "research methods" --type article --page 1 --page-size 50
-```
+    python3 scripts/phdnews_content.py search "research methods" --type article --page 1 --page-size 50
 
-Search pagination is bounded to 1–100 records per page. The command does not search the extraction trees under `content/` or `relationships/`.
+Search pagination is bounded to 1–100 records per page. The command does not search the extraction trees under content/ or relationships/.
 
 Canonical snapshot export requires the exact checked-out Git commit SHA. It validates the clean database, includes both records and typed relationships, and emits deterministic JSON with schema/body-grammar versions:
 
-```bash
-python3 scripts/phdnews_content.py export --source-sha "$(git rev-parse HEAD)" --output generated/exports/phdnews-database.json
-```
+    python3 scripts/phdnews_content.py export --source-sha "$(git rev-parse HEAD)" --output generated/exports/phdnews-database.json
 
-The exporter rejects a SHA that differs from the checked-out commit and never reads the extraction trees under `content/` or `relationships/`.
+The exporter rejects a SHA that differs from the checked-out commit and never reads the extraction trees under content/ or relationships/.
 
-Schema-driven content writes are available through the generic `create`/`update` commands and the issue-linked `content-write-v1` workflow. Requests pin the expected base SHA (and optionally the record digest), validate references, create an isolated branch and PR, and auto-merge only after required checks. See [Content write operations](docs/phdnews/content-write-operations.md) and [Content request auto-merge lifecycle](docs/phdnews/content-request-auto-merge-lifecycle.md).
+Useful validation targets:
 
+- **make content-validate** validates canonical database records and relationships.
+- **make database-check** runs canonical database validation and migration checks.
+- **make extraction-content-validate** validates preserved extraction trees separately.
+- **make consumer-test** runs the read-only consumer contract tests.
+- **make release-test**, **make release-build**, and **make release-verify** validate the immutable release path.
+- **make test** runs the complete repository test suite.
 
-Existing migration-output checks remain available:
-
-```bash
-make database-check
-make content-validate
-```
-
-Useful validation commands:
-
-- `make content-validate` validates canonical database records and relationships.
-- `make database-check` runs canonical database validation and migration checks.
-- `make extraction-content-validate` validates the preserved extraction trees separately.
-- `make test` runs the complete repository test suite.
-
-The consolidated evidence is recorded in [`migration/reports/database-acceptance.json`](migration/reports/database-acceptance.json); it distinguishes schema/reference validity from the remaining documented migration and consumer gates.
+The consolidated evidence is recorded in [migration/reports/database-acceptance.json](migration/reports/database-acceptance.json). It distinguishes schema/reference validity from documented source-reconciliation and consumer-performance gates.
