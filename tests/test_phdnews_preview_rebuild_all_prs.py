@@ -39,6 +39,59 @@ class RebuildAllPullRequestTests(unittest.TestCase):
 
 
 
+    def test_empty_recovery_report_returns_no_optional_metrics(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp:
+            recovery = Path(temp) / "recovery.json"
+            recovery.write_text("", encoding="utf-8")
+            self.assertEqual(rebuild.preview_report_metrics(Path(temp) / "missing.json", recovery, 12), {})
+
+    def test_recovery_report_without_matching_pr_returns_no_optional_metrics(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp:
+            recovery = Path(temp) / "recovery.json"
+            recovery.write_text(json.dumps({"rebuilt_prs": [{"number": 13, "render_metrics": {"build_mode": "full"}}]}), encoding="utf-8")
+            self.assertEqual(rebuild.preview_report_metrics(Path(temp) / "missing.json", recovery, 12), {})
+
+    def test_nonempty_malformed_recovery_report_fails_closed(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp:
+            recovery = Path(temp) / "recovery.json"
+            recovery.write_text("{not-json", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                rebuild.preview_report_metrics(Path(temp) / "missing.json", recovery, 12)
+
+    def test_valid_recovery_report_returns_matching_pr_metrics(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp:
+            recovery = Path(temp) / "recovery.json"
+            expected = {"build_mode": "full", "rendered_pages": 1069}
+            recovery.write_text(json.dumps({"rebuilt_prs": [{"number": 12, "render_metrics": expected}]}), encoding="utf-8")
+            self.assertEqual(rebuild.preview_report_metrics(Path(temp) / "missing.json", recovery, 12), expected)
+
+    def test_empty_render_report_falls_back_to_recovery_metrics(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as temp:
+            render = Path(temp) / "render.json"
+            recovery = Path(temp) / "recovery.json"
+            render.write_text("", encoding="utf-8")
+            expected = {"build_mode": "full"}
+            recovery.write_text(json.dumps({"rebuilt_prs": [{"number": 12, "render_metrics": expected}]}), encoding="utf-8")
+            self.assertEqual(rebuild.preview_report_metrics(render, recovery, 12), expected)
+
 
 class RebuildAllIntegrationTests(unittest.TestCase):
     def git(self, cwd, *args):
