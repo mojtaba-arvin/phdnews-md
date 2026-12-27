@@ -94,6 +94,42 @@ def open_same_repository_prs(repository: str, token: str) -> list[dict]:
     return sorted(result, key=lambda item: item["number"])
 
 
+def preview_report_metrics(render_path: Path, recovery_path: Path, pr_number: int) -> dict:
+    """Load optional preview metrics without hiding malformed non-empty evidence."""
+    if type(pr_number) is not int or pr_number <= 0:
+        raise RebuildError("PR number must be a positive integer")
+
+    if render_path.is_file() and render_path.stat().st_size > 0:
+        result = json.loads(render_path.read_text(encoding="utf-8"))
+        if not isinstance(result, dict):
+            raise RebuildError("PR render report must contain a JSON object")
+        return result
+
+    if recovery_path.is_file() and recovery_path.stat().st_size > 0:
+        recovery = json.loads(recovery_path.read_text(encoding="utf-8"))
+        if not isinstance(recovery, dict):
+            raise RebuildError("PR recovery report must contain a JSON object")
+        rebuilt_prs = recovery.get("rebuilt_prs", [])
+        if not isinstance(rebuilt_prs, list):
+            raise RebuildError("PR recovery report rebuilt_prs must be an array")
+        current = next(
+            (
+                item for item in rebuilt_prs
+                if isinstance(item, dict) and item.get("number") == pr_number
+            ),
+            {},
+        )
+        metrics = current.get("render_metrics") or {}
+        if not isinstance(metrics, dict):
+            raise RebuildError("PR recovery render_metrics must contain a JSON object")
+        return metrics
+
+    # Empty files are created by tee even when an earlier guarded step fails
+    # before emitting JSON. Treat them as unavailable metrics; the earlier
+    # build/recovery step remains failed and the workflow still fails closed.
+    return {}
+
+
 def rebuild_all(repository: str, token: str, repo: Path, base_sha: str, site: Path, temp_root: Path) -> dict:
     repo = repo.resolve()
     site = site.resolve()
