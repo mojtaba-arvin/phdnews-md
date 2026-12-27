@@ -111,6 +111,48 @@ The Gateway revalidates both SHAs, checks default/protected status, active rules
 
 If the Gateway reports stale SHA, protected/default branch, active ruleset, open-PR reference, linked Issue work, active workflow, missing permission, uninstalled App, untrusted actor, or visibility rejection, stop and report that exact reason. Do not retry with broader permissions or bypass controls.
 
+## GH-029 — guarded per-pull-request Auto-merge
+
+Use the central Gateway operation `rest.pull_requests.auto_merge.enable` when an exact, reviewed PR should enter GitHub's normal Auto-merge lifecycle. This is separate from repository-level Auto-merge configuration (GH-024).
+
+The target installation must grant both **Contents: write** and **Pull requests: write**. GitHub's App-backed `enablePullRequestAutoMerge` GraphQL mutation requires both permissions. Qualify the exact target with GH-022 before submitting the request; do not assume permissions from a different repository or from the human account.
+
+Request parameters are deliberately narrow:
+
+- `pull_number`: positive PR number in the exact target repository.
+- `expected_head_sha`: full lowercase 40-character head SHA read from that PR immediately before submission.
+- `merge_method`: one of `merge`, `squash`, or `rebase`, and already enabled in the target repository settings.
+
+The Gateway binds the repository node ID from the target-scoped repository read and verifies `autoMergeAllowed=true` plus the selected merge-method setting. It then reads the exact PR and requires:
+
+- the PR is open, unmerged, and not a draft;
+- both head and base belong to the exact target repository (fork-head PRs are rejected);
+- the current head SHA exactly equals `expected_head_sha`;
+- GitHub confirms `mergeable=true` and `mergeable_state=clean`.
+
+The executor uses the PR node ID obtained from that exact target-bound read, the requested method, `expectedHeadOid`, and the Gateway request ID as `clientMutationId`. It independently reads back the same PR node, open state, head SHA, and exact Auto-merge method. An already-enabled identical method is idempotent success; a different existing method is rejected.
+
+GH-029 **does not** merge the PR directly, change repository settings, change merge methods, update the PR branch, alter review state, enqueue a merge queue, or bypass required checks, reviews, or branch protections. GitHub performs the eventual merge only when the target repository's normal governance permits it. A dispatch/preview result alone is not success; verify the exact Gateway result and target PR state before reporting completion.
+
+Example request:
+
+```text
+gateway-request:v1
+{
+  "schema_version": 1,
+  "request_id": "gateway-YYYYMMDD-pr-auto-merge-0001",
+  "operation": "rest.pull_requests.auto_merge.enable",
+  "target": {
+    "repository": "OWNER/REPOSITORY"
+  },
+  "params": {
+    "pull_number": 123,
+    "expected_head_sha": "0123456789abcdef0123456789abcdef01234567",
+    "merge_method": "squash"
+  }
+}
+```
+
 ## Ownership and credential boundaries
 
 - The operator owns the Gateway fork, GitHub App, App ID, private key, and trusted actor list.
