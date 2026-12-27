@@ -6,9 +6,13 @@ A renderer-independent, Git-native Markdown database for PhDNews.
 
 ## Current status
 
-The canonical database is populated under [`database/records/`](database/records/) and [`database/relationships/`](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed acceptance report records 1,086 passing repository tests, zero schema errors, zero dangling references, and one accepted documented migration exception. Media assets use schema v2: canonical records contain no local filesystem locators; local build inputs and exact historical source paths are held in the noncanonical `migration/manifests/media-asset-build-inputs.json` manifest. The top-level `content/` and `relationships/` trees remain preserved migration/extraction evidence; they are not the canonical source of truth. W3 database operations (schema-driven writes, optimistic concurrency, and issue-linked PR transport) and W4 pinned consumer/release contracts are complete. Remaining follow-ups are the accepted author-identity source exception (#427) and the non-blocking 20-sample warm incremental Pages measurement (#392); see the [database work plan](docs/phdnews/database-work-plan.md).
+The canonical database is populated under [database/records](database/records/) and [database/relationships](database/relationships/): 1,043 typed records (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms. The latest committed [acceptance report](migration/reports/database-acceptance.json) is authoritative for the exact test count and validation evidence; the accepted baseline records zero schema errors, zero dangling references, and zero body-link errors, with overall status **passed with documented exceptions**. Media assets use schema v2: canonical records contain no local filesystem locators; local build inputs and exact historical source paths remain in the noncanonical migration manifest. The top-level content/ and relationships/ trees remain preserved migration/extraction evidence; they are not the canonical source of truth. W3 database operations (schema-driven writes, optimistic concurrency, and issue-linked PR transport) and W4 pinned consumer/release contracts are complete.
 
-See the [clean database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
+Remaining product evidence gates are the accepted author-identity source exception tracked by [Issue #427](https://github.com/mojtaba-arvin/phdnews-md/issues/427) and the non-blocking 20-sample warm incremental Pages measurement tracked by [Issue #392](https://github.com/mojtaba-arvin/phdnews-md/issues/392). The pinned source projection exposes an author name but no verified stable numeric identity; name-based joins and guessed IDs remain prohibited. Issue #392 remains at 0/20 qualifying samples; only genuine cache-hit incremental deployments count, not cold, synthetic, or no-op runs.
+
+The preview-recovery fix tracked by [Issue #455](https://github.com/mojtaba-arvin/phdnews-md/issues/455) was merged through [PR #460](https://github.com/mojtaba-arvin/phdnews-md/pull/460). The fix tolerates absent or empty optional metrics output while preserving fail-closed handling for malformed non-empty evidence and stale-base PR reconstruction.
+
+See the [project positioning](docs/project-positioning.md), [execution specification](docs/EXECUTION-SPECIFICATION.md), [database work plan](docs/phdnews/database-work-plan.md), [database boundary](database/README.md), [entity model](database/ENTITY-MODEL.md), and [storage contract](database/STORAGE-CONTRACT.md).
 
 ## Principles
 
@@ -40,6 +44,8 @@ The public Agent Skill catalog is maintained at [`.agents/skills/README.md`](.ag
 Use this template to create a repository with the managed baseline. The initializer binds trusted identity to the numeric GitHub user ID; no Organization is required for a personal repository. Template enabled is a prerequisite before adopters can use it. Organization Projects v2 (GH-018) is an optional organization capability, not a prerequisite for personal repositories.
 
 The standard Gateway path supports both Personal and Organization-owned destinations. Keep any emergency/developer fallback explicitly separate from the standard Gateway path and subject to the target repository's permissions and governance.
+
+The protected database-channels branch contains release-channel pointers and is an operational branch, not disposable development work. It must not be deleted as part of feature-branch cleanup.
 
 ### Propose a shared baseline update
 

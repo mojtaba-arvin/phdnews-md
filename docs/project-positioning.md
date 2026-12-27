@@ -1,123 +1,88 @@
-# Project Positioning and Repository Metadata
+# PhDNews project positioning
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+> Evidence-backed product description. This document describes the repository's actual product boundary; it is not a market-size, adoption, or production-readiness claim.
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating repositories, adopting existing projects, and safely evolving shared engineering practices through versioned, ownership-aware updates.
+The PhDNews Markdown Database is a renderer-independent, Git-native content database that stores PhDNews editorial and presentation data as typed Markdown records, explicit relationships, and immutable, verifiable snapshots.
 
 ## The problem
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+Content data can become coupled to a particular website framework, build pipeline, or legacy extraction format. That coupling makes it difficult to preserve stable identity, reconcile source changes, validate relationships, and let multiple consumers evolve independently.
 
-Teams and individual maintainers commonly face three related problems:
+PhDNews needs a canonical content boundary that is reviewable in Git, independent of Gatsby or any other renderer, and safe for downstream consumers to read at an exact revision.
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
+## What the product provides
 
-Bootstrap addresses the shared-baseline lifecycle while preserving destination ownership and autonomy.
+### Canonical content storage
 
-## What the project provides
+The canonical source of truth is database/records plus database/relationships. Records use stable, type-prefixed IDs, YAML 1.2 frontmatter, Markdown bodies, typed references, lifecycle metadata, and source provenance. The top-level content/ and relationships/ trees are retained as migration/extraction evidence; they are not silently treated as canonical data.
 
-### Initialize new repositories
+### Reconciliation and validation
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+Versioned schemas, parsers, validators, and deterministic projections make data quality observable. Every internal reference must resolve to one record of the expected type. Unresolved source identity and rights information remain explicit exceptions rather than being inferred from names, URLs, or presentation fields.
 
-### Adopt existing repositories
+### Controlled content changes
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+Content create/update requests enter through an issue-linked workflow. The workflow pins the expected base SHA, validates the requested change, and opens an isolated pull request. A separate lifecycle workflow can enable native auto-merge only after required checks pass for the exact final PR head and the merge commit is read back.
 
-### Update shared capabilities
+### Immutable consumer distribution
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or auto-merge.
+Consumers use an exact database snapshot and a versioned read-only contract. Release manifests and checksums bind artifacts to their source commit. Preview and production channel pointers are separate from canonical records; consumers do not write back to the source database.
 
-## Core engineering ideas
+## Intended users and roles
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
+- **Repository maintainers:** operate schemas, migration evidence, validation, releases, and GitHub governance.
+- **Content maintainers/editors:** propose editorial record changes through the issue-linked write path. The exact editorial role model and approval policy remain OPEN.
+- **Consumer/build engineers:** pin a database revision, verify its manifest, and build a renderer-specific projection.
+- **Readers of PhDNews:** consume the downstream publication; this repository does not itself provide the reader-facing website or user interface.
+- **Buyer, commercial owner, and formal product decision-maker:** OPEN. No customer, pricing, or commercial operating model is documented.
 
-## Intended audience
+## Product boundaries
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+This repository is a content data product and publishing-data boundary. It is not:
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+- a CMS user interface or hosted editorial service;
+- a website renderer, Gatsby application, or required web runtime;
+- a replacement for downstream consumer deployment and operations;
+- an author-identity resolution service;
+- an analytics, advertising measurement, or user-tracking platform;
+- evidence that all imported content or media rights have been cleared for unrestricted redistribution.
 
-## Relationship to current engineering trends
+Fastfeed, Astra, Gatsby-based tools, or other renderers may be consumers. They do not own the canonical data model.
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+## Core engineering principles
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries. | Makes repository workflows more agent-operable; it is not an autonomous agent platform. |
+- **Stable identity:** immutable record IDs are authoritative; titles, slugs, URLs, and display names are not keys.
+- **Explicit relationships:** references are typed and validated; dangling or ambiguous links fail acceptance.
+- **Provenance:** imported records retain source revision, locator, extraction, mapping, and reconciliation evidence.
+- **Renderer neutrality:** editorial content uses Markdown and typed declarative blocks, not executable framework components.
+- **Reproducibility:** exports and release artifacts are generated from an exact Git commit and verified by digest.
+- **Read-only consumers:** consumer adapters read pinned snapshots and never mutate canonical records.
+- **Reviewable writes:** content updates use an issue, expected base SHA, isolated branch, PR, required checks, and read-back.
+- **Fail-closed exceptions:** missing stable source IDs, rights evidence, or ambiguous references are not guessed.
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+## Current evidence
 
-## What Bootstrap is not
+The accepted database snapshot contains 1,043 typed records: 717 record-family records and 326 typed relationships, including 80 media assets and 268 taxonomy terms. The committed acceptance report records zero canonical schema errors, zero dangling references, and zero body-link errors, with status passed_with_documented_exceptions.
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not a hosted control plane, central database, queue, or mandatory paid service.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+Two product-level evidence gates remain visible:
 
-## Recommended GitHub About metadata
+1. Issue #427 records the accepted unresolved author-identity source exception. The pinned source projection exposes author.node.name but not a verified stable numeric user identity. Name-based joins and guessed IDs remain prohibited.
+2. Issue #392 tracks 20 genuine warm incremental Pages deployments for the 60-second p95 objective. The current qualifying sample count is 0/20. Cold builds, synthetic commits, and no-op deployments do not count.
 
-### Description
+The exact test count and latest source/build SHAs are maintained in migration/reports/database-acceptance.json and the database work plan rather than copied as permanent claims here.
 
-Use this concise description in the repository About field:
+## Rights, privacy, and operational limits
 
-> GitHub-native foundation to create, adopt, and safely evolve repositories with versioned, ownership-aware engineering standards.
+The repository contains an MIT license, but that does not establish that every imported article, author contribution, discussion, image, or other third-party asset may be redistributed under the same terms. Public release eligibility is governed by record lifecycle and rights metadata. The legal basis and permitted redistribution scope for every source family remain OPEN pending authoritative evidence.
 
-### Website
+Author and discussion records may contain information about identifiable people. The repository documents source-identity limitations but does not establish a complete privacy classification, retention schedule, data-subject workflow, or jurisdictional compliance review. These must not be inferred from successful schema validation.
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+The repository provides GitHub Actions logs, generated acceptance reports, issue results, and immutable release evidence. It does not currently document a hosted service SLA, a dedicated support organization, or production service-level monitoring for every downstream consumer.
 
-### Topics
+## Recommended public description
 
-Recommended initial topics, ordered by relevance:
+A renderer-independent Markdown database for PhDNews, with typed records, explicit relationships, reproducible releases, and read-only consumer contracts.
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
-
-## Public messaging
-
-### Short
-
-Reusable engineering foundations for independent GitHub repositories.
-
-### Medium
-
-Create new repositories, adopt existing projects, and evolve shared engineering standards through immutable versions, explicit ownership, conflict-aware planning, and reviewed pull requests.
-
-### Technical differentiator
-
-Unlike a file-copy template, Bootstrap models ownership and provenance. It detects local drift, separates read-only planning from apply, binds execution to a pinned source and destination state, and verifies the resulting pull request without taking ownership of the destination project.
-
-## Evidence required for stronger claims
-
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+See the [execution specification](EXECUTION-SPECIFICATION.md), [entity model](../database/ENTITY-MODEL.md), [storage contract](../database/STORAGE-CONTRACT.md), [consumer contract](phdnews/consumer-contract-v1.md), and [database work plan](phdnews/database-work-plan.md).
