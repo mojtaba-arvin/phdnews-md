@@ -2,7 +2,7 @@
 
 ## Current snapshot — 2026-12-27 (main base 09b9879232cd786f2d8bc7d374c44dfc0872a515)
 
-> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the earlier 2026-12-27 snapshot below without rewriting historical checkpoints. PR #461 is the active documentation/Roadmap change; original PR #459 was closed as superseded after its commit-message policy failure; it does not change canonical records or migration evidence.
+> This is a point-in-time operational snapshot from the exact main SHA above. It supersedes the earlier 2026-12-27 snapshot below without rewriting historical checkpoints. PR #461 is the active documentation/Roadmap change; original PR #459 was closed as superseded after its commit-message policy failure. This documentation work does not change canonical records or migration evidence.
 
 ### Canonical database and acceptance evidence
 
@@ -17,7 +17,7 @@
 ### Exact live GitHub state
 
 - Default branch `main`: `09b9879232cd786f2d8bc7d374c44dfc0872a515`.
-- Open non-PR Issues: #458 (documentation/Roadmap work), #392 (deferred warm incremental measurement), and #291 (machine-maintained pending-work state). PR #459 is the active pull request linked to Issue #458.
+- Open non-PR Issues: #458 (documentation/Roadmap work), #392 (deferred warm incremental measurement), and #291 (machine-maintained pending-work state). PR #461 is the active pull request linked to Issue #458.
 - Issue #451 and Issue #455 are closed. PR #452 and PR #456 are closed without merge; PR #460 is merged.
 - PR #461 targets main from docs/issue-458-align-project-docs-and-roadmap-recovery-1 and is based directly on main SHA 09b9879232cd786f2d8bc7d374c44dfc0872a515; its mutable PR head is verified from GitHub during each validation. Original PR #459 was closed as superseded because its branch contained two commit subjects rejected by the repository commit policy; its history was not rewritten. The replacement branch contains the seven intended documentation/test files and retains the current main acceptance report pending canonical regeneration.
 - The stale-base preview reconstruction was repaired by updating the original branch with the current main ancestry; preview validation and the follow-on Pages workflow both succeeded on the current main base. PR #461 must still pass the full canonical database workflow and repository policy checks on its final head.
@@ -28,7 +28,7 @@
 - `database-channels` — protected release-channel pointer at `59bc8507947f6ab3e74567b65cb6201cd8050ec7`; retain as operational state.
 - `chore/issue-451-bootstrap-gateway-refresh` — unprotected, no unique commits relative to main, no open PR; terminal candidate for guarded deletion after linked-work and workflow checks.
 - `chore/issue-451` — unprotected branch at `fd6db5b36cda46c8561bb90297b8312eb59c4ddc`; contains 28 useful Bootstrap-managed changes from the v1.1.3 source used by closed PR #452. Preserve until the v1.1.4 replacement path is available and the changed-file set is reconciled.
-- `fix/issue-455-tolerate-empty-recovery-output` — unprotected branch at `62d963a20948fb5f3623082793aa594a34aed5f4`; superseded by merged PR #460. Verify every changed path against the merge tree before guarded deletion.
+- `fix/issue-455-tolerate-empty-recovery-output` — unprotected branch at `62d963a20948fb5f3623082793aa594a34aed5f4`; superseded by merged PR #460. All four branch-specific changed paths have exact type/mode/blob-SHA equality with main; terminal deletion candidate pending Gateway authorization.
 - docs/issue-457-align-project-docs-and-roadmap — branch from closed PR #457; its commit history is an ancestor of the replacement documentation work. Preserve until PR #461 is merged and path/blob equivalence is verified.
 - docs/issue-458-align-project-docs-and-roadmap — original PR #459 branch, now closed as superseded after commit-policy failure; its content is preserved in the recovery PR. Retain until PR #461 merges, then verify exact path/blob equivalence before guarded deletion.
 - docs/issue-458-align-project-docs-and-roadmap-recovery-1 — active PR #461 branch based on current main; retain through merge, then complete branch lifecycle and read-back.
