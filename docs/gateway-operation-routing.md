@@ -134,6 +134,12 @@ The executor uses the PR node ID obtained from that exact target-bound read, the
 
 GH-029 **does not** merge the PR directly, change repository settings, change merge methods, update the PR branch, alter review state, enqueue a merge queue, or bypass required checks, reviews, or branch protections. GitHub performs the eventual merge only when the target repository's normal governance permits it. A dispatch/preview result alone is not success; verify the exact Gateway result and target PR state before reporting completion.
 
+### GH-029 result handling
+
+- `AUTO_MERGE_NOT_APPLICABLE`: GitHub reports the PR as already immediately mergeable (`clean`). Do not force the mutation; follow the repository's normal protected merge path after confirming all checks.
+- `PULL_REQUEST_NOT_MERGEABLE`: inspect the exact head/base and resolve conflicts, stale/behind state, or unavailable mergeability before retrying with a fresh head SHA.
+- `GRAPHQL_MUTATION_REJECTED`: inspect the bounded sanitized GraphQL error details and independently read back the PR. Never retry an uncertain mutation until read-back proves that Auto-merge is still unset or already enabled with the exact requested method.
+
 Example request:
 
 ```text
