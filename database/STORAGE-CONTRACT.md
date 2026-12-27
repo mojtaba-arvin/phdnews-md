@@ -1,6 +1,6 @@
 # Canonical Markdown storage contract
 
-**Status:** Article, author, media-asset, taxonomy, discussion, navigation, design, advertising, and selected site-setting records have passed schema/reference validation. Full storage-contract and dataset conformance remain in progress.
+**Status:** The accepted canonical dataset validates 1,043 typed records with zero schema errors, zero dangling references, and zero body-link errors in the latest committed acceptance report. Overall acceptance remains `passed_with_documented_exceptions`: source identity and downstream performance evidence remain unresolved. This document is the normative storage contract for canonical serialization, IDs, references, and provenance; it does not claim that every upstream source field has been reconciled. The accepted author-identity exception is tracked by closed Issue #427; do not join by display name or invent numeric IDs.
 
 ## Record format
 
