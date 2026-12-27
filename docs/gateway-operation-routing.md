@@ -128,7 +128,7 @@ The Gateway binds the repository node ID from the target-scoped repository read 
 - the PR is open, unmerged, and not a draft;
 - both head and base belong to the exact target repository (fork-head PRs are rejected);
 - the current head SHA exactly equals `expected_head_sha`;
-- GitHub confirms `mergeable=true` and `mergeable_state=clean`.
+- GitHub confirms `mergeable=true` and `mergeable_state=blocked` or `unstable` because normal required reviews or checks remain outstanding. A `clean` state means the PR is already immediately mergeable and GH-029 is not applicable; use the normal protected merge path after all checks pass. Dirty, behind, unknown, or unsupported states are rejected.
 
 The executor uses the PR node ID obtained from that exact target-bound read, the requested method, `expectedHeadOid`, and the Gateway request ID as `clientMutationId`. It independently reads back the same PR node, open state, head SHA, and exact Auto-merge method. An already-enabled identical method is idempotent success; a different existing method is rejected.
 
