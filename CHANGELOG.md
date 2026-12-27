@@ -4,6 +4,16 @@ All notable user-visible changes to GitHub Repository Bootstrap are recorded her
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-27
+
+### Fixed
+- Verify initialization permission and dispatch evidence against correlated Gateway results, exact App identity, and terminal workflow context.
+- Honor each consumer's branch naming policy for Template Update branches and bind validator evidence into the update plan.
+- Preserve the 15-minute permission freshness window and exact actor, request, target, and SHA checks.
+
+### Compatibility
+- Preserve manifest schema v2, Gateway request protocol v1, and Task-v1; register the stable Bootstrap 1.1.4 and Gateway child 0.4.0 pair while retaining compatible historical pairs.
+
 ## [0.1.0-dev.19] - 2026-12-12
 
 ### Fixed

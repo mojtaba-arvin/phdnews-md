@@ -10,10 +10,9 @@ from jsonschema import Draft202012Validator, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "tests/fixtures/gateway-request-v1.schema.json"
 GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
-GATEWAY_SKILL_VERSION = "0.3.3"
-BOOTSTRAP_TEMPLATE_SOURCE = "dd88da09f93df369efea093e99c3cc1a148c1951"
-GATEWAY_SCHEMA_PRIMARY_SOURCE = "e395d8b0fc1d78371b4bf6d27788b05575667fe0"
-GATEWAY_REF = "8b0b156156411db9cc4ba964e71cbe420a0dc75a"
+GATEWAY_SKILL_VERSION = "0.4.0"
+BOOTSTRAP_TEMPLATE_SOURCE = "b4832535dfa02725f0585025fc3cc428d3c0d104"
+GATEWAY_REF = "1adf15e1a814099b07c9430b4a83ce0162de8e26"
 SCHEMA_BLOB_SHA = "fdc187eb8e39cbf139d4db69e296edfd389370dc"
 SCHEMA_SHA256 = "d8a1e2d7a7a44cd1a7138d9ea5010bbb36917b220a53aa3f2109b047e494a3e9"
 
@@ -99,7 +98,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_preview",
-                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
+                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
                 "existing_pr": {
                     "pull_request_number": 359,
                     "tracking_issue_number": 358,
@@ -119,7 +118,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_apply",
-                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
+                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
                 "destination_base_sha": "9eaa000000000000000000000000000000000000",
                 "plan_digest": "a" * 64,
                 "idempotency_key": "prefetchguard-template-update-apply-dev19-20261212",
