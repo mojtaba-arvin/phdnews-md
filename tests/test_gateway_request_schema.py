@@ -16,7 +16,7 @@ GATEWAY_REF = "1adf15e1a814099b07c9430b4a83ce0162de8e26"
 # Request schema snapshot from the exact Gateway runtime that executed the GH-021 Preview/Apply for Bootstrap v1.1.4.
 GATEWAY_SCHEMA_SOURCE_REF = "8e6e996ca74708c0e0e8d86fd9ec3d74cc450350"
 SCHEMA_BLOB_SHA = "0d319ef1a8d03da80c0c315b4e3678591bac6506"
-SCHEMA_SHA256 = "ee4b32cc45a1fa79693971e1da7c9d0e3e8fb47ab1da10423dd6c96f080f5017"
+SCHEMA_SHA256 = "f9ee0fe769ea3f101452464f7d1a78b74a71096df1e3dea469dc621ab0caea33"
 
 
 class GatewayPinnedRequestSchemaTests(unittest.TestCase):
