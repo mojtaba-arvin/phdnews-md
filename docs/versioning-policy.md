@@ -1,7 +1,7 @@
 # Component versioning and compatibility policy
 
 **Policy version:** 1.0.0  
-**Current Bootstrap source version:** 0.1.0-dev.19 (development pre-release candidate; publication pending)
+**Current Bootstrap source version:** 1.1.4 (stable); current Gateway child version: 0.4.0 (stable)
 
 ## Independent release streams
 
@@ -60,9 +60,9 @@ The top-level components in component-compatibility.json record the current comp
 
 A target manifest records each installed component's repository, release version, immutable source commit, relevant contract/schema version, and artifact digest where applicable. A manifest never stores credentials. The observed installed state and candidate desired state remain distinct; updating a matrix does not claim that any target repository has been upgraded.
 
-## Development baseline
+## Current baseline
 
-The current development baseline is pinned to exact source commits in `component-compatibility.json` (`github-repository-bootstrap` 0.1.0-dev.19 with Gateway 0.1.0-dev.39). The historical 0.1.0-dev.18 + 0.1.0-dev.31 pair remains explicitly supported. Both are development pre-releases, not stable releases. Bootstrap dev19 must not be presented as a stable-channel release while its Gateway dependency remains on a development pre-release. The matrix deliberately includes an incompatible protocol-v2 example to prove that a mismatched client/server contract is rejected.
+The current stable baseline is pinned to exact source commits in `component-compatibility.json` (`github-repository-bootstrap` 1.1.4 with `github-agent-gateway` 0.4.0). Both components use the stable channel, preserve manifest schema v2, Gateway request protocol v1, and Task-v1. Historical development and stable pairs remain explicitly listed only where their exact contract tuples are still compatible; they do not define the current baseline. The matrix deliberately includes an incompatible protocol-v2 example to prove that a mismatched client/server contract is rejected.
 
 
 See also the [operational release lifecycle](release-lifecycle.md).

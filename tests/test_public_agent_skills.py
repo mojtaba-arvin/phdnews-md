@@ -28,6 +28,7 @@ SPECIALISTS = {
     "commit-message-audit",
     "branch-policy-implementation",
     "branch-lifecycle",
+    "branch-naming",
     "repository-engineering-governance",
     "bootstrap-adoption",
     "issue-naming",

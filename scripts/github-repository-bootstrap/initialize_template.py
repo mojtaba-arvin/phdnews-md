@@ -12,6 +12,14 @@ from pathlib import Path
 from typing import Any
 
 SOURCE = "mojtaba-arvin/github-repository-bootstrap"
+DEFAULT_UPDATE_POLICY = {
+    "contract_version": 1,
+    "enabled": True,
+    "auto_merge": "when_required_checks_pass",
+    "update_channels": ["compatible", "registered_migration"],
+    "require_required_checks": True,
+    "require_exact_preview_apply_binding": True,
+}
 EXECUTION_SPEC_PATH = "docs/EXECUTION-SPECIFICATION.md"
 EXECUTION_SPEC_TEMPLATE = ".agents/skills/project-execution-specification/references/EXECUTION-SPECIFICATION-TEMPLATE.md"
 HERE = Path(__file__).resolve().parent
@@ -76,6 +84,7 @@ def transform(root: Path, repository: str, default_branch: str, actor_id: int | 
     policy_path, manifest_path, policy, manifest = _load_documents(root)
     policy = copy.deepcopy(policy)
     manifest = copy.deepcopy(manifest)
+    manifest.setdefault("update_policy", copy.deepcopy(DEFAULT_UPDATE_POLICY))
 
     manifest_actors = manifest.get("identity", {}).get("trusted_actor_ids")
     if not isinstance(manifest_actors, list) or any(type(value) is not int or value <= 0 for value in manifest_actors):
@@ -93,14 +102,17 @@ def transform(root: Path, repository: str, default_branch: str, actor_id: int | 
     manifest["default_branch"] = default_branch
     manifest.setdefault("creation", {})["method"] = "github-template"
     manifest.setdefault("identity", {})["trusted_actor_ids"] = actors
-    manifest.setdefault("template_provenance", {}).update({
+    manifest["template_provenance"] = {
         "used": True,
+        "status": "TEMPLATE_INITIALIZED",
         "source_repository": SOURCE,
-    })
-    manifest.setdefault("template_distribution", {}).update({
+    }
+    manifest["template_distribution"] = {
         "source": SOURCE,
         "repository_template_setting": "NOT_APPLICABLE_TO_DESTINATION",
-    })
+        "copy_model": "GitHub repository template copy initialized through a reviewed destination pull request",
+        "status": "TEMPLATE_INITIALIZED",
+    }
     manifest["desired_state"]["managed_paths"][".github/agent-policy.json"]["sha256"] = hashlib.sha256(
         policy_text.encode("utf-8")
     ).hexdigest()

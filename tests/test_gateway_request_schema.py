@@ -10,12 +10,13 @@ from jsonschema import Draft202012Validator, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "tests/fixtures/gateway-request-v1.schema.json"
 GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
-GATEWAY_SKILL_VERSION = "0.3.3"
-BOOTSTRAP_TEMPLATE_SOURCE = "dd88da09f93df369efea093e99c3cc1a148c1951"
-GATEWAY_SCHEMA_PRIMARY_SOURCE = "e395d8b0fc1d78371b4bf6d27788b05575667fe0"
-GATEWAY_REF = "8b0b156156411db9cc4ba964e71cbe420a0dc75a"
-SCHEMA_BLOB_SHA = "fdc187eb8e39cbf139d4db69e296edfd389370dc"
-SCHEMA_SHA256 = "d8a1e2d7a7a44cd1a7138d9ea5010bbb36917b220a53aa3f2109b047e494a3e9"
+GATEWAY_SKILL_VERSION = "0.4.0"
+BOOTSTRAP_TEMPLATE_SOURCE = "b4832535dfa02725f0585025fc3cc428d3c0d104"
+GATEWAY_REF = "1adf15e1a814099b07c9430b4a83ce0162de8e26"
+# Request schema snapshot from the exact Gateway runtime that executed the GH-021 Preview/Apply for Bootstrap v1.1.4.
+GATEWAY_SCHEMA_SOURCE_REF = "8e6e996ca74708c0e0e8d86fd9ec3d74cc450350"
+SCHEMA_BLOB_SHA = "0d319ef1a8d03da80c0c315b4e3678591bac6506"
+SCHEMA_SHA256 = "f9ee0fe769ea3f101452464f7d1a78b74a71096df1e3dea469dc621ab0caea33"
 
 
 class GatewayPinnedRequestSchemaTests(unittest.TestCase):
@@ -26,7 +27,8 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         Draft202012Validator.check_schema(cls.schema)
         cls.validator = Draft202012Validator(cls.schema)
 
-    def test_fixture_is_a_content_pinned_gateway_v1_schema_and_config_lock_is_consistent(self):
+    def test_fixture_is_content_pinned_and_skill_config_lock_is_consistent(self):
+        """The request-schema runtime pin is independent from the consumer Skill lock."""
         config = json.loads((ROOT / ".github/agent-gateway.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / ".github/agent-gateway-skill.json").read_text(encoding="utf-8"))
         self.assertEqual(config["gateway_repository"], GATEWAY_REPOSITORY)
@@ -37,6 +39,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         self.assertEqual(lock["source"]["ref"], GATEWAY_REF)
         self.assertEqual(lock["version"], GATEWAY_SKILL_VERSION)
         self.assertEqual(lock["source"]["path"], "skills/github-agent-gateway/SKILL.md")
+        self.assertRegex(GATEWAY_SCHEMA_SOURCE_REF, r"^[0-9a-f]{40}$")
         self.assertEqual(self.schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertEqual(self.schema["properties"]["request_id"]["pattern"], "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
         self.assertIn("rest.refs.delete", self.schema["properties"]["operation"]["enum"])
@@ -99,7 +102,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_preview",
-                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
+                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
                 "existing_pr": {
                     "pull_request_number": 359,
                     "tracking_issue_number": 358,
@@ -119,7 +122,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
             "params": {
                 "contract_version": 1,
                 "operation": "template_update_apply",
-                "source_commit": GATEWAY_SCHEMA_PRIMARY_SOURCE,
+                "source_commit": BOOTSTRAP_TEMPLATE_SOURCE,
                 "destination_base_sha": "9eaa000000000000000000000000000000000000",
                 "plan_digest": "a" * 64,
                 "idempotency_key": "prefetchguard-template-update-apply-dev19-20261212",
