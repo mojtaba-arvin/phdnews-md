@@ -27,7 +27,8 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         Draft202012Validator.check_schema(cls.schema)
         cls.validator = Draft202012Validator(cls.schema)
 
-    def test_fixture_is_a_content_pinned_gateway_v1_schema_and_config_lock_is_consistent(self):
+    def test_fixture_is_content_pinned_and_skill_config_lock_is_consistent(self):
+        """The request-schema runtime pin is independent from the consumer Skill lock."""
         config = json.loads((ROOT / ".github/agent-gateway.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / ".github/agent-gateway-skill.json").read_text(encoding="utf-8"))
         self.assertEqual(config["gateway_repository"], GATEWAY_REPOSITORY)
