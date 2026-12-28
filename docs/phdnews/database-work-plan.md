@@ -824,3 +824,38 @@ PR #448 merged at `b2914786f11e13cd03058457fd9a8df9a856cba4`. The canonical data
 4. **Issue #427:** remains closed as not planned/out of scope. Preserve the author-identity source limitation in the acceptance evidence; do not reopen it or infer missing IDs.
 
 No other agent-executable backlog item was identified in the post-#464 repository state. The protected `database-channels` branch is intentionally retained, not cleanup debt.
+
+
+## Post-merge verification — 2026-12-28 (after PR #467)
+
+> This is the latest operational snapshot and supersedes the pre-merge state in the preceding section. Baseline main SHA: `06883aedb33a4af9e911f434655ac25039edf18d`, the verified squash-merge commit for PR #467. This snapshot is delivered by the Issue #468 documentation follow-up; previous snapshots are retained as history.
+
+### Completed GitHub lifecycle
+
+- [PR #467](https://github.com/mojtaba-arvin/phdnews-md/pull/467) merged at 2026-12-28 05:41:27Z. [Issue #466](https://github.com/mojtaba-arvin/phdnews-md/issues/466) closed as completed at 05:41:29Z.
+- [PR #465](https://github.com/mojtaba-arvin/phdnews-md/pull/465) was closed unmerged as superseded because it had converted its own tracking issue and therefore failed the repository's issue-object branch-name policy. No changes were lost.
+- Gateway GH-005 request [#18336](https://github.com/mojtaba-arvin/github-agent-gateway/issues/18336) successfully deleted `heads/docs/issue-465-reconcile-current-status`. Gateway result run [#52233286624](https://github.com/mojtaba-arvin/github-agent-gateway/actions/runs/52233286624) confirms: expected-SHA guard true; deletion accepted (HTTP 204); read-back returned 404; replacement PR #467 content preserved; README and work-plan blob SHAs matched exactly; zero unique content discarded.
+- Final branch inventory after PR #467: protected `main` at `06883aedb33a4af9e911f434655ac25039edf18d` and protected `database-channels` at `59bc8507947f6ab3e74567b65cb6201cd8050ec7`. No development branches or unlinked branches remain.
+
+### Generated pending-work index
+
+- The workflow-generated [Issue #291](https://github.com/mojtaba-arvin/phdnews-md/issues/291) payload was read back after PR #467 merged and Issue #466 closed.
+- Generation timestamp: `2026-12-28T05:41:55.214468Z`; successful refresh run: [#52233538540](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52233538540).
+- The generated state reports `active_issues=[]`, `open_pull_requests=[]`, and `unlinked_branches=[]`; coverage for branches, issues, and pull requests is true.
+- Issue #291 remains workflow-maintained. Do not edit its generated JSON payload or close the index issue manually.
+
+### Current acceptance evidence
+
+- The latest committed acceptance report remains at **1,043 typed records** (717 record-family records and 326 typed relationships), 80 media assets, and 268 taxonomy terms.
+- The canonical test suite reports **1,098 passing tests**; schema errors, reference errors, and body-link errors are zero. Deterministic database rebuild remains passing.
+- Taxonomy draft validation is 268/268; membership reconciliation is 691/691 with zero ambiguous, duplicate, unavailable, unresolved, or wrong-type edges.
+- The exception ledger remains 6 accepted, 1 open, and 8 resolved. Source boundaries remain explicit: 204 unresolved GraphQL author projections, zero verified WordPress database IDs, no name-based author joins, AD13 active placement unconfirmed, three missing exact media variants, and three verified same-identity fallbacks.
+- Issue #427 remains closed as `not_planned` / out of scope; preserve the author-identity limitation as evidence, not an actionable issue.
+- Issue #392 remains deferred and non-blocking at 0/20 qualifying warm incremental Pages samples. Only genuine cache-hit incremental deployments count.
+
+### Final disposition
+
+- All known agent-executable work identified in this repository has been completed and merged.
+- Protected `database-channels` is intentionally retained as the release pointer.
+- The only remaining open follow-ups are the workflow-maintained pending-work index (#291) and the explicitly deferred evidence accumulation in #392; neither is an uncompleted implementation task.
+- Issue #468 exists solely to merge this final post-merge documentation snapshot and must be closed after its PR merges and the pending-work index is read back again.
