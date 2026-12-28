@@ -784,3 +784,43 @@ The repository is software-complete for the delivered canonical database and Min
 ## Live operational snapshot — 2026-12-26 (PR #448)
 
 PR #448 merged at `b2914786f11e13cd03058457fd9a8df9a856cba4`. The canonical database promotion/read-back and all 1,086 tests passed. The repository has only `main` and protected `database-channels` branches; superseded feature branches were removed through Gateway. W3 database operations and W4 consumer contract are complete. Remaining follow-ups are Issue #427's accepted author-identity source exception and Issue #392's non-blocking 0/20 warm incremental Pages measurement. The latest Pages run was a cold build and is not a qualifying sample.
+
+
+## Live operational snapshot — 2026-12-28 (after PR #464)
+
+> This snapshot supersedes the 2026-12-26 operational snapshot above. The baseline main SHA is the verified merge commit for PR #464; this documentation-only reconciliation is delivered through Issue #465. Historical checkpoints remain intact.
+
+### Canonical database and acceptance evidence
+
+- Canonical source remains `database/records/` and `database/relationships/`; top-level `content/` and `relationships/` remain preserved migration/extraction evidence, not the canonical source.
+- The committed `migration/reports/database-acceptance.json` reports **1,043 typed records**: 717 record-family records and 326 typed relationships; 80 media assets; and 268 taxonomy terms.
+- The consolidated acceptance checks report **1,098 passing repository tests**, zero canonical schema errors, zero reference errors, zero body-link errors, and a passing deterministic rebuild (`make database-check`). Overall status remains `passed_with_documented_exceptions`; the exception ledger records 6 accepted, 1 open, and 8 resolved exceptions.
+- Taxonomy draft validation is **268/268** schema-valid documents, with zero document errors, duplicate stable IDs, duplicate URI locators, unresolved internal references, or wrong-type references.
+- Taxonomy membership reconciliation resolves **691/691** edges. Ambiguous, duplicate, unavailable, unresolved, and wrong-type dispositions are all zero. URI locators remain Build-evidence locators only; they are not WordPress IDs or foreign keys. No taxonomy records were promoted by this validation.
+- Media evidence records three missing exact source variants and three verified same-identity fallbacks; no WebP-only fallback is used. Canonical media records still contain no local filesystem locators.
+- Explicit source boundaries remain visible: 204 unresolved GraphQL author projections, zero verified WordPress database IDs, zero discussion-author joins by name, and the AD13 active-placement confirmation remains unavailable. Do not infer identity or placement from names, URLs, or incomplete projections.
+
+### Exact live GitHub state
+
+- Default branch `main` baseline: `105692342dbe3eee7d84b3e093b7d7127257c469` (merge commit for PR #464).
+- [PR #464](https://github.com/mojtaba-arvin/phdnews-md/pull/464) merged at 2026-12-28 05:25:26Z. [Issue #463](https://github.com/mojtaba-arvin/phdnews-md/issues/463) closed as completed. Its development branch `chore/issue-463-update-shared-template` was deleted and the deletion was verified.
+- The PR applied the Gateway-approved Bootstrap v1.1.4 managed baseline. The consumer request-schema fixture is pinned to the exact Gateway runtime SHA that executed the successful v1.1.4 Preview/Apply; this schema runtime pin is independent from the consumer Skill/config lock.
+- At the post-#464 baseline, the only branches were protected `main` and protected `database-channels`. The latter remains the operational release pointer and is not disposable. The current Issue #465 documentation branch is `docs/issue-465-reconcile-current-status`, created from the baseline main SHA above; it must be removed after its PR merges.
+- Open issue/PR records at this snapshot: [#291](https://github.com/mojtaba-arvin/phdnews-md/issues/291) (workflow-maintained pending-work state) and [#392](https://github.com/mojtaba-arvin/phdnews-md/issues/392) (deferred warm-incremental evidence) remain issues; [#465](https://github.com/mojtaba-arvin/phdnews-md/pull/465) is the open documentation PR converted from Issue #465. Issue [#427](https://github.com/mojtaba-arvin/phdnews-md/issues/427) is closed as `not_planned` / out of scope; its underlying author-identity source boundary remains documented, but #427 is not an open task.
+- The only open PR is [#465](https://github.com/mojtaba-arvin/phdnews-md/pull/465), the documentation PR converted from Issue #465, based on `docs/issue-465-reconcile-current-status`. Squash Auto-merge is enabled and is waiting for the required PR gate, build, and preview checks on the exact head.
+- The pending-work index was regenerated at 2026-12-28 05:27:17Z after the Issue #465 branch was created. It reports Issue #465 as active/claimed/matched on `docs/issue-465-reconcile-current-status`, with no unlinked branches. It does not yet list the open PR because the snapshot predates PR #465, opened at 05:27:43Z. Issue #291 is machine-maintained; do not edit its generated payload manually. Re-read it after PR #465 merges and the Issue #465 close event completes.
+
+### Actions and Gateway evidence
+
+- The PR #464 head passed the required **PR gate**, **build**, and **preview** checks. The final canonical-database build run was [#52230375590](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52230375590); the policy run was [#52230375512](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52230375512); branch-name enforcement was [#52230375510](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52230375510); and minimal database preview validation was [#52230375516](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52230375516). All completed successfully on the exact PR head.
+- Gateway GH-021 Preview request [#18270](https://github.com/mojtaba-arvin/github-agent-gateway/issues/18270) checked Bootstrap v1.1.5 and returned `DESTINATION_BRANCH_POLICY_UNSUPPORTED` with `no_writes=true`. The conflict is the destination-owned `docs/branch-naming-policy.md`, whose content differs from the path treated as source-owned by Bootstrap v1.1.5. No target files were changed by that Preview. Do not remove, rename, or overwrite the repository's policy file to bypass the defect; v1.1.4 remains the safe merged update until the upstream Preview contract is corrected.
+- The post-#464 pending-work index refresh succeeded in [run #52231585285](https://github.com/mojtaba-arvin/phdnews-md/actions/runs/52231585285). It generated the active Issue #465 / branch claim recorded above; its snapshot predates PR #465 opening.
+
+### Remaining work and dependency order
+
+1. **Issue #465:** merge this README/work-plan reconciliation through the normal PR gate, verify the resulting main SHA, and read back the regenerated Issue #291 pending-work index; then close #465 and verify the documentation branch is deleted.
+2. **Issue #392:** retain as deferred, non-blocking evidence accumulation at 0/20 qualifying warm incremental Pages deployments. Only genuine cache-hit incremental deployments count; do not manufacture commits, content changes, or no-op deployments.
+3. **Issue #291:** retain as the workflow-owned pending-work index. Never edit or close it manually.
+4. **Issue #427:** remains closed as not planned/out of scope. Preserve the author-identity source limitation in the acceptance evidence; do not reopen it or infer missing IDs.
+
+No other agent-executable backlog item was identified in the post-#464 repository state. The protected `database-channels` branch is intentionally retained, not cleanup debt.
