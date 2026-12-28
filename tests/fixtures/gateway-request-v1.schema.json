@@ -24,7 +24,7 @@
     },
     "operation": {
       "type": "string",
-      "description": "GH-021 bootstrap.adoption uses the legacy approved Bootstrap source pin; bootstrap.self_adoption uses the exact immutable self-adoption Release SHA. Both are Preview-first and PR-only; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-023 rest.installation.repositories.list is a metadata-read-only installation-wide exception that filters to the authenticated personal actor's explicitly public repositories before returning any result. bootstrap.adoption additionally supports template_update_preview and template_update_apply modes pinned to the separate immutable Template Update source commit; optional existing_pr binds the exact open PR, tracking Issue, head branch, and head SHA. GH-024 rest.repository.auto_merge.update changes only the boolean repository allow_auto_merge setting with Administration:write and exact read-back. GH-021 bootstrap.adoption also supports read-only repository_admin_audit, which requires the exact merged_pr_number and merge_sha and reads the target manifest at that merge commit plus repository settings, active rulesets, and default-branch protection. GH-021 repository_admin_record retrieves the exact terminal audit, independently re-reads target settings/rulesets/default-branch protection, and opens an idempotent manifest-only PR using the pinned pure Bootstrap evidence recorder.",
+      "description": "GH-021 bootstrap.adoption uses the legacy approved Bootstrap source pin; bootstrap.self_adoption uses the exact immutable self-adoption Release SHA. Both are Preview-first and PR-only; Apply requires exact destination_base_sha, plan_digest, and idempotency_key. GH-023 rest.installation.repositories.list is a metadata-read-only installation-wide exception that filters to the authenticated personal actor's explicitly public repositories before returning any result. bootstrap.adoption additionally supports template_update_preview and template_update_apply modes pinned to the separate immutable Template Update source commit; optional existing_pr binds the exact open PR, tracking Issue, head branch, and head SHA. GH-024 rest.repository.auto_merge.update changes the required boolean repository allow_auto_merge setting and optional delete_branch_on_merge setting with Administration:write and exact read-back of every supplied field. GH-021 bootstrap.adoption also supports read-only repository_admin_audit, which requires the exact merged_pr_number and merge_sha and reads the target manifest at that merge commit plus repository settings, active rulesets, and default-branch protection. GH-021 repository_admin_record retrieves the exact terminal audit, independently re-reads target settings/rulesets/default-branch protection, and opens an idempotent manifest-only PR using the pinned pure Bootstrap evidence recorder.",
       "enum": [
         "workflow.dispatch",
         "workflow.run.get",
@@ -141,9 +141,9 @@
                     "const": "preview"
                   },
                   "source_commit": {
-                    "const": "f15d9003f51495a3998a972b7306a77f71852492",
-                    "description": "Exact approved immutable Bootstrap v0.2.19 release commit for all new standard-agent initial-adoption Preview requests; the release manifest binds component version 0.2.19 to functional source commit 44d4d61b74093c154b88230bde60840739bf0626.",
-                    "default": "f15d9003f51495a3998a972b7306a77f71852492"
+                    "const": "ff348abf385b83321c51c683806499839613e701",
+                    "description": "Exact approved immutable Bootstrap 1.0.8 release commit for all new standard-agent initial-adoption Preview requests.",
+                    "default": "ff348abf385b83321c51c683806499839613e701"
                   },
                   "profile": {
                     "const": "standard-agent"
@@ -172,14 +172,15 @@
                   "source_commit": {
                     "type": "string",
                     "enum": [
+                      "ff348abf385b83321c51c683806499839613e701",
                       "f15d9003f51495a3998a972b7306a77f71852492",
                       "1b409e11345615b2a363d42bc8df2fd6697b01ea",
                       "55603992cf3fcc220fe5971596797dc6523fb47f",
                       "9c9ee1d4e5d7c2e9502c37b5c2a2d93808f3cc4e",
                       "5a970416f0ad503f5f91aca231ab87ec5e30e6cb"
                     ],
-                    "description": "Use immutable Bootstrap v0.2.19 for new Apply. Previous v0.2.18, v0.2.17 and v0.2.16 release commits and legacy v0.1.0-dev.19 are accepted only for already-bound Apply requests carrying exact READY Preview destination_base_sha, plan_digest, and idempotency_key.",
-                    "default": "f15d9003f51495a3998a972b7306a77f71852492"
+                    "description": "Use immutable Bootstrap 1.0.8 for new Apply. Previous Bootstrap v0.2.19 and earlier release commits are accepted only for already-bound Apply requests carrying exact READY Preview destination_base_sha, plan_digest, and idempotency_key.",
+                    "default": "ff348abf385b83321c51c683806499839613e701"
                   },
                   "profile": {
                     "const": "standard-agent"
@@ -218,6 +219,18 @@
                   "source_commit": {
                     "type": "string",
                     "enum": [
+                      "73cb813f298f8d1a7a72ec80e6c1bf401ac341ff",
+                      "ff348abf385b83321c51c683806499839613e701",
+                      "8b6f06de5f2eff53c1d1ed139a394e072af20885",
+                      "7851d6633de8749b8567cd02bcc12e2fa36025fd",
+                      "92b040156a49e87f9dce5b8cb03bfb64d4ae9659",
+                      "dfafe3aabcf6e17a655f77eae0b8ecfdede77199",
+                      "6cfed00429b8ee662978b7f9fe3f1369268173db",
+                      "4aef0587d5adb5b06a1f2405c0f9f803ea65346d",
+                      "1eefd7daca9214dc1599807ba7b4048c9aa5fc3c",
+                      "6dba46f05c1137346650f5a624454d1c5b3a14c7",
+                      "5ee42534d48b3a4ce0ded5daf30e669754735dee",
+                      "41b015994c617fd1921d79c96daf1fc04fef08c6",
                       "c8778886fda3d490cb95e9d02bfe25fad79b6031",
                       "f15d9003f51495a3998a972b7306a77f71852492",
                       "1b409e11345615b2a363d42bc8df2fd6697b01ea",
@@ -257,8 +270,8 @@
                       "069145619687583c7f3bf0143cf6dc9c0007e9d5"
                     ],
                     "pattern": "^[0-9a-f]{40}$",
-                    "description": "Exact approved immutable Bootstrap source SHA. New GH-021 requests use immutable Bootstrap v0.2.20 release commit c8778886fda3d490cb95e9d02bfe25fad79b6031; its release manifest binds component version 0.2.19 to functional source commit a2476c86d9f131596d13bc1e800aebffdf07fa7b. Previous Bootstrap v0.2.18 release commit 1b409e11345615b2a363d42bc8df2fd6697b01ea, v0.2.17 release commit 55603992cf3fcc220fe5971596797dc6523fb47f and v0.2.16 release commit 9c9ee1d4e5d7c2e9502c37b5c2a2d93808f3cc4e are compatibility-only for already-bound work; older approved Bootstrap sources remain compatibility-only for already-bound work. Compatibility-only revisions are accepted for Preview only with an exact existing_pr binding; Apply may retain them only with the exact prior Preview destination_base_sha, plan_digest, and idempotency_key. New Preview requests without existing_pr must use the primary source.",
-                    "default": "c8778886fda3d490cb95e9d02bfe25fad79b6031"
+                    "description": "Exact approved immutable Bootstrap 1.0.8 release commit ff348abf385b83321c51c683806499839613e701 for new existing-consumer Template Update requests; the release manifest binds functional source commit 87e4b24b66f2ec32579ffb099c55993c74da0e25. Older immutable revisions are compatibility-only and require the exact existing PR binding for Preview or exact prior Preview bindings for Apply.",
+                    "default": "ff348abf385b83321c51c683806499839613e701"
                   },
                   "existing_pr": {
                     "type": "object",
@@ -297,7 +310,7 @@
                       "properties": {
                         "source_commit": {
                           "not": {
-                            "const": "c8778886fda3d490cb95e9d02bfe25fad79b6031"
+                            "const": "ff348abf385b83321c51c683806499839613e701"
                           }
                         }
                       },
@@ -334,6 +347,18 @@
                   "source_commit": {
                     "type": "string",
                     "enum": [
+                      "73cb813f298f8d1a7a72ec80e6c1bf401ac341ff",
+                      "ff348abf385b83321c51c683806499839613e701",
+                      "8b6f06de5f2eff53c1d1ed139a394e072af20885",
+                      "7851d6633de8749b8567cd02bcc12e2fa36025fd",
+                      "92b040156a49e87f9dce5b8cb03bfb64d4ae9659",
+                      "dfafe3aabcf6e17a655f77eae0b8ecfdede77199",
+                      "6cfed00429b8ee662978b7f9fe3f1369268173db",
+                      "4aef0587d5adb5b06a1f2405c0f9f803ea65346d",
+                      "1eefd7daca9214dc1599807ba7b4048c9aa5fc3c",
+                      "6dba46f05c1137346650f5a624454d1c5b3a14c7",
+                      "5ee42534d48b3a4ce0ded5daf30e669754735dee",
+                      "41b015994c617fd1921d79c96daf1fc04fef08c6",
                       "c8778886fda3d490cb95e9d02bfe25fad79b6031",
                       "f15d9003f51495a3998a972b7306a77f71852492",
                       "1b409e11345615b2a363d42bc8df2fd6697b01ea",
@@ -373,8 +398,8 @@
                       "069145619687583c7f3bf0143cf6dc9c0007e9d5"
                     ],
                     "pattern": "^[0-9a-f]{40}$",
-                    "description": "Exact approved immutable Bootstrap source SHA. New GH-021 requests use immutable Bootstrap v0.2.20 release commit c8778886fda3d490cb95e9d02bfe25fad79b6031; its release manifest binds component version 0.2.19 to functional source commit a2476c86d9f131596d13bc1e800aebffdf07fa7b. Previous Bootstrap v0.2.18 release commit 1b409e11345615b2a363d42bc8df2fd6697b01ea, v0.2.17 release commit 55603992cf3fcc220fe5971596797dc6523fb47f and v0.2.16 release commit 9c9ee1d4e5d7c2e9502c37b5c2a2d93808f3cc4e are compatibility-only for already-bound work; older approved Bootstrap sources remain compatibility-only for already-bound work. Compatibility-only revisions are accepted for Preview only with an exact existing_pr binding; Apply may retain them only with the exact prior Preview destination_base_sha, plan_digest, and idempotency_key. New Preview requests without existing_pr must use the primary source.",
-                    "default": "c8778886fda3d490cb95e9d02bfe25fad79b6031"
+                    "description": "Exact approved immutable Bootstrap 1.0.8 release commit ff348abf385b83321c51c683806499839613e701 for new existing-consumer Template Update requests; the release manifest binds functional source commit 87e4b24b66f2ec32579ffb099c55993c74da0e25. Older immutable revisions are compatibility-only and require the exact existing PR binding for Preview or exact prior Preview bindings for Apply.",
+                    "default": "ff348abf385b83321c51c683806499839613e701"
                   },
                   "destination_base_sha": {
                     "type": "string",
@@ -661,9 +686,9 @@
                     "const": "preview"
                   },
                   "source_commit": {
-                    "const": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb",
-                    "description": "Exact immutable Bootstrap source SHA for the self-adoption workflow; this pin is independent from the GH-021 Template Update source catalog.",
-                    "default": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb"
+                    "const": "7851d6633de8749b8567cd02bcc12e2fa36025fd",
+                    "description": "Exact immutable Bootstrap v1.0.5 release SHA used by the self-adoption engine and selected as the latest published source release.",
+                    "default": "7851d6633de8749b8567cd02bcc12e2fa36025fd"
                   },
                   "candidate_commit": {
                     "type": "string",
@@ -691,9 +716,9 @@
                     "const": "apply"
                   },
                   "source_commit": {
-                    "const": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb",
-                    "description": "Exact immutable Bootstrap source SHA for the self-adoption workflow; this pin is independent from the GH-021 Template Update source catalog.",
-                    "default": "f86f6faaf069fbe7cd93a09f551dd294aa63e5cb"
+                    "const": "7851d6633de8749b8567cd02bcc12e2fa36025fd",
+                    "description": "Exact immutable Bootstrap v1.0.5 release SHA used by the self-adoption engine and selected as the latest published source release.",
+                    "default": "7851d6633de8749b8567cd02bcc12e2fa36025fd"
                   },
                   "candidate_commit": {
                     "type": "string",
