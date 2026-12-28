@@ -13,8 +13,10 @@ GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
 GATEWAY_SKILL_VERSION = "0.4.0"
 BOOTSTRAP_TEMPLATE_SOURCE = "b4832535dfa02725f0585025fc3cc428d3c0d104"
 GATEWAY_REF = "1adf15e1a814099b07c9430b4a83ce0162de8e26"
-SCHEMA_BLOB_SHA = "e076f62711303e4121b5e32256bef8ff0c96b118"
-SCHEMA_SHA256 = "32597e4fe3db946add4714d6b3e7c9a323c3babe80e45f33134b7eb8a659a86f"
+# Request schema snapshot from the exact Gateway runtime that executed the GH-021 Preview/Apply for Bootstrap v1.1.4.
+GATEWAY_SCHEMA_SOURCE_REF = "8e6e996ca74708c0e0e8d86fd9ec3d74cc450350"
+SCHEMA_BLOB_SHA = "0d319ef1a8d03da80c0c315b4e3678591bac6506"
+SCHEMA_SHA256 = "ee4b32cc45a1fa79693971e1da7c9d0e3e8fb47ab1da10423dd6c96f080f5017"
 
 
 class GatewayPinnedRequestSchemaTests(unittest.TestCase):
@@ -36,6 +38,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         self.assertEqual(lock["source"]["ref"], GATEWAY_REF)
         self.assertEqual(lock["version"], GATEWAY_SKILL_VERSION)
         self.assertEqual(lock["source"]["path"], "skills/github-agent-gateway/SKILL.md")
+        self.assertRegex(GATEWAY_SCHEMA_SOURCE_REF, r"^[0-9a-f]{40}$")
         self.assertEqual(self.schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertEqual(self.schema["properties"]["request_id"]["pattern"], "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
         self.assertIn("rest.refs.delete", self.schema["properties"]["operation"]["enum"])
