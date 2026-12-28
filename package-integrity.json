@@ -21,6 +21,10 @@
           "sha256": "43f7a6c700611a740797e822c05a23e25b10fb76847e6e4836561fdd7b2d19ac"
         },
         {
+          "path": ".agents/skills/branch-naming/SKILL.md",
+          "sha256": "284eb821205a630b4a72dd849048ccbb9fa249ad2e6ff6637a9ebfd493e045bf"
+        },
+        {
           "path": ".agents/skills/branch-policy-implementation/SKILL.md"
         },
         {
